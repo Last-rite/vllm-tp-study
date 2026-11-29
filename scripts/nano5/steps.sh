@@ -32,9 +32,12 @@ case "${1:-list}" in
   # ---- phase 6: interconnect variants on the same H100 pair (added 11/29) ----
   # NCCL transport forced off NVLink; vLLM custom all-reduce disabled (it needs P2P).
   # NCCL_DEBUG=INFO makes the log show the transport actually used ("via SHM", "via NET").
-  N15) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 ;;                          # ~6
+  # With only P2P disabled, NCCL picks NET/IB (GPUDirect RDMA through the node's NIC is
+  # preferred over host shared memory), so the SHM variant also disables IB: NCCL then
+  # falls back to SHM, because a socket network path cannot use GPUDirect.
+  N15) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 ;;                          # ~6
   N16) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 ;;       # ~6
-  N17) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_DEBUG=INFO $S 2 6 bench 2 main --disable-custom-all-reduce ;;                     # ~12
+  N17) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=INFO $S 2 6 bench 2 main --disable-custom-all-reduce ;;                     # ~12
   N18) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 6 bench 2 main --disable-custom-all-reduce ;;  # ~12
   list) grep -E '^\s+N[0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
