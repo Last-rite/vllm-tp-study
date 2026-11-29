@@ -11,8 +11,16 @@ where busbw = algbw * 2(p-1)/p (same definition as nccl-tests).
 Also records whether GPU peer-to-peer access is available (important for the
 PCIe RTX 4090 vs NVLink H100 comparison).
 
+Two timing modes:
+  --mode eager  back-to-back all_reduce calls issued from Python (the default, and
+                what nccl-tests-style loops measure). For small messages the time per
+                call is bounded below by host-side launch overhead.
+  --mode graph  K all_reduce calls captured once in a CUDA graph and replayed, the
+                way vLLM issues decode all-reduces. This removes the host overhead and
+                exposes the transport's own latency.
+
 Example:
-  python harness/allreduce_bench.py --ngpus 2 --platform h100
+  python harness/allreduce_bench.py --ngpus 2 --platform h100 [--mode graph]
 """
 import argparse
 import csv
@@ -42,19 +50,39 @@ def worker(rank, world, args, out_rows):
         dist.barrier()
         start = torch.cuda.Event(enable_timing=True)
         end = torch.cuda.Event(enable_timing=True)
-        start.record()
-        for _ in range(iters):
-            dist.all_reduce(x)
-        end.record()
-        torch.cuda.synchronize()
-        t_us = start.elapsed_time(end) * 1e3 / iters
+        if args.mode == "eager":
+            start.record()
+            for _ in range(iters):
+                dist.all_reduce(x)
+            end.record()
+            torch.cuda.synchronize()
+            t_us = start.elapsed_time(end) * 1e3 / iters
+        else:
+            K = 20 if nbytes <= (1 << 22) else 4          # calls per graph
+            R = max(3, iters // K)                         # graph replays timed
+            g = torch.cuda.CUDAGraph()
+            # thread_local: NCCL's watchdog thread may query CUDA events during capture
+            with torch.cuda.graph(g, capture_error_mode="thread_local"):
+                for _ in range(K):
+                    dist.all_reduce(x)
+            for _ in range(2):
+                g.replay()
+            torch.cuda.synchronize()
+            dist.barrier()
+            start.record()
+            for _ in range(R):
+                g.replay()
+            end.record()
+            torch.cuda.synchronize()
+            t_us = start.elapsed_time(end) * 1e3 / (R * K)
+            del g
         t = torch.tensor([t_us], device="cuda")
         dist.all_reduce(t, op=dist.ReduceOp.MAX)
         t_us = t.item()
         if rank == 0:
             algbw = nbytes / (t_us * 1e-6) / 1e9
             busbw = algbw * 2 * (world - 1) / world
-            rows.append({"bytes": n * esize, "time_us": f"{t_us:.3f}",
+            rows.append({"mode": args.mode, "bytes": n * esize, "time_us": f"{t_us:.3f}",
                          "algbw_GBps": f"{algbw:.3f}", "busbw_GBps": f"{busbw:.3f}"})
             print(f"{n * esize:>12d} B  {t_us:10.2f} us  busbw {busbw:8.2f} GB/s",
                   flush=True)
@@ -74,6 +102,7 @@ def main():
     p.add_argument("--iters", type=int, default=50)
     p.add_argument("--warmup", type=int, default=10)
     p.add_argument("--outdir", default="results/raw")
+    p.add_argument("--mode", choices=["eager", "graph"], default="eager")
     args = p.parse_args()
 
     import torch
@@ -91,7 +120,8 @@ def main():
     os.environ.setdefault("MASTER_PORT", str(29500 + os.getpid() % 1000))
     os.makedirs(args.outdir, exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    base = os.path.join(args.outdir, f"allreduce_{args.platform}_p{world}_{stamp}")
+    tag = "" if args.mode == "eager" else "_graph"
+    base = os.path.join(args.outdir, f"allreduce_{args.platform}_p{world}{tag}_{stamp}")
     args._tmp = base + ".tmp.json"
 
     t0 = time.time()
@@ -101,12 +131,12 @@ def main():
     os.remove(args._tmp)
 
     with open(base + ".csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["platform", "p", "bytes", "time_us",
+        w = csv.DictWriter(f, fieldnames=["platform", "p", "mode", "bytes", "time_us",
                                           "algbw_GBps", "busbw_GBps"])
         w.writeheader()
         for r in rows:
             w.writerow({"platform": args.platform, "p": world, **r})
-    meta = {"platform": args.platform, "p": world, "peer_access": p2p,
+    meta = {"platform": args.platform, "p": world, "mode": args.mode, "peer_access": p2p,
             "gpu_names": [torch.cuda.get_device_name(i) for i in range(world)],
             "torch": torch.__version__, "nccl": ".".join(map(str, torch.cuda.nccl.version())),
             "host": socket.gethostname(), "wall_s": time.time() - t0,

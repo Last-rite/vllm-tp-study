@@ -31,8 +31,11 @@ plt.rcParams.update({
 STYLE = {"h100": dict(color="#1f77b4", marker="o", label="H100 (NVLink)"),
          "rtx4090": dict(color="#d62728", marker="s", label="RTX 4090 (PCIe)"),
          "rtx4060": dict(color="#7f7f7f", marker="^", label="RTX 4060"),
-         "h100_shm": dict(color="#ff7f0e", marker="s", label="H100, host memory"),
-         "h100_net": dict(color="#2ca02c", marker="D", label="H100, network")}
+         "h100_nccl": dict(color="#9467bd", marker="v", label="NVLink, NCCL"),
+         "h100_shm": dict(color="#ff7f0e", marker="s", label="host memory (SHM)"),
+         "h100_net": dict(color="#2ca02c", marker="D", label="network (IB)")}
+# label of the default path in the communication-path figures
+PATH_LABEL = {"h100": "NVLink, custom AR"}
 FIG = os.path.join(ROOT, "figures")
 
 
@@ -52,13 +55,19 @@ def fig_allreduce(ar):
     if ar.empty:
         return
     fig, ax = plt.subplots(figsize=(COL_W, 2.1))
-    for (plat, p), g in ar.groupby(["platform", "p"]):
+    if "mode" not in ar:
+        ar["mode"] = "eager"
+    ar["mode"] = ar["mode"].fillna("eager")
+    for (plat, p, mode), g in ar.groupby(["platform", "p", "mode"]):
         if p < 2:
             continue
         g = g.groupby("bytes", as_index=False)["busbw_GBps"].median()
         st = STYLE.get(plat, {})
+        lab = "NVLink" if plat == "h100" else st.get("label", plat)
         ax.plot(g["bytes"], g["busbw_GBps"], marker=st.get("marker"), color=st.get("color"),
-                linestyle="-" if p == 2 else "--", label=f"{st.get('label', plat)}, {p} GPUs")
+                ms=3, linestyle="-" if mode == "graph" else "--",
+                mfc=st.get("color") if mode == "graph" else "none",
+                label=f"{lab}, {mode}")
     # message sizes of one decode all-reduce in our runs: B x h x 2 bytes, B = 1..64
     h = 4096
     ax.axvspan(1 * h * 2, 64 * h * 2, color="0.85", zorder=0, lw=0)
@@ -68,7 +77,7 @@ def fig_allreduce(ar):
     ax.set_yscale("log")
     ax.set_xlabel("Message size (bytes)")
     ax.set_ylabel("Bus bandwidth (GB/s)")
-    ax.legend(loc="upper left")
+    ax.legend(loc="upper left", fontsize=6.5)
     save(fig, "allreduce_bw.pdf")
 
 
@@ -136,6 +145,48 @@ def fig_weak(df):
     save(fig, "weak_scaling.pdf")
 
 
+def fig_paths(all_df):
+    """Same H100 pair, four communication paths: decode TPOT (left) and TP=2 speedup
+    over TP=1 (right) versus batch size."""
+    d = all_df[all_df["tag"].isin(["main", "no_car"])].copy()
+    d.loc[d["tag"] == "no_car", "platform"] = d.loc[d["tag"] == "no_car", "platform"] + "_nccl"
+    m = d.groupby(["platform", "tp", "batch"])["tpot_s"].median() * 1e3
+    if ("h100", 1) not in m.index.droplevel("batch"):
+        return
+    one = m.loc[("h100", 1)]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL_W, 2.0))
+    a1.plot(one.index, one.values, "k-", marker="o", ms=3, mfc="white", label="TP=1")
+    rows = []
+    for plat in ["h100", "h100_nccl", "h100_shm", "h100_net"]:
+        if (plat, 2) not in m.index.droplevel("batch"):
+            continue
+        t = m.loc[(plat, 2)]
+        st = STYLE.get(plat, {})
+        lab = PATH_LABEL.get(plat, st.get("label", plat))
+        a1.plot(t.index, t.values, color=st.get("color"), marker=st.get("marker"), ms=3, label=lab)
+        sp = one.reindex(t.index) / t
+        a2.plot(t.index, sp.values, color=st.get("color"), marker=st.get("marker"), ms=3)
+        for b in t.index:
+            rows.append({"path": plat, "batch": b, "tpot2_ms": t[b], "tpot1_ms": one.get(b),
+                         "speedup": sp[b]})
+    a2.axhline(1, color="0.4", lw=0.8)
+    a2.axhline(2, color="k", ls=":", lw=0.8)
+    for a in (a1, a2):
+        a.set_xscale("log", base=2)
+        a.set_xticks([1, 4, 16, 64])
+        a.set_xticklabels(["1", "4", "16", "64"])
+        a.minorticks_off()
+        a.set_xlabel("Batch size $B$")
+    a1.set_ylabel("Time per output token (ms)")
+    a1.set_ylim(bottom=0)
+    a2.set_ylabel("Decode speedup, TP=2")
+    a2.set_ylim(0, 2.1)
+    a1.legend(fontsize=6, loc="upper left")
+    fig.tight_layout(w_pad=0.6)
+    save(fig, "paths.pdf")
+    pd.DataFrame(rows).to_csv(os.path.join(ROOT, "results", "paths_decode.csv"), index=False)
+
+
 def ar_kernel_stats():
     """Median duration and count of vLLM's custom all-reduce kernel from the TP=2
     Nsight kernel summary with the most such calls."""
@@ -189,17 +240,19 @@ def fig_overhead(df):
     return ark
 
 
-def fig_model():
-    path = os.path.join(ROOT, "results", "model_predictions.csv")
+def fig_model(name="model_predictions"):
+    path = os.path.join(ROOT, "results", f"{name}.csv")
     if not os.path.exists(path):
         return
     r = pd.read_csv(path)
     fig, ax = plt.subplots(figsize=(COL_W, 2.4))
     for (plat, cal), g in r.groupby(["platform", "calibration"]):
+        if cal and plat != "h100":
+            continue                      # same TP=1 points as h100
         st = STYLE.get(plat, {})
         ax.scatter(g["measured_s"] * 1e3, g["pred_s"] * 1e3, s=12, color=st.get("color"),
                    marker=st.get("marker"), facecolors="none" if cal else st.get("color"),
-                   label=f"{st.get('label', plat)} ({'calib., TP=1' if cal else 'predicted, TP>1'})")
+                   label="TP=1 (calibration)" if cal else f"TP=2, {PATH_LABEL.get(plat, st.get('label', plat))}")
     lo = min(r["measured_s"].min(), r["pred_s"].min()) * 1e3 * 0.8
     hi = max(r["measured_s"].max(), r["pred_s"].max()) * 1e3 * 1.2
     ax.plot([lo, hi], [lo, hi], "k:", lw=0.8)
@@ -207,8 +260,8 @@ def fig_model():
     ax.set_yscale("log")
     ax.set_xlabel("Measured time (ms)")
     ax.set_ylabel("Predicted time (ms)")
-    ax.legend(fontsize=6.5, loc="upper left")
-    save(fig, "model_vs_measured.pdf")
+    ax.legend(fontsize=6, loc="upper left")
+    save(fig, "model_vs_measured.pdf" if name == "model_predictions" else f"model_vs_measured{name[17:]}.pdf")
 
 
 def fig_breakdown():
@@ -271,13 +324,17 @@ def main():
     all_df = load_bench(tags=None)
     main_df = all_df[all_df["tag"] == "main"]
     fig_allreduce(load_allreduce())
-    fig_strong(main_df)
-    fig_weak(main_df)
+    h = main_df[main_df["platform"] == "h100"]
+    fig_strong(h)
+    fig_weak(h)
+    fig_paths(all_df)
     fig_model()
+    if os.path.exists(os.path.join(ROOT, "results", "model_predictions_matched.csv")):
+        fig_model("model_predictions_matched")
     ark = fig_overhead(all_df)
     if ark:
         print("custom all-reduce kernel:", ark)
-    tab_ablation(all_df)
+    tab_ablation(all_df[all_df["platform"] == "h100"])
     if a.paper:
         dst = os.path.join(a.paper, "figures")
         os.makedirs(dst, exist_ok=True)

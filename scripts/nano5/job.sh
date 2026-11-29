@@ -23,7 +23,7 @@ export VTP_STEP="${VTP_STEP:-adhoc}"
 PLATFORM="${PLATFORM:-h100}"
 case "$1" in
   bench|profile) WHAT="$1-tp${2:-?}-${3:-?}" ;;
-  allreduce)     WHAT="allreduce-p${2:-?}" ;;
+  allreduce)     WHAT="allreduce-p${2:-?}$(case "$*" in *graph*) echo -graph;; esac)" ;;
   *)             WHAT="$1" ;;
 esac
 export VTP_GIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)$(git diff --quiet -- . ':(exclude)results' 2>/dev/null || echo -dirty)"
@@ -57,7 +57,8 @@ case "$1" in
     command -v nsys && nsys --version || ls -d "${CUDA_HOME:-/nonexistent}"/nsight-systems*/ 2>/dev/null || echo "nsys not found"
     ;;
   allreduce)
-    timeout $LIMIT "$PY" harness/allreduce_bench.py --ngpus "$2" --platform "$PLATFORM"
+    n=$2; shift 2
+    timeout $LIMIT "$PY" harness/allreduce_bench.py --ngpus "$n" --platform "$PLATFORM" "$@"
     rc=$?
     ;;
   bench)

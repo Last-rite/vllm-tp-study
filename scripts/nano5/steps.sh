@@ -39,6 +39,10 @@ case "${1:-list}" in
   N16) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 ;;       # ~6
   N17) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=INFO $S 2 6 bench 2 main --disable-custom-all-reduce ;;                     # ~12
   N18) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 6 bench 2 main --disable-custom-all-reduce ;;  # ~12
+  # ---- phase 7: all-reduce timed inside a CUDA graph, as vLLM issues decode ARs (11/29) ----
+  N19) $S 2 4 allreduce 2 --mode graph ;;                                                               # ~8
+  N20) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 --mode graph ;;   # ~8
+  N21) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 --mode graph ;;  # ~8
   list) grep -E '^\s+N[0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac
