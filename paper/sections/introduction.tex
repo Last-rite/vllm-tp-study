@@ -19,47 +19,55 @@ The price is two all-reduce operations per Transformer layer, on the critical pa
 every step.
 On datacenter GPUs, NVLink makes this cost small.
 Commodity GPUs, however, communicate over PCIe and often without direct peer-to-peer
-access, so the all-reduce can erase the gain.
+access, and clusters may connect GPUs only through host memory or the network, so the
+all-reduce can erase the gain.
 Prior analytical work on TP inference targets TPU pods~\cite{pope2023efficiently}, and
 serving-system papers usually report results on a single interconnect.
-A practitioner who owns a few consumer GPUs therefore cannot easily tell whether TP will
-help, or by how much.
+A practitioner therefore cannot easily tell whether TP will help on a given machine, or by
+how much.
 
 % 第三段：本文方法概述。
 In this paper we answer two questions:
-\textbf{(Q1)} How well does TP in \vllm scale on NVLink-connected H100 GPUs compared with
-PCIe-connected RTX~4090 GPUs, and how much of the gap is due to communication?
+\textbf{(Q1)} How does TP in \vllm scale, and how does its benefit depend on the path that
+all-reduces take between the GPUs?
 \textbf{(Q2)} Can a simple model, calibrated on one GPU plus an all-reduce
-microbenchmark, predict multi-GPU performance?
-We run the same model, the same \vllm version and the same workload on both platforms,
-sweep the batch size and the TP degree, and fix the communication path so that every
-all-reduce is a separate, measurable operation.
+microbenchmark, predict multi-GPU performance on each path?
+To isolate the interconnect, we keep the GPUs fixed: on one pair of H100 GPUs we route
+NCCL over NVLink, over host shared memory, and over the node's InfiniBand network, and we
+also run \vllm's default custom all-reduce over NVLink.
+We sweep the batch size, separate prefill from decode, and fix the communication path so
+that every all-reduce is a separate, measurable operation.
 
-% 第四段：主要發現（H100 已完成；RTX 4090 待補）。
-The H100 results already overturn a common intuition.
+% 第四段：主要發現。
+The results overturn a common intuition.
 Because decode is memory bound, one might expect TP=2 to nearly halve the time per output
 token.
-It does not: the speedup is 1.38--1.49$\times$ at every batch size, and a single short
-prompt is prefilled \emph{more slowly} on two GPUs than on one.
+Even over NVLink it does not: the speedup is 1.38--1.49$\times$ at every batch size, and a
+single short prompt is prefilled \emph{more slowly} on two GPUs than on one.
 Decode all-reduces are small (8--512\,KB), so their cost is set by latency rather than by
-NVLink bandwidth, and 72 of them per step add a nearly constant 1.2--1.5\,ms.
-TP still pays off, but for a less obvious reason: it beats two independent replicas by
-1.33--1.41$\times$ in throughput at the same total batch, because a decode step costs almost
-the same for 8 or 64 requests.
-\todo{One sentence on the RTX~4090 (PCIe) result once server1 data are in.}
+bandwidth, and 72 of them per step add a nearly constant 1.2--1.5\,ms.
+The same mechanism decides the slower paths: over host memory TP=2 barely helps
+(1.03--1.08$\times$), and over the network it is up to 2$\times$ slower than one GPU.
+Over NVLink, TP still pays off for throughput, beating two independent replicas by
+1.33--1.41$\times$ at the same total batch, because a decode step costs almost the same for
+8 or 64 requests.
+Finally, the usual way to measure all-reduce cost, a loop of collective calls from Python,
+reports about 20\,$\mu$s on every path and so cannot tell them apart: inside \vllm's CUDA
+graphs the per-call cost ranges from 17 to 65\,$\mu$s.
 
 % 貢獻列表（PPoPP 要求明確寫出 key contributions）
 This paper makes the following contributions:
 \begin{itemize}
-  \item A controlled measurement of TP strong and weak scaling in \vllm on NVLink (H100,
-        $p\le2$) and PCIe (RTX~4090, $p\le4$), separated into prefill and decode, and
-        compared with independent data-parallel replicas (\S\ref{sec:eval}).
-  \item A decomposition of the extra time of a TP decode step into all-reduce kernels and
-        other overhead, and an ablation of \vllm's custom all-reduce and CUDA graphs, which
-        shows that without CUDA graphs TP=2 is slower than one GPU (\S\ref{sec:eval}).
+  \item A controlled measurement of TP strong and weak scaling in \vllm, separated into
+        prefill and decode and compared with independent data-parallel replicas, on one
+        GPU pair under four communication paths (\S\ref{sec:eval}).
+  \item A decomposition of the extra time of a TP decode step, and an ablation of
+        \vllm's custom all-reduce and CUDA graphs, which shows that without CUDA graphs
+        TP=2 is slower than one GPU (\S\ref{sec:eval}).
   \item A communication-aware analytical model that predicts TP step time from
-        single-GPU runs and an all-reduce microbenchmark, with 2.6\% mean error for
-        decode on H100 (\S\ref{sec:design}, \S\ref{sec:eval}).
+        single-GPU runs and an all-reduce microbenchmark, and the finding that the
+        microbenchmark must replay all-reduces in a CUDA graph, as the engine does, to
+        predict decode on slow paths (\S\ref{sec:design}, \S\ref{sec:eval}).
   \item An open benchmark harness that runs within strict shared-cluster limits
         (6-minute jobs, 2 GPUs, 4 CPU cores, 100\,GB storage) and regenerates every figure
         in this paper with one command.

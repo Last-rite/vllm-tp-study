@@ -1,34 +1,39 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We measured tensor-parallel inference in \vllm on NVLink-connected H100 and PCIe-connected
-RTX~4090 GPUs, and explained the results with a communication-aware analytical model.
-On NVLink-connected H100 GPUs, three findings stand out.
-(1) TP=2 speeds up decode by only 1.38--1.49$\times$ at every batch size, and it slows down
-small prefills, because decode all-reduces are latency bound: 72 of them add 1.2--1.5\,ms to
-every step, of which the all-reduce kernels themselves account for 35--45\%.
-(2) TP=2 nevertheless gives 1.33--1.41$\times$ the decode throughput of two independent
-replicas at the same total batch, so it pays off for throughput as well as latency; but only
-with CUDA graphs, without which TP=2 is slower than one GPU on our CPU-constrained nodes.
-\vllm's custom all-reduce saves a further 7--9\% over NCCL.
-(3) A model calibrated on one GPU and an all-reduce microbenchmark predicts the TP=2 decode
-step with 2.6\% mean error, provided its latency term is read as the effective cost of an
-all-reduce in a step rather than the kernel time.
-\todo{One sentence per finding on the RTX~4090 (PCIe) results.}
+We measured tensor-parallel inference in \vllm on one H100 pair under four communication
+paths and explained the results with a communication-aware analytical model.
+Four findings stand out.
+(1) Even over NVLink, TP=2 speeds up decode by only 1.38--1.49$\times$ at every batch size,
+and it slows down small prefills, because decode all-reduces are latency bound: 72 of them
+add 1.2--1.5\,ms to every step, of which the all-reduce kernels themselves account for
+35--45\%.
+(2) The path decides whether TP pays off at all: with the GPUs unchanged, the decode
+speedup falls to 1.03--1.08$\times$ over host memory and below 1 over the network, where
+two independent replicas deliver 1.4--2.4$\times$ more throughput.
+Over NVLink, by contrast, TP=2 beats two replicas by 1.33--1.41$\times$.
+(3) CUDA graphs are a precondition: without them TP=2 is slower than one GPU on our
+CPU-constrained nodes, and \vllm's custom all-reduce saves a further 7--9\% over NCCL.
+(4) A model calibrated on one GPU predicts TP=2 decode within 2.6\% over NVLink, but with
+an eager all-reduce microbenchmark it misses by 24--45\% on the slower paths, because host
+overhead hides the differences between paths.
+\todo{Update (4) with the matched-model result.}
 
 \paragraph{Limitations.}
-The H100 cluster allows at most two GPUs per job, so we could not test NVLink scaling
-beyond $p=2$.
+The H100 cluster allows at most two GPUs per job, so we could not test scaling beyond
+$p=2$.
+The host-memory and network paths emulate slower interconnects on H100 GPUs; a real
+PCIe machine also has slower GPUs, which changes the balance between computation and
+communication.
+A planned comparison on an RTX~4090 server was not possible because the server was out of
+service during the project.
 Storage and time limits restricted us to one 8B model.
-The RTX~4090 server is shared, so other users may add noise, although we used only idle
-GPUs and recorded GPU usage before each run.
 We used one engine version and offline batches; online serving with request arrivals,
 and multi-node setups, are not covered.
 To make communication measurable we disabled \vllm's FlashInfer all-reduce and its fusion
 with RMSNorm, so our absolute TP=2 times may be slightly worse than the engine's default.
 The cluster's Nsight Systems version is older than our CUDA runtime and lost many kernel
-names in the TP=2 trace, so we report only the all-reduce kernels from the profile, and the
-eager-mode TP=2 run ended after batch 8.
+names in the TP=2 trace, so we report only the all-reduce kernels from the profile.
 
 \paragraph{Future work.}
 Natural extensions are pipeline and expert parallelism for larger or mixture-of-experts

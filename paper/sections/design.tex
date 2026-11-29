@@ -29,10 +29,31 @@ the CUDA~12.4 compiler on the cluster cannot build them.
 For the same reason we use PyTorch's sampler instead of FlashInfer's; with greedy decoding
 its cost is negligible.
 
+\paragraph{Four communication paths on one GPU pair.}
+To study the interconnect without changing the GPUs, we run TP=2 on the same H100 pair
+under four paths:
+(a) \emph{NVLink, custom}: \vllm's default, its custom all-reduce over NVLink;
+(b) \emph{NVLink, NCCL}: the custom kernel disabled, NCCL over NVLink;
+(c) \emph{host memory}: NCCL with peer-to-peer transfers disabled
+(\texttt{NCCL\_P2P\_}\allowbreak\texttt{DISABLE=1}) and InfiniBand disabled, so data are staged through host
+shared memory, the path that GPUs without peer-to-peer access use; and
+(d) \emph{network}: peer-to-peer and shared memory disabled, so NCCL sends data through the
+node's InfiniBand adapter and back.
+Paths (c) and (d) also disable the custom kernel, which requires peer-to-peer access.
+NCCL's debug log of every microbenchmark run confirms the transport (\texttt{via SHM},
+\texttt{via NET/IB}); the \vllm runs use the same NCCL library and environment.
+With only peer-to-peer disabled, NCCL chooses the network path rather than shared memory,
+because the adapter can read GPU memory directly; path (c) therefore also disables
+InfiniBand.
+
 \paragraph{Microbenchmark and ablations.}
 We measure all-reduce time directly with a microbenchmark that uses the same NCCL library as
-\vllm (\texttt{torch.distributed}), for messages from 1\,KB to 256\,MB, timing 50
-back-to-back calls after 10 warm-up calls.
+\vllm (\texttt{torch.distributed}), for messages from 1\,KB to 256\,MB.
+It has two modes.
+In \emph{eager} mode it times 50 back-to-back calls issued from Python after 10 warm-up
+calls, as common all-reduce benchmarks do.
+In \emph{graph} mode it captures a sequence of calls in a CUDA graph and times its replay,
+which is how \vllm issues the all-reduces of a decode step.
 We report bus bandwidth, $\mathit{busbw} = \frac{n}{t}\cdot\frac{2(p-1)}{p}$, the same
 definition as \texttt{nccl-tests}.
 To expose synchronization and launch overheads we ablate two \vllm features:
@@ -73,8 +94,14 @@ For decode, the same kind of overhead is spread over many steps and absorbed in
 $\eta_m$.
 
 \paragraph{Calibration and validation.}
-We fit $\alpha_p$ and $\beta_p$ only from the all-reduce microbenchmark, never from \vllm
-runs, to avoid circular validation.
+We fit $\alpha_p$ and $\beta_p$ per communication path only from the all-reduce
+microbenchmark, never from \vllm runs, to avoid circular validation, on messages up to
+16\,MB.
+We compare two choices: the eager-mode fit for both phases, and a \emph{matched} choice
+that uses the graph-mode fit for decode, which \vllm replays as CUDA graphs, and the
+eager-mode fit for prefill, whose batches exceed the graph capture sizes and run
+eagerly.
+All paths share the TP=1 calibration, since a single GPU does not communicate.
 We fit $\eta_c$ and $T_0$ jointly by least squares on all TP=1 prefill points, and
 $\eta_m$ from TP=1 decode at $B\le8$.
 All TP$>$1 points are then \emph{predictions}, and we report their mean absolute
@@ -90,6 +117,12 @@ $\mathit{TPOT} = (t_{O} - t_{1})/(O-1)$.
 All requests use random token prompts of fixed length and generate exactly $O$ tokens
 (end-of-sequence is ignored), and prefix caching is disabled so repetitions do not reuse
 cached prompts.
+We separate three phases.
+Engine start-up (loading weights, compilation, CUDA-graph capture) is a one-time cost that
+we parse from the engine log; a short warm-up run before each batch size is timed but not
+used; prefill and decode are measured as above.
+To check the subtraction, one run per $p$ also records \vllm's own per-request timestamps
+(first scheduled, first token, last token).
 
 \paragraph{Working under cluster limits.}
 The H100 cluster allows jobs of at most 6 minutes, 2 GPUs and 4 CPU cores, with a
@@ -100,6 +133,6 @@ immediately, and (iii) stops itself before a soft time budget, so a killed job s
 keeps all completed rows.
 Each job starts the engine in 30--60\,s and measures a full sweep of six batch sizes in
 under 30\,s.
-All our H100 jobs, including failed setup attempts, ran for about 35 GPU-minutes in
+All our H100 jobs, including failed setup attempts, ran for about 50 GPU-minutes in
 total; counting every job at its full time limit, a worst-case estimate of what the budget
-is charged, gives 226 GPU-minutes.
+is charged, gives about 340 GPU-minutes.

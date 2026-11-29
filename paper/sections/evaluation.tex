@@ -2,64 +2,78 @@
 \label{sec:eval}
 
 \subsection{Experimental Setup}
-Table~\ref{tab:setup} lists the platforms.
+All experiments run on one node of an H100 cluster (Table~\ref{tab:setup}), using two
+GPUs connected by NVLink and, for the slower paths, the same two GPUs with NCCL forced
+through host memory or the network (\S\ref{sec:design}).
 We use Qwen3-8B\footnote{\url{https://huggingface.co/Qwen/Qwen3-8B}} in BF16
-(36 layers, $h=4096$, 32 query and 8 KV heads, 8.2\,B parameters), the same \vllm version
-on both platforms, prompts of $I=256$ random tokens, and $O=128$ output tokens with greedy
-decoding.
-\vllm uses FlashAttention~3 on H100.
+(36 layers, $h=4096$, 32 query and 8 KV heads, 8.2\,B parameters), prompts of $I=256$
+random tokens, and $O=128$ output tokens with greedy decoding.
+\vllm uses FlashAttention~3.
 We sweep $B\in\{1,4,8,16,32,64\}$.
-Each configuration is repeated three times within a job after a warm-up run, and the main
-TP=1 and TP=2 configurations were run in two separate jobs on different days, so every
-main data point is the median of six measurements.
+Each configuration is repeated three times within a job after a warm-up run.
+The default TP=1 and TP=2 configurations were run in two separate jobs on different days,
+so each of their data points is the median of six measurements; the other configurations
+are medians of three.
 Decode times vary little: the coefficient of variation is at most 1.6\% within a job, and
 the two jobs differ by at most 3\%.
-Prefill runs of small batches are short (tens of milliseconds) and noisier, which is why we
-report medians.
-Ablation runs were done once (three repetitions).
-On the shared RTX~4090 server we record GPU usage before each run and use only idle GPUs.
+Prefill runs of small batches are short and noisier, which is why we report medians.
 
-% 表格請用 booktabs；表格內文字不可小於 8pt（勿用 \tiny、\scriptsize）
 \begin{table}[t]
-  \caption{Experimental platforms. Both use vLLM 0.32.0 (CUDA~12.9 build), PyTorch 2.13.0
-    and NCCL 2.29.7.}
+  \caption{Experimental platform.}
   \label{tab:setup}
-  \begin{tabular}{lll}
+  \begin{tabular}{ll}
     \toprule
-                 & H100 cluster        & RTX 4090 server \\
-    \midrule
-    GPU memory   & 80\,GB HBM3         & 24\,GB GDDR6X \\
-    GPUs used    & 1--2                & 1--4 \\
-    Interconnect & NVLink (NV18)       & PCIe (P2P: \tbd) \\
-    CPU          & Xeon 8480, 4 cores  & Xeon Gold 5118 \\
-    Driver       & 550.127.08          & \tbd \\
+    GPUs     & 2$\times$ H100 SXM 80\,GB \\
+    GPU link & NVLink (NV18) \\
+    CPU      & Xeon 8480, 4 cores per job \\
+    Network  & InfiniBand NDR \\
+    Software & vLLM 0.32.0, PyTorch 2.13.0 \\
+             & CUDA 12.9, NCCL 2.29.7 \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+\paragraph{Start-up, warm-up and the phase split.}
+Start-up is a one-time cost and is excluded from all speedups.
+Creating the engine takes 30--61\,s, of which loading weights takes 2--5\,s, CUDA-graph
+capture 3--5\,s, and compilation 16\,s on a cold cache but 0.2--0.3\,s once the cache is
+in persistent storage; TP=2 starts about as fast as TP=1.
+After the first warm-up request (60--90\,ms), no batch size pays an extra first-call cost:
+each per-batch warm-up takes about as long as its prefill plus its decode steps.
+\vllm's own per-request timestamps confirm the decode measurements: decode time from the
+first to the last token agrees with our subtraction within 1.3\% for $B\le32$ and 2.4\% at
+$B=64$.
+Our prefill time is the client-side time to the first token; it exceeds the engine's time
+from first scheduling to first token by 0.5--34\,ms, the host-side processing of the
+batch.
 
 \subsection{All-Reduce Performance}
 \begin{figure}[t]
   \centering
   \maybefig{allreduce_bw}
-  \caption{All-reduce bus bandwidth versus message size (higher is better). The shaded band
-    is the size of one decode all-reduce for $B=1$ to $64$.}
-  \Description{Log-log plot of all-reduce bus bandwidth against message size. On H100 the
-    bandwidth grows linearly with message size up to about 1 MB and then levels off near
-    300 GB/s; the decode message range lies in the linear, latency-bound part.}
+  \caption{All-reduce bus bandwidth versus message size on the three NCCL paths, timed
+    eagerly (dashed) and inside a CUDA graph (solid). The shaded band is the size of one
+    decode all-reduce for $B=1$ to $64$.}
+  \Description{Log-log plot of all-reduce bus bandwidth against message size for NVLink,
+    host memory and network paths. Eager timings of small messages coincide on all paths;
+    large messages reach about 300, 200 and 45 GB/s.}
   \label{fig:allreduce}
 \end{figure}
-Figure~\ref{fig:allreduce} shows that on two H100 GPUs an all-reduce costs a nearly
-constant 19--27\,$\mu$s (median of the two runs) for every message from 1\,KB to 1\,MB; bus bandwidth therefore grows
-linearly with message size in this range and reaches its plateau of 285--302\,GB/s only at
-256\,MB.
-Fitting the model of Eq.~\ref{eq:comm} to messages up to 16\,MB gives
-$\alpha_2=20.2\,\mu$s and $\beta_2=242$\,GB/s (Table~\ref{tab:model}).
-The shaded band marks the messages of a decode step: they lie entirely in the
-latency-bound region, where NVLink's bandwidth is irrelevant.
-At $B=64$, moving 512\,KB at $\beta_2$ takes 2\,$\mu$s, a tenth of $\alpha_2$.
+Figure~\ref{fig:allreduce} shows the microbenchmark.
+For large messages the three paths differ as expected: bus bandwidth peaks at 302\,GB/s
+over NVLink, 199\,GB/s over host memory and 45\,GB/s over the network.
+For the small messages of a decode step (shaded band), however, the eager timings of all
+three paths coincide at about 20\,$\mu$s (20--25\,$\mu$s up to 512\,KB on NVLink and host
+memory).
+In eager mode every call pays Python and launch overhead on the host, and this floor hides
+the latency of the transport itself.
+\todo{Graph-mode results (N19--N21): per-path small-message latency and fitted
+$\alpha$, and how they compare with the in-situ cost per all-reduce in
+\S\ref{sec:paths}.}
+Fitting Eq.~\ref{eq:comm} to eager timings up to 16\,MB gives $\alpha=20.2$, $21.1$ and
+$24.1\,\mu$s and $\beta=242$, $155$ and $35$\,GB/s for NVLink, host memory and network.
 Prefill messages are larger ($2BIh$ bytes, 2\,MB to 128\,MB), so prefill is the only phase
 that uses the bandwidth.
-\todo{RTX~4090: $\alpha_p$, $\beta_p$ for $p=2,4$ and the ratio to NVLink.}
 
 \subsection{Strong Scaling}
 \begin{figure}[t]
@@ -75,7 +89,7 @@ that uses the bandwidth.
 For a fixed batch, strong scaling asks how much faster the same work runs on $p$ GPUs.
 Decode speedup is $S(p) = \mathit{TPOT}(1)/\mathit{TPOT}(p)$, and prefill speedup is the
 ratio of prefill times.
-Figure~\ref{fig:strong} shows that on H100 TP=2 speeds up decode by 1.38--1.49$\times$,
+Figure~\ref{fig:strong} shows the default NVLink path: TP=2 speeds up decode by 1.38--1.49$\times$,
 a parallel efficiency of 69--74\%, with no trend in the batch size.
 The reason is that the step time and its overhead are both nearly constant: TPOT grows
 only from 6.51 to 8.05\,ms on one GPU as the batch grows from 1 to 64, and the extra time of
@@ -88,7 +102,6 @@ From $B=8$ on, when a prefill processes 2\,048 or more tokens, TP=2 is 1.40--1.4
 faster.
 Small prefills are dominated by a fixed per-request cost of about 8\,ms
 (\S\ref{sec:modelval}) that two GPUs cannot share, while TP adds 72 all-reduces.
-\todo{RTX~4090: $S(2)$ and $S(4)$ for decode and prefill.}
 
 \subsection{Weak Scaling and TP versus Replicas}
 \begin{figure}[t]
@@ -115,7 +128,37 @@ per GPU, as replicas do, saves little, whereas halving the weights each GPU read
 does, saves much more than the all-reduces cost.
 TP=2 also pools the memory of both GPUs: its KV cache holds 907\,k tokens, against 392\,k per
 replica.
-\todo{RTX~4090: same comparison; does TP still beat replicas over PCIe?}
+This advantage needs a fast path: over host memory TP=2 only matches two replicas
+(0.96--1.03$\times$ their throughput), and over the network the replicas are 1.4--2.4$\times$
+faster (\S\ref{sec:paths}).
+
+\subsection{Communication Paths}
+\label{sec:paths}
+\begin{figure}[t]
+  \centering
+  \maybefig{paths}
+  \caption{Decode on the same H100 pair over four communication paths: time per output
+    token of TP=2 and TP=1 (left) and TP=2 speedup over TP=1 (right).}
+  \Description{Left: TPOT against batch size; TP=1 is about 6.5 to 8 ms, TP=2 is below it
+    for NVLink, close to it for host memory and above it for the network path, rising to
+    17 ms at batch 64. Right: speedups of about 1.4, 1.3, 1.05 and 0.5 to 0.8.}
+  \label{fig:paths}
+\end{figure}
+Figure~\ref{fig:paths} answers Q1 directly.
+With the GPUs fixed, the path alone moves the TP=2 decode speedup from
+1.38--1.49$\times$ (NVLink, custom kernel) and 1.31--1.38$\times$ (NVLink, NCCL) to
+1.03--1.08$\times$ over host memory and 0.48--0.82$\times$ over the network, where TP=2 is
+slower than one GPU at every batch size.
+At $B=1$ the extra time of a TP=2 step, divided by its 72 all-reduces, is an effective cost
+of 17, 22, 42 and 65\,$\mu$s per all-reduce on the four paths.
+Over host memory and NVLink this cost changes little with the batch size (to 48 and
+19\,$\mu$s at $B=64$), as expected for latency-bound messages.
+Over the network it grows to 179\,$\mu$s at $B=64$ (512\,KB), so the speedup falls with the
+batch size, the opposite of the NVLink trend.
+Prefill follows the same order: at $B=64$ TP=2 is 1.47, 1.43, 1.39 and 0.88$\times$ as fast
+as one GPU on the four paths, and at $B=1$ it is slower than one GPU on all of them.
+The host-memory path is the one that consumer GPUs without peer-to-peer access use, so for
+them TP brings memory capacity but little speed.
 
 \subsection{Where Does the Extra Time Go?}
 \label{sec:breakdown}
@@ -154,8 +197,8 @@ run) and their median duration, which is robust to the start-up calls in the tra
 
 \subsection{Ablation: Custom All-Reduce and CUDA Graphs}
 \begin{table*}[t]
-  \caption{Ablation on H100: time per output token (ms) with each feature disabled; the ratio
-    to the default configuration of the same $p$ is in parentheses. ``--'': not measured.}
+  \caption{Ablation on the NVLink path: time per output token (ms) with each feature
+    disabled; the ratio to the default configuration of the same $p$ is in parentheses.}
   \label{tab:ablation}
   \maybetab{tab_ablation}
 \end{table*}
@@ -165,7 +208,7 @@ per step: inside a CUDA graph, an NCCL all-reduce of a decode message costs abou
 5--6\,$\mu$s more than the custom kernel.
 CUDA graphs matter far more.
 Without them, the single-GPU step slows by 1.8--2.2$\times$, and the TP=2 step by
-3.6--3.8$\times$, to the point that TP=2 is 18--20\% \emph{slower} than TP=1 in eager mode.
+3.2--3.8$\times$, to the point that TP=2 is 15--23\% \emph{slower} than TP=1 in eager mode.
 We attribute this to launch overhead.
 Each GPU's step consists of hundreds of small kernels; in eager mode the CPU must launch
 them one by one, and with 4 CPU cores for two worker processes and the engine, the launch
@@ -173,70 +216,68 @@ rate, not the GPU, sets the step time.
 TP makes this worse, because the GPUs synchronize 72 times per step and each
 synchronization waits for the slower launcher.
 On a CPU-constrained node, CUDA graphs are a precondition for TP to pay off at all.
-The eager TP=2 job ended after $B=8$, so larger batches are missing.
-\todo{RTX~4090: is the custom all-reduce used at all without P2P? Ablation numbers.}
 
 \subsection{Model Validation}
 \label{sec:modelval}
 \begin{figure}[t]
   \centering
   \maybefig{model_vs_measured}
-  \caption{Predicted versus measured step time (decode TPOT and prefill time). Hollow
-    markers: TP=1 calibration points; filled markers: TP=2 predictions. The dotted line is
-    $y=x$.}
-  \Description{Scatter plot of predicted against measured time on log axes; points lie close
-    to the diagonal, with a few prefill points of small batches below it.}
+  \caption{Predicted versus measured step time (decode TPOT and prefill time) with the
+    eager-mode all-reduce fit. Hollow markers: TP=1 calibration points; filled markers: TP=2
+    predictions on each path. The dotted line is $y=x$.}
+  \Description{Scatter plot of predicted against measured time on log axes; NVLink points lie
+    close to the diagonal, host-memory and network decode points lie below it.}
   \label{fig:model}
 \end{figure}
 \begin{table}[t]
-  \caption{Fitted model parameters and mean absolute percentage error (MAPE) of TP=2
-    predictions; the maximum error is in parentheses.}
+  \caption{All-reduce fit and mean absolute percentage error (MAPE) of TP=2 predictions per
+    path: NVLink with the custom kernel (NVL-C) and with NCCL (NVL-N), host shared memory
+    (SHM) and network (NET). TP=1 calibration: $\eta_c=0.67$, $T_0=8.1$\,ms, $\eta_m=0.75$.}
   \label{tab:model}
-  \begin{tabular}{lrr}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrr}
     \toprule
-    Parameter & H100 & RTX 4090 \\
+    Path                      & NVL-C & NVL-N & SHM  & NET \\
     \midrule
-    $\eta_c$ (prefill, TP=1)        & 0.67 & \tbd \\
-    $T_0$ (prefill, TP=1, ms)       & 8.1  & \tbd \\
-    $\eta_m$ (decode, TP=1)         & 0.75 & \tbd \\
-    $\alpha_2$ ($\mu$s)            & 20.2 & \tbd \\
-    $\beta_2$ (GB/s)               & 242  & \tbd \\
-    MAPE, decode TP=2 (\%)         & 2.6 (5.6)  & \tbd \\
-    MAPE, prefill TP=2 (\%)        & 12.0 (28.8) & \tbd \\
+    $\alpha$, eager ($\mu$s)  & 20.2 & 20.2 & 21.1 & 24.1 \\
+    $\beta$, eager (GB/s)     & 242  & 242  & 155  & 35 \\
+    Decode, eager (\%)        & 2.6  & 5.1  & 24.1 & 45.3 \\
+    Prefill, eager (\%)       & 12.0 & 7.2  & 14.7 & 10.8 \\
+    Decode, matched (\%)      & \tbd & \tbd & \tbd & \tbd \\
     \bottomrule
   \end{tabular}
 \end{table}
 Table~\ref{tab:model} lists the fitted parameters.
 On one H100, decode reaches 75\% of the peak memory bandwidth and large prefills reach
-67\% of the peak BF16 throughput, both typical of well-tuned kernels.
-With these values and the microbenchmark's $\alpha_2$ and $\beta_2$, the model predicts the
-TP=2 decode step with 2.6\% mean and 5.6\% maximum error (Fig.~\ref{fig:model}).
-Prefill predictions have 12.0\% mean error.
-The worst points are $B=1$ and $B=4$ (18\% and 29\%), whose measurements are the noisiest
-and where the fixed cost $T_0$, assumed to be the same on one and two GPUs, dominates.
+67\% of the peak BF16 throughput.
+With the eager all-reduce fit, the model predicts TP=2 decode over NVLink with 2.6\% mean
+error (custom kernel) and 5.1\% (NCCL), and prefill on all paths within 7--15\%.
+The worst prefill points are $B=1$ and $B=4$, whose measurements are the noisiest and where
+the fixed cost $T_0$, assumed to be the same on one and two GPUs, dominates.
 
-The good decode accuracy needs one caveat.
-The model charges each all-reduce $\alpha_2=20.2\,\mu$s, the cost of an NCCL call issued
-from Python in the microbenchmark, whereas the all-reduce kernel inside \vllm's CUDA graph
-takes only 7.5\,$\mu$s.
-The difference happens to match the overhead outside the kernels in
-Fig.~\ref{fig:breakdown}, so $\alpha_2$ should be read as the \emph{effective} cost of one
-all-reduce in a TP step, including synchronization, not as the kernel time.
-For the same reason, the model cannot tell the custom kernel from NCCL in the ablation.
-Whether this effective cost transfers to other platforms is what the RTX~4090 experiments
-test.
-\todo{RTX~4090 MAPE and where the model fails there.}
+On the slow paths the same model fails for decode, by 24\% over host memory and 45\% over
+the network, and Fig.~\ref{fig:model} shows why: it predicts nearly the same decode time
+on every path, because the eager microbenchmark reports nearly the same small-message cost
+on every path.
+The NVLink agreement is partly a coincidence: the eager $\alpha$ of 20\,$\mu$s is larger
+than the 7.5\,$\mu$s all-reduce kernel inside \vllm's CUDA graph, and the difference happens
+to match the other overhead of a TP step (\S\ref{sec:breakdown}).
+For the same reason the eager model cannot tell the custom kernel from NCCL.
+\todo{Matched model: decode MAPE per path with the graph-mode fit; does it fix host memory
+and network? If not, report the one-point in-situ calibration: $\alpha$ fitted on $B=1$
+predicts the other batches with 2.3\% (host memory) and 18.5\% (network) error.}
 
 \subsection{Discussion}
-Three practical rules follow from the H100 results.
+Four practical rules follow from these results.
 First, do not expect TP to halve decode latency even on NVLink: small decode messages make
-every all-reduce cost a fixed amount, about 20\,$\mu$s in effect on H100, and a model with
-$L$ layers pays it $2L$ times per step.
-Second, prefer TP over replicas when decode dominates, even for throughput, as long as
-step time is nearly flat in the batch size; the model suggests that replicas would win only
-when the batch is large enough for decode to become compute bound.
-Third, keep CUDA graphs on and give each worker enough CPU cores; on a launch-bound node TP
+every all-reduce cost a fixed amount, about 17--22\,$\mu$s in effect over NVLink, and a model
+with $L$ layers pays it $2L$ times per step.
+Second, check the path before using TP: on the same GPUs, a path whose per-all-reduce cost
+is 40--65\,$\mu$s turns TP=2 from a 1.4$\times$ gain into no gain or a loss, and on such
+machines independent replicas give more throughput.
+Third, over a fast path prefer TP over replicas when decode dominates, even for throughput,
+as long as step time is nearly flat in the batch size.
+Fourth, keep CUDA graphs on and give each worker enough CPU cores; on a launch-bound node TP
 makes performance worse.
-The model turns these rules into numbers: from one single-GPU sweep and an all-reduce
-microbenchmark that runs in seconds, it estimates the TP step time without a full TP sweep.
-\todo{Add the PCIe rule once the RTX~4090 results are in.}
+For modeling, measure all-reduce the way the engine issues it: a loop of eager calls
+measures the host, not the interconnect.
