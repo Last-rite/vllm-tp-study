@@ -1,0 +1,141 @@
+== step N20  experiment allreduce-p2-graph  git 492d8d6
+== job 508643 on hgpn01 at Sun Nov 29 22:43:30 CST 2026  args: allreduce 2 --mode graph
+== platform h100_shm  NCCL env: NCCL_IB_DISABLE=1 NCCL_P2P_DISABLE=1 NCCL_DEBUG=INFO 
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+1, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+python /home/b14902075/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+peer access: {'0->1': True, '1->0': True}
+hgpn01:3372841:3372841 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+hgpn01:3372841:3372841 [0] NCCL INFO Stack size limit (unlimited) is unsafe; will use 8192KB for newly launched threads
+hgpn01:3372841:3372841 [0] NCCL INFO Bootstrap: Using ib0:10.210.11.1<0>
+hgpn01:3372841:3372841 [0] NCCL INFO cudaDriverVersion 12040
+hgpn01:3372841:3372841 [0] NCCL INFO NCCL version 2.29.7+cuda12.9
+hgpn01:3372841:3372841 [0] NCCL INFO NCCL git version stable b81d6a5a3
+hgpn01:3372841:3372841 [0] NCCL INFO Comm config Blocking set to 1
+hgpn01:3372841:3372841 [0] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+hgpn01:3372841:3372841 [0] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+hgpn01:3372841:3372841 [0] NCCL INFO Skipping symmetric kernel 40 which requires driver 12070
+hgpn01:3372841:3372841 [0] NCCL INFO Skipping symmetric kernel 44 which requires driver 12070
+hgpn01:3372841:3372841 [0] NCCL INFO Skipping symmetric kernel 47 which requires driver 12070
+hgpn01:3372841:3372841 [0] NCCL INFO Skipping symmetric kernel 49 which requires driver 12070
+hgpn01:3372841:3372841 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+hgpn01:3372841:3372841 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+hgpn01:3372841:3372841 [0] NCCL INFO transport/net_ib/init.cc:396 -> 3
+hgpn01:3372841:3372841 [0] NCCL INFO Failed to initialize NET plugin IB
+hgpn01:3372841:3372841 [0] NCCL INFO NET/Socket : Using [0]ib0:10.210.11.1<0> [1]ib1:10.210.11.2<0> [2]ib2:10.220.11.1<0> [3]ib3:10.210.11.3<0> [4]ib4:10.210.11.4<0> [5]ib5:10.210.11.5<0> [6]ib6:10.210.11.6<0> [7]ib7:10.220.11.2<0> [8]ib8:10.210.11.7<0> [9]ib9:10.210.11.8<0>
+hgpn01:3372841:3372841 [0] NCCL INFO Initialized NET plugin Socket
+hgpn01:3372841:3372841 [0] NCCL INFO Assigned NET plugin Socket to comm
+hgpn01:3372841:3372841 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+hgpn01:3372841:3372841 [0] NCCL INFO Failed to initialize any GIN plugin
+hgpn01:3372841:3372841 [0] NCCL INFO Using network Socket
+hgpn01:3372841:3372841 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x557492e29c50 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 10000 commId 0xffc8de948570d23c - Init START
+hgpn01:3372841:3372841 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+hgpn01:3372841:3372841 [0] NCCL INFO Bootstrap timings total 0.002020 (create 0.000022, send 0.000072, recv 0.001385, ring 0.000278, delay 0.000001)
+hgpn01:3372841:3372841 [0] NCCL INFO MNNVL busId 0x10000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+hgpn01:3372841:3372841 [0] NCCL INFO NCCL_P2P_DISABLE set by environment to 1
+hgpn01:3372841:3372841 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 8-11. (GPU affinity = 0-55 ; CPU affinity = 8-11).
+hgpn01:3372841:3372841 [0] NCCL INFO NVLS multicast support is available on dev 0 (NVLS_NCHANNELS 16)
+hgpn01:3372841:3372841 [0] NCCL INFO comm 0x557492e29c50 rank 0 nRanks 2 nNodes 1 localRanks 2 localRank 0 MNNVL 0
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 00/04 : 0 1
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 01/04 : 0 1
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 02/04 : 0 1
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 03/04 : 0 1
+hgpn01:3372841:3372841 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] -1/-1/-1->0->1 [2] 1/-1/-1->0->-1 [3] -1/-1/-1->0->1
+hgpn01:3372841:3372841 [0] NCCL INFO P2P Chunksize set to 131072
+hgpn01:3372841:3372841 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+hgpn01:3372841:3372841 [0] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+hgpn01:3372841:3372876 [0] NCCL INFO [Proxy Service] Device 0 CPU core 10
+hgpn01:3372841:3372878 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 11
+hgpn01:3372841:3372841 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+hgpn01:3372841:3372841 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+hgpn01:3372841:3372841 [0] NCCL INFO 4 coll channels, 4 collnet channels, 16 nvls channels, 4 p2p channels, 2 p2p channels per peer
+hgpn01:3372841:3372841 [0] NCCL INFO Symmetric VA size=80GB
+hgpn01:33hgpn01:3372842:3372842 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+hgpn01:3372842:3372842 [1] NCCL INFO cudaDriverVersion 12040
+hgpn01:3372842:3372842 [1] NCCL INFO Stack size limit (unlimited) is unsafe; will use 8192KB for newly launched threads
+hgpn01:3372842:3372842 [1] NCCL INFO Bootstrap: Using ib0:10.210.11.1<0>
+hgpn01:3372842:3372842 [1] NCCL INFO NCCL version 2.29.7+cuda12.9
+hgpn01:3372842:3372842 [1] NCCL INFO NCCL git version stable b81d6a5a3
+hgpn01:3372842:3372842 [1] NCCL INFO Comm config Blocking set to 1
+hgpn01:3372842:3372842 [1] NCCL INFO Skipping symmetric kernel 35 which requires driver 12070
+hgpn01:3372842:3372842 [1] NCCL INFO Skipping symmetric kernel 38 which requires driver 12070
+hgpn01:3372842:3372842 [1] NCCL INFO Skipping symmetric kernel 40 which requires driver 12070
+hgpn01:3372842:3372842 [1] NCCL INFO Skipping symmetric kernel 44 which requires driver 12070
+hgpn01:3372842:3372842 [1] NCCL INFO Skipping symmetric kernel 47 which requires driver 12070
+hgpn01:3372842:3372842 [1] NCCL INFO Skipping symmetric kernel 49 which requires driver 12070
+hgpn01:3372842:3372842 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+hgpn01:3372842:3372842 [1] NCCL INFO NCCL_IB_DISABLE set by environment to 1.
+hgpn01:3372842:3372842 [1] NCCL INFO transport/net_ib/init.cc:396 -> 3
+hgpn01:3372842:3372842 [1] NCCL INFO Failed to initialize NET plugin IB
+hgpn01:3372842:3372842 [1] NCCL INFO NET/Socket : Using [0]ib0:10.210.11.1<0> [1]ib1:10.210.11.2<0> [2]ib2:10.220.11.1<0> [3]ib3:10.210.11.3<0> [4]ib4:10.210.11.4<0> [5]ib5:10.210.11.5<0> [6]ib6:10.210.11.6<0> [7]ib7:10.220.11.2<0> [8]ib8:10.210.11.7<0> [9]ib9:10.210.11.8<0>
+hgpn01:3372842:3372842 [1] NCCL INFO Initialized NET plugin Socket
+hgpn01:3372842:3372842 [1] NCCL INFO Assigned NET plugin Socket to comm
+hgpn01:3372842:3372842 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+hgpn01:3372842:3372842 [1] NCCL INFO Failed to initialize any GIN plugin
+hgpn01:3372842:3372842 [1] NCCL INFO Using network Socket
+hgpn01:3372842:3372842 [1] NCCL INFO [Rank 1] ncclCommInitRankConfig comm 0x5603b513ba40 rank 1 nranks 2 cudaDev 1 nvmlDev 1 busId 41000 commId 0xffc8de948570d23c - Init START
+hgpn01:3372842:3372842 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+hgpn01:3372842:3372842 [1] NCCL INFO Bootstrap timings total 0.000691 (create 0.000021, send 0.000063, recv 0.000098, ring 0.000016, delay 0.000001)
+hgpn01:3372842:3372842 [1] NCCL INFO MNNVL busId 0x41000 fabric UUID 0.0 cliqueId 0x0 state 3 healthMask 0x0
+hgpn01:3372842:3372842 [1] NCCL INFO NCCL_P2P_DISABLE set by environment to 1
+hgpn01:3372842:3372842 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is 8-11. (GPU affinity = 0-55 ; CPU affinity = 8-11).
+hgpn01:3372842:3372842 [1] NCCL INFO NVLS multicast support is available on dev 1 (NVLS_NCHANNELS 16)
+hgpn01:3372842:3372842 [1] NCCL INFO comm 0x5603b513ba40 rank 1 nRanks 2 nNodes 1 localRanks 2 localRank 1 MNNVL 0
+hgpn01:3372842:3372842 [1] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] 0/-1/-1->1->-1 [2] -1/-1/-1->1->0 [3] 0/-1/-1->1->-1
+hgpn01:3372842:3372842 [1] NCCL INFO P2P Chunksize set to 131072
+hgpn01:3372842:3372842 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+hgpn01:3372842:3372842 [1] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+hgpn01:3372842:3372875 [0] NCCL INFO [Proxy Service] Device 1 CPU core 10
+hgpn01:3372842:3372877 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 11
+hgpn01:3372842:3372842 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+hgpn01:3372842:3372842 [1] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+hgpn01:3372842:3372842 [1] NCCL INFO 4 coll channels, 4 collnet channels, 16 nvls channels, 4 p2p channels, 2 p2p channels per peer
+hgpn01:3372842:3372842 [1] NCCL INFO Symmetric VA size=80GB
+hgpn01:3372842:3372842 [1] NCCL INFO ncclCommInitRankConfig comm 0x5603b513ba40 rank 1 nranks 2 cudaDev 1 nvmlDev 1 busId 41000 commId 0xffc8de948570d23c - Init COMPLETE
+hgpn01:3372842:3372842 [1] NCCL INFO Init timings - ncclCommInitRan/home/b14902075/vtp-store/venv/lib/python3.11/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+        1024 B       25.60 us  busbw     0.04 GB/s
+        2048 B       26.76 us  busbw     0.08 GB/s
+        4096 B       26.40 us  busbw     0.16 GB/s
+        8192 B       26.61 us  busbw     0.31 GB/s
+       16384 B       27.43 us  busbw     0.60 GB/s
+       32768 B       28.06 us  busbw     1.17 GB/s
+       65536 B       28.58 us  busbw     2.29 GB/s
+      131072 B       28.89 us  busbw     4.54 GB/s
+      262144 B       29.30 us  busbw     8.95 GB/s
+      524288 B       31.07 us  busbw    16.88 GB/s
+     1048576 B       35.28 us  busbw    29.72 GB/s
+     2097152 B       43.17 us  busbw    48.58 GB/s
+     4194304 B       57.60 us  busbw    72.82 GB/s
+     8388608 B       83.55 us  busbw   100.41 GB/s
+    16777216 B      129.42 us  busbw   129.64 GB/s
+    33554432 B      226.66 us  busbw   148.04 GB/s
+    67108864 B      413.63 us  busbw   162.25 GB/s
+   134217728 B      797.76 us  busbw   168.24 GB/s
+   268435456 B     1416.72 us  busbw   189.48 GB/s
+kConfig: rank 1 nranks 2 total 0.57 (kernels 0.20, alloc 0.10, bootstrap 0.00, allgathers 0.01, topo 0.15, graphs 0.00, connections 0.12, rest 0.00)
+hgpn01:3372842:3372842 [1] NCCL INFO Symmetric VA size=80GB
+hgpn01:3372842:3372842 [1] NCCL INFO NVLS comm 0x5603b513ba40 headRank 1 nHeads 2 nvlsRanks 2 buffSize 1048576 nvlsPerRankSize 33554432 nvlsTotalSize 67108864
+hgpn01:3372842:3372842 [1] NCCL INFO Channel 00 : 1[1] -> 0[0] via SHM/direct/direct
+hgpn01:3372842:3372842 [1] NCCL INFO Channel 01 : 1[1] -> 0[0] via SHM/direct/direct
+hgpn01:3372842:3372842 [1] NCCL INFO Channel 02 : 1[1] -> 0[0] via SHM/direct/direct
+hgpn01:3372842:3372842 [1] NCCL INFO Channel 03 : 1[1] -> 0[0] via SHM/direct/direct
+hgpn01:3372842:3372842 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+hgpn01:3372842:3372842 [1] NCCL INFO comm 0x5603b513ba40 rank 1 nranks 2 cudaDev 1 busId 41000 - Destroy COMPLETE
+72841:3372841 [0] NCCL INFO CC Off, workFifoBytes 1048576
+hgpn01:3372841:3372841 [0] NCCL INFO ncclCommInitRankConfig comm 0x557492e29c50 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 10000 commId 0xffc8de948570d23c - Init COMPLETE
+hgpn01:3372841:3372841 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.57 (kernels 0.20, alloc 0.10, bootstrap 0.00, allgathers 0.00, topo 0.15, graphs 0.00, connections 0.12, rest 0.00)
+hgpn01:3372841:3372841 [0] NCCL INFO Symmetric VA size=80GB
+hgpn01:3372841:3372841 [0] NCCL INFO NVLS comm 0x557492e29c50 headRank 0 nHeads 2 nvlsRanks 2 buffSize 1048576 nvlsPerRankSize 33554432 nvlsTotalSize 67108864
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 00 : 0[0] -> 1[1] via SHM/direct/direct
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 01 : 0[0] -> 1[1] via SHM/direct/direct
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 02 : 0[0] -> 1[1] via SHM/direct/direct
+hgpn01:3372841:3372841 [0] NCCL INFO Channel 03 : 0[0] -> 1[1] via SHM/direct/direct
+hgpn01:3372841:3372841 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+hgpn01:3372841:3372841 [0] NCCL INFO comm 0x557492e29c50 rank 0 nranks 2 cudaDev 0 busId 10000 - Destroy COMPLETE
+hgpn01:3372842:3372842 [1] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+hgpn01:3372841:3372841 [0] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+done -> results/raw/allreduce_h100_shm_p2_graph_20261129-224332.csv  (3.5s)
+== exit code 0 at Sun Nov 29 22:43:36 CST 2026
