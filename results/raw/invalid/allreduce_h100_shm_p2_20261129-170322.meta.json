@@ -1,0 +1,28 @@
+{
+  "platform": "h100_shm",
+  "p": 2,
+  "peer_access": {
+    "0->1": true,
+    "1->0": true
+  },
+  "gpu_names": [
+    "NVIDIA H100 80GB HBM3",
+    "NVIDIA H100 80GB HBM3"
+  ],
+  "torch": "2.13.0+cu129",
+  "nccl": "2.29.7",
+  "host": "hgpn03",
+  "wall_s": 3.737294912338257,
+  "nccl_env": {
+    "NCCL_P2P_DISABLE": "1",
+    "NCCL_DEBUG": "INFO"
+  },
+  "step": "N15",
+  "slurm_job_id": "508159",
+  "git_commit": "105d01a",
+  "log": "results/logs/nano5_N15_allreduce-p2_20261129-170319_508159.log",
+  "env": {
+    "NCCL_P2P_DISABLE": "1",
+    "NCCL_DEBUG": "INFO"
+  }
+}
