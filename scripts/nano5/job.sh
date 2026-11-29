@@ -18,6 +18,9 @@ MODEL="${MODEL:-$HF_HOME/models/Qwen3-8B}"
 #   nano5_<step>_<what>_<YYYYmmdd-HHMMSS>_<jobid>.log
 #   e.g. nano5_N5_bench-tp2-main_20261126-181226_502579.log
 export VTP_STEP="${VTP_STEP:-adhoc}"
+# PLATFORM labels the interconnect variant (h100 = default NVLink path; h100_shm /
+# h100_net = NCCL forced through host memory / network transport via NCCL_* env vars)
+PLATFORM="${PLATFORM:-h100}"
 case "$1" in
   bench|profile) WHAT="$1-tp${2:-?}-${3:-?}" ;;
   allreduce)     WHAT="allreduce-p${2:-?}" ;;
@@ -30,6 +33,7 @@ mkdir -p results/logs
 exec > >(tee -a "$LOG") 2>&1
 echo "== step ${VTP_STEP}  experiment ${WHAT}  git ${VTP_GIT}"
 echo "== job ${SLURM_JOB_ID:-?} on $(hostname) at $(date)  args: $*"
+echo "== platform ${PLATFORM}  NCCL env: $(env | grep '^NCCL_' | tr '\n' ' ')"
 nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utilization.gpu --format=csv
 
 # Always use the venv interpreter explicitly: never depend on what PATH resolves to
@@ -53,13 +57,13 @@ case "$1" in
     command -v nsys && nsys --version || ls -d "${CUDA_HOME:-/nonexistent}"/nsight-systems*/ 2>/dev/null || echo "nsys not found"
     ;;
   allreduce)
-    timeout $LIMIT "$PY" harness/allreduce_bench.py --ngpus "$2" --platform h100
+    timeout $LIMIT "$PY" harness/allreduce_bench.py --ngpus "$2" --platform "$PLATFORM"
     rc=$?
     ;;
   bench)
     tp=$2; tag=$3; shift 3
     timeout $LIMIT "$PY" harness/bench_tp.py --config configs/sweep_main.json \
-        --model "$MODEL" --tp "$tp" --platform h100 --tag "$tag" "$@"
+        --model "$MODEL" --tp "$tp" --platform "$PLATFORM" --tag "$tag" "$@"
     rc=$?
     ;;
   profile)
@@ -75,7 +79,7 @@ case "$1" in
         --trace-fork-before-exec=true --cuda-graph-trace=node --force-overwrite=true \
         --wait=primary \
         "$PY" harness/bench_tp.py --config configs/sweep_profile.json \
-        --model "$MODEL" --tp "$tp" --platform h100 --tag "$tag" "$@"
+        --model "$MODEL" --tp "$tp" --platform "$PLATFORM" --tag "$tag" "$@"
     rc=$?
     # export the kernel summary inside the job (no processing on the login node)
     timeout 50 "$NSYS" stats --report cuda_gpu_kern_sum --format csv --force-export=true \

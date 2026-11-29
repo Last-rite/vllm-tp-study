@@ -1,0 +1,12 @@
+\begin{tabular}{llrrr}
+\toprule
+$p$ & Configuration & $B$=1 & $B$=8 & $B$=64 \\
+\midrule
+1 & default & 6.51 & 6.69 & 8.05 \\
+1 & no CUDA graphs & 14.05 (2.16$\times$) & 14.03 (2.10$\times$) & 14.82 (1.84$\times$) \\
+\addlinespace
+2 & default & 4.46 & 4.66 & 5.41 \\
+2 & NCCL all-reduce & 4.86 (1.09$\times$) & 5.00 (1.07$\times$) & 5.84 (1.08$\times$) \\
+2 & no CUDA graphs & 16.85 (3.78$\times$) & 16.59 (3.56$\times$) & -- \\
+\bottomrule
+\end{tabular}

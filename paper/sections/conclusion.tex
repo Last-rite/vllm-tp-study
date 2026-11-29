@@ -3,9 +3,18 @@
 
 We measured tensor-parallel inference in \vllm on NVLink-connected H100 and PCIe-connected
 RTX~4090 GPUs, and explained the results with a communication-aware analytical model.
-\todo{Three findings with numbers: (1) TP=2 efficiency on NVLink vs.\ PCIe;
-(2) communication share and the effect of custom all-reduce / CUDA graphs;
-(3) model MAPE.}
+On NVLink-connected H100 GPUs, three findings stand out.
+(1) TP=2 speeds up decode by only 1.38--1.49$\times$ at every batch size, and it slows down
+small prefills, because decode all-reduces are latency bound: 72 of them add 1.2--1.5\,ms to
+every step, of which the all-reduce kernels themselves account for 35--45\%.
+(2) TP=2 nevertheless gives 1.33--1.41$\times$ the decode throughput of two independent
+replicas at the same total batch, so it pays off for throughput as well as latency; but only
+with CUDA graphs, without which TP=2 is slower than one GPU on our CPU-constrained nodes.
+\vllm's custom all-reduce saves a further 7--9\% over NCCL.
+(3) A model calibrated on one GPU and an all-reduce microbenchmark predicts the TP=2 decode
+step with 2.6\% mean error, provided its latency term is read as the effective cost of an
+all-reduce in a step rather than the kernel time.
+\todo{One sentence per finding on the RTX~4090 (PCIe) results.}
 
 \paragraph{Limitations.}
 The H100 cluster allows at most two GPUs per job, so we could not test NVLink scaling
@@ -15,6 +24,11 @@ The RTX~4090 server is shared, so other users may add noise, although we used on
 GPUs and recorded GPU usage before each run.
 We used one engine version and offline batches; online serving with request arrivals,
 and multi-node setups, are not covered.
+To make communication measurable we disabled \vllm's FlashInfer all-reduce and its fusion
+with RMSNorm, so our absolute TP=2 times may be slightly worse than the engine's default.
+The cluster's Nsight Systems version is older than our CUDA runtime and lost many kernel
+names in the TP=2 trace, so we report only the all-reduce kernels from the profile, and the
+eager-mode TP=2 run ended after batch 8.
 
 \paragraph{Future work.}
 Natural extensions are pipeline and expert parallelism for larger or mixture-of-experts

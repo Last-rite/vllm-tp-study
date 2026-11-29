@@ -25,6 +25,17 @@ case "${1:-list}" in
   # ---- phase 4: profiling ----------------------------------------------------
   N11) $S 2 6 profile 2 profile ;;                      #                              ~12
   N12) $S 1 6 profile 1 profile ;;                      #                              ~6
-  list) grep -E '^\s+N[0-9]+\)' "$0" ;;
+  # ---- phase 5: follow-ups (added 11/26) ---------------------------------
+  N9b) $S 2 6 bench 2 eager --enforce-eager --batches 16,32,64 ;;   # finish N9   ~12
+  N13) $S 1 6 bench 1 phase --request-metrics ;;        # engine-side prefill/decode split ~6
+  N14) $S 2 6 bench 2 phase --request-metrics ;;        #                              ~12
+  # ---- phase 6: interconnect variants on the same H100 pair (added 11/29) ----
+  # NCCL transport forced off NVLink; vLLM custom all-reduce disabled (it needs P2P).
+  # NCCL_DEBUG=INFO makes the log show the transport actually used ("via SHM", "via NET").
+  N15) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 ;;                          # ~6
+  N16) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 ;;       # ~6
+  N17) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_DEBUG=INFO $S 2 6 bench 2 main --disable-custom-all-reduce ;;                     # ~12
+  N18) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 6 bench 2 main --disable-custom-all-reduce ;;  # ~12
+  list) grep -E '^\s+N[0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac

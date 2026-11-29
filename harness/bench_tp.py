@@ -75,6 +75,9 @@ def parse_args():
     p.add_argument("--time-budget", type=float, default=None,
                    help="soft limit in seconds from process start (default: config)")
     p.add_argument("--outdir", default="results/raw")
+    p.add_argument("--request-metrics", action="store_true",
+                   help="enable vLLM per-request stats and record the engine's own "
+                        "queue / time-to-first-token / decode split (eng_* columns)")
     return p.parse_args()
 
 
@@ -177,6 +180,9 @@ def main():
         seed=seed,
         trust_remote_code=False,
         compilation_config={"pass_config": {"fuse_allreduce_rms": False}},
+        # --request-metrics: let the engine record per-request timestamps
+        # (scheduled / first token / last token) to cross-check our wall-clock split.
+        disable_log_stats=not args.request_metrics,
     )
     init_s = time.perf_counter() - t0
     log(f"engine ready in {init_s:.1f}s")
@@ -209,6 +215,7 @@ def main():
         "allreduce_use_flashinfer": os.environ.get("VLLM_ALLREDUCE_USE_FLASHINFER"),
         "allreduce_use_symm_mem": os.environ.get("VLLM_ALLREDUCE_USE_SYMM_MEM"),
         "fuse_allreduce_rms": False,
+        "nccl_env": {k: v for k, v in os.environ.items() if k.startswith("NCCL_")},
         "hf_config": {k: hf.get(k) for k in (
             "hidden_size", "num_hidden_layers", "num_attention_heads",
             "num_key_value_heads", "head_dim", "intermediate_size",
@@ -225,11 +232,23 @@ def main():
     fields = ["timestamp", "platform", "gpu_name", "tp", "model", "tag",
               "enforce_eager", "disable_custom_all_reduce", "batch",
               "input_len", "output_len", "rep", "t_prefill_s", "t_e2e_s",
-              "tpot_s", "e2e_out_tok_s", "decode_tok_s", "elapsed_job_s"]
+              "tpot_s", "e2e_out_tok_s", "decode_tok_s", "elapsed_job_s",
+              # phase split (wall clock, seconds):
+              #   t_warmup_s : per-batch warm-up run before the reps (not measured data)
+              #   t_decode_s : t_e2e_s - t_prefill_s = time of the O-1 decode steps
+              "t_warmup_s", "t_decode_s",
+              # engine-internal timestamps (only with --request-metrics), medians over
+              # the requests of the e2e run:
+              #   eng_queue_s : arrival -> first scheduled
+              #   eng_ttft_s  : arrival -> first token   (prefill as the engine sees it)
+              #   eng_decode_s: first token -> last token (decode as the engine sees it)
+              "eng_queue_s", "eng_ttft_s", "eng_decode_s"]
     fcsv = open(csv_path, "w", newline="")
     writer = csv.DictWriter(fcsv, fieldnames=fields)
     writer.writeheader()
     fcsv.flush()
+
+    last_outs = []
 
     def run(prompts, out_len):
         sp = SamplingParams(max_tokens=out_len, min_tokens=out_len,
@@ -242,11 +261,42 @@ def main():
         got = sum(len(o.outputs[0].token_ids) for o in outs)
         if got != out_len * len(prompts):
             log(f"WARNING: expected {out_len * len(prompts)} tokens, got {got}")
+        last_outs[:] = outs
         return dt_s
 
+    def engine_split(outs):
+        """Median (queue, ttft, decode) from vLLM's per-request stats, or blanks.
+        Field names differ across vLLM versions, so look them up defensively."""
+        def pick(m, *names):
+            for n in names:
+                v = getattr(m, n, None)
+                if isinstance(v, (int, float)) and v > 0:
+                    return float(v)
+            return None
+        q, f, d = [], [], []
+        for o in outs:
+            m = getattr(o, "metrics", None)
+            if m is None:
+                continue
+            arr = pick(m, "arrival_time", "arrival_ts")
+            sch = pick(m, "first_scheduled_time", "scheduled_ts", "queued_ts")
+            ft = pick(m, "first_token_time", "first_token_ts")
+            lt = pick(m, "last_token_time", "last_token_ts")
+            if arr and sch:
+                q.append(sch - arr)
+            if arr and ft:
+                f.append(ft - arr)
+            if ft and lt:
+                d.append(lt - ft)
+        med = lambda xs: f"{sorted(xs)[len(xs) // 2]:.6f}" if xs else ""
+        return med(q), med(f), med(d)
+
     # global warm-up (CUDA graphs, kernels, allocator)
-    run(make_prompts(min(batches), input_len, vocab, seed + 999), 8)
-    log("warm-up done")
+    warm_s = run(make_prompts(min(batches), input_len, vocab, seed + 999), 8)
+    log(f"warm-up done in {warm_s:.2f}s")
+    meta["warmup_s"] = warm_s
+    with open(meta_path, "w") as f:
+        json.dump(meta, f, indent=2)
 
     last_cost = 0.0
     stopped = False
@@ -255,7 +305,7 @@ def main():
         if kv_cap and need > 0.95 * kv_cap:
             log(f"SKIP batch {b}: needs {need} KV tokens > 95% of capacity {kv_cap}")
             continue
-        run(make_prompts(b, input_len, vocab, seed + 500 + b), 8)  # per-shape warm-up
+        t_warm = run(make_prompts(b, input_len, vocab, seed + 500 + b), 8)  # per-shape warm-up
         for r in range(reps):
             if elapsed() + 1.5 * last_cost > budget:
                 log(f"time budget reached ({elapsed():.0f}s); stopping sweep")
@@ -265,6 +315,7 @@ def main():
             prompts = make_prompts(b, input_len, vocab, seed + 1000 * r + b)
             tp_ = run(prompts, 1)
             te = run(prompts, output_len)
+            eq, ef, ed = engine_split(last_outs) if args.request_metrics else ("", "", "")
             tpot = (te - tp_) / (output_len - 1)
             row = {
                 "timestamp": dt.datetime.now().isoformat(timespec="seconds"),
@@ -278,13 +329,18 @@ def main():
                 "e2e_out_tok_s": f"{b * output_len / te:.2f}",
                 "decode_tok_s": f"{b / tpot:.2f}",
                 "elapsed_job_s": f"{elapsed():.1f}",
+                "t_warmup_s": f"{t_warm:.6f}", "t_decode_s": f"{te - tp_:.6f}",
+                "eng_queue_s": eq, "eng_ttft_s": ef, "eng_decode_s": ed,
             }
             writer.writerow(row)
             fcsv.flush()
             os.fsync(fcsv.fileno())
             last_cost = time.perf_counter() - t_m
             log(f"B={b:4d} rep={r} prefill={tp_ * 1e3:8.1f}ms "
-                f"tpot={tpot * 1e3:7.2f}ms e2e={b * output_len / te:9.1f} tok/s")
+                f"decode={(te - tp_) * 1e3:8.1f}ms tpot={tpot * 1e3:7.2f}ms "
+                f"e2e={b * output_len / te:9.1f} tok/s"
+                + (f" | engine ttft={float(ef) * 1e3:.1f}ms decode={float(ed) * 1e3:.1f}ms"
+                   if ef and ed else ""))
         if stopped:
             break
     fcsv.close()

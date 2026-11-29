@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Communication-aware analytical model for vLLM tensor parallelism.
 
-    T_step(B, p) = max(T_comp, T_mem) + T_comm
+    T_step(B, p) = max(T_comp, T_mem) + T_comm  (+ T0 for a prefill run)
 
     T_comp = 2 * (P_nonembed + P_lm_head) * N_tok / (p * F_peak * eta_c)
     T_mem  = (W_bytes + KV_bytes(B, ctx)) / (p * BW_hbm * eta_m)
@@ -9,7 +9,7 @@
     T_allreduce(n, p) = a_p + 2(p-1)/p * n / beta_p            (fitted from allreduce_bench)
 
 N_tok = B for a decode step and B * input_len for a prefill.
-eta_c is calibrated on TP=1 prefill, eta_m on TP=1 decode; TP>1 is predicted
+eta_c and T0 are calibrated on TP=1 prefill, eta_m on TP=1 decode; TP>1 is predicted
 (out of sample). Writes results/model_predictions.csv and results/model_params.json.
 
   python analysis/model.py                     # all platforms found in results/raw
@@ -110,6 +110,17 @@ def main():
     std = df.groupby(keys)[["t_prefill_s", "tpot_s"]].std().reset_index()
     agg = agg.merge(std, on=keys, suffixes=("", "_std"))
 
+    # Interconnect variants of the same GPU (e.g. h100_shm: NCCL over host memory) have
+    # no TP=1 runs of their own: TP=1 does not communicate. They declare "base" in
+    # configs/platforms.json and are calibrated on the base platform's TP=1 points.
+    for plat, spec in plat_spec.items():
+        if not isinstance(spec, dict) or "base" not in spec:
+            continue
+        if plat in set(agg["platform"]) and agg[(agg["platform"] == plat) & (agg["tp"] == 1)].empty:
+            b1 = agg[(agg["platform"] == spec["base"]) & (agg["tp"] == 1)].copy()
+            b1["platform"] = plat
+            agg = pd.concat([agg, b1], ignore_index=True)
+
     out, params = [], {"allreduce": ar_params, "platforms": {}}
     for plat, g in agg.groupby("platform"):
         spec = plat_spec.get(plat)
@@ -122,17 +133,21 @@ def main():
         if base.empty:
             print(f"skip {plat}: no TP=1 data to calibrate")
             continue
-        # eta_c from prefill at TP=1 (largest batches are most compute bound)
-        big = base[base["batch"] >= base["batch"].quantile(0.5)]
-        eta_c = np.median([work_terms(r, "prefill")[0] / (F * r["t_prefill_s"])
-                           for _, r in big.iterrows()])
+        # eta_c and the fixed per-call overhead T0 of a prefill run, jointly by least
+        # squares on all TP=1 prefill points:  t = T0 + flops / (F * eta_c).
+        # T0 covers engine work that does not scale with tokens (scheduling, launch,
+        # sampling); it dominates small-batch prefill.
+        fl = np.array([work_terms(r, "prefill")[0] / F for _, r in base.iterrows()])
+        X = np.vstack([np.ones_like(fl), fl]).T
+        (T0, inv_eta_c), *_ = np.linalg.lstsq(X, base["t_prefill_s"].to_numpy(float), rcond=None)
+        eta_c = 1.0 / inv_eta_c
         # eta_m from decode at TP=1, small batches (memory bound)
         small = base[base["batch"] <= 8]
         if small.empty:
             small = base
         eta_m = np.median([work_terms(r, "decode")[1] / (BW * r["tpot_s"])
                            for _, r in small.iterrows()])
-        params["platforms"][plat] = {"eta_c": eta_c, "eta_m": eta_m,
+        params["platforms"][plat] = {"eta_c": eta_c, "eta_m": eta_m, "T0_prefill_ms": T0 * 1e3,
                                      "peak_tflops": F / 1e12, "hbm_GBps": BW / 1e9}
         for _, r in g.iterrows():
             p = int(r["tp"])
@@ -145,12 +160,13 @@ def main():
                 tc = fl / (p * F * eta_c)
                 tm = mem / (p * BW * eta_m)
                 tcomm = 2 * L * t_allreduce(msg, p, ar)
-                pred = max(tc, tm) + tcomm
+                t0 = T0 if phase == "prefill" else 0.0
+                pred = max(tc, tm) + tcomm + t0
                 out.append({"platform": plat, "tp": p, "batch": int(r["batch"]),
                             "phase": phase, "measured_s": meas,
                             "measured_std_s": r[f"{'t_prefill_s' if phase == 'prefill' else 'tpot_s'}_std"],
                             "pred_s": pred, "pred_comp_s": tc, "pred_mem_s": tm,
-                            "pred_comm_s": tcomm,
+                            "pred_comm_s": tcomm, "pred_fixed_s": t0,
                             "bound": "compute" if tc >= tm else "memory",
                             "calibration": p == 1,
                             "ape": abs(pred - meas) / meas})
