@@ -102,6 +102,10 @@ that uses the graph-mode fit for decode, which \vllm replays as CUDA graphs, and
 eager-mode fit for prefill, whose batches exceed the graph capture sizes and run
 eagerly.
 All paths share the TP=1 calibration, since a single GPU does not communicate.
+The graph-mode fit captures the transport but not the engine's own overhead around each
+all-reduce (synchronization between ranks, replicated element-wise work).
+In a third variant we therefore add a constant $\delta$ per all-reduce to every TP$>$1
+decode step, fitted on a single measured point, and exclude that point from the error.
 We fit $\eta_c$ and $T_0$ jointly by least squares on all TP=1 prefill points, and
 $\eta_m$ from TP=1 decode at $B\le8$.
 All TP$>$1 points are then \emph{predictions}, and we report their mean absolute

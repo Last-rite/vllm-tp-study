@@ -1,0 +1,106 @@
+{
+  "allreduce": {
+    "h100:p2": {
+      "alpha_us": 20.228940729565583,
+      "beta_bus_GBps": 242.30733961429596
+    },
+    "h100_nccl:p2": {
+      "alpha_us": 20.228940729565583,
+      "beta_bus_GBps": 242.30733961429596
+    },
+    "h100_net:p2": {
+      "alpha_us": 24.059213273034043,
+      "beta_bus_GBps": 34.560983246586424
+    },
+    "h100_shm:p2": {
+      "alpha_us": 21.108415905193887,
+      "beta_bus_GBps": 155.32219026618318
+    }
+  },
+  "allreduce_graph": {
+    "h100:p2": {
+      "alpha_us": 12.810399286426396,
+      "beta_bus_GBps": 190.45361544958035
+    },
+    "h100_nccl:p2": {
+      "alpha_us": 12.810399286426396,
+      "beta_bus_GBps": 190.45361544958035
+    },
+    "h100_net:p2": {
+      "alpha_us": 42.527431274040865,
+      "beta_bus_GBps": 32.1296088419599
+    },
+    "h100_shm:p2": {
+      "alpha_us": 27.296558088985392,
+      "beta_bus_GBps": 151.91875901854027
+    }
+  },
+  "ar_mode": "matched",
+  "platforms": {
+    "h100": {
+      "eta_c": 0.6676261335588893,
+      "eta_m": 0.7534871486311242,
+      "T0_prefill_ms": 8.149753256995934,
+      "peak_tflops": 989.0,
+      "hbm_GBps": 3350.0
+    },
+    "h100_nccl": {
+      "eta_c": 0.6676261335588893,
+      "eta_m": 0.7534871486311242,
+      "T0_prefill_ms": 8.149753256995934,
+      "peak_tflops": 989.0,
+      "hbm_GBps": 3350.0
+    },
+    "h100_net": {
+      "eta_c": 0.6676261335588893,
+      "eta_m": 0.7534871486311242,
+      "T0_prefill_ms": 8.149753256995934,
+      "peak_tflops": 989.0,
+      "hbm_GBps": 3350.0
+    },
+    "h100_shm": {
+      "eta_c": 0.6676261335588893,
+      "eta_m": 0.7534871486311242,
+      "T0_prefill_ms": 8.149753256995934,
+      "peak_tflops": 989.0,
+      "hbm_GBps": 3350.0
+    }
+  },
+  "mape_percent": {
+    "h100 / decode / False": 8.9,
+    "h100 / decode / True": 1.3,
+    "h100 / prefill / False": 12.0,
+    "h100 / prefill / True": 4.0,
+    "h100_nccl / decode / False": 15.1,
+    "h100_nccl / decode / True": 1.3,
+    "h100_nccl / prefill / False": 7.2,
+    "h100_nccl / prefill / True": 4.0,
+    "h100_net / decode / False": 31.6,
+    "h100_net / decode / True": 1.3,
+    "h100_net / prefill / False": 10.8,
+    "h100_net / prefill / True": 4.0,
+    "h100_shm / decode / False": 17.3,
+    "h100_shm / decode / True": 1.3,
+    "h100_shm / prefill / False": 14.7,
+    "h100_shm / prefill / True": 4.0
+  }
+}
+
+MAPE (%) by platform / phase / calibration-set:
+ platform   phase    calibration
+h100       decode   False           8.9
+                    True            1.3
+           prefill  False          12.0
+                    True            4.0
+h100_nccl  decode   False          15.1
+                    True            1.3
+           prefill  False           7.2
+                    True            4.0
+h100_net   decode   False          31.6
+                    True            1.3
+           prefill  False          10.8
+                    True            4.0
+h100_shm   decode   False          17.3
+                    True            1.3
+           prefill  False          14.7
+                    True            4.0

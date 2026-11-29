@@ -14,10 +14,11 @@ two independent replicas deliver 1.4--2.4$\times$ more throughput.
 Over NVLink, by contrast, TP=2 beats two replicas by 1.33--1.41$\times$.
 (3) CUDA graphs are a precondition: without them TP=2 is slower than one GPU on our
 CPU-constrained nodes, and \vllm's custom all-reduce saves a further 7--9\% over NCCL.
-(4) A model calibrated on one GPU predicts TP=2 decode within 2.6\% over NVLink, but with
-an eager all-reduce microbenchmark it misses by 24--45\% on the slower paths, because host
+(4) A model calibrated on one GPU predicts TP=2 decode within 2.6\% over NVLink with an
+eager all-reduce microbenchmark, but misses by 24--45\% on the slower paths, because host
 overhead hides the differences between paths.
-\todo{Update (4) with the matched-model result.}
+Timing all-reduces inside a CUDA graph and fitting one in-situ overhead term brings the
+error to 2.5--7.1\% on three paths; the network path, at 25\%, remains open.
 
 \paragraph{Limitations.}
 The H100 cluster allows at most two GPUs per job, so we could not test scaling beyond

@@ -111,8 +111,14 @@ def main():
                          "both phases. matched: decode uses the CUDA-graph microbenchmark "
                          "(vLLM replays decode steps as CUDA graphs), prefill the eager one "
                          "(prefill batches exceed the graph capture sizes and run eagerly).")
+    ap.add_argument("--delta-from", default=None, metavar="PLATFORM",
+                    help="add a per-all-reduce engine overhead delta to TP>1 decode, fitted "
+                         "on ONE point: the B=1 decode of PLATFORM (e.g. h100_nccl). That "
+                         "point becomes calibration; all others stay predictions.")
     cli = ap.parse_args()
     suffix = "" if cli.ar_mode == "eager" else "_matched"
+    if cli.delta_from:
+        suffix += "_delta"
     plat_spec = json.load(open(os.path.join(ROOT, "configs", "platforms.json")))
     df = load_bench(tags=("main", "no_car"))
     # The NVLink run with vLLM's custom all-reduce disabled (tag no_car) uses NCCL over
@@ -204,6 +210,24 @@ def main():
                             "calibration": p == 1,
                             "ape": abs(pred - meas) / meas})
     res = pd.DataFrame(out)
+    if cli.delta_from:
+        # delta: time per all-reduce that the step pays outside the transport itself
+        # (synchronization skew between ranks, replicated element-wise work)
+        L = 36
+        sel = (res["platform"] == cli.delta_from) & (res["tp"] > 1) & \
+              (res["phase"] == "decode") & (res["batch"] == res["batch"].min())
+        if sel.sum() != 1:
+            raise SystemExit(f"--delta-from {cli.delta_from}: no unique B=1 TP>1 decode point")
+        r0 = res[sel].iloc[0]
+        L = int(r0.get("num_layers", 36)) if "num_layers" in res else 36
+        delta = (r0["measured_s"] - r0["pred_s"]) / (2 * L)
+        dec = (res["tp"] > 1) & (res["phase"] == "decode")
+        res.loc[dec, "pred_s"] = res.loc[dec, "pred_s"] + 2 * L * delta
+        res.loc[dec, "pred_comm_s"] = res.loc[dec, "pred_comm_s"] + 2 * L * delta
+        res.loc[sel, "calibration"] = True
+        res["ape"] = (res["pred_s"] - res["measured_s"]).abs() / res["measured_s"]
+        params["delta_us"] = delta * 1e6
+        params["delta_from"] = f"{cli.delta_from}, B={int(r0['batch'])}, decode"
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     res.to_csv(os.path.join(ROOT, "results", f"model_predictions{suffix}.csv"), index=False)
     summ = (res.groupby(["platform", "phase", "calibration"])["ape"].mean() * 100).round(1)

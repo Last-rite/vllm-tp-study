@@ -51,27 +51,26 @@ batch.
 \begin{figure}[t]
   \centering
   \maybefig{allreduce_bw}
-  \caption{All-reduce bus bandwidth versus message size on the three NCCL paths, timed
-    eagerly (dashed) and inside a CUDA graph (solid). The shaded band is the size of one
+  \caption{Time per NCCL all-reduce on the three NCCL paths, issued eagerly from Python
+    (dashed) or replayed inside a CUDA graph (solid). The shaded band is the size of one
     decode all-reduce for $B=1$ to $64$.}
-  \Description{Log-log plot of all-reduce bus bandwidth against message size for NVLink,
-    host memory and network paths. Eager timings of small messages coincide on all paths;
-    large messages reach about 300, 200 and 45 GB/s.}
+  \Description{Log-log plot of all-reduce time against message size from 1 KB to 4 MB.
+    The three eager curves overlap at about 20 microseconds; the graph curves separate:
+    about 12 microseconds over NVLink, 26 over host memory, and 32 to 370 with large
+    fluctuations over the network.}
   \label{fig:allreduce}
 \end{figure}
-Figure~\ref{fig:allreduce} shows the microbenchmark.
-For large messages the three paths differ as expected: bus bandwidth peaks at 302\,GB/s
-over NVLink, 199\,GB/s over host memory and 45\,GB/s over the network.
-For the small messages of a decode step (shaded band), however, the eager timings of all
-three paths coincide at about 20\,$\mu$s (20--25\,$\mu$s up to 512\,KB on NVLink and host
-memory).
-In eager mode every call pays Python and launch overhead on the host, and this floor hides
-the latency of the transport itself.
-\todo{Graph-mode results (N19--N21): per-path small-message latency and fitted
-$\alpha$, and how they compare with the in-situ cost per all-reduce in
-\S\ref{sec:paths}.}
-Fitting Eq.~\ref{eq:comm} to eager timings up to 16\,MB gives $\alpha=20.2$, $21.1$ and
-$24.1\,\mu$s and $\beta=242$, $155$ and $35$\,GB/s for NVLink, host memory and network.
+Figure~\ref{fig:allreduce} shows the microbenchmark for the message sizes that matter for
+decode.
+Timed eagerly, the three paths are indistinguishable: every all-reduce up to 512\,KB takes
+20--25\,$\mu$s on NVLink and host memory and 21--96\,$\mu$s over the network, because
+each call pays Python and launch overhead on the host, and this floor hides the transport.
+Inside a CUDA graph the host overhead disappears and the paths separate: a small
+all-reduce takes 12--13\,$\mu$s over NVLink and 26--29\,$\mu$s over host memory, while
+over the network it fluctuates between 32 and 370\,$\mu$s from one size to the next.
+For large messages the paths differ in bandwidth as expected: bus bandwidth peaks at
+302\,GB/s over NVLink, 199\,GB/s over host memory and 45\,GB/s over the network.
+Fitting Eq.~\ref{eq:comm} up to 16\,MB gives the parameters in Table~\ref{tab:model}.
 Prefill messages are larger ($2BIh$ bytes, 2\,MB to 128\,MB), so prefill is the only phase
 that uses the bandwidth.
 
@@ -221,51 +220,65 @@ On a CPU-constrained node, CUDA graphs are a precondition for TP to pay off at a
 \label{sec:modelval}
 \begin{figure}[t]
   \centering
-  \maybefig{model_vs_measured}
-  \caption{Predicted versus measured step time (decode TPOT and prefill time) with the
-    eager-mode all-reduce fit. Hollow markers: TP=1 calibration points; filled markers: TP=2
-    predictions on each path. The dotted line is $y=x$.}
-  \Description{Scatter plot of predicted against measured time on log axes; NVLink points lie
-    close to the diagonal, host-memory and network decode points lie below it.}
+  \maybefig{model_error}
+  \caption{Mean error of TP=2 decode predictions per communication path, with the
+    all-reduce cost taken from the eager microbenchmark, from the CUDA-graph
+    microbenchmark, or from the graph microbenchmark plus one in-situ point (the $B=1$
+    step of NVLink with NCCL), which is excluded from its error.}
+  \Description{Grouped bar chart. Eager: 3, 5, 24 and 45 percent for NVLink custom, NVLink
+    NCCL, host memory and network. Graph: 9, 15, 17 and 32 percent. Graph plus one point:
+    5, 2, 7 and 25 percent.}
   \label{fig:model}
 \end{figure}
 \begin{table}[t]
-  \caption{All-reduce fit and mean absolute percentage error (MAPE) of TP=2 predictions per
-    path: NVLink with the custom kernel (NVL-C) and with NCCL (NVL-N), host shared memory
-    (SHM) and network (NET). TP=1 calibration: $\eta_c=0.67$, $T_0=8.1$\,ms, $\eta_m=0.75$.}
+  \caption{All-reduce fit per path and mean absolute percentage error (MAPE) of TP=2
+    predictions: NVLink with the custom kernel (NVL-C) and with NCCL (NVL-N), host shared
+    memory (SHM) and network (NET). The custom kernel has no microbenchmark and uses the
+    NCCL fit. TP=1 calibration: $\eta_c=0.67$, $T_0=8.1$\,ms, $\eta_m=0.75$.}
   \label{tab:model}
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{lrrrr}
     \toprule
-    Path                      & NVL-C & NVL-N & SHM  & NET \\
+    Path                       & NVL-C & NVL-N & SHM  & NET \\
     \midrule
-    $\alpha$, eager ($\mu$s)  & 20.2 & 20.2 & 21.1 & 24.1 \\
-    $\beta$, eager (GB/s)     & 242  & 242  & 155  & 35 \\
-    Decode, eager (\%)        & 2.6  & 5.1  & 24.1 & 45.3 \\
-    Prefill, eager (\%)       & 12.0 & 7.2  & 14.7 & 10.8 \\
-    Decode, matched (\%)      & \tbd & \tbd & \tbd & \tbd \\
+    $\alpha$, eager ($\mu$s)   & 20.2 & 20.2 & 21.1 & 24.1 \\
+    $\alpha$, graph ($\mu$s)   & 12.8 & 12.8 & 27.3 & 42.5 \\
+    $\beta$, eager (GB/s)      & 242  & 242  & 155  & 35 \\
+    \addlinespace
+    Decode, eager (\%)         & 2.6  & 5.1  & 24.1 & 45.3 \\
+    Decode, graph (\%)         & 8.9  & 15.1 & 17.3 & 31.6 \\
+    Decode, graph+$\delta$ (\%) & 5.1 & 2.5  & 7.1  & 24.8 \\
+    Prefill, eager (\%)        & 12.0 & 7.2  & 14.7 & 10.8 \\
     \bottomrule
   \end{tabular}
 \end{table}
-Table~\ref{tab:model} lists the fitted parameters.
 On one H100, decode reaches 75\% of the peak memory bandwidth and large prefills reach
 67\% of the peak BF16 throughput.
-With the eager all-reduce fit, the model predicts TP=2 decode over NVLink with 2.6\% mean
-error (custom kernel) and 5.1\% (NCCL), and prefill on all paths within 7--15\%.
-The worst prefill points are $B=1$ and $B=4$, whose measurements are the noisiest and where
-the fixed cost $T_0$, assumed to be the same on one and two GPUs, dominates.
+Prefill, whose all-reduces run eagerly, is predicted with the eager fit within 7--15\% on
+every path; the worst points are $B=1$ and $B=4$, whose measurements are the noisiest and
+where the fixed cost $T_0$, assumed equal on one and two GPUs, dominates.
 
-On the slow paths the same model fails for decode, by 24\% over host memory and 45\% over
-the network, and Fig.~\ref{fig:model} shows why: it predicts nearly the same decode time
-on every path, because the eager microbenchmark reports nearly the same small-message cost
-on every path.
-The NVLink agreement is partly a coincidence: the eager $\alpha$ of 20\,$\mu$s is larger
-than the 7.5\,$\mu$s all-reduce kernel inside \vllm's CUDA graph, and the difference happens
-to match the other overhead of a TP step (\S\ref{sec:breakdown}).
-For the same reason the eager model cannot tell the custom kernel from NCCL.
-\todo{Matched model: decode MAPE per path with the graph-mode fit; does it fix host memory
-and network? If not, report the one-point in-situ calibration: $\alpha$ fitted on $B=1$
-predicts the other batches with 2.3\% (host memory) and 18.5\% (network) error.}
+Decode is harder (Table~\ref{tab:model}, Fig.~\ref{fig:model}).
+With the eager fit the model is accurate over NVLink (2.6\% and 5.1\%) but misses by 24\%
+over host memory and 45\% over the network, because it charges nearly the same
+$\alpha\approx20\,\mu$s on every path.
+The NVLink agreement is partly a coincidence: the eager $\alpha$ is larger than the real
+transport cost, and the difference happens to match the other overhead of a TP step
+(\S\ref{sec:breakdown}).
+With the graph fit, which issues all-reduces the way \vllm does, the model ranks the paths
+correctly and its error on the slow paths drops to 17\% and 32\%, but it now
+underestimates every path.
+The remainder is an overhead per all-reduce outside the transport: synchronization between
+the ranks and work that TP replicates.
+Fitting it as a constant $\delta$ on a single point, the $B=1$ decode step over NVLink with
+NCCL, gives $\delta=9.4\,\mu$s, and with it the model predicts the 23 other TP=2 decode
+points on four paths with a mean error of 2.5--7.1\% per path, except over the network
+(25\%).
+There the cost per all-reduce in \vllm grows from 65 to 179\,$\mu$s as messages grow from
+8 to 512\,KB, much faster than in the microbenchmark.
+We suspect contention for the 4 CPU cores: NCCL's network transport relies on a CPU proxy
+thread, which here competes with the engine and worker processes; we have not verified
+this.
 
 \subsection{Discussion}
 Four practical rules follow from these results.
@@ -279,5 +292,6 @@ Third, over a fast path prefer TP over replicas when decode dominates, even for 
 as long as step time is nearly flat in the batch size.
 Fourth, keep CUDA graphs on and give each worker enough CPU cores; on a launch-bound node TP
 makes performance worse.
-For modeling, measure all-reduce the way the engine issues it: a loop of eager calls
-measures the host, not the interconnect.
+For modeling, measure all-reduce the way the engine issues it, inside a CUDA graph: a loop
+of eager calls measures the host, not the interconnect.
+One TP measurement on any path then calibrates the remaining overhead.

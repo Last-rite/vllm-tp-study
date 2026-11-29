@@ -52,8 +52,10 @@ Over NVLink, TP still pays off for throughput, beating two independent replicas 
 1.33--1.41$\times$ at the same total batch, because a decode step costs almost the same for
 8 or 64 requests.
 Finally, the usual way to measure all-reduce cost, a loop of collective calls from Python,
-reports about 20\,$\mu$s on every path and so cannot tell them apart: inside \vllm's CUDA
-graphs the per-call cost ranges from 17 to 65\,$\mu$s.
+reports about 20\,$\mu$s on every path and so cannot tell them apart, although inside
+\vllm's CUDA graphs the per-call cost ranges from 17 to 65\,$\mu$s.
+Timing all-reduces inside a CUDA graph fixes the ranking, and with one extra in-situ point
+our model predicts decode on three of the four paths within about 7\%.
 
 % 貢獻列表（PPoPP 要求明確寫出 key contributions）
 This paper makes the following contributions:

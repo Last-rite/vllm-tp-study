@@ -17,11 +17,12 @@ The cause is latency, not bandwidth: a decode step issues 72 all-reduces of 8--5
 which cost about 17\,$\mu$s each over NVLink but 42 and 65\,$\mu$s over host memory and the
 network.
 A microbenchmark that issues all-reduces from Python sees about 20\,$\mu$s on every path,
-because host launch overhead hides these differences; vLLM replays decode steps as CUDA
-graphs, where they become visible.
-A model calibrated with that microbenchmark therefore predicts TP=2 decode within 2.6\%
-over NVLink but misses by 24\% and 45\% on the slower paths.
-\todo{Result of the model with CUDA-graph all-reduce timing (N19--N21).}
+because host launch overhead hides these differences, and a model calibrated with it
+misses TP=2 decode by 24\% and 45\% on the slower paths.
+Timing the all-reduces inside a CUDA graph, as vLLM issues them, separates the paths
+(12, 27 and 43\,$\mu$s); adding one in-situ overhead term fitted on a single point, the
+model predicts TP=2 decode within 2.5--7.1\% mean error over NVLink and host memory, and
+25\% over the network.
 CUDA graphs are essential: without them, TP=2 decode is 15--23\% slower than single-GPU
 decode, also without graphs, on our 4-core cluster nodes.
 All scripts and data are public; the whole study used about 50 GPU-minutes.

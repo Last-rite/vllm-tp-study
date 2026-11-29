@@ -52,32 +52,36 @@ def med(df, keys, col):
 
 
 def fig_allreduce(ar):
+    """Time per all-reduce for small and medium messages (the latency-bound range of
+    decode), timed eagerly (dashed) and inside a CUDA graph (solid), per path."""
     if ar.empty:
         return
     fig, ax = plt.subplots(figsize=(COL_W, 2.1))
     if "mode" not in ar:
         ar["mode"] = "eager"
     ar["mode"] = ar["mode"].fillna("eager")
+    ar = ar[ar["bytes"] <= (4 << 20)]
     for (plat, p, mode), g in ar.groupby(["platform", "p", "mode"]):
         if p < 2:
             continue
-        g = g.groupby("bytes", as_index=False)["busbw_GBps"].median()
+        g = g.groupby("bytes", as_index=False)["time_us"].median()
         st = STYLE.get(plat, {})
         lab = "NVLink" if plat == "h100" else st.get("label", plat)
-        ax.plot(g["bytes"], g["busbw_GBps"], marker=st.get("marker"), color=st.get("color"),
+        ax.plot(g["bytes"], g["time_us"], marker=st.get("marker"), color=st.get("color"),
                 ms=3, linestyle="-" if mode == "graph" else "--",
                 mfc=st.get("color") if mode == "graph" else "none",
                 label=f"{lab}, {mode}")
     # message sizes of one decode all-reduce in our runs: B x h x 2 bytes, B = 1..64
     h = 4096
-    ax.axvspan(1 * h * 2, 64 * h * 2, color="0.85", zorder=0, lw=0)
-    ax.text((1 * h * 2 * 64 * h * 2) ** 0.5, 0.06, "decode\n$B$=1..64", ha="center",
-            va="bottom", fontsize=7)
+    ax.axvspan(1 * h * 2, 64 * h * 2, color="0.88", zorder=0, lw=0)
+    ax.text((1 * h * 2 * 64 * h * 2) ** 0.5, 6, "decode, $B$=1..64", ha="center",
+            va="bottom", fontsize=6.5)
     ax.set_xscale("log", base=2)
     ax.set_yscale("log")
+    ax.set_ylim(5, 600)
     ax.set_xlabel("Message size (bytes)")
-    ax.set_ylabel("Bus bandwidth (GB/s)")
-    ax.legend(loc="upper left", fontsize=6.5)
+    ax.set_ylabel("Time per all-reduce ($\\mu$s)")
+    ax.legend(loc="upper left", fontsize=6, ncol=2)
     save(fig, "allreduce_bw.pdf")
 
 
@@ -185,6 +189,41 @@ def fig_paths(all_df):
     fig.tight_layout(w_pad=0.6)
     save(fig, "paths.pdf")
     pd.DataFrame(rows).to_csv(os.path.join(ROOT, "results", "paths_decode.csv"), index=False)
+
+
+def fig_model_error():
+    """Decode MAPE of TP=2 predictions per communication path for the three ways of
+    obtaining the all-reduce cost."""
+    variants = [("model_predictions", "eager microbenchmark"),
+                ("model_predictions_matched", "CUDA-graph microbenchmark"),
+                ("model_predictions_matched_delta", "graph + one in-situ point")]
+    paths = ["h100", "h100_nccl", "h100_shm", "h100_net"]
+    names = {"h100": "NVLink\ncustom", "h100_nccl": "NVLink\nNCCL",
+             "h100_shm": "host\nmemory", "h100_net": "network"}
+    vals = {}
+    for f, lab in variants:
+        path = os.path.join(ROOT, "results", f + ".csv")
+        if not os.path.exists(path):
+            return
+        r = pd.read_csv(path)
+        r = r[(r["tp"] > 1) & (r["phase"] == "decode") & (~r["calibration"])]
+        vals[lab] = [r[r["platform"] == p]["ape"].mean() * 100 for p in paths]
+    fig, ax = plt.subplots(figsize=(COL_W, 1.9))
+    x = np.arange(len(paths))
+    w = 0.26
+    colors = ["#bbbbbb", "#4c72b0", "#c44e52"]
+    for i, (lab, v) in enumerate(vals.items()):
+        bars = ax.bar(x + (i - 1) * w, v, w, label=lab, color=colors[i])
+        for b_, val in zip(bars, v):
+            ax.text(b_.get_x() + b_.get_width() / 2, val + 0.8, f"{val:.0f}", ha="center",
+                    va="bottom", fontsize=6)
+    ax.set_xticks(x)
+    ax.set_xticklabels([names[p] for p in paths])
+    ax.set_ylabel("Decode MAPE, TP=2 (%)")
+    ax.set_ylim(0, max(max(v) for v in vals.values()) * 1.25)
+    ax.legend(fontsize=6.5, loc="upper left")
+    ax.grid(axis="x", visible=False)
+    save(fig, "model_error.pdf")
 
 
 def ar_kernel_stats():
@@ -329,8 +368,9 @@ def main():
     fig_weak(h)
     fig_paths(all_df)
     fig_model()
-    if os.path.exists(os.path.join(ROOT, "results", "model_predictions_matched.csv")):
-        fig_model("model_predictions_matched")
+    if os.path.exists(os.path.join(ROOT, "results", "model_predictions_matched_delta.csv")):
+        fig_model("model_predictions_matched_delta")
+    fig_model_error()
     ark = fig_overhead(all_df)
     if ark:
         print("custom all-reduce kernel:", ark)
