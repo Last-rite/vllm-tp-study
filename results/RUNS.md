@@ -34,3 +34,17 @@ they are listed as N6 and N7 (the cross-job repeat runs). Steps N6 and N7 are do
 GPU time so far: 18.3 GPU-min of actual run time, summed from the log timestamps. The
 worst-case ledger (`logs/su_ledger.csv`, which counts each job's time limit) gives 130
 GPU-min. The budget is about 480 GPU-min.
+
+## Later runs (11/26–11/30)
+
+| step | what | status | paper |
+|---|---|---|---|
+| N8–N10, N9b | ablations (NCCL, no CUDA graphs) | ok | ✅ |
+| N11, N12 | Nsight Systems profiles | ok; nsys 2023.4 lost many kernel names at TP=2 | custom all-reduce kernel only |
+| N13, N14 | `--request-metrics` phase split | ok | setup text |
+| N15–N18 (11/29) | host-memory (SHM) and network (IB) paths; first N15/N17 used NET instead of SHM → `results/raw/invalid/` | ok after fix | ✅ |
+| N19–N21 | all-reduce timed inside a CUDA graph | ok | ✅ |
+| N21 ×2 (11/30) | repeat of network graph microbenchmark | ok | ✅ (median of 3 runs) |
+| N21 ×2, N8, N17, N18 (11/30 11:33) and control N5, N8 (11/30 11:59) | repeats | **degraded node**: GPU at 79 °C idle, SW thermal slowdown, load avg ≈ 16; up to 2–3× slower at B ≥ 16, also on the default path → `results/raw/degraded/` | excluded (B=1 matched within 1.5 %) |
+| N18, N21 (11/30 16:44 – 12/01 01:40, several) | retries | ABORT by the node guard (load > 8, rule later dropped) or not scheduled | – |
+| N21 ×2, N18 ×2 (12/01 01:44–01:56, hgpn02/hgpn03) | network path on nodes without throttling | ok; GPUs 27–42 °C, no slowdown reason. (The `WARNING` lines in these logs are vLLM's harmless OMP_NUM_THREADS notice.) | ✅ |

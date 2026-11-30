@@ -12,17 +12,17 @@ all-reduce term to a roofline-style compute and memory term.
 With Qwen3-8B, TP=2 over NVLink speeds up decode by only 1.38--1.49$\times$ at every batch
 size from 1 to 64, and it makes a single 256-token prefill 31\% slower.
 Over host memory the decode speedup drops to 1.03--1.08$\times$, and over the network TP=2
-is slower than one GPU (0.48--0.82$\times$).
+is at best as fast as one GPU (0.50--1.02$\times$).
 The cause is latency, not bandwidth: a decode step issues 72 all-reduces of 8--512\,KB,
-which cost about 17\,$\mu$s each over NVLink but 42 and 65\,$\mu$s over host memory and the
-network.
+which cost about 17\,$\mu$s each over NVLink but over 40\,$\mu$s over host memory and the
+network, rising to 166\,$\mu$s over the network at batch 64.
 A microbenchmark that issues all-reduces from Python sees about 20\,$\mu$s on every path,
 because host launch overhead hides these differences, and a model calibrated with it
 misses TP=2 decode by 24\% and 45\% on the slower paths.
 Timing the all-reduces inside a CUDA graph, as vLLM issues them, separates the paths
-(12, 27 and 43\,$\mu$s); adding one in-situ overhead term fitted on a single point, the
+(13, 27 and 34\,$\mu$s); adding one in-situ overhead term fitted on a single point, the
 model predicts TP=2 decode within 2.5--7.1\% mean error over NVLink and host memory, and
-25\% over the network.
+26\% over the network.
 CUDA graphs are essential: without them, TP=2 decode is 15--23\% slower than single-GPU
 decode, also without graphs, on our 4-core cluster nodes.
 All scripts and data are public; the whole study used about 50 GPU-minutes.
