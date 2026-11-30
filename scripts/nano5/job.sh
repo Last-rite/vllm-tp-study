@@ -41,14 +41,15 @@ nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utiliz
 echo "== node state at start:"; cat /proc/loadavg
 nvidia-smi --query-gpu=index,clocks.sm,clocks.mem,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv 2>/dev/null
 nvidia-smi topo -m 2>/dev/null | head -4
-# Guard (skip with FORCE=1): stop within seconds, before loading the model, if the node
-# looks degraded -- an idle GPU above 70 C or a CPU load average above 8 (other jobs).
-# This happened on 11/30 (GPU at 79 C idle, thermal slowdown, load ~16).
+# Guard (skip with FORCE=1): stop within seconds, before loading the model, if one of
+# OUR GPUs is already hot when idle (11/30: a GPU at 79 C idle throttled under load and
+# made every run 2-3x slower). The node load average is only logged: the shared nodes run
+# other users' jobs all the time, and load alone did not predict slow runs.
+MAX_IDLE_TEMP="${MAX_IDLE_TEMP:-70}"
 if [ "${FORCE:-0}" != 1 ]; then
-  HOT=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | awk '$1>70' | wc -l)
-  LOAD=$(awk '{print int($1)}' /proc/loadavg)
-  if [ "$HOT" -gt 0 ] || [ "$LOAD" -gt 8 ]; then
-    echo "== ABORT: node looks busy or hot (GPUs >70C: $HOT, load: $LOAD). Retry later or on another node (NODE_OPT=--exclude=$(hostname -s)); FORCE=1 to run anyway."
+  HOT=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | awk -v t="$MAX_IDLE_TEMP" '$1>t' | wc -l)
+  if [ "$HOT" -gt 0 ]; then
+    echo "== ABORT: $HOT allocated GPU(s) above ${MAX_IDLE_TEMP} C while idle. Retry later or elsewhere (NODE_OPT=--exclude=$(hostname -s)); FORCE=1 to run anyway."
     exit 4
   fi
 fi
@@ -104,5 +105,7 @@ case "$1" in
 esac
 echo "== node state at end:"; cat /proc/loadavg
 nvidia-smi --query-gpu=index,clocks.sm,clocks.mem,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv 2>/dev/null
+THR=$(nvidia-smi --query-gpu=clocks_throttle_reasons.active --format=csv,noheader 2>/dev/null | grep -c -v '0x0000000000000000\|0x0000000000000001\|0x0000000000000004')
+[ "$THR" -gt 0 ] && echo "== WARNING: $THR GPU(s) report an active slowdown reason at the end (see table above; 0x20/0x40 = thermal). Check this run before using it."
 echo "== exit code $rc at $(date)"
 exit $rc
