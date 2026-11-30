@@ -38,6 +38,9 @@ nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utiliz
 
 # Always use the venv interpreter explicitly: never depend on what PATH resolves to
 # on the compute node (module load / srun can change it).
+echo "== node state at start:"; cat /proc/loadavg
+nvidia-smi --query-gpu=index,clocks.sm,clocks.mem,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv 2>/dev/null
+nvidia-smi topo -m 2>/dev/null | head -4
 PY="$VENV/bin/python"
 if [ ! -x "$PY" ]; then
   echo "FATAL: $PY not found. VENV=$VENV (STORE=$STORE). Is the venv created?"; exit 3
@@ -88,5 +91,7 @@ case "$1" in
     ;;
   *) echo "unknown mode $1"; exit 2;;
 esac
+echo "== node state at end:"; cat /proc/loadavg
+nvidia-smi --query-gpu=index,clocks.sm,clocks.mem,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv 2>/dev/null
 echo "== exit code $rc at $(date)"
 exit $rc
