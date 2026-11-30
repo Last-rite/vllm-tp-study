@@ -20,8 +20,10 @@ STEP="${VTP_STEP:-adhoc}"
 head -1 "$LEDGER" | grep -q ',step$' || sed -i '1s/$/,step/' "$LEDGER"
 echo "$(date -Iseconds),$USER,$G,$M,$((G*M)),\"$*\",$STEP" >> "$LEDGER"
 export VTP_STEP="$STEP"
+# Optional node choice, e.g.  NODE_OPT="--exclude=hgpn01"  or  NODE_OPT="--nodelist=hgpn02"
+read -r -a NODE_ARGS <<< "${NODE_OPT:-}"
 CMD=(srun -A "$SLURM_ACCT" -p dev -N1 -n1 -c4 --gpus-per-node="$G" -t "00:0$M:00"
-     -J "vtp-$STEP" bash scripts/nano5/job.sh "$@")
+     "${NODE_ARGS[@]}" -J "vtp-$STEP" bash scripts/nano5/job.sh "$@")
 echo ">> ${CMD[*]}"
 "${CMD[@]}" || echo ">> job returned non-zero (see results/logs/)"
 echo ">> finished. Remaining wallet:"

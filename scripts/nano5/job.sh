@@ -41,6 +41,17 @@ nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utiliz
 echo "== node state at start:"; cat /proc/loadavg
 nvidia-smi --query-gpu=index,clocks.sm,clocks.mem,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv 2>/dev/null
 nvidia-smi topo -m 2>/dev/null | head -4
+# Guard (skip with FORCE=1): stop within seconds, before loading the model, if the node
+# looks degraded -- an idle GPU above 70 C or a CPU load average above 8 (other jobs).
+# This happened on 11/30 (GPU at 79 C idle, thermal slowdown, load ~16).
+if [ "${FORCE:-0}" != 1 ]; then
+  HOT=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | awk '$1>70' | wc -l)
+  LOAD=$(awk '{print int($1)}' /proc/loadavg)
+  if [ "$HOT" -gt 0 ] || [ "$LOAD" -gt 8 ]; then
+    echo "== ABORT: node looks busy or hot (GPUs >70C: $HOT, load: $LOAD). Retry later or on another node (NODE_OPT=--exclude=$(hostname -s)); FORCE=1 to run anyway."
+    exit 4
+  fi
+fi
 PY="$VENV/bin/python"
 if [ ! -x "$PY" ]; then
   echo "FATAL: $PY not found. VENV=$VENV (STORE=$STORE). Is the venv created?"; exit 3
