@@ -11,13 +11,13 @@ SQUAD_SHA = "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
 SEED = 20261201
 
 
-def make_episodes(path, tokenizer):
+def make_episodes(path, tokenizer, *, first=0, stop=40):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SQUAD_SHA:
         raise ValueError("expected the pinned SQuAD 1.1 development release")
     articles = sorted(json.loads(path.read_text())["data"], key=lambda a: a["title"])
     random.Random(SEED).shuffle(articles)
     # Split family IDs before choosing any passages, contexts or questions.
-    for index, article in enumerate(articles[:40]):
+    for index, article in enumerate(articles[first:stop], start=first):
         split = "train" if index < 24 else "validation" if index < 32 else "test"
         rng = random.Random(f'{SEED}-{article["title"]}')
         paras = list(article["paragraphs"])
