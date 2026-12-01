@@ -45,6 +45,8 @@ def settings(ep, owners):
 
 
 def fit(args):
+    if (args.out/"seal.json").exists():
+        raise ValueError("use a new output directory to fit after freezing")
     old = json.loads((HISTORY/"fits.json").read_text())
     scale, tau = old["scales"]["l1"], old["tau"]
     episodes = jsonlines(args.training)
@@ -94,23 +96,47 @@ def freeze(args):
     eps = jsonlines(args.work/"episodes.jsonl")
     assert len(eps)==16 and not set(fitted["families"]) & {e["family"] for e in eps}
     rows = []
-    priors = {}
+    priors, historical_l1 = {}, {}
     for ep in eps:
         prep = args.work/"paired"/(ep["request"]+".prepare.npz")
         with np.load(prep) as data:
             if set(data.files) != {"prior","donor"}:
                 raise ValueError("unexpected target data in preparation shard")
             prior_l1 = data["prior"][:,:,2]
+        historical_l1[ep["request"]] = prior_l1
         priors[ep["request"]] = digest(prep)
         for owner,k,side,prompt in settings(ep,(ep["owner"],)):
             head_tail = [matching_runs(prompt["tokens"][:40], p["tokens"][:40]) for p in ep["primes"]]
             rows.append(dict(family=ep["family"], request=ep["request"], owner=owner, k=k, side=side,
                              tokens=len(prompt["tokens"]), token_id=token_id(prompt), runs=head_tail,
                              chosen=frozen_choices(ep, prompt, prior_l1, fitted)))
+    np.savez_compressed(args.out/"prior_l1.npz", **historical_l1)
     write(args.out/"choices.json", rows)
     write(args.out/"seal.json", dict(choices=digest(args.out/"choices.json"), fits=digest(args.out/"fits.json"),
                                      protocol=digest(args.out/"protocol.md"), episodes=digest(args.work/"episodes.jsonl"),
+                                     historical_l1=digest(args.out/"prior_l1.npz"),
                                      prepares=priors, prepare_manifest=json.loads((args.work/"paired/probe_manifest.json").read_text())))
+
+
+def audit(args):
+    """Replay all decisions using prompts and archived pre-dispatch L1 alone."""
+    seal = json.loads((args.out/"seal.json").read_text())
+    files = {"choices":"choices.json", "fits":"fits.json", "protocol":"protocol.md", "historical_l1":"prior_l1.npz"}
+    if any(digest(args.out/file) != seal[field] for field,file in files.items()):
+        raise ValueError("archived pre-dispatch artifacts differ from the seal")
+    if digest(args.work/"episodes.jsonl") != seal["episodes"]:
+        raise ValueError("test prompts differ from the seal")
+    rows = json.loads((args.out/"choices.json").read_text())
+    records = {(r["request"],r["k"],r["side"]):r for r in rows}
+    assert len(rows)==len(records)==160
+    fitted = json.loads((args.out/"fits.json").read_text())
+    with np.load(args.out/"prior_l1.npz") as priors:
+        for ep in jsonlines(args.work/"episodes.jsonl"):
+            for _,k,side,target in settings(ep,(ep["owner"],)):
+                r = records[ep["request"], k, side]
+                assert token_id(target)==r["token_id"]
+                assert frozen_choices(ep,target,priors[ep["request"]],fitted)==r["chosen"]
+    print("Reproduced 160 locked decisions for each of four routers using only pre-dispatch data.",flush=True)
 
 
 def reveal(args):
@@ -154,10 +180,10 @@ def reveal(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("fit","freeze","reveal"))
+    parser.add_argument("stage", choices=("fit","freeze","audit","reveal"))
     parser.add_argument("--work", type=Path, default=Path("../kv-shape-work"))
     parser.add_argument("--training", type=Path, default=Path("../kv-history-work/fresh.jsonl"))
     parser.add_argument("--assets", type=Path, default=Path("../kv-e1-inputs"))
     parser.add_argument("--out", type=Path, default=Path("results/kv/exact_runs"))
     args = parser.parse_args()
-    {"fit": fit, "freeze": freeze, "reveal": reveal}[args.stage](args)
+    {"fit": fit, "freeze": freeze, "audit": audit, "reveal": reveal}[args.stage](args)
