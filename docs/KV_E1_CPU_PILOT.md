@@ -29,3 +29,45 @@ SQuAD was released by Rajpurkar and colleagues. Episode token sequences and refe
 Before revealing validation/test scores we specified three additional history masks. With neither donor visible use both frozen metadata estimates. With only A or only B visible use its margin-plus-MSE estimate and the metadata fallback on the other donor. Keep both donors resident and preserve the same underlying repair labels. Average the two one-sided savings within each family before bootstrapping. This is a controlled missing-history sensitivity check. Real miss frequency and eviction remain questions for trace replay.
 
 In the separate RAGPulse extension, equal positive released passage-token totals and a shared observed passage coincided on 325/34,987 arrivals at 16,384 tokens and 1,556/34,987 at 65,536. Its replay rechecks all common counters against Appendix A. Equality refers to the total lengths of locally hit passages. Run `python3 -m analysis.kv_e0_equal_hits ../RAGPulse-kv-study/data` to reproduce.
+
+## Findings
+
+The CPU probe finished on all 40 families. There are 22,340 aligned observations, counting both earlier primes and the two offline target alternatives. The 24 training families supplied 6,680 target labels. Their median positive score set τ to 0.0010917953914031386. The eight validation and eight test families each have one held-out target. One actual placement would verify only its selected donor. The paired alternative is available in the offline evidence.
+
+| Mean rows per request | Validation (8 families) | Test (8 families) |
+|---|---:|---:|
+| Absolute difference between donor choices | 8.375 | 5.250 |
+| Metadata excess over the better donor | 3.625 | 1.375 |
+| Previous pass-bit excess | 2.625 | 0.250 |
+| Previous margin excess | 3.875 | 0.875 |
+| Margin + L1 excess | 1.375 | 0.250 |
+| Margin + MSE excess | 1.375 | 0.250 |
+| Primary savings vs metadata, 95% paired family bootstrap interval | 2.250 [−1.750, 6.000] | 1.125 [−0.750, 4.125] |
+
+The metadata and margin-plus-MSE policies both chose the cheaper donor on six of seven non-tied test requests. Their errors had different costs. For Economic inequality, choosing B saved 11 rows over metadata. For Construction, choosing A cost two. The other six had the same cost. L1 and MSE made identical placement choices across all 16 evaluation families. The pass-bit model also matched their mean test regret and had the lowest test row Brier score (0.118 versus 0.195 for margin plus MSE). Under the one-sided visibility sensitivity, balanced savings fell from 1.125 to 0.438 rows on test, with interval [−1.875, 3.750].
+
+The paired test donor gap bounds the difference between the better and worse alternative. The average 1.375-row excess of the metadata policy is the tighter ceiling on improvements over that particular baseline for these inputs and this gate. The small intervals of prompt lengths, the constructed five-context pattern, the provisional gate, and the eight independent test families limit generalization. This pilot measured required rows. Answer quality, BF16 agreement on H100, upper-layer sparse execution and service time remain open.
+
+## Handoff and independent verification
+
+Raw observation table, prediction digest, frozen coefficients, per-family outcomes, numeric controls, split reports and the regret figure are in `results/kv/e1_cpu/`. The published configuration uses logical event ticks. Prime A is ready at tick 1 and prime B at 3, the final arrival is at 4 and both offline outcomes are assigned tick 5. These ticks express ordering. The JSONL predictor file was written before the reveal invocation. Its SHA-256 is 81eb5edf3dcd242a60c7d73e83203c96d82b7db2f2672db0ea2ea8ff0d012e02.
+
+Verify from the retained files with PyArrow 20.0.0, NumPy and scikit-learn. Matplotlib 3.10.8 regenerates the figure.
+
+```bash
+O=results/kv/e1_cpu
+tmp=$(mktemp -d)
+"$PY" -m analysis.kv_e1_export recheck "$O" > "$tmp/report.json"
+diff -u "$O/report.json" "$tmp/report.json"
+"$PY" -m analysis.kv_e1_visibility "$O" > "$tmp/visibility.json"
+diff -u "$O/visibility.json" "$tmp/visibility.json"
+"$PY" -m analysis.kv_e1_plot "$O/report.json" "$tmp/family_regret.png"
+```
+
+Both diffs are empty. The observation export can also be rebuilt after a full forward pass with `"$PY" -m analysis.kv_e1_export export "$D/episodes.jsonl" "$D/paired" "$tmp/observations.parquet"`.
+
+**Verifier owner.** Start with training request `56beb97c3aeaaa14008c92dc` (Super Bowl 50). Regenerate episodes using the command above. The first target is 113 tokens with 58 eligible passage rows starting at offset 41. Both donors have the same offset. The CPU gate leaves 107 and 108 upper active rows for A and B. Compare raw s, e and mean absolute drift by original position on the H100. Report threshold flips and the distance from τ for each flip. The first CPU control recorded zero self-donor drift, zero change in earlier V after changing only the question, and a 0.05468 maximum change in averaged anchor attention.
+
+**Executor owner.** Use the same training request to test dense equivalence and forced masks at the real positions. For a small timing comparison preselect held-out families by a reproducible rule covering ties, small gaps and large gaps; repeat AB/BA and include an A/A noise control. Validate the quality-calibrated gate and measure the complete sparse path before expanding to a two-worker run.
+
+**Ian.** Keep the pass-bit baseline alongside the two equal-storage variants. Prioritize independent families with longer prompts and unequal hit counts for the next episode batch. Measure oracle headroom again before using cluster resources for a latency comparison. Increasing the number of correlated rows within these same eight test families cannot establish generality.
