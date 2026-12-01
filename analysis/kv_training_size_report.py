@@ -1,5 +1,7 @@
 """Compare six locked placements using article-level pairing and equal overlap-dose weights."""
+import argparse
 import json
+from pathlib import Path
 from collections import defaultdict
 
 import numpy as np
@@ -71,4 +73,7 @@ def report(out):
 
 
 if __name__ == "__main__":
-    write(OUT/"report.json", report(OUT))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out",type=Path,default=OUT)
+    out = parser.parse_args().out
+    write(out/"report.json", report(out))

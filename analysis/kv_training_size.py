@@ -44,10 +44,11 @@ def additional(args):
         with np.load(prep) as data:
             assert set(data.files)=={"prior","donor"}
             donors = torch.from_numpy(data["donor"])
+            prior_l1 = data["prior"][:,:,2]
         scores = exact.measure_prompts(probe, ep, donors)
         assert len(scores)==8
         tmp = path.with_suffix(".tmp.npz")
-        np.savez_compressed(tmp, split=digest(args.out/"split.json"), prepare=digest(prep), **scores)
+        np.savez_compressed(tmp, split=digest(args.out/"split.json"), prepare=digest(prep), prior_l1=prior_l1, **scores)
         tmp.replace(path)
         print("Additional training targets:",ep["family"],flush=True)
 
@@ -69,11 +70,9 @@ def family_designs(args, scale, tau):
             l1 = previous_l1[req]
         else:
             path = args.out/"additional_observations"/(req+".npz")
-            prep = args.work/"paired"/(req+".prepare.npz")
             with np.load(path) as data:
-                assert str(data["prepare"]) == digest(prep) and str(data["split"]) == digest(args.out/"split.json")
-            with np.load(prep) as data:
-                l1 = data["prior"][:,:,2]
+                assert str(data["split"]) == digest(args.out/"split.json")
+                l1 = data["prior_l1"]
         x, labels = [], []
         with np.load(path) as data:
             for _,_,_,prompt in exact.settings(ep,(ep["owner"],)):
