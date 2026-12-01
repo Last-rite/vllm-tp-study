@@ -1,0 +1,24 @@
+== step N44  experiment probe-kvroute_episodes  git 32cec06-dirty
+== job 511900 on hgpn04 at Tue Dec  1 23:02:28 CST 2026  args: probe kvroute_episodes.py probe --model /home/u4781754/vtp-store/hf/models/Qwen3-8B --episodes /home/u4781754/vtp-store/data/swe_episodes_probe.json --out results/raw/kvroute_swe_h100_qwen3-8b
+== platform h100  NCCL env: 
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+27.76 31.15 30.54 27/2304 1096499
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 70.24 W, 26, 0x0000000000000001
+	[4mGPU0	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NODE	NODE	NODE	NODE	PXB	PXB	SYS	SYS	SYS	SYS	SYS	SYS	16-19	0		N/A
+NIC0	NODE	 X 	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	NODE	PXB	 X 	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 77/399 [00:00<00:00, 752.91it/s]Loading weights:  38%|███▊      | 153/399 [00:00<00:00, 702.21it/s]Loading weights:  56%|█████▌    | 224/399 [00:00<00:00, 680.44it/s]Loading weights:  73%|███████▎  | 293/399 [00:00<00:00, 652.31it/s]Loading weights:  90%|████████▉ | 359/399 [00:00<00:00, 653.29it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 714.84it/s]
+[kvroute    11.8s] model loaded, 420 episodes
+[kvroute   105.5s] 420 episodes probed in 93.7s
+[kvroute   105.7s] wrote results/raw/kvroute_swe_h100_qwen3-8b.npz (277484 rows)
+== node state at end:
+29.05 30.53 30.37 29/2311 1103781
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1980 MHz, 2619 MHz, 124.18 W, 37, 0x0000000000000000
+== exit code 0 at Tue Dec  1 23:04:15 CST 2026

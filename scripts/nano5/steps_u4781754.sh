@@ -48,6 +48,8 @@ case "${1:-list}" in
   N42) $S 1 5 probe kvroute_episodes.py probe --model "$HOME/vtp-store/hf/models/Qwen3-8B" --episodes "$HOME/vtp-store/data/kvroute_squad_episodes.json" --out results/raw/kvroute_h100_qwen3-8b ;;  # ~5
   # quality on held-out 2WikiMultiHopQA at the router's thresholds (taus from SQuAD train labels)
   N43) $S 1 6 probe kvreuse_probe.py quality --model "$HOME/vtp-store/hf/models/Qwen3-8B" --trace "$HOME/vtp-store/data/kvtrace_2wiki_1000.json" --probe-meta "$HOME/vtp-store/data/kvroute_tau.json" --out results/raw/kvqual2wiki_h100_qwen3-8b --n 400 --start 100 --variants pass0.85,pass0.70,pass0.50,rand0.50,reuse_all ;;  # ~6
+  # history test on real agent traces: SWE-agent tool outputs recurring after different histories (12/01 night)
+  N44) $S 1 5 probe kvroute_episodes.py probe --model "$HOME/vtp-store/hf/models/Qwen3-8B" --episodes "$HOME/vtp-store/data/swe_episodes_probe.json" --out results/raw/kvroute_swe_h100_qwen3-8b ;;  # ~5
   # original topic, model-size axis (same sweep as N4/N5): where does TP stop beating two copies?
   N30) MODEL="$HOME/vtp-store/hf/models/Qwen3-1.7B" $S 1 6 bench 1 main ;;      # ~6
   N31) MODEL="$HOME/vtp-store/hf/models/Qwen3-1.7B" $S 2 6 bench 2 main ;;      # ~12

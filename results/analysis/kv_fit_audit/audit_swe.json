@@ -1,0 +1,169 @@
+[
+  {
+    "dataset": "SWE-agent (H100, N44)",
+    "level": "median+",
+    "tau": 0.00012478617281885818,
+    "train": 255,
+    "heldout": 165,
+    "heldout_families": 77,
+    "A_mean_abs_gap_rows": 21.187878787878788,
+    "A_ties": 0.10909090909090909,
+    "A_mean_rows_per_passage": 150.88484848484848,
+    "B_corr_cost_diff": {
+      "prec_jaccard": -0.32613599508308655,
+      "shift": 0.25296657738700745,
+      "hist_pass_frac": -0.2505978822170226,
+      "hist_margin": 0.17660713013344623,
+      "hist_logL1": 0.26644168869727297,
+      "hist_logMSE": 0.2553948217370221
+    },
+    "B_partial_corr_history_after_metadata": {
+      "pass_frac": -0.2057657316747975,
+      "margin": 0.1094162203657795,
+      "logL1": 0.19685804559025916,
+      "logMSE": 0.18418377991828946
+    },
+    "B_metadata_R2_on_heldout": 0.10648797356686834,
+    "C_ian_rowlevel_excess": {
+      "metadata": 6.993939393939394,
+      "pass_bit": 6.648484848484848,
+      "margin": 5.878787878787879,
+      "margin_l1": 6.303030303030303,
+      "margin_mse": 5.878787878787879
+    },
+    "C_margin_mse_minus_metadata": [
+      0.06277056277056266,
+      [
+        -2.560768398268398,
+        2.699134199134199
+      ]
+    ],
+    "D_pairwise_excess": {
+      "metadata": 8.254545454545454,
+      "metadata+history": 5.806060606060606
+    },
+    "D_history_gain": [
+      1.0995670995670994,
+      [
+        -1.8809523809523807,
+        4.132061688311689
+      ]
+    ],
+    "E_boosted_excess": {
+      "metadata": 7.957575757575758,
+      "metadata+history": 7.527272727272727
+    },
+    "E_history_gain": [
+      0.2326839826839826,
+      [
+        -2.2359307359307357,
+        2.556331168831169
+      ]
+    ],
+    "F_rows_within_5pct_of_tau": 0.02434125964010283,
+    "F_better_donor_flips_with_tau_pm5pct": 0.06666666666666667,
+    "random_excess": 10.593939393939394
+  },
+  {
+    "dataset": "SWE-agent (H100, N44)",
+    "level": "0.7",
+    "tau": 0.0003092869446845725,
+    "train": 255,
+    "heldout": 165,
+    "heldout_families": 77,
+    "A_mean_abs_gap_rows": 18.975757575757576,
+    "A_ties": 0.024242424242424242,
+    "A_mean_rows_per_passage": 150.88484848484848,
+    "B_corr_cost_diff": {
+      "prec_jaccard": -0.3801791553429349,
+      "shift": 0.34475014566349,
+      "hist_pass_frac": -0.3270852381966811,
+      "hist_margin": 0.23592138964713352,
+      "hist_logL1": 0.35717932052716195,
+      "hist_logMSE": 0.3510194331016796
+    },
+    "B_partial_corr_history_after_metadata": {
+      "pass_frac": -0.25018469407440264,
+      "margin": 0.15491102066042758,
+      "logL1": 0.26838137510460824,
+      "logMSE": 0.2596470683220365
+    },
+    "B_metadata_R2_on_heldout": 0.19010332089969761,
+    "D_pairwise_excess": {
+      "metadata": 5.503030303030303,
+      "metadata+history": 4.066666666666666
+    },
+    "D_history_gain": [
+      0.5162337662337663,
+      [
+        -1.5531926406926406,
+        2.3767857142857145
+      ]
+    ],
+    "E_boosted_excess": {
+      "metadata": 5.709090909090909,
+      "metadata+history": 5.921212121212121
+    },
+    "E_history_gain": [
+      -0.19155844155844157,
+      [
+        -2.2229978354978357,
+        1.8031655844155852
+      ]
+    ],
+    "F_rows_within_5pct_of_tau": 0.0254659383033419,
+    "F_better_donor_flips_with_tau_pm5pct": 0.09696969696969697,
+    "random_excess": 9.487878787878788
+  },
+  {
+    "dataset": "SWE-agent (H100, N44)",
+    "level": "0.85",
+    "tau": 0.0007560182129964231,
+    "train": 255,
+    "heldout": 165,
+    "heldout_families": 77,
+    "A_mean_abs_gap_rows": 12.290909090909091,
+    "A_ties": 0.10303030303030303,
+    "A_mean_rows_per_passage": 150.88484848484848,
+    "B_corr_cost_diff": {
+      "prec_jaccard": -0.39517375970125784,
+      "shift": 0.40651885510988933,
+      "hist_pass_frac": -0.377507676475965,
+      "hist_margin": 0.30484550969957935,
+      "hist_logL1": 0.4287325355297037,
+      "hist_logMSE": 0.4301106349090418
+    },
+    "B_partial_corr_history_after_metadata": {
+      "pass_frac": -0.28962761395248904,
+      "margin": 0.2300970394249121,
+      "logL1": 0.33850909224130216,
+      "logMSE": 0.33712549863662306
+    },
+    "B_metadata_R2_on_heldout": 0.24005325957503876,
+    "D_pairwise_excess": {
+      "metadata": 2.981818181818182,
+      "metadata+history": 2.757575757575758
+    },
+    "D_history_gain": [
+      -0.3300865800865801,
+      [
+        -1.4090909090909092,
+        0.6558441558441559
+      ]
+    ],
+    "E_boosted_excess": {
+      "metadata": 3.5454545454545454,
+      "metadata+history": 3.103030303030303
+    },
+    "E_history_gain": [
+      0.2846320346320346,
+      [
+        -0.6213474025974024,
+        1.1959956709956714
+      ]
+    ],
+    "F_rows_within_5pct_of_tau": 0.017834190231362467,
+    "F_better_donor_flips_with_tau_pm5pct": 0.10303030303030303,
+    "random_excess": 6.1454545454545455
+  }
+]

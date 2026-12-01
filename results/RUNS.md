@@ -144,3 +144,13 @@ GPU time on 2026-12-01: 72.9 GPU-min (sacct, jobs 510171-510257). Since NCHC's 1
 
 Analysis: `analysis/ragpulse_replay.py`, `analysis/kvroute_router.py`; report `reports/2026-12-01_routing_plan_results.tex`.
 GPU time about 3 GPU-min (sacct unavailable to confirm); about 28-29 left of the 172.8.
+
+## 2026-12-01 night: history test on real agent traces (account u4781754)
+
+| job id | step | experiment | raw output | node | status |
+|---|---|---|---|---|---|
+| 511900 | N44 | SWE-agent donor episodes (420 episodes, 187 SWE-bench tasks; tool outputs recurring after different histories), 5-layer labels | kvroute_swe_h100_qwen3-8b.npz/.json | hgpn04 | ok, 277,484 rows, 94 s |
+
+Episodes: `harness/kvroute_swe.py build` from `nebius/SWE-agent-trajectories` shard 0 (CC-BY-4.0); Ian-format export in
+`results/kv/swe_h100/`; audit `analysis/kv_fit_audit.py --sets swe` -> `results/analysis/kv_fit_audit/audit_swe.json`.
+GPU time about 2 GPU-min (job ran about 2 min on 1 GPU); about 26-27 GPU-min left of the 172.8.

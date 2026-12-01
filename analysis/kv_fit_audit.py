@@ -189,10 +189,13 @@ def audit(name, data, level, extra=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/analysis/kv_fit_audit")
+    ap.add_argument("--sets", default="e1,n42", help="comma list of: e1, n42, swe")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    sets = {"E1 (Ian, CPU)": ("results/kv/e1_cpu/observations.parquet", "data_ext/e1_assets/episodes.jsonl"),
-            "H100 (N42)": ("results/kv/h100_n42/full/observations.parquet", "results/kv/h100_n42/full/episodes.jsonl.gz")}
+    known = {"e1": ("E1 (Ian, CPU)", "results/kv/e1_cpu/observations.parquet", "data_ext/e1_assets/episodes.jsonl"),
+             "n42": ("H100 (N42)", "results/kv/h100_n42/full/observations.parquet", "results/kv/h100_n42/full/episodes.jsonl.gz"),
+             "swe": ("SWE-agent (H100, N44)", "results/kv/swe_h100/observations.parquet", "results/kv/swe_h100/episodes.jsonl.gz")}
+    sets = {known[k][0]: known[k][1:] for k in a.sets.split(",")}
     allR = []
     for name, (o, e) in sets.items():
         data = load(o, e)
@@ -230,7 +233,7 @@ def main():
                         gh.append(excess(ph < 0, Cte[:, 0], Cte[:, 1]).mean())
                     curve[nf] = {"metadata": float(np.mean(gm)), "metadata+history": float(np.mean(gh))}
                 R["H_learning_curve"] = curve
-    json.dump(allR, open(os.path.join(a.out, "audit.json"), "w"), indent=2)
+    json.dump(allR, open(os.path.join(a.out, "audit.json" if a.sets == "e1,n42" else f"audit_{a.sets.replace(',', '_')}.json"), "w"), indent=2)
     for R in allR:
         print(f"\n=== {R['dataset']}  level {R['level']}  tau {R['tau']:.3g}  train {R['train']} heldout {R['heldout']} ({R['heldout_families']} fam)")
         print(f" A gap {R['A_mean_abs_gap_rows']:.2f} rows of {R['A_mean_rows_per_passage']:.0f}, ties {R['A_ties']:.2f}, random excess {R['random_excess']:.2f}")
