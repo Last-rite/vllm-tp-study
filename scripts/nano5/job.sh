@@ -21,6 +21,11 @@ export VTP_STEP="${VTP_STEP:-adhoc}"
 case "$1" in
   bench|profile) WHAT="$1-tp${2:-?}-${3:-?}" ;;
   allreduce)     WHAT="allreduce-p${2:-?}" ;;
+  pcache)        WHAT="pcache-tp${2:-?}-${3:-?}" ;;
+  pcachedp)      WHAT="pcachedp-${2:-?}" ;;
+  pserve)        WHAT="pserve-tp${2:-?}-${3:-?}" ;;
+  pservedp)      WHAT="pservedp-${2:-?}" ;;
+  probe)         WHAT="probe-${2%.py}" ;;
   *)             WHAT="$1" ;;
 esac
 export VTP_GIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)$(git diff --quiet -- . ':(exclude)results' 2>/dev/null || echo -dirty)"
@@ -30,7 +35,7 @@ mkdir -p results/logs
 exec > >(tee -a "$LOG") 2>&1
 echo "== step ${VTP_STEP}  experiment ${WHAT}  git ${VTP_GIT}"
 echo "== job ${SLURM_JOB_ID:-?} on $(hostname) at $(date)  args: $*"
-nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utilization.gpu --format=csv
+nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utilization.gpu,temperature.gpu,clocks.sm,clocks_throttle_reasons.active --format=csv
 
 # Always use the venv interpreter explicitly: never depend on what PATH resolves to
 # on the compute node (module load / srun can change it).
@@ -56,9 +61,55 @@ case "$1" in
     timeout $LIMIT "$PY" harness/allreduce_bench.py --ngpus "$2" --platform h100
     rc=$?
     ;;
+  kvxfer)
+    nvidia-smi topo -m
+    timeout 150 "$PY" harness/kv_transfer_bench.py --platform h100
+    rc=$?
+    ;;
+  pcache)       # Proposal 1, one engine (TP=2 shared cache):  job.sh pcache <tp> <tag> [args]
+    tp=$2; tag=$3; shift 3
+    timeout $LIMIT "$PY" harness/prefix_cache_bench.py --model "$MODEL" --tp "$tp" \
+        --platform h100 --tag "$tag" "$@"
+    rc=$?
+    ;;
+  pcachedp)     # Proposal 1, two TP=1 copies, one per GPU, run concurrently: job.sh pcachedp <tag> [args]
+    tag=$2; shift 2
+    CUDA_VISIBLE_DEVICES=0 timeout $LIMIT "$PY" harness/prefix_cache_bench.py --model "$MODEL" --tp 1 \
+        --platform h100 --tag "$tag" --nreplicas 2 --replica 0 "$@" > "$LOG.r0" 2>&1 &
+    p0=$!
+    CUDA_VISIBLE_DEVICES=1 timeout $LIMIT "$PY" harness/prefix_cache_bench.py --model "$MODEL" --tp 1 \
+        --platform h100 --tag "$tag" --nreplicas 2 --replica 1 "$@" > "$LOG.r1" 2>&1 &
+    p1=$!
+    wait $p0; r0=$?; wait $p1; r1=$?
+    grep -h "pcache" "$LOG.r0" "$LOG.r1"
+    rc=$(( r0 > r1 ? r0 : r1 ))
+    ;;
+  pserve)       # Proposal 1, serving mode (Poisson arrivals), one engine: job.sh pserve <tp> <tag> [args]
+    tp=$2; tag=$3; shift 3
+    timeout $LIMIT "$PY" harness/prefix_cache_serve.py --model "$MODEL" --tp "$tp" \
+        --platform h100 --tag "$tag" "$@"
+    rc=$?
+    ;;
+  pservedp)     # Proposal 1, serving mode, two TP=1 copies: job.sh pservedp <tag> [args]
+    tag=$2; shift 2
+    CUDA_VISIBLE_DEVICES=0 timeout $LIMIT "$PY" harness/prefix_cache_serve.py --model "$MODEL" --tp 1 \
+        --platform h100 --tag "$tag" --nreplicas 2 --replica 0 "$@" > "$LOG.r0" 2>&1 &
+    p0=$!
+    CUDA_VISIBLE_DEVICES=1 timeout $LIMIT "$PY" harness/prefix_cache_serve.py --model "$MODEL" --tp 1 \
+        --platform h100 --tag "$tag" --nreplicas 2 --replica 1 "$@" > "$LOG.r1" 2>&1 &
+    p1=$!
+    wait $p0; r0=$?; wait $p1; r1=$?
+    grep -h "pserve\|Error\|Traceback" "$LOG.r0" "$LOG.r1"
+    rc=$(( r0 > r1 ? r0 : r1 ))
+    ;;
+  probe)        # Proposals 2/3, HF transformers:  job.sh probe <script> [args]
+    script=$2; shift 2
+    timeout $LIMIT "$PY" "harness/$script" "$@"
+    rc=$?
+    ;;
   bench)
     tp=$2; tag=$3; shift 3
-    timeout $LIMIT "$PY" harness/bench_tp.py --config configs/sweep_main.json \
+    timeout $LIMIT "$PY" harness/bench_tp.py --config "${VTP_CONFIG:-configs/sweep_main.json}" \
         --model "$MODEL" --tp "$tp" --platform h100 --tag "$tag" "$@"
     rc=$?
     ;;

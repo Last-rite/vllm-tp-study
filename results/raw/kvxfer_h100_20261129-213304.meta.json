@@ -1,0 +1,21 @@
+{
+  "platform": "h100",
+  "host": "hgpn19",
+  "torch": "2.13.0+cu129",
+  "p2p_access": true,
+  "dry_run": false,
+  "src_tokens": 4096,
+  "warmup": 30,
+  "iters": 100,
+  "row_bytes": 4096,
+  "deep_layers": 34,
+  "correctness_ok": true,
+  "gpus": [
+    "NVIDIA H100 80GB HBM3",
+    "NVIDIA H100 80GB HBM3"
+  ],
+  "step": "N24",
+  "slurm_job_id": "508473",
+  "git_commit": "32cec06-dirty",
+  "log": "results/logs/nano5_N24_kvxfer_20261129-213228_508473.log"
+}

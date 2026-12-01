@@ -1,0 +1,60 @@
+== step N36  experiment pcachedp-p1dp_17b  git 32cec06-dirty
+== job 510218 on hgpn17 at Tue Dec  1 03:04:21 CST 2026  args: pcachedp p1dp_17b --wave 8 --blocks 2048 --n-req 768 --docs 8,32,64,128,256,512 --zipf 1.0,0.6
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], clocks_event_reasons.active
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 26, 345 MHz, 0x0000000000000001
+1, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 26, 345 MHz, 0x0000000000000001
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+[pcache    49.0s] engine ready in 40.5s, KV capacity 32768 tokens (block 16)
+[pcache    52.2s] z=1.0 D=   8 random   n= 379 total=  3.09s hit=0.9213 ttft p50=23.458ms p95=39.037ms
+[pcache    55.9s] z=1.0 D=   8 affinity n= 468 total=  3.68s hit=0.9331 ttft p50=23.406ms p95=24.529ms
+[pcache    59.2s] z=1.0 D=  32 random   n= 392 total=  3.26s hit=0.8186 ttft p50=23.756ms p95=37.701ms
+[pcache    62.9s] z=1.0 D=  32 affinity n= 459 total=  3.67s hit=0.9084 ttft p50=23.482ms p95=27.612ms
+[pcache    66.3s] z=1.0 D=  64 random   n= 394 total=  3.34s hit=0.6922 ttft p50=24.045ms p95=38.200ms
+[pcache    69.9s] z=1.0 D=  64 affinity n= 457 total=  3.61s hit=0.8361 ttft p50=23.549ms p95=27.779ms
+[pcache    73.3s] z=1.0 D= 128 random   n= 386 total=  3.35s hit=0.5932 ttft p50=27.382ms p95=37.895ms
+[pcache    76.9s] z=1.0 D= 128 affinity n= 448 total=  3.62s hit=0.7498 ttft p50=23.646ms p95=33.414ms
+[pcache    80.6s] z=1.0 D= 256 random   n= 391 total=  3.57s hit=0.4726 ttft p50=30.421ms p95=43.498ms
+[pcache    84.2s] z=1.0 D= 256 affinity n= 417 total=  3.58s hit=0.6387 ttft p50=24.354ms p95=37.718ms
+[pcache    88.0s] z=1.0 D= 512 random   n= 380 total=  3.67s hit=0.3816 ttft p50=34.354ms p95=46.339ms
+[pcache    91.7s] z=1.0 D= 512 affinity n= 421 total=  3.69s hit=0.5589 ttft p50=27.947ms p95=40.452ms
+[pcache    94.7s] z=0.6 D=   8 random   n= 379 total=  2.96s hit=0.9213 ttft p50=23.470ms p95=24.884ms
+[pcache    98.0s] z=0.6 D=   8 affinity n= 435 total=  3.32s hit=0.9325 ttft p50=23.364ms p95=24.337ms
+[pcache   101.2s] z=0.6 D=  32 random   n= 392 total=  3.14s hit=0.7911 ttft p50=23.817ms p95=28.546ms
+[pcache   104.3s] z=0.6 D=  32 affinity n= 406 total=  3.12s hit=0.9041 ttft p50=23.337ms p95=25.260ms
+[pcache   107.9s] z=0.6 D=  64 random   n= 394 total=  3.59s hit=0.5013 ttft p50=29.074ms p95=43.354ms
+[pcache   111.1s] z=0.6 D=  64 affinity n= 399 total=  3.17s hit=0.8202 ttft p50=23.612ms p95=32.375ms
+[pcache   114.9s] z=0.6 D= 128 random   n= 386 total=  3.77s hit=0.3675 ttft p50=34.498ms p95=46.284ms
+[pcache   118.2s] z=0.6 D= 128 affinity n= 372 total=  3.25s hit=0.5827 ttft p50=25.388ms p95=39.195ms
+[pcache   122.5s] z=0.6 D= 256 random   n= 391 total=  4.17s hit=0.1753 ttft p50=43.079ms p95=50.600ms
+[pcache   126.4s] z=0.6 D= 256 affinity n= 395 total=  3.96s hit=0.3214 ttft p50=35.516ms p95=48.242ms
+[pcache   130.8s] z=0.6 D= 512 random   n= 380 total=  4.13s hit=0.1659 ttft p50=43.974ms p95=53.738ms
+[pcache   134.8s] z=0.6 D= 512 affinity n= 381 total=  4.05s hit=0.1820 ttft p50=40.259ms p95=51.956ms
+[pcache   134.8s] wrote results/raw/pcache_h100_p1dp_17b_20261201-030510_r0.csv
+[pcache    49.0s] engine ready in 40.5s, KV capacity 32768 tokens (block 16)
+[pcache    52.3s] z=1.0 D=   8 random   n= 389 total=  3.17s hit=0.9218 ttft p50=23.121ms p95=36.292ms
+[pcache    54.7s] z=1.0 D=   8 affinity n= 300 total=  2.37s hit=0.9286 ttft p50=22.967ms p95=33.765ms
+[pcache    57.7s] z=1.0 D=  32 random   n= 376 total=  3.02s hit=0.8310 ttft p50=23.208ms p95=30.537ms
+[pcache    60.2s] z=1.0 D=  32 affinity n= 309 total=  2.44s hit=0.8924 ttft p50=22.901ms p95=24.327ms
+[pcache    63.5s] z=1.0 D=  64 random   n= 374 total=  3.23s hit=0.6570 ttft p50=23.602ms p95=40.966ms
+[pcache    66.0s] z=1.0 D=  64 affinity n= 311 total=  2.51s hit=0.7944 ttft p50=23.406ms p95=33.428ms
+[pcache    69.4s] z=1.0 D= 128 random   n= 382 total=  3.35s hit=0.5679 ttft p50=27.598ms p95=43.307ms
+[pcache    72.0s] z=1.0 D= 128 affinity n= 320 total=  2.65s hit=0.6740 ttft p50=23.555ms p95=40.207ms
+[pcache    75.7s] z=1.0 D= 256 random   n= 377 total=  3.55s hit=0.4640 ttft p50=32.424ms p95=48.086ms
+[pcache    78.8s] z=1.0 D= 256 affinity n= 351 total=  3.09s hit=0.5583 ttft p50=28.382ms p95=37.969ms
+[pcache    82.7s] z=1.0 D= 512 random   n= 388 total=  3.69s hit=0.4190 ttft p50=33.611ms p95=43.990ms
+[pcache    85.9s] z=1.0 D= 512 affinity n= 347 total=  3.19s hit=0.4716 ttft p50=30.077ms p95=40.604ms
+[pcache    88.9s] z=0.6 D=   8 random   n= 389 total=  2.98s hit=0.9218 ttft p50=22.994ms p95=23.795ms
+[pcache    91.4s] z=0.6 D=   8 affinity n= 333 total=  2.50s hit=0.9299 ttft p50=22.987ms p95=24.159ms
+[pcache    94.4s] z=0.6 D=  32 random   n= 376 total=  3.00s hit=0.8091 ttft p50=23.232ms p95=38.155ms
+[pcache    97.3s] z=0.6 D=  32 affinity n= 362 total=  2.85s hit=0.8996 ttft p50=23.073ms p95=24.246ms
+[pcache   100.6s] z=0.6 D=  64 random   n= 374 total=  3.32s hit=0.5269 ttft p50=27.580ms p95=40.845ms
+[pcache   103.6s] z=0.6 D=  64 affinity n= 369 total=  2.98s hit=0.7940 ttft p50=23.280ms p95=30.272ms
+[pcache   107.5s] z=0.6 D= 128 random   n= 382 total=  3.83s hit=0.3153 ttft p50=37.838ms p95=49.536ms
+[pcache   111.1s] z=0.6 D= 128 affinity n= 396 total=  3.58s hit=0.5260 ttft p50=27.962ms p95=43.679ms
+[pcache   115.2s] z=0.6 D= 256 random   n= 377 total=  4.03s hit=0.1922 ttft p50=40.924ms p95=51.510ms
+[pcache   118.9s] z=0.6 D= 256 affinity n= 373 total=  3.69s hit=0.3216 ttft p50=35.990ms p95=48.725ms
+[pcache   123.4s] z=0.6 D= 512 random   n= 388 total=  4.36s hit=0.0802 ttft p50=46.283ms p95=51.952ms
+[pcache   127.5s] z=0.6 D= 512 affinity n= 387 total=  4.06s hit=0.2350 ttft p50=39.624ms p95=51.642ms
+[pcache   127.5s] wrote results/raw/pcache_h100_p1dp_17b_20261201-030510_r1.csv
+== exit code 0 at Tue Dec  1 03:06:40 CST 2026

@@ -1,0 +1,11 @@
+== step N42  experiment probe-kvroute_episodes  git 32cec06-dirty
+== job 510938 on hgpn02 at Tue Dec  1 14:39:06 CST 2026  args: probe kvroute_episodes.py probe --model /home/u4781754/vtp-store/hf/models/Qwen3-8B --episodes /home/u4781754/vtp-store/data/kvroute_squad_episodes.json --out results/raw/kvroute_h100_qwen3-8b
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], clocks_event_reasons.active
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 30, 345 MHz, 0x0000000000000001
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 53/399 [00:00<00:00, 505.52it/s]Loading weights:  33%|███▎      | 132/399 [00:00<00:00, 663.50it/s]Loading weights:  50%|████▉     | 199/399 [00:00<00:00, 603.60it/s]Loading weights:  65%|██████▌   | 261/399 [00:00<00:00, 542.18it/s]Loading weights:  82%|████████▏ | 328/399 [00:00<00:00, 581.34it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 620.81it/s]
+[kvroute    12.7s] model loaded, 1120 episodes
+[kvroute    54.9s] 1120 episodes probed in 42.2s
+[kvroute    55.4s] wrote results/raw/kvroute_h100_qwen3-8b.npz (717244 rows)
+== exit code 0 at Tue Dec  1 14:40:02 CST 2026

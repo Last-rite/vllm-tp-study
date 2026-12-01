@@ -1,0 +1,40 @@
+{
+  "model": "/home/u4781754/vtp-store/hf/models/Qwen3-8B",
+  "probe_layer_index": 4,
+  "pass_levels": [
+    0.95,
+    0.85,
+    0.7,
+    0.5
+  ],
+  "taus": [
+    0.001982565503567457,
+    0.0007080032955855131,
+    0.0003252045717090368,
+    0.00015273370081558824
+  ],
+  "n_req_probed": 2000,
+  "n_pairs": 1141001,
+  "window": 256,
+  "t_5layer_pass_s": 51.31821813294664,
+  "trace": "/home/u4781754/vtp-store/data/kvtrace_hotpot_2000_b.json",
+  "trace_meta": {
+    "n_req": 2000,
+    "n_questions": 500,
+    "pool": 400,
+    "n_passages": 4136,
+    "zipf_q": 0.8,
+    "zipf_pool": 0.8,
+    "n_distractors": 8,
+    "max_passage_tokens": 200,
+    "seed": 1,
+    "tokenizer": "/tmp/claude-1000/-home-hengliao-Documents-vllm-tp-study/57b90c35-990e-48f9-97c1-03d7a5e897d0/scratchpad/qwen3-0.6b",
+    "mean_len": 1276.0965,
+    "dataset": "hotpotqa/hotpot_qa distractor validation"
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "step": "N37",
+  "slurm_job_id": "510220",
+  "git_commit": "32cec06-dirty"
+}

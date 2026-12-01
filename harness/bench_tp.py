@@ -61,6 +61,13 @@ def parse_args():
     p.add_argument("--config", required=True, help="JSON sweep config")
     p.add_argument("--model", help="override model in config (HF id or local path)")
     p.add_argument("--tp", type=int, default=1, help="tensor_parallel_size")
+    p.add_argument("--pp", type=int, default=1, help="pipeline_parallel_size")
+    p.add_argument("--req-stats", action="store_true",
+                   help="enable vLLM per-request timestamps (disable_log_stats=False) and record "
+                        "steady-state decode time from the last-prefilled requests")
+    p.add_argument("--max-num-seqs", type=int, default=None,
+                   help="engine batch cap (default: largest batch). With PP, set it to batch/2 so "
+                        "two micro-batches are in flight")
     p.add_argument("--platform", required=True,
                    help="label, e.g. h100 / rtx4090 / rtx4060 (used in file names)")
     p.add_argument("--tag", default="main",
@@ -152,11 +159,12 @@ def main():
     os.makedirs(args.outdir, exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     short_model = model.rstrip("/").split("/")[-1]
-    base = f"{args.platform}_{short_model}_tp{args.tp}_{args.tag}_{stamp}"
+    par = f"tp{args.tp}" + (f"pp{args.pp}" if args.pp > 1 else "")
+    base = f"{args.platform}_{short_model}_{par}_{args.tag}_{stamp}"
     csv_path = os.path.join(args.outdir, base + ".csv")
     meta_path = os.path.join(args.outdir, base + ".meta.json")
 
-    log(f"model={model} tp={args.tp} batches={batches} reps={reps} "
+    log(f"model={model} tp={args.tp} pp={args.pp} batches={batches} reps={reps} "
         f"I={input_len} O={output_len} budget={budget}s")
 
     import torch
@@ -167,15 +175,17 @@ def main():
     llm = LLM(
         model=model,
         tensor_parallel_size=args.tp,
+        pipeline_parallel_size=args.pp,
         dtype=dtype,
         max_model_len=input_len + output_len + 16,
-        max_num_seqs=max(batches),
+        max_num_seqs=args.max_num_seqs or max(batches),
         gpu_memory_utilization=cfg.get("gpu_memory_utilization", 0.90),
         enable_prefix_caching=False,
         enforce_eager=args.enforce_eager,
         disable_custom_all_reduce=args.disable_custom_all_reduce,
         seed=seed,
         trust_remote_code=False,
+        disable_log_stats=not args.req_stats,
         compilation_config={"pass_config": {"fuse_allreduce_rms": False}},
     )
     init_s = time.perf_counter() - t0
@@ -190,7 +200,10 @@ def main():
     dbytes = 2 if dtype in ("bfloat16", "float16", "half") else 4
     kv_cap = kv_capacity_tokens(llm)
     meta = {
-        "model": model, "tp": args.tp, "platform": args.platform, "tag": args.tag,
+        "model": model, "tp": args.tp, "pp": args.pp, "config": args.config,
+        "max_num_seqs": args.max_num_seqs or max(batches),
+        "req_stats": args.req_stats,
+        "platform": args.platform, "tag": args.tag,
         "enforce_eager": args.enforce_eager,
         "disable_custom_all_reduce": args.disable_custom_all_reduce,
         "dtype": dtype, "dtype_bytes": dbytes,
@@ -222,10 +235,12 @@ def main():
     log(f"meta -> {meta_path}  (kv capacity tokens: {kv_cap})")
 
     vocab = hf.get("vocab_size", 32000)
-    fields = ["timestamp", "platform", "gpu_name", "tp", "model", "tag",
+    fields = ["timestamp", "platform", "gpu_name", "tp", "pp", "model", "tag",
               "enforce_eager", "disable_custom_all_reduce", "batch",
               "input_len", "output_len", "rep", "t_prefill_s", "t_e2e_s",
-              "tpot_s", "e2e_out_tok_s", "decode_tok_s", "elapsed_job_s"]
+              "tpot_s", "e2e_out_tok_s", "decode_tok_s", "elapsed_job_s",
+              "tpot_steady_s", "n_late_reqs", "prefill_step_ends_ms",
+              "gpu_sm_mhz_w_c_throttle", "loadavg1"]
     fcsv = open(csv_path, "w", newline="")
     writer = csv.DictWriter(fcsv, fieldnames=fields)
     writer.writeheader()
@@ -242,10 +257,58 @@ def main():
         got = sum(len(o.outputs[0].token_ids) for o in outs)
         if got != out_len * len(prompts):
             log(f"WARNING: expected {out_len * len(prompts)} tokens, got {got}")
-        return dt_s
+        return dt_s, outs
+
+    # GPU state after each measurement (NVML, in-process; handles by UUID so Slurm's
+    # device numbering does not matter). Columns stay empty if NVML is unavailable.
+    try:
+        import pynvml
+        pynvml.nvmlInit()
+        nv_handles = []
+        for i in range(torch.cuda.device_count()):
+            u = str(torch.cuda.get_device_properties(i).uuid)
+            u = u if u.startswith("GPU-") else "GPU-" + u
+            nv_handles.append(pynvml.nvmlDeviceGetHandleByUUID(u))
+    except Exception as e:  # noqa: BLE001
+        log(f"NVML unavailable ({e}); no GPU-state columns")
+        nv_handles = []
+
+    def gpu_state():
+        out = []
+        for h in nv_handles:
+            try:
+                out.append("%d/%d/%d/%x" % (
+                    pynvml.nvmlDeviceGetClockInfo(h, pynvml.NVML_CLOCK_SM),
+                    pynvml.nvmlDeviceGetPowerUsage(h) // 1000,
+                    pynvml.nvmlDeviceGetTemperature(h, pynvml.NVML_TEMPERATURE_GPU),
+                    pynvml.nvmlDeviceGetCurrentClocksThrottleReasons(h)))
+            except Exception:  # noqa: BLE001
+                out.append("?")
+        return ";".join(out)
+
+    def req_timing(outs):
+        """Steady decode s/token from requests whose first token came in the LAST prefill step
+        (all their later steps are pure decode), plus the prefill-step finish times."""
+        ms = [o.metrics for o in outs if getattr(o, "metrics", None) is not None]
+        if not ms:
+            return "", "", ""
+        firsts = sorted(m.first_token_ts for m in ms)
+        t_last = firsts[-1]
+        late = [m for m in ms if m.first_token_ts >= t_last - 1e-3 and m.num_generation_tokens > 1]
+        tpots = sorted((m.last_token_ts - m.first_token_ts) / (m.num_generation_tokens - 1)
+                       for m in late)
+        steady = tpots[len(tpots) // 2] if tpots else ""
+        # distinct prefill-step completion times, relative to the earliest schedule time
+        t0 = min(m.scheduled_ts for m in ms)
+        groups = []
+        for f in firsts:
+            if not groups or f - groups[-1] > 1e-3:
+                groups.append(f)
+        steps = ";".join(f"{(g - t0) * 1e3:.1f}" for g in groups)
+        return (f"{steady:.6f}" if steady != "" else ""), len(late), steps
 
     # global warm-up (CUDA graphs, kernels, allocator)
-    run(make_prompts(min(batches), input_len, vocab, seed + 999), 8)
+    run(make_prompts(min(batches), input_len, vocab, seed + 999), 8)  # returns (time, outputs)
     log("warm-up done")
 
     last_cost = 0.0
@@ -263,13 +326,14 @@ def main():
                 break
             t_m = time.perf_counter()
             prompts = make_prompts(b, input_len, vocab, seed + 1000 * r + b)
-            tp_ = run(prompts, 1)
-            te = run(prompts, output_len)
+            tp_, _ = run(prompts, 1)
+            te, outs_e = run(prompts, output_len)
+            steady, n_late, steps = req_timing(outs_e)
             tpot = (te - tp_) / (output_len - 1)
             row = {
                 "timestamp": dt.datetime.now().isoformat(timespec="seconds"),
                 "platform": args.platform, "gpu_name": meta["gpu_names"][0],
-                "tp": args.tp, "model": short_model, "tag": args.tag,
+                "tp": args.tp, "pp": args.pp, "model": short_model, "tag": args.tag,
                 "enforce_eager": int(args.enforce_eager),
                 "disable_custom_all_reduce": int(args.disable_custom_all_reduce),
                 "batch": b, "input_len": input_len, "output_len": output_len,
@@ -278,13 +342,18 @@ def main():
                 "e2e_out_tok_s": f"{b * output_len / te:.2f}",
                 "decode_tok_s": f"{b / tpot:.2f}",
                 "elapsed_job_s": f"{elapsed():.1f}",
+                "tpot_steady_s": steady, "n_late_reqs": n_late,
+                "prefill_step_ends_ms": steps,
+                "gpu_sm_mhz_w_c_throttle": gpu_state(), "loadavg1": f"{os.getloadavg()[0]:.2f}",
             }
             writer.writerow(row)
             fcsv.flush()
             os.fsync(fcsv.fileno())
             last_cost = time.perf_counter() - t_m
             log(f"B={b:4d} rep={r} prefill={tp_ * 1e3:8.1f}ms "
-                f"tpot={tpot * 1e3:7.2f}ms e2e={b * output_len / te:9.1f} tok/s")
+                f"tpot={tpot * 1e3:7.2f}ms e2e={b * output_len / te:9.1f} tok/s"
+                + (f" steady={float(steady) * 1e3:6.2f}ms[{n_late}] steps={steps}" if steady else "")
+                + f" gpu={row['gpu_sm_mhz_w_c_throttle']} load={row['loadavg1']}")
         if stopped:
             break
     fcsv.close()

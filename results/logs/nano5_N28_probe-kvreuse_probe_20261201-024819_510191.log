@@ -1,0 +1,100 @@
+== step N28  experiment probe-kvreuse_probe  git 32cec06-dirty
+== job 510191 on hgpn02 at Tue Dec  1 02:48:19 CST 2026  args: probe kvreuse_probe.py quality --model /home/u4781754/vtp-store/hf/models/Qwen3-8B --trace /home/u4781754/vtp-store/data/kvtrace_hotpot_2000.json --probe-meta results/raw/kvprobe_h100_qwen3-8b.json --out results/raw/kvqual_h100_qwen3-8b_a --n 90 --offset 0
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], clocks_event_reasons.active
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 32, 345 MHz, 0x0000000000000001
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:00, 706.77it/s]Loading weights:  36%|███▌      | 142/399 [00:00<00:00, 704.89it/s]Loading weights:  53%|█████▎    | 213/399 [00:00<00:00, 650.59it/s]Loading weights:  70%|██████▉   | 279/399 [00:00<00:00, 632.71it/s]Loading weights:  86%|████████▌ | 344/399 [00:00<00:00, 635.73it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 630.61it/s]
+[kvreuse    11.3s] quality subset: 90 requests (taus [0.0033226278610527515, 0.0012368378229439259, 0.0005783676751889288, 0.0002708446991164237])
+[kvreuse    13.1s] r=1616 copies=6 dense='The Five' gold='"The Five"' pass0.85:711/1.00 pass0.70:614/1.00 pass0.50:492/1.00 reuse_all:829/1.00
+[kvreuse    14.7s] r=1746 copies=6 dense='The Seduction of Hillary Rodham' gold='The Seduction of Hillary Rodha' pass0.85:513/1.00 pass0.70:436/1.00 pass0.50:322/1.00 reuse_all:588/1.00
+[kvreuse    15.6s] r=308 copies=5 dense='Free Range Films' gold='Free Range Films' pass0.85:604/1.00 pass0.70:498/1.00 pass0.50:377/1.00 reuse_all:680/1.00
+[kvreuse    16.8s] r=1369 copies=6 dense='1993' gold='1993' pass0.85:739/1.00 pass0.70:624/1.00 pass0.50:498/1.00 reuse_all:851/1.00
+[kvreuse    18.0s] r=271 copies=6 dense='Alba Longa' gold='12 mi southeast of Rome' pass0.85:407/1.00 pass0.70:300/1.00 pass0.50:173/1.00 reuse_all:516/1.00
+[kvreuse    19.2s] r=871 copies=6 dense='Marsilea' gold='Marsilea' pass0.85:773/1.00 pass0.70:655/1.00 pass0.50:447/1.00 reuse_all:867/1.00
+[kvreuse    20.1s] r=1347 copies=6 dense='Terrence Jones' gold='Terrence Jones' pass0.85:541/1.00 pass0.70:450/1.00 pass0.50:335/1.00 reuse_all:611/1.00
+[kvreuse    21.5s] r=683 copies=6 dense='October 1922' gold='October 1922' pass0.85:764/1.00 pass0.70:671/1.00 pass0.50:530/1.00 reuse_all:872/1.00
+[kvreuse    22.4s] r=252 copies=4 dense='Shooter Jennings' gold='Shooter Jennings' pass0.85:452/1.00 pass0.70:352/1.00 pass0.50:177/1.00 reuse_all:523/1.00
+[kvreuse    23.4s] r=1121 copies=6 dense='Musical band' gold='death metal band' pass0.85:522/1.00 pass0.70:415/1.00 pass0.50:285/1.00 reuse_all:642/0.50
+[kvreuse    24.4s] r=477 copies=6 dense='Nicol Williamson' gold='John Gielgud' pass0.85:483/1.00 pass0.70:393/1.00 pass0.50:266/1.00 reuse_all:574/1.00
+[kvreuse    25.7s] r=1989 copies=6 dense='Eva Ibbotson' gold='Eva Ibbotson' pass0.85:502/1.00 pass0.70:388/1.00 pass0.50:249/1.00 reuse_all:594/1.00
+[kvreuse    27.0s] r=943 copies=6 dense='Eastern shore' gold='Firth of Clyde' pass0.85:541/0.50 pass0.70:398/1.00 pass0.50:240/0.50 reuse_all:658/0.00
+[kvreuse    28.1s] r=1178 copies=6 dense='Total passing yards' gold='most total touchdowns in NCAA ' pass0.85:655/0.33 pass0.70:531/0.33 pass0.50:388/0.33 reuse_all:773/0.33
+[kvreuse    29.8s] r=932 copies=6 dense='20 July 1981' gold='20 July 1981' pass0.85:710/1.00 pass0.70:631/1.00 pass0.50:507/1.00 reuse_all:787/1.00
+[kvreuse    30.4s] r=1287 copies=6 dense='Italian' gold='Italian' pass0.85:626/1.00 pass0.70:511/1.00 pass0.50:324/1.00 reuse_all:752/1.00
+[kvreuse    31.0s] r=854 copies=6 dense='4' gold='4 albums' pass0.85:478/1.00 pass0.70:391/1.00 pass0.50:291/1.00 reuse_all:575/1.00
+[kvreuse    32.0s] r=1145 copies=6 dense='StubHub Center' gold='StubHub Center' pass0.85:694/1.00 pass0.70:591/1.00 pass0.50:408/1.00 reuse_all:796/1.00
+[kvreuse    33.0s] r=1956 copies=6 dense='Imelda Marcos' gold='Imelda Marcos' pass0.85:479/1.00 pass0.70:363/1.00 pass0.50:218/1.00 reuse_all:593/1.00
+[kvreuse    34.4s] r=1183 copies=6 dense='California Polytechnic State University' gold='California Polytechnic State U' pass0.85:606/1.00 pass0.70:505/1.00 pass0.50:342/1.00 reuse_all:719/1.00
+[kvreuse    35.6s] r=502 copies=6 dense='2002' gold='2002' pass0.85:795/1.00 pass0.70:670/1.00 pass0.50:501/1.00 reuse_all:900/1.00
+[kvreuse    36.8s] r=601 copies=6 dense='October 1922' gold='October 1922' pass0.85:673/1.00 pass0.70:547/1.00 pass0.50:413/1.00 reuse_all:759/1.00
+[kvreuse    37.7s] r=322 copies=6 dense='Board games' gold='games' pass0.85:777/1.00 pass0.70:679/1.00 pass0.50:520/1.00 reuse_all:883/1.00
+[kvreuse    38.9s] r=808 copies=6 dense='Vanessa Block' gold='Mitchell Block and Michael Sar' pass0.85:818/0.57 pass0.70:680/1.00 pass0.50:510/1.00 reuse_all:950/0.67
+[kvreuse    39.9s] r=1189 copies=6 dense='Microsoft Office file formats' gold='Microsoft Office' pass0.85:672/1.00 pass0.70:575/1.00 pass0.50:448/1.00 reuse_all:774/1.00
+[kvreuse    40.8s] r=1588 copies=4 dense='PBS' gold='aired on PBS stations' pass0.85:652/1.00 pass0.70:582/1.00 pass0.50:475/1.00 reuse_all:710/1.00
+[kvreuse    41.8s] r=1664 copies=6 dense='Chevron Corporation' gold='Chevron Corporation' pass0.85:858/1.00 pass0.70:738/1.00 pass0.50:562/1.00 reuse_all:955/1.00
+[kvreuse    43.0s] r=681 copies=6 dense='2015' gold='2015' pass0.85:886/1.00 pass0.70:785/1.00 pass0.50:577/1.00 reuse_all:965/1.00
+[kvreuse    43.7s] r=1685 copies=6 dense='James Bond' gold='Commander James Bond RN' pass0.85:512/1.00 pass0.70:419/1.00 pass0.50:279/1.00 reuse_all:624/1.00
+[kvreuse    44.6s] r=1390 copies=6 dense='The Salvation Army' gold='Protestant Christian' pass0.85:566/1.00 pass0.70:459/1.00 pass0.50:339/1.00 reuse_all:642/1.00
+[kvreuse    45.6s] r=1100 copies=6 dense='1988' gold='1988' pass0.85:601/1.00 pass0.70:475/0.00 pass0.50:333/0.00 reuse_all:723/1.00
+[kvreuse    46.5s] r=1399 copies=6 dense='Imelda Marcos' gold='Imelda Marcos' pass0.85:593/1.00 pass0.70:473/1.00 pass0.50:312/1.00 reuse_all:693/1.00
+[kvreuse    47.3s] r=1107 copies=6 dense='Tennis' gold='tennis' pass0.85:629/1.00 pass0.70:516/1.00 pass0.50:355/1.00 reuse_all:732/1.00
+[kvreuse    48.4s] r=814 copies=6 dense='Brian G. Hutton' gold='Xawery Żuławski' pass0.85:375/1.00 pass0.70:289/1.00 pass0.50:174/1.00 reuse_all:509/1.00
+[kvreuse    49.8s] r=1677 copies=6 dense='Reynolds v. Sims' gold='1964' pass0.85:930/1.00 pass0.70:831/1.00 pass0.50:704/1.00 reuse_all:1001/1.00
+[kvreuse    50.6s] r=1248 copies=6 dense='British military' gold='the British military' pass0.85:815/1.00 pass0.70:720/1.00 pass0.50:563/1.00 reuse_all:888/1.00
+[kvreuse    51.6s] r=1391 copies=6 dense='1943' gold='1943' pass0.85:573/1.00 pass0.70:465/1.00 pass0.50:317/1.00 reuse_all:690/1.00
+[kvreuse    52.5s] r=1382 copies=4 dense='Walt Disney Productions' gold='Walt Disney Productions' pass0.85:435/1.00 pass0.70:343/1.00 pass0.50:230/1.00 reuse_all:499/1.00
+[kvreuse    53.3s] r=247 copies=4 dense='Popovich' gold='Bob Hill' pass0.85:366/1.00 pass0.70:280/1.00 pass0.50:185/1.00 reuse_all:434/1.00
+[kvreuse    54.6s] r=785 copies=6 dense='California Polytechnic State University' gold='California Polytechnic State U' pass0.85:668/1.00 pass0.70:558/1.00 pass0.50:386/1.00 reuse_all:782/1.00
+[kvreuse    55.8s] r=1341 copies=4 dense='Masa Takayama' gold='Masayoshi "Masa" Takayama' pass0.85:534/1.00 pass0.70:502/1.00 pass0.50:419/1.00 reuse_all:567/1.00
+[kvreuse    56.6s] r=1128 copies=6 dense='StubHub Center' gold='StubHub Center' pass0.85:733/1.00 pass0.70:629/1.00 pass0.50:442/1.00 reuse_all:803/1.00
+[kvreuse    57.4s] r=1102 copies=6 dense='Great Exuma' gold='Great Exuma' pass0.85:578/1.00 pass0.70:437/1.00 pass0.50:269/1.00 reuse_all:686/1.00
+[kvreuse    58.2s] r=1010 copies=6 dense='Claudio López' gold='Claudio Javier López' pass0.85:531/1.00 pass0.70:427/1.00 pass0.50:291/1.00 reuse_all:670/1.00
+[kvreuse    59.4s] r=1070 copies=6 dense='The Princess and the Frog' gold='The Frog Prince' pass0.85:606/1.00 pass0.70:522/1.00 pass0.50:373/1.00 reuse_all:707/0.40
+[kvreuse    60.3s] r=906 copies=4 dense='Fred M. Vinson' gold='Fred M. Vinson' pass0.85:319/1.00 pass0.70:221/1.00 pass0.50:103/1.00 reuse_all:406/1.00
+[kvreuse    61.3s] r=495 copies=6 dense='Marsilea' gold='Marsilea' pass0.85:556/1.00 pass0.70:435/1.00 pass0.50:266/1.00 reuse_all:679/1.00
+[kvreuse    62.8s] r=711 copies=6 dense='20 July 1981' gold='20 July 1981' pass0.85:596/1.00 pass0.70:502/1.00 pass0.50:370/1.00 reuse_all:681/1.00
+[kvreuse    63.5s] r=237 copies=3 dense='Rockstar Games' gold='Rockstar San Diego' pass0.85:459/1.00 pass0.70:405/1.00 pass0.50:327/1.00 reuse_all:497/1.00
+[kvreuse    64.3s] r=1308 copies=6 dense='Rockstar Games' gold='Rockstar San Diego' pass0.85:676/1.00 pass0.70:553/1.00 pass0.50:390/1.00 reuse_all:810/1.00
+[kvreuse    65.4s] r=1177 copies=5 dense='2002' gold='2002' pass0.85:429/1.00 pass0.70:316/1.00 pass0.50:204/1.00 reuse_all:548/1.00
+[kvreuse    66.2s] r=1414 copies=6 dense='Claudio López' gold='Claudio Javier López' pass0.85:418/1.00 pass0.70:318/1.00 pass0.50:218/1.00 reuse_all:521/1.00
+[kvreuse    66.7s] r=1439 copies=6 dense='India' gold='Jamnagar' pass0.85:413/1.00 pass0.70:327/1.00 pass0.50:229/1.00 reuse_all:525/1.00
+[kvreuse    67.7s] r=224 copies=3 dense='Pizza Inn' gold='Papa Gino's' pass0.85:178/1.00 pass0.70:115/1.00 pass0.50:36/1.00 reuse_all:271/1.00
+[kvreuse    68.5s] r=1353 copies=6 dense='Yes.' gold='yes' pass0.85:529/1.00 pass0.70:422/1.00 pass0.50:297/1.00 reuse_all:662/1.00
+[kvreuse    69.3s] r=1201 copies=6 dense='Las Vegas Strip' gold='Las Vegas Strip in Paradise' pass0.85:691/0.80 pass0.70:576/0.80 pass0.50:409/1.00 reuse_all:799/0.67
+[kvreuse    70.2s] r=223 copies=6 dense='Marsilea' gold='Marsilea' pass0.85:655/1.00 pass0.70:552/1.00 pass0.50:408/1.00 reuse_all:753/1.00
+[kvreuse    71.3s] r=1743 copies=6 dense='Shohola Falls' gold='Shohola Falls' pass0.85:821/1.00 pass0.70:721/1.00 pass0.50:545/1.00 reuse_all:892/1.00
+[kvreuse    72.6s] r=1754 copies=6 dense='Austro-Hungarian Army' gold='The Austro-Hungarian Army' pass0.85:766/1.00 pass0.70:629/1.00 pass0.50:470/1.00 reuse_all:899/1.00
+[kvreuse    73.5s] r=1253 copies=6 dense='Multinational Monitor' gold='Multinational Monitor' pass0.85:698/0.00 pass0.70:602/1.00 pass0.50:472/1.00 reuse_all:810/1.00
+[kvreuse    74.4s] r=1575 copies=4 dense='Laurel, Mississippi' gold='Laurel, Mississippi' pass0.85:372/1.00 pass0.70:309/1.00 pass0.50:226/1.00 reuse_all:438/1.00
+[kvreuse    75.6s] r=1690 copies=6 dense='The Handmaid's Tale' gold='The Handmaid's Tale' pass0.85:650/1.00 pass0.70:538/1.00 pass0.50:396/1.00 reuse_all:752/1.00
+[kvreuse    76.3s] r=1119 copies=4 dense='The Salvation Army' gold='Protestant Christian' pass0.85:443/0.00 pass0.70:375/0.00 pass0.50:278/0.00 reuse_all:502/0.00
+[kvreuse    77.5s] r=1745 copies=6 dense='Nicolas Winding Refn' gold='Nicolas Winding Refn' pass0.85:606/1.00 pass0.70:504/1.00 pass0.50:364/1.00 reuse_all:702/1.00
+[kvreuse    78.1s] r=1360 copies=6 dense='Terrence Jones' gold='Terrence Jones' pass0.85:627/1.00 pass0.70:509/1.00 pass0.50:372/1.00 reuse_all:754/1.00
+[kvreuse    79.4s] r=1851 copies=6 dense='Great Exuma' gold='Great Exuma' pass0.85:554/0.57 pass0.70:439/1.00 pass0.50:310/0.57 reuse_all:669/0.57
+[kvreuse    80.6s] r=363 copies=4 dense='The Four Great Constables' gold='"The Four Great Constables"' pass0.85:623/1.00 pass0.70:551/1.00 pass0.50:438/1.00 reuse_all:670/1.00
+[kvreuse    81.5s] r=998 copies=6 dense='Albany County' gold='Albany' pass0.85:792/1.00 pass0.70:674/1.00 pass0.50:492/1.00 reuse_all:894/1.00
+[kvreuse    82.5s] r=1945 copies=6 dense='Claudio López' gold='Claudio Javier López' pass0.85:311/1.00 pass0.70:206/1.00 pass0.50:100/1.00 reuse_all:455/1.00
+[kvreuse    83.8s] r=1990 copies=6 dense='Bahamian island of Great Exuma' gold='Great Exuma' pass0.85:454/0.57 pass0.70:351/1.00 pass0.50:259/1.00 reuse_all:535/0.57
+[kvreuse    85.2s] r=1603 copies=6 dense='October 1922' gold='October 1922' pass0.85:975/1.00 pass0.70:910/1.00 pass0.50:767/1.00 reuse_all:1031/1.00
+[kvreuse    86.0s] r=484 copies=5 dense='Viglen' gold='Viglen' pass0.85:327/1.00 pass0.70:274/1.00 pass0.50:182/1.00 reuse_all:454/1.00
+[kvreuse    87.5s] r=1566 copies=6 dense='October 1922' gold='October 1922' pass0.85:724/1.00 pass0.70:616/1.00 pass0.50:481/1.00 reuse_all:836/1.00
+[kvreuse    88.5s] r=1725 copies=6 dense='Marsilea' gold='Marsilea' pass0.85:426/1.00 pass0.70:335/1.00 pass0.50:224/1.00 reuse_all:563/1.00
+[kvreuse    89.8s] r=1447 copies=6 dense='October 1922' gold='October 1922' pass0.85:928/1.00 pass0.70:818/0.00 pass0.50:657/1.00 reuse_all:1011/1.00
+[kvreuse    91.3s] r=1788 copies=6 dense='Great Exuma' gold='Great Exuma' pass0.85:377/0.57 pass0.70:263/0.57 pass0.50:142/0.57 reuse_all:482/0.57
+[kvreuse    92.2s] r=680 copies=6 dense='Eva Ibbotson' gold='Eva Ibbotson' pass0.85:686/1.00 pass0.70:574/1.00 pass0.50:416/0.00 reuse_all:775/1.00
+[kvreuse    92.9s] r=352 copies=6 dense='schoolmaster' gold='schoolmaster at J. L. Young's ' pass0.85:489/1.00 pass0.70:358/1.00 pass0.50:224/1.00 reuse_all:606/1.00
+[kvreuse    94.1s] r=1769 copies=6 dense='Ernst Messerschmid' gold='Ernst Willi Messerschmid' pass0.85:493/1.00 pass0.70:398/1.00 pass0.50:226/1.00 reuse_all:598/1.00
+[kvreuse    94.7s] r=798 copies=6 dense='Small forward' gold='small forward' pass0.85:536/1.00 pass0.70:430/1.00 pass0.50:321/1.00 reuse_all:669/1.00
+[kvreuse    96.5s] r=1659 copies=6 dense='1,200,000 oilbbl/d' gold='1200000 oilbbl/d' pass0.85:583/1.00 pass0.70:466/1.00 pass0.50:289/1.00 reuse_all:689/1.00
+[kvreuse    98.4s] r=1047 copies=6 dense='December 24, 1973' gold='December 24, 1973' pass0.85:751/1.00 pass0.70:628/1.00 pass0.50:470/1.00 reuse_all:859/1.00
+[kvreuse    99.8s] r=1293 copies=4 dense='1986–2013' gold='from 1986 to 2013' pass0.85:251/1.00 pass0.70:211/1.00 pass0.50:142/1.00 reuse_all:297/1.00
+[kvreuse   100.7s] r=1517 copies=6 dense='Jan Kazimierz' gold='Jan Kazimierz' pass0.85:621/1.00 pass0.70:510/1.00 pass0.50:379/1.00 reuse_all:759/1.00
+[kvreuse   101.6s] r=574 copies=6 dense='Quasimodo' gold='Quasimodo' pass0.85:699/1.00 pass0.70:616/1.00 pass0.50:465/1.00 reuse_all:777/1.00
+[kvreuse   102.7s] r=1148 copies=6 dense='Northampton, England' gold='Northampton, England' pass0.85:435/1.00 pass0.70:325/0.00 pass0.50:173/0.00 reuse_all:539/1.00
+[kvreuse   103.3s] r=1203 copies=6 dense='SARS' gold='severe acute respiratory syndr' pass0.85:570/1.00 pass0.70:471/1.00 pass0.50:276/1.00 reuse_all:670/1.00
+[kvreuse   104.2s] r=1829 copies=6 dense='Voice of The Beast' gold='the voice of The Beast' pass0.85:465/1.00 pass0.70:372/1.00 pass0.50:253/1.00 reuse_all:592/1.00
+[kvreuse   104.9s] r=1759 copies=6 dense='Alcohol' gold='cocktails' pass0.85:622/1.00 pass0.70:488/1.00 pass0.50:333/1.00 reuse_all:723/1.00
+[kvreuse   105.8s] r=353 copies=5 dense='2002' gold='2002' pass0.85:541/1.00 pass0.70:473/1.00 pass0.50:362/1.00 reuse_all:598/1.00
+[kvreuse   105.8s] wrote results/raw/kvqual_h100_qwen3-8b_a.csv (450 rows)
+== exit code 0 at Tue Dec  1 02:50:06 CST 2026

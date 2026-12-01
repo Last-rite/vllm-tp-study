@@ -1,0 +1,134 @@
+== step N25  experiment pcache-tp2-p1tp2  git 32cec06-dirty
+== job 510201 on hgpn02 at Tue Dec  1 02:54:20 CST 2026  args: pcache 2 p1tp2 --wave 16 --blocks 4731 --n-req 768 --docs 8,32,64,128,256,512 --zipf 1.0,0.6
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], clocks_event_reasons.active
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 28, 345 MHz, 0x0000000000000001
+1, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 30, 345 MHz, 0x0000000000000001
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+(MainProcess pid=1229238) INFO 12-01 02:54:29 [api_utils.py:286] non-default args: {'dtype': 'bfloat16', 'max_model_len': 1136, 'tensor_parallel_size': 2, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 16, 'num_gpu_blocks_override': 4731, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/home/u4781754/vtp-store/hf/models/Qwen3-8B'}
+(MainProcess pid=1229238) INFO 12-01 02:54:29 [model.py:733] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=1229238) INFO 12-01 02:54:29 [model.py:2152] Using max model len 1136
+(MainProcess pid=1229238) INFO 12-01 02:54:29 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=1229238) INFO 12-01 02:54:29 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=1229342) INFO 12-01 02:54:39 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='/home/u4781754/vtp-store/hf/models/Qwen3-8B', speculative_config=None, tokenizer='/home/u4781754/vtp-store/hf/models/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1136, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/home/u4781754/vtp-store/hf/models/Qwen3-8B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1229342) INFO 12-01 02:54:39 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.21.100.12 (local), world_size=2, local_world_size=2
+(Worker pid=1229782) INFO 12-01 02:54:50 [parallel_state.py:1906] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///home/u4781754/vtp-store/tmp/vllm_dist_b4632e1033d24d5796cbe215f1bb377b backend=nccl
+(Worker pid=1229783) INFO 12-01 02:54:51 [parallel_state.py:1906] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///home/u4781754/vtp-store/tmp/vllm_dist_b4632e1033d24d5796cbe215f1bb377b backend=nccl
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(Worker pid=1229782) INFO 12-01 02:54:53 [pynccl.py:148] vLLM is using nccl==2.29.7
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(Worker pid=1229782) INFO 12-01 02:54:55 [cuda_communicator.py:353] Using ['CUSTOM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=1229782) INFO 12-01 02:54:55 [parallel_state.py:2350] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=1229782) INFO 12-01 02:54:55 [gpu_worker.py:518] Using V2 Model Runner
+(Worker_TP0 pid=1229782) INFO 12-01 02:54:56 [model_runner.py:392] Loading model from scratch...
+(Worker_TP0 pid=1229782) INFO 12-01 02:54:56 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_TP0 pid=1229782) INFO 12-01 02:54:56 [flash_attn.py:1117] Using FlashAttention version 3
+(Worker_TP0 pid=1229782) INFO 12-01 02:54:56 [base_loader.py:82] Initializing model took 0.376222 seconds
+(Worker_TP0 pid=1229782) INFO 12-01 02:54:56 [weight_utils.py:1108] Filesystem type for checkpoints: WEKAFS. Checkpoint size: 15.26 GiB. Available RAM: 1876.02 GiB.
+(Worker_TP0 pid=1229782) INFO 12-01 02:54:56 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (WEKAFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:01,  2.40it/s]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:00<00:01,  2.06it/s]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:01<00:01,  1.99it/s]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:01<00:00,  2.09it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  2.67it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  2.37it/s]
+
+(Worker_TP0 pid=1229782) INFO 12-01 02:54:58 [default_loader.py:501] Loading weights took 2.14 seconds
+(Worker_TP1 pid=1229783) INFO 12-01 02:54:59 [model_runner.py:424] Model loading took 7.64 GiB memory and 4.206817 seconds
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:00 [model_runner.py:424] Model loading took 7.64 GiB memory and 4.739281 seconds
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:00 [topk_topp_sampler.py:96] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(Worker_TP0 pid=1229782) WARNING 12-01 02:55:00 [torch_utils.py:283] OMP_NUM_THREADS=2 is set; leaving Torch threads at 2 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=1229342) WARNING 12-01 02:55:00 [torch_utils.py:283] OMP_NUM_THREADS=2 is set; leaving Torch threads at 2 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=1229342) INFO 12-01 02:55:00 [utils.py:347] Using LBNHC KV cache layout.
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:02 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=37
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:02 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=37
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:02 [decorators.py:319] [backbone] Directly load AOT compilation from path /home/u4781754/vtp-store/cache/vllm/torch_compile_cache/torch_aot_compile/747b14d82e8094e204fcae468e054941f427b0e177665f109ff65d65134695ac/rank_0_0/model
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:02 [monitor.py:62] [backbone] torch.compile took 0.25 s in total
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:02 [decorators.py:319] [backbone] Directly load AOT compilation from path /home/u4781754/vtp-store/cache/vllm/torch_compile_cache/torch_aot_compile/747b14d82e8094e204fcae468e054941f427b0e177665f109ff65d65134695ac/rank_1_0/model
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:02 [monitor.py:62] [backbone] torch.compile took 0.25 s in total
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:02 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.20 s
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:02 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.20 s
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▊       | 2/7 [00:00<00:00, 13.68it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 4/7 [00:00<00:00, 14.81it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 7/7 [00:00<00:00, 18.85it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 7/7 [00:00<00:00, 17.57it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 36.17it/s]
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:05 [model_runner.py:1127] Graph capturing finished in 2 secs, took 0.13 GiB
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:05 [model_runner.py:1127] Graph capturing finished in 1 secs, took 0.13 GiB
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:05 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8981 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9019. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:06 [gpu_worker.py:759] Available KV cache memory: 62.43 GiB
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:06 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8981 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9019. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1229342) INFO 12-01 02:55:06 [kv_cache_utils.py:2619] Overriding num_gpu_blocks=56824 with num_gpu_blocks_override=4731
+(EngineCore pid=1229342) INFO 12-01 02:55:06 [kv_cache_utils.py:2619] Overriding num_gpu_blocks=56824 with num_gpu_blocks_override=4731
+(EngineCore pid=1229342) INFO 12-01 02:55:06 [kv_cache_utils.py:2327] GPU KV cache size: 75,696 tokens, Maximum concurrency for 1,136 tokens per request: 66.63x
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:06 [kernel_warmup.py:176] JIT kernel warmup starting.
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:06 [kernel_warmup.py:176] JIT kernel warmup starting.
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:06 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:06 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:06 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:06 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:06 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /home/u4781754/vtp-store/cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/7b4f84e4535968a7dde187550507a6a3981ad79d7f522402d3e313ed61f32473/autotune_configs_dp0_rank0.json
+2026-12-01 02:55:06,327 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-01 02:55:06,327 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:06 [kernel_warmup.py:367] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:06 [kernel_warmup.py:367] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+2026-12-01 02:55:06,356 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-01 02:55:06,359 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▊       | 2/7 [00:00<00:00, 17.22it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 4/7 [00:00<00:00, 17.76it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 7/7 [00:00<00:00, 21.30it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 7/7 [00:00<00:00, 20.29it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  80%|████████  | 4/5 [00:00<00:00, 35.32it/s]Capturing CUDA graphs (FULL): 100%|██████████| 5/5 [00:00<00:00, 35.14it/s]
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:08 [model_runner.py:1127] Graph capturing finished in 1 secs, took 0.08 GiB
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:08 [gpu_worker.py:971] CUDA graph pool memory: 0.08 GiB (actual), 0.15 GiB (estimated), difference: 0.07 GiB (82.9%).
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:08 [gpu_worker.py:1034] Free memory on device (77.5/79.1 GiB) on startup. Desired GPU memory utilization is (0.9, 71.19 GiB). Actual usage is 7.74 GiB for consumed memory (weights + non-torch), 1.02 GiB for peak activation, and 0.08 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=66789511578` (62.2 GiB) to fit into requested memory, or `--kv-cache-memory=73565861888` (68.51 GiB) to fully utilize gpu memory. Current kv cache memory in use is 62.43 GiB.
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:08 [model_runner.py:1127] Graph capturing finished in 1 secs, took 0.08 GiB
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:08 [gpu_worker.py:971] CUDA graph pool memory: 0.08 GiB (actual), 0.15 GiB (estimated), difference: 0.07 GiB (82.9%).
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:08 [gpu_worker.py:1034] Free memory on device (77.5/79.1 GiB) on startup. Desired GPU memory utilization is (0.9, 71.19 GiB). Actual usage is 7.74 GiB for consumed memory (weights + non-torch), 1.02 GiB for peak activation, and 0.08 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=66789511578` (62.2 GiB) to fit into requested memory, or `--kv-cache-memory=73565861888` (68.51 GiB) to fully utilize gpu memory. Current kv cache memory in use is 62.43 GiB.
+(Worker_TP0 pid=1229782) INFO 12-01 02:55:09 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=1229783) INFO 12-01 02:55:09 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=1229342) INFO 12-01 02:55:09 [core.py:395] init engine (profile, create kv cache, warmup model) took 9.05 s (compilation: 0.25 s)
+(EngineCore pid=1229342) INFO 12-01 02:55:10 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1229238) INFO 12-01 02:55:11 [hf.py:648] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[pcache    50.6s] engine ready in 41.6s, KV capacity 75696 tokens (block 16)
+(EngineCore pid=1229342) INFO 12-01 02:55:11 [block_pool.py:861] Successfully reset prefix cache
+(EngineCore pid=1229342) INFO 12-01 02:55:11 [block_pool.py:861] Successfully reset prefix cache
+[pcache    56.3s] z=1.0 D=   8 all      n= 768 total=  5.56s hit=0.9314 ttft p50=35.323ms p95=63.904ms
+(EngineCore pid=1229342) INFO 12-01 02:55:16 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:55:21 [loggers.py:335] Engine 000: Avg prompt throughput: 12113.8 tokens/s, Avg generation throughput: 1999.0 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 88.7%
+[pcache    62.2s] z=1.0 D=  32 all      n= 768 total=  5.85s hit=0.9020 ttft p50=39.479ms p95=66.340ms
+(EngineCore pid=1229342) INFO 12-01 02:55:22 [block_pool.py:861] Successfully reset prefix cache
+[pcache    68.6s] z=1.0 D=  64 all      n= 768 total=  6.44s hit=0.8419 ttft p50=44.695ms p95=107.560ms
+(EngineCore pid=1229342) INFO 12-01 02:55:29 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:55:31 [loggers.py:335] Engine 000: Avg prompt throughput: 21964.6 tokens/s, Avg generation throughput: 1800.5 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.9%, Prefix cache hit rate: 56.5%
+[pcache    76.5s] z=1.0 D= 128 all      n= 768 total=  7.84s hit=0.7395 ttft p50=73.983ms p95=137.477ms
+(EngineCore pid=1229342) INFO 12-01 02:55:37 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:55:41 [loggers.py:335] Engine 000: Avg prompt throughput: 28818.5 tokens/s, Avg generation throughput: 1535.4 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.9%, Prefix cache hit rate: 61.8%
+[pcache    85.5s] z=1.0 D= 256 all      n= 768 total=  8.89s hit=0.6262 ttft p50=97.023ms p95=156.237ms
+(EngineCore pid=1229342) INFO 12-01 02:55:46 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:55:51 [loggers.py:335] Engine 000: Avg prompt throughput: 36439.0 tokens/s, Avg generation throughput: 1290.7 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.6%, Prefix cache hit rate: 52.5%
+[pcache    95.6s] z=1.0 D= 512 all      n= 768 total=  9.88s hit=0.5367 ttft p50=120.109ms p95=169.494ms
+(EngineCore pid=1229342) INFO 12-01 02:55:56 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:56:01 [loggers.py:335] Engine 000: Avg prompt throughput: 24322.7 tokens/s, Avg generation throughput: 1777.0 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 93.1%
+[pcache   101.0s] z=0.6 D=   8 all      n= 768 total=  5.34s hit=0.9314 ttft p50=30.182ms p95=38.867ms
+(EngineCore pid=1229342) INFO 12-01 02:56:01 [block_pool.py:861] Successfully reset prefix cache
+[pcache   107.0s] z=0.6 D=  32 all      n= 768 total=  5.94s hit=0.9020 ttft p50=36.180ms p95=100.789ms
+(EngineCore pid=1229342) INFO 12-01 02:56:07 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:56:11 [loggers.py:335] Engine 000: Avg prompt throughput: 17824.4 tokens/s, Avg generation throughput: 1916.8 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 22.0%, Prefix cache hit rate: 78.3%
+[pcache   113.6s] z=0.6 D=  64 all      n= 768 total=  6.62s hit=0.8430 ttft p50=47.696ms p95=135.072ms
+(EngineCore pid=1229342) INFO 12-01 02:56:14 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:56:21 [loggers.py:335] Engine 000: Avg prompt throughput: 29237.5 tokens/s, Avg generation throughput: 1525.1 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 23.3%, Prefix cache hit rate: 60.0%
+[pcache   122.9s] z=0.6 D= 128 all      n= 768 total=  9.21s hit=0.6081 ttft p50=103.500ms p95=176.299ms
+(EngineCore pid=1229342) INFO 12-01 02:56:23 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:56:31 [loggers.py:335] Engine 000: Avg prompt throughput: 43151.2 tokens/s, Avg generation throughput: 1089.0 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 19.3%, Prefix cache hit rate: 34.2%
+[pcache   134.8s] z=0.6 D= 256 all      n= 768 total= 11.77s hit=0.3615 ttft p50=157.602ms p95=207.155ms
+(EngineCore pid=1229342) INFO 12-01 02:56:35 [block_pool.py:861] Successfully reset prefix cache
+(MainProcess pid=1229238) INFO 12-01 02:56:41 [loggers.py:335] Engine 000: Avg prompt throughput: 46161.9 tokens/s, Avg generation throughput: 971.0 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 20.6%, Prefix cache hit rate: 22.8%
+[pcache   148.1s] z=0.6 D= 512 all      n= 768 total= 13.11s hit=0.2357 ttft p50=188.376ms p95=233.571ms
+[pcache   148.1s] wrote results/raw/pcache_h100_p1tp2_20261201-025511.csv
+(MainProcess pid=1229238) INFO 12-01 02:56:48 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1229342) INFO 12-01 02:56:48 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1229342) INFO 12-01 02:56:48 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1229342) INFO 12-01 02:56:48 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1229342) INFO 12-01 02:56:48 [core.py:1499] [shutdown] EngineCore: exiting busy loop
+(Worker_TP0 pid=1229782) INFO 12-01 02:56:48 [multiproc_executor.py:843] Parent process exited, terminating worker queues
+(EngineCore pid=1229342) INFO 12-01 02:56:48 [multiproc_executor.py:479] [shutdown] Executor: waiting for worker exit count=2
+(EngineCore pid=1229342) INFO 12-01 02:56:52 [multiproc_executor.py:486] [shutdown] Executor: all workers exited gracefully
+== exit code 0 at Tue Dec  1 02:56:55 CST 2026

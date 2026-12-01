@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage[section]{placeins}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\sisetup{detect-all}
+
+\title{Routing by Donor History: Workload Coverage, Labels, Router and Quality\\
+\large Results for the 12/01 three-person plan (workload/verifier/quality and router parts)}
+\author{vLLM TP study --- internal draft}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ran the workload, verifier, quality and router parts of the team's routing plan (the GPU
+execution/timing part, LMCache sparse prefill, was not attempted). \textbf{Coverage:} a CPU replay of
+the RAGPulse trace reproduces the plan's numbers exactly, and adds that a cache-aware (affinity) router
+leaves almost no request with history on both replicas. \textbf{Labels:} 1{,}120 SQuAD donor episodes
+(640 training episodes from 64 SQuAD-train articles, 480 test episodes from all 48 SQuAD-dev articles)
+gave \num{717244} real Qwen3-8B layer-5 row labels in one 55-second H100 job. \textbf{Router:} the two
+copies of a passage differ by 9.8 rows on average (\SI{0.19}{ms} of modeled prefill), mostly explained by
+how much of the preceding text they share. A metadata-only logistic router picks the better copy 88\% of
+the time; adding the previous verifier margin raises this to 90\% and halves the row-level log loss, but
+the remaining regret is only 0.38 vs 0.28 rows (7.5 vs \SI{5.5}{\micro s}) per passage; adding raw
+value MSE or L1 changes nothing. Per the plan's own rule, the MSE-specific claim should be dropped.
+\textbf{Quality} (73 held-out 2WikiMultiHopQA requests before the cluster's accounting service failed):
+reuse changes 15--29\% of answers; the gate recovers quality over full reuse but is not significantly better
+than random row selection, and no threshold meets the one-F1-point bound.
+\end{abstract}
+
+\section{What was run}
+\begin{tabular}{p{0.26\textwidth}p{0.68\textwidth}}
+\toprule
+Plan item & Done here \\
+\midrule
+History coverage (CPU) & \path{analysis/ragpulse_replay.py} on all 34{,}987 RAGPulse arrivals \\
+Donor episodes + labels (Teammate 2) & \path{harness/kvroute_episodes.py}: build (CPU) and 5-layer probe (N42, 1 H100, 55\,s) \\
+Router training (you) & \path{analysis/kvroute_router.py}: 4 logistic variants, baselines, learning curve (CPU) \\
+Quality (Teammate 2) & \path{harness/kvreuse_probe.py quality} on held-out 2WikiMultiHopQA at the router's thresholds (N43) \\
+Sparse execution/timing (Teammate 1) & Not attempted (LMCache install and vLLM~0.32 compatibility unknown; protects the pinned environment) \\
+\bottomrule
+\end{tabular}
+
+\section{How often is donor history available? (RAGPulse)}
+Two cold replicas, passage-level LRU with a token budget per replica, arrivals in timestamp order (same
+timestamp sees only earlier ones); a passage is \emph{observed} on a replica after a local hit there.
+With round-robin routing and admission only on all-miss requests, the replay reproduces the plan's
+numbers exactly (16K: 15.35\% / 5.81\%; 64K: 44.98\% / 38.69\%).
+
+\begin{table}[h]
+\centering
+\caption{Share of arrivals (\%) with at least one passage resident on both replicas / observed on both /
+observed on at least one; and per-replica passage hit rate. 34{,}987 arrivals, 6.2 passages each.}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rccc}
+\toprule
+Budget & Round robin, all-miss admission & Round robin, always admit & Affinity, always admit \\
+\midrule
+4K & 4.7 / 0.5 / 7.2 \;(7\%) & 5.0 / 0.4 / 5.4 \;(8\%) & 0.5 / 0.0 / 8.7 \;(16\%) \\
+16K & 15.3 / 5.8 / 25.5 \;(14\%) & 18.0 / 4.6 / 22.1 \;(17\%) & 4.4 / 0.8 / 29.3 \;(29\%) \\
+32K & 26.6 / 16.3 / 42.3 \;(20\%) & 30.8 / 13.7 / 36.4 \;(26\%) & 11.5 / 3.7 / 44.3 \;(40\%) \\
+64K & 45.0 / 38.7 / 58.7 \;(30\%) & 46.0 / 31.0 / 51.3 \;(39\%) & 22.3 / 11.6 / 57.7 \;(54\%) \\
+128K & 61.6 / 58.9 / 68.7 \;(46\%) & 59.0 / 48.9 / 62.6 \;(55\%) & 33.2 / 21.7 / 67.0 \;(71\%) \\
+256K & 68.3 / 66.9 / 71.8 \;(59\%) & 68.0 / 63.3 / 69.7 \;(73\%) & 53.4 / 44.6 / 71.6 \;(85\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.} Two-sided history needs the same passage on both replicas, which is exactly what a
+cache-aware router avoids: affinity routing has the best hit rate (54\% vs 39\% at 64K) but history on
+both replicas for only 11.6\% of arrivals (vs 31\%), and with all-miss admission for none at all. The
+router's signal is plentiful only when routing ignores the cache, i.e.\ when the system is already
+giving up hit rate.
+
+\section{Donor episodes and labels}
+Each episode takes a SQuAD paragraph $P$ ($\le 256$ tokens) with three questions. Donor A =
+[prefix A][$P$], donor B = [prefix B][$P$]; history X = [prefix X][$P$][$q_1$] is verified against A and
+Y = [prefix Y][$P$][$q_2$] against B; target Z = [prefix Z][$P$][$q_3$] is scored against both. Prefixes
+are three 160-token filler paragraphs from other articles; prefix Z shares its last 0, 1 or 2 fillers
+with A or with B (counterbalanced), and 10\% of episodes have identical donors. Families are articles;
+training uses SQuAD-train articles, testing all 48 SQuAD-dev articles, so nothing crosses the split.
+Mean target length 629 tokens. The gate is the plan's (layer 5, attention-weighted $L_1$ value
+deviation); its threshold is the 85\% pass quantile on training rows.
+
+\paragraph{Sanity checks.} Identical donors give identical outcomes (difference 0.0 rows). Sharing the
+preceding text matters strongly: when Z shares its last 0 / 1 / 2 fillers with a donor, 80 / 89 / 94\%
+of that donor's rows pass, against 80 / 82 / 82\% for the other donor.
+
+\section{Router}
+\begin{table}[h]
+\centering
+\caption{Held-out routing between the two copies (480 test episodes, 85\% threshold). Excess = rows (and
+modeled \si{\micro s} at \SI{22.9}{\micro s}$\times$31/36 per row) lost against the better copy.}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Router & Row log loss & Count MAE (rows) & Picks better copy & Excess rows & Excess \si{\micro s} \\
+\midrule
+Random (expected) & -- & -- & 50\% & 4.89 & 96 \\
+More similar prefix (rule) & -- & -- & 87.8\% & 0.42 & 8 \\
+Logistic, metadata only & 0.316 & 4.55 & 88.3\% & 0.38 & 7.5 \\
+Logistic, + previous margin & 0.150 & 4.34 & 90.2\% & 0.26 & 5.2 \\
+Logistic, + margin + $L_1$ & 0.148 & 4.32 & 90.0\% & 0.28 & 5.6 \\
+Logistic, + margin + MSE & 0.148 & 4.32 & 90.2\% & 0.28 & 5.5 \\
+Probe first (exact) & -- & 0 & 100\% & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Learning curve.} Training on 4, 8, 16, 32 or 64 articles gives the same test accuracy within
+one point (metadata 87.4--88.3\%, margin+MSE 89.7--90.2\%): the router converges after a handful of
+families, so more label collection would not change the result.
+
+\paragraph{Opportunity.} The better copy saves 9.8 rows on average (median 9, p90 21; 11.0 for
+non-identical donors), \SI{0.19}{ms} of modeled prefill per passage; 48\% of pairs differ by more than 5\%
+of the passage. A random choice loses half of that (\SI{96}{\micro s}); any reasonable router recovers
+almost all of it.
+
+\paragraph{Reading.} (1) History is genuinely informative at the row level (log loss halves), but the
+routing decision is almost entirely decided by how much preceding text each copy shares with the new
+request, which is known before dispatch without any history. (2) MSE and $L_1$ add nothing over the
+margin; by the plan's own criterion (``if MSE improves token-level prediction but rarely changes the
+worker choice, drop the MSE-specific claim'') the MSE claim should go. (3) The stakes per decision are
+small: tens of microseconds against a time-to-first-token of tens of milliseconds, before counting the
+probe, queueing or the fact (Section~2) that two-sided history is rare under cache-aware routing.
+These are controlled equal-hit episodes, which favour the router; a real workload can only shrink the
+opportunity.
+
+\section{Answer quality on held-out 2WikiMultiHopQA}
+Same KV-swap reference as the overnight report (layers 1--5 fresh, copy K/V for the passing rows in layers
+6--36, keys re-rotated), on a 2WikiMultiHopQA trace (dev split, 234 questions asked repeatedly with
+4 distractors each, mean prompt 613 tokens), using the router's thresholds from the SQuAD training labels.
+The job (N43) was cut off after 109\,s when the ssh session dropped, and a re-run was refused by the
+cluster (``Failed to create account ACD115218'': nano5's Slurm accounting service was down at
+15:10). The 73 requests completed before the cut are reported from the job log; the log records the
+answer F1 against the dense answer of the same request (the plan's paired comparison) but not against
+the gold answer.
+
+\begin{table}[h]
+\centering
+\caption{Paired answer F1 against dense prefill, 73 held-out 2Wiki requests (5.6 copied passages each),
+95\% bootstrap CI.}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Variant & Rows reused & F1 vs dense (CI) & Identical answers \\
+\midrule
+Gate, 85\% threshold & 85\% & 0.788 (0.692, 0.877) & 77\% \\
+Gate, 70\% threshold & 72\% & 0.858 (0.775, 0.930) & 84\% \\
+Gate, 50\% threshold & 57\% & 0.863 (0.784, 0.934) & 85\% \\
+Random rows, same count as gate 50\% & 57\% & 0.836 (0.750, 0.912) & 82\% \\
+Reuse all (layers 6--36) & 100\% & 0.747 (0.654, 0.839) & 71\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.} Multi-hop 2Wiki is clearly more sensitive than HotpotQA (where 87--92\% of answers
+stayed identical): reusing every row changes 29\% of answers, and recomputing 43\% of rows by the gate
+recovers a significant part (paired difference $+0.117$, CI $+0.025$ to $+0.215$). The gate is not
+significantly better than recomputing the same number of random rows ($+0.027$, CI $-0.056$ to
+$+0.109$); 73 requests are too few to decide this. No variant meets the plan's quality bound (within one
+F1 point of dense): at these thresholds, approximate reuse changes roughly one answer in six on
+multi-hop questions.
+
+
+\section{Budget and what is left}
+GPU: N42 (55\,s, 1 H100) and N43 (cut off after 109\,s), about 3 GPU-minutes (\texttt{sacct} was unavailable to confirm); the account had 31.7
+GPU-minutes before these runs. Not done: real sparse-prefill timing (Teammate 1's part). Given an
+opportunity of about \SI{0.2}{ms} per passage, a timing experiment would need sub-millisecond paired
+precision to show anything; we recommend reporting the router result as above rather than spending the
+remaining budget on it.
+\end{document}

@@ -1,0 +1,36 @@
+== step N41  experiment pservedp-p1srv_dp_17b  git 32cec06-dirty
+== job 510257 on hgpn17 at Tue Dec  1 03:23:22 CST 2026  args: pservedp p1srv_dp_17b --blocks 2048 --max-num-seqs 64 --rates 80,140
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], clocks_event_reasons.active
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 33, 345 MHz, 0x0000000000000001
+1, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 33, 345 MHz, 0x0000000000000001
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+[pserve    51.4s] engine ready in 43.0s
+[pserve    61.2s] z=1.0 D=  32 rate= 80.0 random   n= 392 hit=0.8186 ttft p50=10.91 p90=22.45 p99=77.00 lag=2.0ms
+[pserve    70.9s] z=1.0 D=  32 rate= 80.0 affinity n= 459 hit=0.9084 ttft p50=11.53 p90=18.50 p99=25.06 lag=2.0ms
+[pserve    77.0s] z=1.0 D=  32 rate=140.0 random   n= 392 hit=0.8187 ttft p50=14.67 p90=23.46 p99=31.02 lag=5.0ms
+[pserve    83.0s] z=1.0 D=  32 rate=140.0 affinity n= 459 hit=0.9084 ttft p50=14.67 p90=22.11 p99=30.13 lag=9.4ms
+[pserve    92.9s] z=1.0 D= 128 rate= 80.0 random   n= 386 hit=0.5933 ttft p50=13.45 p90=22.76 p99=31.36 lag=2.0ms
+[pserve   102.8s] z=1.0 D= 128 rate= 80.0 affinity n= 448 hit=0.7497 ttft p50=12.89 p90=20.45 p99=30.93 lag=4.1ms
+[pserve   108.9s] z=1.0 D= 128 rate=140.0 random   n= 386 hit=0.5928 ttft p50=16.94 p90=27.21 p99=34.36 lag=2.1ms
+[pserve   115.0s] z=1.0 D= 128 rate=140.0 affinity n= 448 hit=0.7496 ttft p50=16.04 p90=25.19 p99=37.59 lag=3.6ms
+[pserve   124.8s] z=1.0 D= 512 rate= 80.0 random   n= 380 hit=0.3815 ttft p50=15.14 p90=25.69 p99=32.09 lag=2.6ms
+[pserve   134.5s] z=1.0 D= 512 rate= 80.0 affinity n= 421 hit=0.5586 ttft p50=14.22 p90=23.77 p99=30.90 lag=6.8ms
+[pserve   140.5s] z=1.0 D= 512 rate=140.0 random   n= 380 hit=0.3810 ttft p50=18.98 p90=29.52 p99=38.02 lag=1.9ms
+[pserve   146.5s] z=1.0 D= 512 rate=140.0 affinity n= 421 hit=0.5583 ttft p50=18.22 p90=26.66 p99=35.42 lag=1.6ms
+[pserve   146.5s] wrote results/raw/pserve_h100_p1srv_dp_17b_20261201-032414_r0.csv
+[pserve    51.4s] engine ready in 43.0s
+[pserve    61.2s] z=1.0 D=  32 rate= 80.0 random   n= 376 hit=0.8310 ttft p50=10.88 p90=19.89 p99=33.63 lag=2.0ms
+[pserve    70.8s] z=1.0 D=  32 rate= 80.0 affinity n= 309 hit=0.8924 ttft p50=10.68 p90=17.49 p99=22.21 lag=1.9ms
+[pserve    76.9s] z=1.0 D=  32 rate=140.0 random   n= 376 hit=0.8310 ttft p50=13.96 p90=24.12 p99=30.26 lag=5.6ms
+[pserve    82.9s] z=1.0 D=  32 rate=140.0 affinity n= 309 hit=0.8924 ttft p50=11.73 p90=19.96 p99=27.57 lag=1.7ms
+[pserve    92.8s] z=1.0 D= 128 rate= 80.0 random   n= 382 hit=0.5680 ttft p50=13.56 p90=22.29 p99=29.57 lag=2.8ms
+[pserve   102.7s] z=1.0 D= 128 rate= 80.0 affinity n= 320 hit=0.6743 ttft p50=12.89 p90=18.83 p99=23.49 lag=1.7ms
+[pserve   108.8s] z=1.0 D= 128 rate=140.0 random   n= 382 hit=0.5679 ttft p50=17.80 p90=29.36 p99=41.15 lag=3.3ms
+[pserve   114.9s] z=1.0 D= 128 rate=140.0 affinity n= 320 hit=0.6743 ttft p50=14.54 p90=23.13 p99=30.65 lag=1.8ms
+[pserve   124.7s] z=1.0 D= 512 rate= 80.0 random   n= 388 hit=0.4194 ttft p50=14.68 p90=24.02 p99=33.48 lag=2.5ms
+[pserve   134.3s] z=1.0 D= 512 rate= 80.0 affinity n= 347 hit=0.4714 ttft p50=13.92 p90=22.93 p99=32.86 lag=2.1ms
+[pserve   140.3s] z=1.0 D= 512 rate=140.0 random   n= 388 hit=0.4193 ttft p50=18.87 p90=27.61 p99=37.56 lag=1.9ms
+[pserve   146.2s] z=1.0 D= 512 rate=140.0 affinity n= 347 hit=0.4714 ttft p50=18.11 p90=28.16 p99=38.39 lag=2.0ms
+[pserve   146.2s] wrote results/raw/pserve_h100_p1srv_dp_17b_20261201-032414_r1.csv
+== exit code 0 at Tue Dec  1 03:25:54 CST 2026

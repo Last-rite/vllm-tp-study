@@ -1,0 +1,27 @@
+submitted_at,user,ngpus,minutes_limit,max_gpu_min,args,step
+2026-11-29T15:08:53+08:00,u4781754,1,4,4,"bench 1 smoke --batches 1,64 --reps 1",N13
+2026-11-29T15:10:55+08:00,u4781754,2,6,12,"bench 1 pp2smoke --pp 2 --batches 1,64 --reps 1",N14
+2026-11-29T15:12:32+08:00,u4781754,1,6,6,"bench 1 ctx2k",N15
+2026-11-29T15:13:51+08:00,u4781754,2,6,12,"bench 2 ctx2k",N16
+2026-11-29T15:17:43+08:00,u4781754,1,6,6,"bench 1 ctx2k --req-stats",N15
+2026-11-29T15:18:43+08:00,u4781754,2,6,12,"bench 2 ctx2k --req-stats",N16
+2026-11-29T15:20:59+08:00,u4781754,2,6,12,"bench 2 ctx2kdiag --batches 32 --reps 6 --req-stats",N16d
+2026-11-29T15:22:33+08:00,u4781754,1,6,6,"bench 1 ctx8k --req-stats",N17
+2026-11-29T15:24:47+08:00,u4781754,2,6,12,"bench 2 ctx8k --req-stats",N18
+2026-11-29T15:27:14+08:00,u4781754,1,6,6,"bench 1 ctx16k --req-stats",N19
+2026-11-29T15:28:54+08:00,u4781754,2,6,12,"bench 2 ctx16k --req-stats",N20
+2026-11-29T15:32:14+08:00,u4781754,2,6,12,"bench 1 pp2mb --pp 2 --max-num-seqs 32 --batches 64,128 --req-stats",N21
+2026-11-29T15:35:41+08:00,u4781754,1,6,6,"bench 1 b128 --batches 128 --req-stats",N22
+2026-11-29T15:37:14+08:00,u4781754,2,6,12,"bench 2 b128 --batches 128 --req-stats",N23
+2026-11-29T15:39:21+08:00,u4781754,2,6,12,"bench 1 pp2mb --pp 2 --max-num-seqs 32 --batches 64,128 --req-stats",N21
+2026-11-29T15:43:17+08:00,u4781754,1,6,6,"bench 1 b128 --batches 128 --req-stats",N22
+2026-11-29T15:44:10+08:00,u4781754,2,6,12,"bench 2 b128 --batches 128 --req-stats",N23
+2026-11-29T15:45:41+08:00,u4781754,2,6,12,"bench 1 pp2mb --pp 2 --max-num-seqs 32 --batches 64,128 --req-stats",N21
+2026-11-29T15:46:28+08:00,u4781754,2,6,12,"bench 2 b128 --batches 128 --req-stats",N23
+2026-11-29T16:21:02+08:00,u4781754,2,6,12,"bench 1 pp2mb --pp 2 --max-num-seqs 32 --batches 64,128 --req-stats",N21
+2026-11-29T16:23:08+08:00,u4781754,2,6,12,"bench 2 b128 --batches 128 --req-stats",N23
+2026-11-29T21:00:11+08:00,u4781754,2,3,6,"kvxfer",N24
+2026-11-29T21:33:05+08:00,u4781754,2,6,12,"bench 2 ctx2k --req-stats",N16
+2026-11-29T23:33:06+08:00,u4781754,2,6,12,"bench 2 ctx16k --req-stats",N20
+2026-11-29T23:36:19+08:00,u4781754,2,6,12,"bench 2 b128 --batches 128 --req-stats",N23
+2026-11-29T23:37:52+08:00,u4781754,2,6,12,"bench 1 pp2mb --pp 2 --max-num-seqs 32 --batches 64,128 --req-stats",N21

@@ -1,0 +1,9 @@
+Written 2026-12-01 02:53 CST, BEFORE runs N30-N33 (Qwen3-1.7B / 4B on H100, main sweep: input 256, output 128).
+Model: roofline + all-reduce (eta_c=0.6306, eta_m=0.7535, alpha=20.23us, beta=242.3GB/s, calibrated on 8B TP=1 + allreduce bench).
+S2 = decode time TP1 / TP2 at the same batch (latency speedup of TP=2).
+cp/tp2 = throughput of two TP=1 copies (B/2 each) / TP=2 with B (>1: two copies win).
+Qwen3-1.7B  B8 S2=0.79 cp/tp2=1.32 | B32 S2=0.88 cp/tp2=1.30 | B64 S2=0.98 cp/tp2=1.28
+Qwen3-4B    B8 S2=1.06 cp/tp2=0.96 | B32 S2=1.11 cp/tp2=0.97 | B64 S2=1.17 cp/tp2=0.99
+Qwen3-8B    B8 S2=1.38 cp/tp2=0.73 | B32 S2=1.40 cp/tp2=0.75 | B64 S2=1.41 cp/tp2=0.77   (measured: S2 1.44/1.40/1.49, cp/tp2 0.71/0.75/0.75)
+Qwen3-14B   B8 S2=1.57 cp/tp2=0.64 | B32 S2=1.56 cp/tp2=0.66 | B64 S2=1.56 cp/tp2=0.68   (not run)
+Prediction: crossover (two copies = TP=2 in throughput) near 4B; 1.7B: TP=2 slower than one GPU at small batch.

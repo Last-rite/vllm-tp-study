@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage[section]{placeins}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\sisetup{detect-all}
+\newcommand{\tpone}{TP\,=\,1}
+\newcommand{\tptwo}{TP\,=\,2}
+\definecolor{meas}{HTML}{1F77B4}
+\definecolor{pred}{HTML}{7F7F7F}
+\definecolor{bad}{HTML}{C0392B}
+\definecolor{c2}{HTML}{E67E22}
+\definecolor{c3}{HTML}{2CA02C}
+\definecolor{c4}{HTML}{9467BD}
+
+\title{Two GPUs, One Model, Shared Text:\\
+Overnight Results for the TP Study and Proposals P1--P3}
+\author{vLLM TP study --- internal draft for the 12/01 morning discussion}
+\date{1 December 2026 (runs 02:30--09:00)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Overnight on the nano5 H100 pair (NVLink) we ran the four studies agreed on 11/30: the model-size axis
+of the original TP study and the three proposals P1--P3, plus re-runs of three caveated 11/29 runs.
+\textbf{Model size:} \tptwo{} beats two independent copies at equal load for Qwen3-8B (copies reach
+71--75\% of its throughput) and 4B (80--84\%) and ties at 1.7B (95--102\%), so the crossover is near
+1.7B, not near 4B as our analytical model predicted; the model is right at 8B but misses a $\sim$1\,ms
+per-step cost of small models.
+\textbf{P1 (one prefix cache or two):} with vLLM prefix caching, \tptwo{} has both the higher hit rate
+and the shortest run time for 8B in all 12 workloads; for 1.7B two copies with document-affinity routing
+are up to $1.29\times$ faster once documents exceed the cache; random routing loses up to 33 points of
+hit rate.
+\textbf{P2/P3 (approximate reuse of passages cached in another context):} one 5-layer pass per request
+gives the exact reuse gate for every (copy, request) pair (\num{705802} pairs from 2{,}000 HotpotQA
+requests), so the choice between copies on two GPUs can be made exactly and needs no predictor;
+but which copy is used changes only 4\% of a passage's rows (about \SI{0.05}{ms} per passage), so
+routing by copy quality has almost no headroom. For eviction, using measured reuse beats LRU by
+4--8\% of recomputed rows on one workload but loses to LRU on a second, so its gain is not robust. Answer quality drops by 1--2 F1 points with any
+reuse, and the layer-5 gate is no better than random row selection.
+Serving-mode runs with Poisson arrivals confirm both P1 results.
+GPU time: 72.9 GPU-minutes; 31.7 remain of the 172.8 reported on 11/27.
+\end{abstract}
+
+\tableofcontents
+
+%========================================================================================
+\section{Updates to the 11/29 report}
+\label{sec:updates}
+
+\paragraph{Re-runs on healthy GPUs.}
+Three runs from 11/29 had one GPU running at \SI{1590}{MHz} instead of \SI{1980}{MHz} (no throttle
+flag set). We repeated them; Table~\ref{tab:reruns} compares old and new. The clock difference costs
+only 1--3\% in decode, which is memory-bound, so no conclusion of the 11/29 report changes. The
+earlier \tptwo{} 2K-context run that was invalid because of an overheating GPU (hgpn01) was also
+repeated on healthy GPUs: decode speedups over \tpone{} are 1.47, 1.49 and 1.60$\times$ at batch 1,
+8 and 32 (model prediction 1.39, 1.43, 1.55).
+
+\begin{table}[h]
+\centering
+\caption{Re-runs of the three caveated runs (steady decode time per token step, ms).}
+\label{tab:reruns}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrrr}
+\toprule
+Run & Clocks & Batch & Old & New & Change \\
+\midrule
+16K, \tptwo{} (N20) & one GPU \SI{1590}{MHz} & 1/8/32 & 5.00/7.80/16.05 & 5.13/7.96/16.11 & $+0.4$..$+2.6\%$ \\
+Batch 128, \tptwo{} (N23) & both \SI{1980}{MHz} & 128 & 6.68 & 6.53 & $-2.2\%$ \\
+PP\,=\,2, 32 running (N21) & both \SI{1980}{MHz} & 64/128 & 7.63/7.64 & 7.50/7.54 & $-1.5\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{KV transfer between the two H100s (N24).}
+To bound any design that moves KV between GPUs (the teammate's replication proposal, and P1--P3
+below), we measured copies between the two GPUs directly (\texttt{harness/kv\_transfer\_bench.py}).
+Direct GPU-to-GPU copies over NVLink cost \SIrange{14}{25}{\micro s} per copy and reach
+\SI{396}{GB/s}; staging through pinned host memory reaches \SI{55}{GB/s}.
+For KV-shaped transfers (Qwen3-8B: \SI{4}{KiB} per token row per layer) the number of copies, not
+the bytes, dominates (Table~\ref{tab:kvxfer}): moving 64 scattered single-row tiles one copy at a time
+takes \SI{45}{ms}, while gathering them into one buffer and copying once takes \SI{80}{\micro s}.
+With packing, moving the reusable rows of a 1{,}000-token passage costs about \SI{0.7}{ms} over NVLink
+and \SI{2.6}{ms} through host memory, against about \SI{23}{ms} to recompute them.
+
+\begin{table}[h]
+\centering
+\caption{Time to move KV rows of Qwen3-8B between the two H100s (\si{\micro s}, median of 100).
+``Packed'' gathers the rows of all 34 layers into one buffer and does one copy.}
+\label{tab:kvxfer}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrr}
+\toprule
+Rows & Per tile$\times$layer & Per layer & \textbf{Packed, NVLink} & Packed, host & Whole span \\
+\midrule
+1 & 737 & 1{,}231 & \textbf{36} & 31 & 725 \\
+64 (scattered) & 45{,}475 & 1{,}311 & \textbf{80} & 202 & 722 \\
+256 & 11{,}390 & 1{,}316 & \textbf{239} & 809 & 723 \\
+1{,}024 & 45{,}369 & 1{,}314 & \textbf{847} & 3{,}148 & 773 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%========================================================================================
+\section{Original topic: where does TP stop paying off? (model size)}
+\label{sec:modelsize}
+
+We repeated the main sweep (input 256, output 128, batch 1--64, 3 repetitions, same settings as N4/N5)
+for Qwen3-1.7B and Qwen3-4B on one and two H100s (N30--N33), and compared with Qwen3-8B. Before the runs
+we wrote down the analytical model's predictions
+(\path{results/analysis/modelsize/predictions_before_runs.txt}). Table~\ref{tab:ms} and
+Figure~\ref{fig:ms} compare them. ``Copies/TP2'' is the decode throughput of two \tpone{} copies with
+$B/2$ requests each divided by \tptwo{} with $B$ requests (equal load; above 1, two copies win).
+
+\begin{table}[h]
+\centering
+\caption{Decode time per token step (ms) and the two comparisons, measured vs predicted.}
+\label{tab:ms}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & $B$ & \tpone{} & \tptwo{} & Speedup & (pred.) & Copies/TP2 & (pred.) \\
+\midrule
+1.7B & 1 & 2.23 & 2.07 & 1.08 & 0.76 & -- & -- \\
+1.7B & 8 & 2.34 & 2.25 & 1.04 & 0.79 & 0.99 & 1.32 \\
+1.7B & 32 & 2.79 & 2.42 & 1.15 & 0.88 & 0.98 & 1.30 \\
+1.7B & 64 & 3.32 & 2.83 & 1.17 & 0.98 & 1.02 & 1.28 \\
+4B & 1 & 4.15 & 3.18 & 1.31 & 1.05 & -- & -- \\
+4B & 8 & 4.30 & 3.35 & 1.28 & 1.06 & 0.80 & 0.96 \\
+4B & 32 & 4.94 & 3.69 & 1.34 & 1.11 & 0.83 & 0.97 \\
+4B & 64 & 5.51 & 4.17 & 1.32 & 1.17 & 0.84 & 0.99 \\
+8B & 1 & 6.51 & 4.46 & 1.46 & 1.38 & -- & -- \\
+8B & 8 & 6.69 & 4.66 & 1.44 & 1.38 & 0.71 & 0.73 \\
+8B & 32 & 7.18 & 5.12 & 1.40 & 1.40 & 0.75 & 0.75 \\
+8B & 64 & 8.05 & 5.41 & 1.49 & 1.41 & 0.75 & 0.77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\textwidth,height=5.5cm,xmode=log,log basis x=2,xtick={8,16,32,64},xticklabels={8,16,32,64},
+ xlabel={Total requests in flight $B$},ylabel={Two copies / \tptwo{} throughput},grid=major,
+ legend style={font=\scriptsize},legend pos=outer north east,ymin=0.6,ymax=1.4,
+ ticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[c3,thick,mark=*] coordinates {(8,0.990) (16,0.950) (32,0.982) (64,1.016)};
+\addplot[c3,dashed] coordinates {(4,1.327) (8,1.323) (16,1.315) (32,1.302) (64,1.280)};
+\addplot[c2,thick,mark=square*] coordinates {(8,0.799) (16,0.832) (32,0.826) (64,0.844)};
+\addplot[c2,dashed] coordinates {(4,0.959) (8,0.962) (16,0.966) (32,0.975) (64,0.990)};
+\addplot[meas,thick,mark=triangle*] coordinates {(8,0.711) (16,0.742) (32,0.747) (64,0.753)};
+\addplot[meas,dashed] coordinates {(4,0.728) (8,0.731) (16,0.737) (32,0.748) (64,0.770)};
+\addplot[black,thin,domain=8:64] {1};
+\legend{1.7B,1.7B pred.,4B,4B pred.,8B,8B pred.}
+\end{axis}
+\end{tikzpicture}
+\caption{Two copies vs \tptwo{} at equal load (above 1: two copies win). Solid: measured; dashed: model.}
+\label{fig:ms}
+\end{figure}
+
+\paragraph{Reading.}
+\begin{itemize}
+\item \textbf{\tptwo{} wins down to 4B and ties at 1.7B.} At equal load two copies reach 71--75\% of
+\tptwo{}'s throughput for 8B, 80--84\% for 4B and 95--102\% for 1.7B. The crossover is therefore near
+1.7B on NVLink, not near 4B as predicted.
+\item \textbf{The model is right at 8B and wrong for small models}, in the conservative direction for
+TP: it predicted \tptwo{} to be \emph{slower} than one GPU for 1.7B (speedup 0.76--0.98), but it is
+1.04--1.17$\times$ faster. Calibrated only at 8B, the model treats a single-GPU step as pure weight
+streaming; measured single-GPU steps of the small models are 0.85--0.95\,ms slower than that (batch 1),
+while the \tptwo{} step is predicted within 12\%. An empirical rule fits all three models within 8\% (constant 1.0, 1.1 and 1.2\,ms for 1.7B, 4B, 8B):
+$T_{\mathrm{TP2}} \approx T_{\mathrm{TP1}}/2 + (1.0\text{--}1.2)\,\mathrm{ms}$, i.e. TP costs a nearly
+constant $\sim$1\,ms per step (72 or 56 all-reduces plus fixed overhead) and halves the rest.
+\emph{Refit} (\path{analysis/modelsize_refit.py}, after the runs): adding a per-step constant and
+fitting all 36 (model, TP, batch) points by least squares gives $T_0=0.87$\,ms, an effective bandwidth of
+\SI{2.78}{TB/s} (83\% of the H100's \SI{3.35}{TB/s}), and \SI{11.9}{\micro s} per all-reduce inside CUDA graphs
+(the stand-alone microbenchmark gave 20.2); mean error 4\%, worst 9.7\%. The refit reproduces the
+measured equal-load ratios (copies/TP2: 0.97 for 1.7B, 0.82--0.84 for 4B, 0.69--0.71 for 8B) and
+predicts 0.62--0.64 for Qwen3-14B. As an out-of-sample test we applied the refit, unchanged, to the 11/29 long-context runs
+(Qwen3-8B, 2K/8K/16K prompts, not used in the fit): it is within 3\% at 2K, within 7\% at 8K up to
+batch 8, and 8--16\% pessimistic at batch 32 with 8K--16K context, where KV-cache reads dominate and
+evidently stream more efficiently than weights (the 11/29 model was up to 20\% pessimistic there).
+A 14B run would test the 0.62--0.64 prediction; we skipped it because the 30\,GB download would nearly
+fill the remaining home quota.
+\item Together with P1: for 8B and 4B, TP gives both the faster step and the bigger shared cache; at
+1.7B compute ties, so the cache decides (P1 at 1.7B, Section~\ref{sec:p1}).
+\end{itemize}
+
+
+%========================================================================================
+\section{P1: one shared cache (TP=2) or two caches (two copies)?}
+\label{sec:p1}
+
+\paragraph{Question.} When requests share long prefixes (RAG documents, system prompts), how should
+two GPUs be used? \tptwo{} keeps \emph{one} KV cache split across both GPUs; two \tpone{} copies keep
+\emph{two} independent caches. From the 11/29 logs, one H100 holds \num{393088} KV tokens of Qwen3-8B
+and the \tptwo{} pair holds \num{908128}: 15\% more than two copies together (\num{786176}), because
+the weights are not duplicated, and $2.3\times$ more than two copies that both cache the same documents.
+
+\paragraph{Setup.} vLLM prefix caching on, Qwen3-8B, \texttt{harness/prefix\_cache\_bench.py}.
+Each request is one shared document of 1{,}024 tokens, chosen with Zipf popularity (skew $s$) out of
+$D$ documents, plus a unique 64-token suffix; 16 output tokens. Requests arrive in waves in a fixed
+order (768 per configuration); equal offered load means \tptwo{} takes waves of 16 and each copy takes
+waves of 8 from its share. To reach the ``working set larger than cache'' regime in 6-minute jobs we
+shrink the cache with \texttt{num\_gpu\_blocks\_override} while keeping the measured capacity ratio:
+\num{32768} tokens per \tpone{} copy and \num{75696} for \tptwo{} ($2.31\times$). Two routings for the
+copies: \emph{random} (balanced load, every document can end up cached on both GPUs) and
+\emph{affinity} (document $d$ always goes to copy $d \bmod 2$: no duplication, uneven load).
+The cache is reset between configurations; first occurrences are unavoidable misses in all systems.
+
+\paragraph{Results.} Figure~\ref{fig:p1} and Table~\ref{tab:p1} show all 36 configurations.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth,height=5cm,xmode=log,log basis x=2,xtick={8,32,128,512},xticklabels={8,32,128,512},
+ xlabel={Documents $D$ (Zipf $s=1.0$)},ylabel={Prefix-cache hit rate (\%)},grid=major,legend style={font=\scriptsize},legend pos=south west,
+ ticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[meas,thick,mark=*] coordinates {(8,93.140) (32,90.200) (64,84.190) (128,73.950) (256,62.620) (512,53.670)};
+\addplot[c2,thick,mark=square*] coordinates {(8,93.137) (32,90.196) (64,81.926) (128,71.821) (256,60.198) (512,51.924)};
+\addplot[bad,thick,mark=triangle*] coordinates {(8,92.157) (32,82.475) (64,67.515) (128,58.060) (256,46.841) (512,40.051)};
+\legend{TP=2 (one cache),2 copies + affinity,2 copies + random}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth,height=5cm,xmode=log,log basis x=2,xtick={8,32,128,512},xticklabels={8,32,128,512},
+ xlabel={Documents $D$ (Zipf $s=1.0$)},ylabel={Time for 768 requests (s)},grid=major,legend style={font=\scriptsize},legend pos=north west,
+ ticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[meas,thick,mark=*] coordinates {(8,5.558) (32,5.847) (64,6.443) (128,7.837) (256,8.890) (512,9.882)};
+\addplot[c2,thick,mark=square*] coordinates {(8,7.793) (32,7.980) (64,8.676) (128,9.227) (256,9.718) (512,10.497)};
+\addplot[bad,thick,mark=triangle*] coordinates {(8,6.763) (32,7.541) (64,8.671) (128,9.502) (256,10.582) (512,11.141)};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth,height=5cm,xmode=log,log basis x=2,xtick={8,32,128,512},xticklabels={8,32,128,512},
+ xlabel={Documents $D$ (Zipf $s=0.6$)},ylabel={Prefix-cache hit rate (\%)},grid=major,legend style={font=\scriptsize},legend pos=south west,
+ ticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[meas,thick,mark=*] coordinates {(8,93.140) (32,90.200) (64,84.300) (128,60.810) (256,36.150) (512,23.570)};
+\addplot[c2,thick,mark=square*] coordinates {(8,93.137) (32,90.196) (64,80.769) (128,55.340) (256,32.152) (512,20.870)};
+\addplot[bad,thick,mark=triangle*] coordinates {(8,92.157) (32,79.982) (64,51.381) (128,34.153) (256,18.359) (512,12.263)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth,height=5cm,xmode=log,log basis x=2,xtick={8,32,128,512},xticklabels={8,32,128,512},
+ xlabel={Documents $D$ (Zipf $s=0.6$)},ylabel={Time for 768 requests (s)},grid=major,legend style={font=\scriptsize},legend pos=north west,
+ ticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[meas,thick,mark=*] coordinates {(8,5.343) (32,5.942) (64,6.619) (128,9.208) (256,11.771) (512,13.112)};
+\addplot[c2,thick,mark=square*] coordinates {(8,7.289) (32,7.067) (64,7.648) (128,10.297) (256,12.163) (512,12.959)};
+\addplot[bad,thick,mark=triangle*] coordinates {(8,6.589) (32,7.789) (64,10.484) (128,11.839) (256,13.379) (512,14.286)};
+\end{axis}
+\end{tikzpicture}
+\caption{P1: prefix-cache hit rate (left) and time to serve 768 requests (right) as the set of shared
+documents grows; top: Zipf $s=1.0$, bottom: $s=0.6$ (flatter popularity). Each document is 1{,}024 tokens;
+the shrunken caches hold 32 documents per \tpone{} copy and 74 for \tptwo{}.}
+\label{fig:p1}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{P1 numbers: \tptwo{} / two copies with affinity routing / two copies with random routing.
+Imbalance = requests on the busier copy over the mean (affinity routing).}
+\label{tab:p1}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrcccr}
+\toprule
+Zipf $s$ & $D$ & Hit rate (\%) & Time for 768 requests (s) & Median TTFT (ms) & Imbalance \\
+\midrule
+1.0 & 8 & 93 / 93 / 92 & 5.56 / 7.79 / 6.76 & 35 / 29 / 29 & 1.22 \\
+1.0 & 32 & 90 / 90 / 82 & 5.85 / 7.98 / 7.54 & 39 / 29 / 30 & 1.20 \\
+1.0 & 64 & 84 / 82 / 68 & 6.44 / 8.68 / 8.67 & 45 / 31 / 50 & 1.19 \\
+1.0 & 128 & 74 / 72 / 58 & 7.84 / 9.23 / 9.50 & 74 / 48 / 71 & 1.17 \\
+1.0 & 256 & 63 / 60 / 47 & 8.89 / 9.72 / 10.58 & 97 / 70 / 105 & 1.09 \\
+1.0 & 512 & 54 / 52 / 40 & 9.88 / 10.50 / 11.14 & 120 / 83 / 112 & 1.10 \\
+0.6 & 8 & 93 / 93 / 92 & 5.34 / 7.29 / 6.59 & 30 / 29 / 29 & 1.13 \\
+0.6 & 32 & 90 / 90 / 80 & 5.94 / 7.07 / 7.79 & 36 / 29 / 38 & 1.06 \\
+0.6 & 64 & 84 / 81 / 51 & 6.62 / 7.65 / 10.48 & 48 / 30 / 86 & 1.04 \\
+0.6 & 128 & 61 / 55 / 34 & 9.21 / 10.30 / 11.84 & 104 / 84 / 128 & 1.03 \\
+0.6 & 256 & 36 / 32 / 18 & 11.77 / 12.16 / 13.38 & 158 / 132 / 156 & 1.03 \\
+0.6 & 512 & 24 / 21 / 12 & 13.11 / 12.96 / 14.29 & 188 / 154 / 176 & 1.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.}
+\begin{itemize}
+\item \textbf{One cache beats two.} \tptwo{} has the highest hit rate everywhere; two copies match it
+only with affinity routing, and random routing (the default of a plain load balancer) loses up to 33
+points of hit rate once the documents no longer fit twice (Zipf 0.6, $D=64$: 51\% vs 84\%).
+\item \textbf{\tptwo{} also finishes first}: 1.2--1.4$\times$ faster than the best two-copy system while
+the documents fit, shrinking to parity at $D=512$ where every system misses most of the time. For
+Qwen3-8B the per-step speedup of TP and the larger shared cache point the same way.
+\item \textbf{Affinity has a cost}: hot documents pile up on one copy (imbalance up to 1.22 with
+Zipf 1.0), which is why affinity is \emph{slower} than random routing for small $D$ despite equal hits.
+\item \textbf{Median TTFT favours the copies} in bursts: each copy prefills only half of a wave, so one
+cache miss delays 8 requests instead of 16. At the 95th percentile the systems are close. A serving-mode
+run with continuous arrivals would be needed to settle this.
+\end{itemize}
+For an 8B model on NVLink the answer to ``one cache or two'' is therefore one: TP gives both the faster
+step and the larger, unduplicated cache. The model-size runs (Section~\ref{sec:modelsize}) test where the
+compute side flips; for small models two copies with affinity routing would be the candidate.
+
+\paragraph{The same experiment with Qwen3-1.7B (N35, N36).} At 1.7B the compute of \tptwo{} and two
+copies ties (Section~\ref{sec:modelsize}) and the weights are small, so \tptwo{}'s cache is only 3\%
+larger than two copies together (\num{1288144} vs $2\times$\num{624208} tokens; we shrank caches in the
+same ratio, 2.06). Figure~\ref{fig:p117}: while documents fit, \tptwo{} and randomly routed copies finish
+within 2\% of each other (affinity is up to 19\% slower, from load imbalance); once they do not, two copies with affinity routing finish \emph{first}, up to $1.29\times$ faster
+than \tptwo{} (Zipf 0.6, $D=512$: 4.06 vs 5.25\,s) at practically equal hit rates (21\% vs 22\%).
+Misses make the work prefill-heavy, and for a small model a prefill on one GPU is cheaper than the
+same prefill split across two with 56 all-reduces. Random routing again loses hit rate (down to 12\%).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth,height=5cm,xmode=log,log basis x=2,xtick={8,32,128,512},xticklabels={8,32,128,512},
+ xlabel={Documents $D$ (Zipf $s=1.0$)},ylabel={Time for 768 requests (s)},grid=major,legend style={font=\scriptsize},legend pos=north west,
+ ticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[meas,thick,mark=*] coordinates {(8,3.098) (32,3.190) (64,3.308) (128,3.676) (256,4.087) (512,4.283)};
+\addplot[c2,thick,mark=square*] coordinates {(8,3.684) (32,3.673) (64,3.606) (128,3.618) (256,3.577) (512,3.690)};
+\addplot[bad,thick,mark=triangle*] coordinates {(8,3.167) (32,3.256) (64,3.338) (128,3.355) (256,3.573) (512,3.689)};
+\legend{TP=2,2 copies + affinity,2 copies + random}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth,height=5cm,xmode=log,log basis x=2,xtick={8,32,128,512},xticklabels={8,32,128,512},
+ xlabel={Documents $D$ (Zipf $s=0.6$)},ylabel={Time for 768 requests (s)},grid=major,legend style={font=\scriptsize},legend pos=north west,
+ ticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[meas,thick,mark=*] coordinates {(8,3.028) (32,3.159) (64,3.455) (128,4.200) (256,4.883) (512,5.252)};
+\addplot[c2,thick,mark=square*] coordinates {(8,3.317) (32,3.122) (64,3.172) (128,3.578) (256,3.962) (512,4.060)};
+\addplot[bad,thick,mark=triangle*] coordinates {(8,2.979) (32,3.143) (64,3.592) (128,3.833) (256,4.167) (512,4.360)};
+
+\end{axis}
+\end{tikzpicture}
+\caption{P1 with Qwen3-1.7B: time to serve 768 requests. Compare Figure~\ref{fig:p1} (8B), where \tptwo{}
+is always first.}
+\label{fig:p117}
+\end{figure}
+
+\paragraph{Serving mode: continuous arrivals (N38--N41).} Waves exaggerate head-of-line blocking, so we
+repeated the comparison with open-loop Poisson arrivals on vLLM's async engine
+(\path{harness/prefix_cache_serve.py}): the same arrival schedule for every system, each request
+submitted at its time, TTFT measured on the client and including queueing (Zipf 1.0, 768 requests;
+two rates per model, between about 40\% and 85\% of the burst-mode throughput). Table~\ref{tab:serve}.
+
+\begin{table}[h]
+\centering
+\caption{TTFT under Poisson arrivals (ms): \tptwo{} / two copies + affinity / two copies + random.}
+\label{tab:serve}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrcccc}
+\toprule
+Model & $D$ & Rate (req/s) & Hit rate (\%) & p50 & p90 & p99 \\
+\midrule
+8B & 32 & 40 & 90/90/82 & 15/19/20 & 18/24/37 & 61/62/77 \\
+8B & 32 & 70 & 90/90/82 & 16/21/21 & 19/28/39 & 53/52/58 \\
+8B & 128 & 40 & 74/72/58 & 16/22/29 & 31/40/54 & 58/77/88 \\
+8B & 128 & 70 & 74/72/58 & 18/23/36 & 40/45/66 & 81/82/116 \\
+8B & 512 & 40 & 54/52/40 & 26/34/36 & 42/52/58 & 69/79/88 \\
+8B & 512 & 70 & 54/52/40 & 38/40/48 & 69/76/101 & 154/137/164 \\
+\midrule
+1.7B & 32 & 80 & 90/90/82 & 11/11/11 & 16/18/21 & 37/25/46 \\
+1.7B & 32 & 140 & 90/90/82 & 13/14/14 & 20/21/24 & 38/29/31 \\
+1.7B & 128 & 80 & 72/72/58 & 13/13/14 & 21/20/23 & 32/30/31 \\
+1.7B & 128 & 140 & 72/72/58 & 17/15/18 & 30/25/29 & 54/34/40 \\
+1.7B & 512 & 80 & 52/52/40 & 17/14/15 & 29/23/25 & 45/31/32 \\
+1.7B & 512 & 140 & 52/52/40 & 26/18/19 & 40/27/29 & 57/36/38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For 8B, \tptwo{} now has the lowest median and p90 TTFT in every case (median 3--26\% below the best
+two-copy system); the burst-mode advantage of the copies disappears with continuous arrivals. For 1.7B,
+two copies with affinity routing have the lowest median and tail once documents exceed the cache
+($D=512$: median 14 vs 17\,ms and 18 vs 26\,ms, p99 31 vs 45 and 36 vs 57\,ms), and are on par or better while
+they fit. Random routing always has the lowest hit rate. The serving runs therefore confirm the
+burst-mode conclusion on both sides of the crossover.
+
+\paragraph{P1 conclusion.} ``One cache or two'' has a model-size answer on NVLink: for 8B (and by the
+decode results, 4B) use \tptwo{} --- faster steps \emph{and} the bigger, unduplicated cache. For 1.7B use
+two copies with document-affinity routing once the shared documents exceed the cache; never route
+randomly when they do not fit twice. A cache-aware router therefore matters exactly where TP stops
+paying, which links P1 to the original TP-vs-copies question.
+
+
+
+
+%========================================================================================
+\section{P2 and P3: approximate reuse of a passage cached in another context}
+\label{sec:p23}
+
+\subsection{Mechanism and one key observation}
+A passage that appears again after \emph{different} preceding text cannot use prefix caching, but its
+old KV (a \emph{copy}) is close to what a fresh computation would give. Selective reuse (CacheBlend,
+KVShare; the gate in the teammate's plan) runs layers 1--5 fresh for every row and scores each row
+of the passage at layer 5:
+\begin{equation}
+s_i \;=\; \frac{1}{H}\sum_{h=1}^{H} a_{i,h}\,\bigl\lVert V^{(5)}_{\mathrm{fresh}}[i,g(h)] - V^{(5)}_{\mathrm{copy}}[i,g(h)]\bigr\rVert_1 ,
+\label{eq:gate}
+\end{equation}
+where $a_{i,h}$ is the attention from the question rows to row $i$ (averaged over the last $\le 32$
+question tokens) and $g(h)$ maps query head $h$ to its KV head. Rows with $s_i<\tau$ reuse the copy's
+K/V in layers 6--36 (keys re-rotated to the new position); the others are recomputed.
+
+\paragraph{Observation.} $a$ and $V^{(5)}_{\mathrm{fresh}}$ depend only on the \emph{target}
+request, and a copy's $V^{(5)}$ is the fresh $V^{(5)}$ of the request that created it. Hence one
+5-layer pass per request (about 14\% of a full prefill) gives the exact gate outcome for \emph{every}
+(copy, target) pair. Two consequences: (i) for routing between two GPUs (P2) the exact choice is
+available before dispatch if each copy's layer-5 values (\SI{2}{KiB} per token) are kept on both
+GPUs, so a learned predictor is not needed; (ii) we can evaluate any cache policy (P3) offline,
+exactly in rows saved, from a single precomputed pair table.
+
+\subsection{Workload and measurement}
+HotpotQA (distractor setting, dev split). 500 questions, each asked repeatedly with Zipf popularity
+($s=0.8$); every request contains the question's 2 supporting paragraphs and 4 distractors drawn with
+Zipf popularity ($s=1.0$) from a pool of 300 paragraphs, in random order, so the same paragraph
+recurs after different neighbours. 2{,}000 requests, mean prompt 778 tokens, passages capped at 200
+tokens; each passage is tokenized separately so its token IDs are identical wherever it appears.
+The 5-layer pass (\texttt{harness/kvreuse\_probe.py probe}, Qwen3-8B BF16, HF transformers) stores
+$V^{(5)}$ and $a$ for passage rows and evaluates Eq.~\eqref{eq:gate} for every pair (copy, later
+occurrence of the same passage; up to 256 most recent copies per target). Thresholds $\tau$ are set
+as global quantiles so that 95, 85, 70 or 50\% of rows pass. Time is \emph{modeled}, not measured end
+to end, from our H100 prefill fit: $t = \SI{8.8}{ms} + \SI{22.9}{\micro s}\cdot(N\cdot 5/36 + A\cdot 31/36)$
+for $N$ prompt rows of which $A$ are recomputed in layers 6--36. Answer quality \emph{is} measured:
+the KV-swap path (\texttt{quality}) regenerates answers with copied K/V for the passing rows and
+compares them with the dense answer and the gold answer. Self-tests on Qwen3-0.6B: swapping a row with
+its own KV reproduces the dense logits exactly; re-rotated keys match keys computed at the new
+position to $3\times10^{-5}$ (relative $10^{-7}$).
+
+\subsection{H1/H2: how much do copies differ, and is it predictable?}
+The probe covered all 2{,}000 requests in \SI{35}{s} on one H100 (Qwen3-8B, layers 1--5) and gave
+\num{705802} (copy, target) pairs; the whole job took 52\,s. At the 85\% threshold the pass fraction
+of a pair has mean 0.83 (p10/p50/p90 = 0.64/0.87/0.96, coefficient of variation 0.17).
+Table~\ref{tab:h1} decomposes where the variation comes from.
+
+\begin{table}[h]
+\centering
+\caption{Where the variation in rows saved comes from (fraction of rows of a passage that pass the
+gate, 85\% threshold, \num{705802} pairs).}
+\label{tab:h1}
+\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Mean pass fraction (p10 / p50 / p90) & 0.83 (0.64 / 0.87 / 0.96) \\
+Share of variance between passages & 32\% \\
+Share of variance explained by the target occurrence & 86\% \\
+Std.\ across candidate copies for a fixed target (mean over 9{,}982 targets) & 0.041 \\
+Range across candidate copies for a fixed target (mean) & 0.13 \\
+Copy persistence: corr.\ of first-half vs second-half uses (8{,}748 copies) & 0.86 \\
+\quad same, after removing each passage's mean & $-0.17$ \\
+Corr.\ with same-pair layer-5 value MSE (Spearman) & $-0.59$ \\
+Corr.\ with overlap of preceding passages (Spearman) & 0.21 \\
+Corr.\ with position shift $|p_{\mathrm{target}}-p_{\mathrm{copy}}|$ (Spearman) & $-0.34$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.} The \emph{target} decides almost everything: once the new request is fixed, the
+copies on offer differ by only about 4\% of the passage's rows. A copy's quality looks persistent
+(correlation 0.86), but only because some passages are easy and some hard; within a passage, a copy's
+past says nothing about its future ($-0.17$). This is the central number for both proposals: history
+per copy carries no information beyond the passage identity.
+
+\subsection{P2: choosing between the copies on two GPUs}
+For every target occurrence with $\ge 2$ copies we sampled two copies (one per GPU; up to 3 samples,
+\num{28566} decisions) and compared policies by rows lost against the best choice.
+Table~\ref{tab:p2} gives the result in modeled milliseconds per passage occurrence.
+
+\begin{table}[h]
+\centering
+\caption{P2, choosing which GPU's copy to use (85\% threshold). Regret = recompute time lost against the
+best of the two copies, per passage occurrence. Pull = route anywhere, then copy the better KV over
+(only when it saves more than it costs).}
+\label{tab:p2}
+\small
+\begin{tabular}{lrr}
+\toprule
+Policy & Regret (\si{\micro s}) & Best choice made \\
+\midrule
+Random & 47 & 57\% \\
+Newest copy & 48 & 57\% \\
+Metadata (overlap of preceding passages) & 27 & 66\% \\
+History of the copy (teammate's signal) & 35 & 67\% \\
+History + margin/MSE, shrunk to the running mean & 39 & 65\% \\
+Pull the better copy over NVLink & 24 & 76\% \\
+Pull through host memory & 43 & 61\% \\
+\textbf{Probe first (exact, one shared 5-layer pass)} & \textbf{0} & \textbf{100\%} \\
+\midrule
+\multicolumn{3}{l}{The choice matters ($>$5\% of rows) in 30\% of cases; mean $|\Delta|$ = 4.8 rows = \SI{95}{\micro s}.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.} (1) An exact choice is free, as argued in Section~\ref{sec:p23}: the shared
+probe makes any predictor unnecessary. (2) More importantly, the \emph{whole} opportunity is small: a
+random choice loses \SI{47}{\micro s} per passage, about \SI{0.2}{ms} per request against a modeled
+time-to-first-token of 15--27\,ms (about 1\%), before any queueing effects. Per-copy history does
+worse than simple metadata, consistent with H2. On this workload the routing question of the original
+plan has too little headroom to be worth a live router; the time is better spent on what to cache (P3)
+and on whether to keep one cache or two (P1).
+
+\subsection{P3: which copies to keep}
+A cache of capacity $C$ tokens is simulated on the CPU over the same 2{,}000 requests; copies are chosen
+exactly (probe), so policies differ only in what they keep. $W$ = \num{106514} tokens (passages that
+occur at least twice). Admission: the target's own fresh copy is admitted on a miss or when the reused
+copy saved less than $\rho = 0.5$ of the passage. Table~\ref{tab:p3} lists modeled prefill time per
+request (dense: \SI{26.6}{ms}).
+
+\begin{table}[h]
+\centering
+\caption{P3, modeled prefill time per request (ms) for cache sizes $C$ (85\% threshold, $\rho=0.5$).
+GDSF: classic size/frequency-aware cache assuming every hit saves the whole passage. ER (ours): GDSF
+with the \emph{measured} rows saved per hit. Oracle: Belady-style look-ahead (a heuristic reference,
+not a proven optimum). No cache: 26.6; unlimited cache: 15.4.}
+\label{tab:p3}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$C/W$ & LRU & LFU & GDSF & \textbf{ER} & Oracle & ER vs LRU rows \\
+\midrule
+0.05 & 22.88 & 22.44 & 22.21 & \textbf{22.05} & 20.30 & $-7.9\%$ \\
+0.10 & 21.35 & 21.24 & 20.79 & \textbf{20.71} & 19.11 & $-7.1\%$ \\
+0.20 & 19.67 & 19.66 & 19.35 & \textbf{19.14} & 17.71 & $-7.3\%$ \\
+0.35 & 18.22 & 18.28 & 18.05 & \textbf{17.93} & 16.65 & $-5.0\%$ \\
+0.50 & 17.30 & 17.25 & 17.23 & \textbf{17.08} & 16.08 & $-4.5\%$ \\
+1.00 & 15.69 & 15.71 & 15.70 & 15.69 & 15.41 & $-0.1\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.} ER recomputes 4--8\% fewer rows than LRU when the cache is small, but only 1--3\%
+fewer than GDSF: most of the gain is the classic size/frequency awareness, and the measured savings add
+little, because rows saved per hit vary little within a passage (H1/H2). The fraction of a hit that is
+useful is 0.86--0.87 for \emph{every} policy. The admission rule matters more than the eviction rule:
+with $\rho=1$ (replace the copy after any imperfect hit) LRU is best and the frequency-based policies
+recompute 18--64\% more rows than LRU, and at the 70\% threshold with $\rho=0.5$ LRU beats ER (Appendix CSV). The gap
+to the oracle (up to 18\% of rows, 8\% of time) says the remaining opportunity is in predicting \emph{which
+passages recur}, not how well a copy fits.
+
+\paragraph{Robustness: workload B.} A second trace (N37: 8 distractors instead of 4, flatter
+distractor popularity $s=0.8$, mean prompt 1{,}276 tokens, \num{1141001} pairs) reproduces H1/H2 and P2:
+copies for a fixed target differ by 3.8\% of rows, within-passage persistence is $-0.03$, and the choice
+of copy matters by \SI{87}{\micro s} per passage on average (random 43, metadata 30, history
+\SI{28}{\micro s} regret). It does \emph{not} reproduce the eviction result: here LRU recomputes the
+fewest rows at small caches (997 vs ER 1{,}025 vs GDSF 1{,}043 rows per request at $C=0.05W$; ER is
+within 2\% of LRU from $0.2W$ up and best at $0.75W$ and $W$). So the gain from measured reuse quality
+is workload-dependent and small in both directions; the oracle gap (8--21\% of rows) is again large.
+
+\paragraph{One pooled cache across two GPUs.} Splitting capacity $C$ into two caches of $C/2$ (requests
+alternate between GPUs) versus pooling them and pulling a copy over NVLink when it is on the other GPU
+(\SI{0.37}{\micro s} per token plus \SI{36}{\micro s} per transfer, measured):
+recompute-plus-transfer time per request falls from 11.0 to 9.8\,ms at $C=0.05W$, from 8.3 to 6.9\,ms
+at $0.2W$ and from 5.0 to 3.5\,ms at $W$ (ER; LRU similar). Pulling is worth it on NVLink at every size,
+which echoes P1: on two GPUs, \emph{one} logical cache beats two.
+
+\subsection{Answer quality with copied KV}
+For 333 requests (later half of the trace, at least two passages with an earlier copy; on average 5.6 copied passages
+= 693 of 789 prompt tokens, most recent copy) we generated greedy answers (16 tokens) densely and with the copy's K/V
+in layers 6--36 for the rows that pass the gate (Table~\ref{tab:qual}). ``Reuse all'' keeps layers
+1--5 fresh but reuses every candidate row above them.
+
+\begin{table}[h]
+\centering
+\caption{Answer quality (HotpotQA token F1, 333 requests, 95\% paired bootstrap CI of the change).}
+\label{tab:qual}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Variant & Rows reused & F1 vs gold & Change vs dense (CI) & Same answer as dense \\
+\midrule
+Dense (no reuse) & 0\% & 0.780 & -- & 100\% \\
+Gate, 85\% pass & 86\% & 0.763 & $-0.017$ ($-0.038$, $+0.003$) & 89\% \\
+Gate, 70\% pass & 72\% & 0.749 & $-0.031$ ($-0.053$, $-0.010$) & 90\% \\
+Gate, 50\% pass & 52\% & 0.764 & $-0.015$ ($-0.036$, $+0.005$) & 91\% \\
+Reuse all (layers 6--36) & 100\% & 0.766 & $-0.013$ ($-0.035$, $+0.009$) & 87\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.} Approximate reuse costs about 1.5--3 F1 points here, and about one answer in
+ten changes. Recomputing more rows with this gate does \emph{not} buy quality back: reusing every
+row above layer 5 is as good as recomputing half of them. With the teammate's preregistered bound
+(at most 1 F1 point lost, lower confidence bound above $-1$) no variant qualifies. So on this workload
+the gate's job of protecting quality is not demonstrated; the layer-5 scores rank rows (they correlate
+with value drift) but not by their effect on the answer. This is worth a check against CacheBlend's
+own selection (key deviation, larger recompute budgets) before building anything on it.
+
+\paragraph{Controls: is the gate's choice of rows better than chance?} A second run (N34, 285 of the same
+requests) kept the recompute budget fixed at the gate's 50\% level per passage and changed only
+\emph{which} rows are reused (Table~\ref{tab:qualctl}).
+
+\begin{table}[h]
+\centering
+\caption{Same number of reused rows (51\%), different choice of rows; 285 requests.}
+\label{tab:qualctl}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Variant & F1 vs gold & Change vs dense (95\% CI) & Same answer as dense \\
+\midrule
+Dense & 0.782 & -- & 100\% \\
+Gate (lowest-score rows) & 0.760 & $-0.022$ ($-0.043$, $-0.001$) & 92\% \\
+Random rows & 0.769 & $-0.013$ ($-0.030$, $+0.003$) & 91\% \\
+Inverse gate (highest-score rows) & 0.771 & $-0.012$ ($-0.031$, $+0.006$) & 92\% \\
+Reuse all rows, all layers (none fresh) & 0.766 & $-0.016$ ($-0.040$, $+0.006$) & 88\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gate is no better than random rows, or even than its own inverse, and keeping layers 1--5 fresh
+does not matter either: on this workload every form of reuse costs 1--2 F1 points and about one
+answer in ten. Two readings are possible and the paper should say which we cannot yet separate:
+HotpotQA passages may be robust to context (each paragraph is self-contained), so any reuse is
+``good enough''; or the 1--2 points are lost on a few context-sensitive rows that no layer-5 score
+finds. Either way the gate as specified in the teammate's plan is not validated, and the speed side
+of selective reuse would have to be judged against plain full reuse, which needs no gate at all.
+
+
+
+
+%========================================================================================
+\section{What this means for the plan, and open issues}
+\label{sec:issues}
+
+\paragraph{Suggested framing for the paper.} The original question, \emph{when should two GPUs run one
+model with TP and when two copies}, now has three measured axes: context length (11/29), model size
+(Section~\ref{sec:modelsize}) and shared-prefix caching (P1). They agree: on NVLink, TP wins for $\ge$4B
+models, and the cache adds a second reason; at 1.7B compute ties and a cache-aware two-copy system wins
+when the shared documents exceed the cache. P2/P3 fit as a measured, mostly negative extension:
+approximate reuse across contexts is cheap to evaluate exactly, but on HotpotQA the choice of copy barely
+matters, measured-quality eviction is not reliably better than LRU or GDSF, and the layer-5 gate does not
+protect quality.
+This argues against building the live router of the teammate's plan, and for reporting P2/P3 as an
+offline study with the exactness observation as its method contribution.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item P2/P3 times are modeled from the measured H100 prefill fit, not measured end to end (no selective
+executor exists in vLLM~0.32); rows and answer quality are measured.
+\item One dataset (HotpotQA, paragraphs are fairly self-contained). Passages that refer back to earlier
+context (multi-turn chat, code) may make copies differ more; workload B (longer prompts, flatter popularity) confirmed P2 but reversed the small P3 gain.
+\item P1 uses an artificially shrunken cache with the measured capacity ratio, synthetic random-token
+documents and one popularity law per run; the serving-mode runs use a single seed per point.
+\item All runs are on NVLink; the PCIe pair (local dual-GPU machine) is still needed for the interconnect
+axis, and meow1 \texttt{/tmp2} was still closed on 11/30.
+\end{itemize}
+
+\paragraph{Issues during the night.}
+\begin{itemize}
+\item The dev partition had $\sim$44 jobs pending at 02:40; our first two jobs waited about 12 minutes.
+One \texttt{squeue} over ssh hung; later checks used \texttt{sacct} with a timeout, a handful of times
+minutes apart (no periodic polling).
+\item The nano5 venv has no \texttt{pyarrow}, so the HotpotQA trace was built locally and copied over.
+\item Two quality jobs stopped at their time budget (243 of 300 and 285 of 400 requests); the tables use
+what finished.
+\item The first P1 \tptwo{} run (510171) was a pilot without the popularity sweep; it is superseded.
+\end{itemize}
+
+\paragraph{Rules and budget.} Every job was started with \texttt{srun} in the \texttt{dev} partition with
+a time limit, at most two at a time, one step per command (no loops or arrays); no AI agent ran on nano5
+(commands were sent from a laptop); models and the dataset were downloaded on the login node with
+\texttt{hf download} as in \texttt{SETUP.md}. NCHC reported 172.8 GPU-minutes left on 11/27 04:00; by
+\texttt{sacct}, 68.2 were used on 11/29 and 72.9 overnight (jobs 510171--510257), leaving 31.7, which we kept as a
+reserve for the team.
+
+
+\end{document}

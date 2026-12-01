@@ -1,0 +1,12 @@
+{
+  "_comment": "Context-length sweep: same as sweep_main except input_len=16384 and batches 1,8,32. TP=1 skips batches whose KV does not fit (logged as SKIP).",
+  "model": "Qwen/Qwen3-8B",
+  "dtype": "bfloat16",
+  "input_len": 16384,
+  "output_len": 128,
+  "batches": [1, 8, 32],
+  "reps": 3,
+  "seed": 0,
+  "gpu_memory_utilization": 0.90,
+  "time_budget_s": 270
+}

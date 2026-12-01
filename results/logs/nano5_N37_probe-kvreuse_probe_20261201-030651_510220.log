@@ -1,0 +1,13 @@
+== step N37  experiment probe-kvreuse_probe  git 32cec06-dirty
+== job 510220 on hgpn17 at Tue Dec  1 03:06:51 CST 2026  args: probe kvreuse_probe.py probe --model /home/u4781754/vtp-store/hf/models/Qwen3-8B --trace /home/u4781754/vtp-store/data/kvtrace_hotpot_2000_b.json --out results/raw/kvprobe_h100_qwen3-8b_b
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, clocks.current.sm [MHz], clocks_event_reasons.active
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %, 31, 345 MHz, 0x0000000000000001
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 13849.69it/s]
+[kvreuse     9.6s] model loaded (36 layers, running 5); 2000 requests
+[kvreuse    61.0s] 5-layer passes done: 2000 requests in 51.3s
+[kvreuse    61.6s] thresholds (pass fraction -> tau): {0.95: 0.001982565503567457, 0.85: 0.0007080032955855131, 0.7: 0.0003252045717090368, 0.5: 0.00015273370081558824}
+[kvreuse    68.2s] pair table built in 6.6s
+[kvreuse    69.9s] wrote results/raw/kvprobe_h100_qwen3-8b_b.npz (1141001 pairs)
+== exit code 0 at Tue Dec  1 03:08:02 CST 2026

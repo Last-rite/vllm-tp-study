@@ -8,3 +8,12 @@ results/raw/*.tmp.json
 .env
 *.sqlite
 *.qdstrm
+# external datasets and generated traces (re-create with the commands in data_ext/README.md)
+data_ext/*
+!data_ext/README.md
+!data_ext/kvroute_tau.json
+# LaTeX build files
+reports/*.aux
+reports/*.log
+reports/*.out
+reports/*.toc

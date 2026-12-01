@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[section]{placeins}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+\sisetup{detect-all}
+\newcommand{\tpone}{TP\,=\,1}
+\newcommand{\tptwo}{TP\,=\,2}
+\newcommand{\pptwo}{PP\,=\,2}
+\definecolor{meas}{HTML}{1F77B4}
+\definecolor{pred}{HTML}{7F7F7F}
+\definecolor{bad}{HTML}{C0392B}
+
+\title{Context Length and Pipeline Parallelism on Two H100s:\\
+Results and Issues from the 2026-11-29 nano5 Runs}
+\author{vLLM TP study --- internal results report}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extended the tensor-parallelism (TP) study with two new axes on the nano5 H100 pair:
+prompt length (256 to 16{,}384 tokens) and pipeline parallelism (PP).
+With Qwen3-8B in BF16 on vLLM~0.32.0, the decode speedup of \tptwo{} over \tpone{} grows with
+context length, from $1.40\times$ at 256 tokens to $1.70\times$ at 8{,}192 tokens (batch 32),
+because TP splits the KV-cache reads as well as the weights. At 16{,}384 tokens and batch 32 a
+single GPU cannot hold the KV cache at all, while \tptwo{} runs it at \SI{16.06}{ms} per token.
+Our analytical model, calibrated only on \tpone{} runs and an all-reduce microbenchmark, predicted
+every long-context speedup within 3\% before the runs, although its absolute times are up to 20\%
+pessimistic at long context. At equal load, \tptwo{} delivers 1.2--1.3$\times$ the decode
+throughput of two independent model copies, close to the model's prediction, whereas \pptwo{} is
+slower than a single GPU in vLLM~0.32. About 14 of the 54 GPU-minutes spent were lost to two
+faulty GPUs on the cluster, which the new per-measurement GPU-state logging detected.
+\end{abstract}
+
+\section{Setup}
+
+\paragraph{Software and hardware.}
+All runs use the project's pinned environment: Python 3.11.18, torch 2.13.0 (cu129),
+vLLM 0.32.0 (cu129) and FlashInfer 0.7.0 prebuilt kernels, installed on a second nano5 account
+following \texttt{SETUP.md} N3. Hardware is two H100 80\,GB SXM GPUs connected by NVLink, in the
+\texttt{dev} partition (at most 2 GPUs, 4 CPU cores and 6 minutes per job). The model is Qwen3-8B
+in BF16 with greedy decoding and 128 output tokens. The all-reduce path is fixed to vLLM's
+CUSTOM kernel with NCCL as fallback, as in all earlier runs.
+
+\paragraph{Environment check.}
+Before new experiments, a short \tpone{} job (N13) reproduced the earlier runs from the other
+account (Table~\ref{tab:env}). The differences are within the 3\% run-to-run variation already seen
+between jobs, so data from both accounts can be combined.
+
+\begin{table}[!htbp]
+\centering
+\caption{Environment check: \tpone{}, 256-token prompts.}
+\label{tab:env}
+\begin{tabular}{lrrr}
+\toprule
+ & Earlier runs (median of 2 jobs) & This account (N13) & Difference \\
+\midrule
+Decode, batch 1  & \SI{6.51}{ms}  & \SI{6.67}{ms}  & $+2.5\%$ \\
+Decode, batch 64 & \SI{8.05}{ms}  & \SI{8.20}{ms}  & $+1.9\%$ \\
+Prefill, batch 1 & \SI{12.6}{ms}  & \SI{12.7}{ms}  & $+0.9\%$ \\
+Prefill, batch 64 & \SI{382.7}{ms} & \SI{381.8}{ms} & $-0.2\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Harness changes.}
+\begin{itemize}
+  \item \texttt{--pp}: pipeline-parallel size; \texttt{--max-num-seqs}: engine cap on running
+        requests; long-context configs \texttt{sweep\_ctx\{2k,8k,16k\}.json} (batches 1, 8, 32).
+  \item \texttt{--req-stats}: turns on vLLM's per-request engine timestamps. The new metric
+        \emph{steady decode time} is the median of
+        $(t_\text{last token} - t_\text{first token})/(n-1)$ over the requests whose prefill finished
+        \emph{last}; every step after their first token is pure decode. The old metric,
+        $(t_\text{e2e} - t_\text{prefill})/127$, subtracts two runs that both contain prefill, so
+        it inherits prefill variance when a batch spans several 16{,}384-token prefill chunks.
+        Turning the stats on did not change timings (\tpone{}, 2K: \SI{6.76}{} vs \SI{6.78}{ms}
+        at batch 1).
+  \item Per-measurement GPU state through NVML (SM clock, power, temperature, throttle reasons)
+        and the same fields in each job's start-up line.
+\end{itemize}
+
+\section{Results}
+
+\subsection{Context length: TP pays off more as context grows}
+
+Decode reads all weights and the whole KV cache every step. At long context the KV cache becomes
+the larger part (about 70\% of the bytes read at 8K and batch 32), and TP splits it across both
+GPUs, so the share of the step that TP accelerates grows. Table~\ref{tab:ctx} lists the measured
+steady decode times and the model's predictions, which were recorded before the runs.
+
+\begin{table}[!htbp]
+\centering
+\caption{Decode time per token and \tptwo{} speedup versus context length. ``Pred.''\ is the
+analytical model (v1), written down before the runs. 256-token rows use the earlier main runs
+and the old metric; the others use the steady metric. Spread across 3 repetitions is below 1\%
+in every new cell.}
+\label{tab:ctx}
+\begin{tabular}{rr rr rr rr r}
+\toprule
+ & & \multicolumn{2}{c}{\tpone{} (ms)} & \multicolumn{2}{c}{\tptwo{} (ms)} &
+   \multicolumn{2}{c}{Speedup} & Prefill \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Prompt & Batch & Meas. & Pred. & Meas. & Pred. & Meas. & Pred. & speedup \\
+\midrule
+256    & 1  & 6.51  & 6.51  & 4.46  & 4.71  & 1.46 & 1.38 & 0.76 \\
+256    & 8  & 6.69  & 6.64  & 4.66  & 4.80  & 1.44 & 1.38 & 1.48 \\
+256    & 32 & 7.18  & 7.09  & 5.12  & 5.08  & 1.40 & 1.40 & 1.40 \\
+2{,}048  & 32 & 10.10 & 10.44 & 6.38  & 6.75  & 1.58 & 1.55 & 1.64 \\
+8{,}192  & 1  & 6.83  & 6.97  & 4.71  & 4.94  & 1.45 & 1.41 & 1.61 \\
+8{,}192  & 8  & 9.62  & 10.35 & 6.18  & 6.65  & 1.56 & 1.56 & 1.64 \\
+8{,}192  & 32 & 18.33 & 21.92 & 10.80 & 12.50 & \textbf{1.70} & 1.75 & 1.65 \\
+16{,}384 & 1  & 7.23  & 7.45  & 5.00  & 5.18  & 1.45 & 1.44 & 1.63 \\
+16{,}384 & 8  & 12.62 & 14.18 & 7.81  & 8.56  & 1.62 & 1.66 & 1.68 \\
+16{,}384 & 32 & \multicolumn{2}{c}{\textcolor{bad}{does not fit}} & 16.06 & 20.15 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\linewidth, height=6cm,
+  xmode=log, log basis x=2,
+  xtick={256,2048,8192,16384}, xticklabels={256,2K,8K,16K},
+  xlabel={Prompt length (tokens)}, ylabel={\tptwo{} decode speedup},
+  ymin=1.3, ymax=1.85, grid=major, grid style={gray!25},
+  legend cell align=left,
+  legend style={font=\small, at={(0.5,-0.22)}, anchor=north, legend columns=2, draw=none}]
+\addplot[meas, thick, mark=*] coordinates {(256,1.40) (2048,1.58) (8192,1.70)};
+\addlegendentry{Batch 32, measured}
+\addplot[pred, dashed, mark=o] coordinates {(256,1.40) (2048,1.55) (8192,1.75) (16384,1.85)};
+\addlegendentry{Batch 32, model}
+\addplot[meas!60!black, thick, mark=square*] coordinates {(256,1.44) (8192,1.56) (16384,1.62)};
+\addlegendentry{Batch 8, measured}
+\addplot[meas!35, thick, mark=triangle*] coordinates {(256,1.46) (8192,1.45) (16384,1.45)};
+\addlegendentry{Batch 1, measured}
+\end{axis}
+\end{tikzpicture}
+\caption{The \tptwo{} speedup grows with context length when the batch is large enough for the
+KV cache to dominate the bytes read per step. The model's 16K, batch-32 point has no measured
+counterpart because \tpone{} cannot hold that workload.}
+\label{fig:ctx}
+\end{figure}
+
+\paragraph{Findings.}
+\begin{enumerate}
+  \item \textbf{Speedup grows with context.} At batch 32 the decode speedup rises from $1.40\times$
+        (256 tokens) to $1.58\times$ (2K) and $1.70\times$ (8K). At batch 1 the KV cache stays
+        small and the speedup stays at about $1.45\times$ (Figure~\ref{fig:ctx}).
+  \item \textbf{TP enables workloads one GPU cannot run.} \tpone{} has room for 393{,}088 KV-cache
+        tokens; 16K at batch 32 needs 528{,}384 and is skipped. \tptwo{} has room for about
+        913{,}000 tokens (2.3$\times$, because splitting the weights frees memory on each GPU)
+        and runs it at \SI{16.06}{ms} per token.
+  \item \textbf{Prefill speeds up by 1.6--1.7$\times$} for every long prompt, versus $0.76\times$
+        (slower) for a single 256-token prompt, where fixed overhead dominates.
+  \item \textbf{The model predicts speedups well and absolute times less well.} All speedups
+        measured in the new 2K--16K runs are within 3\% of the predictions; at 256 tokens and
+        small batches the model underestimates the speedup by up to 6\% (batch 1: 1.38 predicted,
+        1.46 measured). Absolute times are overestimated by up to
+        20\% (8K, batch 32, \tpone{}: 21.92 vs \SI{18.33}{ms}). KV-cache reads evidently run closer
+        to peak memory bandwidth than the single efficiency factor fitted on short-context decode
+        assumes. A separate efficiency for KV reads would fix this.
+\end{enumerate}
+
+\subsection{TP versus two copies versus pipeline parallelism}
+
+Table~\ref{tab:par} compares four ways to use the same two GPUs at equal load (requests in
+flight). ``Two copies'' means two independent \tpone{} engines, each serving half the requests;
+its throughput is computed from the \tpone{} measurement at half the load, assuming no
+interference between the two.
+
+\begin{table}[!htbp]
+\centering
+\caption{Decode throughput (tokens/s) at equal load, 256-token prompts.}
+\label{tab:par}
+\begin{tabular}{rrrrr}
+\toprule
+Requests in flight & One GPU & Two copies & \tptwo{} & \pptwo{} \\
+\midrule
+32  & 4{,}460  & 4{,}660 (16 each)  & \textbf{6{,}250}  & 4{,}210 \\
+128 & 13{,}330 & 15{,}900 (64 each) & \textbf{19{,}160} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings.}
+\begin{enumerate}
+  \item \textbf{\tptwo{} beats two copies by 1.2--1.3$\times$} for an 8B model. Decode is
+        memory-bound, and TP halves the weight bytes each GPU reads per step. At 128 requests the
+        two-copies/\tptwo{} throughput ratio is 0.83; the model predicted 0.81. The model predicts
+        that this crossover moves to smaller models (about 4B parameters on NVLink), where the 72
+        all-reduces per token dominate.
+  \item \textbf{\pptwo{} does not speed up decode in vLLM~0.32 on one node.} With all requests in
+        one batch, \pptwo{} matches a single GPU (\SI{6.77}{} vs \SI{6.67}{ms} at batch 1;
+        \SI{8.72}{} vs \SI{8.20}{ms} at batch 64): the classic pipeline bubble. Capping the engine
+        at 32 running requests did not create two micro-batches. vLLM processed the requests in
+        waves of 32 at \SI{7.6}{ms} per token, slower than one GPU at the same load
+        (\SI{7.18}{ms}). PP remains useful for fitting models larger than one GPU, not for speed.
+\end{enumerate}
+
+\section{Issues encountered}
+
+\begin{table}[!htbp]
+\centering
+\caption{Issues, their effect and how they were handled.}
+\label{tab:issues}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{4.2cm}L{5.1cm}L{5.1cm}}
+\toprule
+Issue & Effect & Handling \\
+\midrule
+One GPU on node \textbf{hgpn01} overheats (86--90\,\textdegree C, NVML reason 0x20, SM clock
+down to \SI{345}{MHz}; already 51--62\,\textdegree C idle) &
+Several-fold slowdowns; 2 \tptwo{} 2K runs degraded with each repetition; 6 later runs invalid &
+Detected by GPU-state logging; runs marked invalid in \texttt{RUNS.md}; later jobs use
+\texttt{--exclude} \\ \addlinespace
+One GPU on node \textbf{hgpn05} reports ``GPU requires reset'' &
+2 jobs crashed at start-up (\texttt{invalid device ordinal}) &
+Excluded hgpn05 as well \\ \addlinespace
+Some healthy GPUs run at \SI{1590}{MHz} instead of \SI{1980}{MHz} with no throttle flag
+(hgpn01 in N20; hgpn21 in N21/N23) &
+\tptwo{} runs at the pace of the slower GPU; affects compute-bound prefill more than decode &
+Recorded per run as a caveat; decode speedups still match predictions \\ \addlinespace
+\texttt{SLURM\_EXCLUDE} environment variable was ignored &
+2 extra runs landed on the faulty node &
+Added \texttt{VTP\_EXCLUDE}, which passes \texttt{--exclude} explicitly to \texttt{srun} \\ \addlinespace
+Old decode metric absorbs prefill variance for multi-chunk prefill &
+Noisy batch-32 decode times at 2K and above &
+New steady decode metric from vLLM's per-request timestamps (no overhead) \\ \addlinespace
+\texttt{max\_num\_seqs} caps running requests, not batch size &
+The intended micro-batched PP test measured waves of 32 instead &
+Reported as what it is; a token-budget cap is a possible future test \\ \addlinespace
+Login node's Python had no \texttt{pip} &
+Environment setup stopped at step 1 &
+Installed pip from Python's bundled \texttt{ensurepip} (no download) \\ \addlinespace
+CSIE workstation \texttt{/tmp2} offline after a security incident &
+RTX\,4090 (PCIe) runs impossible; home quota of about 2\,GB is too small &
+Use a teammate's local dual-GPU machine as the PCIe platform \\ \addlinespace
+\texttt{wallet} prints unreadable output &
+No official quota figure &
+Usage summed from one \texttt{sacct} query \\ \addlinespace
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rule compliance.}
+All work followed the course rules for nano5: no AI agent ran on nano5 (commands were sent from
+a local machine and code was copied over), no periodic polling of Slurm or disk usage, only the
+\texttt{dev} partition with explicit time limits, at most one job running at a time, and no GPU
+code on the login node.
+
+\paragraph{GPU budget.}
+The account had 960 GPU-minutes in total. One \texttt{sacct} query showed 733 used before these
+runs, so about 227 remained. These runs used about 54 GPU-minutes (about 14 of them lost to the
+faulty GPUs), leaving roughly 173. This is an estimate from Slurm's job accounting, not the
+official \texttt{wallet} figure.
+
+\section{Next steps}
+\begin{enumerate}
+  \item Commit the harness changes, configs, raw data and \texttt{RUNS.md} entries so the team
+        shares them.
+  \item Add a separate KV-read efficiency to the model (fixes the 20\% absolute error) and the
+        fixed per-step overhead term (fixes small-batch prefill).
+  \item Re-run \tptwo{} at 2K for batches 1 and 8 (the only valid 2K \tptwo{} run used batch 32).
+  \item Measure the PCIe platform on the local dual-GPU machine (all-reduce $\alpha$, then the same
+        sweeps) to test whether the crossover moves as the model predicts.
+  \item Optionally, the model-size axis on nano5 (Qwen3-1.7B, 4B, 14B) to test the predicted
+        TP-versus-copies crossover.
+  \item Report the faulty GPUs on hgpn01 and hgpn05 to the TAs.
+\end{enumerate}
+
+\appendix
+\section{Run index}
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+Job & Step & Experiment & Node & Status & Used \\
+\midrule
+508015 & N13  & \tpone{} smoke (environment check) & hgpn01 & ok & setup \\
+508017 & N14  & \pptwo{} smoke, one batch          & hgpn01 & ok & yes \\
+508018 & N15  & \tpone{} 2K (old metric)           & hgpn01 & ok & no \\
+508021 & N16  & \tptwo{} 2K (old metric)           & hgpn01 & \textcolor{bad}{degraded (hot GPU)} & no \\
+508024 & N15  & \tpone{} 2K                        & hgpn01 & ok & yes \\
+508025 & N16  & \tptwo{} 2K                        & hgpn01 & \textcolor{bad}{degraded (hot GPU)} & no \\
+508044 & N16d & \tptwo{} 2K, batch 32 $\times$6     & hgpn01 & ok, stable & yes \\
+508047 & N17  & \tpone{} 8K                        & hgpn01 & ok & yes \\
+508054 & N18  & \tptwo{} 8K                        & hgpn18 & ok & yes \\
+508062 & N19  & \tpone{} 16K (batch 32 skipped)    & hgpn01 & ok & yes \\
+508064 & N20  & \tptwo{} 16K                       & hgpn01 & ok (1590\,MHz caveat) & yes \\
+508067 & N21  & \pptwo{}, capped at 32             & hgpn01 & \textcolor{bad}{invalid (hot GPU)} & no \\
+508070 & N22  & \tpone{} batch 128                 & hgpn01 & \textcolor{bad}{invalid (hot GPU)} & no \\
+508071 & N23  & \tptwo{} batch 128                 & hgpn01 & \textcolor{bad}{invalid (hot GPU)} & no \\
+508073 & N21  & \pptwo{}, capped at 32             & hgpn01 & \textcolor{bad}{invalid (hot GPU)} & no \\
+508075 & N22  & \tpone{} batch 128                 & hgpn01 & ok & yes \\
+508076 & N23  & \tptwo{} batch 128                 & hgpn01 & \textcolor{bad}{invalid (hot GPU)} & no \\
+508079 & N21  & \pptwo{}, capped at 32             & hgpn05 & \textcolor{bad}{failed (GPU reset)} & no \\
+508081 & N23  & \tptwo{} batch 128                 & hgpn05 & \textcolor{bad}{failed (GPU reset)} & no \\
+508122 & N21  & \pptwo{}, capped at 32             & hgpn21 & ok (1590\,MHz caveat) & yes \\
+508125 & N23  & \tptwo{} batch 128                 & hgpn21 & ok (1590\,MHz caveat) & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raw files are in \texttt{results/raw/} (prefix \texttt{h100\_Qwen3-8B\_}, timestamp
+\texttt{20261129-*}); logs are in \texttt{results/logs/}; the full index with reasons is in
+\texttt{results/RUNS.md}.
+
+\end{document}
