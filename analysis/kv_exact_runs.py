@@ -26,9 +26,10 @@ def matching_runs(left, right):
 def features(ep, prompt, worker, prior_l1, scale):
     n = ep["length"]
     prior_prompt = ep["primes"][worker]
-    if prior_prompt["start"] != 41 or prompt["start"] != 41:
-        raise ValueError("unexpected passage offset")
-    head, tail = matching_runs(prompt["tokens"][:40], prior_prompt["tokens"][:40])
+    start = prompt["start"]
+    if prior_prompt["start"] != 41 or start < 41 or prompt["tokens"][start-1] != prior_prompt["tokens"][40]:
+        raise ValueError("expected 40 content tokens followed by the same delimiter")
+    head, tail = matching_runs(prompt["tokens"][start-41:start-1], prior_prompt["tokens"][:40])
     values = public_features(ep, prompt, worker, n)
     values.update(head=head/40, tail=tail/40)
     if prior_l1 is not None:
