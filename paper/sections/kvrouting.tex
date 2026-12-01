@@ -1,0 +1,65 @@
+% Case study: routing between cached KV copies on N GPUs (offline simulation on measured gate
+% outcomes). Data: results/raw/kvprobe_h100_qwen3-8b{,_b}.npz (steps N27/N37, second account);
+% analysis: analysis/kv_ngpu_router.py, figure: analysis/kv_ngpu_plot.py.
+\section{Case Study: Routing Among Cached KV Copies on $N$ GPUs}
+\label{sec:kvrouting}
+
+With replicas instead of TP, each GPU keeps its own KV cache, and in retrieval-augmented
+generation the same retrieved passage is often cached on several GPUs after \emph{different}
+preceding text.
+Such a copy can be reused approximately: CacheBlend~\cite{yao2025cacheblend} and
+KVShare~\cite{yang2025kvshare} recompute the first layers fresh, score each passage token by how much
+its cached values deviate, weighted by the question's attention, and recompute only tokens above a
+threshold.
+Copies made after different text need different amounts of recomputation, so a router could send
+each request to the GPU whose copy is cheapest.
+We ask how much a router can gain as the number of GPUs $N$ grows, and what information it needs.
+
+\paragraph{Method.}
+The score of a token depends only on the new request and on the copy's layer-5 values, which equal
+the fresh layer-5 values of the request that created the copy.
+One five-layer forward pass per request therefore yields the exact number of recomputed tokens for
+\emph{every} (copy, request) pair.
+We ran Qwen3-8B (BF16, H100, 35--51\,s per trace) on two 2{,}000-request traces built from
+HotpotQA~\cite{yang2018hotpotqa}: each request holds a question's two supporting paragraphs and four
+or eight distractors with Zipf popularity, so popular paragraphs recur after changing neighbours
+(mean prompts of 778 and 1{,}276 tokens; 705{,}802 and 1{,}141{,}001 pairs; threshold at the 85th
+percentile of scores).
+A system with $N$ GPUs is simulated by giving each GPU one of the earlier copies of a passage.
+Routers see only information available at dispatch and are fitted on the first half of each trace
+and evaluated on the second (3{,}474--9{,}547 test targets per point).
+They are: \emph{history}, the copy's mean reuse rate in its earlier verifications;
+\emph{most similar context}, the copy whose preceding paragraphs best match the request;
+\emph{metadata}, a ridge regression on context features (identical preceding paragraphs, set
+overlap, position shift, age, length); \emph{metadata + history}, the same with the copy's history;
+and \emph{probe first}, which runs the shared five-layer pass before dispatch and picks the best
+copy exactly.
+
+\begin{figure}[t]
+  \centering
+  \maybefig{kv_ngpu}
+  \caption{Routing a request to one of $N$ GPUs that each hold a different cached copy of the same
+    passage (simulation on measured gate outcomes; solid: 4 distractors, dashed: 8). Left: prefill
+    compute saved per reused passage versus a random choice. Right: share of the best-of-$N$ saving
+    each router captures; metadata and metadata\,+\,history overlap.}
+  \label{fig:kvngpu}
+\end{figure}
+
+\paragraph{Results.}
+Figure~\ref{fig:kvngpu} shows two effects.
+First, the opportunity grows only logarithmically with $N$: the best copy saves 44--48\,$\mu$s of
+prefill per passage over a random one at $N=2$ and 120--142\,$\mu$s at $N=16$; with about five
+reused passages per request that is 1--2\% and 3--5\% of a modeled time to first token of
+15--27\,ms, while the cache space spent on duplicate copies
+grows linearly with $N$.
+Second, the router needs context, not history.
+A metadata model captures 67--75\% of the best-of-$N$ saving at every $N$; adding the copy's
+verification history changes this by at most 4 points, and history alone captures only 15--36\%.
+The few tokens that history predicts are mostly explained by how much of the preceding text the new
+request shares with the copy, which is known before dispatch.
+Probing first is exact and costs one five-layer pass that the request needs anyway; pulling the best
+copy over NVLink instead of routing to it costs about 81\,$\mu$s per passage, which roughly breaks even
+at $N=4$ and pays off from $N=8$.
+For two replicas on one NVLink node, choosing among cached copies is therefore worth tens of
+microseconds per passage, far below the cost of TP's all-reduces or of a cache miss; a pooled cache
+that avoids duplicate copies matters more than a smarter router.
