@@ -1,0 +1,41 @@
+{
+  "source": "second nano5 account (u4781754), step N42, Slurm job 510938, node hgpn02, 2026-12-01",
+  "model": "Qwen/Qwen3-8B (BF16), HF transformers 5.19.0, torch 2.13.0+cu129, NVIDIA H100 80GB HBM3",
+  "probe": "layers 0-4 fresh (zero-based block 4 = human layer 5), sdpa attention; anchor attention recomputed in FP32 from block-4 queries/keys; scores in FP32",
+  "columns_match": "s, e (MSE), mean_abs_drift == Ian's kv_e1_probe.measure() columns 0, 1, 2",
+  "episodes_full": 1120,
+  "observation_rows": 717244,
+  "split_counts": {
+    "train": 640,
+    "validation": 240,
+    "test": 240
+  },
+  "oracle_subset": {
+    "episodes": 112,
+    "rule": "first episode of each article in build order",
+    "split_counts": {
+      "train": 64,
+      "validation": 24,
+      "test": 24
+    }
+  },
+  "split_rule": "train = 64 SQuAD-train articles; SQuAD-dev articles shuffled with seed 20261201, first half validation, second half test",
+  "design_differences": [
+    "prefixes: three 160-token paragraphs from other SQuAD-train articles (Ian: one 40-token context from the same article)",
+    "10 episodes (paragraphs) per article; only the oracle subset is one per article",
+    "target prefix shares its last 0/1/2 paragraphs with donor A or B; 10% identical donors",
+    "anchors = last <= 32 question tokens (incl. the 'Question:' header tokens)",
+    "mean target length 629 tokens (Ian E1: 113-279)"
+  ],
+  "inputs": {
+    "episodes": "data_ext/kvroute_squad_episodes.json",
+    "episodes_sha256": "a97dcc60cf3c98d68d769b04778ec06caef1da1335ad7ef023accacd19af720a",
+    "labels": "results/raw/kvroute_h100_qwen3-8b.npz",
+    "labels_sha256": "3c1da1cf5dd531ce39f2e0bfb25076e869cb7fb738f18bcebdb501be6c435145"
+  },
+  "outputs": {
+    "full/episodes.jsonl": "f50278846928fcccb233420990c955621b69de49c2128eb655208cf3cd0efaba (before gzip; file stored as full/episodes.jsonl.gz)",
+    "full/observations.parquet": "116aefa3b64c2ae010f9fbf536fa2de0ca507d5d0ea0abc6d635f67f5a7a4131",
+    "oracle/episodes.jsonl": "b87111384596c37b45cebbc623e8defcfd5b993a683888a718d7ef22fbd85038"
+  }
+}
