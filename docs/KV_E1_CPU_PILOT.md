@@ -23,3 +23,9 @@ Use an empty output directory. Set D to an external asset directory containing t
 ```
 
 SQuAD was released by Rajpurkar and colleagues. Episode token sequences and reference answers are derived from that dataset and are regenerated locally. [SQuAD and CC BY-SA 4.0 license](https://rajpurkar.github.io/SQuAD-explorer/) · [Qwen release](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218)
+
+## Secondary visibility check
+
+Before revealing validation/test scores we specified three additional history masks. With neither donor visible use both frozen metadata estimates. With only A or only B visible use its margin-plus-MSE estimate and the metadata fallback on the other donor. Keep both donors resident and preserve the same underlying repair labels. Average the two one-sided savings within each family before bootstrapping. This is a controlled missing-history sensitivity check. Real miss frequency and eviction remain questions for trace replay.
+
+In the separate RAGPulse extension, equal positive released passage-token totals and a shared observed passage coincided on 325/34,987 arrivals at 16,384 tokens and 1,556/34,987 at 65,536. Its replay rechecks all common counters against Appendix A. Equality refers to the total lengths of locally hit passages. Run `python3 -m analysis.kv_e0_equal_hits ../RAGPulse-kv-study/data` to reproduce.
