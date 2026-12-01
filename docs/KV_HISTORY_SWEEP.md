@@ -39,3 +39,28 @@ For just the analysis, copy the tracked directory `results/kv/history_sweep` to 
 ## Assignment-swap diagnostic
 
 After inspecting the fresh results, the rule “choose the worker opposite the recurring verifier-prefix owner” matched the oracle on every original recurring-prefix/new-question family, including a tie. For a follow-up, exchange the recurring prefix A/B within each of the same eight families. Keep the target question new and identical, the passage, donor KV, earlier measurements, model weights and threshold fixed. Save the learned choices and the opposite-owner rule before probing these eight additional requests. This follow-up is a within-family diagnostic motivated by the first result.
+
+## Main results
+
+Validation selected the one-feature log L1 drift addition. Six models tied at the minimum 0.375 excess rows per validation family. On the prespecified fresh new-prefix/new-question condition, metadata required 1,027 active rows over eight families and the selected L1 policy required 1,035. The better donor in hindsight required 1,023. L1 improved one decision, tied five and worsened two. Its mean saving was −1.00 rows with family-bootstrap interval [−3.25, 0.50]. All 508 arms that used verifier values lost to this metadata comparator on that condition. They produced only ten distinct vectors of A/B choices including the comparator. Model count therefore should not be interpreted as independent replication.
+
+| Measured target prefix | L1 rows saved for a new question | L1 rows saved for a repeated question |
+|---|---:|---:|
+| New 40-token context | −1.000 | +1.375 |
+| Earlier verifier context | +6.875 | +2.625 |
+| New context extended by 128 tokens | −2.875 | −0.375 |
+
+All savings are per request against the same zero-verifier-score comparator at equal hits and two visible histories. This comparator knows current metadata and prior-to-current lexical overlap. Against the simpler model that uses only current metadata, the original recurring-prefix/new-question gain drops from 6.875 to 2.625 rows. It is important to check the baseline when inferring a benefit of history.
+
+| Signal set, with new question | New prefix | Recurring prefix | Extended prefix |
+|---|---:|---:|---:|
+| Previous pass bit | −2.000 | +5.500 | −3.375 |
+| Previous margin | −1.250 | +5.125 | −2.750 |
+| Prior L1 | −1.000 | +6.875 | −2.875 |
+| Prior MSE | −0.750 | +6.875 | −2.500 |
+| L1 + MSE | −1.000 | +6.875 | −2.875 |
+| Neighboring pass rate | −2.000 | +7.125 | −3.375 |
+
+These fresh arm-by-arm comparisons are descriptive. The model selected on validation remains L1. Averaging over the two question conditions within each family, prefix recurrence improved L1's relative savings by 4.5625 rows versus a novel prefix in the original assignment, interval [2.25, 6.8125]. Repeating the question changed average savings by only 0.2083 rows [−1.6667, 1.9583]. In each fixed-prefix comparison the earlier passage's MSE and L1 drift stayed identical across questions. The question changed the attention-weighted gate on 213/2,372 donor rows with a new prefix, 213/2,372 with a recurring prefix, and 235/2,372 with an extended prefix.
+
+In the primary setting, withholding one history gave balanced mean savings of −1.6875 rows. Restricting one side to 90% or 75% coverage gave zero incremental savings when averaging the two truncation orientations. The above-median passage-length group gained 0.5 rows and the shorter group lost 2.5, with only four families in each group. The longer-request intervention itself combines absolute offset, length and extra article content. The prior-disagreement split gave losses on both sides. The conditions with larger observed gains should be replicated on independent families before changing the scheduler. These are layer-five-derived repair counts at the provisional gate.
