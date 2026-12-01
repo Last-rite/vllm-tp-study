@@ -1,0 +1,28 @@
+{
+  "arrival_ms": 4,
+  "prompt_length": 8,
+  "request": "target-01",
+  "selected_generation": "A-03",
+  "selected_worker": "A",
+  "split": "fixture",
+  "workers": {
+    "A": {
+      "batch_load": 1,
+      "eligible_count": 6,
+      "estimated_active_rows": 3.5,
+      "estimated_ttft_ms": 1.8000000000000003,
+      "exact_prefix_len": 0,
+      "generation": "A-03",
+      "wait_ms": 0.1
+    },
+    "B": {
+      "batch_load": 1,
+      "eligible_count": 6,
+      "estimated_active_rows": 5.0,
+      "estimated_ttft_ms": 2.0,
+      "exact_prefix_len": 0,
+      "generation": "B-09",
+      "wait_ms": 0
+    }
+  }
+}

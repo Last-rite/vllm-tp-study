@@ -1,0 +1,16 @@
+== step N21  experiment allreduce-p2-graph  git 8adf9ef
+== job 509514 on hgpn01 at Mon Nov 30 17:03:40 CST 2026  args: allreduce 2 --mode graph
+== platform h100_net  NCCL env: NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO 
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+1, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+25.22 25.19 21.07 15/2285 192756
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1590 MHz, 2619 MHz, 102.94 W, 35, 0x0000000000000001
+1, 345 MHz, 2619 MHz, 73.94 W, 33, 0x0000000000000001
+	[4mGPU0	GPU1	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV18	PXB	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	8-9	0		N/A
+GPU1	NV18	 X 	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	PXB	PXB	76-77	1		N/A
+NIC0	PXB	SYS	 X 	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+== ABORT: node looks busy or hot (GPUs >70C: 0, load: 25). Retry later or on another node (NODE_OPT=--exclude=hgpn01); FORCE=1 to run anyway.

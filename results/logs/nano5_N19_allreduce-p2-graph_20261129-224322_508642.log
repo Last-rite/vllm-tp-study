@@ -1,0 +1,32 @@
+== step N19  experiment allreduce-p2-graph  git 492d8d6
+== job 508642 on hgpn01 at Sun Nov 29 22:43:22 CST 2026  args: allreduce 2 --mode graph
+== platform h100  NCCL env: 
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+1, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+python /home/b14902075/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+peer access: {'0->1': True, '1->0': True}
+/home/b14902075/vtp-store/venv/lib/python3.11/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+        1024 B       12.03 us  busbw     0.09 GB/s
+        2048 B       11.57 us  busbw     0.18 GB/s
+        4096 B       11.83 us  busbw     0.35 GB/s
+        8192 B       12.77 us  busbw     0.64 GB/s
+       16384 B       12.86 us  busbw     1.27 GB/s
+       32768 B       12.21 us  busbw     2.68 GB/s
+       65536 B       13.03 us  busbw     5.03 GB/s
+      131072 B       13.28 us  busbw     9.87 GB/s
+      262144 B       14.64 us  busbw    17.90 GB/s
+      524288 B       20.32 us  busbw    25.80 GB/s
+     1048576 B       21.10 us  busbw    49.69 GB/s
+     2097152 B       37.06 us  busbw    56.58 GB/s
+     4194304 B       41.12 us  busbw   102.00 GB/s
+     8388608 B       53.86 us  busbw   155.74 GB/s
+    16777216 B       84.09 us  busbw   199.51 GB/s
+    33554432 B      147.99 us  busbw   226.73 GB/s
+    67108864 B      264.06 us  busbw   254.15 GB/s
+   134217728 B      495.67 us  busbw   270.78 GB/s
+   268435456 B      939.82 us  busbw   285.63 GB/s
+done -> results/raw/allreduce_h100_p2_graph_20261129-224325.csv  (3.9s)
+== exit code 0 at Sun Nov 29 22:43:29 CST 2026

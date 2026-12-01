@@ -1,19 +1,28 @@
-% 摘要：100--400 字。問題 → 方法 → 主要結果（具體數字）→ 意義。數字待實驗後填入（紅字 [TBD]）。
+% 摘要：100--400 字。問題 → 方法 → 主要結果（具體數字）→ 意義。
 Tensor parallelism (TP) is the default way to spread large language model (LLM) inference
-across GPUs, but its benefit depends on how fast the GPUs can all-reduce activations.
-Datacenter GPUs connect through NVLink, while commodity GPUs exchange data over PCIe,
-and practitioners have little guidance on when adding GPUs actually pays off.
-We study the vLLM inference engine on two platforms: NVIDIA H100 GPUs connected by NVLink
-and RTX~4090 GPUs connected by PCIe.
-We measure strong and weak scaling of TP for the prefill and decode phases, profile where
-GPU time goes, and ablate two communication-related engine features: vLLM's custom
-all-reduce kernel and CUDA graphs.
-We then build a simple analytical model that combines a roofline-style compute and memory
-term with an all-reduce term calibrated by a communication microbenchmark.
-On H100, TP=2 reaches a decode speedup of \tbd (\tbd\% efficiency).
-On RTX~4090, TP=2 and TP=4 reach \tbd and \tbd, and all-reduce accounts for up to
-\tbd\% of GPU kernel time.
-Calibrated only on single-GPU runs, the model predicts multi-GPU step time with a mean
-error of \tbd\%.
-We release all scripts and data, designed to run under strict cluster limits of
-6-minute, 2-GPU jobs.
+across GPUs, but every Transformer layer adds two all-reduce operations to the critical path
+of each step.
+We study when this trade pays off in the vLLM inference engine.
+On one pair of NVIDIA H100 GPUs we run the same model under four communication paths:
+NVLink with vLLM's custom all-reduce, NVLink with NCCL, host shared memory, and the node's
+InfiniBand network, which isolates the interconnect from the GPU.
+We measure strong and weak scaling of prefill and decode, decompose the extra time of a TP
+step, ablate CUDA graphs, and test an analytical model that adds a latency--bandwidth
+all-reduce term to a roofline-style compute and memory term.
+With Qwen3-8B, TP=2 over NVLink speeds up decode by only 1.38--1.49$\times$ at every batch
+size from 1 to 64, and it makes a single 256-token prefill 31\% slower.
+Over host memory the decode speedup drops to 1.03--1.08$\times$, and over the network TP=2
+is at best as fast as one GPU (0.50--1.02$\times$).
+The cause is latency, not bandwidth: a decode step issues 72 all-reduces of 8--512\,KB,
+which cost about 17\,$\mu$s each over NVLink but over 40\,$\mu$s over host memory and the
+network, rising to 166\,$\mu$s over the network at batch 64.
+A microbenchmark that issues all-reduces from Python sees about 20\,$\mu$s on every path,
+because host launch overhead hides these differences, and a model calibrated with it
+misses TP=2 decode by 24\% and 45\% on the slower paths.
+Timing the all-reduces inside a CUDA graph, as vLLM issues them, separates the paths
+(13, 27 and 34\,$\mu$s); adding one in-situ overhead term fitted on a single point, the
+model predicts TP=2 decode within 2.5--7.1\% mean error over NVLink and host memory, and
+26\% over the network.
+CUDA graphs are essential: without them, TP=2 decode is 15--23\% slower than single-GPU
+decode, also without graphs, on our 4-core cluster nodes.
+All scripts and data are public; the whole study used about 50 GPU-minutes.

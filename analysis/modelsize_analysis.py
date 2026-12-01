@@ -48,7 +48,9 @@ def decode(m, B, p, ctx=320):
 
 def load(model, tp):
     rows = []
-    for f in sorted(glob.glob(f"results/raw/h100_{model}_tp{tp}_main_*.csv")):
+    # 1.7B/4B sweeps live in results/raw/modelsize/ so that analysis/model.py (8B only) skips them
+    for f in sorted(glob.glob(f"results/raw/h100_{model}_tp{tp}_main_*.csv")
+                    + glob.glob(f"results/raw/modelsize/h100_{model}_tp{tp}_main_*.csv")):
         rows += list(csv.DictReader(open(f)))
     by = {}
     for r in rows:

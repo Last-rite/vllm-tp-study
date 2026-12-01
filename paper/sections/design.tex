@@ -14,18 +14,61 @@ We do not use pipeline parallelism: the model fits on one GPU, and pipeline stag
 add bubbles without reducing per-token latency.
 
 \subsection{Communication and Synchronization}
+\paragraph{A fixed communication path.}
+By default, \vllm~0.32 picks among several all-reduce implementations at run time and, at
+TP$>$1, fuses each all-reduce with the following RMSNorm into one FlashInfer kernel.
+We fix the path on every platform: FlashInfer and PyTorch symmetric-memory all-reduce are
+disabled, and so is the all-reduce/RMSNorm fusion.
+Each all-reduce is then a separate operation that uses \vllm's custom kernel when possible
+and falls back to NCCL otherwise; the log of every run confirms the dispatch order
+(\texttt{CUSTOM}, then \texttt{PYNCCL}).
+This makes communication measurable on its own and keeps the comparison between platforms
+fair.
+It also has a practical reason: the fused FlashInfer kernels are compiled just in time, and
+the CUDA~12.4 compiler on the cluster cannot build them.
+For the same reason we use PyTorch's sampler instead of FlashInfer's; with greedy decoding
+its cost is negligible.
+
+\paragraph{Four communication paths on one GPU pair.}
+To study the interconnect without changing the GPUs, we run TP=2 on the same H100 pair
+under four paths:
+(a) \emph{NVLink, custom}: \vllm's default, its custom all-reduce over NVLink;
+(b) \emph{NVLink, NCCL}: the custom kernel disabled, NCCL over NVLink;
+(c) \emph{host memory}: NCCL with peer-to-peer transfers disabled
+(\texttt{NCCL\_P2P\_}\allowbreak\texttt{DISABLE=1}) and InfiniBand disabled, so data are staged through host
+shared memory, the path that GPUs without peer-to-peer access use; and
+(d) \emph{network}: peer-to-peer and shared memory disabled, so NCCL sends data through the
+node's InfiniBand adapter and back.
+Paths (c) and (d) also disable the custom kernel, which requires peer-to-peer access.
+NCCL's debug log of every microbenchmark run confirms the transport (\texttt{via SHM},
+\texttt{via NET/IB}); the \vllm runs use the same NCCL library and environment.
+With only peer-to-peer disabled, NCCL chooses the network path rather than shared memory,
+because the adapter can read GPU memory directly; path (c) therefore also disables
+InfiniBand.
+
+\paragraph{Microbenchmark and ablations.}
 We measure all-reduce time directly with a microbenchmark that uses the same NCCL library as
 \vllm (\texttt{torch.distributed}), for messages from 1\,KB to 256\,MB.
+It has two modes.
+In \emph{eager} mode it times 50 back-to-back calls issued from Python after 10 warm-up
+calls, as common all-reduce benchmarks do.
+In \emph{graph} mode it captures a sequence of calls in a CUDA graph and times its replay,
+which is how \vllm issues the all-reduces of a decode step.
 We report bus bandwidth, $\mathit{busbw} = \frac{n}{t}\cdot\frac{2(p-1)}{p}$, the same
 definition as \texttt{nccl-tests}.
 To expose synchronization and launch overheads we ablate two \vllm features:
 (i) the custom all-reduce kernel, replaced by plain NCCL, and
 (ii) CUDA graphs, disabled with eager execution.
 
+\paragraph{Profiling.}
+We profile one TP=1 and one TP=2 run with Nsight Systems, tracing CUDA kernels inside CUDA
+graphs and in the worker processes that \vllm spawns, and summarize kernel time by name.
+
 \subsection{Analytical Performance Model}
 We model the time of one step as
 \begin{equation}
-  T_{\mathrm{step}} = \max\left(T_{\mathrm{comp}},\, T_{\mathrm{mem}}\right) + T_{\mathrm{comm}} .
+  T_{\mathrm{step}} = \max\left(T_{\mathrm{comp}},\, T_{\mathrm{mem}}\right) + T_{\mathrm{comm}}
+  \;\left[+\,T_0\right] .
   \label{eq:step}
 \end{equation}
 For $N$ tokens in the step ($N=B$ for decode, $N=B\cdot I$ for prefill), with $P$ matrix
@@ -44,11 +87,27 @@ The communication term is
 \end{equation}
 with $s$ bytes per element and per-platform latency $\alpha_p$ and bus bandwidth
 $\beta_p$.
+The bracketed term $T_0$ applies only to a prefill run, which our harness times as a whole
+request with one output token: it is the fixed engine cost of a request (scheduling,
+input preparation, sampling and launch) that does not scale with the number of tokens.
+For decode, the same kind of overhead is spread over many steps and absorbed in
+$\eta_m$.
 
 \paragraph{Calibration and validation.}
-We fit $\alpha_p$ and $\beta_p$ only from the all-reduce microbenchmark, never from \vllm
-runs, to avoid circular validation.
-We fit $\eta_c$ from TP=1 prefill and $\eta_m$ from TP=1 decode at small batch.
+We fit $\alpha_p$ and $\beta_p$ per communication path only from the all-reduce
+microbenchmark, never from \vllm runs, to avoid circular validation, on messages up to
+16\,MB.
+We compare two choices: the eager-mode fit for both phases, and a \emph{matched} choice
+that uses the graph-mode fit for decode, which \vllm replays as CUDA graphs, and the
+eager-mode fit for prefill, whose batches exceed the graph capture sizes and run
+eagerly.
+All paths share the TP=1 calibration, since a single GPU does not communicate.
+The graph-mode fit captures the transport but not the engine's own overhead around each
+all-reduce (synchronization between ranks, replicated element-wise work).
+In a third variant we therefore add a constant $\delta$ per all-reduce to every TP$>$1
+decode step, fitted on a single measured point, and exclude that point from the error.
+We fit $\eta_c$ and $T_0$ jointly by least squares on all TP=1 prefill points, and
+$\eta_m$ from TP=1 decode at $B\le8$.
 All TP$>$1 points are then \emph{predictions}, and we report their mean absolute
 percentage error (MAPE) separately from the calibration set.
 The model assumes that communication does not overlap with computation, so it is an upper
@@ -62,6 +121,12 @@ $\mathit{TPOT} = (t_{O} - t_{1})/(O-1)$.
 All requests use random token prompts of fixed length and generate exactly $O$ tokens
 (end-of-sequence is ignored), and prefix caching is disabled so repetitions do not reuse
 cached prompts.
+We separate three phases.
+Engine start-up (loading weights, compilation, CUDA-graph capture) is a one-time cost that
+we parse from the engine log; a short warm-up run before each batch size is timed but not
+used; prefill and decode are measured as above.
+To check the subtraction, one run per $p$ also records \vllm's own per-request timestamps
+(first scheduled, first token, last token).
 
 \paragraph{Working under cluster limits.}
 The H100 cluster allows jobs of at most 6 minutes, 2 GPUs and 4 CPU cores, with a
@@ -70,4 +135,8 @@ The harness therefore (i) keeps the compilation and CUDA-graph caches in persist
 storage so later jobs skip compilation, (ii) appends every measurement to disk
 immediately, and (iii) stops itself before a soft time budget, so a killed job still
 keeps all completed rows.
-The full H100 campaign uses \tbd GPU-minutes.
+Each job starts the engine in 30--60\,s and measures a full sweep of six batch sizes in
+under 30\,s.
+All our H100 jobs, including failed setup attempts, ran for about 50 GPU-minutes in
+total; counting every job at its full time limit, a worst-case estimate of what the budget
+is charged, gives about 340 GPU-minutes.

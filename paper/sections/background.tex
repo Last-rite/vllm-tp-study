@@ -30,13 +30,19 @@ all-reduces.
 Every all-reduce is also a synchronization point: the slowest GPU sets the pace.
 \vllm uses NCCL for collectives, and for small messages on GPUs with peer-to-peer access it
 switches to its own one-shot or two-shot custom all-reduce kernel.
+Recent versions can also use FlashInfer all-reduce kernels and fuse an all-reduce with the
+following RMSNorm; we disable both (\S\ref{sec:design}).
 
 \subsection{Why the Interconnect Matters}
-\todo{One paragraph with the measured numbers from Fig.~\ref{fig:allreduce}: the H100 and
-RTX~4090 all-reduce bandwidth and latency, and whether the RTX~4090s have peer-to-peer
-access (record \texttt{nvidia-smi topo -m}).}
-Decode messages are small: for an 8B model with $h=4096$ in BF16, a batch of 32 produces a
-256\,KB message.
+Decode messages are small: for an 8B model with $h=4096$ in BF16, one all-reduce of a
+decode step carries $2Bh$ bytes, from 8\,KB at $B=1$ to 512\,KB at $B=64$.
 In this range, all-reduce time is dominated by latency rather than bandwidth, so the
 fixed cost per call, multiplied by $2L$ calls per step, can be a large fraction of a
 decode step that takes only a few milliseconds.
+That fixed cost depends on how the data travel.
+With direct peer-to-peer access (NVLink, or PCIe on GPUs that allow it), each GPU reads its
+peer's buffer.
+Without it, NCCL stages data through pinned host memory or sends it through a network
+adapter, adding copies and synchronization to every call.
+Many consumer GPUs disable peer-to-peer access, so their all-reduces take the host-memory
+path even inside one machine.
