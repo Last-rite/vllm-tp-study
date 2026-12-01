@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "families": 8,
+    "mean_excess_rows_by_visible_worker": {
+      "neither": 3.625,
+      "A": 2.625,
+      "B": 2.375,
+      "both": 1.375
+    },
+    "one_sided_balanced_mean_savings_vs_metadata": 1.125,
+    "paired_family_bootstrap_95": [
+      -2.75,
+      4.8125
+    ]
+  },
+  "test": {
+    "families": 8,
+    "mean_excess_rows_by_visible_worker": {
+      "neither": 1.375,
+      "A": 1.25,
+      "B": 0.625,
+      "both": 0.25
+    },
+    "one_sided_balanced_mean_savings_vs_metadata": 0.4375,
+    "paired_family_bootstrap_95": [
+      -1.875,
+      3.75
+    ]
+  }
+}

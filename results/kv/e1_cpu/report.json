@@ -1,0 +1,370 @@
+{
+  "validation": {
+    "families": 8,
+    "paired": [
+      {
+        "family": "Nikola_Tesla",
+        "request": "56e10b6ee3433e1400422b25",
+        "active_A_B": [
+          139,
+          149
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "A",
+          "margin_mse": "A",
+          "metadata": "B",
+          "pass_bit": "A"
+        }
+      },
+      {
+        "family": "Packet_switching",
+        "request": "5726398589a1e219009ac58b",
+        "active_A_B": [
+          143,
+          145
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "B",
+          "pass_bit": "B"
+        }
+      },
+      {
+        "family": "Sky_(United_Kingdom)",
+        "request": "57096505ed30961900e84084",
+        "active_A_B": [
+          159,
+          142
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "B",
+          "pass_bit": "B"
+        }
+      },
+      {
+        "family": "Rhine",
+        "request": "57300c67947a6a140053cff1",
+        "active_A_B": [
+          130,
+          143
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "A",
+          "margin_mse": "A",
+          "metadata": "A",
+          "pass_bit": "A"
+        }
+      },
+      {
+        "family": "Pharmacy",
+        "request": "5726e5c95951b619008f81cb",
+        "active_A_B": [
+          130,
+          120
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "A",
+          "pass_bit": "A"
+        }
+      },
+      {
+        "family": "Geology",
+        "request": "57268882f1498d1400e8e308",
+        "active_A_B": [
+          138,
+          137
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "A",
+          "margin_mse": "A",
+          "metadata": "A",
+          "pass_bit": "A"
+        }
+      },
+      {
+        "family": "Newcastle_upon_Tyne",
+        "request": "57268885dd62a815002e886c",
+        "active_A_B": [
+          131,
+          125
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "A",
+          "pass_bit": "B"
+        }
+      },
+      {
+        "family": "United_Methodist_Church",
+        "request": "5730c52fb54a4f140068cc48",
+        "active_A_B": [
+          128,
+          120
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "A",
+          "margin_mse": "A",
+          "metadata": "B",
+          "pass_bit": "A"
+        }
+      }
+    ],
+    "policies": {
+      "metadata": {
+        "excess_rows": 3.625,
+        "active_mae": 10.061412427451302,
+        "row_brier_request_weighted": 0.23031044371782455,
+        "lower_repair_accuracy_excluding_ties": 0.375,
+        "rows_saved_vs_metadata": 0.0,
+        "paired_family_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pass_bit": {
+        "excess_rows": 2.625,
+        "active_mae": 11.998073845630287,
+        "row_brier_request_weighted": 0.12878730392122914,
+        "lower_repair_accuracy_excluding_ties": 0.5,
+        "rows_saved_vs_metadata": 1.0,
+        "paired_family_bootstrap_95": [
+          -2.25,
+          4.5
+        ]
+      },
+      "margin": {
+        "excess_rows": 3.875,
+        "active_mae": 10.158479163362681,
+        "row_brier_request_weighted": 0.2129720486592373,
+        "lower_repair_accuracy_excluding_ties": 0.375,
+        "rows_saved_vs_metadata": -0.25,
+        "paired_family_bootstrap_95": [
+          -3.0,
+          2.25
+        ]
+      },
+      "margin_l1": {
+        "excess_rows": 1.375,
+        "active_mae": 10.657062234512969,
+        "row_brier_request_weighted": 0.20083287911215852,
+        "lower_repair_accuracy_excluding_ties": 0.625,
+        "rows_saved_vs_metadata": 2.25,
+        "paired_family_bootstrap_95": [
+          -1.75,
+          6.0
+        ]
+      },
+      "margin_mse": {
+        "excess_rows": 1.375,
+        "active_mae": 10.682823290551532,
+        "row_brier_request_weighted": 0.20090285627625615,
+        "lower_repair_accuracy_excluding_ties": 0.625,
+        "rows_saved_vs_metadata": 2.25,
+        "paired_family_bootstrap_95": [
+          -1.75,
+          6.0
+        ]
+      }
+    },
+    "ties": 0,
+    "mean_absolute_donor_gap": 8.375
+  },
+  "test": {
+    "families": 8,
+    "paired": [
+      {
+        "family": "Huguenot",
+        "request": "57109180a58dae1900cd6a44",
+        "active_A_B": [
+          132,
+          136
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "A",
+          "margin_mse": "A",
+          "metadata": "A",
+          "pass_bit": "A"
+        }
+      },
+      {
+        "family": "Civil_disobedience",
+        "request": "5728d6f02ca10214002da90e",
+        "active_A_B": [
+          128,
+          119
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "B",
+          "pass_bit": "B"
+        }
+      },
+      {
+        "family": "Economic_inequality",
+        "request": "5729e38daf94a219006aa69f",
+        "active_A_B": [
+          158,
+          147
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "A",
+          "pass_bit": "B"
+        }
+      },
+      {
+        "family": "Normans",
+        "request": "56de17f9cffd8e1900b4b5e1",
+        "active_A_B": [
+          113,
+          116
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "A",
+          "margin_mse": "A",
+          "metadata": "A",
+          "pass_bit": "A"
+        }
+      },
+      {
+        "family": "American_Broadcasting_Company",
+        "request": "57275273dd62a815002e9b18",
+        "active_A_B": [
+          127,
+          122
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "B",
+          "pass_bit": "B"
+        }
+      },
+      {
+        "family": "Immune_system",
+        "request": "572a07fc6aef0514001551dc",
+        "active_A_B": [
+          140,
+          132
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "B",
+          "pass_bit": "B"
+        }
+      },
+      {
+        "family": "Construction",
+        "request": "5727502f708984140094dc0b",
+        "active_A_B": [
+          159,
+          157
+        ],
+        "choice": {
+          "margin": "A",
+          "margin_l1": "A",
+          "margin_mse": "A",
+          "metadata": "B",
+          "pass_bit": "A"
+        }
+      },
+      {
+        "family": "Victoria_(Australia)",
+        "request": "570d28bdb3d812140066d4a7",
+        "active_A_B": [
+          126,
+          126
+        ],
+        "choice": {
+          "margin": "B",
+          "margin_l1": "B",
+          "margin_mse": "B",
+          "metadata": "B",
+          "pass_bit": "B"
+        }
+      }
+    ],
+    "policies": {
+      "metadata": {
+        "excess_rows": 1.375,
+        "active_mae": 9.136214582998777,
+        "row_brier_request_weighted": 0.22962097524957062,
+        "lower_repair_accuracy_excluding_ties": 0.8571428571428571,
+        "rows_saved_vs_metadata": 0.0,
+        "paired_family_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pass_bit": {
+        "excess_rows": 0.25,
+        "active_mae": 7.863567949085754,
+        "row_brier_request_weighted": 0.11785898908359328,
+        "lower_repair_accuracy_excluding_ties": 0.8571428571428571,
+        "rows_saved_vs_metadata": 1.125,
+        "paired_family_bootstrap_95": [
+          -0.75,
+          4.125
+        ]
+      },
+      "margin": {
+        "excess_rows": 0.875,
+        "active_mae": 8.601906185892123,
+        "row_brier_request_weighted": 0.21160715037361916,
+        "lower_repair_accuracy_excluding_ties": 0.7142857142857143,
+        "rows_saved_vs_metadata": 0.5,
+        "paired_family_bootstrap_95": [
+          -2.0,
+          3.875
+        ]
+      },
+      "margin_l1": {
+        "excess_rows": 0.25,
+        "active_mae": 8.11116574341591,
+        "row_brier_request_weighted": 0.1940411244613611,
+        "lower_repair_accuracy_excluding_ties": 0.8571428571428571,
+        "rows_saved_vs_metadata": 1.125,
+        "paired_family_bootstrap_95": [
+          -0.75,
+          4.125
+        ]
+      },
+      "margin_mse": {
+        "excess_rows": 0.25,
+        "active_mae": 7.977629671250683,
+        "row_brier_request_weighted": 0.19541439048504436,
+        "lower_repair_accuracy_excluding_ties": 0.8571428571428571,
+        "rows_saved_vs_metadata": 1.125,
+        "paired_family_bootstrap_95": [
+          -0.75,
+          4.125
+        ]
+      }
+    },
+    "ties": 1,
+    "mean_absolute_donor_gap": 5.25
+  }
+}
