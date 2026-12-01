@@ -13,7 +13,7 @@ TRAIN_SHA = "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955"
 SEED = 20261203
 
 
-def draw(assets, corpus):
+def draw(assets, corpus, count=16):
     dev = assets/"dev-v1.1.json"
     if digest(corpus) != TRAIN_SHA or digest(dev) != SQUAD_SHA:
         raise ValueError("unexpected SQuAD release")
@@ -39,10 +39,10 @@ def draw(assets, corpus):
             raise ValueError("reused question")
         ep["owner"] = len(episodes) % 2
         episodes.append(ep)
-        if len(episodes) == 16:
+        if len(episodes) == count:
             break
-    if len({ep["family"] for ep in episodes}) != 16:
-        raise ValueError("expected 16 independent families")
+    if len({ep["family"] for ep in episodes}) != count:
+        raise ValueError(f"expected {count} independent families")
     return episodes
 
 

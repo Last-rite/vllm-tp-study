@@ -44,6 +44,13 @@ def settings(ep, owners):
                 yield owner, k, side, target
 
 
+def fit_model(x, labels, w, columns):
+    scaler = StandardScaler().fit(x, sample_weight=w)
+    solver = LogisticRegression(C=1, max_iter=1000, tol=1e-8).fit(scaler.transform(x), labels, sample_weight=w)
+    coef = solver.coef_[0]/scaler.scale_
+    return dict(columns=columns, weights=coef.tolist(), offset=float(solver.intercept_[0]-coef@scaler.mean_))
+
+
 def fit(args):
     if (args.out/"seal.json").exists():
         raise ValueError("use a new output directory to fit after freezing")
@@ -68,10 +75,7 @@ def fit(args):
     models = {}
     for name, columns in ARMS.items():
         x = np.concatenate([matrix(f, columns) for f in design])
-        scaler = StandardScaler().fit(x, sample_weight=w)
-        solver = LogisticRegression(C=1, max_iter=1000, tol=1e-8).fit(scaler.transform(x), labels, sample_weight=w)
-        coef = solver.coef_[0]/scaler.scale_
-        models[name] = dict(columns=columns, weights=coef.tolist(), offset=float(solver.intercept_[0]-coef@scaler.mean_))
+        models[name] = fit_model(x, labels, w, columns)
     write(args.out/"fits.json", dict(models=models, tau=tau, scale=scale, families=[e["family"] for e in episodes],
                                     training_sha256=digest(args.training), training_observation_hashes={
                                         p.name:digest(p) for p in sorted((OLD/"observations").glob("*.npz"))}))
@@ -136,12 +140,24 @@ def audit(args):
                 r = records[ep["request"], k, side]
                 assert token_id(target)==r["token_id"]
                 assert frozen_choices(ep,target,priors[ep["request"]],fitted)==r["chosen"]
-    print("Reproduced 160 locked decisions for each of four routers using only pre-dispatch data.",flush=True)
+    print(f"Reproduced {len(rows)} locked decisions for each of {len(fitted['models'])} routers using only pre-dispatch data.",flush=True)
+
+
+def measure_prompts(probe, ep, donors):
+    from analysis.kv_e1_probe import measure
+    scores = {}
+    for _, _, _, prompt in settings(ep, (ep["owner"],)):
+        key = token_id(prompt)
+        if key not in scores:
+            fresh, attn = probe.signature(prompt, ep["length"])
+            scores[key] = np.stack([measure(fresh, d, attn)[:,0] for d in donors])
+            assert scores[key].shape == (2, ep["length"]) and np.isfinite(scores[key]).all()
+    return scores
 
 
 def reveal(args):
     import torch
-    from analysis.kv_e1_probe import Probe, measure
+    from analysis.kv_e1_probe import Probe
     seal = json.loads((args.out/"seal.json").read_text())
     for key,path in (("choices",args.out/"choices.json"), ("fits",args.out/"fits.json"),
                      ("protocol",args.out/"protocol.md"), ("episodes",args.work/"episodes.jsonl")):
@@ -164,13 +180,7 @@ def reveal(args):
             raise ValueError("donor/prior shard changed")
         with np.load(prep) as data:
             donors = torch.from_numpy(data["donor"])
-        scores = {}
-        for _, _, _, prompt in settings(ep,(ep["owner"],)):
-            key = token_id(prompt)
-            if key not in scores:
-                fresh, attn = probe.signature(prompt, ep["length"])
-                scores[key] = np.stack([measure(fresh, d, attn)[:,0] for d in donors])
-                assert scores[key].shape == (2, ep["length"]) and np.isfinite(scores[key]).all()
+        scores = measure_prompts(probe, ep, donors)
         assert len(scores)==8 and set(scores)=={r["token_id"] for r in records if r["request"]==request}
         tmp = path.with_suffix(".tmp.npz")
         np.savez_compressed(tmp, seal=digest(args.out/"seal.json"), **scores)
