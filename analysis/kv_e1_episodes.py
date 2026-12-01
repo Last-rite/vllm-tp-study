@@ -19,43 +19,47 @@ def make_episodes(path, tokenizer, *, first=0, stop=40):
     # Split family IDs before choosing any passages, contexts or questions.
     for index, article in enumerate(articles[first:stop], start=first):
         split = "train" if index < 24 else "validation" if index < 32 else "test"
-        rng = random.Random(f'{SEED}-{article["title"]}')
-        paras = list(article["paragraphs"])
-        rng.shuffle(paras)
-        for para in paras:
-            qas = list({q["question"]: q for q in para["qas"]}.values())
-            passage = tokenizer.encode(para["context"], add_special_tokens=False).ids
-            if 48 <= len(passage) <= 224 and len(qas) >= 3:
-                break
-        else:
-            raise ValueError(f'no eligible passage in {article["title"]}')
-        contexts = []
-        for item in paras:
-            if item["context"] == para["context"]:
-                continue
-            ids = tokenizer.encode(item["context"], add_special_tokens=False).ids
-            if len(ids) >= 40 and ids[:40] not in contexts:
-                contexts.append(ids[:40])
-        if len(contexts) < 5:
-            raise ValueError(f'five distinct contexts required in {article["title"]}')
-        rng.shuffle(contexts)
-        rng.shuffle(qas)
-        sep = tokenizer.encode("\n\n", add_special_tokens=False).ids
-        header = tokenizer.encode("\n\nQuestion:", add_special_tokens=False).ids
-        def prompt(context, qa=None):
-            tokens = context + sep + passage
-            positions = []
-            if qa:
-                question = tokenizer.encode(" " + qa["question"], add_special_tokens=False).ids
-                tokens += header + question
-                positions = list(range(len(tokens)-len(question), len(tokens)))
-            return {"tokens": tokens, "start": len(context)+len(sep), "question": positions}
-        yield {"family": article["title"], "split": split, "request": qas[2]["id"],
-               "length": len(passage), "question_ids": [q["id"] for q in qas[:3]],
-               "answers": [a["text"] for a in qas[2]["answers"]],
-               "donors": [prompt(c) for c in contexts[:2]],
-               "primes": [prompt(c, q) for c, q in zip(contexts[2:4], qas[:2])],
-               "target": prompt(contexts[4], qas[2])}
+        yield article_episode(article, tokenizer, split)
+
+
+def article_episode(article, tokenizer, split):
+    rng = random.Random(f'{SEED}-{article["title"]}')
+    paras = list(article["paragraphs"])
+    rng.shuffle(paras)
+    for para in paras:
+        qas = list({q["question"]: q for q in para["qas"]}.values())
+        passage = tokenizer.encode(para["context"], add_special_tokens=False).ids
+        if 48 <= len(passage) <= 224 and len(qas) >= 3:
+            break
+    else:
+        raise ValueError(f'no eligible passage in {article["title"]}')
+    contexts = []
+    for item in paras:
+        if item["context"] == para["context"]:
+            continue
+        ids = tokenizer.encode(item["context"], add_special_tokens=False).ids
+        if len(ids) >= 40 and ids[:40] not in contexts:
+            contexts.append(ids[:40])
+    if len(contexts) < 5:
+        raise ValueError(f'five distinct contexts required in {article["title"]}')
+    rng.shuffle(contexts)
+    rng.shuffle(qas)
+    sep = tokenizer.encode("\n\n", add_special_tokens=False).ids
+    header = tokenizer.encode("\n\nQuestion:", add_special_tokens=False).ids
+    def prompt(context, qa=None):
+        tokens = context + sep + passage
+        positions = []
+        if qa:
+            question = tokenizer.encode(" " + qa["question"], add_special_tokens=False).ids
+            tokens += header + question
+            positions = list(range(len(tokens)-len(question), len(tokens)))
+        return {"tokens": tokens, "start": len(context)+len(sep), "question": positions}
+    return {"family": article["title"], "split": split, "request": qas[2]["id"],
+           "length": len(passage), "question_ids": [q["id"] for q in qas[:3]],
+           "answers": [a["text"] for a in qas[2]["answers"]],
+           "donors": [prompt(c) for c in contexts[:2]],
+           "primes": [prompt(c, q) for c, q in zip(contexts[2:4], qas[:2])],
+           "target": prompt(contexts[4], qas[2])}
 
 
 def main():
