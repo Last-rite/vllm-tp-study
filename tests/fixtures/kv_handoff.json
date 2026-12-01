@@ -1,0 +1,191 @@
+{
+  "schema": "kv-routing-team-fixture/v1",
+  "purpose": "Synthetic team contract test. Donor alignment and reuse probabilities are injected, bypassing the rolling-hash matcher and predictor. Timings and scores are fictional.",
+  "conventions": {
+    "index_base": 0,
+    "human_probe_layer": 5,
+    "first_sparse_human_layer": 6,
+    "gate": "reuse if raw_score <= tau",
+    "pass_bit": 1,
+    "time_unit": "ms"
+  },
+  "request": {
+    "id": "target-01",
+    "arrival_ms": 4,
+    "token_ids": [
+      71,
+      72,
+      5,
+      81,
+      82,
+      83,
+      84,
+      99
+    ],
+    "exact_prefix_len": 0,
+    "mandatory_fresh": [
+      7
+    ],
+    "anchor_positions": [
+      7
+    ],
+    "unmatched": [
+      2
+    ],
+    "matched_positions": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "split": "fixture"
+  },
+  "pre_dispatch": {
+    "A": {
+      "generation": "A-03",
+      "source_rows": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "last_observation_ready_ms": 2,
+      "previous_margin": [
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "previous_mse": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "injected_pass_probability": [
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "wait_ms": 0.1
+    },
+    "B": {
+      "generation": "B-09",
+      "source_rows": [
+        5,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "last_observation_ready_ms": 3,
+      "previous_margin": [
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "previous_mse": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "injected_pass_probability": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "wait_ms": 0
+    }
+  },
+  "timing_stub": {
+    "intercept_ms": 1,
+    "ms_per_expected_active_row": 0.2
+  },
+  "sealed_offline_outcomes": {
+    "tau": 1,
+    "ready_ms": 6,
+    "A": {
+      "fresh_score": [
+        0.2,
+        0.8,
+        0.5,
+        1,
+        0.7,
+        0.4
+      ]
+    },
+    "B": {
+      "fresh_score": [
+        0.2,
+        1.2,
+        0.7,
+        0.9,
+        1.4,
+        0.4
+      ]
+    }
+  },
+  "expected": {
+    "A": {
+      "estimated_active_rows": 3.5,
+      "estimated_ttft_ms": 1.8,
+      "actual_active_upper_rows": [
+        2,
+        7
+      ]
+    },
+    "B": {
+      "estimated_active_rows": 5,
+      "estimated_ttft_ms": 2,
+      "actual_active_upper_rows": [
+        1,
+        2,
+        5,
+        7
+      ]
+    },
+    "selected_worker": "A",
+    "selected_generation": "A-03",
+    "live_feedback_after_request": [
+      "A-03"
+    ],
+    "causal_keys_for_A": {
+      "2": [
+        0,
+        1,
+        2
+      ],
+      "7": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  }
+}
