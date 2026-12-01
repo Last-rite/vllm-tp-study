@@ -64,3 +64,17 @@ All savings are per request against the same zero-verifier-score comparator at e
 These fresh arm-by-arm comparisons are descriptive. The model selected on validation remains L1. Averaging over the two question conditions within each family, prefix recurrence improved L1's relative savings by 4.5625 rows versus a novel prefix in the original assignment, interval [2.25, 6.8125]. Repeating the question changed average savings by only 0.2083 rows [−1.6667, 1.9583]. In each fixed-prefix comparison the earlier passage's MSE and L1 drift stayed identical across questions. The question changed the attention-weighted gate on 213/2,372 donor rows with a new prefix, 213/2,372 with a recurring prefix, and 235/2,372 with an extended prefix.
 
 In the primary setting, withholding one history gave balanced mean savings of −1.6875 rows. Restricting one side to 90% or 75% coverage gave zero incremental savings when averaging the two truncation orientations. The above-median passage-length group gained 0.5 rows and the shorter group lost 2.5, with only four families in each group. The longer-request intervention itself combines absolute offset, length and extra article content. The prior-disagreement split gave losses on both sides. The conditions with larger observed gains should be replicated on independent families before changing the scheduler. These are layer-five-derived repair counts at the provisional gate.
+
+## Mirrored-prefix outcome and research decision
+
+On the eight mirrored requests the L1 policy saved 2.75 rows over the fitted metadata comparator, with paired interval [−0.50, 5.75]. Averaging the two assignments within each article gave 4.8125 rows saved [3.4375, 6.5000]. The table reports mean extra active rows above the better donor. Lower is better.
+
+| Prefix assignment, new question | Fitted metadata | Prior L1 | Always choose the worker opposite the recurring prefix |
+|---|---:|---:|---:|
+| Original | 7.125 | 0.250 | 0.000 |
+| Mirrored | 3.625 | 0.875 | 2.375 |
+| Both, equal weight per family | 5.375 | 0.5625 | 1.1875 |
+
+Across both assignments the incremental gain of L1 over that simple recurrence-aware rule is only 0.625 rows per request [−0.375, 2.250]. The rule was identified after seeing the original assignments and locked before the mirrored cases. Recurrence is worth following up, but the comparison does not establish how much verifier information adds beyond a suitably trained metadata router. Original training paired distinct prefixes, so exact recurrence is outside its training design. Run the same comparison with both prefix assignments represented in training and a new independent test set. Include near-recurrences, cold histories, unequal hits and a quality-calibrated gate before a system speed claim.
+
+The follow-up command is `"$PY" -m analysis.kv_history_swap "$D" "$W/fresh.jsonl" "$W/paired" "$O"`. The stored swap choices and per-family counts are sufficient to recompute the table above. In total 56 real target prompts were measured on eight independent new families. Residency and visibility changes reuse measured row scores as explicitly labeled simulations.
