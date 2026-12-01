@@ -4,6 +4,7 @@
 #   job.sh allreduce <ngpus>
 #   job.sh bench <tp> <tag> [extra bench_tp.py args...]
 #   job.sh profile <tp> <tag> [extra bench_tp.py args...]
+#   job.sh kv <selftest|ref|smoke> [extra kv_executor.py args...]   (smoke: VENV=$STORE/venv-lmc)
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 source env/nano5.env.sh
@@ -24,6 +25,7 @@ PLATFORM="${PLATFORM:-h100}"
 case "$1" in
   bench|profile) WHAT="$1-tp${2:-?}-${3:-?}" ;;
   allreduce)     WHAT="allreduce-p${2:-?}$(case "$*" in *graph*) echo -graph;; esac)" ;;
+  kv)            WHAT="kv-${2:-?}" ;;
   *)             WHAT="$1" ;;
 esac
 export VTP_GIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)$(git diff --quiet -- . ':(exclude)results' 2>/dev/null || echo -dirty)"
@@ -34,6 +36,7 @@ exec > >(tee -a "$LOG") 2>&1
 echo "== step ${VTP_STEP}  experiment ${WHAT}  git ${VTP_GIT}"
 echo "== job ${SLURM_JOB_ID:-?} on $(hostname) at $(date)  args: $*"
 echo "== platform ${PLATFORM}  NCCL env: $(env | grep '^NCCL_' | tr '\n' ' ')"
+echo "== venv ${VENV}"
 nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,utilization.gpu --format=csv
 
 # Always use the venv interpreter explicitly: never depend on what PATH resolves to
@@ -80,6 +83,11 @@ case "$1" in
     tp=$2; tag=$3; shift 3
     timeout $LIMIT "$PY" harness/bench_tp.py --config configs/sweep_main.json \
         --model "$MODEL" --tp "$tp" --platform "$PLATFORM" --tag "$tag" "$@"
+    rc=$?
+    ;;
+  kv)
+    sub=$2; shift 2
+    timeout $LIMIT "$PY" harness/kv_executor.py "$sub" --model "$MODEL" "$@"
     rc=$?
     ;;
   profile)

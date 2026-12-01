@@ -43,6 +43,10 @@ case "${1:-list}" in
   N19) $S 2 4 allreduce 2 --mode graph ;;                                                               # ~8
   N20) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 --mode graph ;;   # ~8
   N21) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 --mode graph ;;  # ~8
-  list) grep -E '^\s+N[0-9]+b?\)' "$0" ;;
+  # ---- KV executor (workstream B, added 12/01); outputs in results/kv/executor/ ----
+  K0)  VENV="${STORE:-$HOME/vtp-store}/venv-lmc" $S 1 6 kv smoke ;;                      # stock LMCache blending ~6
+  K1)  $S 1 6 kv ref --case fixture --repeats 5 --pairs 2 ;;                               # forced masks A/B ~6
+  K2)  $S 1 6 kv ref --case real --gate --tau "${KV_TAU:?set KV_TAU from validation}" --pairs 2 ;;  # real prompt ~6
+  list) grep -E '^\s+[NK][0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac
