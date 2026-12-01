@@ -7,7 +7,7 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from analysis.kv_e1_oracle import digest
+from analysis.kv_e1_oracle import digest, summarize
 
 
 def export(episodes, directory, output):
@@ -39,9 +39,42 @@ def export(episodes, directory, output):
     print(f"{len(table)} rows")
 
 
+def recheck(directory):
+    """Rebuild the reported metrics from portable records without the checkpoint."""
+    seal = json.loads((directory/"freeze.json").read_text())
+    pred = directory/"predictions.jsonl"
+    if digest(pred) != seal["predictions"]:
+        raise ValueError("prediction digest mismatch")
+    records = {"validation": [], "test": []}
+    pairs = {}
+    for r in pq.read_table(directory/"observations.parquet",
+                           filters=[("stage", "=", "paired_target")]).to_pylist():
+        key = (r["split"], r["family"], r["episode"], r["worker"])
+        pairs.setdefault(key, []).append(r)
+    for line in pred.read_text().splitlines():
+        row = json.loads(line)
+        raw = []
+        for w in "AB":
+            rows = sorted(pairs.pop((row["split"], row["family"], row["request"], w)),
+                          key=lambda r: r["target"])
+            if len({r["target"] for r in rows}) != row["matched_per_worker"] or len(rows) != row["matched_per_worker"]:
+                raise ValueError("wrong number of verifier rows")
+            raw.append([[r["s"], r["e"], r["mean_abs_drift"]] for r in rows])
+        records[row["split"]].append((row, np.array(raw)))
+    if any(split != "train" for split, *_ in pairs):
+        raise ValueError("unpaired held-out observation")
+    return {s: summarize(r, seal["fit"]["tau"]) for s,r in records.items()}
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    commands = p.add_subparsers(dest="stage", required=True)
+    exp = commands.add_parser("export")
     for key in ("episodes","directory","output"):
-        p.add_argument(key, type=Path)
+        exp.add_argument(key, type=Path)
+    commands.add_parser("recheck").add_argument("directory", type=Path)
     a = p.parse_args()
-    export(a.episodes, a.directory, a.output)
+    if a.stage == "export":
+        export(a.episodes, a.directory, a.output)
+    else:
+        print(json.dumps(recheck(a.directory), indent=2, allow_nan=False))
