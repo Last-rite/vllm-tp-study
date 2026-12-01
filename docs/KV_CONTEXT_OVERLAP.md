@@ -81,3 +81,5 @@ OPENBLAS_NUM_THREADS=1 "$PY" -m analysis.kv_context_overlap freeze --out "$OUT"
 OPENBLAS_NUM_THREADS=1 "$PY" -m analysis.kv_context_overlap reveal --out "$OUT"
 "$PY" -m analysis.kv_context_overlap_report --out "$OUT"
 ```
+
+The proposed comparison has since been run on 16 unseen articles. [Exact-context and L1 experiment](KV_EXACT_RUNS.md)
