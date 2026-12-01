@@ -65,7 +65,16 @@ def report(out):
             assert a["token_id"]==b["token_id"] and a["chosen"]==b["chosen"]
     all_results = summarize(rows)
     assert (all_results["families"],all_results["settings"],all_results["unique_targets"]) == (16,160,128)
-    return dict(overall=all_results,
+    # Old opposite-owner rule, diagnostic only, evaluated once per full-match family.
+    full = [r for r in rows if r["k"]==40 and r["side"]=="near"]
+    gains = []
+    for r in full:
+        owners = [i for i,runs in enumerate(r["runs"]) if runs==[40,40]]
+        if len(owners) != 1:
+            raise ValueError("ambiguous full-match owner")
+        opposite_cost = r["active"][1-owners[0]]
+        gains.append(opposite_cost-r["costs"]["exact_l1"])
+    return dict(full_match_l1_vs_opposite_owner=paired(gains), overall=all_results,
                 by_dose={str(k):summarize([r for r in rows if r["k"]==k]) for k in DOSES},
                 by_dose_side={f"{k}_{s}":summarize([r for r in rows if r["k"]==k and r["side"]==s])
                               for k in DOSES for s in ("near","far")}, measurements=rows)
