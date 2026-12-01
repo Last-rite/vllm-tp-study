@@ -45,7 +45,36 @@ def overview(out):
     contrasts={c+"_vs_novel":contrast([(c+"_"+q,"novel_"+q) for q in ("new","repeat")])
                for c in ("recurrent","extended")}
     contrasts["repeat_vs_new"]=contrast([(p+"_repeat",p+"_new") for p in ("novel","recurrent","extended")])
-    return {"prior_slices":slices,"paired_factor_contrasts":contrasts,
+    arms = ("public","cold","bit/none","margin/none","logscore/none","l1/none",
+            "mse/none","concentration/none","neighbors/none","l1+mse/none","margin+mse/q")
+    actual = {(r["family"],r["variant"]):r["active"] for r in report["families"] if r["scenario"]=="both"}
+    arm_examples = {}
+    for arm in arms:
+        arm_examples[arm] = {}
+        for variant in effects:
+            gains=[]
+            for row in preds:
+                if row["variant"]!=variant:
+                    continue
+                active=actual[row["family"],variant]
+                choice=row["scenarios"]["both"]["chosen"]
+                gains.append(active[choice["public"]]-active[choice[arm]])
+            arm_examples[arm][variant]=paired(gains)
+    question_controls={}
+    tau=json.loads((out/"seal.json").read_text())["tau"]
+    for prefix in ("novel","recurrent","extended"):
+        changed=total=0
+        max_mse_delta=max_l1_delta=0.
+        for shard in sorted((out/"observations").glob("*.targets.npz")):
+            with np.load(shard) as data:
+                new,repeat=data[prefix+"_new"],data[prefix+"_repeat"]
+                max_mse_delta=max(max_mse_delta, float(np.abs(new[:,:,1]-repeat[:,:,1]).max()))
+                max_l1_delta=max(max_l1_delta, float(np.abs(new[:,:,2]-repeat[:,:,2]).max()))
+                changed+=int(((new[:,:,0]<=tau)!=(repeat[:,:,0]<=tau)).sum())
+                total+=new[:,:,0].size
+        question_controls[prefix]={"max_mse_delta":max_mse_delta,"max_l1_delta":max_l1_delta,
+                                  "gate_flips":changed,"eligible_donor_rows":total}
+    return {"descriptive_comparators":arm_examples,"question_controls":question_controls,"prior_slices":slices,"paired_factor_contrasts":contrasts,
             "models_beating_tying_losing_to_public_on_primary":[int((fresh<reference).sum()),
                           int((fresh==reference).sum()),int((fresh>reference).sum())],
             "different_eight_family_choice_patterns":{k:len(v) for k,v in choice_sets.items()},
