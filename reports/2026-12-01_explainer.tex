@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\sisetup{detect-all}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newcommand{\tpone}{TP\,=\,1}
+\newcommand{\tptwo}{TP\,=\,2}
+\definecolor{acc}{HTML}{1F77B4}
+\definecolor{acc2}{HTML}{E67E22}
+\definecolor{soft}{HTML}{EEF3F8}
+\newcommand{\takeaway}[1]{\par\smallskip\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Takeaway.} #1}}\par\smallskip}
+
+\title{What We Did and What We Learned\\[2pt]
+\large An explanatory guide to the two-GPU vLLM study, 29 November -- 1 December 2026}
+\author{vLLM TP study --- written for the team (CSIE5213 final project)}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document explains, in one place, every experiment we ran on the nano5 H100 pair between
+29 November and 1 December: why we ran it, how it works, what came out, and what it means for the
+paper. It assumes no prior knowledge beyond the course. Section~\ref{sec:bg} introduces the ideas
+(KV cache, tensor parallelism, ``two copies'', prefix caching, approximate KV reuse);
+Section~\ref{sec:how} describes the cluster, the rules and our tooling; Sections~\ref{sec:orig}--\ref{sec:route}
+cover the results; Section~\ref{sec:big} pulls them together; Sections~\ref{sec:repro}--\ref{sec:issues}
+say how to reproduce everything and what went wrong along the way. The detailed result reports are
+\path{reports/2026-11-29_context_pp_results.pdf}, \path{reports/2026-12-01_overnight_results.pdf} and
+\path{reports/2026-12-01_routing_plan_results.pdf}; this guide summarises and connects them.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================================================
+\section{The question in one paragraph}
+\label{sec:q}
+We have two GPUs and one model. We can split the model across both GPUs (\emph{tensor
+parallelism}, TP), run two independent copies of it (one per GPU, often called data parallelism),
+or chain the GPUs (\emph{pipeline parallelism}, PP). Which is fastest, and why? The original study
+answered this for Qwen3-8B with short prompts. Over these three days we extended it along three
+axes --- \textbf{context length}, \textbf{model size} and \textbf{shared-prefix caching} --- and
+tested three related ideas about \textbf{reusing cached KV across requests and GPUs} (proposals
+P2/P3 and the teammate's routing plan).
+
+%=====================================================================================================
+\section{Background: the ideas you need}
+\label{sec:bg}
+
+\subsection{Prefill, decode and the KV cache}
+An LLM answers a request in two phases. \textbf{Prefill} reads the whole prompt at once and is
+compute-bound (big matrix multiplies). \textbf{Decode} then produces one token per step; each step
+must read \emph{all} the model weights and the stored keys and values of every earlier token, so
+decode is \emph{memory-bandwidth-bound}. Those stored keys and values are the \textbf{KV cache}.
+For Qwen3-8B (36 layers, 8 KV heads of 128 dimensions, BF16) one token needs
+$2\times36\times8\times128\times2$\,B = \SI{144}{KiB}; one row of one layer is \SI{4}{KiB}.
+A 1{,}000-token passage is therefore about \SI{140}{MB} of KV.
+
+\subsection{Three ways to use two GPUs}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners, minimum width=2.6cm, minimum height=0.8cm, align=center},
+  gpu/.style={draw, thick, rounded corners, minimum width=3.9cm, minimum height=2.1cm}]
+% TP
+\node[gpu] (g1) at (0,0) {}; \node[gpu] (g2) at (0,-2.5) {};
+\node[box, fill=acc!15] at (0,0.3) {half of every layer}; \node[font=\scriptsize] at (0,-0.5) {half the KV heads};
+\node[box, fill=acc!15] at (0,-2.2) {other half}; \node[font=\scriptsize] at (0,-3.0) {other KV heads};
+\draw[<->, thick, acc] (2.1,0) -- node[right, align=left, font=\scriptsize]{all-reduce\\ 2 per layer} (2.1,-2.5);
+\node[font=\bfseries] at (0,1.5) {Tensor parallel (TP=2)};
+% copies
+\node[gpu] (h1) at (5.4,0) {}; \node[gpu] (h2) at (5.4,-2.5) {};
+\node[box, fill=acc2!15] at (5.4,0.3) {whole model}; \node[font=\scriptsize] at (5.4,-0.5) {own cache, half the requests};
+\node[box, fill=acc2!15] at (5.4,-2.2) {whole model}; \node[font=\scriptsize] at (5.4,-3.0) {own cache, other half};
+\node[font=\bfseries] at (5.4,1.5) {Two copies (``DP'')};
+% PP
+\node[gpu] (k1) at (10.8,0) {}; \node[gpu] (k2) at (10.8,-2.5) {};
+\node[box, fill=gray!15] at (10.8,0.3) {layers 1--18}; \node[box, fill=gray!15] at (10.8,-2.2) {layers 19--36};
+\draw[->, thick] (10.8,-0.6) -- node[right, font=\scriptsize]{activations} (10.8,-1.6);
+\node[font=\bfseries] at (10.8,1.5) {Pipeline (PP=2)};
+\end{tikzpicture}
+\caption{TP splits every layer and synchronises twice per layer (72 all-reduces per token step for
+Qwen3-8B); two copies never talk to each other but duplicate the weights and keep two separate
+caches; PP splits the layers into stages and passes activations between them.}
+\label{fig:three}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{TP} halves the bytes each GPU reads per step (weights \emph{and} KV), which is exactly
+what memory-bound decode needs, but pays a fixed latency for every all-reduce. On the H100 pair the
+GPUs are connected by \textbf{NVLink} (NV18, about \SI{396}{GB/s} measured), so these all-reduces are
+cheap; over PCIe they would cost more.
+\item \textbf{Two copies} pay no communication but each GPU still reads the full weights per step,
+and each copy only sees half the requests.
+\item \textbf{PP} only helps if several micro-batches are in flight; otherwise one stage idles while
+the other works (the ``pipeline bubble'').
+\end{itemize}
+
+\subsection{Prefix caching}
+If two requests start with exactly the same tokens (a system prompt, a retrieved document placed
+first), vLLM can reuse the KV of that prefix instead of recomputing it. This only works for an
+\emph{exact prefix}: the same text after different preceding text produces different KV, because
+every token's K/V depends on all earlier tokens through attention.
+
+\subsection{Approximate (non-prefix) KV reuse and the ``gate''}
+In RAG, the same passage appears after different neighbours. Systems like CacheBlend and KVShare
+reuse the passage's old KV (a \emph{copy}) anyway and recompute only the rows that would be badly
+wrong. The team's gate decides this at layer 5: layers 1--5 are computed fresh for every row, then
+for each passage row $i$
+\[
+s_i = \frac{1}{H}\sum_{h} a_{i,h}\,\bigl\lVert V^{(5)}_{\text{fresh}}[i] - V^{(5)}_{\text{copy}}[i]\bigr\rVert_1 ,
+\]
+where $a_{i,h}$ is how much the question attends to row $i$. Rows with $s_i<\tau$ reuse the copy's
+K/V in layers 6--36; the others are recomputed. Fewer recomputed rows means a faster prefill; the
+risk is a wrong answer.
+
+\subsection{Why we keep talking about ``memory-bound'' and ``fixed cost''}
+Most of our results follow from two facts: decode time is roughly (bytes read)\,/\,(bandwidth) plus a
+fixed per-step cost; TP divides the bytes by two but adds about 1\,ms of fixed cost per step (72
+all-reduces plus overhead). TP wins when the halved bytes save more than that fixed cost --- large
+models, long contexts, big batches --- and loses its edge for small models.
+
+%=====================================================================================================
+\section{Where and how we ran}
+\label{sec:how}
+
+\subsection{Cluster, rules and budget}
+\begin{itemize}
+\item \textbf{nano5} (NCHC): dev partition, at most 2 H100 80\,GB SXM GPUs and 4 CPU cores per job,
+6-minute limit, at most 2 jobs at a time, jobs started only with \texttt{srun}/\texttt{sbatch},
+the login node only for editing and light work, no periodic polling of the scheduler, and no AI
+agent running \emph{on} nano5 (Claude ran on the laptop and only sent ssh commands).
+\item \textbf{Accounts and budget}: the second account (u4781754) had 172.8 GPU-minutes on 11/27.
+We used 68.2 on 11/29, 72.9 overnight on 12/01 and about 3 in the afternoon, leaving about 28.
+\item \textbf{meow1} (department workstation with RTX 4090s) stayed unusable: its \texttt{/tmp2}
+storage was closed after a security incident, and the home quota cannot hold the environment.
+\end{itemize}
+
+\subsection{Environment}
+All runs use the pinned project environment: Python 3.11.18, torch 2.13.0 (CUDA 12.9), vLLM 0.32.0,
+FlashInfer 0.7.0 prebuilt kernels, Qwen3 models in BF16, greedy decoding. A short smoke test (N13)
+reproduced the first account's numbers within 2.5\%, so data from both accounts can be combined.
+
+\subsection{How a measurement flows}
+\begin{center}
+\begin{tikzpicture}[font=\small, node distance=0.5cm, b/.style={draw, rounded corners, fill=soft, align=center, minimum height=0.9cm}]
+\node[b] (s) {\path{steps*.sh}\\ one named step};
+\node[b, right=of s] (u) {\path{submit.sh}\\ srun + limits\\ + ledger};
+\node[b, right=of u] (j) {\path{job.sh}\\ on the GPU node\\ logs, GPU state};
+\node[b, right=of j] (h) {harness script\\ (\path{bench_tp.py}, ...)};
+\node[b, right=of h] (r) {\path{results/raw}\\ CSV + meta.json};
+\draw[->] (s)--(u); \draw[->] (u)--(j); \draw[->] (j)--(h); \draw[->] (h)--(r);
+\end{tikzpicture}
+\end{center}
+Every job writes a log named after its step and job id, every result file has a \texttt{.meta.json}
+with versions, node, git commit and GPU names, and every job is listed in \path{results/RUNS.md}.
+
+\subsection{Measurement hygiene}
+\begin{itemize}
+\item \textbf{Warm-up} before measuring (CUDA graphs, kernels), 3 repetitions per point.
+\item \textbf{Steady decode time}: the median per-token time of the requests whose prefill finished
+last, from vLLM's per-request timestamps. The older metric (end-to-end minus prefill run) inherits
+prefill noise when long prompts are chunked.
+\item \textbf{GPU state per measurement} (SM clock, power, temperature, throttle reasons via NVML).
+This caught two faulty nodes: hgpn01 had a GPU overheating to 86--90\,\textdegree C and throttling
+down to 345\,MHz, and hgpn05 had a GPU that needed a reset. Both were excluded and affected runs were
+repeated.
+\end{itemize}
+
+\subsection{Timeline}
+\begin{center}
+\small
+\begin{tabular}{L{2.6cm}L{4.4cm}L{7.6cm}}
+\toprule
+When & Steps (second account) & What \\
+\midrule
+11/29 afternoon & N13--N23 & context length 2K/8K/16K, PP=2, batch 128; faulty GPUs found \\
+11/29 evening & N24, N16 re-run & KV transfer between GPUs; 2K TP=2 redone on healthy GPUs \\
+11/29 night & N20, N21, N23 re-runs & runs that had one GPU at 1590\,MHz \\
+12/01 02:30--03:35 & N25--N41 & P1 (prefix cache), P2/P3 (approximate reuse), model size, serving mode \\
+12/01 afternoon & N42--N43 & teammate's routing plan: labels, router, 2Wiki quality \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================================================
+\section{Original topic: when does TP pay off?}
+\label{sec:orig}
+
+\subsection{Context length (11/29)}
+\textbf{Why.} Decode reads the KV cache every step, and TP splits it, so longer contexts should favour
+TP more. \textbf{How.} Prompts of 2K, 8K and 16K tokens, batch 1/8/32, \tpone{} and \tptwo{}.
+\textbf{Result.} At batch 32 the decode speedup of \tptwo{} grows from $1.40\times$ (256 tokens) to
+$1.58\times$ (2K) and $1.70\times$ (8K). At 16K and batch 32, one GPU cannot hold the KV cache at all
+(it needs \num{528384} tokens of room, one H100 has \num{393088}); \tptwo{} has room for \num{908128}
+tokens and runs it at \SI{16.06}{ms} per token. Prefill of long prompts speeds up 1.6--1.7$\times$.
+The analytical model predicted every long-context speedup within 3\% before the runs.
+\takeaway{TP's advantage grows with context, and TP can run workloads a single GPU cannot hold.}
+
+\subsection{TP vs two copies vs PP (11/29)}
+At equal load (requests in flight), \tptwo{} delivers 6{,}250 tokens/s with 32 requests vs 4{,}660 for
+two copies and 4{,}210 for PP=2; with 128 requests, 19{,}160 vs 15{,}900. PP=2 is no faster than one
+GPU in vLLM 0.32 on one node: without several micro-batches in flight it suffers the pipeline bubble,
+and capping running requests did not create micro-batches.
+\takeaway{For Qwen3-8B on NVLink, TP beats two copies by 1.2--1.3$\times$; PP is for fitting models,
+not for speed.}
+
+\subsection{Re-runs on healthy GPUs}
+Three valid-but-caveated runs had one GPU at 1590\,MHz (no throttle flag). Repeating them on full-clock
+GPUs changed decode times by only 1--3\%: decode is memory-bound, so SM clock matters little. The 2K
+\tptwo{} run first done on the overheating GPU was also redone (speedups 1.47/1.49/1.60 at batch
+1/8/32).
+
+\subsection{Model size: where is the crossover? (12/01)}
+\textbf{Why.} The model predicted that for small models the fixed all-reduce cost would outweigh the
+halved bytes, so two copies would win below about 4B parameters. \textbf{How.} The same main sweep
+for Qwen3-1.7B and 4B; predictions were written to a file \emph{before} the runs.
+\textbf{Result.} At equal load two copies reach 71--75\% of \tptwo{}'s throughput for 8B, 80--84\% for
+4B and 95--102\% for 1.7B: the crossover is near \textbf{1.7B}, not 4B. The model was right at 8B
+but wrong for small models: a single-GPU step of a small model is about 0.9\,ms slower than pure
+weight streaming, a cost the model did not include.
+\textbf{Fix.} Refitting with a per-step constant gives $T_0=0.87$\,ms, an effective bandwidth of
+\SI{2.78}{TB/s} and \SI{11.9}{\micro s} per all-reduce inside CUDA graphs (the stand-alone
+microbenchmark gave 20.2). It fits all three models within 4\% on average and, tested on the long
+context runs it was \emph{not} fitted on, is within 3\% at 2K. A handy rule: $T_{\text{TP2}}\approx
+T_{\text{TP1}}/2 + (1.0\text{--}1.2)$\,ms.
+\takeaway{TP keeps paying down to small models on NVLink; the honest story includes a model that was
+wrong in a documented, explainable way, and its correction.}
+
+\subsection{Moving KV between the GPUs (11/29)}
+\textbf{Why.} Several ideas (the teammate's replication proposal, P1--P3) depend on how expensive it
+is to move KV from one GPU to the other. \textbf{Result.} Direct GPU-to-GPU copies over NVLink reach
+\SI{396}{GB/s} with \SIrange{14}{25}{\micro s} fixed cost per copy; through pinned host memory
+\SI{55}{GB/s}. For KV-shaped transfers the \emph{number of copies} dominates: 64 scattered single-row
+tiles take \SI{45}{ms} one copy at a time but \SI{80}{\micro s} when packed into one buffer. Moving
+the reusable rows of a 1{,}000-token passage costs about \SI{0.7}{ms} over NVLink, against about
+\SI{23}{ms} to recompute them.
+\takeaway{On NVLink, moving KV is cheap if you pack it; recomputation is 30$\times$ more expensive.}
+
+%=====================================================================================================
+\section{P1: one shared prefix cache or two?}
+\label{sec:p1}
+\textbf{Why.} With prefix caching, TP has one large cache shared by all requests, while two copies
+have two smaller caches. Two copies can end up caching the same document twice (random routing) or
+must send each document's requests to one copy (``affinity'' routing), which unbalances load.
+\textbf{How.} Requests share one of $D$ documents (1{,}024 tokens, Zipf popularity) plus a unique
+suffix. To reach ``documents don't fit'' within 6-minute jobs, the caches were shrunk with
+\texttt{num\_gpu\_blocks\_override} while keeping the measured capacity ratio (8B: 2.31$\times$ more
+room for \tptwo{}). We ran bursts of requests and, to check, open-loop Poisson arrivals with
+client-side time-to-first-token (TTFT).
+
+\begin{center}
+\small
+\begin{tabular}{L{2.4cm}L{5.8cm}L{6.0cm}}
+\toprule
+Model & What happened & Why \\
+\midrule
+Qwen3-8B & \tptwo{} wins everywhere: highest hit rate, 1.2--1.4$\times$ shorter runs, 3--26\% lower median TTFT under Poisson arrivals & faster steps \emph{and} a bigger, unduplicated cache \\
+Qwen3-1.7B & two copies with affinity routing win once documents exceed the cache: up to 1.29$\times$ faster, lower median and p99 TTFT & compute ties at 1.7B; misses make the work prefill-heavy, where splitting a small model costs more than it saves \\
+both & random routing between copies never wins once documents don't fit twice (down to 33 points lower hit rate) & duplicated documents waste cache \\
+\bottomrule
+\end{tabular}
+\end{center}
+\takeaway{The prefix-cache axis agrees with the compute axis: one shared cache (TP) for 4B--8B models;
+cache-aware two-copy serving for small models; never cache-blind routing.}
+
+%=====================================================================================================
+\section{P2 and P3: approximate reuse of passages cached in another context}
+\label{sec:p23}
+
+\subsection{The key observation that made this cheap}
+The gate uses the fresh layer-5 values and the question's attention, and both depend only on the
+\emph{new} request. A copy's layer-5 values are just the fresh values of the request that created it.
+So \textbf{one 5-layer pass per request} (about 14\% of a full prefill) gives the exact gate outcome
+for \emph{every} (copy, request) pair. We ran 2{,}000 HotpotQA requests through Qwen3-8B in 35 seconds
+and obtained \num{705802} pairs; everything after that is CPU analysis.
+
+\subsection{What we measured}
+\begin{itemize}
+\item \textbf{How different are copies?} Once the new request is fixed, the available copies differ by
+only about 4\% of a passage's rows. A copy looks ``consistently good'' only because some passages are
+easy; within a passage, a copy's past says nothing about its future.
+\item \textbf{P2 --- which GPU's copy to use.} The exact choice is free (the shared 5-layer pass), so a
+predictor is unnecessary; and the whole opportunity is small: a random choice loses about
+\SI{47}{\micro s} per passage, roughly 1\% of the modelled time to first token.
+\item \textbf{P3 --- which copies to keep in the cache.} An eviction policy that prices copies by their
+\emph{measured} reuse beat LRU by 4--8\% of recomputed rows on one workload but lost to LRU on a
+second one; the admission rule mattered more than the eviction rule. Pooling both GPUs' caches and
+pulling copies over NVLink beat two separate caches at every size.
+\item \textbf{Answer quality.} Reusing copied KV changed about one answer in ten on HotpotQA (1--2 F1
+points). Controls with the same number of reused rows showed the gate's choice of rows was no
+better than random rows, or even than its own inverse.
+\end{itemize}
+\takeaway{Approximate reuse is easy to evaluate exactly offline, but on this data the copy choice
+barely matters, measured-quality eviction is not reliably better than classic policies, and the gate
+does not protect quality better than chance. These are honest, mostly negative results.}
+
+%=====================================================================================================
+\section{The teammate's routing plan (12/01 afternoon)}
+\label{sec:route}
+The plan (from a ChatGPT session) proposed routing each request to the GPU whose cached copy will need
+less repair, predicted from that copy's previous verifier measurements (margin and value MSE). We did
+the workload/verifier/quality part and the router part; the sparse-execution timing part (LMCache)
+was not attempted.
+
+\begin{enumerate}
+\item \textbf{How often is history even available?} A CPU replay of the real RAGPulse trace (34{,}987
+requests) reproduces the plan's numbers exactly (16K-token cache per replica: 15.35\% of requests have
+the passage on both replicas, 5.81\% have history on both). But a cache-aware router (sending a request
+where its passages already are) has the best hit rate and leaves almost no request with history on
+both replicas --- the signal only exists when routing ignores the cache.
+\item \textbf{Labels.} 1{,}120 SQuAD ``episodes'': the same paragraph cached on two GPUs after different
+preceding text, two history requests, and a held-out target request scored against both copies.
+Training uses 64 SQuAD-train articles, testing all 48 SQuAD-dev articles. One 55-second H100 job gave
+\num{717244} real row labels.
+\item \textbf{Router.} A logistic regression picks the better copy 88\% of the time from metadata alone
+(how much preceding text each copy shares with the request) and 90\% with the previous margin; adding
+MSE or L1 changes nothing. History halves the row-level prediction error but barely changes the
+decision. The whole opportunity is about 10 rows per passage, \SI{0.19}{ms}; any reasonable router
+recovers almost all of it, and the learning curve is flat from 4 training articles on.
+\item \textbf{Quality on 2WikiMultiHopQA} (73 questions before the cluster's accounting failed): multi-hop
+questions are more sensitive --- reuse changed 15--29\% of answers; recomputing about half the rows
+with the gate is significantly better than reusing everything, but not significantly better than
+recomputing random rows.
+\end{enumerate}
+\takeaway{The router works and is accurate, but what it can save is too small to matter, and by the
+plan's own criterion the MSE-specific claim should be dropped. We recommend not spending SU on the
+sparse-timing step.}
+
+%=====================================================================================================
+\section{The big picture}
+\label{sec:big}
+
+\subsection{What we can claim in the paper}
+\begin{enumerate}
+\item \textbf{When should two GPUs run TP and when two copies?} We now have three measured axes that
+agree. On NVLink: TP for models of about 4B and up (faster steps, the larger unduplicated cache, and
+workloads one GPU cannot hold); near 1.7B compute ties, and a cache-aware two-copy system wins when the
+shared documents exceed the cache.
+\item \textbf{A model that explains it}: decode time $\approx$ fixed cost + bytes/bandwidth +
+all-reduces; the pre-registered predictions were right at 8B and wrong for small models, and the
+refit (with a per-step constant and in-graph all-reduce cost) explains all sizes.
+\item \textbf{A measured, mostly negative extension on KV reuse across contexts}, with a method
+contribution (one shared 5-layer pass makes the gate exact for all copy pairs) and clear negative
+results (small copy-choice headroom, gate no better than chance on quality, history not needed).
+\end{enumerate}
+
+\subsection{What we cannot claim (yet)}
+\begin{itemize}
+\item Anything about PCIe: all runs are on NVLink. The local dual-GPU machine is the only PCIe option.
+\item End-to-end speedups from selective (sparse) prefill: those times are modelled, not measured.
+\item A 14B data point (skipped to protect the home quota).
+\end{itemize}
+
+\subsection{Suggested next steps}
+\begin{enumerate}
+\item Run the main sweep and the KV-transfer benchmark on the local PCIe pair: it tests the
+interconnect axis of every conclusion above.
+\item Fold the model refit and the model-size figure into the paper's evaluation.
+\item Write P2/P3 and the routing plan as an offline study section, with the negative results stated
+plainly.
+\end{enumerate}
+
+%=====================================================================================================
+\section{How to reproduce}
+\label{sec:repro}
+Everything is on branch \texttt{hengliao/p1-p3-routing-results} (already merged with \texttt{main}).
+\begin{center}
+\small
+\begin{tabular}{L{4.6cm}L{10cm}}
+\toprule
+File & Purpose \\
+\midrule
+\path{harness/bench_tp.py} & main decode/prefill sweeps (TP, PP, context length, GPU state) \\
+\path{harness/kv_transfer_bench.py} & GPU-to-GPU KV copy costs \\
+\path{harness/prefix_cache_bench.py}, \path{prefix_cache_serve.py} & P1, bursts and Poisson arrivals \\
+\path{harness/kvreuse_probe.py} & P2/P3 traces, 5-layer probe, KV-swap quality runs \\
+\path{harness/kvroute_episodes.py} & SQuAD donor episodes and their labels \\
+\path{analysis/*.py} & every table and number in the reports (P1, P2/P3, router, RAGPulse, model size, refit) \\
+\path{scripts/nano5/steps_u4781754.sh} & the exact command of every step N13--N43 of this account \\
+\path{results/RUNS.md} & every job: id, node, output file, validity \\
+\path{data_ext/README.md} & how to download or regenerate the datasets and traces (not committed) \\
+\bottomrule
+\end{tabular}
+\end{center}
+On nano5 one step is one job, for example \texttt{bash scripts/nano5/steps\_u4781754.sh N27}; set
+\texttt{VTP\_EXCLUDE=hgpn01,hgpn05} to avoid the faulty nodes. The analysis scripts run on a laptop.
+
+\paragraph{Merging notes.} Step ids N13--N21 mean different experiments on the two accounts, so this
+account's steps live in their own file; Qwen3-1.7B/4B result files are in \path{results/raw/modelsize/}
+because \path{analysis/model.py} treats every ``main'' CSV in \path{results/raw} as the 8B model.
+
+%=====================================================================================================
+\section{Issues we hit and what we learned}
+\label{sec:issues}
+\begin{itemize}
+\item \textbf{Faulty GPUs} (hgpn01 overheating, hgpn05 needing a reset) cost about 14 GPU-minutes on
+11/29. Lesson: log GPU clocks and throttle reasons with every measurement, not just at job start.
+\item \textbf{An idle clock reading is not a fault}: GPUs at 1590\,MHz without a throttle flag changed
+results by only 1--3\%.
+\item \textbf{Queue backlog} (about 44 pending jobs one night) and a hung \texttt{squeue}; we used
+\texttt{sacct} with time-outs instead and never polled.
+\item \textbf{Dropped ssh sessions kill \texttt{srun}}: one quality job died at 109\,s. Lesson: start
+long jobs detached (\texttt{nohup}) on the login node.
+\item \textbf{nano5's Slurm accounting failed} on 12/01 around 15:10 (\texttt{srun}: ``Failed to create
+account for the project account); jobs could not be started. This is likely what blocked a teammate on 11/30 too and should
+be reported to NCHC.
+\item \textbf{Wrong predictions are results}: writing predictions down before the model-size runs is
+what made the model's small-model error visible and fixable.
+\item \textbf{Check the premise before building}: one cheap measurement (how much copies differ, how
+often history exists) answered the routing question before any sparse-execution code was written.
+\end{itemize}
+
+\appendix
+\section{Glossary}
+\begin{description}[style=nextline, leftmargin=1.2cm]
+\item[All-reduce] A collective that sums a tensor across GPUs so every GPU ends with the result; TP
+needs two per layer.
+\item[Copy (of a passage)] The KV of a passage computed inside one earlier request, i.e.\ after specific
+preceding text.
+\item[Crossover] The model size (or context, or batch) at which two options perform equally.
+\item[Gate] The layer-5 score deciding which rows of a copy are reused and which are recomputed.
+\item[GPU-minute / SU] Allocated GPUs $\times$ elapsed minutes; the course budget is counted this way
+(about 1.2 GPU-minutes per SU).
+\item[Hit rate] Fraction of prompt tokens served from the prefix cache.
+\item[NVLink] The direct high-bandwidth link between the two H100s (about \SI{396}{GB/s} measured).
+\item[Steady decode time] Per-token decode time measured only after all prefill has finished.
+\item[TTFT] Time to first token: queueing plus prefill, as the user experiences it.
+\end{description}
+
+\end{document}
