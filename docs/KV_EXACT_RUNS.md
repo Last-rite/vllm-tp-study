@@ -88,3 +88,5 @@ OPENBLAS_NUM_THREADS=1 "$PY" -m analysis.kv_exact_runs reveal --work "$W" --asse
 
 
 To regenerate the descriptive transfer check and the figure, run `"$PY" -m analysis.kv_exact_runs_transfer` with the default episode location and `python3 -m analysis.kv_exact_runs_plot` with Matplotlib installed. The source decisions and target scores should reproduce the primary mean of −0.6375 rows per request.
+
+The follow-up varies training size while sharing one new holdout. [Nested training-size experiment](KV_TRAINING_SIZE.md)
