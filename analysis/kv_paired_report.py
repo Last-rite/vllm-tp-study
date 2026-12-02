@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import mean, median
 
 from analysis.kv_context_overlap import write
+from analysis.kv_history_report import paired
 
 OUT = Path("results/kv/paired_executor")
 
@@ -17,6 +18,10 @@ def read(path):
 def timing(rows, meta, hist):
     blocks = {}
     assert len(rows) == 32
+    expected = [(rep, pair, slot) for rep in range(8) for pair in
+                (("AB", "AA") if rep%2==0 else ("AA", "AB"))
+                for slot in ("AB" if rep%2==0 else "BA")]
+    assert [(r["rep"], r["pair"], r["slot"]) for r in rows] == expected
     for row in rows:
         key = row["pair"], row["rep"], row["slot"]
         assert key not in blocks and row["ms"] > 0
@@ -29,6 +34,7 @@ def timing(rows, meta, hist):
         winner = int(sum(a-b for a, b in train) > 0)
         regret.extend(pair[meta]-pair[winner] for pair in test)
     return dict(service_A_ms=mean(p[0] for p in ms), service_B_ms=mean(p[1] for p in ms),
+                metadata_ms=mean(p[meta] for p in ms), history_ms=mean(p[hist] for p in ms),
                 history_saved_ms=mean(p[meta]-p[hist] for p in ms), crossfit_oracle_saved_ms=mean(regret),
                 aa_signed_ms=mean(aa), aa_median_absolute_ms=median(map(abs, aa)))
 
@@ -65,7 +71,7 @@ def summarize(run):
         else:
             meta = manifest[i-1]
             assert (r["request"], r["group"]) == (meta["request"], meta["group"])
-            r.update(metadata=meta["metadata"], history=meta["history"], dense_qa=c["dense_quality"])
+            r.update(metadata=meta["metadata"], history=meta["history"], dense_qa=c["dense_quality"], family=meta["family"])
         path = run/f"times-{i}.json"
         assert path.exists() == bool(i and passed and completed["fixture_passed"])
         if path.exists():
@@ -73,7 +79,23 @@ def summarize(run):
             groups[r["group"]].append(r["timing"])
         rows.append(r)
     result = {group:{k:mean(r[k] for r in members) for k in members[0]} for group,members in groups.items()}
-    return dict(job=read(run/"job.json"), rows=rows, timed_group_means=result)
+    by_group = {}
+    for group in sorted({r["group"] for r in rows[1:]}):
+        members = [r for r in rows if r["group"] == group]
+        timed = [r for r in members if "timing" in r]
+        assert len({r["family"] for r in members}) == len(members)
+        qa = {arm: [r["dense_qa"] if arm == "dense" else r["AB"[r[arm]]]["qa"] for r in members]
+              for arm in ("dense", "metadata", "history")}
+        by_group[group] = dict(attempted=len(members), timed=len(timed),
+                               changes=sum(r["metadata"]!=r["history"] for r in timed),
+                               qa={arm:{k:mean(v[k] for v in vals) for k in ("em","f1")} for arm,vals in qa.items()})
+        if timed:
+            gains = [r["timing"]["history_saved_ms"] for r in timed]
+            by_group[group].update(savings_ms=paired(gains), wins=sum(v>0 for v in gains), losses=sum(v<0 for v in gains))
+            if len(gains)>1:
+                omit_one = [(sum(gains)-v)/(len(gains)-1) for v in gains]
+                by_group[group]["omit_one_mean_range_ms"] = [min(omit_one), max(omit_one)]
+    return dict(job=read(run/"job.json"), rows=rows, timed_group_means=result, groups=by_group)
 
 
 if __name__ == "__main__":
