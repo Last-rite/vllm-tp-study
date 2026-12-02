@@ -264,3 +264,7 @@ At 16K tokens per round-robin worker, delaying only the historical observation b
 ## 06:28 · The metadata comparators choose different answers on the same H100 QA benchmark
 
 At the stricter threshold, signed metadata gave 10/16 exact answers and matched dense mean F1. Row-level metadata gave 9/16 and lost 2.08 F1 points. Both fits excluded all 16 QA articles. Only one article has different donor F1 at this setting. We can determine which measured F1 a historical router would obtain on the entire cohort by reconstructing its choice on just that one article. The local experiment uses the wrapped causal donors and prior prompts and will publish bounds for unfinished articles. [Metadata choices](../results/kv/overnight_residency/wrapped-quality-policy-results.json) · [History reconstruction protocol](../results/kv/overnight_residency/quality-identification-protocol.md)
+
+## 06:35 · Test whether the single-passage physical study missed a common input setting
+
+The physical measurements chose one eligible passage per article. A request can have several on both workers. I’m counting those cases across the complete released stream, checking whether the two workers have equal raw cache coverage and whether unused independent families remain. This measures the prevalence and potential size of the choice before another model or hardware trial. [Multiple-passage protocol](../results/kv/overnight_residency/multi-passage-protocol.md)
