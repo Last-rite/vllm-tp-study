@@ -159,9 +159,32 @@ def evaluate(repo,name,locked):
     return dict(splits=splits,measured=rows)
 
 
+def verify_raw(repo, name, locked):
+    """Check exported target costs against the original H100 NPZ, independently of Parquet."""
+    _, episodes = inputs(repo, name)
+    source = "h100" if name == "N42" else "swe_h100"
+    raw = repo/"results/raw"/f"kvroute_{source}_qwen3-8b.npz"
+    result = json.loads((OUT/(name+"-results.json")).read_text())
+    assert result["lock_sha256"] == digest(OUT/(name+"-lock.json"))
+    with np.load(raw) as arrays:
+        indices = np.unique(arrays["episode"])
+        assert len(indices) == len(episodes)
+        lookup = {e["request"]:e.get("n42_episode", idx) for idx,e in zip(indices,episodes,strict=True)}
+        counts = {}
+        for w in (0,1):
+            selected = arrays["pair"] == 2+w
+            ids = arrays["episode"][selected]
+            counts[w] = np.bincount(ids[arrays["s"][selected] > locked["fit"]["tau"]],
+                                    minlength=int(indices.max())+1)
+    assert len(result["measured"]) == len(locked["choices"])
+    for measured, decision in zip(result["measured"], locked["choices"], strict=True):
+        idx = lookup[decision["request"]]
+        assert measured == dict(decision, costs=[int(counts[w][idx]) for w in (0,1)])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage",choices=("freeze","audit","evaluate"))
+    parser.add_argument("stage",choices=("freeze","audit","evaluate","verify"))
     parser.add_argument("repo",type=Path)
     args=parser.parse_args()
     for name in DATA:
@@ -174,6 +197,8 @@ if __name__ == "__main__":
             assert locked["protocol"]==digest(OUT/"protocol.md")
             if args.stage=="audit":
                 assert locked==freeze(args.repo,name)
+            elif args.stage=="verify":
+                verify_raw(args.repo,name,locked)
             else:
                 write(OUT/(name+"-results.json"),dict(lock_sha256=digest(path),**evaluate(args.repo,name,locked)))
         print(args.stage,name,flush=True)
