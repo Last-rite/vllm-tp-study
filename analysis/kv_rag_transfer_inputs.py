@@ -16,7 +16,7 @@ ENC=Path('../kv-e1-inputs/tokenizer.json')
 ROLES=('A','B','A2','B2','Z')
 
 
-def geometry():
+def geometry(confirmation=False):
     keys={};lengths={}
     for role,name in FILES.items():
         records=read_records(PRIVATE/'rag'/(name+'.jsonl'))
@@ -53,21 +53,36 @@ def geometry():
         for r,a in pending:state.complete(r,a)
     assert inventory['qualifying_arrivals']==read(OUT/'rag-residency.json')['runs'][0]['counts']['changed_2']
     selected=[];used=set();sessions=set();targets=set()
+    past=[]
+    if confirmation:
+        for key,passage,data,session in sorted(candidates,key=lambda x:x[0]):
+            z=data[-1]['full_id']
+            if passage in used or session in sessions or z in targets:continue
+            past.append((key,passage,data,session));used.add(passage);sessions.add(session);targets.add(z)
+            if len(past)==32:break
+        assert [r[0] for r in past]==[r['id'] for r in read(OUT/'rag-transfer-cohort.json')['rows']]
     for key,passage,data,session in sorted(candidates,key=lambda x:x[0]):
         z=data[-1]['full_id']
         if passage in used or session in sessions or z in targets:continue
         selected.append((key,passage,data,session));used.add(passage);sessions.add(session);targets.add(z)
         if len(selected)>=32:break
     inventory['selected']=len(selected);inventory['distinct_eligible_passages']=len({k for _,k,_,_ in candidates})
+    if confirmation:
+        oldparts={p for _,_,ds,_ in past for d in ds for p in d['parts']}
+        oldcontexts={d['full_id'] for _,_,ds,_ in past for d in ds}
+        newparts={p for _,_,ds,_ in selected for d in ds for p in d['parts']}
+        newcontexts={d['full_id'] for _,_,ds,_ in selected for d in ds}
+        inventory.update(common_component_ids=len(oldparts&newparts),new_component_ids=len(newparts),
+                         shared_complete_context_ids=len(oldcontexts&newcontexts),unique_new_contexts=len(newcontexts))
     return selected,inventory,keys,lengths
 
 
-def prepare():
+def prepare(confirmation=False):
     from tokenizers import Tokenizer
     assert digest(ENC)=='aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4'
     tok=Tokenizer.from_file(str(ENC));corpus=read(CORPUS)['data']
     indexed=[(a['title'],p) for a in corpus for p in a['paragraphs']]
-    selected,inventory,kinds,lengths=geometry()
+    selected,inventory,kinds,lengths=geometry(confirmation)
     assert selected, 'no feasible geometries'
     @lru_cache(maxsize=8192)
     def par(j):return tok.encode(indexed[j][1]['context'],add_special_tokens=False)
@@ -78,12 +93,13 @@ def prepare():
             j=(j+1)%len(indexed)
         return ids[:need]
     special={};gold={};articles=set();question_conflicts=0
+    excluded={r['article_sha256'] for r in read(OUT/'rag-transfer-cohort.json')['rows']} if confirmation else set()
     for key,p,data,session in selected:
         size=lengths[p];z=data[-1]
         start=int(fingerprint('support',p),16)%len(indexed)
         for i in range(len(indexed)):
             j=(start+i)%len(indexed);a,paragraph=indexed[j]
-            if a in articles:continue
+            if a in articles or fingerprint(a) in excluded:continue
             enc=par(j)
             if len(enc.ids)<size:continue
             cutoff=enc.offsets[size-1][1]
@@ -125,18 +141,20 @@ def prepare():
         z=views['Z'];assert all(z!=views[w] for w in ('A','B','A2','B2'))
         assert len({tuple(views[k]['tokens'][:views[k]['start']]) for k in ('A','B','Z')})==3
         split='development' if i<len(selected)//2 else 'holdout'
+        if confirmation:split='confirmation'
         base=dict(id=key,passage=p,session_sha256=fingerprint(session),split=split,length=size,
                   article_sha256=fingerprint(gold[p]['article']),question=gold[p]['question_id'],full_assigned_question=gold[p]['full_question'])
         rows.append(dict(base,views=views))
         public.append(dict(base,sizes={k:len(v['tokens']) for k,v in views.items()},
                            offsets={k:v['start'] for k,v in views.items()}))
     dig=Counter(sha256(bytes(str(component(k)),'ascii')).hexdigest() for k in seen_chunks)
-    raw=PRIVATE/'rag-surrogate.json.gz';atomic_json(raw,rows)
-    manifest=dict(protocol=digest(OUT/'rag-transfer-protocol.md'),source=digest(SOURCE),geometry=digest(OUT/'rag-residency.json'),
+    stem='transport' if confirmation else 'rag'
+    raw=PRIVATE/(stem+'-surrogate.json.gz');atomic_json(raw,rows)
+    manifest=dict(protocol=digest(OUT/('transport-protocol.md' if confirmation else 'rag-transfer-protocol.md')),source=digest(SOURCE),geometry=digest(OUT/'rag-residency.json'),
               tokenizer=digest(ENC),squad=digest(CORPUS),inventory=inventory,private=digest(raw),roles=ROLES,
               unique_support_articles=len(articles),question_conflicts=question_conflicts,rendered_component_ids=len(seen_chunks),
               extra_ids_with_identical_surrogate_tokens=sum(n-1 for n in dig.values()),rows=public)
-    atomic_json(OUT/'rag-transfer-cohort.json',manifest)
+    atomic_json(OUT/('transport-cohort.json' if confirmation else 'rag-transfer-cohort.json'),manifest)
     print(inventory,len(articles),'articles',sum(r['full_assigned_question'] for r in rows),'full questions')
 
 
