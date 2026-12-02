@@ -28,7 +28,7 @@ def score(arm,z,workers,fit):
     target=prefix(z);n=z['length'];center=target[3]-15.5
     half_center=z['start']+(n+1)/2
     x=[];est=[]
-    if arm=='mse':
+    if arm in ('mse','row_metadata'):
         rows=np.arange(n);off=(rows+.5)/n
         offdist=off*np.log((center-z['start']-rows)/1024)
         anchors=set(z['tokens'][-32:])
@@ -40,14 +40,14 @@ def score(arm,z,workers,fit):
         delta=np.asarray([so,sp,jo,jp,abs(target[2]-origin[2])/6144,abs(target[3]-origin[3])/6144,
                      np.log(prior_center/center),np.log((1+prior_center-past[2]-(n+1)/2)/(1+center-half_center))])
         x.append(delta)
-        if arm=='mse':
+        if arm in ('mse','row_metadata'):
             dis=1-len(anchors&w['anchors'])/max(1,len(anchors|w['anchors']))
             intercept=fit['row_intercept']+delta@co[:8]+dis*co[12]
-            v=w['mse'];margin=w['margin']
-            linear=(intercept+(co[8]+co[10]*so+co[11]*sp)*off+co[9]*offdist+
-                    (co[13]+co[15]*dis)*v+(co[14]+co[16]*dis)*margin)
+            linear=intercept+(co[8]+co[10]*so+co[11]*sp)*off+co[9]*offdist
+            if arm=='mse':
+                linear=linear+(co[13]+co[15]*dis)*w['mse']+(co[14]+co[16]*dis)*w['margin']
             est.append(float(np.sum(1/(1+np.exp(-np.clip(linear,-500,500))))))
-    if arm=='mse':gap=est[0]-est[1]
+    if arm in ('mse','row_metadata'):gap=est[0]-est[1]
     elif arm=='signed_metadata':gap=float((x[0]-x[1])@fit['signed_coef']+fit['signed_intercept'])*n
     else:raise ValueError(arm)
     fallback=int(x[0][0]<x[1][0])
