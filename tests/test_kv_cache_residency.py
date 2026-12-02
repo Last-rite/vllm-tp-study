@@ -2,6 +2,7 @@ import unittest
 
 from analysis.kv_cache_residency import Origins,PrefixCache,make_event,rag_counts,replay
 from analysis.kv_overnight_trace_controls import rag_compare
+from analysis.kv_multi_history_memory import BoundedHistory
 
 
 class CacheResidencyTests(unittest.TestCase):
@@ -35,6 +36,21 @@ class CacheResidencyTests(unittest.TestCase):
         self.assertEqual(c.cache[a.span][:2],[a.prompt,b.prompt])
         c.admit(other);self.assertNotIn(a.span,c.cache)
         c.admit(a);self.assertEqual(c.cache[a.span][:2],[a.prompt,None])
+
+    def test_distinct_history_recency_and_eviction(self):
+        c = BoundedHistory(320)
+        a = self.event(1)
+        c.admit(a)
+        for i in range(2, 22):
+            c.verify(self.event(i))
+        c.verify(self.event(18))
+        history = c.cache[a.span][3]
+        self.assertEqual(len(history), 16)
+        self.assertEqual(history[:2], [self.event(18).prompt, self.event(21).prompt])
+        self.assertNotIn(self.event(2).prompt, history)
+        c.admit(self.event(22, 9)); c.admit(a)
+        self.assertEqual(c.cache[a.span][3], [])
+        self.assertEqual(c.used, 320)
 
     def test_unselected_verifier_does_not_learn_target(self):
         a,b,c,d=self.event(1),self.event(2),self.event(3),self.event(4)

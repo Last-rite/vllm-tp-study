@@ -84,8 +84,8 @@ class Origins:
             self.used += event.size
         self.cache.move_to_end(span)
         while self.used > self.limit:
-            _, (_, _, size) = self.cache.popitem(last=False)
-            self.used -= size
+            _, evicted = self.cache.popitem(last=False)
+            self.used -= evicted[2]
 
     def verify(self, event):
         self.cache[event.span][1] = event.prompt
