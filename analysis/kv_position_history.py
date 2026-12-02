@@ -105,6 +105,12 @@ def evaluate(repo,name,lock):
             measures.update(alignment_over_shuffle=cost["shuffle"]-cost["aligned"],
                             alignment_over_distribution=cost["distribution"]-cost["aligned"],
                             closeness_effect=cost["aligned"]-cost["aligned_close"])
+            # Retrospective bounds, averaged over all requests including those outside the gate.
+            opportunity = cost["metadata"] - min(a)
+            measures.update(oracle_over_metadata=opportunity,
+                            oracle_within_gate=opportunity if r["low"] else 0,
+                            favorable_switch_savings=max(0, measures["aligned"]),
+                            adverse_switch_cost=max(0, -measures["aligned"]))
             families[r["family"]].append(measures)
             changes["requests"] += 1
             changes["permitted"] += r["low"]
