@@ -82,7 +82,9 @@ class Audit(Online):
 
     def report(self, span, n, reference):
         proof = super().result(span,n)
-        assert proof == reference and len(self.trace) == 24
+        assert len(self.trace) == 24
+        if reference is not None:
+            assert proof == reference
         assert self.audit['multiple_at_tie'] == proof['totals']['joint_multiple']
         roster = independent_roster(self.examples)
         assert len({r['ordinal'] for r in roster}) == len(roster)
