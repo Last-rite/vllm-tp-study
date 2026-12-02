@@ -1,0 +1,31 @@
+-----------------
+loading CUDA 12.6
+-----------------
+
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+kv_shape_trace.py: OK
+shape_trace.sbatch: OK
+cases.json.gz: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 550.127.08, 345 MHz
+NVIDIA Nsight Systems version 2024.5.1.113-245134619542v0
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10133.38it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10252.51it/s]
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-9fac.qdstrm'
+[1/1] [0%                          ] shapes.nsys-repProcessing events...
+[1/1] [0%                          ] shapes.nsys-rep[1/1] [0%                          ] shapes.nsys-rep[1/1] [8%                          ] shapes.nsys-rep[1/1] [6%                          ] shapes.nsys-rep[1/1] [=====29%                    ] shapes.nsys-rep[1/1] [============54%             ] shapes.nsys-rep[1/1] [==================77%       ] shapes.nsys-rep[1/1] [==================78%       ] shapes.nsys-rep[1/1] [========================100%] shapes.nsys-rep[1/1] [========================100%] shapes.nsys-rep
+Generated:
+    /home/b14902123/kv-history-pilot-dVxmexEl/shape-trace-dlNpu4yz/shapes.nsys-rep
