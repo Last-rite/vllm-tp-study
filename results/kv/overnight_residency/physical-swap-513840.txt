@@ -1,0 +1,56 @@
+probe.json.gz: OK
+kv_executor.py: OK
+kv_long_service.py: OK
+kv_packed_prefill.py: OK
+kv_physical_swap.py: OK
+physical_swap.sbatch: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, GPU-2ba5bd7c-f13b-6548-f79b-d3126653d899, 81559 MiB, 345 MHz, 27, 0 %
+NVIDIA H100 80GB HBM3, GPU-969cbad9-e32f-c014-baa5-968abc4066fc, 81559 MiB, 345 MHz, 40, 0 %
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 8240.93it/s]
+Loading weights: 100%|██████████| 399/399 [00:00<00:00, 8279.54it/s]
+rank 1 family 1 tokens 5418 seconds 14.1
+rank 0 family 1 tokens 5418 seconds 14.1
+rank 0 family 2 tokens 5810 seconds 13.9
+rank 1 family 2 tokens 5810 seconds 13.9
+rank 0 family 3 tokens 5017 seconds 12.3
+rank 1 family 3 tokens 5017 seconds 12.3
+rank 0 family 4 tokens 5194 seconds 11.6
+rank 1 family 4 tokens 5194 seconds 11.6
+rank 1 family 5 tokens 5303 seconds 12.9
+rank 0 family 5 tokens 5303 seconds 12.9
+rank 0 family 6 tokens 5388 seconds 12.1
+rank 1 family 6 tokens 5388 seconds 12.1
+rank 0 family 7 tokens 4368 seconds 8.2
+rank 1 family 7 tokens 4368 seconds 8.2
+rank 0 family 8 tokens 5110 seconds 11.2
+rank 1 family 8 tokens 5110 seconds 11.2
+rank 1 family 9 tokens 4375 seconds 10.1
+rank 0 family 9 tokens 4375 seconds 10.1
+rank 1 family 10 tokens 4329 seconds 9.2
+rank 0 family 10 tokens 4329 seconds 9.2
+rank 0 family 11 tokens 3242 seconds 5.8
+rank 1 family 11 tokens 3242 seconds 5.8
+rank 0 family 12 tokens 4300 seconds 8.3
+rank 1 family 12 tokens 4300 seconds 8.3
+rank 1 family 13 tokens 3177 seconds 5.9
+rank 0 family 13 tokens 3177 seconds 5.9
+rank 1 family 14 tokens 5727 seconds 14.5
+rank 0 family 14 tokens 5727 seconds 14.5
+rank 0 family 15 tokens 6036 seconds 14.3
+rank 1 family 15 tokens 6036 seconds 14.3
+rank 0 family 16 tokens 3958 seconds 7.4
+rank 1 family 16 tokens 3958 seconds 7.4
+rank 1 family 17 tokens 3395 seconds 6.6
+rank 0 family 17 tokens 3395 seconds 6.6
+NVIDIA H100 80GB HBM3, GPU-2ba5bd7c-f13b-6548-f79b-d3126653d899, 81559 MiB, 1980 MHz, 44, 62 %
+NVIDIA H100 80GB HBM3, GPU-969cbad9-e32f-c014-baa5-968abc4066fc, 81559 MiB, 1980 MHz, 56, 0 %
