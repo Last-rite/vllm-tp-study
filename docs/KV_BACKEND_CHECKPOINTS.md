@@ -1,0 +1,7 @@
+# CPU to H100 reproducibility by completed measurement batch
+
+Both machines independently executed the five-block verifier. Each row includes all completed tasks in a fixed interleaved ordering of panels and history strata. Prior and target errors compare integer repair counts for identical inputs. Decisions are compared on the same task and priced using the H100 verifier counts and existing 1,024-token timing curve. A positive transfer cost means CPU-based choices were slower under this curve. A different repair count can still yield the same routing decision.
+
+| Taipei time | Completed A / B | Prior MAE (rows) | Target MAE (rows) | Largest target error (rows) | Carry disagreements | Fitted history disagreements | Carry transfer cost (ms/request) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 03:50 | 4 / 0 | 1.000 | 1.375 | 4 | 0 | 1 | +0.0000 |
