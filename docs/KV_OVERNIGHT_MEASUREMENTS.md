@@ -33,3 +33,15 @@ Interim prefix of the preselected roster. Counts may change as later tasks finis
 | 2 | 2 | 0 | 0 / 0 | +0.000 | [+0.000, +0.000] |
 
 [Updated panel results](../results/kv/overnight_residency/proxy-A.json)
+
+<!-- proxy-B-4 -->
+## 04:15 CST · Panel B, 4 of 141 tasks measured
+
+Interim prefix of the preselected roster. Counts may change as later tasks finish. Positive time is a predicted saving over calibrated metadata on the same donor pair. Each proxy estimate uses actual current CPU verifier counts only after route choices were sealed.
+
+| Prior histories | Tasks | Changed placements | Wins / losses | Mean proxy saving (ms) | Task-bootstrap 95% interval (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 1 | 1 / 0 | +0.074 | [+0.000, +0.147] |
+| 2 | 2 | 0 | 0 / 0 | +0.000 | [+0.000, +0.000] |
+
+[Updated panel results](../results/kv/overnight_residency/proxy-B.json)

@@ -5,3 +5,4 @@ Both machines independently executed the five-block verifier. Each row includes 
 | Taipei time | Completed A / B | Prior MAE (rows) | Target MAE (rows) | Largest target error (rows) | Carry disagreements | Fitted history disagreements | Carry transfer cost (ms/request) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 03:50 | 4 / 0 | 1.000 | 1.375 | 4 | 0 | 1 | +0.0000 |
+| 04:15 | 4 / 4 | 1.167 | 1.375 | 4 | 0 | 1 | +0.0000 |
