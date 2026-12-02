@@ -1,0 +1,2378 @@
+{
+  "batches": [
+    {
+      "name": "batch1.json.gz",
+      "sha": "81a3c33a6b0b2082bfaa9417236cc04b930d64eb0d31bc4651a24aee83b79881",
+      "tasks": [
+        "pylint-dev__astroid-1978",
+        "iterative__dvc-3935",
+        "tobymao__sqlglot-2023",
+        "bids-standard__pybids-613",
+        "pydantic__pydantic-4884",
+        "tefra__xsdata-358",
+        "iterative__dvc-7432",
+        "sdispater__pendulum-726"
+      ]
+    },
+    {
+      "name": "batch2.json.gz",
+      "sha": "b93fdcd407da5d6e76cbc7329b174ba3ded851b74873f46ae286f0d1c9814a69",
+      "tasks": [
+        "asottile__add-trailing-comma-8",
+        "tylerwince__pydbg-4",
+        "pre-commit__pre-commit-1364",
+        "shaarli__python-shaarli-client-54",
+        "hylang__hy-2522",
+        "iterative__dvc-4125",
+        "TheFriendlyCoder__friendlypins-77",
+        "iterative__dvc-9138"
+      ]
+    },
+    {
+      "name": "batch3.json.gz",
+      "sha": "822e4fd6793e0a44bc13bf72820236d032fb2706ec19a6677ce77ba2556d4859",
+      "tasks": [
+        "SirAnthony__slpp-32",
+        "warpnet__salt-lint-231",
+        "qiboteam__qibolab-549",
+        "lifeomic__phc-sdk-py-69",
+        "networkx__networkx-5894",
+        "TheFriendlyCoder__pyjen-136",
+        "tobymao__sqlglot-3326",
+        "zopefoundation__DateTime-42"
+      ]
+    },
+    {
+      "name": "batch4.json.gz",
+      "sha": "25f09c20c016156c989012ff14a7d91db871b027e03706b57e51ff9ac16c8a3a",
+      "tasks": [
+        "marcosschroh__dataclasses-avroschema-236",
+        "Backblaze__B2_Command_Line_Tool-307",
+        "python-cmd2__cmd2-681",
+        "scrapy__scrapy-5118",
+        "pydantic__pydantic-860",
+        "reframe-hpc__reframe-2999",
+        "pydantic__pydantic-610",
+        "sciunto-org__python-bibtexparser-162"
+      ]
+    }
+  ],
+  "calibration": {
+    "accepted": true,
+    "linear_mae": 0.3023108177757138,
+    "lookup_mae": 0.04050160215053787,
+    "minimum": 604,
+    "points": 421,
+    "validation_points": 94
+  },
+  "cohort": "aec85ebadf156beb774dcdafb4eea1822dff37c849ef18ce0a2faf4ba934a083",
+  "prior_scores": "a652fbd20f8052c70d54938d0476d5c509084a9db2146981ac2b7bc2acf7d7ec",
+  "protocol": "6d7bf9bf12c559932b0535945bae709862dcf82ea27b5437d566351280dd244f",
+  "roster": [
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "eligible": 29,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.77101498958333,
+            "range": [
+              1008,
+              1024
+            ],
+            "rows": 1023.4947916666666
+          },
+          "B": {
+            "ms": 54.77101498958333,
+            "range": [
+              1008,
+              1024
+            ],
+            "rows": 1023.4947916666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 54.749062348958326,
+            "range": [
+              1010,
+              1024
+            ],
+            "rows": 1023.5520833333334
+          },
+          "B": {
+            "ms": 54.83486442187499,
+            "range": [
+              1009,
+              1024
+            ],
+            "rows": 1023.3958333333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 54.82747240624999,
+            "range": [
+              1007,
+              1024
+            ],
+            "rows": 1022.9947916666666
+          },
+          "B": {
+            "ms": 54.93316403645832,
+            "range": [
+              1005,
+              1024
+            ],
+            "rows": 1022.4947916666666
+          }
+        }
+      },
+      "task": "pylint-dev__astroid-1978"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1012
+      ],
+      "eligible": 74,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.83029336979166,
+            "range": [
+              982,
+              1024
+            ],
+            "rows": 1022.6979166666666
+          },
+          "B": {
+            "ms": 55.730907453125006,
+            "range": [
+              970,
+              1024
+            ],
+            "rows": 1012.1197916666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.06630045833333,
+            "range": [
+              985,
+              1024
+            ],
+            "rows": 1021.9739583333334
+          },
+          "B": {
+            "ms": 55.75214728645833,
+            "range": [
+              972,
+              1024
+            ],
+            "rows": 1010.9947916666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.193960140624995,
+            "range": [
+              967,
+              1024
+            ],
+            "rows": 1015.8229166666666
+          },
+          "B": {
+            "ms": 55.39503085416666,
+            "range": [
+              958,
+              1024
+            ],
+            "rows": 1008.984375
+          }
+        }
+      },
+      "task": "iterative__dvc-3935"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "eligible": 25,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.75907876041666,
+            "range": [
+              1010,
+              1024
+            ],
+            "rows": 1023.578125
+          },
+          "B": {
+            "ms": 54.75907876041666,
+            "range": [
+              1010,
+              1024
+            ],
+            "rows": 1023.578125
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 54.77340828125,
+            "range": [
+              1011,
+              1024
+            ],
+            "rows": 1023.5520833333334
+          },
+          "B": {
+            "ms": 54.77323338541666,
+            "range": [
+              1011,
+              1024
+            ],
+            "rows": 1023.5572916666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 54.93001666666667,
+            "range": [
+              1007,
+              1024
+            ],
+            "rows": 1022.640625
+          },
+          "B": {
+            "ms": 54.92588230208333,
+            "range": [
+              1008,
+              1024
+            ],
+            "rows": 1022.7083333333334
+          }
+        }
+      },
+      "task": "tobymao__sqlglot-2023"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "eligible": 25,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.75907876041666,
+            "range": [
+              1010,
+              1024
+            ],
+            "rows": 1023.578125
+          },
+          "B": {
+            "ms": 54.75907876041666,
+            "range": [
+              1010,
+              1024
+            ],
+            "rows": 1023.578125
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.256800328124996,
+            "range": [
+              1010,
+              1024
+            ],
+            "rows": 1022.671875
+          },
+          "B": {
+            "ms": 55.31299585416667,
+            "range": [
+              1010,
+              1024
+            ],
+            "rows": 1022.5052083333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.457182942708336,
+            "range": [
+              1002,
+              1024
+            ],
+            "rows": 1019.453125
+          },
+          "B": {
+            "ms": 55.76486499479167,
+            "range": [
+              999,
+              1024
+            ],
+            "rows": 1013.9375
+          }
+        }
+      },
+      "task": "bids-standard__pybids-613"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        752,
+        715
+      ],
+      "eligible": 341,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 46.65641749479166,
+            "range": [
+              683,
+              878
+            ],
+            "rows": 755.15625
+          },
+          "B": {
+            "ms": 45.80208099479167,
+            "range": [
+              683,
+              841
+            ],
+            "rows": 719.8125
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 46.72474546875,
+            "range": [
+              683,
+              874
+            ],
+            "rows": 755.6041666666666
+          },
+          "B": {
+            "ms": 45.81203455729167,
+            "range": [
+              683,
+              839
+            ],
+            "rows": 722.4739583333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 47.337408437499995,
+            "range": [
+              683,
+              973
+            ],
+            "rows": 772.0
+          },
+          "B": {
+            "ms": 46.310829984375005,
+            "range": [
+              683,
+              936
+            ],
+            "rows": 741.15625
+          }
+        }
+      },
+      "task": "pydantic__pydantic-4884"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1006,
+        1006
+      ],
+      "eligible": 80,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.52053071354167,
+            "range": [
+              961,
+              1024
+            ],
+            "rows": 1006.3020833333334
+          },
+          "B": {
+            "ms": 55.52053071354167,
+            "range": [
+              961,
+              1024
+            ],
+            "rows": 1006.3020833333334
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.594760375,
+            "range": [
+              964,
+              1024
+            ],
+            "rows": 1006.0520833333334
+          },
+          "B": {
+            "ms": 55.56050307812499,
+            "range": [
+              964,
+              1024
+            ],
+            "rows": 1005.2708333333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.340391234375,
+            "range": [
+              951,
+              1024
+            ],
+            "rows": 1006.6979166666666
+          },
+          "B": {
+            "ms": 55.351834453125,
+            "range": [
+              949,
+              1024
+            ],
+            "rows": 1004.953125
+          }
+        }
+      },
+      "task": "tefra__xsdata-358"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "eligible": 47,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.80751835416665,
+            "range": [
+              998,
+              1024
+            ],
+            "rows": 1023.171875
+          },
+          "B": {
+            "ms": 54.80751835416665,
+            "range": [
+              998,
+              1024
+            ],
+            "rows": 1023.171875
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.062824531249994,
+            "range": [
+              999,
+              1024
+            ],
+            "rows": 1022.609375
+          },
+          "B": {
+            "ms": 55.21298178645833,
+            "range": [
+              998,
+              1024
+            ],
+            "rows": 1022.1041666666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.12342315625,
+            "range": [
+              990,
+              1024
+            ],
+            "rows": 1020.2708333333334
+          },
+          "B": {
+            "ms": 55.39848082291667,
+            "range": [
+              984,
+              1024
+            ],
+            "rows": 1016.4479166666666
+          }
+        }
+      },
+      "task": "iterative__dvc-7432"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1018,
+        1018
+      ],
+      "eligible": 40,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.656803078125,
+            "range": [
+              996,
+              1024
+            ],
+            "rows": 1018.0364583333334
+          },
+          "B": {
+            "ms": 55.656803078125,
+            "range": [
+              996,
+              1024
+            ],
+            "rows": 1018.0364583333334
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.67935891145834,
+            "range": [
+              997,
+              1024
+            ],
+            "rows": 1017.4270833333334
+          },
+          "B": {
+            "ms": 55.678661838541665,
+            "range": [
+              997,
+              1024
+            ],
+            "rows": 1017.4375
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.48754997395833,
+            "range": [
+              989,
+              1024
+            ],
+            "rows": 1016.71875
+          },
+          "B": {
+            "ms": 55.488626953125,
+            "range": [
+              989,
+              1024
+            ],
+            "rows": 1016.859375
+          }
+        }
+      },
+      "task": "sdispater__pendulum-726"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1023,
+        1022
+      ],
+      "eligible": 29,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.38006078645833,
+            "range": [
+              1007,
+              1024
+            ],
+            "rows": 1022.7083333333334
+          },
+          "B": {
+            "ms": 55.45708698958333,
+            "range": [
+              1006,
+              1024
+            ],
+            "rows": 1021.84375
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.469909015625,
+            "range": [
+              1007,
+              1024
+            ],
+            "rows": 1021.8020833333334
+          },
+          "B": {
+            "ms": 55.53659055208333,
+            "range": [
+              1006,
+              1024
+            ],
+            "rows": 1020.9791666666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.46939861979166,
+            "range": [
+              999,
+              1024
+            ],
+            "rows": 1018.7864583333334
+          },
+          "B": {
+            "ms": 55.50719941145834,
+            "range": [
+              998,
+              1024
+            ],
+            "rows": 1018.453125
+          }
+        }
+      },
+      "task": "asottile__add-trailing-comma-8"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1015,
+        1007
+      ],
+      "eligible": 88,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.652223796875,
+            "range": [
+              966,
+              1024
+            ],
+            "rows": 1014.8177083333334
+          },
+          "B": {
+            "ms": 55.56469288020833,
+            "range": [
+              958,
+              1024
+            ],
+            "rows": 1007.2447916666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.67274990104167,
+            "range": [
+              968,
+              1024
+            ],
+            "rows": 1013.984375
+          },
+          "B": {
+            "ms": 55.61649386979167,
+            "range": [
+              961,
+              1024
+            ],
+            "rows": 1006.7447916666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.29742006770832,
+            "range": [
+              947,
+              1024
+            ],
+            "rows": 1007.921875
+          },
+          "B": {
+            "ms": 55.28222704166666,
+            "range": [
+              943,
+              1024
+            ],
+            "rows": 1004.5625
+          }
+        }
+      },
+      "task": "tylerwince__pydbg-4"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        999,
+        968
+      ],
+      "eligible": 65,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.40072977083332,
+            "range": [
+              962,
+              1023
+            ],
+            "rows": 999.4010416666666
+          },
+          "B": {
+            "ms": 54.32063246875,
+            "range": [
+              959,
+              992
+            ],
+            "rows": 968.734375
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.36280363541667,
+            "range": [
+              964,
+              1021
+            ],
+            "rows": 997.7916666666666
+          },
+          "B": {
+            "ms": 54.40676288541666,
+            "range": [
+              959,
+              995
+            ],
+            "rows": 972.1145833333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 54.85674176041666,
+            "range": [
+              959,
+              1024
+            ],
+            "rows": 986.5
+          },
+          "B": {
+            "ms": 54.85674176041666,
+            "range": [
+              959,
+              1024
+            ],
+            "rows": 986.5
+          }
+        }
+      },
+      "task": "pre-commit__pre-commit-1364"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1020,
+        1017
+      ],
+      "eligible": 54,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.511302265625,
+            "range": [
+              990,
+              1024
+            ],
+            "rows": 1019.75
+          },
+          "B": {
+            "ms": 55.63194630208334,
+            "range": [
+              987,
+              1024
+            ],
+            "rows": 1016.9739583333334
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.593554874999995,
+            "range": [
+              991,
+              1024
+            ],
+            "rows": 1018.7135416666666
+          },
+          "B": {
+            "ms": 55.69399229166667,
+            "range": [
+              988,
+              1024
+            ],
+            "rows": 1016.328125
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.44743442708333,
+            "range": [
+              977,
+              1024
+            ],
+            "rows": 1014.3333333333334
+          },
+          "B": {
+            "ms": 55.472218401041665,
+            "range": [
+              977,
+              1024
+            ],
+            "rows": 1014.0625
+          }
+        }
+      },
+      "task": "shaarli__python-shaarli-client-54"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1022,
+        1001
+      ],
+      "eligible": 101,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.358483479166665,
+            "range": [
+              965,
+              1024
+            ],
+            "rows": 1020.7135416666666
+          },
+          "B": {
+            "ms": 55.39585332291667,
+            "range": [
+              944,
+              1024
+            ],
+            "rows": 1001.375
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.36895613541666,
+            "range": [
+              967,
+              1024
+            ],
+            "rows": 1018.9427083333334
+          },
+          "B": {
+            "ms": 55.37532207812499,
+            "range": [
+              948,
+              1024
+            ],
+            "rows": 1000.5416666666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.17712632291667,
+            "range": [
+              941,
+              1024
+            ],
+            "rows": 1009.0572916666666
+          },
+          "B": {
+            "ms": 55.206718708333334,
+            "range": [
+              927,
+              1024
+            ],
+            "rows": 997.8177083333334
+          }
+        }
+      },
+      "task": "hylang__hy-2522"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": false,
+      "direct_rows": [
+        851,
+        777
+      ],
+      "eligible": 436,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 50.264864145833336,
+            "range": [
+              606,
+              1012
+            ],
+            "rows": 853.7864583333334
+          },
+          "B": {
+            "ms": null,
+            "range": [
+              588,
+              938
+            ],
+            "rows": 780.078125
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 49.65432990104167,
+            "range": [
+              607,
+              988
+            ],
+            "rows": 835.1458333333334
+          },
+          "B": {
+            "ms": null,
+            "range": [
+              588,
+              913
+            ],
+            "rows": 761.1770833333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": null,
+            "range": [
+              588,
+              965
+            ],
+            "rows": 708.1822916666666
+          },
+          "B": {
+            "ms": null,
+            "range": [
+              588,
+              913
+            ],
+            "rows": 663.2760416666666
+          }
+        }
+      },
+      "task": "iterative__dvc-4125"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        908,
+        966
+      ],
+      "eligible": 174,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 52.17249226562499,
+            "range": [
+              850,
+              972
+            ],
+            "rows": 909.3020833333334
+          },
+          "B": {
+            "ms": 54.280268442708326,
+            "range": [
+              868,
+              1024
+            ],
+            "rows": 967.0416666666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 52.32063698437499,
+            "range": [
+              850,
+              976
+            ],
+            "rows": 915.71875
+          },
+          "B": {
+            "ms": 54.150717875,
+            "range": [
+              871,
+              1023
+            ],
+            "rows": 962.265625
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 53.48046661458333,
+            "range": [
+              850,
+              1024
+            ],
+            "rows": 944.90625
+          },
+          "B": {
+            "ms": 53.546623671875004,
+            "range": [
+              850,
+              1024
+            ],
+            "rows": 945.875
+          }
+        }
+      },
+      "task": "TheFriendlyCoder__friendlypins-77"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1023,
+        1023
+      ],
+      "eligible": 40,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.36433630208333,
+            "range": [
+              1001,
+              1024
+            ],
+            "rows": 1022.5364583333334
+          },
+          "B": {
+            "ms": 55.36433630208333,
+            "range": [
+              1001,
+              1024
+            ],
+            "rows": 1022.5364583333334
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.12126564062499,
+            "range": [
+              1002,
+              1024
+            ],
+            "rows": 1022.6145833333334
+          },
+          "B": {
+            "ms": 55.233143755208324,
+            "range": [
+              1002,
+              1024
+            ],
+            "rows": 1022.2135416666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.07095809895833,
+            "range": [
+              996,
+              1024
+            ],
+            "rows": 1021.1979166666666
+          },
+          "B": {
+            "ms": 55.20957651041667,
+            "range": [
+              994,
+              1024
+            ],
+            "rows": 1019.9322916666666
+          }
+        }
+      },
+      "task": "iterative__dvc-9138"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1003,
+        908
+      ],
+      "eligible": 180,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.38777554166666,
+            "range": [
+              902,
+              1024
+            ],
+            "rows": 1002.78125
+          },
+          "B": {
+            "ms": 52.18264276041666,
+            "range": [
+              844,
+              974
+            ],
+            "rows": 909.3333333333334
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.24888768229166,
+            "range": [
+              904,
+              1024
+            ],
+            "rows": 997.1197916666666
+          },
+          "B": {
+            "ms": 52.31144826041666,
+            "range": [
+              844,
+              977
+            ],
+            "rows": 914.609375
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 54.154882401041654,
+            "range": [
+              844,
+              1024
+            ],
+            "rows": 965.6666666666666
+          },
+          "B": {
+            "ms": 53.36209127604167,
+            "range": [
+              844,
+              1024
+            ],
+            "rows": 941.4010416666666
+          }
+        }
+      },
+      "task": "SirAnthony__slpp-32"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        990,
+        987
+      ],
+      "eligible": 73,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.87605998437499,
+            "range": [
+              951,
+              1017
+            ],
+            "rows": 990.4791666666666
+          },
+          "B": {
+            "ms": 54.782535447916665,
+            "range": [
+              951,
+              1014
+            ],
+            "rows": 987.4947916666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.164463875,
+            "range": [
+              954,
+              1018
+            ],
+            "rows": 992.578125
+          },
+          "B": {
+            "ms": 54.82539027604165,
+            "range": [
+              951,
+              1014
+            ],
+            "rows": 988.6666666666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.405333463541666,
+            "range": [
+              957,
+              1024
+            ],
+            "rows": 1007.40625
+          },
+          "B": {
+            "ms": 55.361315947916665,
+            "range": [
+              951,
+              1024
+            ],
+            "rows": 999.9010416666666
+          }
+        }
+      },
+      "task": "warpnet__salt-lint-231"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1006,
+        1001
+      ],
+      "eligible": 74,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.52885484375,
+            "range": [
+              964,
+              1024
+            ],
+            "rows": 1006.3333333333334
+          },
+          "B": {
+            "ms": 55.41807008854166,
+            "range": [
+              959,
+              1024
+            ],
+            "rows": 1001.4375
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.590028296875,
+            "range": [
+              967,
+              1024
+            ],
+            "rows": 1005.7291666666666
+          },
+          "B": {
+            "ms": 55.421169328124996,
+            "range": [
+              962,
+              1024
+            ],
+            "rows": 1000.71875
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.39540363020833,
+            "range": [
+              952,
+              1024
+            ],
+            "rows": 1003.7916666666666
+          },
+          "B": {
+            "ms": 55.36127560937499,
+            "range": [
+              950,
+              1024
+            ],
+            "rows": 1000.3177083333334
+          }
+        }
+      },
+      "task": "qiboteam__qibolab-549"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "eligible": 40,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.79210591666666,
+            "range": [
+              1002,
+              1024
+            ],
+            "rows": 1023.3020833333334
+          },
+          "B": {
+            "ms": 54.79210591666666,
+            "range": [
+              1002,
+              1024
+            ],
+            "rows": 1023.3020833333334
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.312246411458325,
+            "range": [
+              1001,
+              1024
+            ],
+            "rows": 1021.9010416666666
+          },
+          "B": {
+            "ms": 55.297122395833334,
+            "range": [
+              1002,
+              1024
+            ],
+            "rows": 1021.96875
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.522766052083334,
+            "range": [
+              988,
+              1024
+            ],
+            "rows": 1015.8229166666666
+          },
+          "B": {
+            "ms": 55.54145664062499,
+            "range": [
+              988,
+              1024
+            ],
+            "rows": 1015.3697916666666
+          }
+        }
+      },
+      "task": "lifeomic__phc-sdk-py-69"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        928,
+        931
+      ],
+      "eligible": 140,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 53.03002139583333,
+            "range": [
+              884,
+              980
+            ],
+            "rows": 929.0833333333334
+          },
+          "B": {
+            "ms": 53.24666494270833,
+            "range": [
+              884,
+              983
+            ],
+            "rows": 932.0625
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 53.341078276041664,
+            "range": [
+              884,
+              985
+            ],
+            "rows": 936.2239583333334
+          },
+          "B": {
+            "ms": 53.401578666666666,
+            "range": [
+              884,
+              987
+            ],
+            "rows": 938.2708333333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 54.37431345312499,
+            "range": [
+              884,
+              1024
+            ],
+            "rows": 970.953125
+          },
+          "B": {
+            "ms": 54.34391385937499,
+            "range": [
+              884,
+              1024
+            ],
+            "rows": 970.1458333333334
+          }
+        }
+      },
+      "task": "networkx__networkx-5894"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        770,
+        965
+      ],
+      "eligible": 260,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 47.52877131770833,
+            "range": [
+              764,
+              866
+            ],
+            "rows": 775.125
+          },
+          "B": {
+            "ms": 54.223176421874996,
+            "range": [
+              819,
+              1024
+            ],
+            "rows": 965.9635416666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 47.71336660416666,
+            "range": [
+              764,
+              870
+            ],
+            "rows": 782.4791666666666
+          },
+          "B": {
+            "ms": 54.0548235,
+            "range": [
+              826,
+              1024
+            ],
+            "rows": 961.5625
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 49.014093421874996,
+            "range": [
+              764,
+              970
+            ],
+            "rows": 819.3125
+          },
+          "B": {
+            "ms": 53.095365729166666,
+            "range": [
+              764,
+              1024
+            ],
+            "rows": 935.25
+          }
+        }
+      },
+      "task": "TheFriendlyCoder__pyjen-136"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "eligible": 81,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.82954348958333,
+            "range": [
+              978,
+              1024
+            ],
+            "rows": 1022.5625
+          },
+          "B": {
+            "ms": 54.82954348958333,
+            "range": [
+              978,
+              1024
+            ],
+            "rows": 1022.5625
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.44619622916667,
+            "range": [
+              978,
+              1024
+            ],
+            "rows": 1019.4166666666666
+          },
+          "B": {
+            "ms": 55.488530786458334,
+            "range": [
+              977,
+              1024
+            ],
+            "rows": 1018.921875
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.339391932291655,
+            "range": [
+              947,
+              1024
+            ],
+            "rows": 1003.8697916666666
+          },
+          "B": {
+            "ms": 55.33083271875,
+            "range": [
+              943,
+              1024
+            ],
+            "rows": 999.8802083333334
+          }
+        }
+      },
+      "task": "tobymao__sqlglot-3326"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        936,
+        824
+      ],
+      "eligible": 220,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 53.38456878645834,
+            "range": [
+              812,
+              1017
+            ],
+            "rows": 937.3958333333334
+          },
+          "B": {
+            "ms": 49.06078042708333,
+            "range": [
+              804,
+              905
+            ],
+            "rows": 827.1510416666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 53.49887634375,
+            "range": [
+              828,
+              1020
+            ],
+            "rows": 942.921875
+          },
+          "B": {
+            "ms": 49.84199333854166,
+            "range": [
+              804,
+              911
+            ],
+            "rows": 835.8229166666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 54.040418260416665,
+            "range": [
+              810,
+              1024
+            ],
+            "rows": 963.265625
+          },
+          "B": {
+            "ms": 51.42695234895833,
+            "range": [
+              804,
+              1018
+            ],
+            "rows": 886.96875
+          }
+        }
+      },
+      "task": "zopefoundation__DateTime-42"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1021,
+        1022
+      ],
+      "eligible": 18,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 55.553862296874996,
+            "range": [
+              1011,
+              1024
+            ],
+            "rows": 1021.0364583333334
+          },
+          "B": {
+            "ms": 55.498002239583336,
+            "range": [
+              1012,
+              1024
+            ],
+            "rows": 1021.9791666666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.57187903125,
+            "range": [
+              1011,
+              1024
+            ],
+            "rows": 1020.7604166666666
+          },
+          "B": {
+            "ms": 55.53991226562499,
+            "range": [
+              1012,
+              1024
+            ],
+            "rows": 1021.546875
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.426343062499996,
+            "range": [
+              1008,
+              1024
+            ],
+            "rows": 1020.6927083333334
+          },
+          "B": {
+            "ms": 55.41549755208333,
+            "range": [
+              1008,
+              1024
+            ],
+            "rows": 1020.734375
+          }
+        }
+      },
+      "task": "marcosschroh__dataclasses-avroschema-236"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        677,
+        657
+      ],
+      "eligible": 414,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 44.18214905208333,
+            "range": [
+              610,
+              830
+            ],
+            "rows": 681.4166666666666
+          },
+          "B": {
+            "ms": 43.60361454687499,
+            "range": [
+              610,
+              810
+            ],
+            "rows": 662.40625
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 44.02062858854166,
+            "range": [
+              610,
+              819
+            ],
+            "rows": 676.3385416666666
+          },
+          "B": {
+            "ms": 43.41455104166667,
+            "range": [
+              610,
+              799
+            ],
+            "rows": 657.4166666666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 43.12841274479166,
+            "range": [
+              610,
+              865
+            ],
+            "rows": 643.1822916666666
+          },
+          "B": {
+            "ms": 42.75213643229166,
+            "range": [
+              610,
+              842
+            ],
+            "rows": 631.9947916666666
+          }
+        }
+      },
+      "task": "Backblaze__B2_Command_Line_Tool-307"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        870,
+        847
+      ],
+      "eligible": 288,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 50.91890028645833,
+            "range": [
+              736,
+              976
+            ],
+            "rows": 871.9895833333334
+          },
+          "B": {
+            "ms": 50.104029249999996,
+            "range": [
+              736,
+              953
+            ],
+            "rows": 849.109375
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 50.59515829166667,
+            "range": [
+              736,
+              965
+            ],
+            "rows": 864.5625
+          },
+          "B": {
+            "ms": 49.94202148958334,
+            "range": [
+              736,
+              945
+            ],
+            "rows": 844.6614583333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 49.37734316145833,
+            "range": [
+              736,
+              1000
+            ],
+            "rows": 829.0520833333334
+          },
+          "B": {
+            "ms": 49.17885630208334,
+            "range": [
+              736,
+              995
+            ],
+            "rows": 824.828125
+          }
+        }
+      },
+      "task": "python-cmd2__cmd2-681"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        919,
+        878
+      ],
+      "eligible": 269,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 52.50027978124999,
+            "range": [
+              768,
+              1018
+            ],
+            "rows": 920.7291666666666
+          },
+          "B": {
+            "ms": 51.128161328124996,
+            "range": [
+              755,
+              977
+            ],
+            "rows": 879.875
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 52.63559136979166,
+            "range": [
+              781,
+              1016
+            ],
+            "rows": 921.84375
+          },
+          "B": {
+            "ms": 51.074596083333326,
+            "range": [
+              755,
+              974
+            ],
+            "rows": 880.5052083333334
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 52.26284140104167,
+            "range": [
+              755,
+              1024
+            ],
+            "rows": 909.9635416666666
+          },
+          "B": {
+            "ms": 51.59227220833333,
+            "range": [
+              755,
+              1024
+            ],
+            "rows": 891.6927083333334
+          }
+        }
+      },
+      "task": "scrapy__scrapy-5118"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        867,
+        834
+      ],
+      "eligible": 230,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 50.8210091875,
+            "range": [
+              794,
+              952
+            ],
+            "rows": 868.765625
+          },
+          "B": {
+            "ms": 49.90529315104167,
+            "range": [
+              794,
+              919
+            ],
+            "rows": 836.328125
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 50.91096505729166,
+            "range": [
+              794,
+              954
+            ],
+            "rows": 873.7916666666666
+          },
+          "B": {
+            "ms": 50.09552578125,
+            "range": [
+              794,
+              930
+            ],
+            "rows": 849.84375
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 52.06129973437499,
+            "range": [
+              794,
+              1024
+            ],
+            "rows": 905.0729166666666
+          },
+          "B": {
+            "ms": 52.33841966666666,
+            "range": [
+              794,
+              1024
+            ],
+            "rows": 912.28125
+          }
+        }
+      },
+      "task": "pydantic__pydantic-860"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "direct_rows": [
+        694,
+        864
+      ],
+      "eligible": 365,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 44.67809122916666,
+            "range": [
+              659,
+              829
+            ],
+            "rows": 699.1354166666666
+          },
+          "B": {
+            "ms": 50.68294666666666,
+            "range": [
+              659,
+              999
+            ],
+            "rows": 866.3229166666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 45.04639218229166,
+            "range": [
+              659,
+              829
+            ],
+            "rows": 704.4479166666666
+          },
+          "B": {
+            "ms": 50.009903135416664,
+            "range": [
+              659,
+              973
+            ],
+            "rows": 845.3854166666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 46.35112042708334,
+            "range": [
+              659,
+              954
+            ],
+            "rows": 741.3958333333334
+          },
+          "B": {
+            "ms": 45.418708328125,
+            "range": [
+              659,
+              923
+            ],
+            "rows": 715.5208333333334
+          }
+        }
+      },
+      "task": "reframe-hpc__reframe-2999"
+    },
+    {
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        945,
+        912
+      ],
+      "eligible": 145,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 53.612636880208335,
+            "range": [
+              879,
+              999
+            ],
+            "rows": 946.0
+          },
+          "B": {
+            "ms": 52.554223390625,
+            "range": [
+              879,
+              966
+            ],
+            "rows": 913.2916666666666
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 53.69375559895834,
+            "range": [
+              879,
+              1000
+            ],
+            "rows": 949.7447916666666
+          },
+          "B": {
+            "ms": 52.50934991666666,
+            "range": [
+              879,
+              972
+            ],
+            "rows": 921.9322916666666
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 54.44624741145833,
+            "range": [
+              879,
+              1024
+            ],
+            "rows": 972.7447916666666
+          },
+          "B": {
+            "ms": 54.441368401041665,
+            "range": [
+              879,
+              1024
+            ],
+            "rows": 972.515625
+          }
+        }
+      },
+      "task": "pydantic__pydantic-610"
+    },
+    {
+      "choices": {
+        "carry": 0,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "direct_rows": [
+        1024,
+        1017
+      ],
+      "eligible": 66,
+      "predictions": {
+        "carry": {
+          "A": {
+            "ms": 54.814756140625,
+            "range": [
+              987,
+              1024
+            ],
+            "rows": 1022.8229166666666
+          },
+          "B": {
+            "ms": 55.608192124999995,
+            "range": [
+              980,
+              1024
+            ],
+            "rows": 1016.84375
+          }
+        },
+        "history": {
+          "A": {
+            "ms": 55.17526858333333,
+            "range": [
+              988,
+              1024
+            ],
+            "rows": 1021.6510416666666
+          },
+          "B": {
+            "ms": 55.690117182291665,
+            "range": [
+              981,
+              1024
+            ],
+            "rows": 1015.25
+          }
+        },
+        "metadata": {
+          "A": {
+            "ms": 55.290297385416665,
+            "range": [
+              971,
+              1024
+            ],
+            "rows": 1015.296875
+          },
+          "B": {
+            "ms": 55.45964242708333,
+            "range": [
+              963,
+              1024
+            ],
+            "rows": 1009.1875
+          }
+        }
+      },
+      "task": "sciunto-org__python-bibtexparser-162"
+    }
+  ],
+  "table": "2e37a3a25cd7a672a3932254df7de9392e95a835bef9b9dd229d85a19aa7f86c"
+}
