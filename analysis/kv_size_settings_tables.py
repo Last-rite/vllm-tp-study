@@ -27,6 +27,15 @@ def generate(report):
             r=cells[q+"_"+level]["sizes"]
             full=r["32"]
             lines.append(f"| {name} | {q} | {fmt(r['8']['gain']['mean'])} | {fmt(r['16']['gain']['mean'])} | {interval(full['gain'])} | {full['metadata_rows']:.2f} | {full['l1_rows']:.2f} | {full['metadata_headroom']:.2f} |")
+    lines.extend(["","## What improved when training grew from 8 to 32 articles?","",
+                  "Each entry compares the two training sizes on exactly the same test inputs. Positive values mean fewer active rows at size 32. The last column measures how much adding L1 gained or lost as training grew.","",
+                  "| Context | Question | Metadata improvement | Metadata + L1 improvement | Change in incremental L1 gain [95% interval] |",
+                  "|---|---|---:|---:|---:|"])
+    for level,name in (("0","Fresh"),("40","Fully recurring"),("extended","Extended fresh"),("all","Five-dose mixture")):
+        for q in ("new","repeat"):
+            cell=cells[q+"_"+level]
+            a,b=cell["sizes"]["8"],cell["sizes"]["32"]
+            lines.append(f"| {name} | {q} | {fmt(a['metadata_rows']-b['metadata_rows'])} | {fmt(a['l1_rows']-b['l1_rows'])} | {interval(cell['gain_change_32_minus_8'])} |")
     lines.extend(["","## Extent and position of overlap","",
                   "Near copies the last tokens before the fixed delimiter. Far copies the first tokens of the 40-token context. At zero and 40 copied tokens the two placements produce one identical prompt. Gains at each fit size average the two placements equally.","",
                   "| Question | Copied tokens | Train 8 | Train 16 | Train 32 [95% interval] | Near, train 32 | Far, train 32 | Near minus far, train 32 [95% interval] |",

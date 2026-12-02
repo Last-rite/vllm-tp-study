@@ -88,6 +88,15 @@ def report():
             counts[3]+=int((diff_a==0)!=(diff_b==0))
             counts[4]+=1
     result=analyze(rows)
+    owner={r["request"]:r["owner"] for r in json.loads((ORIGINAL/"choices.json").read_text())}
+    repeated={r["token_id"]:r for r in rows if r["question"]=="repeat"}.values()
+    result["repeated_question_placements"]={}
+    for n in SIZES:
+        a,b=f"exact_{n}",f"exact_l1_{n}"
+        result["repeated_question_placements"][n]=dict(
+            distinct=len(repeated), different=sum(r["chosen"][a]!=r["chosen"][b] for r in repeated),
+            metadata_to_question_owner=sum(r["chosen"][a]==1-owner[r["request"]] for r in repeated),
+            l1_to_question_owner=sum(r["chosen"][b]==1-owner[r["request"]] for r in repeated))
     result["changing_only_question"]={label:dict(zip(
         ("gate_flips","donor_rows","strict_best_donor_reversals","tie_transitions","prompt_pairs"),counts,strict=True))
         for label,counts in gate_counts.items()}

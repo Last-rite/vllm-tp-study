@@ -30,3 +30,12 @@ class InputSettings(unittest.TestCase):
             if kind=="standard" and k==40:
                 self.assertEqual(features(ep,p,0,None,1)["head"][0],1)
         self.assertEqual(len({tuple(p["tokens"]) for *_,p in data}),18)
+
+    def test_contrasts_pair_by_family_name(self):
+        from analysis.kv_size_settings_report import statistics
+        first={"article_A":100,"article_B":-100}
+        second={"article_B":-101,"article_A":99}
+        cells={name:{"sizes":{n:{"family_gains":v} for n in (8,16,32)}}
+               for name,v in (("first",first),("second",second))}
+        result=statistics(cells,[("first",1),("second",-1)])
+        self.assertEqual(result[32]["family_bootstrap_95"],[1,1])

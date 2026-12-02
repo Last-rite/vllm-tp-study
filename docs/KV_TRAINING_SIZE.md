@@ -81,3 +81,5 @@ cp "$O/protocol.md" "$O/split.json" "$RUN/"
 ```
 
 Regenerate the figure with `python3 -m analysis.kv_training_size_plot` using a Python environment with Matplotlib.
+
+For the follow-up by question, context extent and placement, see [Input settings on the same holdout](KV_SIZE_INPUT_SETTINGS.md).
