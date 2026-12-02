@@ -16,7 +16,7 @@ ENC=Path('../kv-e1-inputs/tokenizer.json')
 ROLES=('A','B','A2','B2','Z')
 
 
-def geometry(confirmation=False):
+def geometry_inventory(budget):
     keys={};lengths={}
     for role,name in FILES.items():
         records=read_records(PRIVATE/'rag'/(name+'.jsonl'))
@@ -41,7 +41,7 @@ def geometry(confirmation=False):
         for passage,data in available:
             key=fingerprint('rag-surrogate-v1',r.session,passage,r.full.prompt.hex())
             candidates.append((key,passage,data,r.session))
-    state=State(16384,'round_robin',observe=inspect);turn=0
+    state=State(budget,'round_robin',observe=inspect);turn=0
     for timestamp,group in groupby(read_records(SOURCE),key=lambda r:int(r['timestamp'])):
         pending=[]
         for rec in group:
@@ -51,7 +51,15 @@ def geometry(confirmation=False):
                     starts={k:v[0] for k,v in r.passages.items()},question=rec['hash_ids']['user_input'],full_id=r.full.prompt.hex())
             pending.append((r,state.dispatch(r,turn)));turn+=1
         for r,a in pending:state.complete(r,a)
-    assert inventory['qualifying_arrivals']==read(OUT/'rag-residency.json')['runs'][0]['counts']['changed_2']
+    earlier=read(OUT/'rag-residency.json')['runs']
+    control=next(r for r in earlier if r['budget']==budget and r['placement']=='round_robin')
+    assert inventory['qualifying_arrivals']==control['counts']['changed_2']
+    return candidates,inventory,keys,lengths
+
+
+def geometry(confirmation=False):
+    cap_test=confirmation==3
+    candidates,inventory,keys,lengths=geometry_inventory(16384)
     selected=[];used=set();sessions=set();targets=set()
     past=[]
     if confirmation:
@@ -59,14 +67,22 @@ def geometry(confirmation=False):
             z=data[-1]['full_id']
             if passage in used or session in sessions or z in targets:continue
             past.append((key,passage,data,session));used.add(passage);sessions.add(session);targets.add(z)
-            if len(past)==32*int(confirmation):break
-        files=['rag-transfer-cohort.json','transport-cohort.json'][:int(confirmation)]
+            if len(past)==(81 if cap_test else 32*int(confirmation)):break
+        files=['rag-transfer-cohort.json','transport-cohort.json','row-history-cohort.json'][:int(confirmation)]
         assert [r[0] for r in past]==[r['id'] for f in files for r in read(OUT/f)['rows']]
+    old_contexts={d['full_id'] for _,_,ds,_ in past for d in ds}
+    blocked_contexts=set(old_contexts)
+    if cap_test:
+        candidates,inventory,keys,lengths=geometry_inventory(65536)
     for key,passage,data,session in sorted(candidates,key=lambda x:x[0]):
         z=data[-1]['full_id']
         if passage in used or session in sessions or z in targets:continue
+        if cap_test:
+            contexts={d['full_id'] for d in data}
+            if contexts & blocked_contexts:continue
+            blocked_contexts.update(contexts)
         selected.append((key,passage,data,session));used.add(passage);sessions.add(session);targets.add(z)
-        if len(selected)>=32:break
+        if len(selected)>=(96 if cap_test else 32):break
     inventory['selected']=len(selected);inventory['distinct_eligible_passages']=len({k for _,k,_,_ in candidates})
     if confirmation:
         oldparts={p for _,_,ds,_ in past for d in ds for p in d['parts']}
@@ -94,7 +110,7 @@ def prepare(confirmation=False):
             j=(j+1)%len(indexed)
         return ids[:need]
     special={};gold={};articles=set();question_conflicts=0
-    past_files=['rag-transfer-cohort.json','transport-cohort.json'][:int(confirmation)]
+    past_files=['rag-transfer-cohort.json','transport-cohort.json','row-history-cohort.json'][:int(confirmation)]
     excluded={r['article_sha256'] for f in past_files for r in read(OUT/f)['rows']}
     for key,p,data,session in selected:
         size=lengths[p];z=data[-1]
@@ -150,7 +166,7 @@ def prepare(confirmation=False):
         public.append(dict(base,sizes={k:len(v['tokens']) for k,v in views.items()},
                            offsets={k:v['start'] for k,v in views.items()}))
     dig=Counter(sha256(bytes(str(component(k)),'ascii')).hexdigest() for k in seen_chunks)
-    stem={0:'rag',1:'transport',2:'row-history'}[int(confirmation)]
+    stem={0:'rag',1:'transport',2:'row-history',3:'capacity-transfer'}[int(confirmation)]
     raw=PRIVATE/(stem+'-surrogate.json.gz');atomic_json(raw,rows)
     manifest=dict(protocol=digest(OUT/('rag-transfer-protocol.md' if not confirmation else stem+'-protocol.md')),source=digest(SOURCE),geometry=digest(OUT/'rag-residency.json'),
               tokenizer=digest(ENC),squad=digest(CORPUS),inventory=inventory,private=digest(raw),roles=ROLES,
