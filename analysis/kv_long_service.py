@@ -66,6 +66,16 @@ def collect(i):
     if f[1:3]!=['COMPLETED','0:0']:raise RuntimeError(acct)
 
 
+def triplet_gaps(groups,metric):
+    samples=[];repeats=[]
+    for first,mid,last in groups:
+        assert first['worker']==last['worker']!=mid['worker']
+        sgn=1 if first['worker']=='A' else -1
+        samples.append(sgn*((first[metric]+last[metric])/2-mid[metric]))
+        repeats.append((first[metric]-last[metric])/2)
+    return samples,repeats
+
+
 def analyze():
     lock=read(OUT/'row-history-lock.json')['arms']['development_median']
     rules={r['id']:r['choices'] for r in lock['rows']}
@@ -79,12 +89,7 @@ def analyze():
         by={}
         for r in rows:
             assert all(d['disagree']==0 for d in r['flags'].values())
-            samples=[];repeats=[]
-            for g in r['samples']:
-                u,v,w=g;assert u['worker']==w['worker']!=v['worker']
-                sgn=1 if u['worker']=='A' else -1
-                samples.append(sgn*((u[metric]+w[metric])/2-v[metric]))
-                repeats.append((u[metric]-w[metric])/2)
+            samples,repeats=triplet_gaps(r['samples'],metric)
             assert len(samples)==4
             by[r['id']]=dict(gap=median(samples),mean_gap=mean(samples),first=median(samples[:2]),last=median(samples[2:]),
                               half_repeat=median(abs(v) for v in repeats),triplet_gaps=samples)
