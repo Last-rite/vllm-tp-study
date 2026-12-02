@@ -45,8 +45,8 @@ def locked(out):
     return lock
 
 
-def timed(out,lock):
-    ev=read_gzip(out/"batch1-evidence.json.gz")
+def timed(out,lock,batch_name="batch1"):
+    ev=read_gzip(out/(batch_name+"-evidence.json.gz"))
     inp={n:s for s,n in map(str.split,ev["input_sha256"])}
     ref=hashes(DISC.parent/"fresh_time_routing"/"batch1-input-sha256")
     assert inp.keys()==ref.keys() and all(v==ref[k] for k,v in inp.items() if k!="cases.json.gz")
