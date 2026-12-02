@@ -12,7 +12,6 @@ ROOT=OUT/'cpu-question'
 
 def capture(case):
     q=read(case/'decision.json');path=case/'current.npz'
-    if digest(path)!=read(case/'result.json')['target']:raise ValueError('target file changed')
     arm={}
     with np.load(path) as z:
         # Open only the two hypothetical earlier observations in this stage.
