@@ -329,3 +329,7 @@ The 3.38% best-case p95 gain on the second schedule became **3.39% when every re
 ## 07:23 · Test whether local regions disagree about the cheaper worker
 
 For the two independent H100 verifier cohorts, I will split each already measured passage into contiguous halves and inspect whether one half favors A while the other favors B. A control shuffles paired row outcomes inside each article, preserving all donor totals while removing local structure. This distinguishes spatially coherent repair differences from the chance conflicts expected near a tie. Each request in this test still has one original passage. [Protocol and definition of a strict conflict](../results/kv/overnight_residency/within-passage-conflict-protocol.md)
+
+## 07:24 · A single passage rarely contains large opposing donor advantages
+
+On the 17 H100-scored articles, its two contiguous halves favored different workers on **5/17** requests, compared with 12.4% of shuffled controls. On the 96 transfer articles they disagreed on **15/96**, compared with 11.4% under shuffling. Choosing a different worker for each half with perfect knowledge could save only **0.41 and 0.26 rows per request** over the best whole-passage worker. On the larger cohort the excess conflict probability over shuffling was 4.2 percentage points (95% article interval −2.0 to +10.8). This gives a measured single-origin reference for the independent-source two-passage test. [Aligned H100 row counts and paired shuffles](../results/kv/overnight_residency/within-passage-conflict-results.json)
