@@ -284,3 +284,7 @@ The 24 selected sessions rendered successfully using 48 distinct support article
 ## 06:55 · Measure cache eligibility and queue ties on the same released requests
 
 The earlier timing and cache studies use different denominators. I am coupling queue-driven dispatch, actual request order and completed cache updates under two explicit service laws. This will measure how often a request can actually reach a verifier tie-breaker in the model, and whether multiplying separate eligibility and tie rates gives a misleading answer. [Whole-stream protocol](../results/kv/overnight_residency/joint-opportunity-protocol.md)
+
+## 07:01 · Queue and cache opportunities coincide on less than one percent of all requests in the stronger modeled system
+
+At 70% offered load with the bounded length-dependent service law and a 64K cache, 4,894 natural arrivals had dual history and 1,531 had equal remaining work. Both happened together on **300/34,987 arrivals (0.86%)**. Multiplying the marginals would predict 214. At 16K the intersection was **19/34,987 (0.054%)**, versus 5.4 expected from independence. Counting outstanding jobs gave 2,213 and 48 joint choices respectively, and its different placements also changed subsequent cache contents. These are modeled opportunity counts under foreknown duration laws, before any comparison of chosen answers or times. [Full natural replay, 24 conditions](../results/kv/overnight_residency/joint-opportunity-results.json)
