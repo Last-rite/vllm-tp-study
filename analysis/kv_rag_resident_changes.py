@@ -59,6 +59,9 @@ class State:
         self.count=Counter();self.lengths=[];self.positions=[];self.sessions=set();self.chunks=set()
         self.reported_lengths=[];self.length_errors=[]
 
+    def choose_local(self,turn,local,sizes):
+        return turn%2 if self.place=='round_robin' else preferred(list(zip(local,sizes)),turn%2)
+
     def dispatch(self,r,turn):
         e=r.full
         dense=[c.match(e) if e.length else 0 for c in self.dense]
@@ -67,7 +70,7 @@ class State:
         tie=turn%2
         dw=preferred(dense,tie)
         sizes=[sum(r.passages[k][1] for k in m) for m in matches]
-        worker=tie if self.place=='round_robin' else preferred(list(zip(local,sizes)),tie)
+        worker=self.choose_local(turn,local,sizes)
         covered=max(max(dense),max(local))*BLOCK
         self.length_errors.append(e.length-r.stated)
         full_hit=local[worker]>0 and local[worker]==e.usable
