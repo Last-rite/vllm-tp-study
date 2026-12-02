@@ -48,11 +48,13 @@ def request(record,lengths):
 
 
 class State:
-    def __init__(self,budget,placement,observe=None):
+    def __init__(self,budget,placement,observe=None,origin_capacity=None):
         self.observe=observe
         self.budget=budget;self.place=placement
+        self.origin_capacity=budget//2 if origin_capacity is None else origin_capacity
+        assert 0<=self.origin_capacity<=budget
         self.dense=[PrefixCache(budget) for _ in range(2)]
-        self.local=[PrefixCache(budget//2) for _ in range(2)]
+        self.local=[PrefixCache(budget-self.origin_capacity) for _ in range(2)]
         self.origins=[OrderedDict(),OrderedDict()];self.used=[0,0]
         self.count=Counter();self.lengths=[];self.positions=[];self.sessions=set();self.chunks=set()
         self.reported_lengths=[];self.length_errors=[]
@@ -116,7 +118,7 @@ class State:
                     cache[k]=[context,None,size,e.prompt]
                     self.used[w]+=size
                 cache.move_to_end(k)
-                while self.used[w]>self.budget//2:
+                while self.used[w]>self.origin_capacity:
                     _,old=cache.popitem(last=False);self.used[w]-=old[2]
 
     def result(self):
