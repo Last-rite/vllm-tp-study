@@ -1,6 +1,6 @@
 """Audit the final policy lock, then pool the independently measured placement pairs."""
 import argparse
-from statistics import mean
+from statistics import mean, median
 
 import numpy as np
 
@@ -57,6 +57,22 @@ def results(should_export=False):
         rs=[r for r in rows if r["exact_matches"]==i]
         if rs:
             strata[str(i)]=dict(n=len(rs),vs_primary=contrast(rs,"repeat_recent","exact"),vs_metadata=contrast(rs,"metadata","exact"))
+    diagnostic={}
+    by={r["task"]:r for r in sample}
+    for r in rows:
+        observed=r["ms"][0]-r["ms"][1]
+        c=by[r["task"]]
+        r["measured_gap_ms"]=observed
+        r["lookup_gap_at_true_counts_ms"]=curve[r["active"][0]]-curve[r["active"][1]]
+        r["estimated_gap_ms"]={k:ms[0]-ms[1] for k,ms in c["forecasts"].items()}
+    for number in (1,2):
+        subset=[r for r in rows if r["exact_matches"]==number]
+        if subset:
+            diagnostic[str(number)]=dict(n=len(subset),median_absolute_gap_ms=median(abs(r["measured_gap_ms"]) for r in subset),
+                gap_mae_ms={k:mean(abs(r["estimated_gap_ms"][k]-r["measured_gap_ms"]) for r in subset)
+                            for k in ("metadata","carry","exact")},
+                realized_count_curve_gap_mae_ms=mean(abs(r["lookup_gap_at_true_counts_ms"]-r["measured_gap_ms"]) for r in subset))
+    report["gap_diagnostic"]=diagnostic
     report.update(rows=rows,strata=strata,vs_candidate=comp,primary=primary,noise_ms=noise,
                   passes=primary["saved_ms"]["family_bootstrap_95"][0]>noise and primary["leave_one_out"][0]>0,
                   arm_ms={k:mean(r["ms"][r["choices"][k]] for r in rows) for k in rows[0]["choices"]},

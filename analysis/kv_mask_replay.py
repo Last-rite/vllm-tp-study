@@ -8,7 +8,7 @@ import numpy as np
 from analysis.kv_history_report import paired
 from analysis.kv_fresh_inputs import timed_case
 from analysis.kv_causal_tools import save_gzip
-from analysis.kv_replication_results import locked, targets
+from analysis.kv_replication_results import hashes, locked, targets
 from analysis.kv_replication_series import ROOT,NEW,NW,read,digest,save_check,read_gzip
 
 OUT=ROOT/"verified_mask_replay"
@@ -52,6 +52,14 @@ def freeze():
 def summarize():
     lock=read(OUT/"lock.json")
     raw=read(OUT/"mask-results.json")
+    assert hashes(OUT/"output-sha256")["mask-results.json"]==digest(OUT/"mask-results.json")
+    manifest=hashes(OUT/"input-sha256")
+    ref=hashes(NEW/"batch1-input-sha256")
+    assert manifest["cases.json.gz"]==lock["input"] and all(manifest[k]==v for k,v in ref.items()
+                if k.startswith("model/") or k in ("kv_packed_prefill.py","kv_executor.py","kv_paired_run.py"))
+    for name in ("kv_mask_replay.py","kv_replay_key.py"):
+        assert manifest[name]==digest(Path("harness")/name)
+    assert lock["history"]==digest(NEW/"h100-priors.npz") and lock["cohort"]==digest(NEW/"lock.json")
     assert raw["complete"] and "H100" in raw["gpu"] and lock["protocol"]==digest(OUT/"protocol.md")
     rows=[]
     for r,c in zip(raw["rows"],lock["cases"],strict=True):

@@ -1,0 +1,27 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+paired_executor.sbatch: OK
+cases.json.gz: OK
+kv_handoff.json: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 31, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10377.24it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 scverse__scanpy-2859 rows [807, 778] pass True
+checked 2 construct__construct-1040 rows [806, 804] pass True
+checked 3 pimutils__khal-1074 rows [719, 718] pass True
+checked 4 Azure__msrest-for-python-43 rows [740, 736] pass True
+checked 5 Viatorus__quom-46 rows [857, 816] pass True
+checked 6 asphalt-framework__asphalt-50 rows [784, 786] pass True
+checked 7 pypa__auditwheel-367 rows [779, 769] pass True
+checked 8 joke2k__django-environ-174 rows [715, 695] pass True

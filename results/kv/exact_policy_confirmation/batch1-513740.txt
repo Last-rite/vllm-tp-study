@@ -1,0 +1,27 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+paired_executor.sbatch: OK
+cases.json.gz: OK
+kv_handoff.json: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 49, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10091.82it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 yukinarit__pyserde-441 rows [699, 684] pass True
+checked 2 pydantic__pydantic-847 rows [696, 691] pass True
+checked 3 florimondmanca__fountain-lang-7 rows [812, 796] pass True
+checked 4 DataDog__datadogpy-555 rows [634, 642] pass True
+checked 5 mgcth__mysgen-59 rows [788, 780] pass True
+checked 6 geopandas__geopandas-2542 rows [801, 791] pass True
+checked 7 mie-lab__trackintel-411 rows [689, 660] pass True
+checked 8 encode__starlette-105 rows [746, 744] pass True

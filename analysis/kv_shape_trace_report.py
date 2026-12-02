@@ -18,6 +18,11 @@ def located(t,ranges,starts):
 
 
 def summarize(sqlite):
+    manifest={name:sha for sha,name in map(str.split,(OUT/"output-sha256").read_text().splitlines())}
+    for name in ("ordinary.json","trace.json"):
+        assert digest(OUT/name)==manifest[name]
+    if (sqlite.parent/"shapes.nsys-rep").is_file():
+        assert digest(sqlite.parent/"shapes.nsys-rep")==manifest["shapes.nsys-rep"]
     ordinary,trace=[read(OUT/(s+".json")) for s in ("ordinary","trace")]
     assert ordinary["job"]==trace["job"] and ordinary["gpu"]==trace["gpu"] and ordinary["task"]==trace["task"]
     def walls(report,n):

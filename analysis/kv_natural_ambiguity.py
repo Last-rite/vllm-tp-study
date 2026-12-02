@@ -59,7 +59,7 @@ def predictions(train,rows,table,only_metadata=False):
     return out
 
 
-def representatives(shard_dir=WORK, first=3, excluded_records=()):
+def representatives(shard_dir=WORK, first=3, excluded_records=(), on_ambiguous=None):
     old=read(EARLY/"cohort.json")
     prev=old["train"]+old["test"]+read(FRESH/"cohort.json")["roster"]+read(PILOT/"report.json")["roster"]+read(MATCHED/"cohort.json")["families"]
     prev=prev+list(excluded_records)
@@ -90,6 +90,8 @@ def representatives(shard_dir=WORK, first=3, excluded_records=()):
             if abs(delta)<=.50:
                 t=e["task"]
                 mark("metadata_close",t)
+                if on_ambiguous is not None:
+                    on_ambiguous(e)
                 if t not in reps:
                     reps[t]=dict(e,metadata_ms=p["metadata"])
         pending.clear()
