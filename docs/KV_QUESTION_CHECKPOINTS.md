@@ -18,3 +18,15 @@ A single family provides a mechanism example; it does not estimate population un
 | fixed | +0.000 | [+0.000, +0.000] | 0 |
 
 [Score summary](../results/kv/overnight_residency/cpu-question/summary.json)
+
+<!-- families-2 -->
+## 07:03 · 2 of 48 article families complete
+
+This is a fixed ordered subset of the frozen roster. The target prefix, target positions and eligible V were fixed in each matched A/B question comparison.
+
+| Threshold | Rows saved by sending the repeated question to its matching donor | Article-bootstrap 95% interval | Families where both matches win strictly |
+|---|---:|---:|---:|
+| development_median | +3.000 | [+3.000, +3.000] | 0 |
+| fixed | +0.500 | [+0.000, +1.000] | 0 |
+
+[Score summary](../results/kv/overnight_residency/cpu-question/summary.json)

@@ -288,3 +288,16 @@ The earlier timing and cache studies use different denominators. I am coupling q
 ## 07:01 · Queue and cache opportunities coincide on less than one percent of all requests in the stronger modeled system
 
 At 70% offered load with the bounded length-dependent service law and a 64K cache, 4,894 natural arrivals had dual history and 1,531 had equal remaining work. Both happened together on **300/34,987 arrivals (0.86%)**. Multiplying the marginals would predict 214. At 16K the intersection was **19/34,987 (0.054%)**, versus 5.4 expected from independence. Counting outstanding jobs gave 2,213 and 48 joint choices respectively, and its different placements also changed subsequent cache contents. These are modeled opportunity counts under foreknown duration laws, before any comparison of chosen answers or times. [Full natural replay, 24 conditions](../results/kv/overnight_residency/joint-opportunity-results.json)
+
+<!-- question-detail-2 -->
+## 07:02 · Question change on controlled article 2
+
+On changing A's question to B's, newly failed rows on workers A/B numbered 7/2, and newly reusable rows numbered 4/5. The net changes were +3/-3. This gives +3.0 rows for matching the historical question against choosing its opposite. Across 2 complete articles, the cheaper donor strictly reversed between questions on 0. Choosing the donor from hypothetical common question C saved +0.00 rows versus signed metadata on the A/B pair. [Row changes](../results/kv/overnight_residency/question-effects.json) · [Offline common calibration](../results/kv/overnight_residency/common-question-results.json)
+
+## 07:06 · The two question interventions rarely change the donor ordering across calibrated cutoffs
+
+With thresholds drawn from the central 80% of the historical training-score distribution, the first article never reversed its worker ordering when the question changed. The second reversed on 1.16% of that threshold mass, always favoring the opposite of matching the historical question. Neither article had a reversal with two five-row margins. On the second article, even knowing the current question-specific winner perfectly recovered only 0.007 extra rows per request over the best fixed worker, averaged over those thresholds. This is mechanistic evidence from two articles. [All named cutoffs and weighted results](../results/kv/overnight_residency/question-threshold-results.json)
+
+## 07:06 · Additional articles would resolve the physical comparison better than more repeats on the same cards
+
+For the 17-article H100 policy comparison against signed metadata, resampling only counterbalanced timings gave a 95% interval of **+0.447 to +0.474 ms** around the measured +0.461 ms. Resampling articles gave **+0.055 to +0.932 ms**; combining both sources gave +0.054 to +0.932. Halving the number of timed triplets on each of the same two cards changed the cohort mean by −0.014 to +0.014 ms across the sample allocations. Against row-level metadata, article uncertainty also dominated and still included zero. Test more independent articles before repeating the same 17. The resampling covers variation observed in this job, not fluctuations across new allocations. [Timing and article variance components](../results/kv/overnight_residency/timing-precision-results.json)

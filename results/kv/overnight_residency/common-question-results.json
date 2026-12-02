@@ -4,24 +4,24 @@
       "calibrated_gain": {
         "follow_question": {
           "family_bootstrap_95": [
-            2.5,
+            1.5,
             2.5
           ],
-          "mean": 2.5
+          "mean": 2.0
         },
         "mse": {
           "family_bootstrap_95": [
-            8.0,
+            1.5,
             8.0
           ],
-          "mean": 8.0
+          "mean": 4.75
         },
         "row_metadata": {
           "family_bootstrap_95": [
             0.0,
-            0.0
+            1.5
           ],
-          "mean": 0.0
+          "mean": 0.75
         },
         "signed_metadata": {
           "family_bootstrap_95": [
@@ -32,7 +32,7 @@
         }
       },
       "common_count_ties": 0,
-      "families": 1,
+      "families": 2,
       "oracle_question_gain_over_best_fixed": {
         "family_bootstrap_95": [
           0.0,
@@ -54,16 +54,16 @@
         "mse": {
           "family_bootstrap_95": [
             0.0,
-            0.0
+            2.0
           ],
-          "mean": 0.0
+          "mean": 1.0
         },
         "row_metadata": {
           "family_bootstrap_95": [
-            0.5,
+            0.0,
             0.5
           ],
-          "mean": 0.5
+          "mean": 0.25
         },
         "signed_metadata": {
           "family_bootstrap_95": [
@@ -74,7 +74,7 @@
         }
       },
       "common_count_ties": 0,
-      "families": 1,
+      "families": 2,
       "oracle_question_gain_over_best_fixed": {
         "family_bootstrap_95": [
           0.0,
@@ -107,6 +107,34 @@
             "follow_question": 0.5,
             "mse": 0.0,
             "row_metadata": 0.5,
+            "signed_metadata": 0.0
+          },
+          "common_count_tie": false,
+          "oracle_question_gain_over_best_fixed": 0.0,
+          "strict_oracle_switch": false
+        }
+      }
+    },
+    {
+      "id": "63c2f5071d9471d03ddef82dd00901ebd5d9c428001ff395f24b22bd44f57ee1",
+      "lock": "75a0d63e9ff2a1974f9d373f0184efdd23dd04592dac1c2b6902c4ff2119cf4e",
+      "thresholds": {
+        "development_median": {
+          "calibrated_gain": {
+            "follow_question": 1.5,
+            "mse": 1.5,
+            "row_metadata": 1.5,
+            "signed_metadata": 0.0
+          },
+          "common_count_tie": false,
+          "oracle_question_gain_over_best_fixed": 0.0,
+          "strict_oracle_switch": false
+        },
+        "fixed": {
+          "calibrated_gain": {
+            "follow_question": 0.5,
+            "mse": 2.0,
+            "row_metadata": 0.0,
             "signed_metadata": 0.0
           },
           "common_count_tie": false,
