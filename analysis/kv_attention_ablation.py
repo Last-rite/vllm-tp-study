@@ -3,13 +3,14 @@ import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
+import subprocess
 
 import numpy as np
 
 from analysis.kv_context_overlap import write
 from analysis.kv_history_report import paired
 from analysis.kv_nano5_history_gate import (
-    DATA, SPLITS, OUT as BASE, difference, digest, inputs, ridge, staged_rows, verify_raw,
+    DATA, REV, SPLITS, OUT as BASE, context_features, difference, digest, inputs, ridge, staged_rows, verify_raw,
 )
 from analysis.kv_verifier_margin import OUT as MARGIN
 
@@ -131,6 +132,54 @@ def evaluate(repo, name, lock):
             for s in ("validation", "test")}
 
 
+def audit_raw_features(repo, name, lock):
+    """Independently reconstruct calibration counts, held-out fractions and choices from H100 arrays."""
+    source = "h100" if name == "N42" else "swe_h100"
+    relative = f"results/raw/kvroute_{source}_qwen3-8b.npz"
+    git = ["git", "-C", str(repo)]
+    assert subprocess.check_output(git + ["hash-object", relative]) == subprocess.check_output(
+        git + ["rev-parse", REV + ":" + relative])
+    _, eps = inputs(repo, name)
+    with np.load(repo / relative) as raw:
+        ids, pairs = raw["episode"], raw["pair"]
+        selected = np.flatnonzero(pairs < 2)
+        groups = ids[selected].astype(np.int64) * 2 + pairs[selected]
+        order = np.argsort(groups)
+        keys, starts = np.unique(groups[order], return_index=True)
+        positions = dict(zip(keys, np.split(selected[order], starts[1:]), strict=True))
+        weighted, unweighted = raw["s"], raw["l1"]
+    reference = read(MARGIN / f"{name}-lock.json")
+    decisions = {r["request"]: r for r in lock["choices"]}
+    counts = Counter()
+    for idx, e in zip(np.unique(ids), eps, strict=True):
+        idx = int(e.get("n42_episode", idx))
+        rates = defaultdict(list)
+        for w in (0, 1):
+            pos = positions[2*idx + w]
+            assert len(pos) == e["length"]
+            for arm, scores, tau in (("weighted", weighted, reference["tau"]),
+                                     ("unweighted", unweighted, lock["calibration"]["threshold"])):
+                failed = int((scores[pos].astype(float) > tau).sum())
+                rates[arm].append(failed / len(pos))
+                if e["split"] == "train":
+                    counts[arm] += failed
+            if e["split"] == "train":
+                counts["rows"] += len(pos)
+        if e["split"] == "train":
+            continue
+        decision = decisions[e["request"]]
+        assert dict(rates) == decision["rates"]
+        features = [context_features(e["target"], e["donors"][w])
+                    + context_features(e["target"], e["primes"][w]) for w in (0, 1)]
+        delta = np.subtract(*features)
+        gap = delta @ reference["fits"]["metadata"]
+        for arm, (a, b) in rates.items():
+            augmented = np.r_[delta, a-b] @ lock["fits"][arm]
+            selected_gap = augmented if abs(gap) <= reference["cut"] else gap
+            assert int(selected_gap > 0) == decision[arm]
+    assert dict(counts) == {k: lock["calibration"][k] for k in ("rows", "weighted", "unweighted")}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("freeze", "evaluate", "audit"))
@@ -143,6 +192,7 @@ if __name__ == "__main__":
             write(path, freeze(args.repo, name))
         elif args.stage == "audit":
             assert freeze(args.repo, name) == read(path)
+            audit_raw_features(args.repo, name, read(path))
             assert evaluate(args.repo, name, read(path)) == read(OUT / f"{name}-results.json")
         else:
             write(OUT / f"{name}-results.json", evaluate(args.repo, name, read(path)))
