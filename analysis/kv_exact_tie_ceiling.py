@@ -19,7 +19,7 @@ def percentile_key(latencies):
     return 35*x[25]+65*x[26]
 
 
-def available(state,t):
+def available(state,t,margin_ns=0):
     live=tuple(tuple(x for x in q if x[1]>t) for q in state)
     if bool(live[0])!=bool(live[1]):return live,(int(bool(live[0])),)
     values=[]
@@ -27,7 +27,7 @@ def available(state,t):
         if not q:values.append(0);continue
         start,_,forecast=q[0];assert start<=t
         values.append(max(0,forecast-(t-start))+sum(job[2] for job in q[1:]))
-    return live,(0,1) if values[0]==values[1] else (int(values[0]>values[1]),)
+    return live,(0,1) if abs(values[0]-values[1])<=margin_ns else (int(values[0]>values[1]),)
 
 
 def send(state,w,t,duration,forecast):
@@ -79,17 +79,25 @@ def tree(rows):
                 best_observed_p95_ms=min_value/1e8,worst_observed_p95_ms=max_value/1e8,best_observed_route=best)
 
 
-def run():
+def trial_inputs():
     plan=read(OUT/'progress-h100-plan.json');router=load(ROOT/'router.json.gz')
     ids,service,choices=inputs();mapping=np.array(router['mapping'])
     assert ids==plan['families'] and [r['id'] for r in router['cases']]==ids
     lengths=np.array([len(row['Z']['tokens']) for row in router['cases']])/1000.
-    trials=[];work=[]
+
     for trial in plan['trials']:
         linear,quadratic=trial['quadratic_ms']
         predictions=np.maximum(1.,linear*lengths+quadratic*lengths**2)
         ts=trial['offsets_ns'];fam=trial['stream']
         rows=[(t,f,[round(1e6*service[f,w,w^int(mapping[f])]) for w in (0,1)],round(1e6*predictions[f])) for t,f in zip(ts,fam,strict=True)]
+        yield trial, rows, service, mapping, predictions, choices
+
+
+def run():
+    plan=read(OUT/'progress-h100-plan.json')
+    trials=[];work=[]
+    for trial,rows,service,mapping,predictions,choices in trial_inputs():
+        ts=trial['offsets_ns'];fam=trial['stream']
         ordinary={}
         for arm in ('signed_metadata','mse'):
             choice={f:int(v)^int(mapping[f]) for f,v in enumerate(choices[arm])}
