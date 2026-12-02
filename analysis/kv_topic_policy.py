@@ -62,13 +62,13 @@ def context_comparators(tasks,source):
         return dict(zip(ids,x)),vect/np.linalg.norm(vect)
     def similarity(z,v):
         x,a=encode(early(z));y,b=encode(early(v))
-        return sum(value*y.get(k,0.) for k,value in x.items()),float(a@b)
+        return [float(sum(value*y.get(k,0.) for k,value in x.items())),float(a@b)]
     out={}
     for task in tasks:
         views=task['views'];sims={role:similarity(views['Z'],views[role]) for role in ('A','B','A2','B2')}
         vals={arm:select(sims['B'][j]-sims['A'][j],0) for j,arm in enumerate(('lexical','embedding'))}
         out[task['id']]=dict(cosines=sims,choices=vals,
-             consult_carry=(sims['A2'][0]+sims['B2'][0])>(sims['A'][0]+sims['B'][0]))
+             consult_carry=bool((sims['A2'][0]+sims['B2'][0])>(sims['A'][0]+sims['B'][0])))
     return out
 
 
