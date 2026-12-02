@@ -2,6 +2,15 @@ import unittest
 from harness.kv_progress_queue import ProgressQueue
 
 class ProgressTests(unittest.TestCase):
+    def test_equal_counts_with_unequal_work(self):
+        queue = ProgressQueue()
+        queue.assign(0, 0, 50)
+        queue.assign(1, 1, 30)
+        queue.started(0, 0, 10)
+        queue.started(1, 1, 10)
+        self.assertEqual(queue.choose(20, lambda: 0, "count"), (0, True, [1, 1]))
+        self.assertEqual(queue.choose(20, lambda: self.fail(), "remaining"), (1, False, [40, 20]))
+
     def test_unreceived_start_charges_full_duration(self):
         q=ProgressQueue();q.assign(0,0,100);q.assign(0,1,30);q.assign(1,2,50)
         self.assertEqual(q.remaining(0,700),130)

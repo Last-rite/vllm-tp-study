@@ -35,7 +35,7 @@ def worker(rank,receive,reply,source):
         reply.put(dict(type='error',detail=traceback.format_exc(),rank=rank));raise
 
 
-def audit(report,choices,expected_signatures):
+def audit(report,choices,expected_signatures=None):
     rows=report['rows'];pending=[deque(),deque()];begins={};spent=[0,0];counts={'start':0,'finish':0,'dispatch':0}
     for event in report['events']:
         kind=event['kind'];w=event['w'];i=event['ix'];r=rows[i];t=event['at'];counts[kind]+=1
@@ -47,7 +47,9 @@ def audit(report,choices,expected_signatures):
                     duration=rows[j]['estimated_ns']
                     work+=max(0,duration-(t-begins[j])) if j in begins else duration
                 left.append(work)
-            assert left==r['remaining_ns']
+            if report.get('queue_rule')=='count':left=[len(q) for q in pending]
+            observed=r['queue_comparison'] if 'queue_comparison' in r else r['remaining_ns']
+            assert left==observed
             idle=[idx for idx,q in enumerate(pending) if not q]
             if len(idle)==1:expected=idle[0];tied=False
             elif left[0]!=left[1]:expected=int(left[0]>left[1]);tied=False
@@ -61,8 +63,8 @@ def audit(report,choices,expected_signatures):
     assert counts=={k:len(rows) for k in counts} and not begins and not any(pending) and min(spent)>0
     for r in rows:
         assert r['scheduled']<=r['decision']<=r['dispatched']<=r['observed_start']<=r['worker_start']<=r['worker_end']<=r['received']
-        assert r['result']['signature']==expected_signatures[r['f']]
-    return dict(counts=counts,per_worker=spent,decisions_verified=len(rows),digest_checks=len(rows),
+        if expected_signatures is not None:assert r['result']['signature']==expected_signatures[r['f']]
+    return dict(counts=counts,per_worker=spent,decisions_verified=len(rows),digest_checks=(len(rows) if expected_signatures is not None else 0),
                 ties=sum(r['tie'] for r in rows),non_ties=sum(not r['tie'] for r in rows),
                 median_dispatch_us=float(np.median([(r['dispatched']-r['decision'])*1e-3 for r in rows])),
                 max_start_message_delay_us=max((e['received']-e['at'])*.001 for e in report['events'] if e['kind']=='start'))

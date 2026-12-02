@@ -242,3 +242,13 @@ On the 17 two-H100 cases, the cheaper donor by actual repair count was physicall
 ## 06:13 · Question change on controlled article 1
 
 On changing A's question to B's, newly failed rows on workers A/B numbered 18/11, and newly reusable rows numbered 2/1. The net changes were +16/+10. This gives +3.0 rows for matching the historical question against choosing its opposite. Across 1 complete article, the cheaper donor strictly reversed between questions on 0. Choosing the donor from hypothetical common question C saved +0.00 rows versus signed metadata on the A/B pair. [Row changes](../results/kv/overnight_residency/question-effects.json) · [Offline common calibration](../results/kv/overnight_residency/common-question-results.json)
+
+## 06:15 · Prepare a live comparison that can distinguish queue improvements from verifier improvements
+
+The archived time model and local IPC smoke now support a particular hardware comparison. The staged design puts count+metadata, elapsed-work+metadata and elapsed-work+history on identical arrivals, uses quadratic service coefficients learned on different articles and validates every actual dispatch from received messages. This step builds and exercises the design locally. The outstanding six-block count pilot still needs collection before a decision on another allocation. [Follow-up design](../results/kv/overnight_residency/progress-h100-design.md)
+
+## 06:21 · Rehearsed the exact three-arm live dispatcher on two local worker processes
+
+All 384 dispatches across 12 blocks matched an independent replay of received start and finish events. The checker also reconstructed all 384 duration forecasts from prompt length and the opposite article fold, and verified 384 returned token digests. The same holds for both outstanding-count and remaining-work policies. This verifies the planned client wiring. Measuring how the policy behaves with the full model still requires the two-GPU job. [Frozen inputs](../results/kv/overnight_residency/progress-h100-plan.json) · [Local rehearsal](../results/kv/overnight_residency/progress-h100-rehearsal.json)
+
+The next replay holds article order, physical service table and mean arrival rate fixed while changing when requests arrive. It includes 30 non-overlapping windows of genuine RAGPulse timestamps. This addresses a gap in the earlier Poisson-only queue results. [Arrival timing protocol](../results/kv/overnight_residency/arrival-pattern-protocol.md)
