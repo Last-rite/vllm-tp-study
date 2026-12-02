@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from analysis.kv_cache_residency import Event,PrefixCache
+from analysis.kv_calibration_horizon import horizon
 from analysis.kv_closed_loop_residency import choose as queue_choice
 from analysis.kv_cross_donor_residual import neighbors
 from analysis.kv_overnight_signed_gap import choose,fit
@@ -49,6 +50,12 @@ class OvernightPolicyTests(unittest.TestCase):
         state.origins[0][3]=state.origins[0][3].copy()
         state.complete(target,action)
         self.assertIsNone(state.origins[0][3][1]);self.assertEqual(state.count['stale_completion'],1)
+
+    def test_calibration_cannot_help_concurrent_arrivals_or_a_reloaded_origin(self):
+        pairs={('chunk',1,2):[1,1,2,3],('chunk',1,3):[4]}
+        first=horizon(pairs,1);second=horizon(pairs,2)
+        self.assertEqual((first['calibrations'],first['future_uses'],first['maximum']),(2,2,2))
+        self.assertEqual((second['calibrations'],second['future_uses']),(1,2))
 
     def test_truncated_oversize_cache_limits_lookup(self):
         c=PrefixCache(16);v=Event('','',1000,(7,),b'',None,0,False)
