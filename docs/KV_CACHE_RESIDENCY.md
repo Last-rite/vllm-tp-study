@@ -30,3 +30,12 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false
 ```
 
 The protocols were frozen in commits `c415f5e` and `ea0f374`. The earlier 96-background and later 768-background samples are disjoint at task level. Multiple trajectories can belong to the same task. Both samples reuse public shards previously studied for other endpoints. [Original protocol](../results/kv/cache_residency/protocol.md) · [Independent protocol](../results/kv/cache_residency/replication-protocol.md)
+
+## December 3, 03:06 Taipei · Can a known count predict its partner?
+
+For 18 previously timed requests with exactly one matching donor, we conditioned the other donor's forecast on the known donor's error relative to metadata. Donors from the same training task supply paired errors. Removing training tasks from all 24 evaluation repositories left 77 training tasks. Both arms used the refitted metadata model, the same historical count, threshold, and H100 time curve. The conditional model reduced the unknown donor's mean absolute count error from **35.77 to 30.53 rows** and the A-minus-B time-gap error from **1.240 to 1.090 ms**. It changed four placements, winning one and losing three. Across those 18 requests it **cost 0.286 ms/request** (95% saving interval −0.795 to +0.019 ms). Six dual-match requests kept identical decisions. Better mean forecasts did not improve the decisions around the switching boundary. These are retrospective service comparisons on archived H100 measurements. [Frozen estimator](../results/kv/cache_residency/conditional-lock.json) · [Paired outcomes](../results/kv/cache_residency/conditional-results.json)
+
+```bash
+"$py" -m analysis.kv_cross_donor_residual freeze
+"$py" -m analysis.kv_cross_donor_residual report
+```
