@@ -1,5 +1,5 @@
---- /home/b14902075/vtp-store/venv-lmc/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py.orig	2026-12-01 19:23:10.999864712 +0800
-+++ /home/b14902075/vtp-store/venv-lmc/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py	2026-12-01 19:23:56.378656056 +0800
+--- a/vllm/v1/worker/gpu_worker.py
++++ b/vllm/v1/worker/gpu_worker.py
 @@ -608,6 +608,13 @@
          # for profiling and compilation so Dynamo's global-state guards remain
          # valid when requests arrive.
