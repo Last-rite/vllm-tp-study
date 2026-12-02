@@ -1,58 +1,136 @@
 {
-  "completed": 8,
+  "completed": 12,
   "groups": {
     "1": {
       "arms": {
         "carry": {
-          "excess_rows": 2.75,
-          "losses": 1,
+          "excess_rows": 3.3333333333333335,
+          "losses": 2,
           "repo_saving": {
             "family_bootstrap_95": [
-              -0.1409160000000007,
-              0.0
+              -0.1182188333333336,
+              0.11079566666666807
             ],
-            "mean": -0.046972000000000236
+            "mean": -0.010565999999999557
           },
-          "row_gap_sign_correct": 3,
-          "row_mae": 31.30859375,
-          "row_saving": -2.75,
+          "row_gap_sign_correct": 4,
+          "row_mae": 36.703125,
+          "row_saving": -1.1666666666666667,
           "saving": {
             "family_bootstrap_95": [
-              -0.1409160000000007,
+              -0.11117899999999992,
+              0.11079566666666807
+            ],
+            "mean": -0.010565999999999557
+          },
+          "switches": 3,
+          "time_gap_mae": 0.8225883559027795,
+          "wins": 1
+        },
+        "history": {
+          "excess_rows": 3.3333333333333335,
+          "losses": 2,
+          "repo_saving": {
+            "family_bootstrap_95": [
+              -0.1182188333333336,
+              0.11079566666666807
+            ],
+            "mean": -0.010565999999999557
+          },
+          "row_gap_sign_correct": 4,
+          "row_mae": 37.88758680555555,
+          "row_saving": -1.1666666666666667,
+          "saving": {
+            "family_bootstrap_95": [
+              -0.11117899999999992,
+              0.11079566666666807
+            ],
+            "mean": -0.010565999999999557
+          },
+          "switches": 3,
+          "time_gap_mae": 0.8047625807291681,
+          "wins": 1
+        },
+        "metadata": {
+          "excess_rows": 2.1666666666666665,
+          "losses": 0,
+          "repo_saving": {
+            "family_bootstrap_95": [
+              0.0,
               0.0
             ],
-            "mean": -0.046972000000000236
+            "mean": 0.0
           },
-          "switches": 1,
-          "time_gap_mae": 0.9298032330729171,
+          "row_gap_sign_correct": 5,
+          "row_mae": 35.96614583333334,
+          "row_saving": 0,
+          "saving": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "switches": 0,
+          "time_gap_mae": 0.7686575546874982,
+          "wins": 0
+        }
+      },
+      "repos": 6,
+      "tasks": 6
+    },
+    "2": {
+      "arms": {
+        "carry": {
+          "excess_rows": 1,
+          "losses": 0,
+          "repo_saving": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "row_gap_sign_correct": 5,
+          "row_mae": 16.87456597222224,
+          "row_saving": 0,
+          "saving": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "switches": 0,
+          "time_gap_mae": 0.4812042786458311,
           "wins": 0
         },
         "history": {
-          "excess_rows": 2.75,
-          "losses": 1,
+          "excess_rows": 1,
+          "losses": 0,
           "repo_saving": {
             "family_bootstrap_95": [
-              -0.1409160000000007,
+              0.0,
               0.0
             ],
-            "mean": -0.046972000000000236
+            "mean": 0.0
           },
-          "row_gap_sign_correct": 3,
-          "row_mae": 32.33919270833333,
-          "row_saving": -2.75,
+          "row_gap_sign_correct": 5,
+          "row_mae": 14.836805555555552,
+          "row_saving": 0,
           "saving": {
             "family_bootstrap_95": [
-              -0.1409160000000007,
+              0.0,
               0.0
             ],
-            "mean": -0.046972000000000236
+            "mean": 0.0
           },
-          "switches": 1,
-          "time_gap_mae": 0.9609840247395844,
+          "switches": 0,
+          "time_gap_mae": 0.46794665017361226,
           "wins": 0
         },
         "metadata": {
-          "excess_rows": 0,
+          "excess_rows": 1,
           "losses": 0,
           "repo_saving": {
             "family_bootstrap_95": [
@@ -62,7 +140,7 @@
             "mean": 0.0
           },
           "row_gap_sign_correct": 4,
-          "row_mae": 29.74479166666667,
+          "row_mae": 28.75434027777779,
           "row_saving": 0,
           "saving": {
             "family_bootstrap_95": [
@@ -72,90 +150,12 @@
             "mean": 0.0
           },
           "switches": 0,
-          "time_gap_mae": 0.9029605651041646,
+          "time_gap_mae": 0.5511793776041642,
           "wins": 0
         }
       },
-      "repos": 4,
-      "tasks": 4
-    },
-    "2": {
-      "arms": {
-        "carry": {
-          "excess_rows": 1.5,
-          "losses": 0,
-          "repo_saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "row_gap_sign_correct": 3,
-          "row_mae": 18.083333333333343,
-          "row_saving": 0,
-          "saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "switches": 0,
-          "time_gap_mae": 0.17641585546874872,
-          "wins": 0
-        },
-        "history": {
-          "excess_rows": 1.5,
-          "losses": 0,
-          "repo_saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "row_gap_sign_correct": 3,
-          "row_mae": 14.897786458333343,
-          "row_saving": 0,
-          "saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "switches": 0,
-          "time_gap_mae": 0.2360258125000012,
-          "wins": 0
-        },
-        "metadata": {
-          "excess_rows": 1.5,
-          "losses": 0,
-          "repo_saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "row_gap_sign_correct": 2,
-          "row_mae": 21.382812500000014,
-          "row_saving": 0,
-          "saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "switches": 0,
-          "time_gap_mae": 0.641917622395832,
-          "wins": 0
-        }
-      },
-      "repos": 4,
-      "tasks": 4
+      "repos": 6,
+      "tasks": 6
     }
   },
   "panel": "A",
