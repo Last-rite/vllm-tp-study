@@ -1,0 +1,450 @@
+{
+  "arms": {
+    "mse": {
+      "excess_ms": {
+        "family_bootstrap_95": [
+          0.057208764705882396,
+          1.1523669408088124
+        ],
+        "mean": 0.4484333308823481
+      },
+      "saving_vs_signed": {
+        "family_bootstrap_95": [
+          0.056904635110297766,
+          0.9267690352941174
+        ],
+        "mean": 0.46119931617647414
+      }
+    },
+    "row_metadata": {
+      "excess_ms": {
+        "family_bootstrap_95": [
+          0.17604767224264484,
+          1.0186084659926427
+        ],
+        "mean": 0.5549356985294087
+      },
+      "saving_vs_signed": {
+        "family_bootstrap_95": [
+          -0.287929506617643,
+          1.1912446599264628
+        ],
+        "mean": 0.35469694852941347
+      }
+    },
+    "row_oracle": {
+      "excess_ms": {
+        "family_bootstrap_95": [
+          0.0,
+          0.11978322058823544
+        ],
+        "mean": 0.04438547058823621
+      },
+      "saving_vs_signed": {
+        "family_bootstrap_95": [
+          0.2516757573529393,
+          1.6513414518382232
+        ],
+        "mean": 0.865247176470586
+      }
+    },
+    "signed_metadata": {
+      "excess_ms": {
+        "family_bootstrap_95": [
+          0.30813075202206386,
+          1.6847111294117594
+        ],
+        "mean": 0.9096326470588222
+      },
+      "saving_vs_signed": {
+        "family_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      }
+    }
+  },
+  "both_cards_match_rows": 13,
+  "captured_headroom": 0.9512050598318444,
+  "cross_fitted_mae": {
+    "family_bootstrap_95": [
+      0.25366280609719594,
+      1.3501221602831135
+    ],
+    "mean": 0.6644812084537698
+  },
+  "equal_count_time_ms": [
+    -0.028750375000015538,
+    -0.016020375000010745
+  ],
+  "equal_rows": 2,
+  "families": 17,
+  "paired_mae_gain": {
+    "family_bootstrap_95": [
+      0.23476486477770675,
+      0.8606693758101047
+    ],
+    "mean": 0.5211514312521099
+  },
+  "physical": "03e987f9049c95c1395728170eef564148e582cb9d8eb11f314af13b22d2e077",
+  "protocol": "dc9bdb461496a3b482480e7c0d31bb28908c0140427402212321297d34714e10",
+  "repeatable": 15,
+  "repeatable_reverse": 2,
+  "row_result": "ad04e137c8a21084ae0d4df17ea00dfa3e532267534888a7b0856058bf2ae4ae",
+  "rows": [
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 0,
+        "row_metadata": 1,
+        "row_oracle": 0,
+        "signed_metadata": 0
+      },
+      "id": "a3525dd1c06dd2955af863e77b24953f3ed786d3e8b2a60483faa9c5b885579d",
+      "measured_ms": -0.8512798750000172,
+      "predicted_ms": -1.1241677536209524,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 0.8512798750000172,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.0
+      },
+      "repeatable": true,
+      "signed_rows": -14
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 0,
+        "row_oracle": 1,
+        "signed_metadata": 0
+      },
+      "id": "ab23845a8c5c59bc41647dae015b340de7cd60ca02b08e5f8d366f5d92480b39",
+      "measured_ms": 2.4652446249999684,
+      "predicted_ms": 2.216382013888894,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 2.4652446249999684,
+        "row_oracle": 0.0,
+        "signed_metadata": 2.4652446249999684
+      },
+      "repeatable": true,
+      "signed_rows": 40
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 1,
+        "row_oracle": 0,
+        "signed_metadata": 0
+      },
+      "id": "b1b5413300b542a3daf3d4573101f388b4dd8eb2902f224ab5ae828c3212beb3",
+      "measured_ms": -0.32929499999997347,
+      "predicted_ms": -0.24089309006163268,
+      "regret": {
+        "mse": 0.32929499999997347,
+        "row_metadata": 0.32929499999997347,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.0
+      },
+      "repeatable": true,
+      "signed_rows": -3
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 1,
+        "row_oracle": 0,
+        "signed_metadata": 1
+      },
+      "id": "b3fe5d95499d1d57f10fa02fc53d4426af1933c6761b8c8f36d6ea95d1e99669",
+      "measured_ms": -0.08960187499999961,
+      "predicted_ms": -0.27704775173611174,
+      "regret": {
+        "mse": 0.08960187499999961,
+        "row_metadata": 0.08960187499999961,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.08960187499999961
+      },
+      "repeatable": true,
+      "signed_rows": -5
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 0,
+        "row_metadata": 1,
+        "row_oracle": 1,
+        "signed_metadata": 1
+      },
+      "id": "b6af61ca8aabce9c859ad2896fe3c9082c3ffe76f045ab28d474fe3793948f19",
+      "measured_ms": 0.22873437499998772,
+      "predicted_ms": 0.16059539337442177,
+      "regret": {
+        "mse": 0.22873437499998772,
+        "row_metadata": 0.0,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.0
+      },
+      "repeatable": true,
+      "signed_rows": 2
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 0,
+        "row_metadata": 1,
+        "row_oracle": 1,
+        "signed_metadata": 0
+      },
+      "id": "b87f7cfc8c072dc545aa126e0294963ce09fc45ce3b36913a0dc04362741c478",
+      "measured_ms": 5.778293499999961,
+      "predicted_ms": 0.27704775173611174,
+      "regret": {
+        "mse": 5.778293499999961,
+        "row_metadata": 0.0,
+        "row_oracle": 0.0,
+        "signed_metadata": 5.778293499999961
+      },
+      "repeatable": true,
+      "signed_rows": 5
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 0,
+        "row_metadata": 0,
+        "row_oracle": 0,
+        "signed_metadata": 1
+      },
+      "id": "c0960b4766eff3323b78947a41011016492b45fdf7fc545a6ab4d9de36abac00",
+      "measured_ms": -1.7236413749999997,
+      "predicted_ms": -2.6498239906779593,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 0.0,
+        "row_oracle": 0.0,
+        "signed_metadata": 1.7236413749999997
+      },
+      "repeatable": true,
+      "signed_rows": -33
+    },
+    {
+      "both_cards_match_rows": false,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 0,
+        "row_oracle": 0,
+        "signed_metadata": 0
+      },
+      "id": "c71ebc817325919f14ff04d659e6b6fc8f4deb6d47e9b9557cef4d8a4346636b",
+      "measured_ms": -0.028750375000015538,
+      "predicted_ms": 0.0,
+      "regret": {
+        "mse": 0.028750375000015538,
+        "row_metadata": 0.0,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.0
+      },
+      "repeatable": false,
+      "signed_rows": 0
+    },
+    {
+      "both_cards_match_rows": false,
+      "choices": {
+        "mse": 0,
+        "row_metadata": 1,
+        "row_oracle": 0,
+        "signed_metadata": 0
+      },
+      "id": "d254144847e06f9bcf861f2a76bdc4e6708bd188e1074b83b44a8e55349e1b31",
+      "measured_ms": 0.19530350000002272,
+      "predicted_ms": -0.24089309006163268,
+      "regret": {
+        "mse": 0.19530350000002272,
+        "row_metadata": 0.0,
+        "row_oracle": 0.19530350000002272,
+        "signed_metadata": 0.19530350000002272
+      },
+      "repeatable": true,
+      "signed_rows": -3
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 0,
+        "row_oracle": 1,
+        "signed_metadata": 0
+      },
+      "id": "d7e5cea973945d927e8cdd16be2047ed084c4524f343be3024ad2adfa69dc3f6",
+      "measured_ms": 2.5409728750000227,
+      "predicted_ms": 1.8285151614583373,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 2.5409728750000227,
+        "row_oracle": 0.0,
+        "signed_metadata": 2.5409728750000227
+      },
+      "repeatable": true,
+      "signed_rows": 33
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 1,
+        "row_oracle": 1,
+        "signed_metadata": 0
+      },
+      "id": "daa266e8839b845e827f53911fe55a4beacf6f95c60a2485f8ef9bfc99918152",
+      "measured_ms": 1.3918550000000067,
+      "predicted_ms": 1.9271447204930614,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 0.0,
+        "row_oracle": 0.0,
+        "signed_metadata": 1.3918550000000067
+      },
+      "repeatable": true,
+      "signed_rows": 24
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 0,
+        "row_oracle": 1,
+        "signed_metadata": 1
+      },
+      "id": "e0453063667ba6ba21f0079bf42f246880b2e93e2cfcd688d400c6ef30d68329",
+      "measured_ms": 2.1841246250000097,
+      "predicted_ms": 1.1636005572916692,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 2.1841246250000097,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.0
+      },
+      "repeatable": true,
+      "signed_rows": 21
+    },
+    {
+      "both_cards_match_rows": false,
+      "choices": {
+        "mse": 0,
+        "row_metadata": 0,
+        "row_oracle": 1,
+        "signed_metadata": 1
+      },
+      "id": "e0b3a1cfb69a35857f8b7c563cc41ecf1298218085430c5d2d5942cf472b6843",
+      "measured_ms": -0.016020375000010745,
+      "predicted_ms": 0.0,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 0.0,
+        "row_oracle": 0.016020375000010745,
+        "signed_metadata": 0.016020375000010745
+      },
+      "repeatable": false,
+      "signed_rows": 0
+    },
+    {
+      "both_cards_match_rows": false,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 1,
+        "row_oracle": 1,
+        "signed_metadata": 1
+      },
+      "id": "e192f765ccd15c5291d7e3d08ab439b5ac31ef285e0da66bf4a9cd39e2546b24",
+      "measured_ms": -0.5432291249999821,
+      "predicted_ms": 0.05540955034722234,
+      "regret": {
+        "mse": 0.5432291249999821,
+        "row_metadata": 0.5432291249999821,
+        "row_oracle": 0.5432291249999821,
+        "signed_metadata": 0.5432291249999821
+      },
+      "repeatable": true,
+      "signed_rows": 1
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 1,
+        "row_oracle": 1,
+        "signed_metadata": 0
+      },
+      "id": "e5cdde768d845accc25eb3f45fda6d17a3bf7589d555bab25a55dadf9fd30567",
+      "measured_ms": 0.7195927500000039,
+      "predicted_ms": 0.48178618012326535,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 0.0,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.7195927500000039
+      },
+      "repeatable": true,
+      "signed_rows": 6
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 0,
+        "row_metadata": 0,
+        "row_oracle": 1,
+        "signed_metadata": 1
+      },
+      "id": "e97dce515fb89f20b988fbc470a95b1929b46a210892429a8e30ded37996b60d",
+      "measured_ms": 0.4301588749999752,
+      "predicted_ms": 0.44327640277777874,
+      "regret": {
+        "mse": 0.4301588749999752,
+        "row_metadata": 0.4301588749999752,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.0
+      },
+      "repeatable": true,
+      "signed_rows": 8
+    },
+    {
+      "both_cards_match_rows": true,
+      "choices": {
+        "mse": 1,
+        "row_metadata": 1,
+        "row_oracle": 1,
+        "signed_metadata": 1
+      },
+      "id": "fc2c30f46f98f72ea6bdf770dc27e586597898e30dc6b77b5575b62ddce591ee",
+      "measured_ms": 0.6396567500000003,
+      "predicted_ms": 1.0438700569337416,
+      "regret": {
+        "mse": 0.0,
+        "row_metadata": 0.0,
+        "row_oracle": 0.0,
+        "signed_metadata": 0.0
+      },
+      "repeatable": true,
+      "signed_rows": 13
+    }
+  ],
+  "strict_reverse": 2,
+  "strict_same": 13,
+  "training_slopes": [
+    0.08029769668721089,
+    0.05540955034722234
+  ],
+  "zero_gap_mae": {
+    "family_bootstrap_95": [
+      0.5943813036764648,
+      1.9533278889705843
+    ],
+    "mean": 1.1856326397058798
+  }
+}
