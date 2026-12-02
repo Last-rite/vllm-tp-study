@@ -62,6 +62,9 @@ def summarize(run):
             passed = passed and d["first_token_match"] and d["gate_flags_match"] and d["max_logit_error"] <= r["tolerance"]
             if i == 0:
                 assert active == ({"A":[2,7],"B":[1,2,5,7]}[w])
+            if "greedy_matches_dense" in d:
+                r[w]["greedy_matches_dense"] = d["greedy_matches_dense"]
+                r[w]["first_matches_dense"] = d["first_matches_dense"]
             if "quality" in d:
                 r[w]["qa"] = d["quality"]
         assert bool(c["passed"]) == bool(passed)
@@ -71,7 +74,9 @@ def summarize(run):
         else:
             meta = manifest[i-1]
             assert (r["request"], r["group"]) == (meta["request"], meta["group"])
-            r.update(metadata=meta["metadata"], history=meta["history"], dense_qa=c["dense_quality"], family=meta["family"])
+            r.update(metadata=meta["metadata"], history=meta["history"], family=meta["family"])
+            if "dense_quality" in c:
+                r["dense_qa"] = c["dense_quality"]
         path = run/f"times-{i}.json"
         assert path.exists() == bool(i and passed and completed["fixture_passed"])
         if path.exists():
@@ -84,11 +89,17 @@ def summarize(run):
         members = [r for r in rows if r["group"] == group]
         timed = [r for r in members if "timing" in r]
         assert len({r["family"] for r in members}) == len(members)
-        qa = {arm: [r["dense_qa"] if arm == "dense" else r["AB"[r[arm]]]["qa"] for r in members]
-              for arm in ("dense", "metadata", "history")}
         by_group[group] = dict(attempted=len(members), timed=len(timed),
-                               changes=sum(r["metadata"]!=r["history"] for r in timed),
-                               qa={arm:{k:mean(v[k] for v in vals) for k in ("em","f1")} for arm,vals in qa.items()})
+                               changes=sum(r["metadata"]!=r["history"] for r in timed))
+        if all("dense_qa" in r for r in members):
+            qa = {arm: [r["dense_qa"] if arm == "dense" else r["AB"[r[arm]]]["qa"] for r in members]
+                  for arm in ("dense", "metadata", "history")}
+            by_group[group]["qa"] = {arm:{k:mean(v[k] for v in vals) for k in ("em","f1")} for arm,vals in qa.items()}
+        elif timed:
+            by_group[group]["rows_saved"] = paired([r["AB"[r["metadata"]]]["active"]-r["AB"[r["history"]]]["active"]
+                                                    for r in timed])
+            by_group[group]["dense_greedy_matches"] = {arm:sum(r["AB"[r[arm]]]["greedy_matches_dense"]
+                                                               for r in timed) for arm in ("metadata","history")}
         if timed:
             gains = [r["timing"]["history_saved_ms"] for r in timed]
             by_group[group].update(savings_ms=paired(gains), wins=sum(v>0 for v in gains), losses=sum(v<0 for v in gains))

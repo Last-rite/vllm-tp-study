@@ -138,6 +138,23 @@ def run(args):
     ref=refcode.Reference(model,FIRST_UPPER)
     with gzip.open("cases.json.gz", "rt") as stream:
         payload=json.load(stream)
+    if payload.get("prior_controls"):
+        checks = []
+        for control in payload["prior_controls"]:
+            n = len(control["tokens"])
+            start = control["start"]
+            w = control["worker"]
+            case = fullcase(dict(tokens=control["tokens"], matched=list(range(start,n-32)),
+                                 anchors=list(range(n-32,n)), mandatory=list(range(n-32,n)),
+                                 donors={w:control["donor"]}))
+            _, donor_probe = ref.donor_kv(case,w)
+            actual, _, _ = ref.gate(case,donor_probe)
+            a, b = torch.tensor(actual), torch.tensor(control["scores"])
+            equal = torch.equal(a > payload["tau"], b > payload["tau"])
+            checks.append(dict(task=control["task"], worker=w, rows=len(a), equal_flags=equal,
+                               max_score_error=maxerr(a,b)))
+        save(out/"prior-controls.json",checks)
+        assert all(c["equal_flags"] for c in checks), checks
     fixture=refcode.fixture_case(args.fixture)
     cases=[fixture,*map(fullcase,payload["cases"])]
     eos={tok.eos_token_id,tok.convert_tokens_to_ids("<|im_end|>")}
@@ -164,6 +181,10 @@ def run(args):
         anchors_ok=(n-1 in case["mandatory"] and not(set(case["mandatory"]) & set(case["matched"])))
         forced=case["expected"] if i==0 else {"A":None,"B":None}
         checked={w:compare(model,case,donors[w],tau,forced[w],ref,tolerance,eos,tok,32) for w in "AB"}
+        if payload.get("prior_controls"):
+            for d in checked.values():
+                d["greedy_matches_dense"] = d["greedy_ids"] == base_ids
+                d["first_matches_dense"] = d["greedy_ids"][0] == base_ids[0]
         controls=(anchors_ok and dense_err<=tolerance and ident_err<=tolerance
                   and int(dense.argmax())==int(ident.argmax())==int(fresh.argmax()))
         passed=controls and all(r["ok"] for r in checked.values())

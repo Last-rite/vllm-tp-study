@@ -165,7 +165,7 @@ def freeze():
         weights = np.ones(len(x))
         meta, hist = ridge(x[:,:-1],y,weights), ridge(x,y,weights)
         cut = float(np.median(abs(x[:,:-1] @ meta)))
-        cases, roster = [], []
+        cases, roster, controls = [], [], []
         for e in test:
             z = e["views"]["Z"]
             row = observation(e)
@@ -175,12 +175,17 @@ def freeze():
             anchors = list(range(len(z["tokens"])-32,len(z["tokens"])))
             matched = list(range(z["start"],anchors[0]))
             donors = {w:dict(e["views"][w], generation=request+"-"+w) for w in "AB"}
+            if len(cases) < 2:
+                for w in "AB":
+                    past = e["views"][w+"2"]
+                    controls.append(dict(task=request, worker=w, tokens=past["tokens"], start=past["start"],
+                                         donor=donors[w], scores=scores[request+"/prior"+w].tolist()))
             cases.append(dict(request=request,group="chronological",tokens=z["tokens"],matched=matched,
                               anchors=anchors,mandatory=anchors,donors=donors))
             roster.append(dict(request=request,family=request,group="chronological",metadata=int(m>0),
                                history=int((h if close else m)>0),metadata_gap=m,history_gap=h,close=close,
                                prior_fraction_gap=float(row[-1]),eligible=len(matched)))
-    save_gzip(WORK/"cases.json.gz",dict(tau=tau,cases=cases))
+    save_gzip(WORK/"cases.json.gz",dict(tau=tau,cases=cases,prior_controls=controls))
     write(OUT/"input-manifest.json",dict(inputs=digest(WORK/"cases.json.gz"),scores=digest(OUT/"scores.npz"),
           cohort=digest(OUT/"cohort.json"),fit=dict(tau=tau,cut=cut,metadata=meta.tolist(),history=hist.tolist()),
           roster=roster))
