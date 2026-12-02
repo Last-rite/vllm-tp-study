@@ -29,13 +29,13 @@ def main():
         matched = case["matched"].copy()
         random.Random(1203+int(w=="B")).shuffle(matched)
         keep = case["mandatory"] + case["unmatched"]
-        counts = [n-gap+off for gap in (192,128,64) for off in range(-2,3)]
+        counts = row.get("grid", [n-gap+off for gap in (192,128,64) for off in range(-2,3)])
         masks = {k:sorted(keep+matched[:k-len(keep)]) for k in counts}
         assert all(len(set(mask))==k for k,mask in masks.items())
         for k in counts:
             service(model,case,donor,0.,masks[k])
         samples = []
-        for rep in range(6):
+        for rep in range(row.get("repetitions",6)):
             order = counts.copy()
             random.Random(8649+n+rep//2).shuffle(order)
             if rep%2:
