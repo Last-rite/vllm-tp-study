@@ -61,4 +61,37 @@ def main():
     dest=Path('figures/kv_overnight_routing.png');fig.savefig(dest,dpi=170,facecolor='white');plt.close(fig)
 
 
-if __name__=='__main__':main()
+def transfer_figure():
+    fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.4), layout='constrained')
+    small = read('row-history-results')['arms']['development_median']['mse_over']
+    large = read('capacity-transfer-results')['arms']['development_median']['overall']['effects']
+    devices = read('physical-swap-result')['metrics']['wall_ms']['effects']
+    single = read('long-service-result')['metrics']['wall_ms']['effects']
+    for ax, title, ylabel, series, labels in [
+        (axes[0], 'Repair work on new articles', 'Rows saved per eligible request',
+         (small, large), ('16K cache · 17 articles', '64K cache · 96 articles')),
+        (axes[1], 'Full prefill on the 17-article cohort', 'Milliseconds saved per eligible request',
+         (single, devices), ('One H100', 'Two H100s · donor swap')),
+    ]:
+        clean(ax, title)
+        ax.axhline(0, color=GRAY, linewidth=1)
+        for i, (data, label, color, marker) in enumerate(zip(series, labels, (BLUE, TEAL), ('o', 's'))):
+            for j, arm in enumerate(('signed_metadata', 'row_metadata')):
+                key = 'saving' if ax is axes[0] else 'savings_ms'
+                measure = data[arm][key]
+                value = measure['mean']; low, high = measure['family_bootstrap_95']
+                ax.errorbar(j + (i - .5)*.18, value, yerr=[[value-low], [high-value]],
+                            fmt=marker, color=color, ms=7, capsize=4, linewidth=1.8,
+                            label=label if j == 0 else None)
+        ax.set_xlim(-.45, 1.45)
+        ax.set_xticks([0, 1], ['Signed-gap metadata', 'Row-level metadata'])
+        ax.set_ylabel(ylabel)
+        ax.yaxis.set_major_locator(MaxNLocator(6))
+        ax.legend(frameon=False, loc='upper center', bbox_to_anchor=(.5, -.10), fontsize=9)
+    fig.savefig(Path('figures/kv_overnight_transfer.png'), dpi=165, facecolor='white')
+    plt.close(fig)
+
+
+if __name__=='__main__':
+    main()
+    transfer_figure()

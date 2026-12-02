@@ -37,3 +37,27 @@ On **96 new families** at a 64K cache budget, the same frozen model cost 0.60 re
 ## How to audit the evidence
 
 The chronological journal records eligibility rules and decisions before each target reveal. The CPU audit links each measured generation and task to its independently executed H100 result. The input protocols distinguish real arrival geometry, reconstructed text, actual H100 verifier outcomes, service-curve estimates, isolated physical service and client latency. [Engineering journal](KV_OVERNIGHT_JOURNAL.md) · [CPU measurement checkpoints](KV_OVERNIGHT_MEASUREMENTS.md) · [Cross-backend audit](KV_BACKEND_CHECKPOINTS.md)
+
+## How large is the opportunity in milliseconds?
+
+The 17-article experiment gives both a practical denominator and an upper bound. Signed-gap metadata took an average of **585.45 ms** of full prefill. An observer with perfect knowledge of both donor times could save **0.910 ms**. Historical routing captured **0.461 ms**, about half the room for better placement, or **0.079% of prefill**. Against row-level metadata the available room was 0.555 ms and the observed saving was 0.107 ms. Removing any one article leaves the signed-gap saving positive. The family bootstrap excluded zero, while a second test that flips signs on the ten switched articles gave a two-sided p-value of 0.076. A larger independent sample matters more here than further repetitions of the same cards and articles. [Headroom and sensitivity](../results/kv/overnight_residency/measured-headroom.json)
+
+![Repair rows across two independent cohorts and full prefill time against two comparators](../figures/kv_overnight_transfer.png)
+
+Each point compares the same frozen history policy against the metadata policy named below it. Positive values favor history. Whiskers are paired 95% bootstrap intervals over articles. Cache size and the eligible request population both changed between the 17- and 96-article cohorts. The two physical timing series reuse the same 17 articles.
+
+Using history only when metadata was close reduced exposure on the larger cohort. The cutoff learned on 64 training families took 17 of 43 disagreements on the 96 unseen articles. It cost 0.10 rows per request (savings interval −1.47 to +1.32), compared with 0.60 rows for always using history. The same cutoff saved 6.59 rows on the smaller cohort. Separately, 64 bytes of historical margin quantiles reproduced 16/17 and 96/96 of the full-margin choices. This reduces dispatch storage and CPU work. The underlying decision still needs an independent performance win. [Frozen ambiguity gate](../results/kv/overnight_residency/conflict-gate.json) · [Compression](../results/kv/overnight_residency/compression-results.json)
+
+## Reproducing the comparisons
+
+From the root of this checkout, the following commands recompute results from the archived inputs. The first four work locally with the existing project environment. The fifth draws both figures.
+
+```sh
+../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_physical_swap report
+../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_measured_headroom
+../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_capacity_transfer report
+../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_backend_concordance
+../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_overnight_figures
+```
+
+The job-local client generates arrivals on an open-loop schedule and measures time through receipt of the first token. Slurm accepted pilot **513894** before SSH required fresh authentication. Its raw trace and job outcome are pending locally. After an ordinary authenticated Nano5 login, `../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_actual_queue collect --part 0` retrieves the existing job. Once collection records a successful exit and produces `live-pilot-0-raw.json`, `../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_actual_queue report --part 0` checks all six blocks, two GPU identities and routing decisions, then reports three paired client p95 results. [Submitted-job receipt](../results/kv/overnight_residency/live-pilot-0-submission.json) · [Pilot protocol](../results/kv/overnight_residency/live-pilot-protocol.md)
