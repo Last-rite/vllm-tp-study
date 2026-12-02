@@ -59,8 +59,9 @@ def geometry(confirmation=False):
             z=data[-1]['full_id']
             if passage in used or session in sessions or z in targets:continue
             past.append((key,passage,data,session));used.add(passage);sessions.add(session);targets.add(z)
-            if len(past)==32:break
-        assert [r[0] for r in past]==[r['id'] for r in read(OUT/'rag-transfer-cohort.json')['rows']]
+            if len(past)==32*int(confirmation):break
+        files=['rag-transfer-cohort.json','transport-cohort.json'][:int(confirmation)]
+        assert [r[0] for r in past]==[r['id'] for f in files for r in read(OUT/f)['rows']]
     for key,passage,data,session in sorted(candidates,key=lambda x:x[0]):
         z=data[-1]['full_id']
         if passage in used or session in sessions or z in targets:continue
@@ -93,7 +94,8 @@ def prepare(confirmation=False):
             j=(j+1)%len(indexed)
         return ids[:need]
     special={};gold={};articles=set();question_conflicts=0
-    excluded={r['article_sha256'] for r in read(OUT/'rag-transfer-cohort.json')['rows']} if confirmation else set()
+    past_files=['rag-transfer-cohort.json','transport-cohort.json'][:int(confirmation)]
+    excluded={r['article_sha256'] for f in past_files for r in read(OUT/f)['rows']}
     for key,p,data,session in selected:
         size=lengths[p];z=data[-1]
         start=int(fingerprint('support',p),16)%len(indexed)
@@ -148,13 +150,13 @@ def prepare(confirmation=False):
         public.append(dict(base,sizes={k:len(v['tokens']) for k,v in views.items()},
                            offsets={k:v['start'] for k,v in views.items()}))
     dig=Counter(sha256(bytes(str(component(k)),'ascii')).hexdigest() for k in seen_chunks)
-    stem='transport' if confirmation else 'rag'
+    stem={0:'rag',1:'transport',2:'row-history'}[int(confirmation)]
     raw=PRIVATE/(stem+'-surrogate.json.gz');atomic_json(raw,rows)
-    manifest=dict(protocol=digest(OUT/('transport-protocol.md' if confirmation else 'rag-transfer-protocol.md')),source=digest(SOURCE),geometry=digest(OUT/'rag-residency.json'),
+    manifest=dict(protocol=digest(OUT/('rag-transfer-protocol.md' if not confirmation else stem+'-protocol.md')),source=digest(SOURCE),geometry=digest(OUT/'rag-residency.json'),
               tokenizer=digest(ENC),squad=digest(CORPUS),inventory=inventory,private=digest(raw),roles=ROLES,
               unique_support_articles=len(articles),question_conflicts=question_conflicts,rendered_component_ids=len(seen_chunks),
               extra_ids_with_identical_surrogate_tokens=sum(n-1 for n in dig.values()),rows=public)
-    atomic_json(OUT/('transport-cohort.json' if confirmation else 'rag-transfer-cohort.json'),manifest)
+    atomic_json(OUT/('rag-transfer-cohort.json' if not confirmation else stem+'-cohort.json'),manifest)
     print(inventory,len(articles),'articles',sum(r['full_assigned_question'] for r in rows),'full questions')
 
 
