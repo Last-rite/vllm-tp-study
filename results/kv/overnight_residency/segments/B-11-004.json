@@ -1,0 +1,97 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8012,
+        "dense_near_full": 2027,
+        "dense_reusable_tokens": 2239488,
+        "eligible_span": 631,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 178,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 8,
+        "2": 6
+      },
+      "changed_tasks": {
+        "0": [
+          "canonical__charmcraft-545",
+          "construct__construct-1040",
+          "cookiecutter__cookiecutter-2029",
+          "cunla__fakeredis-py-127",
+          "dr-prodigy__python-holidays-555"
+        ],
+        "1": [
+          "canonical__charmcraft-545",
+          "cookiecutter__cookiecutter-2029"
+        ],
+        "2": [
+          "canonical__charmcraft-545",
+          "cookiecutter__cookiecutter-2029"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8012,
+        "dense_near_full": 2027,
+        "dense_reusable_tokens": 2239488,
+        "eligible_span": 631,
+        "exact_history": 52,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 128,
+        "two_distinct_nontarget": 72,
+        "two_local_origins": 118
+      }
+    }
+  },
+  "families": {
+    "0eea647057cbe2274c5e0d56ced3d5e574754d01ffc2dc82b7c95add3f8c0250": {
+      "prior_count": 1,
+      "repo": "cookiecutter__cookiecutter",
+      "task": "cookiecutter__cookiecutter-2029",
+      "unit": "af748fff2458d6636464da5bed3bc772c61eb000c921f4bd5c26206898cd1f67"
+    },
+    "11612173fcb6bbdda9d5aaea92d949a6090e0278a737667eca3d5fd1203634f1": {
+      "prior_count": 2,
+      "repo": "canonical__charmcraft",
+      "task": "canonical__charmcraft-545",
+      "unit": "ae11c35c2b1a697a1d18714cbbb90ed2f112de581228f06a8e3428734fb94bfc"
+    },
+    "1598b77f2706f9003cefda711be86ff6182123d6a9a8474f245230a3f69b9781": {
+      "prior_count": 1,
+      "repo": "canonical__charmcraft",
+      "task": "canonical__charmcraft-545",
+      "unit": "ae11c35c2b1a697a1d18714cbbb90ed2f112de581228f06a8e3428734fb94bfc"
+    },
+    "9c65424904cf6a9defbd28b383c323b41750af28b6eb03cf4386f350a8b8f3c1": {
+      "prior_count": 2,
+      "repo": "cookiecutter__cookiecutter",
+      "task": "cookiecutter__cookiecutter-2029",
+      "unit": "af748fff2458d6636464da5bed3bc772c61eb000c921f4bd5c26206898cd1f67"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "1ed8b7995beb5bd3e74e16103c4aa40b45da1a84722dac68178c2359f09cca83",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 4,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

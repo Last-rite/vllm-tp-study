@@ -1,0 +1,102 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8750,
+        "dense_near_full": 3434,
+        "dense_reusable_tokens": 3691632,
+        "eligible_span": 363,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 200,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 24
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 7,
+        "1": 5,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "PyCQA__flake8-bugbear-230",
+          "asottile__add-trailing-comma-34",
+          "asottile__pyupgrade-168"
+        ],
+        "1": [
+          "PyCQA__flake8-bugbear-230",
+          "akolar__ogn-lib-18",
+          "asottile__add-trailing-comma-34",
+          "asottile__pyupgrade-168"
+        ],
+        "2": [
+          "asottile__pyupgrade-168"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8750,
+        "dense_near_full": 3434,
+        "dense_reusable_tokens": 3691632,
+        "eligible_span": 363,
+        "exact_history": 64,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 127,
+        "two_distinct_nontarget": 77,
+        "two_local_origins": 151
+      }
+    }
+  },
+  "families": {
+    "2430005596582735cacc54de41cc3eb93810c46e73bb944bc7bbecf95544c505": {
+      "prior_count": 1,
+      "repo": "asottile__add-trailing-comma",
+      "task": "asottile__add-trailing-comma-34",
+      "unit": "2528286c89951bfed74b022f62ca409672b4cd709e19a5c699ee60166720618c"
+    },
+    "51ea147ed1cb020b834b82c405c54c9cf77126163839933b76daa6b11b39c560": {
+      "prior_count": 1,
+      "repo": "asottile__pyupgrade",
+      "task": "asottile__pyupgrade-168",
+      "unit": "44ef8b2dc69fa1a211f0d9a6852e26bd65fa7bf9656b0a4f882ad810ac741794"
+    },
+    "729261edaac5106dae7be832f68f7b207894bb312c6d160daf2c308c531a2a7d": {
+      "prior_count": 2,
+      "repo": "asottile__pyupgrade",
+      "task": "asottile__pyupgrade-168",
+      "unit": "44ef8b2dc69fa1a211f0d9a6852e26bd65fa7bf9656b0a4f882ad810ac741794"
+    },
+    "749af662b68fca063c661381d43f3c07bd040d81a4c1c35016c9f4b46d90cd4e": {
+      "prior_count": 1,
+      "repo": "akolar__ogn-lib",
+      "task": "akolar__ogn-lib-18",
+      "unit": "109ced143adcbecd48022d42c5548fad807f356734f712d2290d23bf388798f0"
+    },
+    "eb53df003ad022a3a97778a0ad3f92fc01bc930fddf4dc4a7892d9d1a56943fd": {
+      "prior_count": 1,
+      "repo": "PyCQA__flake8-bugbear",
+      "task": "PyCQA__flake8-bugbear-230",
+      "unit": "3e27ce5eea2f7e8f78d0de01f3f9af16fb2674fb549fda472f28521352ad7d7f"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "1ad308a14eeb9933d8c672f2999bd3b4eea6c41e98070e2155430d97098ae3f6",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 2,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

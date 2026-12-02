@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4856,
+        "dense_near_full": 719,
+        "dense_reusable_tokens": 804336,
+        "eligible_span": 403,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 122,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 7,
+        "2": 12
+      },
+      "changed_tasks": {
+        "0": [
+          "cunla__fakeredis-py-109",
+          "dwavesystems__dwave-cloud-client-325",
+          "getsentry__responses-485"
+        ],
+        "1": [
+          "cunla__fakeredis-py-109",
+          "fairlearn__fairlearn-762",
+          "getsentry__responses-485"
+        ],
+        "2": [
+          "cunla__fakeredis-py-109",
+          "fairlearn__fairlearn-762",
+          "getsentry__responses-485"
+        ]
+      },
+      "funnel": {
+        "arrivals": 4856,
+        "dense_near_full": 719,
+        "dense_reusable_tokens": 804336,
+        "eligible_span": 403,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 90,
+        "two_distinct_nontarget": 24,
+        "two_local_origins": 55
+      }
+    }
+  },
+  "families": {
+    "06ca287c1400116dd9e1473d9d83b0cd0886daca14016e86eb64bc4e52e15ac0": {
+      "prior_count": 1,
+      "repo": "cunla__fakeredis-py",
+      "task": "cunla__fakeredis-py-109",
+      "unit": "5e30f7bacef826af937eefc24ae388755211ba432f8bd48eb426df54cedd596f"
+    },
+    "2d4812dc36fc3ecd3388307c3b23fcf77b2aa641a6ddc0a73e6e60d67c23f03e": {
+      "prior_count": 2,
+      "repo": "fairlearn__fairlearn",
+      "task": "fairlearn__fairlearn-762",
+      "unit": "634cf10600c033769ab627f98950f3bfb450b7c4d5f958138b5629e88ab3e4ab"
+    },
+    "441f9cf836557446a98d940790d427a5b976b04acb4a35b1009ba9c91ac3b78e": {
+      "prior_count": 2,
+      "repo": "cunla__fakeredis-py",
+      "task": "cunla__fakeredis-py-109",
+      "unit": "59008cfe5595aa9ecffc58c04b5c65c68eef18a57d6798559b0b1d657421452f"
+    },
+    "49543716ce74ac24dc8ee0c591a5572c777d600e760c2e3cd08a219078b68c08": {
+      "prior_count": 1,
+      "repo": "getsentry__responses",
+      "task": "getsentry__responses-485",
+      "unit": "fe599e293019a26d80f5977eaaff1ee58fb3b659d86cef972cc85dce06808d54"
+    },
+    "970a0bcd52503dba4736ddc8642fbd22e5262868e075d06342f7c29ba901c6f8": {
+      "prior_count": 1,
+      "repo": "fairlearn__fairlearn",
+      "task": "fairlearn__fairlearn-762",
+      "unit": "634cf10600c033769ab627f98950f3bfb450b7c4d5f958138b5629e88ab3e4ab"
+    },
+    "bda84d61ca1dd15909039439bd2cd85e4a027310867a226b634ba01a47bcab7b": {
+      "prior_count": 2,
+      "repo": "getsentry__responses",
+      "task": "getsentry__responses-485",
+      "unit": "fe599e293019a26d80f5977eaaff1ee58fb3b659d86cef972cc85dce06808d54"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "8039ddfeae6a66efbef4a4ee980153787b3194c189ca036b872a12ddc5ccda2d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 24,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6032,
+        "dense_near_full": 1092,
+        "dense_reusable_tokens": 1241600,
+        "eligible_span": 502,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 140,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 15,
+        "2": 22
+      },
+      "changed_tasks": {
+        "0": [
+          "pbs__pycaption-239",
+          "pydantic__pydantic-915",
+          "pylint-dev__astroid-1417"
+        ],
+        "1": [
+          "pbs__pycaption-239",
+          "sscpac__statick-157"
+        ],
+        "2": [
+          "pbs__pycaption-239",
+          "sscpac__statick-157"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6032,
+        "dense_near_full": 1092,
+        "dense_reusable_tokens": 1241600,
+        "eligible_span": 502,
+        "exact_history": 11,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 102,
+        "two_distinct_nontarget": 54,
+        "two_local_origins": 97
+      }
+    }
+  },
+  "families": {
+    "0a4827aeae0819ff8e8323b33aa3199db0605d9cdb816c4bfc3e0219b0e0ab04": {
+      "prior_count": 1,
+      "repo": "pbs__pycaption",
+      "task": "pbs__pycaption-239",
+      "unit": "68a3e7844eb312a3e5b38f79b361e1ec0d77817b016bb047ad7347b5936b4697"
+    },
+    "2274d1548b2ea0589c5eb7367f784dcfd313f1c711a71e1baa13c2ee92b788fc": {
+      "prior_count": 2,
+      "repo": "pbs__pycaption",
+      "task": "pbs__pycaption-239",
+      "unit": "68a3e7844eb312a3e5b38f79b361e1ec0d77817b016bb047ad7347b5936b4697"
+    },
+    "627c20be46e826c481fdc67d07dd0f942d1113fd10c4dd8598102ce07bce15bb": {
+      "prior_count": 2,
+      "repo": "sscpac__statick",
+      "task": "sscpac__statick-157",
+      "unit": "ee82c1585b76b933cc59b16ca83b000e2e4bb4d189b6d32d8ecf4518d9326d75"
+    },
+    "a44e7be69220381e157032cecbaa8f8d04b5870910440461cf9fe3eb8a927894": {
+      "prior_count": 1,
+      "repo": "sscpac__statick",
+      "task": "sscpac__statick-157",
+      "unit": "ee82c1585b76b933cc59b16ca83b000e2e4bb4d189b6d32d8ecf4518d9326d75"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "a180a79dadfc1b48a644b5ac48b11c245439fc09935a310080310b8130bad622",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 2,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

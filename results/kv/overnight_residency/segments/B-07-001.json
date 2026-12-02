@@ -1,0 +1,82 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7842,
+        "dense_near_full": 1230,
+        "dense_reusable_tokens": 1443168,
+        "eligible_span": 253,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 54,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 2,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "damnever__fmt-16",
+          "davidesarra__jupyter_spaces-15",
+          "deepchem__deepchem-2802",
+          "iterative__dvc-2338"
+        ],
+        "1": [
+          "davidesarra__jupyter_spaces-15"
+        ],
+        "2": [
+          "damnever__fmt-16"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7842,
+        "dense_near_full": 1230,
+        "dense_reusable_tokens": 1443168,
+        "eligible_span": 253,
+        "exact_history": 12,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 40,
+        "two_distinct_nontarget": 19,
+        "two_local_origins": 20
+      }
+    }
+  },
+  "families": {
+    "055684c377989153a5407099357b4274c921ca33abac4207e37a59ea86e0328e": {
+      "prior_count": 2,
+      "repo": "damnever__fmt",
+      "task": "damnever__fmt-16",
+      "unit": "cc2a2c72768bce04956c35e540b8d79fc6b573006fb992ac9ecf36d28e2ba66d"
+    },
+    "4f3f3dbdf12b84fd547bd66fa9957bdcd626ab35fafaa129f48bb8730e6d040e": {
+      "prior_count": 1,
+      "repo": "davidesarra__jupyter_spaces",
+      "task": "davidesarra__jupyter_spaces-15",
+      "unit": "02bb3dad19878f5be85ea81163b9dafe50d1595696231d678e08c602ddef27f5"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "4196837f4d08cbd43d71989cf8ec7015665c4b5633996dfc9fa087e672e5220d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 1,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

@@ -1,0 +1,79 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5572,
+        "dense_near_full": 1270,
+        "dense_reusable_tokens": 1352032,
+        "eligible_span": 299,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 74,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 5,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "PyCQA__flake8-bugbear-213",
+          "tefra__xsdata-358"
+        ],
+        "1": [
+          "simonsobs__ocs-297",
+          "tefra__xsdata-358"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5572,
+        "dense_near_full": 1270,
+        "dense_reusable_tokens": 1352032,
+        "eligible_span": 299,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 35,
+        "two_distinct_nontarget": 8,
+        "two_local_origins": 47
+      }
+    }
+  },
+  "families": {
+    "36658994c803aab57d7bc3f00eb1757e6b12d296a3ad4b58809188f697c882a2": {
+      "prior_count": 1,
+      "repo": "tefra__xsdata",
+      "task": "tefra__xsdata-358",
+      "unit": "4921ef6e91c18d5a3f13d8a1d676eff84e28fe0927adcf7e7b6b71639f330700"
+    },
+    "39ac29afbbca6c786dc4e7deb5d5f349ca2a6494205c9cc88cbe4f6b037c6597": {
+      "prior_count": 1,
+      "repo": "simonsobs__ocs",
+      "task": "simonsobs__ocs-297",
+      "unit": "43d5276164d03374ce16e65e44e1e71dee757e7b3538bd16183cb0fc2f500716"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "fbe9e792c0c38bda18011fbbbe299c622075f529cf901def68365cbfb7cfcd07",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 7,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

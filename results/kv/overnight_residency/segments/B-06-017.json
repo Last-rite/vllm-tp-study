@@ -1,0 +1,110 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5803,
+        "dense_near_full": 1645,
+        "dense_reusable_tokens": 1793872,
+        "eligible_span": 406,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 213,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 8,
+        "2": 24
+      },
+      "changed_tasks": {
+        "0": [
+          "mirumee__prices-26",
+          "openfoodfacts__openfoodfacts-python-26",
+          "pydantic__pydantic-2114",
+          "pydantic__pydantic-3946"
+        ],
+        "1": [
+          "mirumee__prices-26",
+          "openfoodfacts__openfoodfacts-python-26",
+          "pydantic__pydantic-3946"
+        ],
+        "2": [
+          "mirumee__prices-26",
+          "openfoodfacts__openfoodfacts-python-26",
+          "pydantic__pydantic-3946"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5803,
+        "dense_near_full": 1645,
+        "dense_reusable_tokens": 1793872,
+        "eligible_span": 406,
+        "exact_history": 45,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 166,
+        "two_distinct_nontarget": 89,
+        "two_local_origins": 168
+      }
+    }
+  },
+  "families": {
+    "03181874777d967fdba7ad661d042ac8dc6b8b0e462fec1af892aa7a983e4fd8": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-3946",
+      "unit": "80c1b109b600cccc7a5f223a71b87506801332033fecdde091042a97d69b460a"
+    },
+    "1128d0b72d6afafa9d27084fc5440cc25d1dd764eb2d6ac195bf90f40fa86482": {
+      "prior_count": 2,
+      "repo": "openfoodfacts__openfoodfacts-python",
+      "task": "openfoodfacts__openfoodfacts-python-26",
+      "unit": "f659d7b093489d2d1b8cf4d25f1b0f0c94aa5388a7cabbc984f2dfefd038f832"
+    },
+    "5c81d4e358d7b777c499e8960f9de1312b0d90d3a3f9898390c72af046e91002": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-3946",
+      "unit": "80c1b109b600cccc7a5f223a71b87506801332033fecdde091042a97d69b460a"
+    },
+    "87fd2b0596af3f557c8bd64fdff6c45227aa75412cefbe85b5d9fbe012a38289": {
+      "prior_count": 1,
+      "repo": "mirumee__prices",
+      "task": "mirumee__prices-26",
+      "unit": "2bbf0e9c0bb635b42fe404eab43a078dfa4631a1d3fcf45e7e726ff7572796b3"
+    },
+    "88df989d8ad8bb00214e8c9ee18e4311210d2ba8608258e5f1a5929300809551": {
+      "prior_count": 1,
+      "repo": "openfoodfacts__openfoodfacts-python",
+      "task": "openfoodfacts__openfoodfacts-python-26",
+      "unit": "f659d7b093489d2d1b8cf4d25f1b0f0c94aa5388a7cabbc984f2dfefd038f832"
+    },
+    "f499523710d6fc0f9bc39b4933bde6aad5e1b119089b1213e080942e03fc83f7": {
+      "prior_count": 2,
+      "repo": "mirumee__prices",
+      "task": "mirumee__prices-26",
+      "unit": "2bbf0e9c0bb635b42fe404eab43a078dfa4631a1d3fcf45e7e726ff7572796b3"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "ae9298a66f9feccf5459fd43903270f0774c9a40a26aeebfef168809b61b005f",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 17,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

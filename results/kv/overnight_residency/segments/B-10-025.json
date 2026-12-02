@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7197,
+        "dense_near_full": 2515,
+        "dense_reusable_tokens": 2593056,
+        "eligible_span": 372,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 169,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 13
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 4,
+        "2": 19
+      },
+      "changed_tasks": {
+        "0": [
+          "peopledoc__vault-cli-111",
+          "pimutils__khal-1074",
+          "pri22296__beautifultable-111",
+          "pydantic__pydantic-1148"
+        ],
+        "1": [
+          "pimutils__khal-1074",
+          "pri22296__beautifultable-111",
+          "pydantic__pydantic-1148"
+        ],
+        "2": [
+          "pimutils__khal-1074"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7197,
+        "dense_near_full": 2515,
+        "dense_reusable_tokens": 2593056,
+        "eligible_span": 372,
+        "exact_history": 18,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 145,
+        "two_distinct_nontarget": 52,
+        "two_local_origins": 126
+      }
+    }
+  },
+  "families": {
+    "1811d36ee3d400cffb296f980312145a2c7147d2e06309cfaf1d22ddbd20c232": {
+      "prior_count": 2,
+      "repo": "pimutils__khal",
+      "task": "pimutils__khal-1074",
+      "unit": "894b627d139830739eb0650bd244c74cfeb08493b2a898502d68e696eeb6e348"
+    },
+    "352dbb24240d1bd253e58bb9acaf160071f2a065eb5c7214bdc5d4de6ec0cfdf": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-1148",
+      "unit": "fdd0b65f988e4313b61ba0d14120f1f3de0193a051610506d03434da37daad90"
+    },
+    "a13d9aa8bd01c1157b05dd0b0d86c72c749f6799192180893e0841ceeb3047a4": {
+      "prior_count": 1,
+      "repo": "pri22296__beautifultable",
+      "task": "pri22296__beautifultable-111",
+      "unit": "257f597fb46578dd332bcccce77a5bd6957d7352ac0d89531e6b253b4a14ee39"
+    },
+    "bbcc15e4a51be026a84f127565566900a3b0d5d67fd3ac7a3685050dfa8c3085": {
+      "prior_count": 1,
+      "repo": "pimutils__khal",
+      "task": "pimutils__khal-1074",
+      "unit": "894b627d139830739eb0650bd244c74cfeb08493b2a898502d68e696eeb6e348"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "285ff761ae770fd0a6d46633db72998aa8842d342ff6b88c7d979a95dd60a3ae",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 25,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

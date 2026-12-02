@@ -1,0 +1,80 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5713,
+        "dense_near_full": 1369,
+        "dense_reusable_tokens": 1509744,
+        "eligible_span": 216,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 76,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 8,
+        "2": 4
+      },
+      "changed_tasks": {
+        "0": [
+          "marcosschroh__dataclasses-avroschema-236",
+          "mjs__imapclient-277"
+        ],
+        "1": [
+          "miyuchina__mistletoe-57"
+        ],
+        "2": [
+          "miyuchina__mistletoe-57"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5713,
+        "dense_near_full": 1369,
+        "dense_reusable_tokens": 1509744,
+        "eligible_span": 216,
+        "exact_history": 1,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 56,
+        "two_distinct_nontarget": 15,
+        "two_local_origins": 33
+      }
+    }
+  },
+  "families": {
+    "1f7e27187d43de280e4144e22ec3ccc0e315b60dcdefa6140ef0347e1c9d6539": {
+      "prior_count": 1,
+      "repo": "miyuchina__mistletoe",
+      "task": "miyuchina__mistletoe-57",
+      "unit": "0d2aa406912b17c158aaaeaa24c99eb53b5c6eb9b3fc72f932ee9898620e81b2"
+    },
+    "32f1671715dabc61d376986138c50123d17bf27a51d1fe2f1a2f9d2b43f2a9dd": {
+      "prior_count": 2,
+      "repo": "miyuchina__mistletoe",
+      "task": "miyuchina__mistletoe-57",
+      "unit": "dfba09f95fba637c63eda999537b66b44380186491fbe5930ad0352b4ec35c60"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "256293ae3f47cddcc206db7e811fc647e3ceb51290df3c869960cf1c1bbd29ba",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 15,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5536,
+        "dense_near_full": 1082,
+        "dense_reusable_tokens": 1166480,
+        "eligible_span": 447,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 157,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 2,
+        "2": 4
+      },
+      "changed_tasks": {
+        "0": [
+          "mido__mido-474",
+          "palantir__python-language-server-754",
+          "pappasam__toml-sort-36"
+        ],
+        "1": [
+          "mido__mido-474",
+          "pydantic__pydantic-2262"
+        ],
+        "2": [
+          "mido__mido-474",
+          "protolambda__remerkleable-2"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5536,
+        "dense_near_full": 1082,
+        "dense_reusable_tokens": 1166480,
+        "eligible_span": 447,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 106,
+        "two_distinct_nontarget": 10,
+        "two_local_origins": 105
+      }
+    }
+  },
+  "families": {
+    "17d88c31bd11bcceefe4e2463d1d7393af0f1623bd851943b2d549c52fa22bb0": {
+      "prior_count": 2,
+      "repo": "mido__mido",
+      "task": "mido__mido-474",
+      "unit": "4624125e020aa5766a9c59930376743586f440f9330cd1703426b17b2cde2f75"
+    },
+    "38a26417f9bcdf47b730ecca83f3276a0487655cc55a2006ab9affe25ffbc159": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2262",
+      "unit": "20bb58d14455b168c765160b97687bd871454bf3129106fadba5110e7ef332ca"
+    },
+    "4a729afb81ea17eb3a85cb4cf38e1b73b2d9fd49dd947bd81e8844020805755e": {
+      "prior_count": 1,
+      "repo": "mido__mido",
+      "task": "mido__mido-474",
+      "unit": "4624125e020aa5766a9c59930376743586f440f9330cd1703426b17b2cde2f75"
+    },
+    "bc8e6c2bf18d693dd06649df77c52adca8b2f3c772c44909784d887afe9a3360": {
+      "prior_count": 2,
+      "repo": "protolambda__remerkleable",
+      "task": "protolambda__remerkleable-2",
+      "unit": "b23ea85bf3e99b94512ac07411553ed92faeb077ce6886865ae700b3b073d861"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "2bdaaa7ca23e59b8460059238dded4845352bbeaa5691b418acf98d9a419530a",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 16,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

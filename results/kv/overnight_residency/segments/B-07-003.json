@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 1,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "pypa__build-339"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6594,
+        "dense_near_full": 2182,
+        "dense_reusable_tokens": 2306928,
+        "eligible_span": 856,
+        "exact_history": 7,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 581,
+        "two_distinct_nontarget": 8,
+        "two_local_origins": 8
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 21,
+        "2": 49
+      },
+      "changed_tasks": {
+        "0": [
+          "pydantic__pydantic-4067",
+          "pypa__build-339"
+        ],
+        "1": [
+          "pydantic__pydantic-4067",
+          "pypa__build-339"
+        ],
+        "2": [
+          "pydantic__pydantic-4067",
+          "pypa__build-339"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6594,
+        "dense_near_full": 2182,
+        "dense_reusable_tokens": 2306928,
+        "eligible_span": 856,
+        "exact_history": 79,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 433,
+        "two_distinct_nontarget": 154,
+        "two_local_origins": 409
+      }
+    }
+  },
+  "families": {
+    "00d1354d07683b70eeb3d72030614d7985b2e67b283b2bf90ac3d76e12a4a9b5": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-4067",
+      "unit": "a6e46af21a0954368bdf093c026cdc66fba3985e3011385726b0a31cecb83236"
+    },
+    "04a3d429af55db51c2ed701c077a45d2d8a2cfe0ee9d2287b96f50d338ade4ee": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-4067",
+      "unit": "6b16229ab9551785931a1e4f1927901917af853ddbdccbc0dc857002d712f3cd"
+    },
+    "1ed1ae0d6ee5bd64cba1b6d59d98d983fdc41207e47b3db2ef0992b44c75a65e": {
+      "prior_count": 2,
+      "repo": "pypa__build",
+      "task": "pypa__build-339",
+      "unit": "900fc515ac64077baf243dc15aa86ec16c87f61ee88f502c1639b298893e8402"
+    },
+    "f74ab158a3e12649e68332d6136946414b7690a02b310fd5c9061f8f0d8a1d0f": {
+      "prior_count": 1,
+      "repo": "pypa__build",
+      "task": "pypa__build-339",
+      "unit": "900fc515ac64077baf243dc15aa86ec16c87f61ee88f502c1639b298893e8402"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "c08561d8ce30bf022b0ac6bed480ef57fdaa64d24ac3b94488acaac095ea55c8",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 3,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

@@ -1,0 +1,106 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 2,
+        "1": 1,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "reframe-hpc__reframe-2656"
+        ],
+        "1": [
+          "reframe-hpc__reframe-2656"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5934,
+        "dense_near_full": 1560,
+        "dense_reusable_tokens": 1635728,
+        "eligible_span": 383,
+        "exact_history": 7,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 145,
+        "two_distinct_nontarget": 11,
+        "two_local_origins": 17
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 7,
+        "2": 8
+      },
+      "changed_tasks": {
+        "0": [
+          "reframe-hpc__reframe-2656",
+          "softlayer__softlayer-python-1680",
+          "streamlink__streamlink-2160"
+        ],
+        "1": [
+          "reframe-hpc__reframe-2656",
+          "softlayer__softlayer-python-1680",
+          "streamlink__streamlink-2160"
+        ],
+        "2": [
+          "reframe-hpc__reframe-2656",
+          "streamlink__streamlink-2160"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5934,
+        "dense_near_full": 1560,
+        "dense_reusable_tokens": 1635728,
+        "eligible_span": 383,
+        "exact_history": 6,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 119,
+        "two_distinct_nontarget": 27,
+        "two_local_origins": 95
+      }
+    }
+  },
+  "families": {
+    "17f3e8c1d6a0812b7edfb839d7eac35545bb19252e0dc4ace98c1fb6be9b1b35": {
+      "prior_count": 2,
+      "repo": "streamlink__streamlink",
+      "task": "streamlink__streamlink-2160",
+      "unit": "5ce0f823c76f7246c34117a70e754e90e42f9ed9d64e106a4649bd537118257d"
+    },
+    "427f8cb15ebfe9ec601d26d9b224c61f24d397abfaa9c158325b827fe5cae6be": {
+      "prior_count": 2,
+      "repo": "reframe-hpc__reframe",
+      "task": "reframe-hpc__reframe-2656",
+      "unit": "adfc20f3c8bb243af1b132a32a7f6011385c7499cea28e2659423c10938c74e7"
+    },
+    "45036f93cd399a86375353442c0b68f2a745a7d43b62609da582600d1a7260e7": {
+      "prior_count": 1,
+      "repo": "softlayer__softlayer-python",
+      "task": "softlayer__softlayer-python-1680",
+      "unit": "59a65a36622a8dd1ee9b049c3ab4be6abfb843aec2f3401fa66287e91a34da85"
+    },
+    "49b6c9ea1495731fe1a647ba1877e8e348dccc624270b410564b8843b1dca1aa": {
+      "prior_count": 1,
+      "repo": "streamlink__streamlink",
+      "task": "streamlink__streamlink-2160",
+      "unit": "5ce0f823c76f7246c34117a70e754e90e42f9ed9d64e106a4649bd537118257d"
+    },
+    "792bbc33d58cd57cd6099aa69d460c542505530630bc79b6b74a7f646b6d25e4": {
+      "prior_count": 1,
+      "repo": "reframe-hpc__reframe",
+      "task": "reframe-hpc__reframe-2656",
+      "unit": "adfc20f3c8bb243af1b132a32a7f6011385c7499cea28e2659423c10938c74e7"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "19a5ccc6469f9bed371dbb8451a2f28ab0422c2e9958bb70e292506d3afc9b49",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 15,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

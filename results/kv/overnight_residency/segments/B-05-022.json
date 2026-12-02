@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6001,
+        "dense_near_full": 1449,
+        "dense_reusable_tokens": 1588544,
+        "eligible_span": 306,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 100,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 2,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "mozilla__bleach-659",
+          "nickstenning__honcho-174"
+        ],
+        "1": [
+          "nickstenning__honcho-174",
+          "nipy__heudiconv-523"
+        ],
+        "2": [
+          "nickstenning__honcho-174"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6001,
+        "dense_near_full": 1449,
+        "dense_reusable_tokens": 1588544,
+        "eligible_span": 306,
+        "exact_history": 62,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 85,
+        "two_distinct_nontarget": 70,
+        "two_local_origins": 71
+      }
+    }
+  },
+  "families": {
+    "319c87d56fff8b4e506d2c5dc01c926e4531ba864cbb604f3e4eae0229fbdc1b": {
+      "prior_count": 2,
+      "repo": "nickstenning__honcho",
+      "task": "nickstenning__honcho-174",
+      "unit": "dad80eb42d619d1b8f1662c156a2a8320ba71ec6887e2d90eb6dc13776aa85c7"
+    },
+    "41485442f7fb71562954954a30f00d2421d14956939eb6068f07fbd387c24953": {
+      "prior_count": 1,
+      "repo": "nickstenning__honcho",
+      "task": "nickstenning__honcho-174",
+      "unit": "dad80eb42d619d1b8f1662c156a2a8320ba71ec6887e2d90eb6dc13776aa85c7"
+    },
+    "427103625b78ce87ae85c1ab94e0bc34b98e158f90bc53714259e56024b93ab4": {
+      "prior_count": 1,
+      "repo": "nipy__heudiconv",
+      "task": "nipy__heudiconv-523",
+      "unit": "0b7c98409a8641574c64883bc1ac7eefda79b2f87cf50674af931d04a828f1cc"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "13ee0b8116699001cca5fd6a2a71d4abdf502ee5bf9dbb73f4777c01efdc8c51",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 22,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

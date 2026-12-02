@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5967,
+        "dense_near_full": 1416,
+        "dense_reusable_tokens": 1459280,
+        "eligible_span": 336,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 93,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 4,
+        "2": 2
+      },
+      "changed_tasks": {
+        "0": [
+          "PyCQA__flake8-1726",
+          "RDFLib__rdflib-2112",
+          "XKNX__xknx-1190"
+        ],
+        "1": [
+          "PyCQA__flake8-1726",
+          "RDFLib__rdflib-2112",
+          "XKNX__xknx-1190"
+        ],
+        "2": [
+          "RDFLib__rdflib-2112"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5967,
+        "dense_near_full": 1416,
+        "dense_reusable_tokens": 1459280,
+        "eligible_span": 336,
+        "exact_history": 32,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 77,
+        "two_distinct_nontarget": 44,
+        "two_local_origins": 48
+      }
+    }
+  },
+  "families": {
+    "4a789c3b082b811f9eedd92ca188d82fe70023e2624c8c710453882293b9fdf9": {
+      "prior_count": 1,
+      "repo": "RDFLib__rdflib",
+      "task": "RDFLib__rdflib-2112",
+      "unit": "ac8a205881d565221ba49da1df23d1fdbf34ca498537480e4b7a3666cd8b3d08"
+    },
+    "5d318940fcd64913bfcb48546da838c5fd07175ae28aabd8e30f768119e8eb50": {
+      "prior_count": 1,
+      "repo": "XKNX__xknx",
+      "task": "XKNX__xknx-1190",
+      "unit": "268aa1377b24f2de8f21ba9bf41e57cbc8cbab77ee005010e29ef2a83cafe3fb"
+    },
+    "7416aba9a3d2e08f22b6139419c3ac0cf9eeede95aeb5b987d03e3540c7b9783": {
+      "prior_count": 2,
+      "repo": "RDFLib__rdflib",
+      "task": "RDFLib__rdflib-2112",
+      "unit": "ac8a205881d565221ba49da1df23d1fdbf34ca498537480e4b7a3666cd8b3d08"
+    },
+    "ea23f48bad040ee974895606798f033727b8e8803eeb640c83adf745763b0e25": {
+      "prior_count": 1,
+      "repo": "PyCQA__flake8",
+      "task": "PyCQA__flake8-1726",
+      "unit": "fcc677af7aeff10f3cf0b2ffcdf939316adcc110d731f9549bcb43f700fbd167"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "7a339acb9e72ceaeebf76bbdb478558b58073f2c1b0ccef087ca773487b6fca6",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 23,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

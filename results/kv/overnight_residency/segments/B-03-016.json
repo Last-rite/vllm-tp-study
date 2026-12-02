@@ -1,0 +1,97 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5835,
+        "dense_near_full": 1321,
+        "dense_reusable_tokens": 1448064,
+        "eligible_span": 275,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 126,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 9,
+        "1": 16,
+        "2": 19
+      },
+      "changed_tasks": {
+        "0": [
+          "ResearchObject__ro-crate-py-155",
+          "andialbrecht__sqlparse-231",
+          "andialbrecht__sqlparse-633",
+          "awdeorio__mailmerge-60",
+          "cherrypy__cherrypy-1578"
+        ],
+        "1": [
+          "ResearchObject__ro-crate-py-155",
+          "andialbrecht__sqlparse-231",
+          "cherrypy__cherrypy-1578"
+        ],
+        "2": [
+          "cherrypy__cherrypy-1578"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5835,
+        "dense_near_full": 1321,
+        "dense_reusable_tokens": 1448064,
+        "eligible_span": 275,
+        "exact_history": 26,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 100,
+        "two_distinct_nontarget": 72,
+        "two_local_origins": 93
+      }
+    }
+  },
+  "families": {
+    "0f0a26ee1f8241b170861af8d7a01b52431f8dc0c1e6c7a78bf826705e4ef4a0": {
+      "prior_count": 2,
+      "repo": "cherrypy__cherrypy",
+      "task": "cherrypy__cherrypy-1578",
+      "unit": "4691714dd7ce89aa4e982543933307b667ce6578d37e0c926ebbe4c120a79bbc"
+    },
+    "13536236b54d12ed176295dad60218e59124552652e92d6c1d40f8619b5589c1": {
+      "prior_count": 1,
+      "repo": "ResearchObject__ro-crate-py",
+      "task": "ResearchObject__ro-crate-py-155",
+      "unit": "130277052a7d3f168467007adf291e48ffe3bf07aa8f0f0ecf6896889d3f65ab"
+    },
+    "1d4bbe49398ed6dae17099b625993efdab1c2ee021c92fda24522a0fea17adbc": {
+      "prior_count": 1,
+      "repo": "cherrypy__cherrypy",
+      "task": "cherrypy__cherrypy-1578",
+      "unit": "907ab0fad7d05afba4c9acf1d3736f9d2354add021935b90c6e9c0ebd2679482"
+    },
+    "4c5ad07c5b65fd1d5e375bef6dfd45b152c3d1002cf68de94c7e7dffbabc5fe1": {
+      "prior_count": 1,
+      "repo": "andialbrecht__sqlparse",
+      "task": "andialbrecht__sqlparse-231",
+      "unit": "189b459395133002fa9233e949a44e0f7782b2c0724f046b58a8456dbd0b1c4d"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "317b3fa72cfcc7ae25d4337d0bd66640d63b54c8e5c6dab193380ee66a8f83e3",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 16,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

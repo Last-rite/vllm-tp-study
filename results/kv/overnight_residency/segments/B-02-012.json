@@ -1,0 +1,80 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5657,
+        "dense_near_full": 991,
+        "dense_reusable_tokens": 1064544,
+        "eligible_span": 359,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 67,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 5,
+        "2": 4
+      },
+      "changed_tasks": {
+        "0": [
+          "Backblaze__B2_Command_Line_Tool-307",
+          "sphinx-gallery__sphinx-gallery-750"
+        ],
+        "1": [
+          "Backblaze__B2_Command_Line_Tool-307"
+        ],
+        "2": [
+          "Backblaze__B2_Command_Line_Tool-307"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5657,
+        "dense_near_full": 991,
+        "dense_reusable_tokens": 1064544,
+        "eligible_span": 359,
+        "exact_history": 2,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 48,
+        "two_distinct_nontarget": 14,
+        "two_local_origins": 57
+      }
+    }
+  },
+  "families": {
+    "1a16fcc0b5a126dabfa5c9db2e00b86a8e3bfcb7c759b424162108476f56716e": {
+      "prior_count": 1,
+      "repo": "Backblaze__B2_Command_Line_Tool",
+      "task": "Backblaze__B2_Command_Line_Tool-307",
+      "unit": "cad5e29cbe021d83fb2ce96f30b3e10a7956a02b85c4d87622adc58ef4fb52d8"
+    },
+    "4cf9bd86d3c1af3db9663cf740ff666a765a099ac0edadfa53779089c80b2f66": {
+      "prior_count": 2,
+      "repo": "Backblaze__B2_Command_Line_Tool",
+      "task": "Backblaze__B2_Command_Line_Tool-307",
+      "unit": "07fab4f90b3cc8fc3e85e207f363ccf7a5283abc38e5fc6a159b22ec4a05d820"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "fb9ca7389d97f52b89f7dcd2fde187be20c2025156ddebb370f0fb385a590f20",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 12,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5785,
+        "dense_near_full": 1446,
+        "dense_reusable_tokens": 1533008,
+        "eligible_span": 450,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 104,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 8,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "fairlearn__fairlearn-644",
+          "iterative__dvc-3088",
+          "iterative__dvc-8542"
+        ],
+        "1": [
+          "cltk__cltk-661",
+          "coady__multimethod-23",
+          "fairlearn__fairlearn-644",
+          "iterative__dvc-3088"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5785,
+        "dense_near_full": 1446,
+        "dense_reusable_tokens": 1533008,
+        "eligible_span": 450,
+        "exact_history": 1,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 71,
+        "two_distinct_nontarget": 18,
+        "two_local_origins": 65
+      }
+    }
+  },
+  "families": {
+    "24c4ca953bf471023d70e2a221fe35bcc4deb31f3bd70a970aec1fe44a61f987": {
+      "prior_count": 1,
+      "repo": "cltk__cltk",
+      "task": "cltk__cltk-661",
+      "unit": "27ec63361e2cf03d4aa7775748975c71c5e32602217062fe2fbca707f65eaa21"
+    },
+    "310524a46fdee5d862586ab609a2bc42c40fa06d7a1ea11a293fdb16058f5cac": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3088",
+      "unit": "b7288c46c0c6ca9beac86e7db9df745eeaf3c96960204df5aded6fb088aba9e0"
+    },
+    "3568027db10033f3bf3073226dad8e667fc5dff9e5596572884884294364ce5b": {
+      "prior_count": 1,
+      "repo": "fairlearn__fairlearn",
+      "task": "fairlearn__fairlearn-644",
+      "unit": "32853b34326ff132a2419d81788e8cc961e0cf3f76fd7cc1d3a2c48bbe93d98b"
+    },
+    "ea151dc9636b3583035c4f5b789c0ca1df9fea6e838cec0f64c9db654e19d431": {
+      "prior_count": 1,
+      "repo": "coady__multimethod",
+      "task": "coady__multimethod-23",
+      "unit": "dd9d3a5bb4c31bff3b0177f6e856bec3b7777cf217a5ed008ac45854e4543b69"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "3b87893dde4730fdca3f9022f30a6759d6644fe418a153981864adbdf610ddd1",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 17,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

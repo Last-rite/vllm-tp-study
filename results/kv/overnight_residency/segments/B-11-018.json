@@ -1,0 +1,97 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": [
+          "tlsfuzzer__python-ecdsa-281"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7496,
+        "dense_near_full": 2819,
+        "dense_reusable_tokens": 2978176,
+        "eligible_span": 748,
+        "exact_history": 4,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 414,
+        "two_distinct_nontarget": 5,
+        "two_local_origins": 5
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 7,
+        "1": 5,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "sibson__redbeat-245",
+          "spdx__tools-python-588",
+          "tlsfuzzer__python-ecdsa-281"
+        ],
+        "1": [
+          "sibson__redbeat-245",
+          "tlsfuzzer__python-ecdsa-281"
+        ],
+        "2": [
+          "sibson__redbeat-245",
+          "tlsfuzzer__python-ecdsa-281"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7496,
+        "dense_near_full": 2819,
+        "dense_reusable_tokens": 2978176,
+        "eligible_span": 748,
+        "exact_history": 137,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 345,
+        "two_distinct_nontarget": 168,
+        "two_local_origins": 324
+      }
+    }
+  },
+  "families": {
+    "0dc9603dc67e4e2062a8e37e0c2902cb03fe89371c2e28edff6d9afb8407ec19": {
+      "prior_count": 2,
+      "repo": "sibson__redbeat",
+      "task": "sibson__redbeat-245",
+      "unit": "969cc9e97dbee647a5426ccd3de94b0abfb7df9fc4880debfdde81bdd1136221"
+    },
+    "17def4d6fe3c9813620f2ba511af9779a7a78f3be9148763e39ca52cfc12795d": {
+      "prior_count": 1,
+      "repo": "sibson__redbeat",
+      "task": "sibson__redbeat-245",
+      "unit": "968415f52177a3eb7c9f107341b11ea1e017c2d3f33f77d9e8256dd17c9f2710"
+    },
+    "338b1a2723f2f686d7e4aa0d9fd9b90f4d762e1919c48a9cd5eb489867a9a677": {
+      "prior_count": 1,
+      "repo": "tlsfuzzer__python-ecdsa",
+      "task": "tlsfuzzer__python-ecdsa-281",
+      "unit": "e8f571858506bf9cf5c6557e818158e92d8aed28b0ffa823eaf77eee753c36a8"
+    },
+    "89fe23c9eb9c0ba2761cb97f146d41752d8807a058e7cae7570820082d1a62b5": {
+      "prior_count": 2,
+      "repo": "tlsfuzzer__python-ecdsa",
+      "task": "tlsfuzzer__python-ecdsa-281",
+      "unit": "255c149bd5989f2ebf201e1e41724037337618f429a207cce13f880db76f604e"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "e470cdcad880ece56360503b9e41d11c2a0d3481818512b8c44459b1c46e8984",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 18,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

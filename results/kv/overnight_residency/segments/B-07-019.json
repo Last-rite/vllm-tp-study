@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6781,
+        "dense_near_full": 1513,
+        "dense_reusable_tokens": 1647664,
+        "eligible_span": 506,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 172,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 3,
+        "2": 2
+      },
+      "changed_tasks": {
+        "0": [
+          "googleapis__python-spanner-316",
+          "iterative__dvc-3200"
+        ],
+        "1": [
+          "fronzbot__blinkpy-331",
+          "gammapy__gammapy-5149",
+          "googleapis__python-spanner-316"
+        ],
+        "2": [
+          "googleapis__python-spanner-316"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6781,
+        "dense_near_full": 1513,
+        "dense_reusable_tokens": 1647664,
+        "eligible_span": 506,
+        "exact_history": 14,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 133,
+        "two_distinct_nontarget": 21,
+        "two_local_origins": 91
+      }
+    }
+  },
+  "families": {
+    "2f9aa83ce025275d85c619447c061777f506ab7718c96d27059c55ab9211180f": {
+      "prior_count": 2,
+      "repo": "googleapis__python-spanner",
+      "task": "googleapis__python-spanner-316",
+      "unit": "70ef3373658d96fdd24673675b929e96f7dd489301407671f9a82ff843d09e2b"
+    },
+    "37a240858bc097bdb3365792b47970cad2db398212b9800f2feb1557d74466db": {
+      "prior_count": 1,
+      "repo": "gammapy__gammapy",
+      "task": "gammapy__gammapy-5149",
+      "unit": "78249a06f5a52f600eb4fe601d9aa6b2a4c742558965f2faa94be3d54ecfb625"
+    },
+    "58f330a748dffe799f21ab4eb4d958d039581668838b89e7b0c841161dcf8b06": {
+      "prior_count": 1,
+      "repo": "googleapis__python-spanner",
+      "task": "googleapis__python-spanner-316",
+      "unit": "70ef3373658d96fdd24673675b929e96f7dd489301407671f9a82ff843d09e2b"
+    },
+    "fc1d05cd9b7f67dc5f9d08c379fc53ab83b879cb39ef3bf365786717c09faf52": {
+      "prior_count": 1,
+      "repo": "fronzbot__blinkpy",
+      "task": "fronzbot__blinkpy-331",
+      "unit": "b0b756b4fb72328cadd8aca2bb30f839a912de657303ddb27735f1fddce76e8f"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "82b5afbb7659e342f41b75672c0971c9fcbe28753677e9c84fec63db9b3d4049",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 19,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

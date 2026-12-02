@@ -1,0 +1,116 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7078,
+        "dense_near_full": 1795,
+        "dense_reusable_tokens": 2011648,
+        "eligible_span": 520,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 176,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 9,
+        "2": 16
+      },
+      "changed_tasks": {
+        "0": [
+          "lidatong__dataclasses-json-435",
+          "macbre__sql-metadata-127",
+          "matchms__matchms-223"
+        ],
+        "1": [
+          "iterative__dvc-9689",
+          "lidatong__dataclasses-json-435",
+          "macbre__sql-metadata-127",
+          "matchms__matchms-223"
+        ],
+        "2": [
+          "iterative__dvc-9689",
+          "lidatong__dataclasses-json-435",
+          "matchms__matchms-223"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7078,
+        "dense_near_full": 1795,
+        "dense_reusable_tokens": 2011648,
+        "eligible_span": 520,
+        "exact_history": 19,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 146,
+        "two_distinct_nontarget": 47,
+        "two_local_origins": 81
+      }
+    }
+  },
+  "families": {
+    "08a8e2806622973aeebd95a22a0251df8d3702eb2c7301ae24ffc83590161a90": {
+      "prior_count": 1,
+      "repo": "macbre__sql-metadata",
+      "task": "macbre__sql-metadata-127",
+      "unit": "3ad7746ba86460ff36ccb17b0ad961283cc173196fce0f6e4ad24df862d43987"
+    },
+    "13e4ec1eb38ddcc9529afc67a040d385d556e3481d9ca9c8baab4cd6ec339593": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-9689",
+      "unit": "10597ee44c52a83eeacf1abeb5ada86302ded56b6fcbeef3faf7ea2714802f3a"
+    },
+    "1c20529bab3d3fec5a189861cb2db064661e86c29479de7eba0b73aa1ef2d47f": {
+      "prior_count": 1,
+      "repo": "matchms__matchms",
+      "task": "matchms__matchms-223",
+      "unit": "9178f6ccfe280ac1807b8be0274bb9eb7e744479f7da36ab346bfa3f81444bc0"
+    },
+    "21e5b2cdf43606077453ce3b107fa3469e59ccec6d9abbc6ee83bfd0ff72da78": {
+      "prior_count": 2,
+      "repo": "matchms__matchms",
+      "task": "matchms__matchms-223",
+      "unit": "9178f6ccfe280ac1807b8be0274bb9eb7e744479f7da36ab346bfa3f81444bc0"
+    },
+    "2bdf8c791688856237703b249c6d8b6721a30a10d6b08b999435fb5c88a6138b": {
+      "prior_count": 2,
+      "repo": "lidatong__dataclasses-json",
+      "task": "lidatong__dataclasses-json-435",
+      "unit": "df0ad99949b3889d85439f68884c10f52563c3dfa1abd9e8ba85a92212899666"
+    },
+    "347bf3f53c8bccd608796af06764e376a3dd811812140b7fcdf378c57a02a51e": {
+      "prior_count": 1,
+      "repo": "lidatong__dataclasses-json",
+      "task": "lidatong__dataclasses-json-435",
+      "unit": "df0ad99949b3889d85439f68884c10f52563c3dfa1abd9e8ba85a92212899666"
+    },
+    "3fd917b359bc11a91d7d42aef5de8769b836eddae712e3c70c50d9ab320552e3": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-9689",
+      "unit": "f91413f9dc044da32f22e3ea13c21e677bd3a2c2e27f99ab0ddda494af657e34"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "6196812eecec594cf34889fbd9590c1e07715c4b59d66ba79311e398bc14da46",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 9,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

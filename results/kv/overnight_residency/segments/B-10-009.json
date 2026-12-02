@@ -1,0 +1,79 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4570,
+        "dense_near_full": 1097,
+        "dense_reusable_tokens": 1154416,
+        "eligible_span": 196,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 43,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 4,
+        "2": 17
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-6284"
+        ],
+        "1": [
+          "construct__construct-399"
+        ],
+        "2": [
+          "construct__construct-399"
+        ]
+      },
+      "funnel": {
+        "arrivals": 4570,
+        "dense_near_full": 1097,
+        "dense_reusable_tokens": 1154416,
+        "eligible_span": 196,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 35,
+        "two_distinct_nontarget": 22,
+        "two_local_origins": 23
+      }
+    }
+  },
+  "families": {
+    "09435764a90a589c56ba066fb26f8537eae952912dfcebcb5d7ccdd7f9743f4f": {
+      "prior_count": 1,
+      "repo": "construct__construct",
+      "task": "construct__construct-399",
+      "unit": "ff9b0e7ebc3162304c491f7a93f621dcda3de7b7e4744ecae478a2cfc67246f0"
+    },
+    "0c1c6128ed2296b21f0e35bf5c53c75b498f71abd111e0875fbb0c0f07442676": {
+      "prior_count": 2,
+      "repo": "construct__construct",
+      "task": "construct__construct-399",
+      "unit": "fc3514d80de01629c35bc222289a551883b2412acd6aa7d25b019d1905937e37"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "67187fbca8482ef5dfc60c0844342aa2d29de4287ad5e4bb454697dcf9911afb",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 9,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

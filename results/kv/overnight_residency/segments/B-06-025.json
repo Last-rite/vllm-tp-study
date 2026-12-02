@@ -1,0 +1,101 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5564,
+        "dense_near_full": 1436,
+        "dense_reusable_tokens": 1581008,
+        "eligible_span": 337,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 216,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 7,
+        "2": 19
+      },
+      "changed_tasks": {
+        "0": [
+          "witchard__grole-21",
+          "zalando-stups__senza-522"
+        ],
+        "1": [
+          "tobymao__sqlglot-2619",
+          "witchard__grole-21",
+          "zalando-stups__senza-522"
+        ],
+        "2": [
+          "tobymao__sqlglot-2619",
+          "witchard__grole-21"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5564,
+        "dense_near_full": 1436,
+        "dense_reusable_tokens": 1581008,
+        "eligible_span": 337,
+        "exact_history": 72,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 167,
+        "two_distinct_nontarget": 100,
+        "two_local_origins": 144
+      }
+    }
+  },
+  "families": {
+    "0209ab606450512ef89179439970e1e5e75499113d944bcf4f5026b3346c19b8": {
+      "prior_count": 2,
+      "repo": "witchard__grole",
+      "task": "witchard__grole-21",
+      "unit": "dd9d1681a1e78818003ae3efb34999f4e41b84a7bcae0e70887058b59e465925"
+    },
+    "0a352c225c40341adc53c156cb8db1291389624eb5c8b4f88b85b0c20f264dea": {
+      "prior_count": 1,
+      "repo": "zalando-stups__senza",
+      "task": "zalando-stups__senza-522",
+      "unit": "4616d9810b43f3ee645c118826e76f6fe42ea93037a33ea2a4969f7b8dd28f88"
+    },
+    "1e6aba34adf03e9a5eb3823d83aa46bf93f249b5c96167ee356caab584f1437b": {
+      "prior_count": 2,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-2619",
+      "unit": "43c74481a786288275277caf477869831296f5df333007dbb4e4b25b465208de"
+    },
+    "6cdff48371bb3d77f018debd8eb6fa2d30ed9c0772c392a27668b7154c82855c": {
+      "prior_count": 1,
+      "repo": "witchard__grole",
+      "task": "witchard__grole-21",
+      "unit": "dd9d1681a1e78818003ae3efb34999f4e41b84a7bcae0e70887058b59e465925"
+    },
+    "6e5ee14104f2515f01304c308bad8ae99fd258a4855f13d5920ca4f5e1092abb": {
+      "prior_count": 1,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-2619",
+      "unit": "43c74481a786288275277caf477869831296f5df333007dbb4e4b25b465208de"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "e33008a889305b494e143011d15b290682bab08b368d6fdd584f8cd3439599d4",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 25,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

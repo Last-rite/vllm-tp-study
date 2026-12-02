@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5630,
+        "dense_near_full": 1471,
+        "dense_reusable_tokens": 1591744,
+        "eligible_span": 266,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 144,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 8,
+        "2": 41
+      },
+      "changed_tasks": {
+        "0": [
+          "pypa__setuptools_scm-186",
+          "tobymao__sqlglot-2873"
+        ],
+        "1": [
+          "pypa__setuptools_scm-186",
+          "tobymao__sqlglot-2873"
+        ],
+        "2": [
+          "pypa__setuptools_scm-186",
+          "tobymao__sqlglot-2873"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5630,
+        "dense_near_full": 1471,
+        "dense_reusable_tokens": 1591744,
+        "eligible_span": 266,
+        "exact_history": 27,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 136,
+        "two_distinct_nontarget": 81,
+        "two_local_origins": 86
+      }
+    }
+  },
+  "families": {
+    "03778cad4f230599ffe64310ab77340f93a21dec2fe4f140fff8f4664a369801": {
+      "prior_count": 2,
+      "repo": "pypa__setuptools_scm",
+      "task": "pypa__setuptools_scm-186",
+      "unit": "e0cd49fbf79fef79538e29eb7a5f8f0a62c01de4f4c0b304f22ff92b3015ad7d"
+    },
+    "061364f97b0acaf61a87624ba54acccb78aabe073e9506b53ac9499664107f0a": {
+      "prior_count": 1,
+      "repo": "pypa__setuptools_scm",
+      "task": "pypa__setuptools_scm-186",
+      "unit": "e0cd49fbf79fef79538e29eb7a5f8f0a62c01de4f4c0b304f22ff92b3015ad7d"
+    },
+    "08f460eda51bb657bbf4f26d728bf5c7f8cbdc44c7ef544741bf401702f8420d": {
+      "prior_count": 2,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-2873",
+      "unit": "0ddf10ad28e9faf896415304a347ee12a67896be060d177cf534dd49efe0cafc"
+    },
+    "4e11af5b54a30a2e9d89b27c10eb6b2e8645fca06a17aaadb6e8510dfbc52a2c": {
+      "prior_count": 1,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-2873",
+      "unit": "0ddf10ad28e9faf896415304a347ee12a67896be060d177cf534dd49efe0cafc"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "e03984a42980ff35a8c05de3fbb0f8ea51cd3465479b55229f49b44f3d44c3e2",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 17,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

@@ -1,0 +1,117 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4899,
+        "dense_near_full": 1181,
+        "dense_reusable_tokens": 1270368,
+        "eligible_span": 405,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 192,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 3
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 19,
+        "2": 44
+      },
+      "changed_tasks": {
+        "0": [
+          "google__mobly-194",
+          "iterative__dvc-2133",
+          "iterative__dvc-4005",
+          "iterative__dvc-9783"
+        ],
+        "1": [
+          "google__mobly-194",
+          "hgrecco__pint-pandas-204",
+          "iterative__dvc-2133",
+          "iterative__dvc-4005"
+        ],
+        "2": [
+          "google__mobly-194",
+          "hgrecco__pint-pandas-204",
+          "iterative__dvc-2133"
+        ]
+      },
+      "funnel": {
+        "arrivals": 4899,
+        "dense_near_full": 1181,
+        "dense_reusable_tokens": 1270368,
+        "eligible_span": 405,
+        "exact_history": 15,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 141,
+        "two_distinct_nontarget": 87,
+        "two_local_origins": 137
+      }
+    }
+  },
+  "families": {
+    "001024c419d2a50e263c4c77f90767ac22c20d1cd5861d21cb4b46d0cce895a6": {
+      "prior_count": 2,
+      "repo": "google__mobly",
+      "task": "google__mobly-194",
+      "unit": "6f7ed17386d31b4df289704607a69aede57126b898af2ae56f3513805dd50ca8"
+    },
+    "01b0356dd63bb5c4041667794b7776cc5da4b9f158e81e7681b78a9291f94a1d": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2133",
+      "unit": "31cc0b528e2ef8ef2a343e25d19f6e4da0aa6a30fda3b720d773d16c0bced3f9"
+    },
+    "03ae6c313148af287f5d7d799bc33636b38e14f2a8c3c2c835f8ef76565ab1ec": {
+      "prior_count": 1,
+      "repo": "google__mobly",
+      "task": "google__mobly-194",
+      "unit": "6f7ed17386d31b4df289704607a69aede57126b898af2ae56f3513805dd50ca8"
+    },
+    "09513bae83e6196dac337facb34d1c7df53b36998389a2f60d0257f46e2981c3": {
+      "prior_count": 2,
+      "repo": "hgrecco__pint-pandas",
+      "task": "hgrecco__pint-pandas-204",
+      "unit": "acb0530f43bbd28d53b50c2c546fa63ea2238ab90606d428a7a1b04766f69a9c"
+    },
+    "16f354cc48d20f88dc819d473ee66399a0ce0c06c72fff356e2e73c556eae9fc": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2133",
+      "unit": "31cc0b528e2ef8ef2a343e25d19f6e4da0aa6a30fda3b720d773d16c0bced3f9"
+    },
+    "5113fabe4743de7bbee4b6a9c6c68ec851528ef3e0e61d00ff7d9c8cecf09703": {
+      "prior_count": 1,
+      "repo": "hgrecco__pint-pandas",
+      "task": "hgrecco__pint-pandas-204",
+      "unit": "29ae43ab8eaeaeb87d7290daed9172ae20d37ec3189ee613ca1441bf00afd5cb"
+    },
+    "f4c2eee19a7c9f6e18149dba401da50de7a9968192755515eb345b3915ac24ee": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4005",
+      "unit": "9ab613336f0aa1f7c2b9a940f9a5d2f44c15403a1d1ca756d8623d061caa9a45"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "986c7a79931e0455bb058f91d82dfd6c61c8292d5276df86c9f146e1707b1a1e",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 8,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

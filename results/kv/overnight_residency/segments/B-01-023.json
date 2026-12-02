@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5280,
+        "dense_near_full": 957,
+        "dense_reusable_tokens": 1070832,
+        "eligible_span": 268,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 66,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 5,
+        "2": 5
+      },
+      "changed_tasks": {
+        "0": [
+          "cekit__cekit-417",
+          "cekit__cekit-523",
+          "dapr__python-sdk-293",
+          "django__asgiref-211"
+        ],
+        "1": [
+          "cekit__cekit-523",
+          "dapr__python-sdk-293"
+        ],
+        "2": [
+          "cekit__cekit-523",
+          "dapr__python-sdk-293"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5280,
+        "dense_near_full": 957,
+        "dense_reusable_tokens": 1070832,
+        "eligible_span": 268,
+        "exact_history": 1,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 45,
+        "two_distinct_nontarget": 16,
+        "two_local_origins": 21
+      }
+    }
+  },
+  "families": {
+    "14ce3c324bc705fc94fbf4e07452909cf892c7dfb0f160dd2a3f7b15140d5802": {
+      "prior_count": 2,
+      "repo": "cekit__cekit",
+      "task": "cekit__cekit-523",
+      "unit": "17165a6fb1b05a68c072797673a1f8fb908c1bd0fcfd60a89d7feb63fe7093c4"
+    },
+    "3107b0d2ca56860cace1582a2fe3c0bb7df5a22b138a20848fbbb1d26b52ec6f": {
+      "prior_count": 1,
+      "repo": "dapr__python-sdk",
+      "task": "dapr__python-sdk-293",
+      "unit": "5034143af54321c9b5a6573582099138bee03d0a4274d81997eab240b4388225"
+    },
+    "4959dc4c0ef1066fd034c436a02b5af9146e7ba9baa815b619bdf1357e6027d0": {
+      "prior_count": 2,
+      "repo": "dapr__python-sdk",
+      "task": "dapr__python-sdk-293",
+      "unit": "5034143af54321c9b5a6573582099138bee03d0a4274d81997eab240b4388225"
+    },
+    "596b1bb345122a66ad5c3818432a05e7e796b7b507c4b1c8a990b494fc78ce37": {
+      "prior_count": 1,
+      "repo": "cekit__cekit",
+      "task": "cekit__cekit-523",
+      "unit": "17165a6fb1b05a68c072797673a1f8fb908c1bd0fcfd60a89d7feb63fe7093c4"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "f39f5cbea1b340921d9cbfc9325640ecd9d6522e6c7972fbf19867bf0428ed23",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 23,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

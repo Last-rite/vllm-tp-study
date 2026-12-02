@@ -1,0 +1,105 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 1,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "iterative__dvc-2815"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8009,
+        "dense_near_full": 1402,
+        "dense_reusable_tokens": 1550400,
+        "eligible_span": 298,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 108,
+        "two_distinct_nontarget": 1,
+        "two_local_origins": 1
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 5,
+        "2": 23
+      },
+      "changed_tasks": {
+        "0": [
+          "devopshq__artifactory-439",
+          "geomet__geomet-101",
+          "google__mobly-328",
+          "iterative__dvc-5362"
+        ],
+        "1": [
+          "geomet__geomet-101",
+          "iterative__dvc-2815",
+          "iterative__dvc-5362"
+        ],
+        "2": [
+          "geomet__geomet-101",
+          "iterative__dvc-5362"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8009,
+        "dense_near_full": 1402,
+        "dense_reusable_tokens": 1550400,
+        "eligible_span": 298,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 92,
+        "two_distinct_nontarget": 32,
+        "two_local_origins": 35
+      }
+    }
+  },
+  "families": {
+    "0411f1ce8fded9f0c0748e5a14ae05744716ff907477b887ba96729f9b0087ef": {
+      "prior_count": 1,
+      "repo": "geomet__geomet",
+      "task": "geomet__geomet-101",
+      "unit": "de44648aaef15237bb4f083b88e50c66b3b5fdfc0c1400179506a0dd86905d61"
+    },
+    "0503409e94e2a7549c678388164b4207ab50f207a4f637bd0143c92ca6e2b508": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5362",
+      "unit": "e54fb3b52f2111499eb947f123561048a97414c2f519397af862723d44ef7fec"
+    },
+    "2616f8b37735f04572ef78e294058f109a80d9898cec38903e46ab01de3e0b19": {
+      "prior_count": 2,
+      "repo": "geomet__geomet",
+      "task": "geomet__geomet-101",
+      "unit": "f5340bc7a8b349dfa4d919547348e4180af2160777dd4c450a18045bf5bcd65e"
+    },
+    "3131f1fade6b9beea32449bfe5253f0c7035b611bca992cf7bed96e5f08851a7": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2815",
+      "unit": "91f9d9c9cd0496ddc0ae1bd90f7bafd9b87142187bfa2eda35985e8e76b46d67"
+    },
+    "885e448d16ee670eb3419818a6477bf7e2032b0853ddc6effd2cf3697807fff8": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5362",
+      "unit": "e54fb3b52f2111499eb947f123561048a97414c2f519397af862723d44ef7fec"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "17f2a148a3fae238d32a359485c50ec2b9adf5b3af66bcba9ced004b6fe4bfe9",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 11,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

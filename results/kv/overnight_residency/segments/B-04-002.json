@@ -1,0 +1,111 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7733,
+        "dense_near_full": 1757,
+        "dense_reusable_tokens": 1854032,
+        "eligible_span": 581,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 280,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 9,
+        "1": 21,
+        "2": 19
+      },
+      "changed_tasks": {
+        "0": [
+          "fronzbot__blinkpy-401",
+          "getsentry__responses-235",
+          "iterative__dvc-3806",
+          "iterative__dvc-4059",
+          "ithaka__apiron-38"
+        ],
+        "1": [
+          "fronzbot__blinkpy-401",
+          "iterative__dvc-3806",
+          "iterative__dvc-4059",
+          "ithaka__apiron-38"
+        ],
+        "2": [
+          "iterative__dvc-4059",
+          "ithaka__apiron-38"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7733,
+        "dense_near_full": 1757,
+        "dense_reusable_tokens": 1854032,
+        "eligible_span": 581,
+        "exact_history": 41,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 235,
+        "two_distinct_nontarget": 90,
+        "two_local_origins": 184
+      }
+    }
+  },
+  "families": {
+    "0774025b9aacbe29b3e343400e936ae073058dec40b197444b05ca70451155dd": {
+      "prior_count": 2,
+      "repo": "ithaka__apiron",
+      "task": "ithaka__apiron-38",
+      "unit": "726f60e07e2a38f667121016adc18875578f6bee66b0a7bd2b3c1c6be71b083f"
+    },
+    "0bf766eb944eb77b2fa51cfd8d5bf812386c951c1fd38caa7b3126a6822ce9f6": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4059",
+      "unit": "d7b730694517e26dcd68be0d8e760ab94f8c1229fd0342f29abf18c451829ca6"
+    },
+    "21dc8bf343743931e57c8464d8786e24b0c3b40a26da7f32032ab8d1eb9018c4": {
+      "prior_count": 1,
+      "repo": "fronzbot__blinkpy",
+      "task": "fronzbot__blinkpy-401",
+      "unit": "e3ee88d97867119efb3b3787ee1f687c68cac819387a1f225ae7162d899f3366"
+    },
+    "401dacc6e4dcde2b02bf8819182ac9c73b74c39609ff7a585f64c1444118620e": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4059",
+      "unit": "a91ed5b2b2aa273f12a6486fda5fa5089e8212f2b6aa41e2c9d99ae490876091"
+    },
+    "478ba25cd2927e060d20bdbb334861db17372ea9e81381f68a245a6590f4ff18": {
+      "prior_count": 1,
+      "repo": "ithaka__apiron",
+      "task": "ithaka__apiron-38",
+      "unit": "726f60e07e2a38f667121016adc18875578f6bee66b0a7bd2b3c1c6be71b083f"
+    },
+    "75990523dec49b148f99850674010877d19d90c25a24198ac7af003f1ace1a08": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3806",
+      "unit": "47ff3430ed5942f3e1d6ef710de48c2d7cbb515a3a88682b039c5a0f377bd342"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "b08bc4224ebe5a5413b72f8d789bd6cf92e77bdc07f3d386e415a22f57c4178b",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 2,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

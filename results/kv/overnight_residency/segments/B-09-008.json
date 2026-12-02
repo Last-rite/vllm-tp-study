@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4205,
+        "dense_near_full": 465,
+        "dense_reusable_tokens": 560064,
+        "eligible_span": 235,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 93,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 8,
+        "2": 44
+      },
+      "changed_tasks": {
+        "0": [
+          "spatial-image__spatial-image-20",
+          "valohai__valohai-cli-285"
+        ],
+        "1": [
+          "ReactiveX__RxPY-507",
+          "spatial-image__spatial-image-20"
+        ],
+        "2": [
+          "ReactiveX__RxPY-507",
+          "spatial-image__spatial-image-20"
+        ]
+      },
+      "funnel": {
+        "arrivals": 4205,
+        "dense_near_full": 465,
+        "dense_reusable_tokens": 560064,
+        "eligible_span": 235,
+        "exact_history": 2,
+        "exact_history_dense_miss": 2,
+        "residual": 2,
+        "sparse": 79,
+        "two_distinct_nontarget": 56,
+        "two_local_origins": 61
+      }
+    }
+  },
+  "families": {
+    "14ea4d13414325ea8a77240a4274ccd1bdd79aea89e3712b251146b4a2beff57": {
+      "prior_count": 2,
+      "repo": "spatial-image__spatial-image",
+      "task": "spatial-image__spatial-image-20",
+      "unit": "c3fb2180f012a954c323973bf7397e3940667ccedb5bb708b8998da253aa721d"
+    },
+    "17257e41c5a8594b3ab5faf5a1a522a4aaac774e63be7b8cd4453716a409ce91": {
+      "prior_count": 2,
+      "repo": "ReactiveX__RxPY",
+      "task": "ReactiveX__RxPY-507",
+      "unit": "24fe71485f39ddfa4adc53f2ff50d90d305e60d9900e9356c5183a54d42c39c7"
+    },
+    "1a2bc46ca36b6dd1e70a2a556de2bb7967dfcbf624bc2828a1096f3528f49495": {
+      "prior_count": 1,
+      "repo": "ReactiveX__RxPY",
+      "task": "ReactiveX__RxPY-507",
+      "unit": "45479e3f0e6388cd5b66c06e1d8bb0f64abc6818510afa51b1d20340d1d52b75"
+    },
+    "1cc1aeab29a7aa865cf7ae2cc7816b3ff73a01d7cae9282115e60b52902f6c3d": {
+      "prior_count": 1,
+      "repo": "spatial-image__spatial-image",
+      "task": "spatial-image__spatial-image-20",
+      "unit": "c3fb2180f012a954c323973bf7397e3940667ccedb5bb708b8998da253aa721d"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "f85b25d740e0c4c2f48d8850f595e41ec10c170ea357989673be77f3db485393",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 8,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

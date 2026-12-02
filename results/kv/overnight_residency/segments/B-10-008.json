@@ -1,0 +1,107 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4217,
+        "dense_near_full": 1082,
+        "dense_reusable_tokens": 1218816,
+        "eligible_span": 344,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 94,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 7,
+        "2": 12
+      },
+      "changed_tasks": {
+        "0": [
+          "asottile__setup-cfg-fmt-16"
+        ],
+        "1": [
+          "BlueBrain__atlas-densities-25",
+          "asottile__setup-cfg-fmt-16",
+          "yukinarit__pyserde-208"
+        ],
+        "2": [
+          "BlueBrain__atlas-densities-25",
+          "asottile__setup-cfg-fmt-16",
+          "yukinarit__pyserde-208"
+        ]
+      },
+      "funnel": {
+        "arrivals": 4217,
+        "dense_near_full": 1082,
+        "dense_reusable_tokens": 1218816,
+        "eligible_span": 344,
+        "exact_history": 2,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 78,
+        "two_distinct_nontarget": 22,
+        "two_local_origins": 35
+      }
+    }
+  },
+  "families": {
+    "01019ab4fb965532f21ae6fce5554e06a06f6da3ee5a64c0fa59d5318d05f4c1": {
+      "prior_count": 1,
+      "repo": "BlueBrain__atlas-densities",
+      "task": "BlueBrain__atlas-densities-25",
+      "unit": "53b536c1893fdd7146ec470c50b7e63c46f37cb83f8498c09df2535f95e2a8b1"
+    },
+    "067fba6e5ac8e5ae0b59e94420f80c63de63bd06c7ff590e06eb798e88eed13f": {
+      "prior_count": 2,
+      "repo": "BlueBrain__atlas-densities",
+      "task": "BlueBrain__atlas-densities-25",
+      "unit": "53b536c1893fdd7146ec470c50b7e63c46f37cb83f8498c09df2535f95e2a8b1"
+    },
+    "0afb2fb82bfb5be918dbad8aa6a25b6f9c5bd4bd1934344e0047973399f64942": {
+      "prior_count": 1,
+      "repo": "asottile__setup-cfg-fmt",
+      "task": "asottile__setup-cfg-fmt-16",
+      "unit": "361591d80dd5b404e66564ada35e10b8ffaeb48dacec05aa2e71df930ae8139b"
+    },
+    "118d401057bc9f98153de21c60289fd64fc3757e1ceed62b855999d3d2ca333a": {
+      "prior_count": 2,
+      "repo": "asottile__setup-cfg-fmt",
+      "task": "asottile__setup-cfg-fmt-16",
+      "unit": "361591d80dd5b404e66564ada35e10b8ffaeb48dacec05aa2e71df930ae8139b"
+    },
+    "1c5cbfc6b7eb1a05a6b07ee9134e9c48cc1ad1ea19adfad275f0b45a626a7294": {
+      "prior_count": 1,
+      "repo": "yukinarit__pyserde",
+      "task": "yukinarit__pyserde-208",
+      "unit": "550d2140a0806b33ef0fe0e0d7b863ecc03e7ef57dd7f005872b9db1beac9916"
+    },
+    "c21fa8bbbbc2143ec155701f8ea3cb86ed178fd5f886ddff220a7e556ec33ee8": {
+      "prior_count": 2,
+      "repo": "yukinarit__pyserde",
+      "task": "yukinarit__pyserde-208",
+      "unit": "550d2140a0806b33ef0fe0e0d7b863ecc03e7ef57dd7f005872b9db1beac9916"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "69f57d9522b2a0237ee4afca83b0f9df915f4b21f2209efec30bd426469d7e42",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 8,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

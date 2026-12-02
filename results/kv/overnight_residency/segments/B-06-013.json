@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7707,
+        "dense_near_full": 2415,
+        "dense_reusable_tokens": 2526976,
+        "eligible_span": 461,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 264,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 4,
+        "2": 5
+      },
+      "changed_tasks": {
+        "0": [
+          "tenable__pyTenable-664",
+          "wright-group__WrightTools-1075"
+        ],
+        "1": [
+          "tenable__pyTenable-664",
+          "zalando-stups__pierone-cli-33"
+        ],
+        "2": [
+          "zalando-stups__pierone-cli-33"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7707,
+        "dense_near_full": 2415,
+        "dense_reusable_tokens": 2526976,
+        "eligible_span": 461,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 159,
+        "two_distinct_nontarget": 11,
+        "two_local_origins": 186
+      }
+    }
+  },
+  "families": {
+    "46a7deca38977e23f64acd976fafba14f39f4874c826ffb52c17de83061ab07d": {
+      "prior_count": 1,
+      "repo": "zalando-stups__pierone-cli",
+      "task": "zalando-stups__pierone-cli-33",
+      "unit": "2eb41a1956d6875ba4653b00d09388cb5ebe969a8406b523aa068f18a4406789"
+    },
+    "49a0d707c9f70b5b8792820759c5993a203fbe4cfdcb836163fb898e91c05c9d": {
+      "prior_count": 2,
+      "repo": "zalando-stups__pierone-cli",
+      "task": "zalando-stups__pierone-cli-33",
+      "unit": "2eb41a1956d6875ba4653b00d09388cb5ebe969a8406b523aa068f18a4406789"
+    },
+    "cac5c971184279007fbbd94a09201f604c5d4269eb0cce57e0387e0aeee1021e": {
+      "prior_count": 1,
+      "repo": "tenable__pyTenable",
+      "task": "tenable__pyTenable-664",
+      "unit": "06326d0c8e83e1becb564cea5e5291c58dc52ee9210134b39fc3153cc4ed0363"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "43bf7539b8abd866eb0c03890f50d77b65a8246d67253a51c7d092431981220f",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 13,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

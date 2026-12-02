@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5918,
+        "dense_near_full": 1488,
+        "dense_reusable_tokens": 1621408,
+        "eligible_span": 564,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 248,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 8,
+        "2": 5
+      },
+      "changed_tasks": {
+        "0": [
+          "pydantic__pydantic-4361",
+          "tensorflow__agents-913",
+          "testing-cabal__systemfixtures-9"
+        ],
+        "1": [
+          "pydantic__pydantic-4361",
+          "testing-cabal__systemfixtures-9"
+        ],
+        "2": [
+          "pydantic__pydantic-4361",
+          "testing-cabal__systemfixtures-9"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5918,
+        "dense_near_full": 1488,
+        "dense_reusable_tokens": 1621408,
+        "eligible_span": 564,
+        "exact_history": 79,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 170,
+        "two_distinct_nontarget": 103,
+        "two_local_origins": 176
+      }
+    }
+  },
+  "families": {
+    "3a2cee6a809b8267aa633447fa63f9c9b74aacf4fffb1fb38e097d73b886098a": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-4361",
+      "unit": "e2268d96a6700a06c4e5353e68bc19f45db0a45e0fff3d89f38f545cf4944846"
+    },
+    "3b10ad16699ea2c150d50ccd5e69e283bf60837f3f340dc728c2ca7b8c1589e8": {
+      "prior_count": 1,
+      "repo": "testing-cabal__systemfixtures",
+      "task": "testing-cabal__systemfixtures-9",
+      "unit": "ed47cd051bb2a30659439363ef8cdf36c30fb4ba59e585cbb964d5e5106b418f"
+    },
+    "6644d0668eb3938ebd48a38aeeb70c3c27f305ab376c4218b0d71611d20ba832": {
+      "prior_count": 2,
+      "repo": "testing-cabal__systemfixtures",
+      "task": "testing-cabal__systemfixtures-9",
+      "unit": "1bd6ec183784213ac8a2802519f50659f4edf1ea3c6e47fa7e123164ee6e8d93"
+    },
+    "7a7e7aae69ae4cb2c1a6ab9a24ef7e73c5585915674da0376a0098c3e7da63ea": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-4361",
+      "unit": "12d1dfff87579284307d487334fa05137f07d03e3d48bf2811798447a2042281"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "da049a57007a0d088fa83844bbb26b6905f32c42a37c865096a59a4d2ab4a5c5",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 5,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}
