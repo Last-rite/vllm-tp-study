@@ -36,7 +36,7 @@ def fingerprint(*args):
 
 def plan(shard,rows,panel):
     chunks=sorted(range(rows//256),key=lambda n:fingerprint('cache-series-v1',shard,n))
-    return chunks[:8] if panel=='A' else chunks[8:16]
+    return {'A':chunks[:8],'B':chunks[8:16],'C':chunks[16:22]}[panel]
 
 
 def private_rows(path):
@@ -44,7 +44,7 @@ def private_rows(path):
         return json.load(f)
 
 
-def segment(raw,shard,chunk,panel,tok):
+def build_streams(raw,shard,chunk,tok):
     blocks={}
     views={}
     streams=[]
@@ -69,6 +69,11 @@ def segment(raw,shard,chunk,panel,tok):
         streams.append((rank(shard,chunk*256+j),events))
         encode.cache_clear()
     streams=[s for _,s in sorted(streams,key=lambda row:row[0])]
+    return streams,views
+
+
+def segment(raw,shard,chunk,panel,tok):
+    streams,views=build_streams(raw,shard,chunk,tok)
     candidates={}; per={}
     for placement in ('round_robin','affinity'):
         counts=Counter()
@@ -100,7 +105,7 @@ def segment(raw,shard,chunk,panel,tok):
     return per,candidates
 
 
-def screen(panel,indices):
+def screen(panel,indices,process=segment,protocol='protocol.md'):
     specs=read(OUT.parent/'chronological_history/shards.json')
     assert digest(TOKENIZER)=='aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4'
     tokenizer=Tokenizer.from_file(str(TOKENIZER))
@@ -124,14 +129,14 @@ def screen(panel,indices):
                 base+=take; offset+=take
                 if base%256==0 and n in pending:
                     assert len(buffered)==256
-                    scores,rows=segment(buffered,shard,n,panel,tokenizer)
+                    scores,rows=process(buffered,shard,n,panel,tokenizer)
                     fname=f'{panel}-{shard:02d}-{n:03d}'
                     raw=PRIVATE/'segments'/(fname+'.json.gz')
                     atomic_json(raw,rows)
                     atomic_json(OUT/'segments'/(fname+'.json'),dict(shard=shard,segment=n,panel=panel,trajectories=256,
-                          trace_sha256=specs[shard]['sha256'],private_sha256=digest(raw),protocol=digest(OUT/'protocol.md'),
+                          trace_sha256=specs[shard]['sha256'],private_sha256=digest(raw),protocol=digest(OUT/protocol),
                           arms=scores,families={r['id']:{k:r[k] for k in ('task','repo','unit','prior_count')} for r in rows}))
-                    print(fname,scores['round_robin']['funnel']['arrivals'],scores['round_robin']['changed'],flush=True)
+                    print(fname,scores['round_robin']['funnel']['arrivals'],scores['round_robin'].get('changed',scores['round_robin'].get('counts')),flush=True)
                     buffered=[];pending.remove(n)
             if not pending:
                 break

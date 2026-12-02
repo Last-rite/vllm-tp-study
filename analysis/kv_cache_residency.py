@@ -184,10 +184,10 @@ def preferred(scores, tie):
     return int(scores[1] > scores[0])
 
 
-def replay(streams, budget, width, placement, detail=None, archived=None, observe=None):
+def replay(streams, budget, width, placement, detail=None, archived=None, observe=None, origin_factory=Origins):
     dense = [PrefixCache(budget) for _ in range(2)]
     local = [PrefixCache(budget//2) for _ in range(2)]
-    origins = [Origins(budget//2) for _ in range(2)]
+    origins = [origin_factory(budget//2) for _ in range(2)]
     groups = {k:Counter() for k in ('all','timed_trajectory','background','frozen_target')}
     qualified = set()
     targets = []
