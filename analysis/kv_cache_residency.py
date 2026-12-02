@@ -56,7 +56,7 @@ class PrefixCache:
         for i, block in enumerate(event.blocks[:event.usable]):
             if block not in self.blocks:
                 return i
-        return event.usable
+        return min(event.usable,len(event.blocks))
 
     def dense_completion(self, event):
         for block in event.blocks:
