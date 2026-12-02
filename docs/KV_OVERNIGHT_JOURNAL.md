@@ -280,3 +280,7 @@ In the 64K immediate-completion round-robin condition, 424 equal-coverage events
 ## 06:52 · Aggregating two passage estimates changes real baseline decisions
 
 The 24 selected sessions rendered successfully using 48 distinct support article titles outside the prior 177. At the stricter threshold, the two spans independently point to opposite workers on 15/24 requests under signed metadata. Including the second span changes the longer-span decision on 6/24; matched row metadata changes on 8/24. The two aggregate baselines choose different workers on 11/24. These are genuine pre-dispatch predictions with no target labels. The new benchmark isolates a larger choice that can change a baseline decision and retains exactly which cache origins each worker observed. [Reproduction and pending H100 endpoints](KV_MULTI_PASSAGE_HANDOFF.md)
+
+## 06:55 · Measure cache eligibility and queue ties on the same released requests
+
+The earlier timing and cache studies use different denominators. I am coupling queue-driven dispatch, actual request order and completed cache updates under two explicit service laws. This will measure how often a request can actually reach a verifier tie-breaker in the model, and whether multiplying separate eligibility and tie rates gives a misleading answer. [Whole-stream protocol](../results/kv/overnight_residency/joint-opportunity-protocol.md)
