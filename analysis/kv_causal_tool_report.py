@@ -17,8 +17,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def export(job):
-    base = WORK/f"run-{job}"
+def export(job, base=None, output=None):
+    base = WORK/f"run-{job}" if base is None else base
     src = base/"out"
     inventory = dict(line.split(maxsplit=1)[::-1] for line in (base/"output-sha256").read_text().splitlines())
     assert set(inventory) == {p.name for p in src.glob("*.json")}
@@ -39,7 +39,7 @@ def export(job):
             v.pop("reference_answer")
         obj["cases"][i] = dict(checks=c, times=read(src/f"times-{i}.json") if (src/f"times-{i}.json").exists() else None,
                                profile=read(src/f"profile-{i}.json") if (src/f"profile-{i}.json").exists() else None)
-    save_gzip(OUT/f"evidence-{job}.json.gz",obj)
+    save_gzip(OUT/f"evidence-{job}.json.gz" if output is None else output,obj)
 
 
 def audit(c, eligible=None):
