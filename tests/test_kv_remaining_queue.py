@@ -2,6 +2,7 @@ import unittest
 from collections import deque
 import numpy as np
 from analysis.kv_measured_headroom import sensitivity
+from analysis.kv_queue_oracles import select,slope_from_training
 from analysis.kv_remaining_queue import calibrate, remaining, replay
 
 
@@ -37,6 +38,14 @@ class QueueInformationTests(unittest.TestCase):
         a=calibrate(mask,lens,dev);dev[2]*=100
         b=calibrate(mask,lens,dev)
         for label in a:np.testing.assert_array_equal(a[label],b[label])
+
+    def test_donor_gap_can_reverse_only_a_small_busy_backlog(self):
+        self.assertEqual(select([2.,3.],[True,True],0,1.5),1)
+        self.assertEqual(select([2.,3.],[True,True],0,.5),0)
+        self.assertEqual(select([2.,0.],[True,False],0,-200.),1)
+        trains=[0,1];rows=np.array([2.,-1.,4000.]);time=np.array([1.,-.5,-9000.])
+        self.assertEqual(slope_from_training(trains,rows,time),.5)
+        self.assertEqual(slope_from_training(trains,rows,-time),0.)
 
     def test_paired_sign_audit_keeps_unchanged_families_in_mean(self):
         s=sensitivity([2.,2.,0.]);self.assertEqual(s['enumerated'],4)
