@@ -1,0 +1,24 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+service_calibration.sbatch: OK
+kv_paired_run.py: OK
+kv_service_calibration.py: OK
+cases.json.gz: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 34, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10719.97it/s]
+measured development 512 90
+measured development 768 90
+measured development 1024 90
+measured validation 512 90
+measured validation 768 90
+measured validation 1024 90
