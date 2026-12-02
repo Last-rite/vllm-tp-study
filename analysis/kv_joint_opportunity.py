@@ -50,7 +50,11 @@ class Online(State):
             self.outstanding[worker]-=1
             self.released[worker]+=1
             self.complete(req,action)
+            self.on_completion(stop,ordinal,worker)
             self.hash.update(f'F {stop} {ordinal} {worker}\n'.encode())
+
+    def on_completion(self,stop,ordinal,worker):
+        pass
 
     def arrive(self,r,i,t,weight):
         self.now=t*self.time_scale;self.release(self.now);self.usable=0
