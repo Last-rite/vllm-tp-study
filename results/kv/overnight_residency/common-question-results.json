@@ -1,0 +1,119 @@
+{
+  "groups": {
+    "development_median": {
+      "calibrated_gain": {
+        "follow_question": {
+          "family_bootstrap_95": [
+            2.5,
+            2.5
+          ],
+          "mean": 2.5
+        },
+        "mse": {
+          "family_bootstrap_95": [
+            8.0,
+            8.0
+          ],
+          "mean": 8.0
+        },
+        "row_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "signed_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "common_count_ties": 0,
+      "families": 1,
+      "oracle_question_gain_over_best_fixed": {
+        "family_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "strict_oracle_switches": 0
+    },
+    "fixed": {
+      "calibrated_gain": {
+        "follow_question": {
+          "family_bootstrap_95": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "mse": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "row_metadata": {
+          "family_bootstrap_95": [
+            0.5,
+            0.5
+          ],
+          "mean": 0.5
+        },
+        "signed_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "common_count_ties": 0,
+      "families": 1,
+      "oracle_question_gain_over_best_fixed": {
+        "family_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "strict_oracle_switches": 0
+    }
+  },
+  "protocol": "75250e35ad28513b79463e4ecb2eee5c8df1431feca31b47549d0520d09776ee",
+  "rows": [
+    {
+      "id": "0029ee68dd529e54427c7fba0041cedf949c393801d3a2b2ba8c371e02d9320d",
+      "lock": "840ae535dd6bd86b0792bfef8412c95fe8fdd87268f951f0c9a401c9690c6715",
+      "thresholds": {
+        "development_median": {
+          "calibrated_gain": {
+            "follow_question": 2.5,
+            "mse": 8.0,
+            "row_metadata": 0.0,
+            "signed_metadata": 0.0
+          },
+          "common_count_tie": false,
+          "oracle_question_gain_over_best_fixed": 0.0,
+          "strict_oracle_switch": false
+        },
+        "fixed": {
+          "calibrated_gain": {
+            "follow_question": 0.5,
+            "mse": 0.0,
+            "row_metadata": 0.5,
+            "signed_metadata": 0.0
+          },
+          "common_count_tie": false,
+          "oracle_question_gain_over_best_fixed": 0.0,
+          "strict_oracle_switch": false
+        }
+      }
+    }
+  ]
+}
