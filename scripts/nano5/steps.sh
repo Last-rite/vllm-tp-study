@@ -47,7 +47,7 @@ case "${1:-list}" in
   K0)  VENV="${STORE:-$HOME/vtp-store}/venv-lmc" $S 1 6 kv smoke ;;                      # stock LMCache blending ~6
   K1)  $S 1 6 kv ref --case fixture --repeats 5 --pairs 2 ;;                               # forced masks A/B ~6
   K2)  $S 1 6 kv ref --case real --gate --sparse --tau "${KV_TAU:?set KV_TAU from validation}" --pairs 2 ;;  # real prompt ~6
-  K3)  $S 1 6 kv ref --case fixture --sparse --repeats 3 --pairs 2 ;;                      # sparse vs full-shape ~6
+  K3)  $S 1 6 kv ref --case fixture --sparse --dtype float32 --repeats 3 --pairs 2 ;;      # correctness: sparse == full-shape in fp32 ~6
   list) grep -E '^\s+[NK][0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac

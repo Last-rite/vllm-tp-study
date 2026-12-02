@@ -19,3 +19,8 @@
 - A-03 fresh rows [2, 7], B-09 [1, 2, 5, 7] on blocks 5-35; visible keys match tests/fixtures/kv_expected/executor.json.
 - Logit gaps vs dense (10.0 and 8.0) and answers are meaningless: the fixture uses synthetic token IDs.
 - prefill_ms is not a timing result (eager full-shape path; first dense repeat includes warm-up).
+
+## 2026-12-02 packed sparse executor check (local RTX 4060, Qwen3-0.6B, fixture)
+- fp32: packed all-fresh vs dense 4.5e-5; sparse vs full-shape 5.1e-5 (A-03) and 1.2e-4 (B-09); rows entering blocks 5+ are 2 and 4.
+- BF16: packed all-fresh vs dense 0.45; sparse vs full-shape 1.56 and 2.34. Same math, different kernels and shapes,
+  amplified by the synthetic fixture. Correctness is therefore accepted in fp32 (K3); timing (E3) stays in BF16.
