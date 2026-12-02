@@ -1,0 +1,151 @@
+{
+  "sparse_vs_dense": {
+    "fixed_overhead_ms": 3.831572940454127,
+    "ms_per_active_row": 0.021502418941318237,
+    "us_per_active_row": 21.502418941318236,
+    "median_rows_skipped": 121.0,
+    "median_extra_ms": 1.193999999999999,
+    "share_episodes_best_donor_faster_than_dense": 0.275,
+    "median_dense_ms": 28.818199999999997
+  },
+  "A_vs_B": {
+    "mean_abs_row_gap": 17.691666666666666,
+    "mean_abs_ms_gap": 0.4931224999999999,
+    "corr_dt_drows": 0.6045225637354203,
+    "slope_us_per_row_through_origin": 17.793209099491975,
+    "null_mean_abs_ms_A": 0.07035791666666677,
+    "null_mean_abs_ms_B": 0.07735624999999985
+  },
+  "split_repeat_oracle_ms_saved_vs_random": [
+    0.2329905555555555,
+    0.195801703125,
+    0.27202899305555545
+  ],
+  "fewer_rows_rule_ms_saved_vs_random": [
+    0.14919854166666668,
+    0.09749380729166666,
+    0.2043344965277778
+  ],
+  "warmup_share_repeat0_over_1p5x_warm": {
+    "dense_packed": 0.6375,
+    "A": 0.9916666666666667,
+    "B": 0.8375
+  },
+  "warm_within_episode_sd_ms": {
+    "A": 0.053495796023705036,
+    "B": 0.06081401383959727,
+    "B_null": 0.03952726906832883,
+    "dense_packed": 0.03909565068374984
+  },
+  "routers_measured_ms": {
+    "metadata (gate study)": {
+      "ms_saved_vs_random": [
+        0.14749166666666677,
+        0.09665644270833353,
+        0.20119533333333325
+      ],
+      "ms_above_best": 0.0990695833333333,
+      "ms_saved_vs_metadata": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rows_saved_vs_random_e3_tau": 8.329166666666667
+    },
+    "history L1 always": {
+      "ms_saved_vs_random": [
+        0.1347308333333335,
+        0.0828311927083337,
+        0.18893481770833329
+      ],
+      "ms_above_best": 0.11183041666666657,
+      "ms_saved_vs_metadata": [
+        -0.012760833333333275,
+        -0.039516270833333325,
+        0.008753614583333442
+      ],
+      "rows_saved_vs_random_e3_tau": 8.25
+    },
+    "selective L1": {
+      "ms_saved_vs_random": [
+        0.1347308333333335,
+        0.08317707812500034,
+        0.19036452604166682
+      ],
+      "ms_above_best": 0.11183041666666657,
+      "ms_saved_vs_metadata": [
+        -0.012760833333333275,
+        -0.04011586458333332,
+        0.008709354166666692
+      ],
+      "rows_saved_vs_random_e3_tau": 8.25
+    },
+    "margin study, gated metadata": {
+      "ms_saved_vs_random": [
+        0.14749166666666677,
+        0.09697694270833358,
+        0.20143758854166677
+      ],
+      "ms_above_best": 0.0990695833333333,
+      "ms_saved_vs_metadata": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rows_saved_vs_random_e3_tau": 8.329166666666667
+    },
+    "margin study, gated l1": {
+      "ms_saved_vs_random": [
+        0.1347308333333335,
+        0.08527947395833357,
+        0.1888450416666667
+      ],
+      "ms_above_best": 0.11183041666666657,
+      "ms_saved_vs_metadata": [
+        -0.012760833333333275,
+        -0.03958406249999987,
+        0.008715093750000057
+      ],
+      "rows_saved_vs_random_e3_tau": 8.25
+    },
+    "margin study, gated margin": {
+      "ms_saved_vs_random": [
+        0.14409708333333351,
+        0.09362701041666696,
+        0.1992455260416668
+      ],
+      "ms_above_best": 0.10246416666666656,
+      "ms_saved_vs_metadata": [
+        -0.003394583333333268,
+        -0.01945231249999986,
+        0.007013354166666694
+      ],
+      "rows_saved_vs_random_e3_tau": 8.354166666666666
+    },
+    "margin study, gated failed": {
+      "ms_saved_vs_random": [
+        0.1383983333333335,
+        0.08648433854166693,
+        0.19425847395833343
+      ],
+      "ms_above_best": 0.10816291666666657,
+      "ms_saved_vs_metadata": [
+        -0.009093333333333264,
+        -0.02601155208333324,
+        0.0033987708333333318
+      ],
+      "rows_saved_vs_random_e3_tau": 8.4375
+    }
+  },
+  "first_token_matches_dense": {
+    "A": 0.9458333333333333,
+    "A_null": 0.9458333333333333,
+    "B": 0.95,
+    "B_null": 0.95,
+    "dense_packed": 0.975
+  },
+  "notes": [
+    "routers chose at Ian's N42 tau 5.35e-4; E3 executed masks at tau 1.09e-3 (Ian's E1 freeze)",
+    "times are per-episode medians over warm repeats 1-3 of sparse_ms = probe + upper + head; repeat 0 dropped as warm-up"
+  ]
+}
