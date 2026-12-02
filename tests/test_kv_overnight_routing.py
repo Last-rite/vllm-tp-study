@@ -4,6 +4,7 @@ import numpy as np
 
 from analysis.kv_cache_residency import Event,PrefixCache
 from analysis.kv_calibration_horizon import horizon
+from analysis.kv_paired_history_memory import intersections,remember
 from analysis.kv_closed_loop_residency import choose as queue_choice
 from analysis.kv_cross_donor_residual import neighbors
 from analysis.kv_overnight_signed_gap import choose,fit
@@ -60,6 +61,14 @@ class OvernightPolicyTests(unittest.TestCase):
     def test_truncated_oversize_cache_limits_lookup(self):
         c=PrefixCache(16);v=Event('','',1000,(7,),b'',None,0,False)
         c.dense_completion(v);self.assertEqual(c.match(v),1)
+
+    def test_common_calibrations_ignore_the_current_request_and_retain_distinct_recency(self):
+        records=[]
+        for k in range(20):remember(records,k)
+        self.assertEqual(records,list(reversed(range(4,20))))
+        remember(records,12);self.assertEqual(records[0],12);self.assertEqual(records.count(12),1)
+        common,current=intersections(records,[12,17,3],17)
+        self.assertEqual(common,{12});self.assertTrue(current)
 
     def test_fifo_slack_and_hard_suffix_cap(self):
         self.assertEqual(queue_choice('slack_one',[2,1],[1.,0.],0.,0),0)
