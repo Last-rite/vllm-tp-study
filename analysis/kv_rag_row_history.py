@@ -45,13 +45,18 @@ def logit_fit(x,y,w):
     return dict(coef=coef.tolist(),intercept=float(result.x[-1]-center@coef))
 
 
-def row_features(e,w,observed,scales,tau):
+def metadata_rows(e,w):
     worker='AB'.index(w);x=np.r_[meta(e)[worker],np.log(ratios(e)[worker])]
     n=e['length'];off=(np.arange(n)+.5)/n
     z=e['views']['Z'];past=e['views'][w+'2'];anchor0=set(past['tokens'][-32:]);anchor1=set(z['tokens'][-32:])
     dis=1-len(anchor0&anchor1)/max(1,len(anchor0|anchor1))
     distance=np.log((len(z['tokens'])-15.5-z['start']-np.arange(n))/1024)
-    base=np.column_stack([np.tile(x,(n,1)),off,off*distance,off*x[0],off*x[1],np.full(n,dis)])
+    return np.column_stack([np.tile(x,(n,1)),off,off*distance,off*x[0],off*x[1],np.full(n,dis)])
+
+
+def row_features(e,w,observed,scales,tau):
+    base=metadata_rows(e,w)
+    n=e['length'];dis=base[0,-1]
     def augment(raw,column):
         score=raw[:,0];v=np.log1p(raw[:,column]/scales[column-1]);m=np.clip(1-score/tau,-10,10)
         return np.column_stack([base,v,m,v*dis,m*dis])

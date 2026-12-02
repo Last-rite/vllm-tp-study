@@ -101,6 +101,9 @@ class State:
             self.sessions.add(r.session);self.chunks.update(qualify)
         return dw,worker,full_hit,matches[worker]
 
+    def publish_observation(self,worker,key,generation,observation):
+        generation[1]=observation
+
     def complete(self,r,action):
         dw,w,hit,observed=action
         e=r.full
@@ -109,7 +112,8 @@ class State:
         if observed and not hit:
             for k,generation in observed.items():
                 if cache.get(k) is generation:
-                    generation[1]=(e.prompt,r.session);cache.move_to_end(k)
+                    self.publish_observation(w,k,generation,(e.prompt,r.session))
+                    cache.move_to_end(k)
                 else:self.count['stale_completion']+=1
         else:
             self.local[w].dense_completion(e)
