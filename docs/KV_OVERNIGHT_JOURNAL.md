@@ -325,3 +325,7 @@ The optimistic search reproduced all four previously exhaustive results at zero 
 ## 07:21 · The apparently larger gain survives removing every donor-specific advantage
 
 The 3.38% best-case p95 gain on the second schedule became **3.39% when every request had identical service on the two workers**. Keeping differences between physical cards while removing differences between KV donors yielded **3.40%**. Perfect foresight can place work to accommodate future arrivals on this schedule. Its larger gain gives no evidence for an improved verifier policy. The next question is whether the 24 two-passage inputs still give the policy a real choice when finite service time, queue routing and cache publication all act together. [Donor-neutral controls](../results/kv/overnight_residency/near-tie-placebo-results.json)
+
+## 07:23 · Test whether local regions disagree about the cheaper worker
+
+For the two independent H100 verifier cohorts, I will split each already measured passage into contiguous halves and inspect whether one half favors A while the other favors B. A control shuffles paired row outcomes inside each article, preserving all donor totals while removing local structure. This distinguishes spatially coherent repair differences from the chance conflicts expected near a tie. Each request in this test still has one original passage. [Protocol and definition of a strict conflict](../results/kv/overnight_residency/within-passage-conflict-protocol.md)
