@@ -519,11 +519,9 @@ def cmd_smoke(a):
         # keep the engine in this process so the blender instrumentation below sees the worker
         "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
     })
-    from dataclasses import asdict
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
     from vllm.config import KVTransferConfig
-    from vllm.engine.arg_utils import EngineArgs
 
     trace = []
     try:
@@ -573,10 +571,11 @@ def cmd_smoke(a):
     ]
     ktc = KVTransferConfig(kv_connector="LMCacheConnectorV1Dynamic", kv_role="kv_both",
                            kv_connector_module_path="lmcache.inprocess.integration.vllm.lmcache_connector_v1")
-    eargs = EngineArgs(model=a.model, kv_transfer_config=ktc, max_model_len=a.max_model_len,
-                       gpu_memory_utilization=0.7, enable_prefix_caching=False, enforce_eager=True)
     t = time.perf_counter()
-    llm = LLM(**asdict(eargs))
+    # pass engine options directly: vLLM 0.32 rejects the None-valued fields that
+    # asdict(EngineArgs(...)) would forward (e.g. cudagraph_capture_sizes)
+    llm = LLM(model=a.model, kv_transfer_config=ktc, max_model_len=a.max_model_len,
+              gpu_memory_utilization=0.7, enable_prefix_caching=False, enforce_eager=True)
     startup = time.perf_counter() - t
     log(f"engine ready in {startup:.1f}s")
     sp = SamplingParams(temperature=0, max_tokens=a.new_tokens)
