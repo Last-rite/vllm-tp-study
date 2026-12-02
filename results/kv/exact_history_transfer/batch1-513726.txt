@@ -1,0 +1,31 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+paired_executor.sbatch: OK
+cases.json.gz: OK
+kv_handoff.json: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 31, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9799.60it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 macbre__sql-metadata-127 rows [759, 745] pass True
+checked 2 Lucas-C__pre-commit-hooks-10 rows [836, 834] pass True
+checked 3 palantir__python-language-server-124 rows [648, 619] pass True
+checked 4 dwavesystems__dwave-cloud-client-307 rows [679, 681] pass True
+checked 5 erikrose__parsimonious-211 rows [757, 744] pass True
+checked 6 BQSKit__bqskit-215 rows [676, 662] pass True
+checked 7 wright-group__WrightTools-1075 rows [800, 753] pass True
+checked 8 learningequality__ricecooker-394 rows [751, 735] pass True
+checked 9 iterative__dvc-4785 rows [637, 635] pass True
+checked 10 lightstep__lightstep-tracer-python-106 rows [740, 722] pass True
+checked 11 okigan__awscurl-139 rows [713, 683] pass True
+checked 12 pydantic__pydantic-3946 rows [655, 670] pass True
