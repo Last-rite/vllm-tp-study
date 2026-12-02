@@ -207,9 +207,9 @@ def evaluate(lock):
             counts = np.rint(err*r["eligible"]).astype(int)
             diagnostic.append((counts[1-higher]-counts[higher])/r["eligible"])
     diag = dict(compared=len(diagnostic),ties_q=len(rows)-len(diagnostic),
-                higher_q_more_accurate=sum(v>0 for v in diagnostic),
-                higher_q_less_accurate=sum(v<0 for v in diagnostic),
-                equal_error=sum(v==0 for v in diagnostic),mean_fraction_error_saved=float(np.mean(diagnostic)))
+                higher_q_more_accurate=int(np.count_nonzero(np.array(diagnostic)>0)),
+                higher_q_less_accurate=int(np.count_nonzero(np.array(diagnostic)<0)),
+                equal_error=int(np.count_nonzero(np.array(diagnostic)==0)),mean_fraction_error_saved=float(np.mean(diagnostic)))
     return dict(inputs=digest(LOCK),repository_folds=parts,models=models,covered=len(covered),transfers=transfers,
                 vs_weighted=metrics,signed_gap_mae_ms=mae,by_length=subsets,similarity_check=diag,rows=pooled)
 

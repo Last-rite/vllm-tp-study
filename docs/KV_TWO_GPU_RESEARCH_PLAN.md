@@ -1,6 +1,8 @@
 # Can verifier history improve placement between two real GPU replicas?
 
-**Current decision, December 2.** Keep metadata plus the measured GPU time curve as the placement baseline. Our first fresh 32-task H100 test gave carry-forward 53.296 ms versus 53.289 ms for metadata, with five wins and five losses on ten changed placements. History reduced per-donor count MAE from 20.04 to 7.76 rows, while the error on the signed A-minus-B row gap rose from 10.32 to 13.37. A timing-repeat oracle recovered only 0.073 ms/request over metadata in this cohort. This is a diagnostic of reproducible opportunity, with its own measurement uncertainty. The current policy missed its two-GPU promotion gate. [Prospective results](KV_FRESH_TIME_ROUTING.md)
+**December 3 update.** Both development screens are complete. Weighting completed verifier history by prefix similarity cost 0.075 ms/request against matched metadata across 56 tasks. Using history only for waiting work saved 0.047% in simulated medium-load p95, with a 95% interval of −0.083% to +0.185%. The next experiment is the matched input regime in step 2, with a prospective opportunity check before any two-device run. [Methods, results and reproduction](KV_CONTEXT_RELIABILITY_AND_QUEUES.md)
+
+**December 2 decision.** Keep metadata plus the measured GPU time curve as the placement baseline. Our first fresh 32-task H100 test gave carry-forward 53.296 ms versus 53.289 ms for metadata, with five wins and five losses on ten changed placements. History reduced per-donor count MAE from 20.04 to 7.76 rows, while the error on the signed A-minus-B row gap rose from 10.32 to 13.37. A timing-repeat oracle recovered only 0.073 ms/request over metadata in this cohort. This is a diagnostic of reproducible opportunity, with its own measurement uncertainty. The current policy missed its two-GPU promotion gate. [Prospective results](KV_FRESH_TIME_ROUTING.md)
 
 ## Recommended next experiment
 
