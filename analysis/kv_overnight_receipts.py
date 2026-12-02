@@ -6,9 +6,10 @@ from analysis.kv_overnight_screen import OUT, PRIVATE, atomic_json
 from analysis.kv_long_answer_quality import public_answers
 
 
-def verify():
+def verify(cutoff=None):
     receipts = {}
     for path in sorted(OUT.glob('*-accounting.json')):
+        if cutoff is not None and path.stat().st_mtime>cutoff:continue
         record = read(path); stage = path.name.removesuffix('-accounting.json'); job = record['job']
         if job in receipts:
             raise ValueError('duplicate accounting receipt for '+job)
@@ -37,6 +38,7 @@ def verify():
     known = sum(r['gpu_seconds'] for r in receipts.values())
     pending = {}
     for path in sorted(OUT.glob('*-submission.json')):
+        if cutoff is not None and path.stat().st_mtime>cutoff:continue
         job = read(path)
         if job['job'] not in receipts:
             pending[job['job']]=dict(stage=path.name.removesuffix('-submission.json'), receipt_sha256=digest(path),

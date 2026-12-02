@@ -81,7 +81,7 @@ def prepare_inputs(stage,cases,layout,seal=None):
 
 def submit(stage,layout='swe'):
     source=stage_dir(stage,layout)
-    assert not (source/'job').exists()
+    assert not (source/'job').exists() and not (source/'submit-attempt').exists(), 'recover existing submission before retrying'
     base=Path('../kv-history-reliability-work/remote_trial.txt').read_text().strip()
     model=Path('../kv-sparse-timing-work/run-dir.txt').read_text().strip()+'/model'
     remote=ssh('mktemp -d '+shlex.quote(base+'/overnight-'+label(layout)+'-'+stage+'-XXXXXXXX'))
@@ -91,7 +91,8 @@ def submit(stage,layout='swe'):
     # Save the job marker on Nano5 as well in case the connection drops after submission.
     wall=' --time=00:03:00' if layout in ('rag','factor','transport','row-history','capacity-transfer','multi-passage','multi-qa','topic') else ''
     command='cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable'+wall+' causal_tool_probe.sbatch > submitted-id && cat submitted-id'
-    job=ssh(command)
+    (source/'submit-attempt').write_text(remote+'\n')
+    job=ssh(command,timeout=115)
     assert job.isdigit()
     (source/'job').write_text(job+'\n')
     print(stage,job,remote)

@@ -54,7 +54,9 @@ def submit(i):
     scp([*[root/f for f in files],'nano5:'+remote+'/'])
     (root/'attempted').write_text(remote+'\n')
     job=ssh('cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable multi_qa.sbatch > submitted-id && cat submitted-id',timeout=115)
-    assert job.isdigit();marker.write_text(job+'\n');print(job,remote,flush=True)
+    assert job.isdigit();marker.write_text(job+'\n')
+    atomic_json(OUT/(label(i)+'-submission.json'),dict(job=job,request_gpus=1,maximum_wall_seconds=360,checksums=digest(root/'checksums')))
+    print(job,remote,flush=True)
 
 
 def score(raw,golds):

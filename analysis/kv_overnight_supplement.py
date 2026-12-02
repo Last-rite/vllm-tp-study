@@ -32,8 +32,9 @@ def build():
              'multi-passage-forecast-error-results.json','multi-qa-feasibility-results.json',
              'multi-qa-invariance-results.json','multi-qa-logistic-bound-results.json',
              'wrapped-quality-policy-lock.json','wrapped-quality-policy-results.json','identified-quality/fit.json',
-             'quality-0-answers.json','quality-1-answers.json','verified-job-ledger.json','live-pilot-0-submission.json','live-pilot-0-summary.json','live-pilot-0-accounting.json',
-             'multi-passage-measured.json','multi-passage-choice-lock.json','multi-qa-h100-choice-lock.json')
+             'quality-0-answers.json','quality-1-answers.json','live-pilot-0-submission.json','live-pilot-0-summary.json','live-pilot-0-accounting.json',
+             'multi-passage-measured.json','multi-passage-choice-lock.json','multi-qa-h100-choice-lock.json',
+             'multi-qa-h100-results.json',*(f'multi-qa-part{i}-accounting.json' for i in range(4)))
     for name in primary:
         path=OUT/name
         if not path.is_file() or path.stat().st_mtime>cutoff:continue
@@ -47,9 +48,13 @@ def build():
             entry=read(p)
             assert entry['fit']==files['identified-quality/fit.json']
             for w in 'AB':assert entry['prior'][w]==files[str((p.parent/(w+'.npz')).relative_to(OUT))]
-    actual=read(OUT/'verified-job-ledger.json')
+    from analysis.kv_overnight_receipts import verify
+    actual=verify(cutoff)
+    ledger=OUT/'window-hardware-ledger.json'
+    atomic_json(ledger,actual)
+    files[ledger.name]=digest(ledger)
     seal=dict(deadline=END.isoformat(),collected=datetime.now().astimezone().isoformat(timespec='seconds'),
-              files=files,quality=quality,completed_jobs=actual['completed_jobs'],pending_jobs=list(actual['pending_collection']))
+              files=files,quality=quality,completed_jobs=actual['completed_jobs'],allocated_gpu_seconds=actual['completed_gpu_seconds'],pending_jobs=list(actual['pending_collection']))
     atomic_json(SEAL,seal)
     return seal
 
