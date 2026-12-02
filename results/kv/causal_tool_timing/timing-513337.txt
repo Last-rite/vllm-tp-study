@@ -1,0 +1,29 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+paired_executor.sbatch: OK
+kv_paired_run.py: OK
+kv_handoff.json: OK
+cases.json.gz: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 30, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10193.81it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 mkdocs__mkdocs-2916 rows [1018, 1018] pass True
+checked 2 cloudtools__stacker-646 rows [1024, 1024] pass True
+checked 3 iterative__dvc-6565 rows [998, 946] pass True
+checked 4 PyCQA__flake8-bugbear-129 rows [853, 806] pass True
+checked 5 iterative__dvc-2133 rows [822, 790] pass True
+checked 6 iterative__dvc-8690 rows [1018, 1007] pass True
+checked 7 alanmcruickshank__sqlfluff-188 rows [999, 1012] pass True
+checked 8 joke2k__faker-1569 rows [1024, 1024] pass True
+checked 9 netaddr__netaddr-225 rows [796, 642] pass True
+checked 10 hsahovic__poke-env-153 rows [1024, 990] pass True
