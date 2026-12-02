@@ -103,3 +103,37 @@ outputs (≈165 rows) are too short to ever cross it, whatever the router does. 
 QuALITY story chunk of 500–2,000 tokens) and report the measured break-even passage length, and whether the
 3.8 ms overhead grows with prompt length. About 3–5 GPU-minutes. Further history-routing studies are not
 recommended.
+
+## 7. Follow-up run: where selective reuse beats dense (step N45, job on 12/02 22:13)
+
+`harness/kv_breakeven.py` (episodes: one SQuAD dev article each, reusable passage = consecutive paragraphs cut to
+L tokens, different 128-token prefixes per copy; timing: Last-rite's packed executor unchanged, one untimed
+warm-up then 3 timed repeats per setting; reuse the lowest-gate-score fraction f of the passage).
+40 episodes (8 per length) in 144 s on one H100. Analysis: `analysis/kv_breakeven_analysis.py`,
+`results/analysis/kv_breakeven/`, figure `figures/kv_breakeven.pdf`.
+
+Time saved versus dense (same packed implementation, all rows fresh), median over 8 episodes:
+
+| Passage L (prompt) | Dense | f = 0.25 | 0.5 | 0.75 | 0.9 | 1.0 (whole passage) | Gate pass rate, τ 1.09e-3 / 5.35e-4 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 256 (≈390) | 22.6 ms | −18.5% | −17.9% | −17.7% | −17.8% | −18.7% | 78% / 59% |
+| 512 (≈650) | 29.6 ms | −3.4% | +5.6% | +8.0% | +7.7% | +8.0% | 94% / 87% |
+| 1024 (≈1,160) | 45.7 ms | +8.3% | +20.6% | +33.5% | +35.1% | +34.8% | 98% / 95% |
+| 2048 (≈2,190) | 86.3 ms | +16.0% | +33.7% | +49.6% | +58.1% | +58.5% | 99% / 98% |
+| 4096 (≈4,230) | 194.5 ms | +16.3% | +36.8% | +57.0% | +66.8% | +73.0% | 100% / 100% |
+
+Findings:
+1. **Break-even is a passage of about 512 tokens.** Below it the GPU is under-used: skipping rows saves almost
+   nothing (≈0 µs per row at 256), so the reuse path's ≈4 ms overhead makes it ≈18% slower whatever is reused.
+   At 512 tokens reuse pays from about 35% of the passage; from 1,024 tokens even 25% reuse saves time, and
+   reusing the whole passage saves 35% (1K), 59% (2K) and 73% (4K). The time per active row grows with prompt
+   length (8 → 36 µs/row from 512 to 4K) because each active row attends over all N keys.
+2. This explains E3: N42 passages are ≈170 tokens inside ≈640-token prompts, below break-even, hence +1.2 ms.
+3. **The gate's threshold is not length-invariant.** The score is attention-weighted, and attention per row shrinks
+   as the prompt grows, so at a fixed τ almost every row passes for long passages (≈100% at 2–4K). The time
+   savings at the real thresholds therefore equal full reuse, but so does the quality risk: the first token
+   matched the dense run in 62–88% of long-passage episodes with full reuse (8 episodes per cell, so only a
+   rough signal). A length-normalized threshold (for example score × N, or a per-request quantile) and a
+   quality check are needed before claiming these savings.
+4. For routing, long passages are where the time is, but there the gate passes nearly all rows on both copies, so
+   the choice between copies matters even less.

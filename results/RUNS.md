@@ -154,3 +154,9 @@ GPU time about 3 GPU-min (sacct unavailable to confirm); about 28-29 left of the
 Episodes: `harness/kvroute_swe.py build` from `nebius/SWE-agent-trajectories` shard 0 (CC-BY-4.0); Ian-format export in
 `results/kv/swe_h100/`; audit `analysis/kv_fit_audit.py --sets swe` -> `results/analysis/kv_fit_audit/audit_swe.json`.
 GPU time about 2 GPU-min (job ran about 2 min on 1 GPU); about 26-27 GPU-min left of the 172.8.
+
+## 2026-12-02: selective-reuse break-even (account u4781754)
+
+| job id | step | experiment | raw output | status |
+|---|---|---|---|---|
+| 513392 | N45 | packed sparse executor (Last-rite's `harness/kv_executor.py`) on 40 long-passage SQuAD episodes, passage 256-4096 tokens, reuse fractions 0.25-1.0, warm-up excluded | kvbreakeven_h100_qwen3-8b.csv/.json | ok, 144 s on 1 H100 (about 3 GPU-min) |

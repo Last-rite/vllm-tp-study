@@ -1,0 +1,19 @@
+{
+  "model": "/home/u4781754/vtp-store/hf/models/Qwen3-8B",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "episodes": "/home/u4781754/vtp-store/data/breakeven_episodes.jsonl",
+  "done": 40,
+  "fractions": [
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "repeats": 3,
+  "dtype": "bfloat16",
+  "executor": "harness/kv_executor.py Reference.sparse (Last-rite, kv/executor f64d547)",
+  "slurm_job_id": "513392",
+  "step": "N45",
+  "peak_mem_mb": 22266.05859375
+}

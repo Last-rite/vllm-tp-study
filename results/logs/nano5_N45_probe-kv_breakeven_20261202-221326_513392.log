@@ -1,0 +1,63 @@
+== step N45  experiment probe-kv_breakeven  git 32cec06-dirty
+== job 513392 on hgpn19 at Wed Dec  2 22:13:26 CST 2026  args: probe kv_breakeven.py time --model /home/u4781754/vtp-store/hf/models/Qwen3-8B --episodes /home/u4781754/vtp-store/data/breakeven_episodes.jsonl --out results/raw/kvbreakeven_h100_qwen3-8b
+== platform h100  NCCL env: 
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+15.63 15.80 14.79 16/2378 1683381
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 78.97 W, 46, 0x0000000000000001
+	[4mGPU0	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	SYS	SYS	SYS	SYS	SYS	SYS	NODE	NODE	NODE	NODE	PXB	NODE	80-83	1		N/A
+NIC0	SYS	 X 	NODE	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	SYS	NODE	 X 	PIX	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:00, 716.08it/s]Loading weights:  36%|███▌      | 144/399 [00:00<00:00, 608.36it/s]Loading weights:  52%|█████▏    | 206/399 [00:00<00:00, 577.24it/s]Loading weights:  66%|██████▋   | 265/399 [00:00<00:00, 538.44it/s]Loading weights:  80%|████████  | 320/399 [00:00<00:00, 515.09it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 651.10it/s]
+[breakeven    13.1s] 40 episodes on NVIDIA H100 80GB HBM3, fractions [0.25, 0.5, 0.75, 0.9, 1.0], repeats 3
+[breakeven    15.5s] ep 1: L=256 N=403 pass(e1)=182 pass(n42)=105 dense=22.4284 reuse1=26.8113
+[breakeven    16.7s] ep 2: L=512 N=651 pass(e1)=474 pass(n42)=434 dense=30.0616 reuse1=27.2245
+[breakeven    18.4s] ep 3: L=1024 N=1145 pass(e1)=997 pass(n42)=950 dense=46.0336 reuse1=29.7464
+[breakeven    22.5s] ep 4: L=2048 N=2196 pass(e1)=2038 pass(n42)=2025 dense=86.0333 reuse1=35.8492
+[breakeven    31.3s] ep 5: L=4096 N=4223 pass(e1)=4088 pass(n42)=4075 dense=195.0292 reuse1=52.6593
+[breakeven    32.4s] ep 6: L=256 N=372 pass(e1)=209 pass(n42)=167 dense=22.4763 reuse1=27.0048
+[breakeven    33.6s] ep 7: L=512 N=652 pass(e1)=477 pass(n42)=447 dense=29.0394 reuse1=27.3838
+[breakeven    35.2s] ep 8: L=1024 N=1167 pass(e1)=1006 pass(n42)=992 dense=47.4675 reuse1=29.7236
+[breakeven    39.3s] ep 9: L=2048 N=2186 pass(e1)=2030 pass(n42)=2017 dense=85.6696 reuse1=35.6086
+[breakeven    48.3s] ep 10: L=4096 N=4240 pass(e1)=4088 pass(n42)=4077 dense=178.178 reuse1=49.1124
+[breakeven    49.3s] ep 11: L=256 N=396 pass(e1)=231 pass(n42)=203 dense=22.2776 reuse1=27.2021
+[breakeven    50.2s] ep 12: L=512 N=652 pass(e1)=486 pass(n42)=449 dense=29.0279 reuse1=26.766
+[breakeven    51.8s] ep 13: L=1024 N=1166 pass(e1)=1010 pass(n42)=977 dense=45.2457 reuse1=28.9913
+[breakeven    55.3s] ep 14: L=2048 N=2167 pass(e1)=2037 pass(n42)=2021 dense=88.8637 reuse1=36.5978
+[breakeven    64.2s] ep 15: L=4096 N=4241 pass(e1)=4089 pass(n42)=4077 dense=202.7231 reuse1=53.3927
+[breakeven    65.3s] ep 16: L=256 N=400 pass(e1)=211 pass(n42)=169 dense=22.6501 reuse1=26.5222
+[breakeven    66.5s] ep 17: L=512 N=658 pass(e1)=474 pass(n42)=416 dense=29.2047 reuse1=27.1303
+[breakeven    67.9s] ep 18: L=1024 N=1166 pass(e1)=1013 pass(n42)=989 dense=45.3331 reuse1=29.1015
+[breakeven    71.4s] ep 19: L=2048 N=2191 pass(e1)=2035 pass(n42)=2018 dense=92.1684 reuse1=36.0871
+[breakeven    80.4s] ep 20: L=4096 N=4239 pass(e1)=4093 pass(n42)=4085 dense=201.368 reuse1=53.5115
+[breakeven    81.4s] ep 21: L=256 N=362 pass(e1)=191 pass(n42)=128 dense=22.4056 reuse1=27.1438
+[breakeven    82.6s] ep 22: L=512 N=655 pass(e1)=482 pass(n42)=442 dense=30.0647 reuse1=26.9284
+[breakeven    84.3s] ep 23: L=1024 N=1164 pass(e1)=1012 pass(n42)=958 dense=45.3108 reuse1=29.3788
+[breakeven    87.7s] ep 24: L=2048 N=2202 pass(e1)=2032 pass(n42)=2012 dense=86.5166 reuse1=35.3047
+[breakeven    96.6s] ep 25: L=4096 N=4235 pass(e1)=4085 pass(n42)=4073 dense=201.4293 reuse1=53.6536
+[breakeven    97.3s] ep 26: L=256 N=400 pass(e1)=196 pass(n42)=141 dense=22.7283 reuse1=26.6191
+[breakeven    98.6s] ep 27: L=512 N=654 pass(e1)=493 pass(n42)=454 dense=29.0607 reuse1=27.3264
+[breakeven   100.2s] ep 28: L=1024 N=1153 pass(e1)=1007 pass(n42)=970 dense=47.7635 reuse1=29.8808
+[breakeven   103.5s] ep 29: L=2048 N=2191 pass(e1)=2036 pass(n42)=2014 dense=92.1487 reuse1=36.1591
+[breakeven   111.9s] ep 30: L=4096 N=4234 pass(e1)=4084 pass(n42)=4075 dense=179.0985 reuse1=49.2384
+[breakeven   113.5s] ep 31: L=256 N=384 pass(e1)=203 pass(n42)=159 dense=22.5002 reuse1=26.6906
+[breakeven   114.4s] ep 32: L=512 N=651 pass(e1)=456 pass(n42)=391 dense=30.2353 reuse1=27.4899
+[breakeven   116.1s] ep 33: L=1024 N=1173 pass(e1)=1004 pass(n42)=976 dense=47.5963 reuse1=30.1607
+[breakeven   119.5s] ep 34: L=2048 N=2172 pass(e1)=2028 pass(n42)=2007 dense=83.4639 reuse1=35.2714
+[breakeven   128.2s] ep 35: L=4096 N=4205 pass(e1)=4089 pass(n42)=4079 dense=193.6105 reuse1=52.402
+[breakeven   129.3s] ep 36: L=256 N=401 pass(e1)=186 pass(n42)=107 dense=22.6178 reuse1=26.7909
+[breakeven   130.5s] ep 37: L=512 N=653 pass(e1)=501 pass(n42)=475 dense=29.9915 reuse1=27.464
+[breakeven   132.1s] ep 38: L=1024 N=1174 pass(e1)=1008 pass(n42)=984 dense=45.4983 reuse1=29.691
+[breakeven   135.3s] ep 39: L=2048 N=2186 pass(e1)=2036 pass(n42)=2007 dense=85.9269 reuse1=35.6243
+[breakeven   143.7s] ep 40: L=4096 N=4248 pass(e1)=4091 pass(n42)=4086 dense=178.6467 reuse1=49.4172
+[breakeven   143.7s] wrote results/raw/kvbreakeven_h100_qwen3-8b.csv (720 rows, 40 episodes)
+== node state at end:
+15.30 15.66 14.89 19/2384 1700449
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1980 MHz, 2619 MHz, 165.49 W, 55, 0x0000000000000000
+== exit code 0 at Wed Dec  2 22:15:51 CST 2026
