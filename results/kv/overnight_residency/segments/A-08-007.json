@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7744,
+        "dense_near_full": 2737,
+        "dense_reusable_tokens": 2915808,
+        "eligible_span": 465,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 226,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 11,
+        "2": 31
+      },
+      "changed_tasks": {
+        "0": [
+          "fsspec__filesystem_spec-1465",
+          "google__importlab-13"
+        ],
+        "1": [
+          "fsspec__filesystem_spec-1465",
+          "google__importlab-13"
+        ],
+        "2": [
+          "fsspec__filesystem_spec-1465",
+          "google__importlab-13"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7744,
+        "dense_near_full": 2737,
+        "dense_reusable_tokens": 2915808,
+        "eligible_span": 465,
+        "exact_history": 74,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 200,
+        "two_distinct_nontarget": 121,
+        "two_local_origins": 143
+      }
+    }
+  },
+  "families": {
+    "0af5f50d49c330a5530b4885bb54f0402c9f57647f4221f57ed7e324ab7c4f28": {
+      "prior_count": 2,
+      "repo": "google__importlab",
+      "task": "google__importlab-13",
+      "unit": "c1ee042006aa9a1ae4794b2af7076467acd2dacfc368cd9c740f3ae999175412"
+    },
+    "435b974a2f9ed01de8354a675877d718762b26335cacae891668fa17e359a7de": {
+      "prior_count": 1,
+      "repo": "fsspec__filesystem_spec",
+      "task": "fsspec__filesystem_spec-1465",
+      "unit": "5d6b7c42d64290e775bcbd66696ecd84b350e2041566c19b7ed3fdd45f911929"
+    },
+    "6b9f2993757298620e60fc5e4d31dbfcf2aad7234591a558478a62dfb38e83fa": {
+      "prior_count": 1,
+      "repo": "google__importlab",
+      "task": "google__importlab-13",
+      "unit": "c1ee042006aa9a1ae4794b2af7076467acd2dacfc368cd9c740f3ae999175412"
+    },
+    "9d42be374fefbf0fd5667b85a33cffb4dbd47be2178108d2fe220b7aed911a99": {
+      "prior_count": 2,
+      "repo": "fsspec__filesystem_spec",
+      "task": "fsspec__filesystem_spec-1465",
+      "unit": "2f6bedb5d72b768a8f28ed8a5f233185420bbb86b56dc1f9111a7ee7df024964"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "361ae46f4208e5ea5daa0c297edc14844892556156dfb95f1881c106a942ccce",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 7,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

@@ -1,0 +1,72 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6357,
+        "dense_near_full": 1271,
+        "dense_reusable_tokens": 1414576,
+        "eligible_span": 335,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 74,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 1,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "planetlabs__planet-client-python-988",
+          "pydantic__pydantic-2338"
+        ],
+        "1": [
+          "recurly__recurly-client-python-372"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6357,
+        "dense_near_full": 1271,
+        "dense_reusable_tokens": 1414576,
+        "eligible_span": 335,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 44,
+        "two_distinct_nontarget": 3,
+        "two_local_origins": 32
+      }
+    }
+  },
+  "families": {
+    "71bcb01391999a7d765477081d8e26768969b3f5b7ac8d56e2b896c89101642c": {
+      "prior_count": 1,
+      "repo": "recurly__recurly-client-python",
+      "task": "recurly__recurly-client-python-372",
+      "unit": "c9d2600f12ba2f8d96b14de91b443e1094815b3d93c4df6760dc4d60c8097898"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "442a20cf24878cd22004d214aab696e31428d882a844b777f75b366e2362147d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 0,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

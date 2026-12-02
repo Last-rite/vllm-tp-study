@@ -1,0 +1,104 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6217,
+        "dense_near_full": 1420,
+        "dense_reusable_tokens": 1489088,
+        "eligible_span": 332,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 112,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 9,
+        "1": 6,
+        "2": 8
+      },
+      "changed_tasks": {
+        "0": [
+          "manuzhang__mkdocs-htmlproofer-plugin-75",
+          "mozilla__bleach-432",
+          "oasis-open__cti-python-stix2-402",
+          "okigan__awscurl-139",
+          "omni-us__jsonargparse-468"
+        ],
+        "1": [
+          "marshmallow-code__apispec-568",
+          "mozilla__bleach-432",
+          "okigan__awscurl-139"
+        ],
+        "2": [
+          "mozilla__bleach-432",
+          "okigan__awscurl-139"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6217,
+        "dense_near_full": 1420,
+        "dense_reusable_tokens": 1489088,
+        "eligible_span": 332,
+        "exact_history": 12,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 79,
+        "two_distinct_nontarget": 35,
+        "two_local_origins": 59
+      }
+    }
+  },
+  "families": {
+    "3c6dd6fc8d372987f66db6f9577164ce5db9fe4d5be8e9b460099e51eca1cd7e": {
+      "prior_count": 1,
+      "repo": "okigan__awscurl",
+      "task": "okigan__awscurl-139",
+      "unit": "19ff76cbf82445306e6337691b18d1dafca9f536493c1005d9f0381d5022b482"
+    },
+    "4b6008fd26ef9ab85a512a7368d22c8c6372a3bc53163d5525e3c98b49011672": {
+      "prior_count": 2,
+      "repo": "okigan__awscurl",
+      "task": "okigan__awscurl-139",
+      "unit": "f07e70b1cd26d276858ca2efc4faae83c527fd189855560d8f536efa858cf2fa"
+    },
+    "57197067d061cb1ff3321b828fe8f1819fa1341be94c1d8ffb7228f7b2df105f": {
+      "prior_count": 2,
+      "repo": "mozilla__bleach",
+      "task": "mozilla__bleach-432",
+      "unit": "44b3985a8d7dc9d10d30a8f3f60a4e3585da786de6e2a60ba9493e3e4c9010f6"
+    },
+    "80d98751037be0214b4842480b59f82be892260fc98cb7ad741801e99ddae3c2": {
+      "prior_count": 1,
+      "repo": "mozilla__bleach",
+      "task": "mozilla__bleach-432",
+      "unit": "44b3985a8d7dc9d10d30a8f3f60a4e3585da786de6e2a60ba9493e3e4c9010f6"
+    },
+    "bc8625c522d9c7c847ce8ed93cb5e211ea622a1411f935991fe5b9a92833df11": {
+      "prior_count": 1,
+      "repo": "marshmallow-code__apispec",
+      "task": "marshmallow-code__apispec-568",
+      "unit": "4e14bf906f3c44a7498624527f76b67feb29adfdedfe6e8e4da6583f240d051a"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "2530d7e7d628894d95b3ae688df22a3981ed673732d35e6dc1d35baacae8eb32",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 20,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

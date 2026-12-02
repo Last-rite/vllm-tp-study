@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6688,
+        "dense_near_full": 1296,
+        "dense_reusable_tokens": 1444144,
+        "eligible_span": 650,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 269,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 24,
+        "2": 24
+      },
+      "changed_tasks": {
+        "0": [
+          "crccheck__project_runpy-17",
+          "googleapis__python-containeranalysis-251"
+        ],
+        "1": [
+          "googleapis__python-containeranalysis-251",
+          "iterative__dvc-3650"
+        ],
+        "2": [
+          "googleapis__python-containeranalysis-251"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6688,
+        "dense_near_full": 1296,
+        "dense_reusable_tokens": 1444144,
+        "eligible_span": 650,
+        "exact_history": 87,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 225,
+        "two_distinct_nontarget": 140,
+        "two_local_origins": 159
+      }
+    }
+  },
+  "families": {
+    "065e670c325a2beaceb4ac760279475511d6f24947a32b43121ce8f4a94a0be2": {
+      "prior_count": 2,
+      "repo": "googleapis__python-containeranalysis",
+      "task": "googleapis__python-containeranalysis-251",
+      "unit": "e9490cfafc7f1380dfc48201ab2223b62cac27eb217de606e459f1f419e58800"
+    },
+    "09cf612e0e3f70d0825a3abbbe3ddd3c0167c31950ab9f636b1c919e35fc56b4": {
+      "prior_count": 1,
+      "repo": "googleapis__python-containeranalysis",
+      "task": "googleapis__python-containeranalysis-251",
+      "unit": "e9490cfafc7f1380dfc48201ab2223b62cac27eb217de606e459f1f419e58800"
+    },
+    "412b305e078b331260bb8d42095f337f8139c4fb99c003d97a815704b1bb8948": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3650",
+      "unit": "b29530cc610f0170c0494c24319edf7d6224f239d94944629ee2a48e87053f26"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "aab9e45b04fc6f960dc3db1e4a4e157c3959b9095988f5cf07eee19d5046b9bb",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 9,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

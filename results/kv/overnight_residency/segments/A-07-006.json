@@ -1,0 +1,132 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7016,
+        "dense_near_full": 1367,
+        "dense_reusable_tokens": 1539184,
+        "eligible_span": 407,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 150,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 7,
+        "2": 33
+      },
+      "changed_tasks": {
+        "0": [
+          "elastic__elasticsearch-py-569",
+          "encode__starlette-8",
+          "enthought__traits-futures-187",
+          "iterative__dvc-4785",
+          "iterative__dvc-4848"
+        ],
+        "1": [
+          "duo-labs__parliament-6",
+          "enthought__traits-futures-187",
+          "ishepard__pydriller-231",
+          "iterative__dvc-4785",
+          "iterative__dvc-4848"
+        ],
+        "2": [
+          "duo-labs__parliament-6",
+          "enthought__traits-futures-187",
+          "ishepard__pydriller-231",
+          "iterative__dvc-4785"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7016,
+        "dense_near_full": 1367,
+        "dense_reusable_tokens": 1539184,
+        "eligible_span": 407,
+        "exact_history": 6,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 116,
+        "two_distinct_nontarget": 52,
+        "two_local_origins": 76
+      }
+    }
+  },
+  "families": {
+    "0c73aea899d00dc03bdf3a2f558ba3b25fb3f8750b8efde7e9a2479c2573323e": {
+      "prior_count": 2,
+      "repo": "duo-labs__parliament",
+      "task": "duo-labs__parliament-6",
+      "unit": "4929fad820a16747e5bc0f20e681165e518e49b34d5dcda2094f6923bf3d0647"
+    },
+    "1d8c34f19597f73aba65fe227a05d4d5b7cd8a3a1ccdb284895ec9fc6785b84a": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4785",
+      "unit": "b42099df08678564154c383d5d3d781930476590685b979f93ad30225fb5d67f"
+    },
+    "392a5f03182dcc0dc04ecfc522545a509d8476f676ca5614d8fd6129fa3cc193": {
+      "prior_count": 2,
+      "repo": "enthought__traits-futures",
+      "task": "enthought__traits-futures-187",
+      "unit": "b971de33d0ec6666d4180978f9810610af53c179a7ad7c548f6c94cefef42ec9"
+    },
+    "55ef48d229eee28af3b73da0aeee9c4cf17eb79c550425022b565faac3484a0e": {
+      "prior_count": 2,
+      "repo": "ishepard__pydriller",
+      "task": "ishepard__pydriller-231",
+      "unit": "09fad78d1130e3eaa48b6d88b9dd934c4b8a2cef2994d160729bf4770b91e9e4"
+    },
+    "815f12ffe421f74bd12093a4e1d7e80efe994c3d686e07175bd36f1fbad9782e": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4848",
+      "unit": "4518e36888a711956d5026fefcdb2313bfa166be06fe9c7cca73f4340b02ef42"
+    },
+    "855b2398cd93ca8476a3319c85585c17e684d5503f1548a441d6dda330e90a2e": {
+      "prior_count": 1,
+      "repo": "enthought__traits-futures",
+      "task": "enthought__traits-futures-187",
+      "unit": "1d057f927e2cd75cd2cea6ed602077e9942c0111459026299490da19759d5160"
+    },
+    "a755c1e28c382ca439e6ee647c62aa224b82b3f1d7bdf749e5afc9be8de6970a": {
+      "prior_count": 1,
+      "repo": "ishepard__pydriller",
+      "task": "ishepard__pydriller-231",
+      "unit": "f346b9e9dc36d01193856c00689f5bc3245f8df21d78bdcaf4f3051e6a82d86c"
+    },
+    "b1f85b43cbadb3e75b3db224a9fbe0f85579b83d206d62bb0e7b7c644ef930da": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4785",
+      "unit": "b42099df08678564154c383d5d3d781930476590685b979f93ad30225fb5d67f"
+    },
+    "d16c0326774e975d36eeef4ba2fd88db880c59c37febb2811e2b52f73c40aafd": {
+      "prior_count": 1,
+      "repo": "duo-labs__parliament",
+      "task": "duo-labs__parliament-6",
+      "unit": "4929fad820a16747e5bc0f20e681165e518e49b34d5dcda2094f6923bf3d0647"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "ef53a61bae8f28264339ba25f2a2043d5c9b8738e756d1caf2ca2202fe6ab85c",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 6,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

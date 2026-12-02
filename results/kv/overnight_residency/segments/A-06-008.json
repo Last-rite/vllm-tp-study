@@ -1,0 +1,104 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 1,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "pydantic__pydantic-794"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5572,
+        "dense_near_full": 1144,
+        "dense_reusable_tokens": 1269712,
+        "eligible_span": 412,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 118,
+        "two_distinct_nontarget": 1,
+        "two_local_origins": 6
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 7,
+        "2": 7
+      },
+      "changed_tasks": {
+        "0": [
+          "Netuitive__netuitive-statsd-14",
+          "pydantic__pydantic-794",
+          "scrapy__w3lib-66"
+        ],
+        "1": [
+          "CS-SI__eodag-592",
+          "Netuitive__netuitive-statsd-14",
+          "pydantic__pydantic-794",
+          "scrapy__w3lib-66"
+        ],
+        "2": [
+          "CS-SI__eodag-592"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5572,
+        "dense_near_full": 1144,
+        "dense_reusable_tokens": 1269712,
+        "eligible_span": 412,
+        "exact_history": 21,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 96,
+        "two_distinct_nontarget": 41,
+        "two_local_origins": 67
+      }
+    }
+  },
+  "families": {
+    "04193047d5979b3e14d6c4138e4def4ce70e83f7afd2db9332605f9830d61669": {
+      "prior_count": 2,
+      "repo": "CS-SI__eodag",
+      "task": "CS-SI__eodag-592",
+      "unit": "3075008a59425aee2d48aa2f052f42b0225c4189ec9e4a7d041851b57eb4027d"
+    },
+    "092b738c76ca8278d44b99dc44fc7993b8d36fb6212fab4b7dabb6b035d57498": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-794",
+      "unit": "05a04d61ceed0f2bd7a97e14d87d069bc67f4d5a48545ac55d8ede8602f7b376"
+    },
+    "2ba808981342478ce91ad39828c9552e533a02f488cb36d7367165db91c34224": {
+      "prior_count": 1,
+      "repo": "scrapy__w3lib",
+      "task": "scrapy__w3lib-66",
+      "unit": "b908c04cbabca3d9b2e71273684d1f27a5d383199e1bbb6a22decbd01b4d63fa"
+    },
+    "fcf6eb8d96e87ef1f8848af67ea325f388774225edf62ab74ff228e9e3882eb2": {
+      "prior_count": 1,
+      "repo": "CS-SI__eodag",
+      "task": "CS-SI__eodag-592",
+      "unit": "3075008a59425aee2d48aa2f052f42b0225c4189ec9e4a7d041851b57eb4027d"
+    },
+    "fd414a576cbeeb29b5af35a60ee8727ae695caae1b0edd933e8e574076dbfedd": {
+      "prior_count": 1,
+      "repo": "Netuitive__netuitive-statsd",
+      "task": "Netuitive__netuitive-statsd-14",
+      "unit": "8ee40089c334c1339a8b16d9763fa7afe29a758d80a0dc691ca0bc830e70575c"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "9b8666eda4b2a5ec157472bc7c6be8931d5120a9af73494cf6173394cd396616",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 8,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

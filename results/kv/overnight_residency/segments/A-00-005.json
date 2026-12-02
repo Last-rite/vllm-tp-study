@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 9575,
+        "dense_near_full": 2803,
+        "dense_reusable_tokens": 2989328,
+        "eligible_span": 480,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 200,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 5,
+        "2": 4
+      },
+      "changed_tasks": {
+        "0": [
+          "Backblaze__B2_Command_Line_Tool-180",
+          "andialbrecht__sqlparse-445",
+          "serge-sans-paille__gast-59"
+        ],
+        "1": [
+          "andialbrecht__sqlparse-445",
+          "serge-sans-paille__gast-59"
+        ],
+        "2": [
+          "andialbrecht__sqlparse-445",
+          "serge-sans-paille__gast-59"
+        ]
+      },
+      "funnel": {
+        "arrivals": 9575,
+        "dense_near_full": 2803,
+        "dense_reusable_tokens": 2989328,
+        "eligible_span": 480,
+        "exact_history": 4,
+        "exact_history_dense_miss": 2,
+        "residual": 2,
+        "sparse": 158,
+        "two_distinct_nontarget": 19,
+        "two_local_origins": 83
+      }
+    }
+  },
+  "families": {
+    "1884bcd3a70a7a42d9e463a720150c71e0850dc6953254afeec7d7fa393dfbe4": {
+      "prior_count": 1,
+      "repo": "serge-sans-paille__gast",
+      "task": "serge-sans-paille__gast-59",
+      "unit": "cf061fc95dfb4f69c63f135821557969c0eeb538c68d922d550a3d9a4d312914"
+    },
+    "2765b53a22ad39b8803094d717613558d27bbc0b670d7b0ac955f12d2276d205": {
+      "prior_count": 1,
+      "repo": "andialbrecht__sqlparse",
+      "task": "andialbrecht__sqlparse-445",
+      "unit": "748df1c83b988a4331bc999f4f02de8f25c2ad0d8775eae282a3afec614fdb66"
+    },
+    "508be4e5752ca786622354f79eede5c6a197127a27f96ff6100de3c7e3d32d6a": {
+      "prior_count": 2,
+      "repo": "serge-sans-paille__gast",
+      "task": "serge-sans-paille__gast-59",
+      "unit": "cf061fc95dfb4f69c63f135821557969c0eeb538c68d922d550a3d9a4d312914"
+    },
+    "d0f68dfa8ad410ae29fb4fa50a7173af3614a833499e40b847905d5c452953aa": {
+      "prior_count": 2,
+      "repo": "andialbrecht__sqlparse",
+      "task": "andialbrecht__sqlparse-445",
+      "unit": "748df1c83b988a4331bc999f4f02de8f25c2ad0d8775eae282a3afec614fdb66"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "ff822e87cc6ce6ba700b5bac7bf20ed85728e7c925de40ffbec20e14110bb3ed",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 5,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

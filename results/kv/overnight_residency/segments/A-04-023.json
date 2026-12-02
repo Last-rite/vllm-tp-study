@@ -1,0 +1,91 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": [
+          "smok-serwis__coolamqp-28"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6140,
+        "dense_near_full": 1178,
+        "dense_reusable_tokens": 1318416,
+        "eligible_span": 337,
+        "exact_history": 18,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 93,
+        "two_distinct_nontarget": 20,
+        "two_local_origins": 20
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 9,
+        "1": 5,
+        "2": 2
+      },
+      "changed_tasks": {
+        "0": [
+          "python-visualization__folium-1213",
+          "repobee__repobee-449",
+          "seequent__pure_interface-54",
+          "smok-serwis__coolamqp-28"
+        ],
+        "1": [
+          "python-visualization__folium-1213",
+          "smok-serwis__coolamqp-28"
+        ],
+        "2": [
+          "smok-serwis__coolamqp-28"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6140,
+        "dense_near_full": 1178,
+        "dense_reusable_tokens": 1318416,
+        "eligible_span": 337,
+        "exact_history": 16,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 75,
+        "two_distinct_nontarget": 35,
+        "two_local_origins": 62
+      }
+    }
+  },
+  "families": {
+    "1d6832b5e7e46148372f297bfc25f5fbfd48c73f1b360759f2c563280c43ed4b": {
+      "prior_count": 1,
+      "repo": "python-visualization__folium",
+      "task": "python-visualization__folium-1213",
+      "unit": "67f21187f2cfeb155e4d3273c05a10f10a9665d76c720341fba8021c04a2ac80"
+    },
+    "44b812471ae50eb24a7e054772cb10c07f4c6cda9dc7b14641689aa7c5b2027e": {
+      "prior_count": 1,
+      "repo": "smok-serwis__coolamqp",
+      "task": "smok-serwis__coolamqp-28",
+      "unit": "f37b33d1e94303f04097b029be65e0e8a9f91b8538852167176680f29fea9de2"
+    },
+    "92a13bd70a6cacc590f8ee26f3270ffca16d4a3762977842b2a0b3297dc99ec4": {
+      "prior_count": 2,
+      "repo": "smok-serwis__coolamqp",
+      "task": "smok-serwis__coolamqp-28",
+      "unit": "f37b33d1e94303f04097b029be65e0e8a9f91b8538852167176680f29fea9de2"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "e4e8f23b3cdba634a8bc74ab69961dcb6772d8b09da33f55451a27b5e1c8823c",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 23,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

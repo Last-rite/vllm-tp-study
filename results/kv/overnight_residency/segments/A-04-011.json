@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5590,
+        "dense_near_full": 1176,
+        "dense_reusable_tokens": 1298160,
+        "eligible_span": 288,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 66,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 1
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 5,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "AzureAD__microsoft-authentication-library-for-python-312",
+          "ClarkSource__k8t-40",
+          "sdss__clu-88",
+          "valayDave__tell-me-your-secrets-37"
+        ],
+        "1": [
+          "AzureAD__microsoft-authentication-library-for-python-312",
+          "sdss__clu-88",
+          "valayDave__tell-me-your-secrets-37"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5590,
+        "dense_near_full": 1176,
+        "dense_reusable_tokens": 1298160,
+        "eligible_span": 288,
+        "exact_history": 1,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 47,
+        "two_distinct_nontarget": 10,
+        "two_local_origins": 15
+      }
+    }
+  },
+  "families": {
+    "41e9bb8752b5c29224a14123540c60307841955ec9c1ca2669c012fa63ae251d": {
+      "prior_count": 1,
+      "repo": "AzureAD__microsoft-authentication-library-for-python",
+      "task": "AzureAD__microsoft-authentication-library-for-python-312",
+      "unit": "de4abd8d0287c8fed544417cca87eac6d5d00f36cd8c1e5e700e734d2c330245"
+    },
+    "a95fc480674aeeae175b52fa8ec4ceef64d00eac5e7369160c38f40c6a77fb25": {
+      "prior_count": 1,
+      "repo": "sdss__clu",
+      "task": "sdss__clu-88",
+      "unit": "6b796281aae57cdc13dd5365f949ff0784b057a0e8ff6acf5f642654262f55db"
+    },
+    "f0f2fa7962700cb436f55e83104bfe79a6f9edc66fb4cf673141e2c38c90fbd4": {
+      "prior_count": 1,
+      "repo": "valayDave__tell-me-your-secrets",
+      "task": "valayDave__tell-me-your-secrets-37",
+      "unit": "8090da79acc860be761104c0fae7a856cfacbff814ae916b8c1821184511739d"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "2d420bbd0191ded318ee73e3fc5d619b6ff9805f3d420fef27ef5b59b1855f24",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 11,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

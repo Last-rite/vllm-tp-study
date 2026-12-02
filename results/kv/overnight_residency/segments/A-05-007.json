@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7751,
+        "dense_near_full": 2217,
+        "dense_reusable_tokens": 2342320,
+        "eligible_span": 522,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 284,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 8,
+        "1": 31,
+        "2": 31
+      },
+      "changed_tasks": {
+        "0": [
+          "pypa__hatch-422",
+          "python-jsonschema__check-jsonschema-356",
+          "radish-bdd__radish-307"
+        ],
+        "1": [
+          "pypa__hatch-422",
+          "radish-bdd__radish-307",
+          "stopthatcow__zazu-184"
+        ],
+        "2": [
+          "pypa__hatch-422",
+          "radish-bdd__radish-307",
+          "stopthatcow__zazu-184"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7751,
+        "dense_near_full": 2217,
+        "dense_reusable_tokens": 2342320,
+        "eligible_span": 522,
+        "exact_history": 24,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 235,
+        "two_distinct_nontarget": 95,
+        "two_local_origins": 170
+      }
+    }
+  },
+  "families": {
+    "01ab777b69f24e36d6a6d945d1aa9de1c03d845901e48f1321d21d141d0e3639": {
+      "prior_count": 1,
+      "repo": "pypa__hatch",
+      "task": "pypa__hatch-422",
+      "unit": "8212894d66e08c776e8efad1a9b40528582469023027bd19ead0b7ba8f42b4b8"
+    },
+    "01bb25d60fa5f4354443a0fb71b9cc82dec4673ba88e1eb3c8431f543c9ca941": {
+      "prior_count": 2,
+      "repo": "radish-bdd__radish",
+      "task": "radish-bdd__radish-307",
+      "unit": "6d04a2d9a6328508bdedd223537c9dca46e8827de1cdf20aefaaed56a0adc124"
+    },
+    "052c89bb0f5c02f37973f2c6496e023d2ed475efc07692d8fd47e78c9ee72b1e": {
+      "prior_count": 1,
+      "repo": "radish-bdd__radish",
+      "task": "radish-bdd__radish-307",
+      "unit": "6d04a2d9a6328508bdedd223537c9dca46e8827de1cdf20aefaaed56a0adc124"
+    },
+    "0b6c6cfe10d001ca91486d26ce83a0140e03e63b686d642bfc4b22f7ff873ab8": {
+      "prior_count": 2,
+      "repo": "pypa__hatch",
+      "task": "pypa__hatch-422",
+      "unit": "eb4bf195265d1f0af62281a99fe1626417e804fe43a4edb701d9a52336c660ef"
+    },
+    "12cdd7a5bede21abe5f34b62678a778f7ca9f9915fe8fa9512ff82a41a0db212": {
+      "prior_count": 2,
+      "repo": "stopthatcow__zazu",
+      "task": "stopthatcow__zazu-184",
+      "unit": "139597c59c1582739116a5bef71d441e373d72097c9619eec01c917658932589"
+    },
+    "e6068eadb3f21aca3db25ed8e3c7561c0055e397200c7231edc66dd51d680b00": {
+      "prior_count": 1,
+      "repo": "stopthatcow__zazu",
+      "task": "stopthatcow__zazu-184",
+      "unit": "139597c59c1582739116a5bef71d441e373d72097c9619eec01c917658932589"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "219f5f2fcc237ee5dbb4a7cf7af96a503202cb88ba429d78979ff59d70b38b0a",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 7,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

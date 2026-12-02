@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5549,
+        "dense_near_full": 1179,
+        "dense_reusable_tokens": 1307792,
+        "eligible_span": 467,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 258,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 10,
+        "2": 31
+      },
+      "changed_tasks": {
+        "0": [
+          "ARMmbed__greentea-250",
+          "Adyen__adyen-python-api-library-276",
+          "Pylons__webob-372",
+          "Viatorus__quom-46"
+        ],
+        "1": [
+          "Adyen__adyen-python-api-library-276",
+          "Viatorus__quom-46"
+        ],
+        "2": [
+          "Adyen__adyen-python-api-library-276",
+          "Viatorus__quom-46"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5549,
+        "dense_near_full": 1179,
+        "dense_reusable_tokens": 1307792,
+        "eligible_span": 467,
+        "exact_history": 6,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 201,
+        "two_distinct_nontarget": 58,
+        "two_local_origins": 144
+      }
+    }
+  },
+  "families": {
+    "06863feb0aac05376952284ea62e558aed09e29180216276d94244ef1321ae9f": {
+      "prior_count": 2,
+      "repo": "Adyen__adyen-python-api-library",
+      "task": "Adyen__adyen-python-api-library-276",
+      "unit": "163e9dd71fe07c8bc6dcf2b62dbd59b696f7fa61a57cbda1bd7be0a358c7aba8"
+    },
+    "0d29da13d0195127dfabf784bfb5db25bdd3d0bcc043e4d9f787be1be07969cd": {
+      "prior_count": 1,
+      "repo": "Adyen__adyen-python-api-library",
+      "task": "Adyen__adyen-python-api-library-276",
+      "unit": "163e9dd71fe07c8bc6dcf2b62dbd59b696f7fa61a57cbda1bd7be0a358c7aba8"
+    },
+    "20398655b46d0ecd5f9379e5a735615657cd77d74d187cfa3c1e9b3453c6ecfa": {
+      "prior_count": 1,
+      "repo": "Viatorus__quom",
+      "task": "Viatorus__quom-46",
+      "unit": "30d6541a579245c63f0db549368488bc8b7936bc5aa19b1f094e68a097b75c1c"
+    },
+    "92580868659fb17bf24db5b283171d88d23101cd26b161b7d0c3cda3d62a5e20": {
+      "prior_count": 2,
+      "repo": "Viatorus__quom",
+      "task": "Viatorus__quom-46",
+      "unit": "30d6541a579245c63f0db549368488bc8b7936bc5aa19b1f094e68a097b75c1c"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "e5d7a2f04b5399d02ffc8836343d7cc22d4ba2a94c97cb19836cbeea6d639399",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 12,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

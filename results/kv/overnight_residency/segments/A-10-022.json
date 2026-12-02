@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8152,
+        "dense_near_full": 1253,
+        "dense_reusable_tokens": 1545296,
+        "eligible_span": 642,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 282,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 7,
+        "2": 114
+      },
+      "changed_tasks": {
+        "0": [
+          "colinfike__easy-ptvsd-2",
+          "geopandas__geopandas-2542"
+        ],
+        "1": [
+          "colinfike__easy-ptvsd-2",
+          "geopandas__geopandas-2542"
+        ],
+        "2": [
+          "colinfike__easy-ptvsd-2"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8152,
+        "dense_near_full": 1253,
+        "dense_reusable_tokens": 1545296,
+        "eligible_span": 642,
+        "exact_history": 6,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 220,
+        "two_distinct_nontarget": 132,
+        "two_local_origins": 205
+      }
+    }
+  },
+  "families": {
+    "01cab2d8916681657373e73c7eec0d9b946fc53f6cd088cbac995e0270deb0e2": {
+      "prior_count": 2,
+      "repo": "colinfike__easy-ptvsd",
+      "task": "colinfike__easy-ptvsd-2",
+      "unit": "e7094ddd564148ba53670eebce2eb02293ff69363aef52bc01d79faa4bc93985"
+    },
+    "6df1b7d53be62922cf562d3702c2f86c2d01acbd052627d5e925fd4af441689c": {
+      "prior_count": 1,
+      "repo": "colinfike__easy-ptvsd",
+      "task": "colinfike__easy-ptvsd-2",
+      "unit": "e7094ddd564148ba53670eebce2eb02293ff69363aef52bc01d79faa4bc93985"
+    },
+    "a2bbbdc3809f935759bc349b0982508d0f978db3fc4c9ebcbb894d2859f2d554": {
+      "prior_count": 1,
+      "repo": "geopandas__geopandas",
+      "task": "geopandas__geopandas-2542",
+      "unit": "8bed14694ca5fbb457fb0a299b89ad00cb5122693045575c44b721b64581aef0"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "be0eaa5ab06b5c27205385d72266ab407b307e9a7915328a08639b177fb8a47b",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 22,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

@@ -1,0 +1,116 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8784,
+        "dense_near_full": 2212,
+        "dense_reusable_tokens": 2465312,
+        "eligible_span": 507,
+        "exact_history": 1,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 225,
+        "two_distinct_nontarget": 2,
+        "two_local_origins": 2
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 7,
+        "1": 12,
+        "2": 12
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-4108",
+          "iterative__dvc-4282",
+          "iterative__dvc-8823"
+        ],
+        "1": [
+          "inducer__pytools-222",
+          "iterative__dvc-3299",
+          "iterative__dvc-4108",
+          "iterative__dvc-4282"
+        ],
+        "2": [
+          "iterative__dvc-3299",
+          "iterative__dvc-4108",
+          "iterative__dvc-4282"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8784,
+        "dense_near_full": 2212,
+        "dense_reusable_tokens": 2465312,
+        "eligible_span": 507,
+        "exact_history": 142,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 209,
+        "two_distinct_nontarget": 184,
+        "two_local_origins": 193
+      }
+    }
+  },
+  "families": {
+    "0dba4119c9c2423d6555ad1c41d5add06a6a2ac50f0df0b195de7a165557938e": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3299",
+      "unit": "0ed3086e543888cb021098a9fe60fa03ffde6d061f8fdf4cbb596b677252e1da"
+    },
+    "1cf4ee8797370d798d837bf236bbaee315167bbb6f0a9ca218b614f19eec8acf": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4108",
+      "unit": "50bb1c51877c9516c30a40049ed13868574726176921b89e91367c36ee0d314c"
+    },
+    "33e01162733b788536ccd7a59d2bd7774aa9efd6d816aee79b495f7c7f2e816e": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4282",
+      "unit": "78df480add65787f72609a6e5cb95d930332bbace816f7098bb0e031eb41e8d5"
+    },
+    "33e0245795ae727f50c34020168b2155e31a8534d1bd8f45001194e51f024f0d": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3299",
+      "unit": "f9d8966da23c3221f7cdeeca939de4bd623aa68d671876fed22a3753fec763b8"
+    },
+    "5a90a9aeabfac76b156a745d3f3de1c3fba954c803623b641fdfcd00bfa03ad1": {
+      "prior_count": 1,
+      "repo": "inducer__pytools",
+      "task": "inducer__pytools-222",
+      "unit": "8583cb1bf16048337eb3cf26275904b5b79f26453d33777a1c569d9809ea0f6e"
+    },
+    "6016974a4fbb3122161c404aeb0a256484c973c001fee244602871af8fe18ed8": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4108",
+      "unit": "8a2a1cfca7374e7f45e8b0e7091a37b3094ed9386206a1d584a6bbf339f1a64d"
+    },
+    "f9380ee622b1af7347c9398b86248b39fcecafc67695de7ea640e2fdc3ed1645": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4282",
+      "unit": "78df480add65787f72609a6e5cb95d930332bbace816f7098bb0e031eb41e8d5"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "098dddcd1026fccc06d11ab9ae764463f4efb15c046b6041db8dd20fbe85be69",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 5,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

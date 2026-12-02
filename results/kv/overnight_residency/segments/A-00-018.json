@@ -1,0 +1,69 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4795,
+        "dense_near_full": 811,
+        "dense_reusable_tokens": 935456,
+        "eligible_span": 183,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 54,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 0,
+        "1": 1,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "Azure__msrest-for-python-208"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4795,
+        "dense_near_full": 811,
+        "dense_reusable_tokens": 935456,
+        "eligible_span": 183,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 36,
+        "two_distinct_nontarget": 1,
+        "two_local_origins": 39
+      }
+    }
+  },
+  "families": {
+    "ada68e667e812f8aad75f85a3c43793c9962dff529feb183369f03aaa08e06e3": {
+      "prior_count": 1,
+      "repo": "Azure__msrest-for-python",
+      "task": "Azure__msrest-for-python-208",
+      "unit": "5eeef3e74a65d8287ce79c340b0b6f3d92fe351d60742f376d773376a94bb7ef"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "4f17290136971d3399964df1a078bb493dffaf5083913002f5f9cfac034de50a",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 18,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

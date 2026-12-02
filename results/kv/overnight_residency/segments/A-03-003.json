@@ -1,0 +1,110 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6706,
+        "dense_near_full": 1535,
+        "dense_reusable_tokens": 1727360,
+        "eligible_span": 458,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 217,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 10,
+        "1": 6,
+        "2": 38
+      },
+      "changed_tasks": {
+        "0": [
+          "dedupeio__dedupe-837",
+          "en0__dnry-config-4",
+          "iterative__dvc-4031",
+          "iterative__dvc-5265"
+        ],
+        "1": [
+          "dedupeio__dedupe-837",
+          "en0__dnry-config-4",
+          "iterative__dvc-5265"
+        ],
+        "2": [
+          "dedupeio__dedupe-837",
+          "en0__dnry-config-4",
+          "iterative__dvc-5265"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6706,
+        "dense_near_full": 1535,
+        "dense_reusable_tokens": 1727360,
+        "eligible_span": 458,
+        "exact_history": 76,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 187,
+        "two_distinct_nontarget": 132,
+        "two_local_origins": 147
+      }
+    }
+  },
+  "families": {
+    "088b4c61ae30268c2c7ff2d1e8ab8888ac7878f043167b0157146e203d74aaee": {
+      "prior_count": 2,
+      "repo": "en0__dnry-config",
+      "task": "en0__dnry-config-4",
+      "unit": "ff05ccd42284e3fc992479121b696dab30f015f784bf95b98cde277b9a124dbc"
+    },
+    "2838a4e8e24e57f9354d482acd6a9aa5d3b68853047b17ce96100ba00ea7e54e": {
+      "prior_count": 1,
+      "repo": "en0__dnry-config",
+      "task": "en0__dnry-config-4",
+      "unit": "ff05ccd42284e3fc992479121b696dab30f015f784bf95b98cde277b9a124dbc"
+    },
+    "2c89e2c33018f7e77ef06700899429118c962834aa44c67bb38e65f2dab5bb58": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5265",
+      "unit": "8af8b6711dbfb9396e80d05d79b272a38981475e549db6b9387076c3e0d42d68"
+    },
+    "3b1a4d3f421bcd35163da2693b83bbddefa6072f101916b61a6e27ead25f334f": {
+      "prior_count": 2,
+      "repo": "dedupeio__dedupe",
+      "task": "dedupeio__dedupe-837",
+      "unit": "afa23d27a6771c5619ca8efc704d69dc1fa17febe4c8f0d5b68b26aaa15968d3"
+    },
+    "9e74d467225f1e00e5eb4ddd345cf8c1ca17e8e93d9d2c8581b9c8629fda6583": {
+      "prior_count": 1,
+      "repo": "dedupeio__dedupe",
+      "task": "dedupeio__dedupe-837",
+      "unit": "afa23d27a6771c5619ca8efc704d69dc1fa17febe4c8f0d5b68b26aaa15968d3"
+    },
+    "cdf12d396c821f081f71358ae767d2b990714adaf2cc54bbe04c250e92868d3f": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5265",
+      "unit": "8af8b6711dbfb9396e80d05d79b272a38981475e549db6b9387076c3e0d42d68"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "8e0399e8b7538ffbe98107648876a2f611e066dd6f798251e18738b29a0def9d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 3,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

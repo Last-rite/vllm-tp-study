@@ -6,3 +6,13 @@ Times are local to Taipei. CPU verifier predictions of H100 time use the previou
 ## 03:14 CST · Measurement schedule
 
 Two independently sampled panels use 12 source shards, eight interleaved trajectories and two placement rules. Each completed local measurement batch saves a routing lock and target evidence. This journal updates at panel completion and predefined sample sizes.
+
+<!-- coverage-A -->
+## 03:19 CST · Panel A workload coverage
+
+Across 24,576 trajectories and 643,171 arrivals, round robin produced 1,559 changed requests with two genuinely observed verifier histories, two distinct origins, and a miss in both prefix caches. These covered 144 task IDs in 105 repositories. Another 799 requests had one history. Prefix/donor affinity produced 27 dual-history and 10 single-history requests. These counts measure possible choices in the cache model. [Panel evidence](../results/kv/overnight_residency/coverage-A.json)
+
+<!-- portability -->
+## 03:24 CST · CPU verifier control
+
+The local five-block verifier differed from the archived H100 flags on 8 of 1408 eligible row comparisons across four donor/prompt pairs. The largest absolute score difference was 0.000624601. Both sides used the same threshold. [CPU/H100 control](../results/kv/overnight_residency/cpu-portability.json)

@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5223,
+        "dense_near_full": 1117,
+        "dense_reusable_tokens": 1219408,
+        "eligible_span": 313,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 104,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 8,
+        "2": 6
+      },
+      "changed_tasks": {
+        "0": [
+          "Azure__msrest-for-python-167",
+          "yukinarit__pyserde-264"
+        ],
+        "1": [
+          "Azure__msrest-for-python-167",
+          "yukinarit__pyserde-264"
+        ],
+        "2": [
+          "Azure__msrest-for-python-167",
+          "yukinarit__pyserde-264"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5223,
+        "dense_near_full": 1117,
+        "dense_reusable_tokens": 1219408,
+        "eligible_span": 313,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 75,
+        "two_distinct_nontarget": 20,
+        "two_local_origins": 54
+      }
+    }
+  },
+  "families": {
+    "0bc1c64d061230068389447c231fc0b47d34a06022afe61f51736372636c48ab": {
+      "prior_count": 2,
+      "repo": "Azure__msrest-for-python",
+      "task": "Azure__msrest-for-python-167",
+      "unit": "de005dd9728a3b352e195a098a80dd8cca0971aa4c7c779e563033c133352c6e"
+    },
+    "1e0e48e14cb657280d8f833505206bf0bf0dd23e302908f9e4664445cb5c254a": {
+      "prior_count": 2,
+      "repo": "yukinarit__pyserde",
+      "task": "yukinarit__pyserde-264",
+      "unit": "a33f3475eb8e032537e693ea05a922235d61cfaed2061cbac1fab417e7e770cc"
+    },
+    "49738d1ec4c96151cc8d5a1988e46a36c50407e34d863f4099fe8c0c509b6df7": {
+      "prior_count": 1,
+      "repo": "yukinarit__pyserde",
+      "task": "yukinarit__pyserde-264",
+      "unit": "a33f3475eb8e032537e693ea05a922235d61cfaed2061cbac1fab417e7e770cc"
+    },
+    "f2dd7916fdec4b6b7014d6385576ec85bb36855a0270b09671d74d6d5d72f693": {
+      "prior_count": 1,
+      "repo": "Azure__msrest-for-python",
+      "task": "Azure__msrest-for-python-167",
+      "unit": "de005dd9728a3b352e195a098a80dd8cca0971aa4c7c779e563033c133352c6e"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "cf953c63dd5c22ef321c762f279cac82a2ae0fc0747bc0d85e8964d6a74ba07c",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 16,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

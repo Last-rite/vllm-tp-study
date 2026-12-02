@@ -1,0 +1,80 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7477,
+        "dense_near_full": 1849,
+        "dense_reusable_tokens": 2020608,
+        "eligible_span": 349,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 104,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 8,
+        "1": 6,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "Electrostatics__mmcif_pdbx-27",
+          "fatiando__verde-181",
+          "iterative__dvc-3914"
+        ],
+        "1": [
+          "google__mobly-17",
+          "iterative__dvc-3914"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7477,
+        "dense_near_full": 1849,
+        "dense_reusable_tokens": 2020608,
+        "eligible_span": 349,
+        "exact_history": 4,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 71,
+        "two_distinct_nontarget": 18,
+        "two_local_origins": 34
+      }
+    }
+  },
+  "families": {
+    "2926727d47f89d799209d4321a4eb87475de26030d57746dd0e174358d9de44e": {
+      "prior_count": 1,
+      "repo": "google__mobly",
+      "task": "google__mobly-17",
+      "unit": "e43915a3f7b56b4424fe618698fdf55f3450acebfc2777c31c3aa48f20eb9bb5"
+    },
+    "8ec171d7580273a6260ac57c150cc251bb52dedd0100cbe4ac22d7f2bef71876": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3914",
+      "unit": "e1d41855d486c68f5d301827ddd063b3b3ab9ce5b05a7311374fab819a8c623e"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "54ec58435642b059d52400405781f0a2e76ed6a095af507c1849e9e7dc8b2e38",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 15,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

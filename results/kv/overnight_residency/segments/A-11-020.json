@@ -1,0 +1,93 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5078,
+        "dense_near_full": 1249,
+        "dense_reusable_tokens": 1339808,
+        "eligible_span": 491,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 332,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 11,
+        "2": 60
+      },
+      "changed_tasks": {
+        "0": [
+          "allrod5__parameters-validation-3"
+        ],
+        "1": [
+          "allrod5__parameters-validation-3",
+          "astropy__astroquery-2444"
+        ],
+        "2": [
+          "allrod5__parameters-validation-3",
+          "astropy__astroquery-2444"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5078,
+        "dense_near_full": 1249,
+        "dense_reusable_tokens": 1339808,
+        "eligible_span": 491,
+        "exact_history": 49,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 235,
+        "two_distinct_nontarget": 121,
+        "two_local_origins": 262
+      }
+    }
+  },
+  "families": {
+    "00a1ea90ddb98cf5198dfbb95a4a02c9caa17fe5bf7ca9b6beda548c01970a7e": {
+      "prior_count": 1,
+      "repo": "allrod5__parameters-validation",
+      "task": "allrod5__parameters-validation-3",
+      "unit": "8841183587747f2ee8cdd2fe003530d0b97301d5080192e5d665ba1da60b311e"
+    },
+    "03962f43e23284ce55dda385c25b5bb3fae8d09acd64e0d995f74683a4160479": {
+      "prior_count": 2,
+      "repo": "allrod5__parameters-validation",
+      "task": "allrod5__parameters-validation-3",
+      "unit": "8841183587747f2ee8cdd2fe003530d0b97301d5080192e5d665ba1da60b311e"
+    },
+    "842a470db84013577b938dcbc88dddebb98efd4e97b532b9126b247ffa742f03": {
+      "prior_count": 2,
+      "repo": "astropy__astroquery",
+      "task": "astropy__astroquery-2444",
+      "unit": "cecf40102df7f2bf71574fd58f6b5a40f996b57a6220f8fa134c5dc4d1375321"
+    },
+    "dc5e4479a343ef921f87dd92309151721441f402c2b67902862d26e0d7edcdee": {
+      "prior_count": 1,
+      "repo": "astropy__astroquery",
+      "task": "astropy__astroquery-2444",
+      "unit": "cecf40102df7f2bf71574fd58f6b5a40f996b57a6220f8fa134c5dc4d1375321"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "c4d3aba79f97a84cd8c2dc0c9315e966cd441db21324764ecf2b2abb88f54ec6",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 20,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

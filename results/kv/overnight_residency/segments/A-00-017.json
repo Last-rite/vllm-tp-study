@@ -1,0 +1,108 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5890,
+        "dense_near_full": 1146,
+        "dense_reusable_tokens": 1241264,
+        "eligible_span": 450,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 130,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 10,
+        "2": 33
+      },
+      "changed_tasks": {
+        "0": [
+          "pydantic__pydantic-2262",
+          "pydantic__pydantic-2366"
+        ],
+        "1": [
+          "AzureAD__azure-activedirectory-library-for-python-120",
+          "pydantic__pydantic-2262",
+          "pydantic__pydantic-2366"
+        ],
+        "2": [
+          "AzureAD__azure-activedirectory-library-for-python-120",
+          "pydantic__pydantic-2262",
+          "pydantic__pydantic-2366"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5890,
+        "dense_near_full": 1146,
+        "dense_reusable_tokens": 1241264,
+        "eligible_span": 450,
+        "exact_history": 2,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 106,
+        "two_distinct_nontarget": 51,
+        "two_local_origins": 71
+      }
+    }
+  },
+  "families": {
+    "035843d7995a41295bb4413f88bff01052f3c0c853c605995413ab3766ee2f19": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2262",
+      "unit": "9fe1110ba918beccce5f1c3ccc2b9967c1beac90f50823db97f7fa8f075830e7"
+    },
+    "0f6cc68ca7edf6fb32ee023386ecbffa9c1872916794f31673f45a5628d2f7a7": {
+      "prior_count": 2,
+      "repo": "AzureAD__azure-activedirectory-library-for-python",
+      "task": "AzureAD__azure-activedirectory-library-for-python-120",
+      "unit": "c35220222b9dd7480e9bfad5a2575dc2bd2ecf0f60cadddfdcb5243c13a67b7c"
+    },
+    "1087dcf4df0b8852ae78b041399c5c7c699326aba3b39875f3bf125465eec414": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2366",
+      "unit": "7ecca9f5c391ec868b5a332170719f2e883f3e88629c991effb1fd02d5f2d25a"
+    },
+    "174a5764c5c1ab95cc2406658c9b94fb0f1c13cc0cb927e3aeb959a4f513c003": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2366",
+      "unit": "4c4ea7dd5b2ff0469ae42187b232b00f40ca3a5fac1b75a1624919cf46513c68"
+    },
+    "1e20bfddae9878adc83660c35aa3a70a4eecbd460dcbbabb68fe19e77c089835": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2262",
+      "unit": "3e30f442d866d57e9198cfa4510b5e6e133b08658f1239886f98d61382a5aa6f"
+    },
+    "49ad875eecc8b4aa506c53e0aa3aa5de6aec6496ae07723d7d496937f883469e": {
+      "prior_count": 1,
+      "repo": "AzureAD__azure-activedirectory-library-for-python",
+      "task": "AzureAD__azure-activedirectory-library-for-python-120",
+      "unit": "c35220222b9dd7480e9bfad5a2575dc2bd2ecf0f60cadddfdcb5243c13a67b7c"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "e8eb76128707103a76042ee2648536f7f068ee440c698faa1593f638b5c1b2c6",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 17,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

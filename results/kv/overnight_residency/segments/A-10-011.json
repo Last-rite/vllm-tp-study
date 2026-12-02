@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7161,
+        "dense_near_full": 1268,
+        "dense_reusable_tokens": 1367312,
+        "eligible_span": 694,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 176,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 17,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "pybel__pybel-460",
+          "pydantic__pydantic-1210",
+          "python__cherry-picker-36",
+          "valohai__valohai-cli-85"
+        ],
+        "1": [
+          "pybel__pybel-460",
+          "pydantic__pydantic-1210",
+          "valohai__valohai-cli-85"
+        ],
+        "2": [
+          "pydantic__pydantic-1253"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7161,
+        "dense_near_full": 1268,
+        "dense_reusable_tokens": 1367312,
+        "eligible_span": 694,
+        "exact_history": 5,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 139,
+        "two_distinct_nontarget": 30,
+        "two_local_origins": 59
+      }
+    }
+  },
+  "families": {
+    "0adc0d9a210e026f6ad8c4088a5d1a631b2ad3a16a5e2142570aaa13f48a0666": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-1253",
+      "unit": "6d06cef9b8a3b3b53fd6d9ba80bfacf62d51ddd83490b4fb9b0277db38485413"
+    },
+    "17bad5b93d48237131300996284a2c7f89ab1594814957118c683f69a34cd735": {
+      "prior_count": 1,
+      "repo": "valohai__valohai-cli",
+      "task": "valohai__valohai-cli-85",
+      "unit": "7ce751bd21914ffe02c9702525d118288706c7de264ab2921d63b41c58ca53c7"
+    },
+    "25651a5a34399e71bfeaa33c19a5e48d7c7425d8ed4a27abc20943fff355bc62": {
+      "prior_count": 1,
+      "repo": "pybel__pybel",
+      "task": "pybel__pybel-460",
+      "unit": "cf53dc627fa02667a6515b7138234971ed8157babb7179e48690fe4dc5654e12"
+    },
+    "58b537d1e1dc3780f59e056acefb7eb7123112f7dc34c42cde9edec5fdf10844": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-1210",
+      "unit": "79a8856ec14fbc8565af45f1f678ef535ebc9a4e3b52faf213ec7462a73d5f2d"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "f627aedd81d121086f3e666b04c695db8b8b21e841055d0eb398ceacab962b36",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 11,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}
