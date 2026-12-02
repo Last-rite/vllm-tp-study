@@ -29,10 +29,12 @@ def main():
     model.load_state_dict(data,strict=True,assign=True);model.eval().to('cuda')
     with gzip.open('probe.json.gz','rt') as f:spec=json.load(f)
     stage=spec['stage'];assert stage in ('history','reveal')
-    layout=spec.get('layout','swe');assert layout in ('swe','rag','row-history')
+    layout=spec.get('layout','swe');assert layout in ('swe','rag','row-history','question')
     assert (stage=='reveal')==(len(spec.get('decision_sha256',''))==64)
     assert not Path('scores.npz').exists()
     stored={}
+    first_value=None
+    first_article=None
     for e in spec['cases']:
         views=e['views'];n=e['length'];cache={}
         assert set(views)==({'A','B','A2','B2'} if stage=='history' else {'A','B','Z'})
@@ -54,12 +56,22 @@ def main():
             view=views[w+'2'] if stage=='history' else views['Z']
             if view is None:continue
             donor,_=forward(views[w]);fresh,att=forward(view)
+            if layout=='question' and stage=='reveal' and w=='A':
+                article,variant=e['id'].rsplit('/',1)
+                if variant=='A':
+                    assert article!=first_article
+                    first_value=fresh.clone()
+                    first_article=article
+                assert first_article==article
+                difference=(first_value-fresh).abs().max().item()
+                assert difference==0., (article,variant,difference)
+                stored[e['id']+'/v_drift']=np.array(difference)
             heads,kv=att.shape[0],fresh.shape[0]
             grouped=att.reshape(kv,heads//kv,-1).sum(1)
             vec=(grouped*(fresh-donor).abs().sum(-1)).sum(0)/heads
             assert vec.shape==(n,) and torch.isfinite(vec).all()
             k=e['id']+'/'+w
-            if layout=='row-history' and stage=='history':
+            if layout in ('row-history','question') and stage=='history':
                 delta=fresh-donor
                 vec=torch.stack([vec,delta.square().mean((0,2)),delta.abs().mean((0,2))],dim=1)
             assert k not in stored;stored[k]=vec.cpu().numpy()
