@@ -92,6 +92,39 @@ def transfer_figure():
     plt.close(fig)
 
 
+def arrival_figure():
+    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.3), layout='constrained')
+    ax = axes[0]
+    clean(ax, 'When two usable histories survive')
+    eligibility = read('feedback-lag-results')['conditions']
+    for budget, color in ((16384, BLUE), (65536, TEAL)):
+        for placement, style, marker in [('round_robin', '-', 'o'), ('affinity', '--', 's')]:
+            rows = sorted((r for r in eligibility if r['mode']=='full_completion' and
+                          (r['budget'],r['placement'])==(budget,placement)), key=lambda r:r['lag'])
+            label = f"{budget//1024}K · " + ('round robin' if placement=='round_robin' else 'affinity')
+            ax.plot([r['lag'] for r in rows], [100*r['fraction'] for r in rows], linestyle=style,
+                    marker=marker, color=color, label=label, linewidth=1.8, markersize=4.5)
+    ax.set(xticks=[0,2,8,32], xlabel='Later arrivals before publishing a completion',
+           ylabel='Eligible requests in the released trace (%)', ylim=(-.6,23))
+    ax.legend(frameon=False, loc='center', bbox_to_anchor=(.56,.31), fontsize=8, ncol=2)
+    ax = axes[1]
+    clean(ax, 'When the queue asks for a donor choice')
+    results = read('arrival-pattern-results')['summaries']
+    order = ('regular','exponential','groups_of_four','ragpulse_timing')
+    x = np.arange(len(order))
+    for i,(arm,label,color) in enumerate([('count_metadata','Outstanding count',GRAY),
+                                         ('remaining_metadata','Estimated remaining work',TEAL)]):
+        values = [100*results[t]['means'][arm]['tie_fraction'] for t in order]
+        bars=ax.bar(x+(i-.5)*.34,values,width=.32,color=color,label=label)
+        ax.bar_label(bars,labels=[f'{v:.1f}' for v in values],fontsize=8,padding=2)
+    ax.set(xticks=x, xticklabels=['Regular','Exponential','Groups of 4','RAGPulse'],
+           ylim=(0,60),ylabel='Dispatches reaching the donor tie-breaker (%)',xlabel='Arrival pattern at equal mean rate')
+    ax.legend(frameon=False,loc='upper center',fontsize=8,ncol=2)
+    fig.savefig(Path('figures/kv_overnight_arrivals.png'),dpi=165,facecolor='white')
+    plt.close(fig)
+
+
 if __name__=='__main__':
     main()
     transfer_figure()
+    arrival_figure()

@@ -96,6 +96,10 @@ Using history for the *duration of already assigned jobs* also gave little addit
 
 On the physical 17-article cohort, knowing the current repair counts exactly would capture 95% of the 0.910 ms placement opportunity. The worker with fewer repairs was faster on both GPUs in 13 of 15 unequal-count cases. Two repeatable reversals cost 0.195 and 0.543 ms. This supports using repair rows as a useful training target on these inputs, with physical timing as the final outcome. [Row oracle on both H100s](../results/kv/overnight_residency/physical-row-oracle-results.json)
 
+![Effects of completion lag and arrival timing on opportunities for donor selection](../figures/kv_overnight_arrivals.png)
+
+The left panel uses all 34,987 trace arrivals. The right panel uses identical sequences of eligible measured articles and varies only the arrival clock.
+
 **Traffic timing changes how often the policy participates.** We replayed the same service costs and article order at the same mean rate using 30 non-overlapping blocks of public RAGPulse timestamps. Equal spacing and exponential spacing let the remaining-work queue consult donor history on roughly 18% of arrivals. Public timing cut that to 5.3%. History saved 0.35 ms of simulated p95 with equal spacing and 4.84 ms under public timing; the latter interval ran from −8.23 to +19.73 ms and its sign changed across chronological halves. These trials preserve the public timing pattern while assigning previously measured article costs to it. [Arrival timing controls](../results/kv/overnight_residency/arrival-pattern-results.json)
 
 **History can arrive too late even when the passage is cached.** Allowing eight intervening requests before publishing each completed verifier result reduced small-cache round-robin opportunities from 958 to 602. Also delaying cache admission reduced the count to 432. With a 64K cache the same changes produced 7,349, 6,956 and 6,542. Cache churn also changes which requests qualify. These are controlled delays measured in arrivals. [Full trace and generation-aware checks](../results/kv/overnight_residency/feedback-lag-results.json)
