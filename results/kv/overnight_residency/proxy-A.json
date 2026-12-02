@@ -1,58 +1,58 @@
 {
-  "completed": 12,
+  "completed": 16,
   "groups": {
     "1": {
       "arms": {
         "carry": {
-          "excess_rows": 3.3333333333333335,
-          "losses": 2,
+          "excess_rows": 12.875,
+          "losses": 4,
           "repo_saving": {
             "family_bootstrap_95": [
-              -0.1182188333333336,
-              0.11079566666666807
+              -0.6269348749999999,
+              0.025843125000000633
             ],
-            "mean": -0.010565999999999557
+            "mean": -0.2551976249999992
           },
           "row_gap_sign_correct": 4,
-          "row_mae": 36.703125,
-          "row_saving": -1.1666666666666667,
+          "row_mae": 33.63118489583333,
+          "row_saving": -11.25,
           "saving": {
             "family_bootstrap_95": [
-              -0.11117899999999992,
-              0.11079566666666807
+              -0.6398611249999995,
+              0.02947300000000208
             ],
-            "mean": -0.010565999999999557
+            "mean": -0.2551976249999992
           },
-          "switches": 3,
-          "time_gap_mae": 0.8225883559027795,
+          "switches": 5,
+          "time_gap_mae": 0.9179357727864597,
           "wins": 1
         },
         "history": {
-          "excess_rows": 3.3333333333333335,
-          "losses": 2,
+          "excess_rows": 5.875,
+          "losses": 3,
           "repo_saving": {
             "family_bootstrap_95": [
-              -0.1182188333333336,
-              0.11079566666666807
+              -0.24396799999999796,
+              0.0675352500000006
             ],
-            "mean": -0.010565999999999557
+            "mean": -0.07710974999999909
           },
-          "row_gap_sign_correct": 4,
-          "row_mae": 37.88758680555555,
-          "row_saving": -1.1666666666666667,
+          "row_gap_sign_correct": 5,
+          "row_mae": 34.619791666666664,
+          "row_saving": -4.25,
           "saving": {
             "family_bootstrap_95": [
-              -0.11117899999999992,
-              0.11079566666666807
+              -0.23468099999999836,
+              0.0648906250000012
             ],
-            "mean": -0.010565999999999557
+            "mean": -0.07710974999999909
           },
-          "switches": 3,
-          "time_gap_mae": 0.8047625807291681,
+          "switches": 4,
+          "time_gap_mae": 0.8251003372395846,
           "wins": 1
         },
         "metadata": {
-          "excess_rows": 2.1666666666666665,
+          "excess_rows": 1.625,
           "losses": 0,
           "repo_saving": {
             "family_bootstrap_95": [
@@ -61,8 +61,8 @@
             ],
             "mean": 0.0
           },
-          "row_gap_sign_correct": 5,
-          "row_mae": 35.96614583333334,
+          "row_gap_sign_correct": 7,
+          "row_mae": 35.15364583333334,
           "row_saving": 0,
           "saving": {
             "family_bootstrap_95": [
@@ -72,41 +72,65 @@
             "mean": 0.0
           },
           "switches": 0,
-          "time_gap_mae": 0.7686575546874982,
+          "time_gap_mae": 0.6587442942708321,
           "wins": 0
         }
       },
-      "repos": 6,
-      "tasks": 6
+      "repos": 8,
+      "tasks": 8
     },
     "2": {
       "arms": {
         "carry": {
-          "excess_rows": 1,
+          "excess_rows": 0.75,
           "losses": 0,
           "repo_saving": {
             "family_bootstrap_95": [
               0.0,
-              0.0
+              0.7954665000000016
             ],
-            "mean": 0.0
+            "mean": 0.26515550000000054
           },
-          "row_gap_sign_correct": 5,
-          "row_mae": 16.87456597222224,
-          "row_saving": 0,
+          "row_gap_sign_correct": 7,
+          "row_mae": 22.63997395833335,
+          "row_saving": 9.375,
           "saving": {
             "family_bootstrap_95": [
               0.0,
-              0.0
+              0.7954665000000016
             ],
-            "mean": 0.0
+            "mean": 0.26515550000000054
           },
-          "switches": 0,
-          "time_gap_mae": 0.4812042786458311,
-          "wins": 0
+          "switches": 1,
+          "time_gap_mae": 0.6140213567708326,
+          "wins": 1
         },
         "history": {
-          "excess_rows": 1,
+          "excess_rows": 0.75,
+          "losses": 0,
+          "repo_saving": {
+            "family_bootstrap_95": [
+              0.0,
+              0.7954665000000016
+            ],
+            "mean": 0.26515550000000054
+          },
+          "row_gap_sign_correct": 7,
+          "row_mae": 19.364257812499993,
+          "row_saving": 9.375,
+          "saving": {
+            "family_bootstrap_95": [
+              0.0,
+              0.7954665000000016
+            ],
+            "mean": 0.26515550000000054
+          },
+          "switches": 1,
+          "time_gap_mae": 0.5771537799479187,
+          "wins": 1
+        },
+        "metadata": {
+          "excess_rows": 10.125,
           "losses": 0,
           "repo_saving": {
             "family_bootstrap_95": [
@@ -116,7 +140,7 @@
             "mean": 0.0
           },
           "row_gap_sign_correct": 5,
-          "row_mae": 14.836805555555552,
+          "row_mae": 26.987304687500014,
           "row_saving": 0,
           "saving": {
             "family_bootstrap_95": [
@@ -126,36 +150,12 @@
             "mean": 0.0
           },
           "switches": 0,
-          "time_gap_mae": 0.46794665017361226,
-          "wins": 0
-        },
-        "metadata": {
-          "excess_rows": 1,
-          "losses": 0,
-          "repo_saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "row_gap_sign_correct": 4,
-          "row_mae": 28.75434027777779,
-          "row_saving": 0,
-          "saving": {
-            "family_bootstrap_95": [
-              0.0,
-              0.0
-            ],
-            "mean": 0.0
-          },
-          "switches": 0,
-          "time_gap_mae": 0.5511793776041642,
+          "time_gap_mae": 0.690689626953124,
           "wins": 0
         }
       },
-      "repos": 6,
-      "tasks": 6
+      "repos": 8,
+      "tasks": 8
     }
   },
   "panel": "A",
