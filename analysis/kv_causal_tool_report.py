@@ -1,10 +1,7 @@
 """Audit the chronological SWE experiment from portable, content-free execution evidence."""
 import argparse
-from collections import Counter
-import gzip
 import hashlib
 import json
-from pathlib import Path
 from statistics import mean, median
 
 import numpy as np

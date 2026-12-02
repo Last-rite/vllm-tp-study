@@ -2,6 +2,8 @@
 
 **Decision as of December 2.** Keep the policy as the research contribution. The next Nano5 experiment is a single-H100 executor and timing check. The first two-H100 experiment is a physical donor swap. A live two-replica comparison follows if the single-device results support it. These are three different measurements.
 
+**Evidence update after the chronological SWE timing run.** The new policy saved 4.875 active rows per held-out task and lost 0.017 ms of mean service time. A controlled one-H100 test reproduced a 4.49–4.57 ms penalty for increasing the active count from 831 to 832 at fixed prompt, donor and row order. Before booking the two-replica trial, calibrate the relation between active rows and service time on development prompts, estimate each donor’s absolute active-row distribution from dispatch-visible features and evaluate a frozen time-based router on new tasks. The 24 measured SWE tasks now serve as diagnostic data. [Experiment and evidence](KV_CAUSAL_TOOL_TIMING.md)
+
 ## Which claim is at stake?
 
 Each H100 holds an independent Qwen3-8B BF16 replica (TP=1) and local, immutable KV copies. The same text can occur at different positions and after different contexts on A and B. At arrival Ian's CPU router chooses one worker. That worker runs the current verifier through human layer 5, then selectively recomputes rows in layers 6–36. The router predicts completion cost from estimated wait plus service time. This study assumes local KV reads, one execution per live arrival, and feedback from the selected worker once its verifier completes.
