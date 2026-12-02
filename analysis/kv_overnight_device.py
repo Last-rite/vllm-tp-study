@@ -42,7 +42,7 @@ def scp(args):
 
 
 def label(layout):
-    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device','row-history':'row-history-device'}[layout]
+    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device','row-history':'row-history-device','volatility':'volatility-device'}[layout]
 
 
 def stage_dir(stage,layout='swe'):
@@ -58,7 +58,7 @@ def prepare(stage):
 
 def prepare_inputs(stage,cases,layout,seal=None):
     source=stage_dir(stage,layout);source.mkdir(exist_ok=True)
-    data=dict(stage=stage,cases=cases,layout='rag' if layout=='transport' else layout)
+    data=dict(stage=stage,cases=cases,layout={'transport':'rag','volatility':'swe'}.get(layout,layout))
     if stage=='reveal':
         assert seal and len(seal)==64
         data['decision_sha256']=seal
@@ -164,7 +164,7 @@ def report():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('prepare','submit','collect','freeze','report'));p.add_argument('stage',nargs='?',choices=('history','reveal'))
-    p.add_argument('--layout',choices=('swe','rag','factor','transport','row-history'),default='swe');a=p.parse_args()
+    p.add_argument('--layout',choices=('swe','rag','factor','transport','row-history','volatility'),default='swe');a=p.parse_args()
     if a.action=='freeze':
         data=decisions();target=OUT/'device-lock.json'
         if target.exists():assert read(target)==data
