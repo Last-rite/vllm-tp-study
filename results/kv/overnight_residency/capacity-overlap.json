@@ -1,0 +1,55 @@
+{
+  "arrivals": 34987,
+  "counts": {
+    "affinity": {
+      "both": 445,
+      "both_same_passage": 355,
+      "neither": 28984,
+      "only_large": 5202,
+      "only_large_length_domain": 4408,
+      "only_small": 356,
+      "same_causal_origin_pair": 5,
+      "same_origin_prompts_any_order": 5,
+      "same_origin_prompts_ordered": 5,
+      "same_whole_state_any_order": 5,
+      "same_whole_state_ordered": 5
+    },
+    "round_robin": {
+      "both": 840,
+      "both_same_passage": 715,
+      "neither": 27520,
+      "only_large": 6509,
+      "only_large_length_domain": 5299,
+      "only_small": 118,
+      "same_causal_origin_pair": 75,
+      "same_origin_prompts_any_order": 75,
+      "same_origin_prompts_ordered": 75,
+      "same_whole_state_any_order": 75,
+      "same_whole_state_ordered": 75
+    }
+  },
+  "protocol": "93fc89fb749f5d933beaa30ea3c9c6d4bab934d72614b363e30196ba0108349b",
+  "small_only_explanations": {
+    "affinity": {
+      "per_arrival": {
+        "missing_history": 39,
+        "not_jointly_resident": 317
+      },
+      "per_passage": {
+        "missing_history": 67,
+        "not_jointly_resident": 430
+      }
+    },
+    "round_robin": {
+      "per_arrival": {
+        "missing_history": 24,
+        "not_jointly_resident": 94
+      },
+      "per_passage": {
+        "missing_history": 26,
+        "not_jointly_resident": 105
+      }
+    }
+  },
+  "trace": "017b54972ba3c6c4d52c6cc6967f4168630c381ac58a3b5625a45e795ffa13fa"
+}
