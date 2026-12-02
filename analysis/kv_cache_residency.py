@@ -184,7 +184,7 @@ def preferred(scores, tie):
     return int(scores[1] > scores[0])
 
 
-def replay(streams, budget, width, placement, detail=None, archived=None):
+def replay(streams, budget, width, placement, detail=None, archived=None, observe=None):
     dense = [PrefixCache(budget) for _ in range(2)]
     local = [PrefixCache(budget//2) for _ in range(2)]
     origins = [Origins(budget//2) for _ in range(2)]
@@ -208,6 +208,8 @@ def replay(streams, budget, width, placement, detail=None, archived=None):
                 distinct = all(resident) and resident[0][0] != resident[1][0] and all(r[0] != e.prompt for r in resident)
                 histories = bool(distinct and any(r[1]==e.prompt for r in resident))
                 hybrid_hit = max(hybrid)>0 and max(hybrid)==e.usable
+                if observe is not None:
+                    observe(e, resident, distinct, histories, covered, hybrid_hit)
                 residual = histories and not covered and not hybrid_hit
                 if residual:
                     qualified.add(e.task)
