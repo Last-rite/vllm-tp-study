@@ -34,9 +34,11 @@ def inputs(repo, name):
     return paths, episodes
 
 
-def staged_rows(path, eps, stage, splits):
+def staged_rows(path, eps, stage, splits, *, prime_field="mean_abs_drift"):
     lookup = {e["request"]:e for e in eps if e["split"] in splits}
-    field = "mean_abs_drift" if stage == "prime" else "s"
+    if prime_field not in ("mean_abs_drift", "s", "e"):
+        raise ValueError(f"Unsupported historical measurement: {prime_field}")
+    field = prime_field if stage == "prime" else "s"
     columns = ["episode","request","family","split","generation","worker","source","target","logical_ready_tick",field]
     table = pq.read_table(path, columns=columns, filters=[("stage","=",stage),("split","in",list(splits))])
     df = table.to_pandas().sort_values(["episode","worker","target"])
