@@ -1,5 +1,7 @@
 # Can verifier history improve placement between two real GPU replicas?
 
+**Natural ambiguity screen, December 3.** Three fresh SWE shards yielded 686 ambiguous partial-reuse arrivals across 150 tasks. Historical H100 measurements on 48 task representatives found nine with a ten-point verifier gap, including three changed routes. The minimum for timing was four switches. A separate replication should distinguish recency, exact historical prompt repeats and genuinely changed contexts before measuring a placement gain. [Natural screen and decision](KV_NATURAL_AMBIGUITY.md)
+
 **Matched H100 pilot, December 3.** Changing one donor's last 128 pre-passage tokens added 0.532 ms on average across six new tasks. Metadata and the common-suffix rule chose the faster donor throughout both mirrors, leaving 0.000 ms of measured headroom. Screen natural inputs where suffix and calibrated metadata are ambiguous and completed histories disagree before another GPU trial. [Matched results and controls](KV_MATCHED_TOOL_STATE.md)
 
 **December 3 update.** Both development screens are complete. Weighting completed verifier history by prefix similarity cost 0.075 ms/request against matched metadata across 56 tasks. Using history only for waiting work saved 0.047% in simulated medium-load p95, with a 95% interval of −0.083% to +0.185%. The next experiment is the matched input regime in step 2, with a prospective opportunity check before any two-device run. [Methods, results and reproduction](KV_CONTEXT_RELIABILITY_AND_QUEUES.md)

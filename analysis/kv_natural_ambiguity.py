@@ -3,7 +3,6 @@ import argparse
 from collections import Counter, defaultdict, deque
 from functools import lru_cache
 import gzip
-import hashlib
 import json
 from pathlib import Path
 
@@ -15,7 +14,6 @@ from analysis.kv_absolute_rows import active_counts, forecasts, make_entries
 from analysis.kv_causal_tools import LATEST, features, read_gzip, save_gzip, view_at
 from analysis.kv_context_overlap import write
 from analysis.kv_fresh_policy import calibration, digest, time_choice
-from analysis.kv_fresh_inputs import timed_case
 from analysis.kv_matched_tool_state import EARLY, FRESH, N44, OUT as MATCHED, PILOT, ROLES, SOURCE, TOKENIZER, h, read
 from analysis.kv_nano5_history_gate import context_features
 
