@@ -27,18 +27,18 @@ class Request:
 def request(record,lengths):
     h=blake2b(digest_size=16);parent=bytes(16);n=0;used=0;parts=[];blocks=[];passages={}
     keys=record['hash_ids']; assert tuple(keys)==COMPONENTS
-    for field,role in enumerate(COMPONENTS):
+    for role in COMPONENTS:
         for ident in keys[role]:
-            size=lengths[role][ident]
+            size=lengths[ident]
             if size<=0:continue
             start=n;n+=size
-            h.update(pack('!BII',field,ident,size))
+            h.update(pack('!II',ident,size))
             if role=='passages_ids' and 288<=size<=452 and ident not in passages:
                 passages[ident]=(start,size,h.copy().digest())
             offset=0
             while offset<size and len(blocks)<65536//BLOCK:
                 take=min(size-offset,BLOCK-used)
-                parts.append(pack('!BIII',field,ident,offset,take))
+                parts.append(pack('!III',ident,offset,take))
                 used+=take;offset+=take
                 if used==BLOCK:
                     parent=blake2b(parent+b''.join(parts),digest_size=16).digest()
@@ -128,19 +128,24 @@ def run():
         lengths[name]={r[field]:r['token_length'] for r in data}
         assert len(lengths[name])==len(data) and min(lengths[name].values())>=0
         sources[path.name]=digest(path)
+    global_lengths={i:n for lookup in lengths.values() for i,n in lookup.items()}
+    assert len(global_lengths)==sum(map(len,lengths.values()))
+    foreign_ids=Counter()
     states=[State(b,p) for b in (16384,65536) for p in ('round_robin','affinity')]
     arrival=0;prev=-1
     for ts,grp in groupby(read_records(SOURCE),key=lambda r:int(r['timestamp'])):
         assert ts>prev;prev=ts
         batch=[]
         for record in grp:
-            r=request(record,lengths)
+            for field,ids in record['hash_ids'].items():
+                foreign_ids[field]+=sum(k not in lengths[field] for k in ids)
+            r=request(record,global_lengths)
             batch.append((r,[s.dispatch(r,arrival) for s in states]))
             arrival+=1
         for r,acts in batch:
             for s,a in zip(states,acts):s.complete(r,a)
     assert arrival==34987
-    return dict(protocol=digest(OUT/'rag-residency-protocol.md'),trace=digest(SOURCE),dictionaries=sources,
+    return dict(protocol=digest(OUT/'rag-residency-protocol.md'),trace=digest(SOURCE),dictionaries=sources,foreign_component_ids=foreign_ids,
                 release='7da286becf0f049b2bcb1e5a11d9ba8eb638eff4',runs=[s.result() for s in states])
 
 
