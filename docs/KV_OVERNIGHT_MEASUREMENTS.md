@@ -16,3 +16,8 @@ Across 24,576 trajectories and 643,171 arrivals, round robin produced 1,559 chan
 ## 03:24 CST · CPU verifier control
 
 The local five-block verifier differed from the archived H100 flags on 8 of 1408 eligible row comparisons across four donor/prompt pairs. The largest absolute score difference was 0.000624601. Both sides used the same threshold. [CPU/H100 control](../results/kv/overnight_residency/cpu-portability.json)
+
+<!-- coverage-B -->
+## 03:36 CST · Panel B workload coverage
+
+Across 24,576 trajectories and 619,460 arrivals, round robin produced 1,387 changed requests with two genuinely observed verifier histories, two distinct origins, and a miss in both prefix caches. These covered 167 task IDs in 114 repositories. Another 858 requests had one history. Prefix/donor affinity produced 39 dual-history and 27 single-history requests. These counts measure possible choices in the cache model. [Panel evidence](../results/kv/overnight_residency/coverage-B.json)
