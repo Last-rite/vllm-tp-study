@@ -58,9 +58,7 @@ class LaggedState(State):
                     self.progress['generation_expired'] += 1
 
 
-def run():
-    source = read(OUT/'rag-residency.json')
-    assert source['trace'] == digest(SOURCE)
+def source_lengths(source):
     lengths={}
     for name in FILES.values():
         path=PRIVATE/'rag'/(name+'.jsonl')
@@ -71,8 +69,10 @@ def run():
             key=record[field]
             assert key not in lengths
             lengths[key]=record['token_length']
-    states = [LaggedState(b,place,lag,mode) for b in (16384,65536) for place in ('round_robin','affinity')
-              for lag in LAGS for mode in MODES]
+    return lengths
+
+
+def replay_states(states, lengths):
     arrival=0
     for _,group in groupby(read_records(SOURCE),key=lambda record:int(record['timestamp'])):
         for s in states:
@@ -89,6 +89,16 @@ def run():
         for i,req,actions in batch:
             for s,action in zip(states,actions,strict=True):
                 s.submit_completion(req,action,i)
+    return arrival
+
+
+def run():
+    source = read(OUT/'rag-residency.json')
+    assert source['trace'] == digest(SOURCE)
+    lengths=source_lengths(source)
+    states = [LaggedState(b,place,lag,mode) for b in (16384,65536) for place in ('round_robin','affinity')
+              for lag in LAGS for mode in MODES]
+    arrival=replay_states(states,lengths)
     assert arrival==34987
     baseline={}
     for b in (16384,65536):

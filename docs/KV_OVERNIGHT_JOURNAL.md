@@ -268,3 +268,7 @@ At the stricter threshold, signed metadata gave 10/16 exact answers and matched 
 ## 06:35 · Test whether the single-passage physical study missed a common input setting
 
 The physical measurements chose one eligible passage per article. A request can have several on both workers. I’m counting those cases across the complete released stream, checking whether the two workers have equal raw cache coverage and whether unused independent families remain. This measures the prevalence and potential size of the choice before another model or hardware trial. [Multiple-passage protocol](../results/kv/overnight_residency/multi-passage-protocol.md)
+
+## 06:40 · Several passages can be reused on both workers, but the tested trace repeats familiar passages
+
+With immediate completion and round robin, **238/958** eligible requests at 16K and **2,763/7,349** at 64K had at least two usable passages. At 64K their median union was 743 rows, and the mean extra coverage over selecting just the biggest passage was 582 rows. The two workers had equal total resident coverage on 648 of those 2,763. Requiring a 3K–6K prompt, two complete spans and equal coverage left 476. Of those, 424 had a new session, but **all 476 included at least one passage already present in our prior cohorts**. This does not rule out unseen pairs amid known background passages. It does rule out calling those entire inputs passage-disjoint. [All configurations and eligibility counts](../results/kv/overnight_residency/multi-passage-results.json)
