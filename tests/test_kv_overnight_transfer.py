@@ -2,6 +2,7 @@ import unittest
 import numpy as np
 
 from analysis.kv_relative_history import row_transfer,rates
+from analysis.kv_threshold_frontier import order_across,counts
 from analysis.kv_paired_row_policy import design,probabilities
 from analysis.kv_byte_frontier import union_length
 from analysis.kv_history_volatility import similarities
@@ -58,6 +59,13 @@ class RoutingTransferTest(unittest.TestCase):
         p,q,g=probabilities(model,design(a,b));p2,q2,g2=probabilities(model,design(b,a))
         np.testing.assert_allclose(p,p2);np.testing.assert_allclose(q,1-q2)
         self.assertAlmostEqual(g,-g2);self.assertAlmostEqual(probabilities(model,design(a,a))[2],0.)
+
+    def test_threshold_order_observes_exact_ties_and_interior_crossings(self):
+        a=np.array([1.,4.]);b=np.array([2.,3.]);x=order_across(a,b,.5,4.)
+        self.assertEqual(x['order'],'crossing')
+        self.assertEqual((x['maximum_A_advantage'],x['maximum_B_advantage']),(1,1))
+        self.assertEqual(counts(a,1.),1)
+        self.assertEqual(order_across(a,a,0.,5.)['order'],'always_equal')
 
     def test_equal_family_weights_survive_row_duplication(self):
         x=np.array([[1.,2.],[-1.,3.],[.5,4.],[0.,1.]]);y=np.array([1.,0,1,0]);w=np.full(4,.5)
