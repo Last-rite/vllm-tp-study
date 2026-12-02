@@ -21,3 +21,15 @@ The local five-block verifier differed from the archived H100 flags on 8 of 1408
 ## 03:36 CST · Panel B workload coverage
 
 Across 24,576 trajectories and 619,460 arrivals, round robin produced 1,387 changed requests with two genuinely observed verifier histories, two distinct origins, and a miss in both prefix caches. These covered 167 task IDs in 114 repositories. Another 858 requests had one history. Prefix/donor affinity produced 39 dual-history and 27 single-history requests. These counts measure possible choices in the cache model. [Panel evidence](../results/kv/overnight_residency/coverage-B.json)
+
+<!-- proxy-A-4 -->
+## 03:49 CST · Panel A, 4 of 139 tasks measured
+
+Interim prefix of the preselected roster. Counts may change as later tasks finish. Positive time is a predicted saving over calibrated metadata on the same donor pair. Each proxy estimate uses actual current CPU verifier counts only after route choices were sealed.
+
+| Prior histories | Tasks | Changed placements | Wins / losses | Mean proxy saving (ms) | Task-bootstrap 95% interval (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 1 | 0 / 1 | -0.094 | [-0.188, +0.000] |
+| 2 | 2 | 0 | 0 / 0 | +0.000 | [+0.000, +0.000] |
+
+[Updated panel results](../results/kv/overnight_residency/proxy-A.json)
