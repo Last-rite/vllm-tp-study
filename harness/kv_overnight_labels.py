@@ -29,7 +29,7 @@ def main():
     model.load_state_dict(data,strict=True,assign=True);model.eval().to('cuda')
     with gzip.open('probe.json.gz','rt') as f:spec=json.load(f)
     stage=spec['stage'];assert stage in ('history','reveal')
-    layout=spec.get('layout','swe');assert layout in ('swe','rag')
+    layout=spec.get('layout','swe');assert layout in ('swe','rag','row-history')
     assert (stage=='reveal')==(len(spec.get('decision_sha256',''))==64)
     assert not Path('scores.npz').exists()
     stored={}
@@ -59,6 +59,9 @@ def main():
             vec=(grouped*(fresh-donor).abs().sum(-1)).sum(0)/heads
             assert vec.shape==(n,) and torch.isfinite(vec).all()
             k=e['id']+'/'+w
+            if layout=='row-history' and stage=='history':
+                delta=fresh-donor
+                vec=torch.stack([vec,delta.square().mean((0,2)),delta.abs().mean((0,2))],dim=1)
             assert k not in stored;stored[k]=vec.cpu().numpy()
     np.savez_compressed('scores.npz',**stored)
     print('job',os.environ['SLURM_JOB_ID'],stage,'cases',len(spec['cases']),'vectors',len(stored),flush=True)

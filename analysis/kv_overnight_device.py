@@ -42,7 +42,7 @@ def scp(args):
 
 
 def label(layout):
-    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device'}[layout]
+    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device','row-history':'row-history-device'}[layout]
 
 
 def stage_dir(stage,layout='swe'):
@@ -89,7 +89,7 @@ def submit(stage,layout='swe'):
     paths=[source/n for n in ('probe.json.gz','kv_causal_tool_probe.py','causal_tool_probe.sbatch','kv_executor.py','kv_packed_prefill.py','checksums')]
     scp([*paths,'nano5:'+remote+'/'])
     # Save the job marker on Nano5 as well in case the connection drops after submission.
-    wall=' --time=00:03:00' if layout in ('rag','factor','transport') else ''
+    wall=' --time=00:03:00' if layout in ('rag','factor','transport','row-history') else ''
     command='cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable'+wall+' causal_tool_probe.sbatch > submitted-id && cat submitted-id'
     job=ssh(command)
     assert job.isdigit()
@@ -164,7 +164,7 @@ def report():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('prepare','submit','collect','freeze','report'));p.add_argument('stage',nargs='?',choices=('history','reveal'))
-    p.add_argument('--layout',choices=('swe','rag','factor','transport'),default='swe');a=p.parse_args()
+    p.add_argument('--layout',choices=('swe','rag','factor','transport','row-history'),default='swe');a=p.parse_args()
     if a.action=='freeze':
         data=decisions();target=OUT/'device-lock.json'
         if target.exists():assert read(target)==data
