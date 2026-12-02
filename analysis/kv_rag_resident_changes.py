@@ -48,7 +48,8 @@ def request(record,lengths):
 
 
 class State:
-    def __init__(self,budget,placement):
+    def __init__(self,budget,placement,observe=None):
+        self.observe=observe
         self.budget=budget;self.place=placement
         self.dense=[PrefixCache(budget) for _ in range(2)]
         self.local=[PrefixCache(budget//2) for _ in range(2)]
@@ -92,6 +93,8 @@ class State:
                 visible_input_tokens=e.length,dense_prefix_tokens=max(dense)*BLOCK,hybrid_prefix_tokens=max(local)*BLOCK,
                 length_discrepancy=e.length!=r.stated))
         if qualify:
+            if self.observe is not None:
+                self.observe(r,[(k,matches[0][k],matches[1][k]) for k in sorted(qualify)])
             self.lengths.append(e.length);self.reported_lengths.append(r.stated);self.positions.append(min(r.passages[k][0] for k in qualify))
             self.sessions.add(r.session);self.chunks.update(qualify)
         return dw,worker,full_hit,matches[worker]
@@ -110,7 +113,7 @@ class State:
             self.local[w].dense_completion(e)
             for k,(_,size,context) in r.passages.items():
                 if k not in cache:
-                    cache[k]=[context,None,size]
+                    cache[k]=[context,None,size,e.prompt]
                     self.used[w]+=size
                 cache.move_to_end(k)
                 while self.used[w]>self.budget//2:
