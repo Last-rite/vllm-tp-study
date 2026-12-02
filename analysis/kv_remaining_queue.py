@@ -26,6 +26,7 @@ def replay(arrivals, families, mapping, service, estimate, prefer, rule, warmup=
     pending = [deque(), deque()]
     forecast = [deque(), deque()]
     running_since = [0., 0.]
+    worker_estimates = np.ndim(estimate) == 2
     latency, waits, durations = [], [], []
     ties = both_empty = avoided_idle = 0
     avoidable_wait = 0.
@@ -47,7 +48,9 @@ def replay(arrivals, families, mapping, service, estimate, prefer, rule, warmup=
             running_since[worker] = now
         # The event engine opens the measured service only after the worker is selected.
         duration = float(service[f, worker, worker ^ int(mapping[f])]); end = start + duration
-        pending[worker].append(end); forecast[worker].append(float(estimate[f]))
+        pending[worker].append(end)
+        selected_estimate = estimate[f,worker ^ int(mapping[f])] if worker_estimates else estimate[f]
+        forecast[worker].append(float(selected_estimate))
         if i >= warmup:
             latency.append(end - now); waits.append(start - now); durations.append(duration)
             ties += tied; both_empty += no_work

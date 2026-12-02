@@ -3,6 +3,7 @@ from collections import deque
 import numpy as np
 from analysis.kv_measured_headroom import sensitivity
 from analysis.kv_queue_oracles import select,slope_from_training
+from analysis.kv_queued_repairs import fit_forecasts
 from analysis.kv_remaining_queue import calibrate, remaining, replay
 
 
@@ -46,6 +47,17 @@ class QueueInformationTests(unittest.TestCase):
         trains=[0,1];rows=np.array([2.,-1.,4000.]);time=np.array([1.,-.5,-9000.])
         self.assertEqual(slope_from_training(trains,rows,time),.5)
         self.assertEqual(slope_from_training(trains,rows,-time),0.)
+
+    def test_new_job_forecast_does_not_use_its_measured_service_or_true_failure(self):
+        lens=np.array([1000.,2000.,1500.]);n=np.full(3,200.);truth=np.array([[20.,40.],[60.,20.],[50.,60.]])
+        p={'mse':np.full((3,2),40.),'row_metadata':np.full((3,2),30.)}
+        actual=np.array([100.,200.,140.])[:,None,None]*np.ones((3,2,2));g=np.array([-1.,2.,5.])
+        before,_=fit_forecasts([0,1],lens,n,truth,p,actual,g)
+        actual[2]*=3;truth[2]+=60;g[2]*=-10
+        after,_=fit_forecasts([0,1],lens,n,truth,p,actual,g)
+        for arm in ('mse','row_metadata','quadratic','token'):
+            np.testing.assert_array_equal(before[arm],after[arm])
+        self.assertFalse(np.array_equal(before['known_failures'][2],after['known_failures'][2]))
 
     def test_paired_sign_audit_keeps_unchanged_families_in_mean(self):
         s=sensitivity([2.,2.,0.]);self.assertEqual(s['enumerated'],4)

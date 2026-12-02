@@ -1,0 +1,2094 @@
+{
+  "families": 17,
+  "folds": [
+    {
+      "coefficients": {
+        "dense_equivalent_shape": [
+          35.938307977441625,
+          18.39282825068484
+        ],
+        "ms_per_row": 0.08029769668721089,
+        "shape": [
+          34.94586123809705,
+          17.92468075180965
+        ]
+      },
+      "heldout": [
+        "a3525dd1c06dd2955af863e77b24953f3ed786d3e8b2a60483faa9c5b885579d",
+        "b1b5413300b542a3daf3d4573101f388b4dd8eb2902f224ab5ae828c3212beb3",
+        "b6af61ca8aabce9c859ad2896fe3c9082c3ffe76f045ab28d474fe3793948f19",
+        "c0960b4766eff3323b78947a41011016492b45fdf7fc545a6ab4d9de36abac00",
+        "d254144847e06f9bcf861f2a76bdc4e6708bd188e1074b83b44a8e55349e1b31",
+        "daa266e8839b845e827f53911fe55a4beacf6f95c60a2485f8ef9bfc99918152",
+        "e0b3a1cfb69a35857f8b7c563cc41ecf1298218085430c5d2d5942cf472b6843",
+        "e5cdde768d845accc25eb3f45fda6d17a3bf7589d555bab25a55dadf9fd30567",
+        "fc2c30f46f98f72ea6bdf770dc27e586597898e30dc6b77b5575b62ddce591ee"
+      ]
+    },
+    {
+      "coefficients": {
+        "dense_equivalent_shape": [
+          55.81834042747851,
+          14.650398887540902
+        ],
+        "ms_per_row": 0.05540955034722234,
+        "shape": [
+          57.798152201852645,
+          13.798920796064875
+        ]
+      },
+      "heldout": [
+        "ab23845a8c5c59bc41647dae015b340de7cd60ca02b08e5f8d366f5d92480b39",
+        "b3fe5d95499d1d57f10fa02fc53d4426af1933c6761b8c8f36d6ea95d1e99669",
+        "b87f7cfc8c072dc545aa126e0294963ce09fc45ce3b36913a0dc04362741c478",
+        "c71ebc817325919f14ff04d659e6b6fc8f4deb6d47e9b9557cef4d8a4346636b",
+        "d7e5cea973945d927e8cdd16be2047ed084c4524f343be3024ad2adfa69dc3f6",
+        "e0453063667ba6ba21f0079bf42f246880b2e93e2cfcd688d400c6ef30d68329",
+        "e192f765ccd15c5291d7e3d08ab439b5ac31ef285e0da66bf4a9cd39e2546b24",
+        "e97dce515fb89f20b988fbc470a95b1929b46a210892429a8e30ded37996b60d"
+      ]
+    }
+  ],
+  "loads": {
+    "0.25": {
+      "folds": [
+        {
+          "means": {
+            "known_failures": {
+              "mean_service_ms": 548.6270607480278,
+              "mean_wait_ms": 22.62707360478734,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 824.3858643223484,
+              "tie_fraction": 0.5980453491210938,
+              "two_idle_fraction": 0.5979537963867188,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "mse": {
+              "mean_service_ms": 548.6271759256973,
+              "mean_wait_ms": 22.64131097639514,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 824.3858643223484,
+              "tie_fraction": 0.5980453491210938,
+              "two_idle_fraction": 0.5979537963867188,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "quadratic": {
+              "mean_service_ms": 548.6270483278961,
+              "mean_wait_ms": 22.644853868268708,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 824.3858643223484,
+              "tie_fraction": 0.5980453491210938,
+              "two_idle_fraction": 0.5979385375976562,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "row_metadata": {
+              "mean_service_ms": 548.6270133939666,
+              "mean_wait_ms": 22.642203037420206,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 824.3858643223484,
+              "tie_fraction": 0.5980148315429688,
+              "two_idle_fraction": 0.5979385375976562,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "token": {
+              "mean_service_ms": 548.6265785770606,
+              "mean_wait_ms": 22.911694321158347,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 825.0311382608056,
+              "tie_fraction": 0.5979385375976562,
+              "two_idle_fraction": 0.5978469848632812,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            }
+          },
+          "savings": {
+            "known_failures__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.00027973069897098136,
+                  4.706841887691644e-05
+                ],
+                "mean": -0.00011517766952806596
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.025003682955932943,
+                  -0.0049661881730712135
+                ],
+                "mean": -0.014237371607797256
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "quadratic__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0002611972083150338,
+                  -4.103347888140284e-06
+                ],
+                "mean": -0.00012759780121385234
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.006727032172623642,
+                  0.01431263178073065
+                ],
+                "mean": 0.0035428918735682657
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "quadratic__minus__row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -5.4813489727001395e-05,
+                  0.00013354280643058656
+                ],
+                "mean": 3.493392943987317e-05
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.007847164217391206,
+                  0.01455752293871379
+                ],
+                "mean": 0.002650830848500485
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "row_metadata__minus__known_failures": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0002305789919841761,
+                  0.00013450430659625026
+                ],
+                "mean": -4.735406112565954e-05
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.006020590720934427,
+                  0.025341488163939302
+                ],
+                "mean": 0.015129432632865036
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "row_metadata__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.00029647541304149704,
+                  -4.5003070263849314e-05
+                ],
+                "mean": -0.0001625317306537255
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.005014396974740221,
+                  0.006731858742855439
+                ],
+                "mean": 0.0008920610250677807
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "token__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.001515731488416039,
+                  0.00029638896437034185
+                ],
+                "mean": -0.0005973486366315228
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.21794649784129028,
+                  0.32006655076938956
+                ],
+                "mean": 0.27038334476320625
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.03307370102238494,
+                  1.6705347867378362
+                ],
+                "mean": 0.6452739384572297
+              }
+            },
+            "token__minus__quadratic": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0014124660902957054,
+                  0.00044388601349849523
+                ],
+                "mean": -0.0004697508354176705
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.21700085868034025,
+                  0.3141946478666403
+                ],
+                "mean": 0.266840452889638
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.03307370102238494,
+                  1.6705347867378362
+                ],
+                "mean": 0.6452739384572297
+              }
+            }
+          }
+        },
+        {
+          "means": {
+            "known_failures": {
+              "mean_service_ms": 625.7866154134025,
+              "mean_wait_ms": 24.808205532593654,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 866.1323808612448,
+              "tie_fraction": 0.59710693359375,
+              "two_idle_fraction": 0.597076416015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "mse": {
+              "mean_service_ms": 625.7864974321022,
+              "mean_wait_ms": 24.808534495605365,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 866.0971152427222,
+              "tie_fraction": 0.59710693359375,
+              "two_idle_fraction": 0.597076416015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "quadratic": {
+              "mean_service_ms": 625.7865921851578,
+              "mean_wait_ms": 24.81598098496551,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 866.1017878919383,
+              "tie_fraction": 0.5970916748046875,
+              "two_idle_fraction": 0.597076416015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "row_metadata": {
+              "mean_service_ms": 625.7866607793923,
+              "mean_wait_ms": 24.806425100970525,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 866.0971152427222,
+              "tie_fraction": 0.59710693359375,
+              "two_idle_fraction": 0.597076416015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "token": {
+              "mean_service_ms": 625.788817260849,
+              "mean_wait_ms": 25.08967884306039,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 867.5093661796166,
+              "tie_fraction": 0.5969696044921875,
+              "two_idle_fraction": 0.596923828125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            }
+          },
+          "savings": {
+            "known_failures__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.00027970122355975847,
+                  0.0005446708774565323
+                ],
+                "mean": 0.00011798130035245435
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.004221616349482593,
+                  0.0034547580505824727
+                ],
+                "mean": -0.0003289630117095932
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.05156900175076018,
+                  0.14681756092060283
+                ],
+                "mean": 0.03526561852259036
+              }
+            },
+            "quadratic__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.00034239805602935823,
+                  0.0006493751870177977
+                ],
+                "mean": 9.4753055572383e-05
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0026963938297053123,
+                  0.012740810042050625
+                ],
+                "mean": 0.007446489360145803
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.034629772417520854,
+                  0.048647720065865485
+                ],
+                "mean": 0.004672649216114877
+              }
+            },
+            "quadratic__minus__row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0006393985365985344,
+                  0.0005497409704227517
+                ],
+                "mean": -6.859423446847757e-05
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0032089996358358407,
+                  0.01662989430830883
+                ],
+                "mean": 0.009555883994985637
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.034629772417520854,
+                  0.048647720065865485
+                ],
+                "mean": 0.004672649216114877
+              }
+            },
+            "row_metadata__minus__known_failures": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0003022255972858545,
+                  0.00038794443235454776
+                ],
+                "mean": 4.5365989688406216e-05
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.006031217720659077,
+                  0.0017225559809175277
+                ],
+                "mean": -0.0017804316231302408
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.14681756092060283,
+                  0.05156900175076018
+                ],
+                "mean": -0.03526561852259036
+              }
+            },
+            "row_metadata__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.00023273249883195568,
+                  0.0005788978884672335
+                ],
+                "mean": 0.00016334729004086057
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.006847376626569318,
+                  0.001737019186283173
+                ],
+                "mean": -0.002109394634839834
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "token__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.00033481155213705983,
+                  0.004242062690624904
+                ],
+                "mean": 0.0023198287467938172
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.2378914902335913,
+                  0.3282231300880784
+                ],
+                "mean": 0.28114434745502637
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.24022274775975996,
+                  2.6303941727878386
+                ],
+                "mean": 1.4122509368943437
+              }
+            },
+            "token__minus__quadratic": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.00028387665253730714,
+                  0.004140400930316667
+                ],
+                "mean": 0.0022250756912214342
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.22946605814363732,
+                  0.32139215847003405
+                ],
+                "mean": 0.27369785809488056
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.24240160543328207,
+                  2.630613756892161
+                ],
+                "mean": 1.4075782876782288
+              }
+            }
+          }
+        }
+      ],
+      "pooled": {
+        "means": {
+          "known_failures": {
+            "mean_service_ms": 584.9374394140865,
+            "mean_wait_ms": 23.653488629637373,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 844.0312838700644,
+            "tie_fraction": 0.5976037418141085,
+            "two_idle_fraction": 0.597540911506204,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "mse": {
+            "mean_service_ms": 584.9374448698878,
+            "mean_wait_ms": 23.661180867788186,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 844.0146882848773,
+            "tie_fraction": 0.5976037418141085,
+            "two_idle_fraction": 0.597540911506204,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "quadratic": {
+            "mean_service_ms": 584.9374219077839,
+            "mean_wait_ms": 23.66656074671426,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 844.016887178626,
+            "tie_fraction": 0.5975965612074908,
+            "two_idle_fraction": 0.5975328333237592,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "row_metadata": {
+            "mean_service_ms": 584.9374356929904,
+            "mean_wait_ms": 23.660660479090943,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 844.0146882848773,
+            "tie_fraction": 0.5975875854492188,
+            "two_idle_fraction": 0.5975328333237592,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "token": {
+            "mean_service_ms": 584.9382203106081,
+            "mean_wait_ms": 23.936628213818132,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 845.0208925755402,
+            "tie_fraction": 0.5974825690774357,
+            "two_idle_fraction": 0.5974125581629136,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          }
+        },
+        "savings": {
+          "known_failures__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.00018944055258192095,
+                0.00019824953248224165
+              ],
+              "mean": -5.455801344922406e-06
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.013687078753990873,
+                -0.002483236821542197
+              ],
+              "mean": -0.007692238150814823
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.024267765529767615,
+                0.06909061690381435
+              ],
+              "mean": 0.016595585187101136
+            }
+          },
+          "quadratic__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.00024504849842510446,
+                0.00024727266567308164
+              ],
+              "mean": -2.296210389651776e-05
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0005175624419048688,
+                0.011380721990837334
+              ],
+              "mean": 0.005379878926075554
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.01629636349059993,
+                0.022893044736875368
+              ],
+              "mean": 0.002198893748758479
+            }
+          },
+          "quadratic__minus__row_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.00029023981085423144,
+                0.000283901986861501
+              ],
+              "mean": -1.3785206506966574e-05
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0005764300590185275,
+                0.012910554457624233
+              ],
+              "mean": 0.00590026762331719
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.01629636349059993,
+                0.022893044736875368
+              ],
+              "mean": 0.002198893748758479
+            }
+          },
+          "row_metadata__minus__known_failures": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.00020510611033945912,
+                0.00019416028725713905
+              ],
+              "mean": -3.72109604462878e-06
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.001917047542877827,
+                0.012931354345549347
+              ],
+              "mean": 0.007171849453573187
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.06909061690381435,
+                0.024267765529767615
+              ],
+              "mean": -0.016595585187101136
+            }
+          },
+          "row_metadata__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.00020965448677792153,
+                0.00020072280605085672
+              ],
+              "mean": -9.176897389551186e-06
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.004349023628365719,
+                0.0032147687225066866
+              ],
+              "mean": -0.0005203886972416361
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            }
+          },
+          "token__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.00028773453729722396,
+                0.0018047487146713335
+              ],
+              "mean": 0.0007754407202682501
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.2395497780125048,
+                0.3110739633900875
+              ],
+              "mean": 0.27544734602994525
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.2461113423073215,
+                1.8761007121783346
+              ],
+              "mean": 1.0062042906629323
+            }
+          },
+          "token__minus__quadratic": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0002477242863470952,
+                0.0018221599487242555
+              ],
+              "mean": 0.0007984028241647678
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.2353982444851206,
+                0.30536149590547673
+              ],
+              "mean": 0.2700674671038697
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.24749380063124174,
+                1.8701719777164356
+              ],
+              "mean": 1.0040053969141738
+            }
+          }
+        }
+      }
+    },
+    "0.7": {
+      "folds": [
+        {
+          "means": {
+            "known_failures": {
+              "mean_service_ms": 548.5744704906997,
+              "mean_wait_ms": 306.2484618810358,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1839.4380225904886,
+              "tie_fraction": 0.16773223876953125,
+              "two_idle_fraction": 0.1675872802734375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "mse": {
+              "mean_service_ms": 548.5755900484428,
+              "mean_wait_ms": 306.2871055933919,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1840.6720828152086,
+              "tie_fraction": 0.1677703857421875,
+              "two_idle_fraction": 0.1675872802734375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "quadratic": {
+              "mean_service_ms": 548.575371093914,
+              "mean_wait_ms": 306.183116003645,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1839.8086112508545,
+              "tie_fraction": 0.16779327392578125,
+              "two_idle_fraction": 0.167572021484375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "row_metadata": {
+              "mean_service_ms": 548.5754480562476,
+              "mean_wait_ms": 306.27930858651916,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1840.5275306382723,
+              "tie_fraction": 0.1678009033203125,
+              "two_idle_fraction": 0.1676025390625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "token": {
+              "mean_service_ms": 548.5762634979782,
+              "mean_wait_ms": 307.6779991446187,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1846.259397812986,
+              "tie_fraction": 0.16692352294921875,
+              "two_idle_fraction": 0.16686248779296875,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            }
+          },
+          "savings": {
+            "known_failures__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0019924468541040684,
+                  -0.0002649455643708002
+                ],
+                "mean": -0.0011195577430704873
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.09213773997563646,
+                  0.018640103216422926
+                ],
+                "mean": -0.03864371235612429
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.026549563998161,
+                  1.2107282613764718
+                ],
+                "mean": -1.2340602247198618
+              }
+            },
+            "quadratic__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0009536888332604577,
+                  0.0005176220572317813
+                ],
+                "mean": -0.00021895452882070288
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.2402520749080888,
+                  -0.0014460458864241452
+                ],
+                "mean": -0.10398958974693029
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -2.16301410346957,
+                  0.3040046212183204
+                ],
+                "mean": -0.8634715643540041
+              }
+            },
+            "quadratic__minus__row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0008278836908236275,
+                  0.0006750910667347119
+                ],
+                "mean": -7.696233368115202e-05
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.23042926037415712,
+                  0.004181459871860713
+                ],
+                "mean": -0.09619258287417498
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.7648982893236007,
+                  0.21849377190558275
+                ],
+                "mean": -0.7189193874178628
+              }
+            },
+            "row_metadata__minus__known_failures": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.2249984941467004e-05,
+                  0.001976496585262488
+                ],
+                "mean": 0.0009775655479309364
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.07297473394075975,
+                  0.1251427195382244
+                ],
+                "mean": 0.030846705483368986
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.3356685576196974,
+                  3.8047191075109117
+                ],
+                "mean": 1.0895080477837205
+              }
+            },
+            "row_metadata__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.00071820574571837,
+                  0.00042369062927885
+                ],
+                "mean": -0.00014199219513955086
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.09034570231550752,
+                  0.06508929826496682
+                ],
+                "mean": -0.007797006872755308
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.1421119124447103,
+                  0.821856120777131
+                ],
+                "mean": -0.1445521769361413
+              }
+            },
+            "token__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0024061107234955247,
+                  0.003662139687156562
+                ],
+                "mean": 0.0006734495353555303
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  1.0856759502242868,
+                  1.6978411449656876
+                ],
+                "mean": 1.3908935512267955
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.5290467100397348,
+                  11.656899976104429
+                ],
+                "mean": 5.587314997777433
+              }
+            },
+            "token__minus__quadratic": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.002094703847589097,
+                  0.0038513009646333946
+                ],
+                "mean": 0.0008924040641762332
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  1.1816379051574473,
+                  1.8239283172929868
+                ],
+                "mean": 1.4948831409737258
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.2669341904983894,
+                  12.568052896443923
+                ],
+                "mean": 6.450786562131437
+              }
+            }
+          }
+        },
+        {
+          "means": {
+            "known_failures": {
+              "mean_service_ms": 625.5562521177826,
+              "mean_wait_ms": 331.5922041269188,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1995.8311152177646,
+              "tie_fraction": 0.16681671142578125,
+              "two_idle_fraction": 0.16677093505859375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "mse": {
+              "mean_service_ms": 625.5543843197631,
+              "mean_wait_ms": 331.61404410843613,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1996.1835974101218,
+              "tie_fraction": 0.1669158935546875,
+              "two_idle_fraction": 0.1668701171875,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "quadratic": {
+              "mean_service_ms": 625.5549379144478,
+              "mean_wait_ms": 331.59560155103816,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1995.9921678043238,
+              "tie_fraction": 0.1668548583984375,
+              "two_idle_fraction": 0.1668243408203125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "row_metadata": {
+              "mean_service_ms": 625.5553124040222,
+              "mean_wait_ms": 331.59975798956555,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1996.458976727147,
+              "tie_fraction": 0.1668548583984375,
+              "two_idle_fraction": 0.16680908203125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "token": {
+              "mean_service_ms": 625.5582719516296,
+              "mean_wait_ms": 332.99434224225524,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2000.1627545105212,
+              "tie_fraction": 0.16664886474609375,
+              "two_idle_fraction": 0.16634368896484375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            }
+          },
+          "savings": {
+            "known_failures__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0005019832180960471,
+                  0.004321910766610325
+                ],
+                "mean": 0.0018677980194219401
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.06642918743573238,
+                  0.01687734897064113
+                ],
+                "mean": -0.02183998151740818
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.4333743431092576,
+                  0.6748941013018528
+                ],
+                "mean": -0.35248219235721834
+              }
+            },
+            "quadratic__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0026989832761497913,
+                  0.003472689258583059
+                ],
+                "mean": 0.0005535946846109141
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0669234211404275,
+                  0.025912766147157228
+                ],
+                "mean": -0.018442557397997383
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.2197779055438442,
+                  0.8011545705112966
+                ],
+                "mean": -0.19142960579799606
+              }
+            },
+            "quadratic__minus__row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0033053127551789796,
+                  0.002414675483040218
+                ],
+                "mean": -0.00037448957442265396
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.05769040141502289,
+                  0.04917035355943172
+                ],
+                "mean": -0.004156438527394446
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.5942545097802217,
+                  0.4943908080108628
+                ],
+                "mean": -0.46680892282329367
+              }
+            },
+            "row_metadata__minus__known_failures": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0035137093034997677,
+                  0.0015333221827475967
+                ],
+                "mean": -0.0009397137603883721
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.047062302312914514,
+                  0.05976555218344891
+                ],
+                "mean": 0.007553862646805243
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.6453653063101632,
+                  2.00157326293445
+                ],
+                "mean": 0.627861509382516
+              }
+            },
+            "row_metadata__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0017709759120044133,
+                  0.0036801399493241677
+                ],
+                "mean": 0.0009280842590335681
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.06058629972764009,
+                  0.02436032703254007
+                ],
+                "mean": -0.014286118870602937
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.6382131661322014,
+                  1.3422196346348123
+                ],
+                "mean": 0.2753793170252976
+              }
+            },
+            "token__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0031310441754376136,
+                  0.010734324722780374
+                ],
+                "mean": 0.003887631866463792
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  1.1368757097553233,
+                  1.6446167347062077
+                ],
+                "mean": 1.3802981338190712
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.85240646462053,
+                  9.012488529174473
+                ],
+                "mean": 3.9791571003995045
+              }
+            },
+            "token__minus__quadratic": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.003449844516567468,
+                  0.009929481215675651
+                ],
+                "mean": 0.003334037181852878
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  1.1463613082489625,
+                  1.6707127136726438
+                ],
+                "mean": 1.3987406912170686
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.7782036751170913,
+                  9.234418441166667
+                ],
+                "mean": 4.170586706197501
+              }
+            }
+          }
+        }
+      ],
+      "pooled": {
+        "means": {
+          "known_failures": {
+            "mean_service_ms": 584.8011912563858,
+            "mean_wait_ms": 318.17492882027483,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1913.0347720621478,
+            "tie_fraction": 0.16730140237247243,
+            "two_idle_fraction": 0.16720311781939337,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "mse": {
+            "mean_service_ms": 584.8009049996524,
+            "mean_wait_ms": 318.2056648945892,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1913.8539720363442,
+            "tie_fraction": 0.16736827177159927,
+            "two_idle_fraction": 0.1672497917624081,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "quadratic": {
+            "mean_service_ms": 584.8010495976946,
+            "mean_wait_ms": 318.14193273183,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1913.3067555113105,
+            "tie_fraction": 0.16735166661879594,
+            "two_idle_fraction": 0.16722017176011028,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "row_metadata": {
+            "mean_service_ms": 584.8012665728475,
+            "mean_wait_ms": 318.1948141879528,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1913.9070346800956,
+            "tie_fraction": 0.16735570571001837,
+            "two_idle_fraction": 0.16722914751838236,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "token": {
+            "mean_service_ms": 584.8030910055788,
+            "mean_wait_ms": 319.5915723670359,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1918.6845068471202,
+            "tie_fraction": 0.1667942720301011,
+            "two_idle_fraction": 0.16661834716796875,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          }
+        },
+        "savings": {
+          "known_failures__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.000910269202603331,
+                0.0014920328538448487
+              ],
+              "mean": 0.0002862567333874466
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.06648700489114685,
+                0.004807032475922235
+              ],
+              "mean": -0.03073607431437564
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -2.4257502214300453,
+                0.5995975417818686
+              ],
+              "mean": -0.819199974196259
+            }
+          },
+          "quadratic__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0013742540364785948,
+                0.0015216130588286967
+              ],
+              "mean": 0.00014459804221012007
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.1342077109096053,
+                -0.010097216991760928
+              ],
+              "mean": -0.0637321627591958
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.3629917665618472,
+                0.21415854186895045
+              ],
+              "mean": -0.5472165250335372
+            }
+          },
+          "quadratic__minus__row_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0015857695726281928,
+                0.0011081272084641823
+              ],
+              "mean": -0.00021697515286156488
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.12105694053791102,
+                -0.000981005915462856
+              ],
+              "mean": -0.05288145612274908
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.3212037716198533,
+                0.07489218150993922
+              ],
+              "mean": -0.6002791687851392
+            }
+          },
+          "row_metadata__minus__known_failures": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0012469779629105116,
+                0.0013522618141960756
+              ],
+              "mean": 7.531646168423833e-05
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.03727445241957461,
+                0.07539726264426631
+              ],
+              "mean": 0.019885367677928922
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.625747723240002,
+                2.5364118716392787
+              ],
+              "mean": 0.872262617947861
+            }
+          },
+          "row_metadata__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.000915837790513807,
+                0.001686421369051016
+              ],
+              "mean": 0.00036157319507168495
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.05586200688463289,
+                0.03370690636004536
+              ],
+              "mean": -0.010850706636446716
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.6832809532454871,
+                0.8371482678497891
+              ],
+              "mean": 0.05306264375160197
+            }
+          },
+          "token__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0011896799377965283,
+                0.005578937191703525
+              ],
+              "mean": 0.0021860059264700027
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.198204696568793,
+                1.5756175091353883
+              ],
+              "mean": 1.3859074724466915
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.3389945960551526,
+                8.419284969296667
+              ],
+              "mean": 4.830534810776076
+            }
+          },
+          "token__minus__quadratic": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0013375650009257887,
+                0.005468665684331419
+              ],
+              "mean": 0.0020414078842598826
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.2474036379409865,
+                1.6523780378660204
+              ],
+              "mean": 1.4496396352058873
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.7921599277610045,
+                9.088348591056151
+              ],
+              "mean": 5.377751335809613
+            }
+          }
+        }
+      }
+    },
+    "0.95": {
+      "folds": [
+        {
+          "means": {
+            "known_failures": {
+              "mean_service_ms": 548.5578563363723,
+              "mean_wait_ms": 2456.022005771513,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 6314.762950731192,
+              "tie_fraction": 0.02561187744140625,
+              "two_idle_fraction": 0.025543212890625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "mse": {
+              "mean_service_ms": 548.5581362665824,
+              "mean_wait_ms": 2456.2376613067713,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 6309.799893015716,
+              "tie_fraction": 0.0257415771484375,
+              "two_idle_fraction": 0.02567291259765625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "quadratic": {
+              "mean_service_ms": 548.5593242275238,
+              "mean_wait_ms": 2455.91714520228,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 6310.1507484599815,
+              "tie_fraction": 0.0257110595703125,
+              "two_idle_fraction": 0.0256195068359375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "row_metadata": {
+              "mean_service_ms": 548.5588125740737,
+              "mean_wait_ms": 2455.8024546362603,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 6314.741298076223,
+              "tie_fraction": 0.02574920654296875,
+              "two_idle_fraction": 0.02567291259765625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "token": {
+              "mean_service_ms": 548.5583181745224,
+              "mean_wait_ms": 2456.7758997220235,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 6320.857417671216,
+              "tie_fraction": 0.0255126953125,
+              "two_idle_fraction": 0.02544403076171875,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            }
+          },
+          "savings": {
+            "known_failures__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.003433769834341138,
+                  0.0029303464304936346
+                ],
+                "mean": -0.00027993021011774033
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.8232689275287506,
+                  0.2984289816682361
+                ],
+                "mean": -0.2156555352585432
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.5765193717303942,
+                  11.789876602417253
+                ],
+                "mean": 4.963057715475209
+              }
+            },
+            "quadratic__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0012837268211395524,
+                  0.003836429246236683
+                ],
+                "mean": 0.0011879609413121273
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.8396943846885101,
+                  0.13877282582541994
+                ],
+                "mean": -0.3205161044913414
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -6.189605965399886,
+                  6.436278501985926
+                ],
+                "mean": 0.3508554442650791
+              }
+            },
+            "quadratic__minus__row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0018983059562770687,
+                  0.003110520167625496
+                ],
+                "mean": 0.0005116534500082537
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.44736709387080187,
+                  0.6914585783022315
+                ],
+                "mean": 0.11469056601962002
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -10.900697096447681,
+                  1.3987842333563834
+                ],
+                "mean": -4.590549616241091
+              }
+            },
+            "row_metadata__minus__known_failures": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0020271449830066676,
+                  0.003979376266393194
+                ],
+                "mean": 0.0009562377014216139
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.0257733115936518,
+                  0.5022238236875569
+                ],
+                "mean": -0.2195511352524182
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -6.674915177129144,
+                  6.2306326144678215
+                ],
+                "mean": -0.021652654969038565
+              }
+            },
+            "row_metadata__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0015420791157620072,
+                  0.0027650230462143983
+                ],
+                "mean": 0.0006763074913038736
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.1137296512136354,
+                  0.03453035913519108
+                ],
+                "mean": -0.4352066705109614
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.5911852092279338,
+                  9.449121251934933
+                ],
+                "mean": 4.94140506050617
+              }
+            },
+            "token__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.003498559855653438,
+                  0.004040723623187325
+                ],
+                "mean": 0.00018190793990946474
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.3153149690444943,
+                  2.272390211375983
+                ],
+                "mean": 0.5382384152519908
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.5117899509698458,
+                  22.887945242529057
+                ],
+                "mean": 11.057524655499648
+              }
+            },
+            "token__minus__quadratic": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.005061119891456833,
+                  0.0030431344488117684
+                ],
+                "mean": -0.0010060530014026625
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.0463947395205044,
+                  2.6088071604251337
+                ],
+                "mean": 0.8587545197433322
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.3211805171484318,
+                  21.15235018240446
+                ],
+                "mean": 10.70666921123457
+              }
+            }
+          }
+        },
+        {
+          "means": {
+            "known_failures": {
+              "mean_service_ms": 625.4846084279823,
+              "mean_wait_ms": 2737.6544517966317,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 7057.079969632647,
+              "tie_fraction": 0.0255279541015625,
+              "two_idle_fraction": 0.0255279541015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "mse": {
+              "mean_service_ms": 625.4838658045426,
+              "mean_wait_ms": 2737.8209190402554,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 7056.767471570833,
+              "tie_fraction": 0.02548980712890625,
+              "two_idle_fraction": 0.02548980712890625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "quadratic": {
+              "mean_service_ms": 625.4803788418845,
+              "mean_wait_ms": 2737.7280034643723,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 7057.425491752495,
+              "tie_fraction": 0.02541351318359375,
+              "two_idle_fraction": 0.02541351318359375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "row_metadata": {
+              "mean_service_ms": 625.4849276494865,
+              "mean_wait_ms": 2737.823418331679,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 7057.589737246884,
+              "tie_fraction": 0.02553558349609375,
+              "two_idle_fraction": 0.02553558349609375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "token": {
+              "mean_service_ms": 625.4851010108681,
+              "mean_wait_ms": 2739.700209656039,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 7064.312269966568,
+              "tie_fraction": 0.0253143310546875,
+              "two_idle_fraction": 0.025238037109375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            }
+          },
+          "savings": {
+            "known_failures__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.004624621201789037,
+                  0.006012340591728813
+                ],
+                "mean": 0.0007426234397964748
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.7964433558236133,
+                  0.4472695665988289
+                ],
+                "mean": -0.16646724362329124
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -5.5402778333075435,
+                  6.221950822536666
+                ],
+                "mean": 0.31249806181420325
+              }
+            },
+            "quadratic__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.008882102433683458,
+                  0.0016314536797554344
+                ],
+                "mean": -0.003486962657929027
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.7610796117881289,
+                  0.5214027025321987
+                ],
+                "mean": -0.09291557588283439
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.971032109386261,
+                  6.51191372433729
+                ],
+                "mean": 0.6580201816626854
+              }
+            },
+            "quadratic__minus__row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.01004749490556156,
+                  0.0010122954564913736
+                ],
+                "mean": -0.004548807601935323
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.9140746369784115,
+                  0.6273272708824162
+                ],
+                "mean": -0.09541486730668325
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.878652776755106,
+                  4.593628799647552
+                ],
+                "mean": -0.16424549438961122
+              }
+            },
+            "row_metadata__minus__known_failures": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.004874416515549829,
+                  0.005527847079370707
+                ],
+                "mean": 0.0003192215042098212
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.4519147883217631,
+                  0.8289528401711133
+                ],
+                "mean": 0.1689665350471401
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.860127139801071,
+                  5.949644107490643
+                ],
+                "mean": 0.5097676142380934
+              }
+            },
+            "row_metadata__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0033061169523198597,
+                  0.005491868213377105
+                ],
+                "mean": 0.001061844944006296
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.6068740120685666,
+                  0.651189726748504
+                ],
+                "mean": 0.0024992914238488595
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.007561690632501,
+                  5.891491109434041
+                ],
+                "mean": 0.8222656760522966
+              }
+            },
+            "token__minus__mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.008077093630027532,
+                  0.010887214007111588
+                ],
+                "mean": 0.0012352063255409718
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.3342736471843701,
+                  3.470315496010501
+                ],
+                "mean": 1.8792906157837521
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.6585285008852828,
+                  16.528791830436422
+                ],
+                "mean": 7.544798395736002
+              }
+            },
+            "token__minus__quadratic": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.004251631290444279,
+                  0.01399656291648181
+                ],
+                "mean": 0.004722168983469999
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.3904690824314347,
+                  3.621946202843154
+                ],
+                "mean": 1.9722061916665865
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -2.1107978379850367,
+                  16.18024275274025
+                ],
+                "mean": 6.886778214073317
+              }
+            }
+          }
+        }
+      ],
+      "pooled": {
+        "means": {
+          "known_failures": {
+            "mean_service_ms": 584.7586808500712,
+            "mean_wait_ms": 2588.554921548039,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 6664.088606684818,
+            "tie_fraction": 0.025572384105009192,
+            "two_idle_fraction": 0.025536032284007353,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "mse": {
+            "mean_service_ms": 584.7584795785637,
+            "mean_wait_ms": 2588.7474296519404,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 6661.314047629889,
+            "tie_fraction": 0.025623097139246324,
+            "two_idle_fraction": 0.025586745318244484,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "quadratic": {
+            "mean_service_ms": 584.7574675754582,
+            "mean_wait_ms": 2588.5340196785587,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 6661.809451185871,
+            "tie_fraction": 0.02557103774126838,
+            "two_idle_fraction": 0.025522568646599266,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "row_metadata": {
+            "mean_service_ms": 584.7593373154444,
+            "mean_wait_ms": 2588.5182022576337,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 6664.317034156535,
+            "tie_fraction": 0.025648678050321692,
+            "two_idle_fraction": 0.025608287138097426,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "token": {
+            "mean_service_ms": 584.7591571563321,
+            "mean_wait_ms": 2589.9167514556775,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 6670.718524633735,
+            "tie_fraction": 0.02541934742647059,
+            "two_idle_fraction": 0.025347092572380516,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          }
+        },
+        "savings": {
+          "known_failures__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0029458876004243794,
+                0.0032679456911915315
+              ],
+              "mean": 0.00020127150748550093
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.5688277087073446,
+                0.1586087887971189
+              ],
+              "mean": -0.19250810390083117
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.6634278932954165,
+                7.514964976419344
+              ],
+              "mean": 2.7745590549289076
+            }
+          },
+          "quadratic__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.003915830957734645,
+                0.0018353519041191643
+              ],
+              "mean": -0.0010120031053872935
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.5810207499085795,
+                0.13458889739514665
+              ],
+              "mean": -0.21340997338142031
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -3.9746501795385054,
+                4.961087549084808
+              ],
+              "mean": 0.49540355598160346
+            }
+          },
+          "quadratic__minus__row_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.004605052583340629,
+                0.0009335365891443901
+              ],
+              "mean": -0.0018697399861871133
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.40614623624634794,
+                0.42564229246068014
+              ],
+              "mean": 0.015817420924932435
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -6.908281870953527,
+                1.910399268409892
+              ],
+              "mean": -2.5075829706637975
+            }
+          },
+          "row_metadata__minus__known_failures": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0023727694827460066,
+                0.003586239677319147
+              ],
+              "mean": 0.0006564653733143189
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.548686454440601,
+                0.43201295019685737
+              ],
+              "mean": -0.036719290405521576
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -4.039781801938395,
+                4.455036885938399
+              ],
+              "mean": 0.22842747171649336
+            }
+          },
+          "row_metadata__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0016263241164359064,
+                0.0033715948103534284
+              ],
+              "mean": 0.0008577368807998198
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.6789001881554071,
+                0.18292571998707896
+              ],
+              "mean": -0.22922739430635275
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.056893374110956865,
+                6.159637286243075
+              ],
+              "mean": 3.002986526645401
+            }
+          },
+          "token__minus__mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.004153152903446777,
+                0.005616749092569284
+              ],
+              "mean": 0.0006775777684495665
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.028493789941830962,
+                2.3720679258878716
+              ],
+              "mean": 1.1693218037375495
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.3428875310092176,
+                17.49509423579097
+              ],
+              "mean": 9.404477003846097
+            }
+          },
+          "token__minus__quadratic": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0028381003615628674,
+                0.006348886470366729
+              ],
+              "mean": 0.00168958087383686
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.15012767284072198,
+                2.610677273957727
+              ],
+              "mean": 1.3827317771189698
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.494763969630118,
+                16.50038461472115
+              ],
+              "mean": 8.909073447864493
+            }
+          }
+        }
+      }
+    }
+  },
+  "passes_primary_screen": false,
+  "physical": "03e987f9049c95c1395728170eef564148e582cb9d8eb11f314af13b22d2e077",
+  "protocol": "618104f9d8c5e28d70f2056c91361dbdc51918cbde53cc63900acf522cfa3f2e",
+  "service_forecast": {
+    "known_failures": {
+      "bias": {
+        "family_bootstrap_95": [
+          -19.713768286358395,
+          13.25600092131722
+        ],
+        "mean": -2.865734761279493
+      },
+      "mae": {
+        "family_bootstrap_95": [
+          24.738086934187123,
+          39.01291767869818
+        ],
+        "mean": 31.89014655132924
+      },
+      "mae_saved_by_history": {
+        "family_bootstrap_95": [
+          -2.3001326095872656,
+          0.20290483301062293
+        ],
+        "mean": -0.9837339409388285
+      }
+    },
+    "mse": {
+      "bias": {
+        "family_bootstrap_95": [
+          -20.393257249485863,
+          13.745720925628078
+        ],
+        "mean": -2.9194254628844343
+      },
+      "mae": {
+        "family_bootstrap_95": [
+          25.562281654593658,
+          40.20594943627157
+        ],
+        "mean": 32.87388049226808
+      },
+      "mae_saved_by_history": {
+        "family_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      }
+    },
+    "quadratic": {
+      "bias": {
+        "family_bootstrap_95": [
+          -21.043630700295243,
+          13.222615010589498
+        ],
+        "mean": -3.5007080572218787
+      },
+      "mae": {
+        "family_bootstrap_95": [
+          24.851602069717178,
+          40.50635475496516
+        ],
+        "mean": 32.70924530759716
+      },
+      "mae_saved_by_history": {
+        "family_bootstrap_95": [
+          -1.8185767261938717,
+          1.4516486135463051
+        ],
+        "mean": -0.16463518467091878
+      }
+    },
+    "row_metadata": {
+      "bias": {
+        "family_bootstrap_95": [
+          -20.225579598240476,
+          13.492009356793046
+        ],
+        "mean": -3.009222213270662
+      },
+      "mae": {
+        "family_bootstrap_95": [
+          25.495069495189746,
+          39.90545163200981
+        ],
+        "mean": 32.65789867427827
+      },
+      "mae_saved_by_history": {
+        "family_bootstrap_95": [
+          -0.8491626725858976,
+          0.4110176828115825
+        ],
+        "mean": -0.21598181798979882
+      }
+    },
+    "token": {
+      "bias": {
+        "family_bootstrap_95": [
+          -32.619313369786056,
+          30.986488624804803
+        ],
+        "mean": 0.09675903877393086
+      },
+      "mae": {
+        "family_bootstrap_95": [
+          37.990777064129645,
+          73.14200436891485
+        ],
+        "mean": 55.104881209191184
+      },
+      "mae_saved_by_history": {
+        "family_bootstrap_95": [
+          3.8546745177812065,
+          40.860574820592035
+        ],
+        "mean": 22.231000716923102
+      }
+    }
+  }
+}
