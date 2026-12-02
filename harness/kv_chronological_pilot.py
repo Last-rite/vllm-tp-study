@@ -107,7 +107,7 @@ def decide(views,fit,fractions):
                 averaged=mean,reliable=mean if agree else metadata,fractions=fractions)
 
 
-def run(root):
+def run(root, probe_class=Probe):
     assert os.environ.get("SLURM_JOB_ID") and torch.cuda.is_available()
     gpu=torch.cuda.get_device_name()
     assert "H100" in gpu
@@ -118,7 +118,7 @@ def run(root):
         dataset=json.load(f)
     archives=root/"out"
     archives.mkdir(exist_ok=False)
-    probe=Probe(str(root/SHARD),"cuda")
+    probe=probe_class(str(root/SHARD),"cuda")
     fit=cfg["fit"]
     def donors(e):
         return {w:probe.signature(e["views"][w],e["length"])[0] for w in ("A","B")}

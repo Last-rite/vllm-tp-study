@@ -1,0 +1,13 @@
+model-00001-of-00005.safetensors: OK
+pilot-config.json: OK
+pilot-inputs.json.gz: OK
+kv_chronological_pilot.py: OK
+chronological_pilot.sbatch: OK
+NVIDIA H100 80GB HBM3, 81559 MiB
+anchor controls 0.9950523864959255 False
+Traceback (most recent call last):
+  File "/home/b14902123/kv-history-pilot-dVxmexEl/kv_chronological_pilot.py", line 171, in <module>
+    run(parser.parse_args().root)
+  File "/home/b14902123/kv-history-pilot-dVxmexEl/kv_chronological_pilot.py", line 142, in run
+    raise RuntimeError("historical verifier compatibility cutoff missed")
+RuntimeError: historical verifier compatibility cutoff missed
