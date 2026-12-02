@@ -59,9 +59,10 @@ def predictions(train,rows,table,only_metadata=False):
     return out
 
 
-def scan():
+def representatives(shard_dir=WORK, first=3, excluded_records=()):
     old=read(EARLY/"cohort.json")
     prev=old["train"]+old["test"]+read(FRESH/"cohort.json")["roster"]+read(PILOT/"report.json")["roster"]+read(MATCHED/"cohort.json")["families"]
+    prev=prev+list(excluded_records)
     excluded={r["task"] for r in prev}
     with gzip.open(N44,"rt") as f:
         excluded.update(json.loads(line)["family"] for line in f)
@@ -92,9 +93,9 @@ def scan():
                 if t not in reps:
                     reps[t]=dict(e,metadata_ms=p["metadata"])
         pending.clear()
-    shards=read(PILOT/"shards.json")[3:6]
-    for si,spec in enumerate(shards,3):
-        path=WORK/f"shard{si}.parquet"
+    shards=read(PILOT/"shards.json")[first:first+3]
+    for si,spec in enumerate(shards,first):
+        path=shard_dir/f"shard{si}.parquet"
         assert digest(path)==spec["sha256"]
         idx=-1
         for batch in pq.ParquetFile(path).iter_batches(batch_size=16,columns=["instance_id","trajectory"]):
@@ -151,20 +152,28 @@ def scan():
             encode.cache_clear()
         flush()
         print("Scanned shard",si,flush=True)
-    chosen=[reps[t] for t in sorted(reps,key=h)[:48]]
-    save_gzip(WORK/"episodes.json.gz",chosen)
-    save_gzip(WORK/"probe.json.gz",[dict(task=e["task"],length=e["length"]-32,split="test",
+    return [reps[t] for t in sorted(reps,key=h)],dict(shards=shards,scanned_tasks=len(scanned),
+                eligible_task_ids=len(scanned-excluded),funnel={k:dict(events=counts[k],tasks=len(tasks[k])) for k in STAGES})
+
+
+def save_inputs(work,out,chosen,inventory):
+    save_gzip(work/"episodes.json.gz",chosen)
+    save_gzip(work/"probe.json.gz",[dict(task=e["task"],length=e["length"]-32,split="test",
                                         views={k:e["views"][k] for k in LATEST}) for e in chosen])
-    return dict(protocol=digest(OUT/"protocol.md"),shards=shards,scanned_tasks=len(scanned),
-                eligible_task_ids=len(scanned-excluded),funnel={k:dict(events=counts[k],tasks=len(tasks[k])) for k in STAGES},
-                episodes=digest(WORK/"episodes.json.gz"),probe=digest(WORK/"probe.json.gz"),
+    return dict(protocol=digest(out/"protocol.md"),**inventory,
+                episodes=digest(work/"episodes.json.gz"),probe=digest(work/"probe.json.gz"),
                 roster=[{k:v for k,v in e.items() if k!="views"} for e in chosen])
 
 
-def lock_history(scores_path,source):
-    cohort=read(OUT/"cohort.json")
-    assert cohort["protocol"]==digest(OUT/"protocol.md") and cohort["episodes"]==digest(WORK/"episodes.json.gz")
-    es=read_gzip(WORK/"episodes.json.gz")
+def scan():
+    rows,inventory=representatives()
+    return save_inputs(WORK,OUT,rows[:48],inventory)
+
+
+def lock_history(scores_path,source,out=OUT,work=WORK):
+    cohort=read(out/"cohort.json")
+    assert cohort["protocol"]==digest(out/"protocol.md") and cohort["episodes"]==digest(work/"episodes.json.gz")
+    es=read_gzip(work/"episodes.json.gz")
     train,fit=train_data()
     table,_=calibration()
     entries_all=[]
@@ -195,7 +204,7 @@ def lock_history(scores_path,source):
             repos.add(r["repo"])
             units.add(r["unit"])
     overrides=sum(r["choices"]["carry"]!=r["choices"]["metadata"] for r in selected)
-    return dict(cohort=digest(OUT/"cohort.json"),score_source=source,scores=digest(scores_path),rows=info,
+    return dict(cohort=digest(out/"cohort.json"),score_source=source,scores=digest(scores_path),rows=info,
                 selected=[r["task"] for r in selected],overrides=overrides,qualifies=len(selected)>=6 and overrides>=4)
 
 
