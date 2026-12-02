@@ -1,0 +1,27 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+paired_executor.sbatch: OK
+cases.json.gz: OK
+kv_handoff.json: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 31, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7929.08it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 pylint-dev__astroid-1978 rows [1024, 1024] pass True
+checked 2 iterative__dvc-3935 rows [1024, 1011] pass True
+checked 3 tobymao__sqlglot-2023 rows [1024, 1024] pass True
+checked 4 bids-standard__pybids-613 rows [1024, 1024] pass True
+checked 5 pydantic__pydantic-4884 rows [749, 718] pass True
+checked 6 tefra__xsdata-358 rows [1010, 1007] pass True
+checked 7 iterative__dvc-7432 rows [1024, 1024] pass True
+checked 8 sdispater__pendulum-726 rows [1017, 1017] pass True
