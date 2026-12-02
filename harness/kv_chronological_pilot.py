@@ -142,25 +142,31 @@ def run(root, probe_class=Probe):
         raise RuntimeError("historical verifier compatibility cutoff missed")
     choices=[]
     outcomes=[]
-    for e in dataset["episodes"]:
+    history_scores={}
+    for i,e in enumerate(dataset["episodes"]):
         d=donors(e)
         history={}
         for v in ("A1","B1","A2","B2"):
             s=scores(probe.signature(e["views"][v],e["length"]),d[v[0]])
             assert np.isfinite(s).all()
+            history_scores[f"{i}_{v}"]=s
             history[v]=float(np.mean(s>fit["tau"]))
         choices.append(dict(task=e["task"],**decide(e["views"],fit,history)))
+    np.savez_compressed(archives/"historical-scores.npz",**history_scores)
     saved(archives/"choices.json",choices)
     print("sealed",len(choices),"placements per policy",flush=True)
-    for e in dataset["episodes"]:
+    paired_scores={}
+    for i,e in enumerate(dataset["episodes"]):
         d=donors(e)
         z=probe.signature(e["views"]["Z"],e["length"])
         costs=[]
         for w in ("A","B"):
             s=scores(z,d[w])
             assert np.isfinite(s).all()
+            paired_scores[f"{i}_{w}"]=s
             costs.append(int((s>fit["tau"]).sum()))
         outcomes.append(dict(task=e["task"],cost=costs))
+    np.savez_compressed(archives/"target-scores.npz",**paired_scores)
     saved(archives/"outcomes.json",outcomes)
     print("scored",len(outcomes),"paired targets",flush=True)
 
