@@ -466,6 +466,25 @@ def cmd_ref(a):
                      bf16_tol=tol, causal_ok=res["causal_ok"], status="ok" if err <= tol else "FAIL"))
     log(f"all-fresh vs dense: max |dlogit| {err:.3g} (tolerance {tol:.3g})")
 
+    # 2b. packed path with every row fresh: cross-kernel noise floor and the dense timing baseline
+    sparse_tol = a.sparse_tol
+    if a.sparse:
+        ref.sparse(case, range(len(case["tokens"])), None)              # warm-up
+        spd = ref.sparse(case, range(len(case["tokens"])), None)
+        noise = float((spd["logits"] - dense[0]).abs().max())
+        sparse_tol = max(a.sparse_tol, a.noise_mult * noise)
+        report.update(sparse_all_fresh_vs_dense=noise, sparse_tol_used=sparse_tol)
+        rows.append(dict(base, mode="sparse_all_fresh", repeat=0, order=0,
+                         sparse_ms=round(spd.get("sparse_ms", float("nan")), 3),
+                         probe_ms=round(spd.get("probe_ms", float("nan")), 3),
+                         upper_ms=round(spd.get("upper_ms", float("nan")), 3),
+                         head_ms=round(spd.get("head_ms", float("nan")), 3),
+                         first_token=int(spd["logits"].argmax()), max_abs_logit_err_vs_dense=noise,
+                         status="ok" if int(spd["logits"].argmax()) == first_dense else "SPARSE_MISMATCH"))
+        log(f"packed all-fresh vs dense: max |dlogit| {noise:.3g} (same math, different kernels); "
+            f"sparse tolerance {sparse_tol:.3g}; {spd.get('sparse_ms', float('nan')):.1f} ms "
+            f"(probe {spd.get('probe_ms', float('nan')):.1f}, upper {spd.get('upper_ms', float('nan')):.1f})")
+
     # 3. both donors: forced masks and/or measured gate masks; order alternates per pair
     donors = {w: ref.donor_kv(case, w) for w in ("A", "B")}
     report["workers"] = {}
@@ -506,7 +525,7 @@ def cmd_ref(a):
                               sparse_rows_per_upper_block=json.dumps(upper_rows),
                               sparse_first_token=int(spr["logits"].argmax()),
                               sparse_vs_full_max_abs_logit_err=sp_err)
-                    if status == "ok" and (sp["sparse_first_token"] != ft or sp_err > a.sparse_tol
+                    if status == "ok" and (sp["sparse_first_token"] != ft or sp_err > sparse_tol
                                            or upper_rows != [len(res["fresh"])]):
                         status = "SPARSE_MISMATCH"
                 rows.append(dict(base, mode=mode, worker=w, generation=gen, logical_donor=gen, repeat=rep,
@@ -745,7 +764,9 @@ def main():
     r.add_argument("--dtype", default="bfloat16")
     r.add_argument("--device", default=None)
     r.add_argument("--sparse", action="store_true", help="also run the packed sparse executor and compare")
-    r.add_argument("--sparse-tol", type=float, default=0.5, help="max |logit| gap sparse vs full-shape (BF16)")
+    r.add_argument("--sparse-tol", type=float, default=0.5, help="floor for the allowed |logit| gap sparse vs full-shape")
+    r.add_argument("--noise-mult", type=float, default=2.0,
+                   help="allowed gap = max(--sparse-tol, noise-mult x gap of the packed all-fresh run vs dense)")
     s = sub.add_parser("smoke")
     s.add_argument("--model", required=True)
     s.add_argument("--sep", default=" # # ")
