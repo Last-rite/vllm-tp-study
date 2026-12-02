@@ -193,3 +193,7 @@ The three pending question branches already hold passage V and target positions 
 ## 05:26 · First long question family has sealed choices on the local CPU
 
 Both workers’ previous verification vectors and all three pre-dispatch question choices have been written and linked by hash. The input changes only the final 32-token anchor block. No current question result had been published at this checkpoint. [First decision seal](../results/kv/overnight_residency/cpu-question/case-000/decision.json)
+
+## 05:28 · Static question embeddings weakly tracked the attention change
+
+On 16 archived H100 articles, the difference between old and new anchor embedding centroids had mean within-passage rank correlation **0.070** with the isolated attention-induced change in verifier score (95% article interval 0.028 to 0.115). Counting exact anchor token matches gave 0.064, and relative positional distance gave 0.079. The paired embedding advantage over exact tokens was +0.006 (−0.023 to +0.042) and over geometry −0.009 (−0.174 to +0.153). The frozen static embedding table contains a detectable signal but it did not clear either baseline comparison. I stopped this branch before fitting another embedding-based scheduler. [Exact features and family-wise results](../results/kv/overnight_residency/anchor-embedding-results.json)
