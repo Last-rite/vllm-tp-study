@@ -42,7 +42,7 @@ def scp(args):
 
 
 def label(layout):
-    return 'rag-device' if layout=='rag' else 'device'
+    return {'swe':'device','rag':'rag-device','factor':'factor-device'}[layout]
 
 
 def stage_dir(stage,layout='swe'):
@@ -63,7 +63,8 @@ def prepare_inputs(stage,cases,layout,seal=None):
         assert seal and len(seal)==64
         data['decision_sha256']=seal
     probe=source/'probe.json.gz';atomic_json(probe,data)
-    files={'kv_causal_tool_probe.py':Path('harness/kv_overnight_labels.py'),
+    runner='kv_overnight_factors.py' if layout=='factor' else 'kv_overnight_labels.py'
+    files={'kv_causal_tool_probe.py':Path('harness')/runner,
            'causal_tool_probe.sbatch':Path('scripts/nano5/causal_tool_probe.sbatch'),
            'kv_executor.py':Path('../kv-sparse-timing-work/kv_executor.py'),
            'kv_packed_prefill.py':Path('harness/kv_packed_prefill.py')}
@@ -88,7 +89,7 @@ def submit(stage,layout='swe'):
     paths=[source/n for n in ('probe.json.gz','kv_causal_tool_probe.py','causal_tool_probe.sbatch','kv_executor.py','kv_packed_prefill.py','checksums')]
     scp([*paths,'nano5:'+remote+'/'])
     # Save the job marker on Nano5 as well in case the connection drops after submission.
-    wall=' --time=00:03:00' if layout=='rag' else ''
+    wall=' --time=00:03:00' if layout in ('rag','factor') else ''
     command='cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable'+wall+' causal_tool_probe.sbatch > submitted-id && cat submitted-id'
     job=ssh(command)
     assert job.isdigit()
@@ -163,7 +164,7 @@ def report():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('prepare','submit','collect','freeze','report'));p.add_argument('stage',nargs='?',choices=('history','reveal'))
-    p.add_argument('--layout',choices=('swe','rag'),default='swe');a=p.parse_args()
+    p.add_argument('--layout',choices=('swe','rag','factor'),default='swe');a=p.parse_args()
     if a.action=='freeze':
         data=decisions();target=OUT/'device-lock.json'
         if target.exists():assert read(target)==data
