@@ -357,3 +357,7 @@ Every pair has one real, annotated question answerable from each of its two reta
 ## 07:35 · Changing the question usually changes a feature the router can see
 
 Although both metadata baselines chose the same worker on every QA pair, the full pre-dispatch row features were identical on **only 1/24** pairs. Fifteen of the 96 donor/span question-overlap measurements stayed equal. The two final-32 token sets had a median Jaccard overlap of **0.528**. For the one identical pair, margin plus MSE or L1 must make the same decision for both questions for any valid historical measurements. For the other pairs the current choices remain unknown. At the stricter threshold, allowing drift up to the largest observed training value gave a conservative median upper bound of **17.9 rows** on the change in the model's signed gap. This is an upper limit on a predicted quantity. [Feature identity and per-input certificates](../results/kv/overnight_residency/multi-qa-invariance-results.json)
+
+## 07:39 · Nano5 connection restored and the live hardware outcome collected
+
+The original two-H100 count-queue pilot completed. History increased client p95 by **57.54, 107.69 and 39.97 ms** on the three paired schedules, even while reducing mean worker service by a fraction of a millisecond on each. The 24 two-passage history-only job is now underway. The research window has been extended through 11:00 Taipei. [Restored hardware results and extension journal](KV_DEC3_EXTENSION_JOURNAL.md)
