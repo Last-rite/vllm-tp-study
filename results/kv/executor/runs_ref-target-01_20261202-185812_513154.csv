@@ -1,0 +1,40 @@
+run_id,request,physical_device,mode,repeat,order,prefill_ms,first_token,status,max_abs_logit_err_vs_dense,bf16_tol,causal_ok,sparse_ms,probe_ms,upper_ms,head_ms,worker,generation,logical_donor,mask_ref,fresh_rows,fresh_kv_rows_per_block,answer,sparse_rows_per_upper_block,sparse_first_token,sparse_vs_full_max_abs_logit_err
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,dense,0,0,299.125,271,ok,,,,,,,,,,,,,,,,,
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,dense,1,0,28.873,271,ok,,,,,,,,,,,,,,,,,
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,dense,2,0,28.682,271,ok,,,,,,,,,,,,,,,,,
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,all_fresh,0,0,40.453,271,ok,0.0,0.0,True,,,,,,,,,,,,,,
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,sparse_all_fresh,0,0,,271,ok,2.193450927734375e-05,,,28.883,4.37,23.707,0.806,,,,,,,,,,
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,forced,0,0,31.698,71,ok,9.967864990234375,0.0,True,28.92,4.4,23.714,0.806,A,A-03,A-03,"[2, 7]",2,[2],"hhi&h
+h
+h
+h
+h
+h
+
+",[2],71,3.9577484130859375e-05
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,forced,0,1,31.924,81,ok,7.6491899490356445,0.0,True,30.32,4.402,25.113,0.805,B,B-09,B-09,"[1, 2, 5, 7]",4,[4],"r
+h
+h
+h
+h
+h
+h
+h
+",[4],81,2.7179718017578125e-05
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,forced,1,0,31.891,81,ok,7.6491899490356445,0.0,True,30.184,4.408,24.972,0.805,B,B-09,B-09,"[1, 2, 5, 7]",4,[4],"r
+h
+h
+h
+h
+h
+h
+h
+",[4],81,2.7179718017578125e-05
+513154-2026-12-02T18:58:09,target-01,NVIDIA H100 80GB HBM3,forced,1,1,31.973,71,ok,9.967864990234375,0.0,True,29.006,4.419,23.782,0.805,A,A-03,A-03,"[2, 7]",2,[2],"hhi&h
+h
+h
+h
+h
+h
+
+",[2],71,3.9577484130859375e-05

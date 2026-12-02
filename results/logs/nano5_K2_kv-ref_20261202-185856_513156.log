@@ -1,0 +1,29 @@
+== step K2  experiment kv-ref  git 839c240
+== job 513156 on hgpn04 at Wed Dec  2 18:58:56 CST 2026  args: kv ref --case real --gate --sparse --tau 0.0010917953914031386 --pairs 2
+== platform h100  NCCL env: 
+== venv /home/b14902075/vtp-store/venv
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+21.57 20.42 20.93 19/2587 2467662
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 71.08 W, 27, 0x0000000000000001
+	[4mGPU0	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NODE	NODE	NODE	NODE	PXB	PXB	SYS	SYS	SYS	SYS	SYS	SYS	19-22	0		N/A
+NIC0	NODE	 X 	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	NODE	PXB	 X 	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/b14902075/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  19%|█▊        | 74/399 [00:00<00:00, 726.55it/s]Loading weights:  37%|███▋      | 147/399 [00:00<00:00, 711.75it/s]Loading weights:  55%|█████▍    | 219/399 [00:00<00:00, 622.30it/s]Loading weights:  72%|███████▏  | 287/399 [00:00<00:00, 641.59it/s]Loading weights:  88%|████████▊ | 353/399 [00:00<00:00, 643.49it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 733.92it/s]
+[kvexec    11.6s] case real-mekong: 95 tokens, 58 matched, /home/b14902075/vtp-store/hf/models/Qwen3-8B on cuda
+[kvexec    12.3s] dense repeat tolerance 0; answer 'The Mekong River flows into the South China Sea.<|im_end|>'
+[kvexec    12.4s] all-fresh vs dense: max |dlogit| 0 (tolerance 0)
+[kvexec    13.4s] packed all-fresh vs dense: max |dlogit| 0.715 (same math, different kernels); sparse tolerance 1.43; 21.8 ms (probe 3.6, upper 17.7)
+[kvexec    14.0s] A A-real gate: fresh 92 rows; causal True; err 1.19; sparse rows/upper block [92], sparse-vs-full 0.625, 26.197 ms (probe 3.645, upper 22.054); answer 'The Mekong River flows into the South China Sea.<|im_end|>'
+[kvexec    14.4s] B B-real gate: fresh 92 rows; causal True; err 1.16; sparse rows/upper block [92], sparse-vs-full 0.625, 25.602 ms (probe 3.473, upper 21.642); answer 'The Mekong River flows into the South China Sea.<|im_end|>'
+[kvexec    15.3s] wrote /home/b14902075/vllm-tp-study/results/kv/executor/runs_ref-real-mekong_20261202-185912_513156.csv, runs_ref-real-mekong_20261202-185912_513156.meta.json and ref-real-mekong_20261202-185912_513156.json
+== node state at end:
+21.98 20.57 20.97 23/2594 2469075
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1980 MHz, 2619 MHz, 148.27 W, 29, 0x0000000000000000
+== exit code 0 at Wed Dec  2 18:59:12 CST 2026
