@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from collections import defaultdict
+from pathlib import Path
 
 import pyarrow.parquet as pq
 from tokenizers import Tokenizer
@@ -69,7 +70,7 @@ def main():
     write(WORK/"pilot-config.json",dict(fit=fit,expected=controls,inputs=digest(raw)))
     write(OUT/"pilot-manifest.json",dict(tasks=[e["task"] for e in episodes],controls=[e["request"] for e in original],
            inputs=digest(raw),config=digest(WORK/"pilot-config.json"),roster=digest(OUT/"report.json"),
-           source_fit=digest(__import__('pathlib').Path("results/kv/verifier_margin/N44-lock.json"))))
+           source_fit=digest(Path("results/kv/verifier_margin/N44-lock.json"))))
 
 
 if __name__=="__main__":
