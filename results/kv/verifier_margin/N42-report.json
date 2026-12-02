@@ -1,0 +1,3921 @@
+{
+  "groups": {
+    "test_all": {
+      "counts": {
+        "eligible": 127,
+        "gate_changes_margin": 0,
+        "margin_l1_disagree": 26,
+        "requests": 240
+      },
+      "effects": {
+        "always_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.06677083333333324,
+            0.3958333333333333
+          ],
+          "mean": 0.13333333333333333
+        },
+        "always_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.3792708333333333,
+            0.1708333333333333
+          ],
+          "mean": -0.09583333333333331
+        },
+        "always_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.27510416666666665,
+            0.18333333333333335
+          ],
+          "mean": -0.04583333333333334
+        },
+        "always_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.27510416666666665,
+            0.18333333333333335
+          ],
+          "mean": -0.04583333333333334
+        },
+        "always_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.16666666666666666,
+            0.02083333333333334
+          ],
+          "mean": -0.054166666666666675
+        },
+        "always_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.06677083333333324,
+            0.3958333333333333
+          ],
+          "mean": 0.13333333333333333
+        },
+        "gated_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.3792708333333333,
+            0.1708333333333333
+          ],
+          "mean": -0.09583333333333331
+        },
+        "gated_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.27510416666666665,
+            0.18333333333333335
+          ],
+          "mean": -0.04583333333333334
+        },
+        "gated_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.27510416666666665,
+            0.18333333333333335
+          ],
+          "mean": -0.04583333333333334
+        },
+        "gated_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.16666666666666666,
+            0.02083333333333334
+          ],
+          "mean": -0.054166666666666675
+        },
+        "gated_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gating_effect": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "l1_given_margin": {
+          "family_bootstrap_95": [
+            -0.21250000000000002,
+            0.21666666666666665
+          ],
+          "mean": 0.008333333333333331
+        },
+        "margin_vs_failed": {
+          "family_bootstrap_95": [
+            -0.425,
+            -0.0375
+          ],
+          "mean": -0.1875
+        },
+        "margin_vs_l1": {
+          "family_bootstrap_95": [
+            -0.1791666666666667,
+            0.2708333333333333
+          ],
+          "mean": 0.04166666666666668
+        },
+        "margin_vs_random": {
+          "family_bootstrap_95": [
+            10.183229166666667,
+            13.796093749999997
+          ],
+          "mean": 11.90625
+        },
+        "mse_given_margin": {
+          "family_bootstrap_95": [
+            -0.21250000000000002,
+            0.21666666666666665
+          ],
+          "mean": 0.008333333333333331
+        },
+        "oracle_headroom": {
+          "family_bootstrap_95": [
+            0.3333333333333333,
+            0.9333333333333332
+          ],
+          "mean": 0.6041666666666666
+        }
+      },
+      "families": {
+        "American_Broadcasting_Company": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 20.15,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.6
+        },
+        "Black_Death": {
+          "always_failed_vs_metadata": 0.3,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": -0.1,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.3,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": -0.1,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.1,
+          "margin_vs_failed": -0.4,
+          "margin_vs_l1": -0.1,
+          "margin_vs_random": 5.45,
+          "mse_given_margin": 0.1,
+          "oracle_headroom": 0.8
+        },
+        "Chloroplast": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -0.1,
+          "always_margin_l1_vs_metadata": -0.1,
+          "always_margin_mse_vs_metadata": -0.1,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -0.1,
+          "gated_margin_l1_vs_metadata": -0.1,
+          "gated_margin_mse_vs_metadata": -0.1,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.1,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.1,
+          "margin_vs_random": 13.35,
+          "mse_given_margin": -0.1,
+          "oracle_headroom": 0.0
+        },
+        "Civil_disobedience": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 6.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Construction": {
+          "always_failed_vs_metadata": 0.2,
+          "always_l1_vs_metadata": -0.3,
+          "always_margin_l1_vs_metadata": -0.3,
+          "always_margin_mse_vs_metadata": -0.3,
+          "always_margin_vs_metadata": 0.2,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.2,
+          "gated_l1_vs_metadata": -0.3,
+          "gated_margin_l1_vs_metadata": -0.3,
+          "gated_margin_mse_vs_metadata": -0.3,
+          "gated_margin_vs_metadata": 0.2,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.5,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.5,
+          "margin_vs_random": 8.55,
+          "mse_given_margin": -0.5,
+          "oracle_headroom": 0.7
+        },
+        "Ctenophora": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 6.9,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.7
+        },
+        "Doctor_Who": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 15.85,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Economic_inequality": {
+          "always_failed_vs_metadata": -0.4,
+          "always_l1_vs_metadata": -0.4,
+          "always_margin_l1_vs_metadata": -0.4,
+          "always_margin_mse_vs_metadata": -0.4,
+          "always_margin_vs_metadata": -0.4,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -0.4,
+          "gated_l1_vs_metadata": -0.4,
+          "gated_margin_l1_vs_metadata": -0.4,
+          "gated_margin_mse_vs_metadata": -0.4,
+          "gated_margin_vs_metadata": -0.4,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 14.05,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.3
+        },
+        "European_Union_law": {
+          "always_failed_vs_metadata": 0.5,
+          "always_l1_vs_metadata": 0.5,
+          "always_margin_l1_vs_metadata": 0.5,
+          "always_margin_mse_vs_metadata": 0.5,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.5,
+          "gated_l1_vs_metadata": 0.5,
+          "gated_margin_l1_vs_metadata": 0.5,
+          "gated_margin_mse_vs_metadata": 0.5,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.5,
+          "margin_vs_failed": -0.5,
+          "margin_vs_l1": -0.5,
+          "margin_vs_random": 13.35,
+          "mse_given_margin": 0.5,
+          "oracle_headroom": 2.0
+        },
+        "French_and_Indian_War": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 15.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.2
+        },
+        "Fresno,_California": {
+          "always_failed_vs_metadata": 2.5,
+          "always_l1_vs_metadata": 1.0,
+          "always_margin_l1_vs_metadata": 1.0,
+          "always_margin_mse_vs_metadata": 1.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 2.5,
+          "gated_l1_vs_metadata": 1.0,
+          "gated_margin_l1_vs_metadata": 1.0,
+          "gated_margin_mse_vs_metadata": 1.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 1.0,
+          "margin_vs_failed": -2.5,
+          "margin_vs_l1": -1.0,
+          "margin_vs_random": 7.25,
+          "mse_given_margin": 1.0,
+          "oracle_headroom": 3.0
+        },
+        "Geology": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 12.7,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Huguenot": {
+          "always_failed_vs_metadata": -1.2,
+          "always_l1_vs_metadata": -2.3,
+          "always_margin_l1_vs_metadata": -1.1,
+          "always_margin_mse_vs_metadata": -1.1,
+          "always_margin_vs_metadata": -1.2,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -1.2,
+          "gated_l1_vs_metadata": -2.3,
+          "gated_margin_l1_vs_metadata": -1.1,
+          "gated_margin_mse_vs_metadata": -1.1,
+          "gated_margin_vs_metadata": -1.2,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.1,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 1.1,
+          "margin_vs_random": 9.1,
+          "mse_given_margin": 0.1,
+          "oracle_headroom": 0.0
+        },
+        "Immune_system": {
+          "always_failed_vs_metadata": 0.1,
+          "always_l1_vs_metadata": 1.1,
+          "always_margin_l1_vs_metadata": 1.1,
+          "always_margin_mse_vs_metadata": 1.1,
+          "always_margin_vs_metadata": 0.1,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.1,
+          "gated_l1_vs_metadata": 1.1,
+          "gated_margin_l1_vs_metadata": 1.1,
+          "gated_margin_mse_vs_metadata": 1.1,
+          "gated_margin_vs_metadata": 0.1,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 1.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": -1.0,
+          "margin_vs_random": 5.05,
+          "mse_given_margin": 1.0,
+          "oracle_headroom": 1.8
+        },
+        "Newcastle_upon_Tyne": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -1.1,
+          "always_margin_l1_vs_metadata": -1.1,
+          "always_margin_mse_vs_metadata": -1.1,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -1.1,
+          "gated_margin_l1_vs_metadata": -1.1,
+          "gated_margin_mse_vs_metadata": -1.1,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -1.1,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 1.1,
+          "margin_vs_random": 12.7,
+          "mse_given_margin": -1.1,
+          "oracle_headroom": 1.4
+        },
+        "Nikola_Tesla": {
+          "always_failed_vs_metadata": 0.5,
+          "always_l1_vs_metadata": 0.6,
+          "always_margin_l1_vs_metadata": 0.6,
+          "always_margin_mse_vs_metadata": 0.6,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.5,
+          "gated_l1_vs_metadata": 0.6,
+          "gated_margin_l1_vs_metadata": 0.6,
+          "gated_margin_mse_vs_metadata": 0.6,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.6,
+          "margin_vs_failed": -0.5,
+          "margin_vs_l1": -0.6,
+          "margin_vs_random": 12.15,
+          "mse_given_margin": 0.6,
+          "oracle_headroom": 0.6
+        },
+        "Normans": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -1.5,
+          "always_margin_l1_vs_metadata": -1.5,
+          "always_margin_mse_vs_metadata": -1.5,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -1.5,
+          "gated_margin_l1_vs_metadata": -1.5,
+          "gated_margin_mse_vs_metadata": -1.5,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -1.5,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 1.5,
+          "margin_vs_random": 11.7,
+          "mse_given_margin": -1.5,
+          "oracle_headroom": 0.0
+        },
+        "Packet_switching": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -0.4,
+          "always_margin_l1_vs_metadata": -0.4,
+          "always_margin_mse_vs_metadata": -0.4,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -0.4,
+          "gated_margin_l1_vs_metadata": -0.4,
+          "gated_margin_mse_vs_metadata": -0.4,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.4,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.4,
+          "margin_vs_random": 15.9,
+          "mse_given_margin": -0.4,
+          "oracle_headroom": 0.2
+        },
+        "Pharmacy": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 10.45,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.5
+        },
+        "Rhine": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 24.3,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Sky_(United_Kingdom)": {
+          "always_failed_vs_metadata": 0.1,
+          "always_l1_vs_metadata": 0.1,
+          "always_margin_l1_vs_metadata": 0.1,
+          "always_margin_mse_vs_metadata": 0.1,
+          "always_margin_vs_metadata": 0.1,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.1,
+          "gated_l1_vs_metadata": 0.1,
+          "gated_margin_l1_vs_metadata": 0.1,
+          "gated_margin_mse_vs_metadata": 0.1,
+          "gated_margin_vs_metadata": 0.1,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 14.65,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.1
+        },
+        "United_Methodist_Church": {
+          "always_failed_vs_metadata": 0.6,
+          "always_l1_vs_metadata": 0.5,
+          "always_margin_l1_vs_metadata": 0.5,
+          "always_margin_mse_vs_metadata": 0.5,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.6,
+          "gated_l1_vs_metadata": 0.5,
+          "gated_margin_l1_vs_metadata": 0.5,
+          "gated_margin_mse_vs_metadata": 0.5,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.5,
+          "margin_vs_failed": -0.6,
+          "margin_vs_l1": -0.5,
+          "margin_vs_random": 10.2,
+          "mse_given_margin": 0.5,
+          "oracle_headroom": 0.8
+        },
+        "Victoria_(Australia)": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 7.4,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.8
+        },
+        "Yuan_dynasty": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 12.8,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        }
+      },
+      "switches": {
+        "loss": 3,
+        "tie": 15,
+        "win": 3
+      }
+    },
+    "test_eligible": {
+      "counts": {
+        "eligible": 127,
+        "gate_changes_margin": 0,
+        "margin_l1_disagree": 26,
+        "requests": 127
+      },
+      "effects": {
+        "always_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.11136532738095238,
+            0.6567956349206342
+          ],
+          "mean": 0.22098214285714288
+        },
+        "always_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.730657242063492,
+            0.24107886904761897
+          ],
+          "mean": -0.21587301587301586
+        },
+        "always_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.6101215277777777,
+            0.2612127976190476
+          ],
+          "mean": -0.14444444444444443
+        },
+        "always_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.6101215277777777,
+            0.2612127976190476
+          ],
+          "mean": -0.14444444444444443
+        },
+        "always_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.2619047619047619,
+            0.04836309523809523
+          ],
+          "mean": -0.08457341269841272
+        },
+        "always_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.11136532738095238,
+            0.6567956349206342
+          ],
+          "mean": 0.22098214285714288
+        },
+        "gated_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.730657242063492,
+            0.24107886904761897
+          ],
+          "mean": -0.21587301587301586
+        },
+        "gated_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.6101215277777777,
+            0.2612127976190476
+          ],
+          "mean": -0.14444444444444443
+        },
+        "gated_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.6101215277777777,
+            0.2612127976190476
+          ],
+          "mean": -0.14444444444444443
+        },
+        "gated_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.2619047619047619,
+            0.04836309523809523
+          ],
+          "mean": -0.08457341269841272
+        },
+        "gated_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gating_effect": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "l1_given_margin": {
+          "family_bootstrap_95": [
+            -0.5130208333333333,
+            0.31547991071428566
+          ],
+          "mean": -0.059871031746031735
+        },
+        "margin_vs_failed": {
+          "family_bootstrap_95": [
+            -0.701388888888889,
+            -0.05555555555555556
+          ],
+          "mean": -0.3055555555555556
+        },
+        "margin_vs_l1": {
+          "family_bootstrap_95": [
+            -0.2673685515873016,
+            0.5889409722222215
+          ],
+          "mean": 0.13129960317460318
+        },
+        "margin_vs_random": {
+          "family_bootstrap_95": [
+            1.8798046874999996,
+            3.635112847222222
+          ],
+          "mean": 2.7680555555555557
+        },
+        "mse_given_margin": {
+          "family_bootstrap_95": [
+            -0.5130208333333333,
+            0.31547991071428566
+          ],
+          "mean": -0.059871031746031735
+        },
+        "oracle_headroom": {
+          "family_bootstrap_95": [
+            0.5777752976190477,
+            1.5653038194444437
+          ],
+          "mean": 1.023859126984127
+        }
+      },
+      "families": {
+        "American_Broadcasting_Company": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": -1.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 2.0
+        },
+        "Black_Death": {
+          "always_failed_vs_metadata": 0.375,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": -0.125,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.375,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": -0.125,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.125,
+          "margin_vs_failed": -0.5,
+          "margin_vs_l1": -0.125,
+          "margin_vs_random": 2.8125,
+          "mse_given_margin": 0.125,
+          "oracle_headroom": 1.0
+        },
+        "Chloroplast": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -0.25,
+          "always_margin_l1_vs_metadata": -0.25,
+          "always_margin_mse_vs_metadata": -0.25,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -0.25,
+          "gated_margin_l1_vs_metadata": -0.25,
+          "gated_margin_mse_vs_metadata": -0.25,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.25,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.25,
+          "margin_vs_random": 5.0,
+          "mse_given_margin": -0.25,
+          "oracle_headroom": 0.0
+        },
+        "Civil_disobedience": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 0.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Construction": {
+          "always_failed_vs_metadata": 0.3333333333333333,
+          "always_l1_vs_metadata": -0.5,
+          "always_margin_l1_vs_metadata": -0.5,
+          "always_margin_mse_vs_metadata": -0.5,
+          "always_margin_vs_metadata": 0.3333333333333333,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.3333333333333333,
+          "gated_l1_vs_metadata": -0.5,
+          "gated_margin_l1_vs_metadata": -0.5,
+          "gated_margin_mse_vs_metadata": -0.5,
+          "gated_margin_vs_metadata": 0.3333333333333333,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.8333333333333334,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.8333333333333334,
+          "margin_vs_random": 1.6666666666666667,
+          "mse_given_margin": -0.8333333333333334,
+          "oracle_headroom": 1.1666666666666667
+        },
+        "Ctenophora": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 3.0625,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.875
+        },
+        "Doctor_Who": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 5.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Economic_inequality": {
+          "always_failed_vs_metadata": -1.0,
+          "always_l1_vs_metadata": -1.0,
+          "always_margin_l1_vs_metadata": -1.0,
+          "always_margin_mse_vs_metadata": -1.0,
+          "always_margin_vs_metadata": -1.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -1.0,
+          "gated_l1_vs_metadata": -1.0,
+          "gated_margin_l1_vs_metadata": -1.0,
+          "gated_margin_mse_vs_metadata": -1.0,
+          "gated_margin_vs_metadata": -1.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 2.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.75
+        },
+        "European_Union_law": {
+          "always_failed_vs_metadata": 0.8333333333333334,
+          "always_l1_vs_metadata": 0.8333333333333334,
+          "always_margin_l1_vs_metadata": 0.8333333333333334,
+          "always_margin_mse_vs_metadata": 0.8333333333333334,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.8333333333333334,
+          "gated_l1_vs_metadata": 0.8333333333333334,
+          "gated_margin_l1_vs_metadata": 0.8333333333333334,
+          "gated_margin_mse_vs_metadata": 0.8333333333333334,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.8333333333333334,
+          "margin_vs_failed": -0.8333333333333334,
+          "margin_vs_l1": -0.8333333333333334,
+          "margin_vs_random": 4.333333333333333,
+          "mse_given_margin": 0.8333333333333334,
+          "oracle_headroom": 3.3333333333333335
+        },
+        "French_and_Indian_War": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 3.375,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.5
+        },
+        "Fresno,_California": {
+          "always_failed_vs_metadata": 4.166666666666667,
+          "always_l1_vs_metadata": 1.6666666666666667,
+          "always_margin_l1_vs_metadata": 1.6666666666666667,
+          "always_margin_mse_vs_metadata": 1.6666666666666667,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 4.166666666666667,
+          "gated_l1_vs_metadata": 1.6666666666666667,
+          "gated_margin_l1_vs_metadata": 1.6666666666666667,
+          "gated_margin_mse_vs_metadata": 1.6666666666666667,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 1.6666666666666667,
+          "margin_vs_failed": -4.166666666666667,
+          "margin_vs_l1": -1.6666666666666667,
+          "margin_vs_random": -1.1666666666666667,
+          "mse_given_margin": 1.6666666666666667,
+          "oracle_headroom": 5.0
+        },
+        "Geology": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 5.625,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Huguenot": {
+          "always_failed_vs_metadata": -1.7142857142857142,
+          "always_l1_vs_metadata": -3.2857142857142856,
+          "always_margin_l1_vs_metadata": -1.5714285714285714,
+          "always_margin_mse_vs_metadata": -1.5714285714285714,
+          "always_margin_vs_metadata": -1.7142857142857142,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -1.7142857142857142,
+          "gated_l1_vs_metadata": -3.2857142857142856,
+          "gated_margin_l1_vs_metadata": -1.5714285714285714,
+          "gated_margin_mse_vs_metadata": -1.5714285714285714,
+          "gated_margin_vs_metadata": -1.7142857142857142,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.14285714285714285,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 1.5714285714285714,
+          "margin_vs_random": 2.5,
+          "mse_given_margin": 0.14285714285714285,
+          "oracle_headroom": 0.0
+        },
+        "Immune_system": {
+          "always_failed_vs_metadata": 0.14285714285714285,
+          "always_l1_vs_metadata": 1.5714285714285714,
+          "always_margin_l1_vs_metadata": 1.5714285714285714,
+          "always_margin_mse_vs_metadata": 1.5714285714285714,
+          "always_margin_vs_metadata": 0.14285714285714285,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.14285714285714285,
+          "gated_l1_vs_metadata": 1.5714285714285714,
+          "gated_margin_l1_vs_metadata": 1.5714285714285714,
+          "gated_margin_mse_vs_metadata": 1.5714285714285714,
+          "gated_margin_vs_metadata": 0.14285714285714285,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 1.4285714285714286,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": -1.4285714285714286,
+          "margin_vs_random": 0.0,
+          "mse_given_margin": 1.4285714285714286,
+          "oracle_headroom": 2.5714285714285716
+        },
+        "Newcastle_upon_Tyne": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -1.8333333333333333,
+          "always_margin_l1_vs_metadata": -1.8333333333333333,
+          "always_margin_mse_vs_metadata": -1.8333333333333333,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -1.8333333333333333,
+          "gated_margin_l1_vs_metadata": -1.8333333333333333,
+          "gated_margin_mse_vs_metadata": -1.8333333333333333,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -1.8333333333333333,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 1.8333333333333333,
+          "margin_vs_random": 4.333333333333333,
+          "mse_given_margin": -1.8333333333333333,
+          "oracle_headroom": 2.3333333333333335
+        },
+        "Nikola_Tesla": {
+          "always_failed_vs_metadata": 0.8333333333333334,
+          "always_l1_vs_metadata": 1.0,
+          "always_margin_l1_vs_metadata": 1.0,
+          "always_margin_mse_vs_metadata": 1.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.8333333333333334,
+          "gated_l1_vs_metadata": 1.0,
+          "gated_margin_l1_vs_metadata": 1.0,
+          "gated_margin_mse_vs_metadata": 1.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 1.0,
+          "margin_vs_failed": -0.8333333333333334,
+          "margin_vs_l1": -1.0,
+          "margin_vs_random": 6.666666666666667,
+          "mse_given_margin": 1.0,
+          "oracle_headroom": 1.0
+        },
+        "Normans": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -3.75,
+          "always_margin_l1_vs_metadata": -3.75,
+          "always_margin_mse_vs_metadata": -3.75,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -3.75,
+          "gated_margin_l1_vs_metadata": -3.75,
+          "gated_margin_mse_vs_metadata": -3.75,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -3.75,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 3.75,
+          "margin_vs_random": 1.875,
+          "mse_given_margin": -3.75,
+          "oracle_headroom": 0.0
+        },
+        "Packet_switching": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -0.8,
+          "always_margin_l1_vs_metadata": -0.8,
+          "always_margin_mse_vs_metadata": -0.8,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -0.8,
+          "gated_margin_l1_vs_metadata": -0.8,
+          "gated_margin_mse_vs_metadata": -0.8,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.8,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.8,
+          "margin_vs_random": 5.6,
+          "mse_given_margin": -0.8,
+          "oracle_headroom": 0.4
+        },
+        "Pharmacy": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 0.9166666666666666,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.8333333333333334
+        },
+        "Rhine": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 4.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Sky_(United_Kingdom)": {
+          "always_failed_vs_metadata": 0.3333333333333333,
+          "always_l1_vs_metadata": 0.3333333333333333,
+          "always_margin_l1_vs_metadata": 0.3333333333333333,
+          "always_margin_mse_vs_metadata": 0.3333333333333333,
+          "always_margin_vs_metadata": 0.3333333333333333,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.3333333333333333,
+          "gated_l1_vs_metadata": 0.3333333333333333,
+          "gated_margin_l1_vs_metadata": 0.3333333333333333,
+          "gated_margin_mse_vs_metadata": 0.3333333333333333,
+          "gated_margin_vs_metadata": 0.3333333333333333,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 0.16666666666666666,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.3333333333333333
+        },
+        "United_Methodist_Church": {
+          "always_failed_vs_metadata": 1.0,
+          "always_l1_vs_metadata": 0.8333333333333334,
+          "always_margin_l1_vs_metadata": 0.8333333333333334,
+          "always_margin_mse_vs_metadata": 0.8333333333333334,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 1.0,
+          "gated_l1_vs_metadata": 0.8333333333333334,
+          "gated_margin_l1_vs_metadata": 0.8333333333333334,
+          "gated_margin_mse_vs_metadata": 0.8333333333333334,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.8333333333333334,
+          "margin_vs_failed": -1.0,
+          "margin_vs_l1": -0.8333333333333334,
+          "margin_vs_random": -0.5833333333333334,
+          "mse_given_margin": 0.8333333333333334,
+          "oracle_headroom": 1.3333333333333333
+        },
+        "Victoria_(Australia)": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 4.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 1.1428571428571428
+        },
+        "Yuan_dynasty": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 4.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        }
+      },
+      "switches": {
+        "loss": 3,
+        "tie": 15,
+        "win": 3
+      }
+    },
+    "test_ineligible": {
+      "counts": {
+        "eligible": 0,
+        "gate_changes_margin": 0,
+        "margin_l1_disagree": 0,
+        "requests": 113
+      },
+      "effects": {
+        "always_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gating_effect": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "l1_given_margin": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "margin_vs_failed": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "margin_vs_l1": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "margin_vs_random": {
+          "family_bootstrap_95": [
+            20.15052662037037,
+            23.397573578042326
+          ],
+          "mean": 21.76362433862434
+        },
+        "mse_given_margin": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "oracle_headroom": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "families": {
+        "American_Broadcasting_Company": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 29.214285714285715,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Black_Death": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 16.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Chloroplast": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 18.916666666666668,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Civil_disobedience": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 15.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Construction": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 18.875,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Ctenophora": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 22.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Doctor_Who": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 22.916666666666668,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Economic_inequality": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 21.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "European_Union_law": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 26.875,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "French_and_Indian_War": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 22.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Fresno,_California": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 19.875,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Geology": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 17.416666666666668,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Huguenot": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 24.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Immune_system": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 16.833333333333332,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Newcastle_upon_Tyne": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 25.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Nikola_Tesla": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 20.375,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Normans": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 18.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Packet_switching": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 26.2,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Pharmacy": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 24.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Rhine": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 26.555555555555557,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Sky_(United_Kingdom)": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 20.857142857142858,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "United_Methodist_Church": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 26.375,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Victoria_(Australia)": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 14.166666666666666,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Yuan_dynasty": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 25.625,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        }
+      },
+      "switches": {}
+    },
+    "validation_all": {
+      "counts": {
+        "eligible": 119,
+        "gate_changes_margin": 0,
+        "margin_l1_disagree": 7,
+        "requests": 240
+      },
+      "effects": {
+        "always_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.029166666666666657,
+            0.48750000000000004
+          ],
+          "mean": 0.2041666666666667
+        },
+        "always_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.04999999999999999,
+            0.25416666666666665
+          ],
+          "mean": 0.09583333333333334
+        },
+        "always_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.05416666666666667,
+            0.24583333333333335
+          ],
+          "mean": 0.08750000000000002
+        },
+        "always_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.09583333333333333,
+            0.1791666666666667
+          ],
+          "mean": 0.037500000000000006
+        },
+        "always_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.04583333333333333,
+            0.3751041666666652
+          ],
+          "mean": 0.125
+        },
+        "always_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.029166666666666657,
+            0.48750000000000004
+          ],
+          "mean": 0.2041666666666667
+        },
+        "gated_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.04999999999999999,
+            0.25416666666666665
+          ],
+          "mean": 0.09583333333333334
+        },
+        "gated_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.05416666666666667,
+            0.24583333333333335
+          ],
+          "mean": 0.08750000000000002
+        },
+        "gated_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.09583333333333333,
+            0.1791666666666667
+          ],
+          "mean": 0.037500000000000006
+        },
+        "gated_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.04583333333333333,
+            0.3751041666666652
+          ],
+          "mean": 0.125
+        },
+        "gated_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gating_effect": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "l1_given_margin": {
+          "family_bootstrap_95": [
+            -0.19999999999999998,
+            0.09583333333333333
+          ],
+          "mean": -0.037500000000000006
+        },
+        "margin_vs_failed": {
+          "family_bootstrap_95": [
+            -0.22916666666666666,
+            0.041666666666666664
+          ],
+          "mean": -0.07916666666666666
+        },
+        "margin_vs_l1": {
+          "family_bootstrap_95": [
+            -0.10416666666666664,
+            0.19166666666666665
+          ],
+          "mean": 0.02916666666666667
+        },
+        "margin_vs_random": {
+          "family_bootstrap_95": [
+            10.629114583333335,
+            13.425052083333336
+          ],
+          "mean": 12.012499999999998
+        },
+        "mse_given_margin": {
+          "family_bootstrap_95": [
+            -0.25,
+            0.03333333333333333
+          ],
+          "mean": -0.08750000000000001
+        },
+        "oracle_headroom": {
+          "family_bootstrap_95": [
+            0.32083333333333336,
+            1.1624999999999999
+          ],
+          "mean": 0.7041666666666667
+        }
+      },
+      "families": {
+        "1973_oil_crisis": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 16.1,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Amazon_rainforest": {
+          "always_failed_vs_metadata": 0.5,
+          "always_l1_vs_metadata": 0.5,
+          "always_margin_l1_vs_metadata": 0.5,
+          "always_margin_mse_vs_metadata": 0.5,
+          "always_margin_vs_metadata": 0.5,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.5,
+          "gated_l1_vs_metadata": 0.5,
+          "gated_margin_l1_vs_metadata": 0.5,
+          "gated_margin_mse_vs_metadata": 0.5,
+          "gated_margin_vs_metadata": 0.5,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 10.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 1.5
+        },
+        "Apollo_program": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 12.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.4
+        },
+        "Computational_complexity_theory": {
+          "always_failed_vs_metadata": -0.7,
+          "always_l1_vs_metadata": -0.7,
+          "always_margin_l1_vs_metadata": -0.7,
+          "always_margin_mse_vs_metadata": -0.7,
+          "always_margin_vs_metadata": -0.7,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -0.7,
+          "gated_l1_vs_metadata": -0.7,
+          "gated_margin_l1_vs_metadata": -0.7,
+          "gated_margin_mse_vs_metadata": -0.7,
+          "gated_margin_vs_metadata": -0.7,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 9.1,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Force": {
+          "always_failed_vs_metadata": 2.6,
+          "always_l1_vs_metadata": 1.1,
+          "always_margin_l1_vs_metadata": 1.1,
+          "always_margin_mse_vs_metadata": 1.1,
+          "always_margin_vs_metadata": 2.6,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 2.6,
+          "gated_l1_vs_metadata": 1.1,
+          "gated_margin_l1_vs_metadata": 1.1,
+          "gated_margin_mse_vs_metadata": 1.1,
+          "gated_margin_vs_metadata": 2.6,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -1.5,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 1.5,
+          "margin_vs_random": 13.5,
+          "mse_given_margin": -1.5,
+          "oracle_headroom": 4.2
+        },
+        "Genghis_Khan": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 6.2,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 2.4
+        },
+        "Harvard_University": {
+          "always_failed_vs_metadata": 1.3,
+          "always_l1_vs_metadata": 0.6,
+          "always_margin_l1_vs_metadata": 0.6,
+          "always_margin_mse_vs_metadata": 0.6,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 1.3,
+          "gated_l1_vs_metadata": 0.6,
+          "gated_margin_l1_vs_metadata": 0.6,
+          "gated_margin_mse_vs_metadata": 0.6,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.6,
+          "margin_vs_failed": -1.3,
+          "margin_vs_l1": -0.6,
+          "margin_vs_random": 11.4,
+          "mse_given_margin": 0.6,
+          "oracle_headroom": 1.3
+        },
+        "Imperialism": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 9.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Intergovernmental_Panel_on_Climate_Change": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 16.2,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.1
+        },
+        "Islamism": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -0.4,
+          "always_margin_l1_vs_metadata": -0.4,
+          "always_margin_mse_vs_metadata": -0.4,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -0.4,
+          "gated_margin_l1_vs_metadata": -0.4,
+          "gated_margin_mse_vs_metadata": -0.4,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.4,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.4,
+          "margin_vs_random": 12.5,
+          "mse_given_margin": -0.4,
+          "oracle_headroom": 0.1
+        },
+        "Jacksonville,_Florida": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 14.4,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Kenya": {
+          "always_failed_vs_metadata": 0.3,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.3,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": -0.3,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 16.45,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 1.3
+        },
+        "Martin_Luther": {
+          "always_failed_vs_metadata": 1.1,
+          "always_l1_vs_metadata": 1.1,
+          "always_margin_l1_vs_metadata": 1.1,
+          "always_margin_mse_vs_metadata": 0.4,
+          "always_margin_vs_metadata": 0.4,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 1.1,
+          "gated_l1_vs_metadata": 1.1,
+          "gated_margin_l1_vs_metadata": 1.1,
+          "gated_margin_mse_vs_metadata": 0.4,
+          "gated_margin_vs_metadata": 0.4,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.7,
+          "margin_vs_failed": -0.7,
+          "margin_vs_l1": -0.7,
+          "margin_vs_random": 4.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 2.1
+        },
+        "Oxygen": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 9.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Prime_number": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.1,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.1,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.1,
+          "margin_vs_failed": 0.1,
+          "margin_vs_l1": 0.1,
+          "margin_vs_random": 9.85,
+          "mse_given_margin": -0.1,
+          "oracle_headroom": 0.2
+        },
+        "Private_school": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 12.05,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Scottish_Parliament": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 19.1,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Southern_California": {
+          "always_failed_vs_metadata": -0.1,
+          "always_l1_vs_metadata": -0.1,
+          "always_margin_l1_vs_metadata": -0.1,
+          "always_margin_mse_vs_metadata": -0.1,
+          "always_margin_vs_metadata": -0.1,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -0.1,
+          "gated_l1_vs_metadata": -0.1,
+          "gated_margin_l1_vs_metadata": -0.1,
+          "gated_margin_mse_vs_metadata": -0.1,
+          "gated_margin_vs_metadata": -0.1,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 13.7,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Steam_engine": {
+          "always_failed_vs_metadata": -0.6,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -0.6,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.6,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 12.6,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.2
+        },
+        "Super_Bowl_50": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.2,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": -0.5,
+          "always_margin_vs_metadata": 0.2,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.2,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": -0.5,
+          "gated_margin_vs_metadata": 0.2,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.2,
+          "margin_vs_failed": 0.2,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 15.05,
+          "mse_given_margin": -0.7,
+          "oracle_headroom": 0.2
+        },
+        "Teacher": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 6.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "University_of_Chicago": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 11.8,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Victoria_and_Albert_Museum": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 16.05,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 1.1
+        },
+        "Warsaw": {
+          "always_failed_vs_metadata": 0.5,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.5,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": -0.5,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 9.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 1.8
+        }
+      },
+      "switches": {
+        "loss": 2,
+        "tie": 10,
+        "win": 5
+      }
+    },
+    "validation_eligible": {
+      "counts": {
+        "eligible": 119,
+        "gate_changes_margin": 0,
+        "margin_l1_disagree": 7,
+        "requests": 119
+      },
+      "effects": {
+        "always_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.09375,
+            1.222222222222222
+          ],
+          "mean": 0.4925595238095238
+        },
+        "always_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.12152777777777779,
+            0.5863095238095237
+          ],
+          "mean": 0.21478174603174605
+        },
+        "always_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.13938492063492064,
+            0.5684523809523809
+          ],
+          "mean": 0.1939484126984127
+        },
+        "always_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.2331473214285714,
+            0.4722470238095234
+          ],
+          "mean": 0.10019841269841272
+        },
+        "always_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.14186507936507936,
+            0.6230158730158729
+          ],
+          "mean": 0.18601190476190477
+        },
+        "always_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.09375,
+            1.222222222222222
+          ],
+          "mean": 0.4925595238095238
+        },
+        "gated_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.12152777777777779,
+            0.5863095238095237
+          ],
+          "mean": 0.21478174603174605
+        },
+        "gated_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.13938492063492064,
+            0.5684523809523809
+          ],
+          "mean": 0.1939484126984127
+        },
+        "gated_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.2331473214285714,
+            0.4722470238095234
+          ],
+          "mean": 0.10019841269841272
+        },
+        "gated_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            -0.14186507936507936,
+            0.6230158730158729
+          ],
+          "mean": 0.18601190476190477
+        },
+        "gated_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gating_effect": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "l1_given_margin": {
+          "family_bootstrap_95": [
+            -0.31845238095238093,
+            0.36904761904761907
+          ],
+          "mean": 0.007936507936507945
+        },
+        "margin_vs_failed": {
+          "family_bootstrap_95": [
+            -0.9375,
+            0.11011904761904762
+          ],
+          "mean": -0.30654761904761907
+        },
+        "margin_vs_l1": {
+          "family_bootstrap_95": [
+            -0.3888888888888889,
+            0.29665178571428535
+          ],
+          "mean": -0.028769841269841275
+        },
+        "margin_vs_random": {
+          "family_bootstrap_95": [
+            1.477610367063492,
+            4.041374007936508
+          ],
+          "mean": 2.7213789682539677
+        },
+        "mse_given_margin": {
+          "family_bootstrap_95": [
+            -0.4270833333333333,
+            0.2743055555555556
+          ],
+          "mean": -0.08581349206349205
+        },
+        "oracle_headroom": {
+          "family_bootstrap_95": [
+            0.7047420634920634,
+            2.3714335317460318
+          ],
+          "mean": 1.4853174603174601
+        }
+      },
+      "families": {
+        "1973_oil_crisis": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 6.125,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Amazon_rainforest": {
+          "always_failed_vs_metadata": 1.0,
+          "always_l1_vs_metadata": 1.0,
+          "always_margin_l1_vs_metadata": 1.0,
+          "always_margin_mse_vs_metadata": 1.0,
+          "always_margin_vs_metadata": 1.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 1.0,
+          "gated_l1_vs_metadata": 1.0,
+          "gated_margin_l1_vs_metadata": 1.0,
+          "gated_margin_mse_vs_metadata": 1.0,
+          "gated_margin_vs_metadata": 1.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 2.9,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 3.0
+        },
+        "Apollo_program": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 0.7,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.8
+        },
+        "Computational_complexity_theory": {
+          "always_failed_vs_metadata": -1.75,
+          "always_l1_vs_metadata": -1.75,
+          "always_margin_l1_vs_metadata": -1.75,
+          "always_margin_mse_vs_metadata": -1.75,
+          "always_margin_vs_metadata": -1.75,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -1.75,
+          "gated_l1_vs_metadata": -1.75,
+          "gated_margin_l1_vs_metadata": -1.75,
+          "gated_margin_mse_vs_metadata": -1.75,
+          "gated_margin_vs_metadata": -1.75,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 1.375,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Force": {
+          "always_failed_vs_metadata": 4.333333333333333,
+          "always_l1_vs_metadata": 1.8333333333333333,
+          "always_margin_l1_vs_metadata": 1.8333333333333333,
+          "always_margin_mse_vs_metadata": 1.8333333333333333,
+          "always_margin_vs_metadata": 4.333333333333333,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 4.333333333333333,
+          "gated_l1_vs_metadata": 1.8333333333333333,
+          "gated_margin_l1_vs_metadata": 1.8333333333333333,
+          "gated_margin_mse_vs_metadata": 1.8333333333333333,
+          "gated_margin_vs_metadata": 4.333333333333333,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -2.5,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 2.5,
+          "margin_vs_random": 4.75,
+          "mse_given_margin": -2.5,
+          "oracle_headroom": 7.0
+        },
+        "Genghis_Khan": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": -1.4285714285714286,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 3.4285714285714284
+        },
+        "Harvard_University": {
+          "always_failed_vs_metadata": 6.5,
+          "always_l1_vs_metadata": 3.0,
+          "always_margin_l1_vs_metadata": 3.0,
+          "always_margin_mse_vs_metadata": 3.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 6.5,
+          "gated_l1_vs_metadata": 3.0,
+          "gated_margin_l1_vs_metadata": 3.0,
+          "gated_margin_mse_vs_metadata": 3.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 3.0,
+          "margin_vs_failed": -6.5,
+          "margin_vs_l1": -3.0,
+          "margin_vs_random": -3.25,
+          "mse_given_margin": 3.0,
+          "oracle_headroom": 6.5
+        },
+        "Imperialism": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 5.357142857142857,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Intergovernmental_Panel_on_Climate_Change": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 2.6666666666666665,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.3333333333333333
+        },
+        "Islamism": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": -0.6666666666666666,
+          "always_margin_l1_vs_metadata": -0.6666666666666666,
+          "always_margin_mse_vs_metadata": -0.6666666666666666,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": -0.6666666666666666,
+          "gated_margin_l1_vs_metadata": -0.6666666666666666,
+          "gated_margin_mse_vs_metadata": -0.6666666666666666,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.6666666666666666,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.6666666666666666,
+          "margin_vs_random": 1.4166666666666667,
+          "mse_given_margin": -0.6666666666666666,
+          "oracle_headroom": 0.16666666666666666
+        },
+        "Jacksonville,_Florida": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 1.6666666666666667,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Kenya": {
+          "always_failed_vs_metadata": 1.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 1.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": -1.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": -2.1666666666666665,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 4.333333333333333
+        },
+        "Martin_Luther": {
+          "always_failed_vs_metadata": 1.5714285714285714,
+          "always_l1_vs_metadata": 1.5714285714285714,
+          "always_margin_l1_vs_metadata": 1.5714285714285714,
+          "always_margin_mse_vs_metadata": 0.5714285714285714,
+          "always_margin_vs_metadata": 0.5714285714285714,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 1.5714285714285714,
+          "gated_l1_vs_metadata": 1.5714285714285714,
+          "gated_margin_l1_vs_metadata": 1.5714285714285714,
+          "gated_margin_mse_vs_metadata": 0.5714285714285714,
+          "gated_margin_vs_metadata": 0.5714285714285714,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 1.0,
+          "margin_vs_failed": -1.0,
+          "margin_vs_l1": -1.0,
+          "margin_vs_random": 1.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 3.0
+        },
+        "Oxygen": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 6.714285714285714,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Prime_number": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.14285714285714285,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.14285714285714285,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.14285714285714285,
+          "margin_vs_failed": 0.14285714285714285,
+          "margin_vs_l1": 0.14285714285714285,
+          "margin_vs_random": 3.857142857142857,
+          "mse_given_margin": -0.14285714285714285,
+          "oracle_headroom": 0.2857142857142857
+        },
+        "Private_school": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 9.428571428571429,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Scottish_Parliament": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 0.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Southern_California": {
+          "always_failed_vs_metadata": -0.3333333333333333,
+          "always_l1_vs_metadata": -0.3333333333333333,
+          "always_margin_l1_vs_metadata": -0.3333333333333333,
+          "always_margin_mse_vs_metadata": -0.3333333333333333,
+          "always_margin_vs_metadata": -0.3333333333333333,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -0.3333333333333333,
+          "gated_l1_vs_metadata": -0.3333333333333333,
+          "gated_margin_l1_vs_metadata": -0.3333333333333333,
+          "gated_margin_mse_vs_metadata": -0.3333333333333333,
+          "gated_margin_vs_metadata": -0.3333333333333333,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 0.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Steam_engine": {
+          "always_failed_vs_metadata": -1.5,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": -1.5,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 1.5,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 3.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.5
+        },
+        "Super_Bowl_50": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.5,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": -1.25,
+          "always_margin_vs_metadata": 0.5,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.5,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": -1.25,
+          "gated_margin_vs_metadata": 0.5,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": -0.5,
+          "margin_vs_failed": 0.5,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 2.375,
+          "mse_given_margin": -1.75,
+          "oracle_headroom": 0.5
+        },
+        "Teacher": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 1.3333333333333333,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "University_of_Chicago": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 8.142857142857142,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Victoria_and_Albert_Museum": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 7.8,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 2.2
+        },
+        "Warsaw": {
+          "always_failed_vs_metadata": 1.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 1.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": -1.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 0.3,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 3.6
+        }
+      },
+      "switches": {
+        "loss": 2,
+        "tie": 10,
+        "win": 5
+      }
+    },
+    "validation_ineligible": {
+      "counts": {
+        "eligible": 0,
+        "gate_changes_margin": 0,
+        "margin_l1_disagree": 0,
+        "requests": 121
+      },
+      "effects": {
+        "always_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "always_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_failed_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_margin_l1_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_margin_mse_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_margin_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gated_metadata_vs_metadata": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gating_effect": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "l1_given_margin": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "margin_vs_failed": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "margin_vs_l1": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "margin_vs_random": {
+          "family_bootstrap_95": [
+            18.964611235119047,
+            22.159143105158726
+          ],
+          "mean": 20.559945436507935
+        },
+        "mse_given_margin": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "oracle_headroom": {
+          "family_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "families": {
+        "1973_oil_crisis": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 22.75,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Amazon_rainforest": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 17.6,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Apollo_program": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 23.3,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Computational_complexity_theory": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 14.25,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Force": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 26.625,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Genghis_Khan": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 24.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Harvard_University": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 15.0625,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Imperialism": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 19.166666666666668,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Intergovernmental_Panel_on_Climate_Change": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 22.0,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Islamism": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 29.125,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Jacksonville,_Florida": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 19.857142857142858,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Kenya": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 24.428571428571427,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Martin_Luther": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 13.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Oxygen": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 16.833333333333332,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Prime_number": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 23.833333333333332,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Private_school": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 18.166666666666668,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Scottish_Parliament": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 23.875,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Southern_California": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 19.357142857142858,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Steam_engine": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 18.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Super_Bowl_50": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 23.5,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Teacher": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 14.875,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "University_of_Chicago": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 20.333333333333332,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Victoria_and_Albert_Museum": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 24.3,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        },
+        "Warsaw": {
+          "always_failed_vs_metadata": 0.0,
+          "always_l1_vs_metadata": 0.0,
+          "always_margin_l1_vs_metadata": 0.0,
+          "always_margin_mse_vs_metadata": 0.0,
+          "always_margin_vs_metadata": 0.0,
+          "always_metadata_vs_metadata": 0.0,
+          "gated_failed_vs_metadata": 0.0,
+          "gated_l1_vs_metadata": 0.0,
+          "gated_margin_l1_vs_metadata": 0.0,
+          "gated_margin_mse_vs_metadata": 0.0,
+          "gated_margin_vs_metadata": 0.0,
+          "gated_metadata_vs_metadata": 0.0,
+          "gating_effect": 0.0,
+          "l1_given_margin": 0.0,
+          "margin_vs_failed": 0.0,
+          "margin_vs_l1": 0.0,
+          "margin_vs_random": 18.2,
+          "mse_given_margin": 0.0,
+          "oracle_headroom": 0.0
+        }
+      },
+      "switches": {}
+    }
+  },
+  "lock": "fc59802c7cd501704da9c4928788ea83d79a63abcf85f637f4c9d6b21b2d8af7"
+}
