@@ -24,3 +24,12 @@
 - fp32: packed all-fresh vs dense 4.5e-5; sparse vs full-shape 5.1e-5 (A-03) and 1.2e-4 (B-09); rows entering blocks 5+ are 2 and 4.
 - BF16: packed all-fresh vs dense 0.45; sparse vs full-shape 1.56 and 2.34. Same math, different kernels and shapes,
   amplified by the synthetic fixture. Correctness is therefore accepted in fp32 (K3); timing (E3) stays in BF16.
+
+## 2026-12-02 K3 and K2 on H100 (git 839c240)
+- K3 (job 513154, hgpn06, fp32, fixture): packed all-fresh vs dense 2.2e-5; sparse vs full-shape 4.0e-5 (A-03) and
+  2.7e-5 (B-09); rows entering blocks 5-35 are 2 and 4. Accepts the packed sparse executor (T10).
+- K2 (job 513156, hgpn04, BF16, builtin Mekong prompt, 95 tokens, 58 matched rows, tau 0.0010917953914031386 from
+  Ian's E1 freeze): only 3 of 58 rows passed for each donor, so 92 rows stayed active; answer equals dense
+  ("The Mekong River flows into the South China Sea."); sparse vs full-shape 0.625 under the 1.43 noise-based limit.
+  The low pass rate reflects this short hand-written prompt, not the N42 workload (tau is near its 70% pass level there).
+

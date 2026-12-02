@@ -12,6 +12,8 @@ Sub-commands
             CUDA-event times for probe / upper blocks / head and its gap to the full-shape logits,
             forced masks for both fixture donors (or --gate for measured layer-5 masks),
             fresh K/V rows per upper block and the keys each fresh query attends to -> runs CSV + JSON
+  e3        paired timing on frozen N42 episodes: packed all-fresh baseline, both donors' measured masks
+            in alternating order and a same-donor null, CUDA-event component times per repeat
   smoke     stock LMCache in-process blending in vLLM (needs VENV=$STORE/venv-lmc and the
             vLLM patch in env/patches/): warm passages, new prefix, same passages again;
             records the rows that entered attention inside LMCBlender.process_qkv per layer
@@ -735,6 +737,124 @@ def cmd_smoke(a):
     return 0 if verdict["second_request_blended"] else 2
 
 
+# ------------------------------------------------------------------------------------------
+# E3: paired service timing of both logical donors on one GPU (frozen episodes)
+# ------------------------------------------------------------------------------------------
+def episode_case(e, max_anchors=32):
+    """One N42 donor episode (workload owner's format): target [Z][P][question][tail], donors A=[X][P],
+    B=[Y][P]. Matched rows are the passage P; question, chat tail and final row stay fresh."""
+    t, L = e["target"], e["length"]
+    toks, p0, q = t["tokens"], t["start"], t["question"]
+    N = len(toks)
+    matched = list(range(p0, p0 + L))
+    donors = {}
+    for w, d in zip(("A", "B"), e["donors"]):
+        if d["tokens"][d["start"]:d["start"] + L] != toks[p0:p0 + L]:
+            raise ValueError(f"{e['request']}: donor {w} passage tokens differ from the target")
+        donors[w] = dict(generation=f"n42-{e['n42_episode']}-{w}", tokens=d["tokens"],
+                         map={i: d["start"] + (i - p0) for i in matched})
+    mandatory = sorted(set(q) | set(range(q[-1] + 1, N)) | {N - 1})
+    unmatched = [i for i in range(N) if i not in set(matched) and i not in set(mandatory)]
+    return dict(request=e["request"], family=e["family"], split=e["split"], episode=e["n42_episode"],
+                identical=bool(e.get("identical_donors")), tokens=toks, matched=matched, unmatched=unmatched,
+                mandatory=mandatory, anchors=q[-max_anchors:], donors=donors, tau=None, expected=None,
+                source="n42")
+
+
+def read_episodes(path):
+    import gzip
+    op = gzip.open if str(path).endswith(".gz") else open
+    with op(path, "rt") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def cmd_e3(a):
+    """For each episode: dense first token, both donors' measured masks (s <= tau), then per repeat the
+    packed all-fresh baseline, both donors in alternating order and a same-donor null, with CUDA-event
+    component times. Raw rows only; selection, bootstrap and regret belong to the analysis."""
+    import torch
+    patch_qwen3()
+    dev = torch.device(a.device or "cuda")
+    model, tok = load_hf(a.model, dev, a.dtype)
+    ref = Reference(model, a.first_swap_layer)
+    eps = [e for e in read_episodes(a.episodes) if e["split"] in a.splits.split(",")]
+    eps = eps[a.offset:a.offset + a.n] if a.n else eps[a.offset:]
+    gpu = torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu"
+    meta = run_meta(dict(model=a.model, device=str(dev), gpu=gpu, episodes=a.episodes, splits=a.splits,
+                         offset=a.offset, requested=len(eps), tau=a.tau, repeats=a.repeats, dtype=a.dtype,
+                         first_swap_layer=a.first_swap_layer, time_budget_s=a.time_budget,
+                         executor="packed sparse (blocks < first: all rows; later: active rows only)"))
+    log(f"E3: {len(eps)} episodes ({a.splits}, offset {a.offset}), tau {a.tau}, {a.repeats} repeats, {gpu}")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+    rows, done, skipped = [], 0, []
+    run_id = f"{meta['job_id']}-{meta['created']}"
+
+    def timed(case, act, kv):
+        r = ref.sparse(case, act, kv)
+        return r, {k: round(r[k], 4) for k in ("probe_ms", "upper_ms", "head_ms", "sparse_ms")}
+
+    warm = True
+    for e in eps:
+        if time.perf_counter() - T0 > a.time_budget:
+            log(f"time budget reached after {done} episodes")
+            break
+        try:
+            case = episode_case(e)
+        except ValueError as ex:
+            skipped.append(str(ex))
+            continue
+        N = len(case["tokens"])
+        lg, _, _ = prefill(model, case["tokens"])
+        dense_ft = int(lg.argmax())
+        masks, info = {}, {}
+        for w in ("A", "B"):
+            kv, vp = ref.donor_kv(case, w)
+            s_, _, _ = ref.gate(case, vp)
+            fail = [t for t, si in zip(case["matched"], s_) if not si <= a.tau]
+            masks[w] = (sorted(set(case["unmatched"]) | set(case["mandatory"]) | set(fail)), kv)
+            info[w] = dict(passed=len(case["matched"]) - len(fail))
+        if warm:
+            for _ in range(2):
+                ref.sparse(case, range(N), None)
+                ref.sparse(case, *masks["A"])
+            warm = False
+        base = dict(run_id=run_id, request=case["request"], family=case["family"], split=case["split"],
+                    episode=case["episode"], identical_donors=case["identical"], n_tokens=N,
+                    matched=len(case["matched"]), physical_device=gpu, dense_first_token=dense_ft)
+        for rep in range(a.repeats):
+            order = ("A", "B") if rep % 2 == 0 else ("B", "A")
+            seq = [("dense_packed", None)] + [(w, w) for w in order] + [(f"{order[0]}_null", order[0])]
+            for o, (label, w) in enumerate(seq):
+                if w is None:
+                    r, t = timed(case, range(N), None)
+                    act_rows, gen = N, ""
+                else:
+                    r, t = timed(case, *masks[w])
+                    act_rows, gen = len(r["active"]), case["donors"][w]["generation"]
+                ft = int(r["logits"].argmax())
+                rows.append(dict(base, mode="e3", worker=label, generation=gen, logical_donor=gen,
+                                 repeat=rep, group=rep % 2, order=o, active_rows=act_rows,
+                                 passed_rows=info[w]["passed"] if w else 0, **t, first_token=ft,
+                                 first_token_matches_dense=ft == dense_ft, status="ok"))
+        done += 1
+        if done % 20 == 0:
+            log(f"{done} episodes; last {case['request']}: N {N}, matched {len(case['matched'])}, "
+                f"passed A {info['A']['passed']} B {info['B']['passed']}")
+    report = dict(episodes_done=done, skipped=skipped,
+                  peak_mem_mb=torch.cuda.max_memory_allocated(dev) / 2**20 if dev.type == "cuda" else None,
+                  note="raw timings; choose the faster donor on one repeat group and evaluate on the other")
+    if rows:
+        import statistics as st
+        for wk in ("dense_packed", "A", "B"):
+            ms = [r["sparse_ms"] for r in rows if r["worker"] == wk]
+            report[f"median_ms_{wk}"] = st.median(ms) if ms else None
+        report["first_token_agreement"] = sum(r["first_token_matches_dense"] for r in rows) / len(rows)
+    log(f"done {done} episodes; {report}")
+    write_outputs(f"e3-{a.splits.replace(',', '+')}-o{a.offset}", rows, report, meta)
+    return 0 if done else 1
+
+
 def parse_active(s):
     out = {}
     for part in (s or "").split(";"):
@@ -767,6 +887,18 @@ def main():
     r.add_argument("--sparse-tol", type=float, default=0.5, help="floor for the allowed |logit| gap sparse vs full-shape")
     r.add_argument("--noise-mult", type=float, default=2.0,
                    help="allowed gap = max(--sparse-tol, noise-mult x gap of the packed all-fresh run vs dense)")
+    e = sub.add_parser("e3")
+    e.add_argument("--model", required=True)
+    e.add_argument("--episodes", default=str(ROOT / "results/kv/h100_n42/full/episodes.jsonl.gz"))
+    e.add_argument("--splits", default="test")
+    e.add_argument("--offset", type=int, default=0)
+    e.add_argument("--n", type=int, default=0, help="episodes to run (0 = all from offset)")
+    e.add_argument("--tau", type=float, required=True)
+    e.add_argument("--repeats", type=int, default=4, help="even number: groups 0/1 alternate the donor order")
+    e.add_argument("--time-budget", type=float, default=270.0, help="seconds since start; stop and write before")
+    e.add_argument("--first-swap-layer", type=int, default=5)
+    e.add_argument("--dtype", default="bfloat16")
+    e.add_argument("--device", default=None)
     s = sub.add_parser("smoke")
     s.add_argument("--model", required=True)
     s.add_argument("--sep", default=" # # ")
@@ -780,7 +912,7 @@ def main():
         a.gate = True
     if a.cmd == "ref" and a.gate and a.tau is None and a.case == "real":
         raise SystemExit("--case real --gate needs --tau (freeze it from the workload owner's validation labels)")
-    sys.exit({"selftest": cmd_selftest, "ref": cmd_ref, "smoke": cmd_smoke}[a.cmd](a))
+    sys.exit({"selftest": cmd_selftest, "ref": cmd_ref, "smoke": cmd_smoke, "e3": cmd_e3}[a.cmd](a))
 
 
 if __name__ == "__main__":

@@ -48,6 +48,8 @@ case "${1:-list}" in
   K1)  $S 1 6 kv ref --case fixture --repeats 5 --pairs 2 ;;                               # forced masks A/B ~6
   K2)  $S 1 6 kv ref --case real --gate --sparse --tau "${KV_TAU:?set KV_TAU from validation}" --pairs 2 ;;  # real prompt ~6
   K3)  $S 1 6 kv ref --case fixture --sparse --dtype float32 --repeats 3 --pairs 2 ;;      # correctness: sparse == full-shape in fp32 ~6
+  # E3 paired timing on frozen N42 episodes (test split first); tau frozen by the routing owner
+  K4)  $S 1 6 kv e3 --splits test --offset "${KV_OFFSET:-0}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 ;;  # ~6
   list) grep -E '^\s+[NK][0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac
