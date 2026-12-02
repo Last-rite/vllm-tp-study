@@ -33,7 +33,17 @@ def summarize(rows,n):
         for arm in ("exact","exact_l1"):
             key=f"{curriculum}_{arm}_{n}"
             preferences[key]=sum(r["chosen"][key]==(r["owner"] if r["relation"]=="same" else 1-r["owner"]) for r in repeats)
-    return dict(family=family,estimates=estimates,to_question_owner=preferences,repeats=len(repeats))
+    changes = {"switched": 0, "fewer_rows": 0, "more_rows": 0, "equal_cost_switches": 0}
+    for r in rows:
+        before = r["chosen"][f"new_only_exact_l1_{n}"]
+        after = r["chosen"][f"mixed_exact_l1_{n}"]
+        if before != after:
+            changes["switched"] += 1
+            saving = r["active"][before] - r["active"][after]
+            key = "fewer_rows" if saving > 0 else "more_rows" if saving < 0 else "equal_cost_switches"
+            changes[key] += 1
+    return dict(family=family,estimates=estimates,to_question_owner=preferences,repeats=len(repeats),
+                l1_training_choice_changes=changes)
 
 
 def report():
@@ -41,6 +51,15 @@ def report():
     verify_seal(seal)
     tau=json.loads((OUT/"fits.json").read_text())["tau"]
     rows=json.loads((OUT/"choices.json").read_text())
+    split = json.loads((OUT/"split.json").read_text())
+    families = defaultdict(list)
+    for row in rows:
+        families[row["family"]].append(row)
+    assert len(families) == 16 and set(families) == set(split["holdout"])
+    assert not set(families).intersection(split["train"])
+    expected = {(owner, relation) for owner in (0, 1) for relation in ("new", "same", "opposite")}
+    for cases in families.values():
+        assert len(cases) == 6 and {(r["owner"], r["relation"]) for r in cases} == expected
     for r in rows:
         with np.load(OUT/"observations"/(r["request"]+".npz")) as data:
             assert str(data["binding"])==digest(OUT/"seal.json")
