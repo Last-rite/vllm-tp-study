@@ -1,0 +1,45 @@
+== step K0  experiment kv-smoke  git 7f972f4
+== job 513071 on hgpn18 at Wed Dec  2 17:56:00 CST 2026  args: kv smoke
+== platform h100  NCCL env: 
+== venv /home/b14902075/vtp-store/venv-lmc
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+17.51 18.42 18.43 17/2762 2493123
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 72.41 W, 37, 0x0000000000000001
+	[4mGPU0	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NODE	NODE	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	SYS	SYS	5-8	0		N/A
+NIC0	NODE	 X 	NODE	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	NODE	NODE	 X 	PIX	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/b14902075/vtp-store/venv-lmc/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+[32;20m[2026-12-02 17:56:20,488] LMCache INFO:[0m torch_dev=<module 'torch.cuda' from '/home/b14902075/vtp-store/venv-lmc/lib/python3.11/site-packages/torch/cuda/__init__.py'>, torch_device_type=cuda [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[32;20m[2026-12-02 17:56:20,489] LMCache INFO:[0m Auto-selected backend [cuda] for accelerator 'cuda' from candidate backends [cuda, rocm]. [3m(__init__.py:160:lmcache.v1.platform)[0m
+[33;20m[2026-12-02 17:56:20,496] LMCache WARNING:[0m lmcache.cuda_ops compiled extension not found; CudaDeviceOps stays on the torch baseline for all ops. [3m(device_ops.py:128:lmcache.v1.platform.devices.cuda.device_ops)[0m
+Traceback (most recent call last):
+  File "/home/b14902075/vllm-tp-study/harness/kv_executor.py", line 663, in <module>
+    main()
+  File "/home/b14902075/vllm-tp-study/harness/kv_executor.py", line 659, in main
+    sys.exit({"selftest": cmd_selftest, "ref": cmd_ref, "smoke": cmd_smoke}[a.cmd](a))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/b14902075/vllm-tp-study/harness/kv_executor.py", line 579, in cmd_smoke
+    llm = LLM(**asdict(eargs))
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/b14902075/vtp-store/venv-lmc/lib/python3.11/site-packages/vllm/entrypoints/llm.py", line 271, in __init__
+    compilation_config_instance = _make_config(
+                                  ^^^^^^^^^^^^^
+  File "/home/b14902075/vtp-store/venv-lmc/lib/python3.11/site-packages/vllm/entrypoints/llm.py", line 263, in _make_config
+    return cls(**{k: v for k, v in value.items() if is_init_field(cls, k)})  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/b14902075/vtp-store/venv-lmc/lib/python3.11/site-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for CompilationConfig
+cudagraph_capture_sizes
+  Input should be a valid list [type=list_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/list_type
+== node state at end:
+17.63 18.39 18.42 17/2762 2495252
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 72.44 W, 37, 0x0000000000000001
+== exit code 1 at Wed Dec  2 17:56:22 CST 2026

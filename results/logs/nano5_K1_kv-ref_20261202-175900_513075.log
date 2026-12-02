@@ -1,0 +1,28 @@
+== step K1  experiment kv-ref  git 7f972f4
+== job 513075 on hgpn18 at Wed Dec  2 17:59:00 CST 2026  args: kv ref --case fixture --repeats 5 --pairs 2
+== platform h100  NCCL env: 
+== venv /home/b14902075/vtp-store/venv
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+17.38 17.97 18.26 16/2760 2512682
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 72.53 W, 38, 0x0000000000000001
+	[4mGPU0	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NODE	NODE	NODE	NODE	PXB	NODE	SYS	SYS	SYS	SYS	SYS	SYS	5-8	0		N/A
+NIC0	NODE	 X 	NODE	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	NODE	NODE	 X 	PIX	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/b14902075/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  21%|██        | 82/399 [00:00<00:00, 819.60it/s]Loading weights:  41%|████      | 164/399 [00:00<00:00, 665.72it/s]Loading weights:  58%|█████▊    | 233/399 [00:00<00:00, 619.48it/s]Loading weights:  76%|███████▌  | 304/399 [00:00<00:00, 649.56it/s]Loading weights:  93%|█████████▎| 370/399 [00:00<00:00, 646.56it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 669.67it/s]
+[kvexec    12.6s] case target-01: 8 tokens, 6 matched, /home/b14902075/vtp-store/hf/models/Qwen3-8B on cuda
+[kvexec    13.4s] dense repeat tolerance 0; answer '\nhi&r\nhi&rs\nhi&rsq\nhi&'
+[kvexec    13.5s] all-fresh vs dense: max |dlogit| 0 (tolerance 0)
+[kvexec    13.9s] A A-03 forced: fresh [2, 7] fixture match True; causal True; err 10; answer 'hhi&h\nh\nh\nh\nh\nh\n\n'
+[kvexec    14.3s] B B-09 forced: fresh [1, 2, 5, 7] fixture match True; causal True; err 8; answer 'rr\nrt\nrt\nrt\nrt\nrt\nrt\nrt'
+[kvexec    15.1s] wrote /home/b14902075/vllm-tp-study/results/kv/executor/runs_ref-target-01_20261202-175916_513075.csv, runs_ref-target-01_20261202-175916_513075.meta.json and ref-target-01_20261202-175916_513075.json
+== node state at end:
+17.51 17.97 18.25 17/2759 2514522
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1980 MHz, 2619 MHz, 137.72 W, 40, 0x0000000000000000
+== exit code 0 at Wed Dec  2 17:59:17 CST 2026
