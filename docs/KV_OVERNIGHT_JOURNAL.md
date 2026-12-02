@@ -189,3 +189,7 @@ Under round robin, the 958 opportunities at 16K used 357 distinct simultaneously
 ## 05:23 · Add a favorable calibration control without running the model again
 
 The three pending question branches already hold passage V and target positions fixed. I froze a secondary endpoint using question C as a hypothetical earlier calibration measured on both workers, then using that predicted donor for questions A and B. This gives active calibration favorable inputs and separates the basic effect from its deployment cost. At definition time no long CPU target vector existed. [Offline diagnostic](../results/kv/overnight_residency/common-question-control.md)
+
+## 05:26 · First long question family has sealed choices on the local CPU
+
+Both workers’ previous verification vectors and all three pre-dispatch question choices have been written and linked by hash. The input changes only the final 32-token anchor block. No current question result had been published at this checkpoint. [First decision seal](../results/kv/overnight_residency/cpu-question/case-000/decision.json)
