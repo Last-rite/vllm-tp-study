@@ -11,7 +11,7 @@ from analysis.kv_overnight_screen import OUT,PRIVATE,atomic_json,fingerprint
 from analysis.kv_rag_resident_changes import SOURCE,FILES,State,request
 from analysis.ragpulse_history_replay import read_records
 
-CORPUS=Path('../kv-e1-inputs/train-v1.1.json')
+CORPUS=Path('../kv-shape-work/train-v1.1.json')
 ENC=Path('../kv-e1-inputs/tokenizer.json')
 ROLES=('A','B','A2','B2','Z')
 

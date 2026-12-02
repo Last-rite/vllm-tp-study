@@ -41,17 +41,27 @@ def scp(args):
     subprocess.run(['scp','-q','-o','BatchMode=yes','-o','ProxyCommand=false',*map(str,args)],check=True,timeout=60)
 
 
-def stage_dir(stage):
-    return PRIVATE/('device-'+stage)
+def label(layout):
+    return 'rag-device' if layout=='rag' else 'device'
+
+
+def stage_dir(stage,layout='swe'):
+    return PRIVATE/(label(layout)+'-'+stage)
 
 
 def prepare(stage):
     rows=rosters();prior=stage=='history'
     keys=('A','B','A2','B2') if prior else ('A','B','Z')
     cases=[dict(id=r['id'],length=r['length']-32,views={k:r['views'][k] for k in keys}) for r in rows]
-    source=stage_dir(stage);source.mkdir(exist_ok=True)
-    data=dict(stage=stage,cases=cases)
-    if not prior:data['decision_sha256']=digest(OUT/'device-lock.json')
+    prepare_inputs(stage,cases,'swe',None if prior else digest(OUT/'device-lock.json'))
+
+
+def prepare_inputs(stage,cases,layout,seal=None):
+    source=stage_dir(stage,layout);source.mkdir(exist_ok=True)
+    data=dict(stage=stage,cases=cases,layout=layout)
+    if stage=='reveal':
+        assert seal and len(seal)==64
+        data['decision_sha256']=seal
     probe=source/'probe.json.gz';atomic_json(probe,data)
     files={'kv_causal_tool_probe.py':Path('harness/kv_overnight_labels.py'),
            'causal_tool_probe.sbatch':Path('scripts/nano5/causal_tool_probe.sbatch'),
@@ -64,29 +74,30 @@ def prepare(stage):
     paths=[probe,*[source/name for name in files]]
     checks=''.join(f'{digest(p)}  {p.name}\n' for p in paths)+'\n'.join(model)+'\n'
     (source/'checksums').write_text(checks)
-    (OUT/f'device-{stage}-inputs.sha256').write_text(checks)
+    (OUT/f'{label(layout)}-{stage}-inputs.sha256').write_text(checks)
     print(stage,len(cases),'cases',digest(probe))
 
 
-def submit(stage):
-    source=stage_dir(stage)
+def submit(stage,layout='swe'):
+    source=stage_dir(stage,layout)
     assert not (source/'job').exists()
     base=Path('../kv-history-reliability-work/remote_trial.txt').read_text().strip()
     model=Path('../kv-sparse-timing-work/run-dir.txt').read_text().strip()+'/model'
-    remote=ssh('mktemp -d '+shlex.quote(base+'/overnight-label-'+stage+'-XXXXXXXX'))
+    remote=ssh('mktemp -d '+shlex.quote(base+'/overnight-'+label(layout)+'-'+stage+'-XXXXXXXX'))
     (source/'remote').write_text(remote+'\n')
     paths=[source/n for n in ('probe.json.gz','kv_causal_tool_probe.py','causal_tool_probe.sbatch','kv_executor.py','kv_packed_prefill.py','checksums')]
     scp([*paths,'nano5:'+remote+'/'])
     # Save the job marker on Nano5 as well in case the connection drops after submission.
-    command='cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable causal_tool_probe.sbatch > submitted-id && cat submitted-id'
+    wall=' --time=00:03:00' if layout=='rag' else ''
+    command='cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable'+wall+' causal_tool_probe.sbatch > submitted-id && cat submitted-id'
     job=ssh(command)
     assert job.isdigit()
     (source/'job').write_text(job+'\n')
     print(stage,job,remote)
 
 
-def collect(stage):
-    source=stage_dir(stage);remote=(source/'remote').read_text().strip();job=(source/'job').read_text().strip()
+def collect(stage,layout='swe'):
+    source=stage_dir(stage,layout);remote=(source/'remote').read_text().strip();job=(source/'job').read_text().strip()
     acct=ssh('sacct -n -X -j '+job+' --format=JobID,State,ExitCode,ElapsedRaw,AllocTRES -P')
     fields=acct.split('|')
     print(acct)
@@ -95,10 +106,10 @@ def collect(stage):
     sha=ssh('cd '+shlex.quote(remote)+' && sha256sum scores.npz').split()[0]
     scp(['nano5:'+remote+'/scores.npz',source/'scores.npz'])
     assert digest(source/'scores.npz')==sha
-    dest=OUT/f'device-{stage}-scores.npz'
+    dest=OUT/f'{label(layout)}-{stage}-scores.npz'
     copyfile(source/'scores.npz',dest)
-    scp(['nano5:'+remote+'/slurm-'+job+'.log',OUT/f'device-{stage}-{job}.txt'])
-    atomic_json(OUT/f'device-{stage}-accounting.json',dict(job=job,gpu_seconds=int(fields[3]),tres=fields[4],state=fields[1],scores_sha256=sha,inputs=digest(source/'checksums')))
+    scp(['nano5:'+remote+'/slurm-'+job+'.log',OUT/f'{label(layout)}-{stage}-{job}.txt'])
+    atomic_json(OUT/f'{label(layout)}-{stage}-accounting.json',dict(job=job,gpu_seconds=int(fields[3]),tres=fields[4],state=fields[1],scores_sha256=sha,inputs=digest(source/'checksums')))
 
 
 def decisions():
@@ -152,7 +163,7 @@ def report():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('prepare','submit','collect','freeze','report'));p.add_argument('stage',nargs='?',choices=('history','reveal'))
-    a=p.parse_args()
+    p.add_argument('--layout',choices=('swe','rag'),default='swe');a=p.parse_args()
     if a.action=='freeze':
         data=decisions();target=OUT/'device-lock.json'
         if target.exists():assert read(target)==data
@@ -162,4 +173,6 @@ if __name__=='__main__':
         data=report();atomic_json(OUT/'device-results.json',data);print(data['groups'])
     else:
         if not a.stage:p.error('stage required')
-        {'prepare':prepare,'submit':submit,'collect':collect}[a.action](a.stage)
+        if a.action=='prepare':
+            assert a.layout=='swe';prepare(a.stage)
+        else:{'submit':submit,'collect':collect}[a.action](a.stage,a.layout)
