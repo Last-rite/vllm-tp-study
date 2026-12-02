@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "changed_multi": 1,
+        "two_after_prefix": 2
+      },
+      "funnel": {
+        "arrivals": 7242,
+        "dense_near_full": 1923,
+        "dense_reusable_tokens": 2194176,
+        "eligible_span": 552,
+        "exact_history": 15,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 257,
+        "two_distinct_nontarget": 17,
+        "two_local_origins": 38
+      },
+      "peak_records_per_worker": [
+        14,
+        26
+      ],
+      "tasks": {
+        "changed_multi": [
+          "pydantic__pydantic-3473"
+        ],
+        "two_after_prefix": [
+          "pydantic__pydantic-3473"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 8,
+        "two_after_prefix": 24
+      },
+      "funnel": {
+        "arrivals": 7242,
+        "dense_near_full": 1923,
+        "dense_reusable_tokens": 2194176,
+        "eligible_span": 552,
+        "exact_history": 42,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 228,
+        "two_distinct_nontarget": 68,
+        "two_local_origins": 163
+      },
+      "peak_records_per_worker": [
+        14,
+        22
+      ],
+      "tasks": {
+        "changed_multi": [
+          "matchms__matchms-598",
+          "pddg__uroboros-34"
+        ],
+        "two_after_prefix": [
+          "matchms__matchms-598",
+          "pddg__uroboros-34",
+          "pydantic__pydantic-3473"
+        ]
+      }
+    }
+  },
+  "families": {
+    "012a5c2803abb2170dabc99f2be8fbd163986204b2180f98ec596999ab599f2b": {
+      "prior_count": 2,
+      "repo": "matchms__matchms",
+      "task": "matchms__matchms-598",
+      "unit": "15b72e46bec7f3b969c64b90a9becd869addc04a904695235d02e9a48c5901ad"
+    },
+    "94557e7658ce1cad62734f4026dc53a72411bec52fa070af45d5b237c5e99adb": {
+      "prior_count": 2,
+      "repo": "pddg__uroboros",
+      "task": "pddg__uroboros-34",
+      "unit": "14ca4ba08e7d7f3c7920a8b2a6e3e277a920a54ba202130aec72d4f91ad38a1e"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "5bf9c9f3b41b8abcc063ebb0b74ce2d6b9de4e6f0e87d77b81b1c4f1a49394e5",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 19,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

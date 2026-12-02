@@ -1,0 +1,122 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6963,
+        "dense_near_full": 1695,
+        "dense_reusable_tokens": 1788128,
+        "eligible_span": 322,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 129,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        19,
+        9
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 3,
+        "K16-any": 3,
+        "K2-1": 3,
+        "K2-any": 3,
+        "K4-1": 3,
+        "K4-any": 3,
+        "K8-1": 3,
+        "K8-any": 3,
+        "changed_multi": 3,
+        "new_exact": 2,
+        "two_after_prefix": 14
+      },
+      "funnel": {
+        "arrivals": 6963,
+        "dense_near_full": 1695,
+        "dense_reusable_tokens": 1788128,
+        "eligible_span": 322,
+        "exact_history": 6,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 121,
+        "two_distinct_nontarget": 27,
+        "two_local_origins": 94
+      },
+      "peak_records_per_worker": [
+        9,
+        16
+      ],
+      "tasks": {
+        "K1-1": [
+          "wagtail__wagtail-7427"
+        ],
+        "K1-any": [
+          "wagtail__wagtail-7427"
+        ],
+        "K16-1": [
+          "wagtail__wagtail-7427"
+        ],
+        "K16-any": [
+          "wagtail__wagtail-7427"
+        ],
+        "K2-1": [
+          "wagtail__wagtail-7427"
+        ],
+        "K2-any": [
+          "wagtail__wagtail-7427"
+        ],
+        "K4-1": [
+          "wagtail__wagtail-7427"
+        ],
+        "K4-any": [
+          "wagtail__wagtail-7427"
+        ],
+        "K8-1": [
+          "wagtail__wagtail-7427"
+        ],
+        "K8-any": [
+          "wagtail__wagtail-7427"
+        ],
+        "changed_multi": [
+          "sqlfluff__sqlfluff-880"
+        ],
+        "new_exact": [
+          "wagtail__wagtail-7427"
+        ],
+        "two_after_prefix": [
+          "pydantic__pydantic-2321",
+          "pypa__wheel-489",
+          "sqlfluff__sqlfluff-880",
+          "wagtail__wagtail-7427"
+        ]
+      }
+    }
+  },
+  "families": {
+    "77afbe29214498c0bedcc8babc7f86fe746b42b48647e5c1c4781015a5adcc8f": {
+      "prior_count": 2,
+      "repo": "sqlfluff__sqlfluff",
+      "task": "sqlfluff__sqlfluff-880",
+      "unit": "14b46048ef4ec8e23f6dc47c48d5706ac6e0119e0b32d7187942f51b219c268a"
+    },
+    "e3ef66688529edc79a8d151dcd2a390e52f445047e0f4194ac5cc0f0193d9747": {
+      "prior_count": 1,
+      "repo": "wagtail__wagtail",
+      "task": "wagtail__wagtail-7427",
+      "unit": "709ed28da69d447efd340420354695635705ccad120238c530faf96fd1036e6a"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "fdba6b6949934b80d6bd331d39b84e215ed468db9e29f6bc2b07ab478b4a0421",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 0,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

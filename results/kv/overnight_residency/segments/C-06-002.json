@@ -1,0 +1,61 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 7070,
+        "dense_near_full": 1787,
+        "dense_reusable_tokens": 1959152,
+        "eligible_span": 341,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 107,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        9,
+        8
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "two_after_prefix": 7
+      },
+      "funnel": {
+        "arrivals": 7070,
+        "dense_near_full": 1787,
+        "dense_reusable_tokens": 1959152,
+        "eligible_span": 341,
+        "exact_history": 2,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 81,
+        "two_distinct_nontarget": 9,
+        "two_local_origins": 68
+      },
+      "peak_records_per_worker": [
+        10,
+        6
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "pylint-dev__astroid-983",
+          "pypa__hatch-234",
+          "spdx__tools-python-724",
+          "springload__typed_environment_configuration-7"
+        ]
+      }
+    }
+  },
+  "families": {},
+  "panel": "C",
+  "private_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 2,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

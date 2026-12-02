@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 9227,
+        "dense_near_full": 3069,
+        "dense_reusable_tokens": 3230144,
+        "eligible_span": 359,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 116,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        10,
+        10
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K16-1": 2,
+        "K16-any": 2,
+        "K4-1": 2,
+        "K4-any": 2,
+        "K8-1": 2,
+        "K8-any": 2,
+        "new_exact": 2,
+        "two_after_prefix": 8
+      },
+      "funnel": {
+        "arrivals": 9227,
+        "dense_near_full": 3069,
+        "dense_reusable_tokens": 3230144,
+        "eligible_span": 359,
+        "exact_history": 3,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 92,
+        "two_distinct_nontarget": 20,
+        "two_local_origins": 86
+      },
+      "peak_records_per_worker": [
+        11,
+        10
+      ],
+      "tasks": {
+        "K16-1": [
+          "iterative__dvc-7845"
+        ],
+        "K16-any": [
+          "iterative__dvc-7845"
+        ],
+        "K4-1": [
+          "iterative__dvc-7845"
+        ],
+        "K4-any": [
+          "iterative__dvc-7845"
+        ],
+        "K8-1": [
+          "iterative__dvc-7845"
+        ],
+        "K8-any": [
+          "iterative__dvc-7845"
+        ],
+        "new_exact": [
+          "iterative__dvc-7845"
+        ],
+        "two_after_prefix": [
+          "common-workflow-language__cwltool-1760",
+          "cta-observatory__pyirf-188",
+          "iterative__dvc-7845"
+        ]
+      }
+    }
+  },
+  "families": {
+    "28457fbd76ca76158e1f020e6063a408d67ed0e57554948125098585054bbcd1": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-7845",
+      "unit": "e6620363cac08007d9c7a4bb4bcb04fc63cab96a0568a2a4e127650edd74bfda"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "4d2f61cdcd57a7af60354ddde5931b05da1cc050e15737af2c5985a5a3576a94",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 22,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

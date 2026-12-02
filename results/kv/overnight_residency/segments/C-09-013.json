@@ -1,0 +1,115 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6834,
+        "dense_near_full": 1889,
+        "dense_reusable_tokens": 2007392,
+        "eligible_span": 586,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 254,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        20,
+        23
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K16-1": 2,
+        "K16-any": 2,
+        "K2-1": 1,
+        "K2-any": 1,
+        "K4-1": 2,
+        "K4-any": 2,
+        "K8-1": 2,
+        "K8-any": 2,
+        "changed_multi": 25,
+        "new_exact": 2,
+        "two_after_prefix": 49
+      },
+      "funnel": {
+        "arrivals": 6834,
+        "dense_near_full": 1889,
+        "dense_reusable_tokens": 2007392,
+        "eligible_span": 586,
+        "exact_history": 72,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 219,
+        "two_distinct_nontarget": 123,
+        "two_local_origins": 176
+      },
+      "peak_records_per_worker": [
+        21,
+        26
+      ],
+      "tasks": {
+        "K16-1": [
+          "googleapis__synthtool-1951"
+        ],
+        "K16-any": [
+          "googleapis__synthtool-1951"
+        ],
+        "K2-1": [
+          "googleapis__synthtool-1951"
+        ],
+        "K2-any": [
+          "googleapis__synthtool-1951"
+        ],
+        "K4-1": [
+          "googleapis__synthtool-1951"
+        ],
+        "K4-any": [
+          "googleapis__synthtool-1951"
+        ],
+        "K8-1": [
+          "googleapis__synthtool-1951"
+        ],
+        "K8-any": [
+          "googleapis__synthtool-1951"
+        ],
+        "changed_multi": [
+          "googleapis__synthtool-1951"
+        ],
+        "new_exact": [
+          "googleapis__synthtool-1951"
+        ],
+        "two_after_prefix": [
+          "astropy__pyvo-459",
+          "collective__icalendar-559",
+          "googleapis__synthtool-1951",
+          "iterative__dvc-2478",
+          "iterative__dvc-6273"
+        ]
+      }
+    }
+  },
+  "families": {
+    "009d3fba4f8dbb5bcf66bd943416dd022a4d1d2765bcc3b0c04c01dbbb7898c8": {
+      "prior_count": 2,
+      "repo": "googleapis__synthtool",
+      "task": "googleapis__synthtool-1951",
+      "unit": "1deca31cd025631ea030af8c95cc3fdabbab4287abb287d0cdc4b89c69083a5c"
+    },
+    "a78d7394f1712fe0243a703d372f335ff3390d8682ca6af2abe0bfafe2f545be": {
+      "prior_count": 2,
+      "repo": "googleapis__synthtool",
+      "task": "googleapis__synthtool-1951",
+      "unit": "f6e5254cea21ce2eda0956c37b43b11d7465faa53f6d225b80f9c49abd0d93c3"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "2e6673cd67efe79d238fd55b09b99b0431ba1c356614a0c4b7b44d0717ba29a3",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 13,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

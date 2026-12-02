@@ -1,0 +1,121 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6095,
+        "dense_near_full": 1466,
+        "dense_reusable_tokens": 1629168,
+        "eligible_span": 427,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 162,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        29,
+        21
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K16-1": 2,
+        "K16-any": 2,
+        "K2-1": 2,
+        "K2-any": 2,
+        "K4-1": 2,
+        "K4-any": 2,
+        "K8-1": 2,
+        "K8-any": 2,
+        "changed_multi": 4,
+        "new_exact": 2,
+        "two_after_prefix": 32
+      },
+      "funnel": {
+        "arrivals": 6095,
+        "dense_near_full": 1466,
+        "dense_reusable_tokens": 1629168,
+        "eligible_span": 427,
+        "exact_history": 14,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 116,
+        "two_distinct_nontarget": 62,
+        "two_local_origins": 95
+      },
+      "peak_records_per_worker": [
+        15,
+        17
+      ],
+      "tasks": {
+        "K16-1": [
+          "unit8co__darts-2152"
+        ],
+        "K16-any": [
+          "unit8co__darts-2152"
+        ],
+        "K2-1": [
+          "unit8co__darts-2152"
+        ],
+        "K2-any": [
+          "unit8co__darts-2152"
+        ],
+        "K4-1": [
+          "unit8co__darts-2152"
+        ],
+        "K4-any": [
+          "unit8co__darts-2152"
+        ],
+        "K8-1": [
+          "unit8co__darts-2152"
+        ],
+        "K8-any": [
+          "unit8co__darts-2152"
+        ],
+        "changed_multi": [
+          "ARMmbed__greentea-263",
+          "unit8co__darts-2152"
+        ],
+        "new_exact": [
+          "unit8co__darts-2152"
+        ],
+        "two_after_prefix": [
+          "ARMmbed__greentea-263",
+          "tobymao__sqlglot-1703",
+          "unit8co__darts-2152",
+          "vitalik__django-ninja-133"
+        ]
+      }
+    }
+  },
+  "families": {
+    "2a7999ac47bbab8416c22b2c914661f5b651d91a6742d10def59c19b302d654d": {
+      "prior_count": 2,
+      "repo": "unit8co__darts",
+      "task": "unit8co__darts-2152",
+      "unit": "cf0318c3b61442397512f516021b0d512f36775221d9b7e2728e82de06120228"
+    },
+    "6f1ea30e2644c19b8052c9bcdd2244055a88bdf6d5bce35ba872d6816425b7dd": {
+      "prior_count": 1,
+      "repo": "unit8co__darts",
+      "task": "unit8co__darts-2152",
+      "unit": "cf0318c3b61442397512f516021b0d512f36775221d9b7e2728e82de06120228"
+    },
+    "9e61c0de82763176bdd3a4b9fe39ad42465e30699af51e8d6c8646dd73f609a9": {
+      "prior_count": 2,
+      "repo": "ARMmbed__greentea",
+      "task": "ARMmbed__greentea-263",
+      "unit": "ca1476ecdcc9bda9a39868ee2a26b3a166e90b15aa2378645fe067665e6316f1"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "e4707ccc8913e6a9a4a6a62d47f29ac5c480d08f74c9c35f32dd78451225f2c4",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 24,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

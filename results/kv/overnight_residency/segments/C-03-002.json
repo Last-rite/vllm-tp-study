@@ -1,0 +1,71 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6892,
+        "dense_near_full": 1964,
+        "dense_reusable_tokens": 2069168,
+        "eligible_span": 519,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 159,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        18,
+        12
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 3,
+        "two_after_prefix": 38
+      },
+      "funnel": {
+        "arrivals": 6892,
+        "dense_near_full": 1964,
+        "dense_reusable_tokens": 2069168,
+        "eligible_span": 519,
+        "exact_history": 11,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 130,
+        "two_distinct_nontarget": 50,
+        "two_local_origins": 59
+      },
+      "peak_records_per_worker": [
+        7,
+        17
+      ],
+      "tasks": {
+        "changed_multi": [
+          "Roguelazer__muttdown-14"
+        ],
+        "two_after_prefix": [
+          "Roguelazer__muttdown-14",
+          "canonical__charmcraft-784",
+          "construct__construct-889"
+        ]
+      }
+    }
+  },
+  "families": {
+    "69206368b1363f7ffde3e9640c95f4c1904856672252645a3f038e2020b5d75c": {
+      "prior_count": 2,
+      "repo": "Roguelazer__muttdown",
+      "task": "Roguelazer__muttdown-14",
+      "unit": "27dcf3ef562e08d9ef5ab113a05218730893aec7bbd37f716f0bc5cc5cd204c8"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "cd0518745abf2449673d266fec5bcb84216050d134094fdb38a0b649718317df",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 2,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

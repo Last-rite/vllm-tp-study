@@ -1,0 +1,71 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 5237,
+        "dense_near_full": 1209,
+        "dense_reusable_tokens": 1317344,
+        "eligible_span": 489,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 181,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        6,
+        12
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 3,
+        "two_after_prefix": 9
+      },
+      "funnel": {
+        "arrivals": 5237,
+        "dense_near_full": 1209,
+        "dense_reusable_tokens": 1317344,
+        "eligible_span": 489,
+        "exact_history": 24,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 137,
+        "two_distinct_nontarget": 33,
+        "two_local_origins": 89
+      },
+      "peak_records_per_worker": [
+        6,
+        7
+      ],
+      "tasks": {
+        "changed_multi": [
+          "iterative__dvc-5818"
+        ],
+        "two_after_prefix": [
+          "celery__py-amqp-357",
+          "cta-observatory__pyirf-193",
+          "iterative__dvc-5818"
+        ]
+      }
+    }
+  },
+  "families": {
+    "1c9fe2e1e53ccb7f97060e594d908558f8d8a9bcbed1c721929acfe59842147f": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5818",
+      "unit": "12be18f76a7e94dd93d2774610f2c7752237c5e6656f806309cbce6f6fca9a15"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "0706d82a040041b27a6eb388910b904d37743b08fd9016cf37e66c72bd50f703",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 14,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

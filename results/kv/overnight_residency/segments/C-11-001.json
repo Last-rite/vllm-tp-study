@@ -1,0 +1,69 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 5578,
+        "dense_near_full": 1230,
+        "dense_reusable_tokens": 1337840,
+        "eligible_span": 235,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 71,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        8,
+        21
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 5,
+        "two_after_prefix": 14
+      },
+      "funnel": {
+        "arrivals": 5578,
+        "dense_near_full": 1230,
+        "dense_reusable_tokens": 1337840,
+        "eligible_span": 235,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 48,
+        "two_distinct_nontarget": 14,
+        "two_local_origins": 30
+      },
+      "peak_records_per_worker": [
+        10,
+        11
+      ],
+      "tasks": {
+        "changed_multi": [
+          "zalando-stups__senza-372"
+        ],
+        "two_after_prefix": [
+          "zalando-stups__senza-372"
+        ]
+      }
+    }
+  },
+  "families": {
+    "0c2c2a46369740337a369f1cdad1bffa4f5da38704628a4ffc71efe1bccdd507": {
+      "prior_count": 2,
+      "repo": "zalando-stups__senza",
+      "task": "zalando-stups__senza-372",
+      "unit": "e0b1fb8970254e22cad541a549a7e968b4d2b88fe230f20b3a8071f8dc039043"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "a76437b5a7db5c8ed3f13bae31e3fd639aa31ee860e25be22a4e6bbcd7363fb0",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 1,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

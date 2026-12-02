@@ -1,0 +1,59 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 7086,
+        "dense_near_full": 1669,
+        "dense_reusable_tokens": 1772624,
+        "eligible_span": 587,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 229,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        9,
+        8
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "two_after_prefix": 10
+      },
+      "funnel": {
+        "arrivals": 7086,
+        "dense_near_full": 1669,
+        "dense_reusable_tokens": 1772624,
+        "eligible_span": 587,
+        "exact_history": 34,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 190,
+        "two_distinct_nontarget": 46,
+        "two_local_origins": 154
+      },
+      "peak_records_per_worker": [
+        8,
+        7
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "beartype__plum-106",
+          "godatadriven__evol-164"
+        ]
+      }
+    }
+  },
+  "families": {},
+  "panel": "C",
+  "private_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 19,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

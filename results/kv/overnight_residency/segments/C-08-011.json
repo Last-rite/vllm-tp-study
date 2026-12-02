@@ -1,0 +1,61 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6443,
+        "dense_near_full": 1828,
+        "dense_reusable_tokens": 1934624,
+        "eligible_span": 494,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 241,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        5,
+        10
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "two_after_prefix": 4
+      },
+      "funnel": {
+        "arrivals": 6443,
+        "dense_near_full": 1828,
+        "dense_reusable_tokens": 1934624,
+        "eligible_span": 494,
+        "exact_history": 44,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 189,
+        "two_distinct_nontarget": 50,
+        "two_local_origins": 174
+      },
+      "peak_records_per_worker": [
+        4,
+        11
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "pydantic__pydantic-5052",
+          "python-metar__python-metar-120",
+          "ros-infrastructure__rosdistro-89",
+          "spdx__tools-python-757"
+        ]
+      }
+    }
+  },
+  "families": {},
+  "panel": "C",
+  "private_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 11,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

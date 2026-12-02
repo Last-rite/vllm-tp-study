@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "changed_multi": 4,
+        "two_after_prefix": 8
+      },
+      "funnel": {
+        "arrivals": 5239,
+        "dense_near_full": 1354,
+        "dense_reusable_tokens": 1443216,
+        "eligible_span": 361,
+        "exact_history": 43,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 187,
+        "two_distinct_nontarget": 51,
+        "two_local_origins": 51
+      },
+      "peak_records_per_worker": [
+        14,
+        28
+      ],
+      "tasks": {
+        "changed_multi": [
+          "pydantic__pydantic-2133"
+        ],
+        "two_after_prefix": [
+          "pydantic__pydantic-2133"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 9,
+        "two_after_prefix": 33
+      },
+      "funnel": {
+        "arrivals": 5239,
+        "dense_near_full": 1354,
+        "dense_reusable_tokens": 1443216,
+        "eligible_span": 361,
+        "exact_history": 43,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 154,
+        "two_distinct_nontarget": 76,
+        "two_local_origins": 109
+      },
+      "peak_records_per_worker": [
+        20,
+        15
+      ],
+      "tasks": {
+        "changed_multi": [
+          "pvlib__pvlib-python-1181",
+          "pydantic__pydantic-2133"
+        ],
+        "two_after_prefix": [
+          "pimutils__todoman-299",
+          "pvlib__pvlib-python-1181",
+          "pydantic__pydantic-2133"
+        ]
+      }
+    }
+  },
+  "families": {
+    "1cab0d798f33a9fb05d3c87ec3196bbfcad0e225f06454563e583e8edbc0b31f": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2133",
+      "unit": "2f161702dd5e8afaa1212a9472c9088631b16b83d9f882e431c57713fc06e240"
+    },
+    "7497d68749c20f30d74061be5c2e10f777b9bef412672d1e0453ee8ade7776f6": {
+      "prior_count": 2,
+      "repo": "pvlib__pvlib-python",
+      "task": "pvlib__pvlib-python-1181",
+      "unit": "650ab204995610e67a18738a2c483bcc4337917c7eb8d39951ee99ca075d5634"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "3551ebe7f66e447d31ffe665fba40e8549f5b1e33c4a2186c9c21c8f36fa4a2d",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 13,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

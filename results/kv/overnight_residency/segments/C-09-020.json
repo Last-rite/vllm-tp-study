@@ -1,0 +1,133 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 1
+      },
+      "funnel": {
+        "arrivals": 5936,
+        "dense_near_full": 1464,
+        "dense_reusable_tokens": 1569296,
+        "eligible_span": 829,
+        "exact_history": 49,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 528,
+        "two_distinct_nontarget": 50,
+        "two_local_origins": 50
+      },
+      "peak_records_per_worker": [
+        71,
+        53
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "numpy__numpydoc-433"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "K16-1": 1,
+        "K16-any": 1,
+        "K2-1": 1,
+        "K2-any": 1,
+        "K4-1": 1,
+        "K4-any": 1,
+        "K8-1": 1,
+        "K8-any": 1,
+        "changed_multi": 66,
+        "new_exact": 1,
+        "two_after_prefix": 170
+      },
+      "funnel": {
+        "arrivals": 5936,
+        "dense_near_full": 1464,
+        "dense_reusable_tokens": 1569296,
+        "eligible_span": 829,
+        "exact_history": 57,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 440,
+        "two_distinct_nontarget": 233,
+        "two_local_origins": 339
+      },
+      "peak_records_per_worker": [
+        50,
+        41
+      ],
+      "tasks": {
+        "K16-1": [
+          "numpy__numpydoc-433"
+        ],
+        "K16-any": [
+          "numpy__numpydoc-433"
+        ],
+        "K2-1": [
+          "numpy__numpydoc-433"
+        ],
+        "K2-any": [
+          "numpy__numpydoc-433"
+        ],
+        "K4-1": [
+          "numpy__numpydoc-433"
+        ],
+        "K4-any": [
+          "numpy__numpydoc-433"
+        ],
+        "K8-1": [
+          "numpy__numpydoc-433"
+        ],
+        "K8-any": [
+          "numpy__numpydoc-433"
+        ],
+        "changed_multi": [
+          "litl__backoff-161",
+          "numpy__numpydoc-433",
+          "pydantic__pydantic-2794"
+        ],
+        "new_exact": [
+          "numpy__numpydoc-433"
+        ],
+        "two_after_prefix": [
+          "litl__backoff-161",
+          "numpy__numpydoc-433",
+          "pydantic__pydantic-2794"
+        ]
+      }
+    }
+  },
+  "families": {
+    "0a182232d14e0293ca8a5116d56115cefbc61da9609bcfda8270f6f9e57b0ce6": {
+      "prior_count": 2,
+      "repo": "numpy__numpydoc",
+      "task": "numpy__numpydoc-433",
+      "unit": "f0c3b43cb70ad388df031d105877a9ba0733a6ed42ba90cb7a2019e6dea43128"
+    },
+    "3ffbfe36db851e05916b55e62d733c93dfcbe1bbe0712125967bc50cee322de4": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2794",
+      "unit": "f5a38928605d42ee91f9062fd75107895a5e65c8668f0c72c089ee0e0709c77e"
+    },
+    "44d1ef154bb602728c3c988dde708d29bcb01198613f0c81593f85e6b6cf5062": {
+      "prior_count": 2,
+      "repo": "numpy__numpydoc",
+      "task": "numpy__numpydoc-433",
+      "unit": "f0c3b43cb70ad388df031d105877a9ba0733a6ed42ba90cb7a2019e6dea43128"
+    },
+    "827005a9438d5cbf6d310e925c6b857804e48476c7c8fbe781b1ffed4cfe6190": {
+      "prior_count": 2,
+      "repo": "litl__backoff",
+      "task": "litl__backoff-161",
+      "unit": "edbef3acf24f2f2ff6cf795a55cc0ed7018780161937bd7a009392a46e347624"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "5696206ad9b5418028cee7c2dab5b0c051de5f47a2a9a994121010f6febf3676",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 20,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

@@ -1,0 +1,61 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6772,
+        "dense_near_full": 1516,
+        "dense_reusable_tokens": 1678464,
+        "eligible_span": 437,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 151,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        6,
+        9
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "two_after_prefix": 8
+      },
+      "funnel": {
+        "arrivals": 6772,
+        "dense_near_full": 1516,
+        "dense_reusable_tokens": 1678464,
+        "eligible_span": 437,
+        "exact_history": 13,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 93,
+        "two_distinct_nontarget": 21,
+        "two_local_origins": 109
+      },
+      "peak_records_per_worker": [
+        4,
+        8
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "PyCQA__pyflakes-606",
+          "allo-media__text2num-96",
+          "beetbox__mediafile-64",
+          "benjamincorcoran__sasdocs-16"
+        ]
+      }
+    }
+  },
+  "families": {},
+  "panel": "C",
+  "private_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 23,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

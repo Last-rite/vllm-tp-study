@@ -1,0 +1,65 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 1
+      },
+      "funnel": {
+        "arrivals": 5259,
+        "dense_near_full": 1186,
+        "dense_reusable_tokens": 1326016,
+        "eligible_span": 226,
+        "exact_history": 18,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 78,
+        "two_distinct_nontarget": 21,
+        "two_local_origins": 23
+      },
+      "peak_records_per_worker": [
+        4,
+        24
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "barrust__pyspellchecker-87"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "two_after_prefix": 4
+      },
+      "funnel": {
+        "arrivals": 5259,
+        "dense_near_full": 1186,
+        "dense_reusable_tokens": 1326016,
+        "eligible_span": 226,
+        "exact_history": 1,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 60,
+        "two_distinct_nontarget": 8,
+        "two_local_origins": 39
+      },
+      "peak_records_per_worker": [
+        2,
+        23
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "auth0__auth0-python-354",
+          "barrust__pyspellchecker-87"
+        ]
+      }
+    }
+  },
+  "families": {},
+  "panel": "C",
+  "private_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 25,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

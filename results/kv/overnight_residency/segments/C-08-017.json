@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 4576,
+        "dense_near_full": 948,
+        "dense_reusable_tokens": 996944,
+        "eligible_span": 418,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 142,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        26,
+        13
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 2,
+        "two_after_prefix": 24
+      },
+      "funnel": {
+        "arrivals": 4576,
+        "dense_near_full": 948,
+        "dense_reusable_tokens": 996944,
+        "eligible_span": 418,
+        "exact_history": 3,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 95,
+        "two_distinct_nontarget": 27,
+        "two_local_origins": 57
+      },
+      "peak_records_per_worker": [
+        11,
+        10
+      ],
+      "tasks": {
+        "changed_multi": [
+          "zarr-developers__zarr-python-1397"
+        ],
+        "two_after_prefix": [
+          "smartystreets__smartystreets-python-sdk-28",
+          "snakemake__snakemake-469",
+          "softlayer__softlayer-python-2126",
+          "vitalik__django-ninja-838",
+          "zarr-developers__zarr-python-1397"
+        ]
+      }
+    }
+  },
+  "families": {
+    "1850b8a39264b1473f8ee5ca9fd5c291064ce587dc7b4e5b1df19ba4fcf4962d": {
+      "prior_count": 2,
+      "repo": "zarr-developers__zarr-python",
+      "task": "zarr-developers__zarr-python-1397",
+      "unit": "8fa4926fe4a38c4a14e376bfdeb3e3a0a17884bc3055e2352d643719a831d66c"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "9c42e95ffa6a46dd3230b869b4e421b9d83218d77387debaf853892d053bd524",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 17,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

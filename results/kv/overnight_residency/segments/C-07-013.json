@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 8025,
+        "dense_near_full": 1216,
+        "dense_reusable_tokens": 1448224,
+        "eligible_span": 296,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 100,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        9,
+        13
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 1,
+        "two_after_prefix": 20
+      },
+      "funnel": {
+        "arrivals": 8025,
+        "dense_near_full": 1216,
+        "dense_reusable_tokens": 1448224,
+        "eligible_span": 296,
+        "exact_history": 29,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 78,
+        "two_distinct_nontarget": 55,
+        "two_local_origins": 58
+      },
+      "peak_records_per_worker": [
+        10,
+        9
+      ],
+      "tasks": {
+        "changed_multi": [
+          "melexis__warnings-plugin-9"
+        ],
+        "two_after_prefix": [
+          "googleapis__python-pubsub-38",
+          "graphql-python__graphene-752",
+          "keras-team__keras-autodoc-32",
+          "linkml__linkml-1772",
+          "melexis__warnings-plugin-9"
+        ]
+      }
+    }
+  },
+  "families": {
+    "f39e4022ed3361b23791ea67092396ba84e87ee0fae6aa52733c3de66266ec20": {
+      "prior_count": 2,
+      "repo": "melexis__warnings-plugin",
+      "task": "melexis__warnings-plugin-9",
+      "unit": "9a08f79fe72676aa8aec02fe709da02075c9bd48113376f2e18445bd2244f58a"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "0a20968de5f3ceb1817aaa1801472778c7e889198ec97a9cdf5632eaa4742b9e",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 13,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

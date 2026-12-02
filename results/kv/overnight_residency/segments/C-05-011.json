@@ -1,0 +1,118 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 7144,
+        "dense_near_full": 1283,
+        "dense_reusable_tokens": 1385968,
+        "eligible_span": 417,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 127,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 24
+      },
+      "peak_records_per_worker": [
+        16,
+        8
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K16-1": 3,
+        "K16-any": 3,
+        "K2-1": 3,
+        "K2-any": 3,
+        "K4-1": 3,
+        "K4-any": 3,
+        "K8-1": 3,
+        "K8-any": 3,
+        "changed_multi": 1,
+        "new_exact": 3,
+        "two_after_prefix": 18
+      },
+      "funnel": {
+        "arrivals": 7144,
+        "dense_near_full": 1283,
+        "dense_reusable_tokens": 1385968,
+        "eligible_span": 417,
+        "exact_history": 49,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 135,
+        "two_distinct_nontarget": 68,
+        "two_local_origins": 115
+      },
+      "peak_records_per_worker": [
+        11,
+        6
+      ],
+      "tasks": {
+        "K16-1": [
+          "linkml__linkml-828"
+        ],
+        "K16-any": [
+          "linkml__linkml-828"
+        ],
+        "K2-1": [
+          "linkml__linkml-828"
+        ],
+        "K2-any": [
+          "linkml__linkml-828"
+        ],
+        "K4-1": [
+          "linkml__linkml-828"
+        ],
+        "K4-any": [
+          "linkml__linkml-828"
+        ],
+        "K8-1": [
+          "linkml__linkml-828"
+        ],
+        "K8-any": [
+          "linkml__linkml-828"
+        ],
+        "changed_multi": [
+          "pimutils__khal-1145"
+        ],
+        "new_exact": [
+          "linkml__linkml-828"
+        ],
+        "two_after_prefix": [
+          "iterative__dvc-2126",
+          "iterative__dvc-2427",
+          "iterative__dvc-8252",
+          "kangasta__fdbk-72",
+          "linkml__linkml-828",
+          "neogeny__TatSu-121",
+          "pimutils__khal-1145",
+          "pvlib__pvlib-python-1138"
+        ]
+      }
+    }
+  },
+  "families": {
+    "4da26544c57eca4cae9b681a4bc76a2a8396e4626896fa4a27ec6ced53aab8c9": {
+      "prior_count": 2,
+      "repo": "linkml__linkml",
+      "task": "linkml__linkml-828",
+      "unit": "96d5b3da3c6c2433580bf50f1e98d567e13ad179e3df4cfd8689fe399cbb4461"
+    },
+    "59ccdef8e9ba957ab79dad68b415d44661d26e2455c4b48b5cf4b468f7e12612": {
+      "prior_count": 2,
+      "repo": "pimutils__khal",
+      "task": "pimutils__khal-1145",
+      "unit": "24e2ebcc8e01dcd0db9ca6491a5e2a30db7f0dcfcb0c152c779236d9412df6f4"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "86b9076f5e48656ea28fdb8aa31d4145b5e0d9f6042ee4fcff900a9c0c01fd9b",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 11,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}
