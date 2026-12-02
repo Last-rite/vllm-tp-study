@@ -1,0 +1,53 @@
+"""Check each local Slurm receipt against its archived raw outputs, and account for pending work."""
+import re
+
+from analysis.kv_cache_residency import digest, read
+from analysis.kv_overnight_screen import OUT, PRIVATE, atomic_json
+from analysis.kv_long_answer_quality import public_answers
+
+
+def verify():
+    receipts = {}
+    for path in sorted(OUT.glob('*-accounting.json')):
+        record = read(path); stage = path.name.removesuffix('-accounting.json'); job = record['job']
+        if job in receipts:
+            raise ValueError('duplicate accounting receipt for '+job)
+        match = re.search(r'(?:^|,)gres/gpu=(\d+)(?:,|$)', record['tres'])
+        assert match and record['state']=='COMPLETED' and record.get('exit','0:0')=='0:0'
+        gpus = int(match[1]); seconds = record['gpu_seconds']
+        assert seconds >= 0 and seconds % gpus == 0
+        if 'files' in record:
+            outputs = {stage+'-'+name:sha for name,sha in record['files'].items()}
+        elif 'raw_scores' in record:
+            raw = PRIVATE / stage / 'answers.raw.json'
+            assert digest(raw)==record['raw_scores']
+            public = stage+'-answers.json'
+            assert public_answers(raw)==read(OUT/public)
+            outputs = {public:digest(OUT/public)}
+        elif 'scores_sha256' in record:
+            outputs = {stage+'-scores.npz': record['scores_sha256'], stage+'-inputs.sha256': record['inputs']}
+        else:
+            raw = stage+'-raw.json' if stage.startswith('live-pilot') else stage+'.json'
+            outputs = {raw:record['sha256']}
+        for name,expected in outputs.items():
+            if digest(OUT/name)!=expected:
+                raise ValueError('SHA-256 mismatch in '+name)
+        receipts[job]=dict(stage=stage, gpus=gpus, elapsed_s=seconds//gpus, gpu_seconds=seconds,
+                           receipt_sha256=digest(path), verified=sorted(outputs))
+    known = sum(r['gpu_seconds'] for r in receipts.values())
+    pending = {}
+    for path in sorted(OUT.glob('*-submission.json')):
+        job = read(path)
+        if job['job'] not in receipts:
+            pending[job['job']]=dict(stage=path.name.removesuffix('-submission.json'), receipt_sha256=digest(path),
+                     maximum_gpu_seconds=job['request_gpus']*job['maximum_wall_seconds'])
+    assert receipts
+    return dict(completed_jobs=len(receipts), completed_gpu_seconds=known, gpu_hours=known/3600,
+                upper_bound_including_uncollected_gpu_seconds=known+sum(j['maximum_gpu_seconds'] for j in pending.values()),
+                completed=receipts, pending_collection=pending)
+
+
+if __name__=='__main__':
+    result=verify();atomic_json(OUT/'verified-job-ledger.json',result)
+    print('verified jobs',result['completed_jobs'],'allocated GPU-seconds',result['completed_gpu_seconds'],
+          'upper bound',result['upper_bound_including_uncollected_gpu_seconds'])

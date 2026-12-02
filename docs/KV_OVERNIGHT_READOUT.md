@@ -61,3 +61,17 @@ From the root of this checkout, the following commands recompute results from th
 ```
 
 The job-local client generates arrivals on an open-loop schedule and measures time through receipt of the first token. Slurm accepted pilot **513894** before SSH required fresh authentication. Its raw trace and job outcome are pending locally. After an ordinary authenticated Nano5 login, `../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_actual_queue collect --part 0` retrieves the existing job. Once collection records a successful exit and produces `live-pilot-0-raw.json`, `../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_actual_queue report --part 0` checks all six blocks, two GPU identities and routing decisions, then reports three paired client p95 results. [Submitted-job receipt](../results/kv/overnight_residency/live-pilot-0-submission.json) · [Pilot protocol](../results/kv/overnight_residency/live-pilot-protocol.md)
+
+## A stronger queue baseline changed the routing comparison
+
+Counting outstanding jobs treats a 300 ms and an 800 ms prefill alike. It also ignores how long a running request has been on the worker. In a simulation driven by the actual two-card service table, each policy saw worker completions, current start times and incoming token lengths. Service estimates for each held-out group used other articles. The table gives mean simulated p95 at 70% offered load over 64 arrival seeds. The cache state was fixed and every request had both donors.
+
+| How the dispatcher estimates the queue | Signed-gap metadata | Historical margin + MSE |
+|---|---:|---:|
+| Count outstanding jobs | 1,990.1 ms | 1,980.2 ms |
+| Account for elapsed time using a constant predicted duration | 1,948.5 ms | 1,948.0 ms |
+| Account for elapsed time and each queued prompt’s token length | **1,918.8 ms** | **1,920.5 ms** |
+
+With the donor rule held fixed, elapsed time and token length saved 71.37 ms versus counting (95% arrival-seed interval +60.19 to +82.63). With that stronger queue held fixed, history cost 1.73 ms (−3.06 to −0.58 in savings). Queue predictions tied on 17.6% of arrivals, down from 46.7%. A future live trial needs this comparison to distinguish the benefit attributable to the verifier from what ordinary service estimates already achieve. [All loads, both article folds and row-metadata controls](../results/kv/overnight_residency/remaining-queue-results.json)
+
+Local verification matched 17 completed Slurm job receipts to their files, including the two physical GPU timing records, and regenerated the anonymized answer records from the private copies. These jobs account for 1,012 allocated GPU-seconds in this research window. The live job is additional and requested at most 720 GPU-seconds. The [receipt ledger](../results/kv/overnight_residency/verified-job-ledger.json) records both totals separately.

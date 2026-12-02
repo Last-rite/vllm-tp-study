@@ -71,6 +71,17 @@ def submit(i):
     assert job.isdigit();job_marker.write_text(job+'\n');print(job)
 
 
+def public_answers(raw):
+    data=read(raw)
+    for row in data['rows']:
+        for score in [row['dense'], *row['arms'].values()]:
+            ids=score.pop('ids')
+            score['sequence_sha256']=fingerprint(ids)
+            score['output_tokens']=len(ids)
+            score.pop('answer')
+    return data
+
+
 def collect(i):
     root=PRIVATE/f'quality-{i}';remote=(root/'remote').read_text().strip();job=(root/'job').read_text().strip()
     acct=ssh('sacct -n -X -j '+job+' --format=JobID,State,ExitCode,ElapsedRaw,AllocTRES -P');print(acct,flush=True)
@@ -83,12 +94,7 @@ def collect(i):
     completed=f[1:3]==['COMPLETED','0:0']
     if has!='missing':
         raw=root/'answers.raw.json';scp(['nano5:'+remote+'/answers.json',raw]);assert digest(raw)==has.split()[0]
-        a=read(raw)
-        # Public evidence retains token digests, metrics and independent gold evaluation.
-        for row in a['rows']:
-            for score in [row['dense'],*row['arms'].values()]:
-                ids=score.pop('ids');score['sequence_sha256']=fingerprint(ids);score['output_tokens']=len(ids)
-                score.pop('answer')
+        a=public_answers(raw)
         if completed:assert len(a['rows'])==8
         atomic_json(dst,a)
     atomic_json(OUT/f'quality-{i}-accounting.json',dict(job=job,state=f[1],exit=f[2],gpu_seconds=int(f[3]),tres=f[4],raw_scores=has.split()[0]))
