@@ -119,9 +119,66 @@ def placements(work):
     return dict(scores=digest(work / "scores.npz"), manifest=digest(OUT / "transfer-manifest.json"), choices=result)
 
 
+def audit(work):
+    """Replay the transfer evaluation using only checked-in features and H100 row arrays."""
+    manifest = read(OUT / "transfer-manifest.json")
+    lock = read(OUT / "transfer-lock.json")
+    assert digest(OUT / "transfer-manifest.json") == lock["manifest"]
+    assert digest(work / "reference.npz") == manifest["reference"]
+    assert digest(work / "scores.npz") == lock["scores"]
+    assert digest(OUT / "N44-lock.json") == manifest["fit"]
+    fit = read(OUT / "N44-lock.json")
+    base = read(MARGIN / "N44-lock.json")
+    tau = base["tau"]
+    thresholds = dict(weighted=tau, unweighted=fit["calibration"]["threshold"])
+    metadata = read(MEASURED / "dispatch-metadata.json")
+    costs = {}
+    totals = dict(metadata=0, weighted=0, unweighted=0)
+    flag_rows = control_rows = 0
+    max_raw_error = 0.
+    eligible = []
+    with (np.load(work / "reference.npz") as ref, np.load(work / "scores.npz") as acquired,
+          np.load(MEASURED / "target-scores.npz") as targets):
+        for key in ref.files:
+            prefix, tag = key.rsplit("-", 1)
+            if tag == "flags":
+                np.testing.assert_array_equal(acquired[prefix + "-weighted"] > tau, ref[key])
+                flag_rows += ref[key].size
+            else:
+                assert tag == "raw"
+                np.testing.assert_allclose(acquired[key], ref[key], rtol=2e-5, atol=2e-8)
+                np.testing.assert_array_equal(acquired[key] > thresholds["unweighted"], ref[key] > thresholds["unweighted"])
+                control_rows += ref[key].size
+                max_raw_error = max(max_raw_error, float(np.abs(acquired[key] - ref[key]).max()))
+        for i, (m, r) in enumerate(zip(metadata, lock["choices"], strict=True)):
+            assert m["task"] == r["request"] == r["family"]
+            x = np.array(m["delta"])
+            gap = x @ base["fits"]["metadata"]
+            close = abs(gap) <= base["cut"]
+            assert r["close"] == close and r["metadata"] == int(gap > 0)
+            if close:
+                eligible.append(m["task"])
+            for arm, tag in (("weighted", "weighted"), ("unweighted", "raw")):
+                score = gap
+                if close:
+                    a, b = (acquired[f"episodes-{i}-{w}-{tag}"] for w in ("A", "B"))
+                    assert a.shape == b.shape == (m["length"],)
+                    diff = (a > thresholds[arm]).mean() - (b > thresholds[arm]).mean()
+                    score = np.r_[x, diff] @ fit["fits"][arm]
+                assert r[arm] == int(score > 0)
+            costs[m["task"]] = [int(np.count_nonzero(targets[f"{i}_{w}"] > tau)) for w in ("A", "B")]
+            for policy in totals:
+                totals[policy] += costs[m["task"]][r[policy]]
+    assert sorted(eligible) == manifest["tasks"]
+    assert (flag_rows, control_rows) == (manifest["historical_flags"], manifest["raw_control_rows"])
+    assert summarize(lock["choices"], costs) == read(OUT / "transfer-results.json")
+    return dict(weighted_flags_verified=flag_rows, raw_control_rows_verified=control_rows,
+                maximum_raw_absolute_error=max_raw_error, total_active_rows=totals)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=("prepare", "freeze", "evaluate"))
+    p.add_argument("stage", choices=("prepare", "freeze", "evaluate", "audit"))
     p.add_argument("work", type=Path)
     p.add_argument("--repo", type=Path, default=Path("../kv-hengliao-evidence"))
     args = p.parse_args()
@@ -131,6 +188,8 @@ if __name__ == "__main__":
         path = OUT / "transfer-lock.json"
         assert not path.exists()
         write(path, placements(args.work))
+    elif args.stage == "audit":
+        print(json.dumps(audit(args.work), sort_keys=True))
     else:
         lock = read(OUT / "transfer-lock.json")
         assert placements(args.work) == lock

@@ -21,7 +21,19 @@ Each savings estimate is a mean in active rows per request, with equal weight fo
 
 On SWE-agent test the weighted policy saved 91 and 3 rows on two requests and added 5 and 31 rows on two others. It routed the other 81 requests identically. In a post-hoc sensitivity check, omitting the task containing the 91-row saving changes the family-weighted mean from +0.884 to −0.231. On SQuAD test, changes affected 26 requests in 18 articles. Thirteen changed placements had identical costs. Eleven articles had a nonzero average effect. Both SQuAD split means favored weighting, though the validation interval included zero. These workloads and their test sets have informed earlier policy designs.
 
-The results make attention worth retaining as a candidate. They do not establish a transferable SWE-agent advantage. An already planned follow-up uses real trajectory order and reuses the frozen SWE-agent fits across 40 separate tasks. This directly tests whether the unweighted router would also have made the two placements that previously saved 41 rows relative to metadata.
+## Transfer to 40 chronological SWE-agent tasks
+
+We applied the SWE-agent fits to the same 40 ordered trajectories used in the [chronological pilot](KV_CHRONOLOGICAL_PILOT.md). Both versions used each donor's latest completed observation. Thirty-two tasks were outside the frozen metadata cutoff. On the eight tasks where history could change the decision, the two versions chose the same worker seven times.
+
+| Policy | Total active rows | Total saved vs metadata | Mean saved per task |
+|---|---:|---:|---:|
+| Metadata | 4,742 | 0 | Reference |
+| Unweighted failed fraction | 4,707 | 35 | +0.875 |
+| Attention-weighted failed fraction | 4,701 | 41 | +1.025 |
+
+Both history policies captured the largest saving. On `sqlfluff__sqlfluff-3354`, each chose B, which required 126 rows to A’s 161. Only the weighted policy switched on `juju__juju-crashdump-54`, choosing B (111 rows) over A (117). On that task, weighted historical failure rates for A and B were 94.1% and 87.4%. Unweighted rates were 100% and 98.3%. Both features favored B, but only the weighted input and its frozen coefficients produced a predicted cost gap large enough to reverse the metadata choice. The experiment does not separately identify the effect of the fitted coefficient and the change in the input signal.
+
+Attention weighting saved six additional rows across 40 tasks, or **0.150 per task** with a paired 95% bootstrap interval of **[0.000, 0.450]**. One changed placement drives the full difference. Of the weighted policy’s 41 rows saved over metadata, the unweighted policy also captured 35. The two policies shared the same recency and thresholding rules. The next informative test would freeze both policies and count how often they disagree across independent tasks before investing in a serving-time comparison.
 
 ## Engineering journal and reproduction
 
@@ -38,22 +50,16 @@ PY=../kv-e1-inputs/.pilot-env/bin/python
 
 The audit should print `audit N42` and `audit N44`. Per-request changes, both donor costs, and aggregate results are in the [SWE-agent result](../results/kv/attention_ablation/N44-results.json) and [SQuAD result](../results/kv/attention_ablation/N42-results.json). The [protocol](../results/kv/attention_ablation/protocol.md) and the two lock files beside it document calibration, fits and placements.
 
-### Chronological transfer status
+### Nano5 acquisition and offline replay
 
-Prepared historical-only inputs for the eight metadata-eligible chronological tasks. Both policies necessarily select the same worker on the other 32. The preflight excluded the current target context and action from the payload. Four old N44 control episodes supply reference raw drift for 1,718 rows. The 4,628 historical failure flags across controls and pilot histories must all reproduce; the raw controls must also match numerically and give identical threshold decisions. The previous chronological export contains only attention-weighted scores. Those scalars cannot reconstruct unweighted value drift.
+The first connection required authentication before submission. After reconnection, Slurm job 512950 ran on one H100 for **18 seconds**. All eight input-file checksums matched. The job measured 24 historical donor/context pairs across eight eligible tasks and four control episodes. The payload contained only the cached origins and the completed historical contexts. The current target never entered this GPU job.
 
-The Nano5 connection requested keyboard-interactive authentication before job submission. Acquisition remains pending. This experiment used zero new GPU allocations. To regenerate the local bundle:
+All **4,628** weighted failure flags reproduced exactly. All **1,718** raw control drift values matched the originals with maximum absolute error **0**. Commit `c29ba57` sealed the 40 paired placements after the controls passed and before the transfer analysis joined the earlier target outcomes. A second CPU replay reconstructed the decisions using the raw historical arrays, recomputed both worker costs for each task from the original target arrays, and verified the reported totals and intervals. The target outcomes were already known from a different policy comparison; this is a frozen-policy transfer check.
 
-```bash
-WORK=../kv-history-reliability-work/attention-transfer
-"$PY" -m analysis.kv_attention_transfer prepare "$WORK"
-```
-
-After reconnecting, stage `history.json.gz`, `transfer-checksums`, [the probe](../harness/kv_attention_transfer.py) and [the three-minute dev job](../scripts/nano5/attention_transfer.sbatch) in a fresh sibling of the existing reference run. Link its five checksummed reference files from that run and use the existing pinned environment. The job collects historical measurements only. After fetching `scores.npz` into the local work directory and preserving the job log, run the following commands in order:
+From the checkout root, run the following to replay the transfer comparison from the checked-in measurements alone:
 
 ```bash
-"$PY" -m analysis.kv_attention_transfer freeze "$WORK"
-"$PY" -m analysis.kv_attention_transfer evaluate "$WORK"
+OPENBLAS_NUM_THREADS=1 ../kv-e1-inputs/.pilot-env/bin/python -m analysis.kv_attention_transfer audit results/kv/attention_ablation/transfer-measured
 ```
 
-The first verifies compatibility and saves choices. The second replays those choices before joining the saved target costs.
+Expect 4,628 verified flags, 1,718 verified raw controls, and totals of 4,742 (metadata), 4,707 (unweighted), and 4,701 (weighted). The [per-task choices](../results/kv/attention_ablation/transfer-lock.json), [paired result](../results/kv/attention_ablation/transfer-results.json), and [raw measurements and job record](../results/kv/attention_ablation/transfer-measured/) support the result.
