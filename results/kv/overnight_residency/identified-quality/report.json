@@ -1,53 +1,94 @@
 {
-  "decisions": {},
+  "decisions": {
+    "4d617a52caa7ff04caabc1e2924efe4d038ccd3c6388e1c9422f1ef5024e99d7": {
+      "development_median": {
+        "l1": {
+          "gap": -66.28851378426415,
+          "sums": [
+            58.41795728285564,
+            124.7064710671198
+          ],
+          "worker": 0
+        },
+        "mse": {
+          "gap": -64.02634341333126,
+          "sums": [
+            60.850721439653455,
+            124.87706485298472
+          ],
+          "worker": 0
+        }
+      },
+      "fixed": {
+        "l1": {
+          "gap": -1.8996251365941754,
+          "sums": [
+            0.8127082731559652,
+            2.7123334097501406
+          ],
+          "worker": 0
+        },
+        "mse": {
+          "gap": -1.870682691829946,
+          "sums": [
+            0.8164635534976268,
+            2.6871462453275727
+          ],
+          "worker": 0
+        }
+      }
+    }
+  },
   "fit": "177119ca72b757007279702fa05b8f290e6ad6b41fd05cbe96d3690cb0c7a896",
   "results": {
     "development_median": {
       "l1": {
         "choice_independent_f1": 15,
         "dense_sequence_agreement_bounds": [
-          15,
+          16,
           16
         ],
+        "exact_any_loss_probability_upper": 0.1707497229824809,
         "exact_match_count_bounds": [
-          9,
+          10,
           10
         ],
         "families": 16,
+        "loss_count": 0,
         "mean_f1_bounds": [
-          0.7187499999999999,
+          0.7395833333333333,
           0.7395833333333333
         ],
         "mean_f1_difference_bounds": [
-          -0.020833333333333336,
+          0.0,
           0.0
         ],
-        "unknown_f1": [
-          "4d617a52caa7ff04caabc1e2924efe4d038ccd3c6388e1c9422f1ef5024e99d7"
-        ]
+        "one_sided_bootstrap_lower": 0.0,
+        "unknown_f1": []
       },
       "mse": {
         "choice_independent_f1": 15,
         "dense_sequence_agreement_bounds": [
-          15,
+          16,
           16
         ],
+        "exact_any_loss_probability_upper": 0.1707497229824809,
         "exact_match_count_bounds": [
-          9,
+          10,
           10
         ],
         "families": 16,
+        "loss_count": 0,
         "mean_f1_bounds": [
-          0.7187499999999999,
+          0.7395833333333333,
           0.7395833333333333
         ],
         "mean_f1_difference_bounds": [
-          -0.020833333333333336,
+          0.0,
           0.0
         ],
-        "unknown_f1": [
-          "4d617a52caa7ff04caabc1e2924efe4d038ccd3c6388e1c9422f1ef5024e99d7"
-        ]
+        "one_sided_bootstrap_lower": 0.0,
+        "unknown_f1": []
       }
     },
     "fixed": {

@@ -120,9 +120,10 @@ def measure_histories(deadline,threads):
         print(datetime.now().isoformat(timespec='seconds'),case,'choice locked',flush=True)
 
 
-def report():
+def report(cutoff=None,write=True):
     seal=read(ROOT/'fit.json');choices={}
     for p in sorted(ROOT.glob('case-*/decision.json')):
+        if cutoff is not None and p.stat().st_mtime>cutoff:continue
         d=read(p);assert d['fit']==digest(ROOT/'fit.json')
         assert all(digest(p.parent/(w+'.npz'))==d['prior'][w] for w in 'AB')
         choices[d['id']]=d
@@ -155,7 +156,7 @@ def report():
             out[t][arm]=row
     result=dict(sources=[digest(OUT/f'quality-{i}-answers.json') for i in range(2)],
                 fit=digest(ROOT/'fit.json'),decisions={k:v['arms'] for k,v in choices.items()},results=out)
-    atomic_json(ROOT/'report.json',result)
+    if write:atomic_json(ROOT/'report.json',result)
     return result
 
 

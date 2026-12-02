@@ -361,3 +361,12 @@ Although both metadata baselines chose the same worker on every QA pair, the ful
 ## 07:39 · Nano5 connection restored and the live hardware outcome collected
 
 The original two-H100 count-queue pilot completed. History increased client p95 by **57.54, 107.69 and 39.97 ms** on the three paired schedules, even while reducing mean worker service by a fraction of a millisecond on each. The 24 two-passage history-only job is now underway. The research window has been extended through 11:00 Taipei. [Restored hardware results and extension journal](KV_DEC3_EXTENSION_JOURNAL.md)
+
+<!-- identified-quality-development_median -->
+## 07:45 · Reconstructed verifier decisions identify routed QA at the development_median threshold
+
+Both donors had identical F1 on 15 of 16 articles. For the remaining article the router used real earlier wrapped CPU verifier measurements, and the selected answer had already been generated on the H100. Across all 16 articles, margin plus MSE differed from dense by **+0.00 F1 points** and margin plus L1 by **+0.00**. The empirical one-sided lower bound for MSE was +0.00 points. The exact upper bound on the population frequency of any F1 loss was 17.1% under independent-article sampling. [Selected routes and quality bounds](../results/kv/overnight_residency/identified-quality/report.json)
+
+## 07:46 · Collecting the original end-to-end pilot closes the systems question for the three staged schedules
+
+The raw file and elapsed time for Slurm 513894 are now local. All 384 requests returned. Article order, donor identities and cache masks agreed with the frozen inputs. At 70% nominal load, history increased p95 on all three count-queue schedules while saving 0.18–0.43 ms of mean worker service. The 24-composition H100 trial also concluded: at the primary threshold history costs 6.33 additional repair rows against signed metadata and 5.92 against row metadata. At the secondary threshold it saves one row against signed metadata. [End-to-end pilot](../results/kv/overnight_residency/live-pilot-0-summary.json) · [Unwrapped two-passage outcomes](../results/kv/overnight_residency/multi-passage-measured.json)

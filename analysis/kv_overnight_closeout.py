@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 from pathlib import Path
+from statistics import mean
 import time
 
 from analysis.kv_backend_concordance import compare
@@ -13,6 +14,22 @@ START=datetime.fromisoformat('2026-12-03T03:00:31+08:00')
 END=datetime.fromisoformat('2026-12-03T08:00:31+08:00')
 LOCK=OUT/'window-close.json'
 REPORT=Path('docs/KV_OVERNIGHT_HANDOFF.md')
+
+
+def question_comparison(rows):
+    if not rows:
+        return None
+    gains=[]
+    reversals=0
+    for item in rows:
+        gaps=[]
+        for key in ('A','B'):
+            view=item['outcomes']['development_median'][key]
+            repair=view['failed']
+            gaps.append(repair[0]-repair[1])
+            gains.append(repair[view['choices']['signed_metadata']]-repair[view['choices']['follow_question']])
+        reversals+=gaps[0]*gaps[1]<0
+    return dict(reversals=reversals,matching_vs_signed_rows=mean(gains))
 
 
 def snapshot():
@@ -52,26 +69,38 @@ def snapshot():
     return dict(start=START.isoformat(),cutoff=END.isoformat(),collected_at=datetime.now().astimezone().isoformat(timespec='seconds'),
                 published_files=files,completed_short_tasks=swe,unrevealed_short_locks=unrevealed,
                 short_cpu_vs_h100=compare(joins) if joins else None,question_families=len(question),question_unrevealed_locks=open_q,
-                question_result=summarize(question),first_long_prompt_cpu_h100=q_control)
+                question_result=summarize(question),question_comparison=question_comparison(question),first_long_prompt_cpu_h100=q_control)
 
 
 def render(d):
     n=d['question_families'];q='The cutoff arrived before the first complete article.'
     if n:
-        s=d['question_result']['development_median'];v=s['matched_vs_other_rows'];lo,hi=v['family_bootstrap_95']
-        q=(f"On **{n} of 48** frozen articles, routing a question to the donor whose earlier verification used the same final question "
-           f"saved **{v['mean']:+.2f} repair rows** on average. Both matching choices strictly won on {s['both_matched_strictly_better']}/{n} articles. "
-           f"The article-bootstrap interval was {lo:+.2f} to {hi:+.2f}. This small, controlled CPU sample cannot establish a population effect.")
+        s=d['question_result']['development_median'];v=s['matched_vs_other_rows']
+        extra=d.get('question_comparison')
+        if extra is None:
+            rows=[]
+            for name,sha in d['published_files'].items():
+                if name.startswith('cpu-question/case-') and name.endswith('/result.json'):
+                    assert digest(OUT/name)==sha
+                    rows.append(read(OUT/name))
+            assert len(rows)==n
+            extra=question_comparison(rows)
+        q=(f"On **{n} of 48** frozen articles, routing to the donor whose earlier verification used the same final question "
+           f"saved **{v['mean']:+.2f} repair rows** per request compared with deliberately choosing the other donor. ")
+        if extra:
+            q+=(f"Against signed metadata, matching the question saved **{extra['matching_vs_signed_rows']:+.2f} rows**. "
+                f"Changing the question strictly reversed the cheaper donor on **{extra['reversals']}/{n}** articles. ")
+        q+="This small CPU sample tests the mechanism on those articles."
     short=d['short_cpu_vs_h100']; size=d['completed_short_tasks'];cur=short['current_counts'];hist=short['choices']['history'];
     answer=f'''# Five hours of two-worker KV-routing research
 
-December 3, 03:00–08:00 Taipei. This handoff distinguishes measured two-H100 service, H100 verifier outcomes, simulated queues and the two CPU measurements that continued through the observation window.
+December 3, 03:00–08:00 Taipei. This handoff distinguishes measured two-H100 service, H100 verifier outcomes, simulated queues and local model runs through the deadline.
 
 | Research question | Measured outcome | Implication |
 |---|---|---|
 | Can past verifier measurements improve placement on two physical cards? | **+0.461 ms** per eligible prefill versus signed-gap metadata on 17 independent articles, 95% article interval **+0.057 to +0.927**. Against row-level metadata the result was +0.107 ms (−0.824 to +0.842). L1 made the same choices. | Counterbalancing the cards preserved the effect on the first comparator. The typical prefill took 585 ms; perfect placement could save 0.91 ms on this cohort. |
 | Does the frozen policy transfer? | On 96 disjoint articles at a larger cache budget, savings were **−0.60 repair rows** vs signed-gap metadata (−2.74 to +1.67). Past failure predicted absolute row difficulty by 42 percentage points but donor differences by only 2.8 points. | The 17-article result gives a conditional benefit. History’s broadly transferable signal is mostly shared across the workers. |
-| What does a stronger systems baseline change? | Under simulated 70% load with measured card times, prompt-length and elapsed-service queue estimates saved **71.4 ms** of p95 versus counting jobs. With this queue held fixed, history cost 1.7 ms; giving an idle worker strict priority reduced the cost to 0.95 ms. | Use the stronger queue on both arms of a future live trial. Real client p95 from Slurm job 513894 was pending at write-up. |
+| What does a stronger systems baseline change? | Under simulated 70% load with measured card times, prompt-length and elapsed-service queue estimates saved **71.4 ms** of p95 versus counting jobs. With this queue held fixed, history cost 1.7 ms; giving an idle worker strict priority reduced the cost to 0.95 ms. | Use the stronger queue on both arms of a future live trial. The live count-queue trial increased client p95 by 57.5, 107.7 and 40.0 ms with history. |
 | Does the architecture preserve answer quality? | On 16 dense/scored questions, the stricter verifier reproduced 31/32 complete donor outputs. Mean token F1 differed from dense by −1.04 points for a balanced donor mixture, with a one-sided lower bound of −3.13. | The original −1-point quality requirement remains open. |
 
 ## Measurements completed locally through the cutoff
@@ -82,7 +111,7 @@ The independent software-agent CPU audit completed {size['A']}/139 tasks in pane
 
 ## Where to resume
 
-Retrieve **Slurm 513894** after normal Nano5 authentication. Its submission receipt is already local. Seventeen other jobs have checksum-verified outputs accounting for 1,012 allocated GPU-seconds. The unresolved job's allocation was capped at another 720 GPU-seconds. Count its measured use once its Slurm receipt is available. The next decision is whether the existing live pilot actually improves all-arrival p95 and whether that result survives the stronger queue baseline and a matched-quality check.
+Slurm **513894** completed all 384 requests across two H100s. The history arm increased p95 on each of the three paired arrival schedules. New history-only and reveal jobs on the 24 compositions also completed. Against signed metadata, history cost 6.33 extra repair rows at the primary threshold and saved 1.00 row at the secondary threshold. The extension is measuring wrapped QA and looking for input settings with enough recoverable work to justify more service timing. [Actual client results](../results/kv/overnight_residency/live-pilot-0-summary.json) · [Independent verifier outcomes](../results/kv/overnight_residency/multi-passage-measured.json) · [Extension journal](KV_DEC3_EXTENSION_JOURNAL.md)
 
 [Full results, figures and exact collection commands](KV_OVERNIGHT_READOUT.md) · [Chronological research decisions](KV_OVERNIGHT_JOURNAL.md) · [End-of-window hashes and counts](../results/kv/overnight_residency/window-close.json)
 '''
