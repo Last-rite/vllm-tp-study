@@ -23,6 +23,18 @@ def capture(families, arm):
     return num/den if den else None
 
 
+def capture_interval(families, arm):
+    """Resample paired article contributions before forming each pooled ratio."""
+    savings = np.array([r["random"] - r[arm] for r in families])
+    opportunity = np.array([r["random"] - r["oracle"] for r in families])
+    sample = np.random.default_rng(20261202).integers(len(families), size=(10000, len(families)))
+    den = opportunity[sample].sum(axis=1)
+    supported = den > 0
+    ratios = savings[sample].sum(axis=1)[supported] / den[supported]
+    return dict(family_bootstrap_95=np.percentile(ratios, [2.5, 97.5]).tolist() if ratios.size else None,
+                defined_resamples=int(ratios.size))
+
+
 def report():
     eps, fit = setup()
     verify_seal()
@@ -53,7 +65,9 @@ def report():
     for name, families in cells.items():
         vals = list(families.values())
         summaries[name] = dict(estimates={m:paired([r[m] for r in vals]) for m in vals[0]},
-                               fraction_captured={a:capture(vals, a) for a in ("metadata", "l1")}, families=families)
+                               fraction_captured={a:capture(vals, a) for a in ("metadata", "l1")},
+                               fraction_intervals={a:capture_interval(vals, a) for a in ("metadata", "l1")},
+                               families=families)
     contrasts = {}
     for rel in ("new", "opposite", "same"):
         fresh = cells["0_new" if rel == "new" else "0_repeat"]
