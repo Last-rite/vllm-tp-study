@@ -45,7 +45,9 @@ def run(budget):
     upstream=read(OUT/'rag-residency.json');lengths={}
     for name in FILES.values():
         f=PRIVATE/'rag'/(name+'.jsonl');assert digest(f)==upstream['dictionaries'][f.name]
-        lengths.update({r['hash_id']:r['token_length'] for r in read_records(f)})
+        records=read_records(f)
+        field=next(k for k in records[0] if k!='token_length')
+        lengths.update({r[field]:r['token_length'] for r in records})
     states=[Audited(budget,p,j) for p in ('round_robin','affinity') for j in EIGHTHS]
     turn=0
     for _,group in groupby(read_records(SOURCE),key=lambda r:int(r['timestamp'])):
