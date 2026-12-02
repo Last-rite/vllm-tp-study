@@ -43,3 +43,17 @@
   per-block K/V assembly and per-block gather/scatter of hidden states cost more than the rows saved.
   Not used for latency claims; superseded by the hoisted-assembly executor (next K4 run).
 
+## 2026-12-02 K4 E3 rerun with warm-up (job 513554, hgpn19, git bfceb30, N42 test split, 240 episodes, 4 repeats)
+- Summary: results/kv/e3/summary_test_513554.json (analysis/kv_e3_summary.py). All 3840 rows ok, none above 60 ms;
+  medians are flat across positions and repeats, so warm-up and rotation removed the first-pass artefacts.
+- Sparse vs packed all-fresh baseline: 25.9 / 25.6 ms (A / B) vs 27.7 ms; median saving 2.05 ms (7.5%), faster in
+  96% of donor runs; about 21 us per removed upper-block row with a fixed cost near 0.6 ms (assembly 0.29 ms).
+- Same-donor null: median -0.018 ms (MAD 0.044 ms). |A-B|: 0.41 ms median (p90 1.46 ms) for distinct donors vs
+  0.027 ms for the 32 identical-donor episodes; A-B tracks the active-row gap (r = 0.64, about 21 us per row).
+- Choosing the faster donor on one repeat group and evaluating on the other gains 0.25 ms on average over a random
+  choice (family bootstrap 95% CI 0.21-0.30 ms, 24 families), about 1% of service time.
+- Per-episode A-B replicates across jobs and nodes (hgpn04 vs hgpn19, r = 0.967): the difference follows the donor copy.
+- First-token agreement with HF dense: 0.988 for the packed all-fresh path (BF16 kernel noise), 0.954 with reuse.
+- Scope: batch 1, about 630-token prompts, one H100, HF-module executor (not vLLM); the baseline is the same packed
+  code with every row fresh. Router CPU overhead and answer quality (E2) are measured by the other owners.
+

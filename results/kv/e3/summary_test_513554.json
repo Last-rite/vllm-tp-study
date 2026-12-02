@@ -1,0 +1,93 @@
+{
+ "source": "results/kv/executor/runs_e3-test-o0_20261202-235342_513554.csv",
+ "episodes": 240,
+ "rows": 3840,
+ "status": {
+  "ok": 3840
+ },
+ "components_ms": {
+  "A": {
+   "sparse_ms": 25.901,
+   "probe_ms": 4.0398,
+   "assembly_ms": 0.2927,
+   "upper_ms": 21.0091,
+   "head_ms": 0.4533
+  },
+  "A_null": {
+   "sparse_ms": 25.8577,
+   "probe_ms": 4.0436,
+   "assembly_ms": 0.2905,
+   "upper_ms": 20.9799,
+   "head_ms": 0.4532
+  },
+  "B": {
+   "sparse_ms": 25.6425,
+   "probe_ms": 4.0392,
+   "assembly_ms": 0.2925,
+   "upper_ms": 20.8506,
+   "head_ms": 0.4532
+  },
+  "B_null": {
+   "sparse_ms": 25.6105,
+   "probe_ms": 4.0358,
+   "assembly_ms": 0.2894,
+   "upper_ms": 20.8657,
+   "head_ms": 0.4532
+  },
+  "dense_packed": {
+   "sparse_ms": 27.7419,
+   "probe_ms": 4.0103,
+   "assembly_ms": 0.1096,
+   "upper_ms": 23.1301,
+   "head_ms": 0.4539
+  }
+ },
+ "first_token_agreement": {
+  "A": 0.9542,
+  "A_null": 0.9542,
+  "B": 0.9542,
+  "B_null": 0.9542,
+  "dense_packed": 0.9875
+ },
+ "null_ms": {
+  "median": -0.0178,
+  "iqr": [
+   -0.0608,
+   0.0267
+  ],
+  "mad": 0.0443
+ },
+ "abs_A_minus_B_ms": {
+  "distinct_median": 0.4122,
+  "distinct_p90": 1.4614,
+  "identical_median": 0.027,
+  "identical_n": 32
+ },
+ "gap_vs_active_row_gap": {
+  "r": 0.64,
+  "us_per_row": 20.87
+ },
+ "saving_vs_packed_all_fresh": {
+  "median_ms": 2.0529,
+  "median_relative": 0.0745,
+  "frac_faster": 0.9563,
+  "us_per_removed_row": 21.28,
+  "fixed_ms": -0.582,
+  "r": 0.901
+ },
+ "choose_then_evaluate_gain_vs_random_ms": {
+  "mean": 0.2515,
+  "median": 0.1389,
+  "family_bootstrap_95": [
+   0.2079,
+   0.2974
+  ],
+  "families": 24
+ },
+ "replication": {
+  "source": "results/kv/executor/runs_e3-test-o0_20261202-193924_513187.csv",
+  "episodes": 240,
+  "r": 0.967,
+  "note": "per-episode A-B in another job (repeat 0 dropped there)"
+ }
+}
