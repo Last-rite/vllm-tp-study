@@ -99,6 +99,15 @@ def summarize():
     unequal=[r for r in timed if r["active"][0]!=r["active"][1]]
     for arm in arms:
         ordering[arm]=sum(r["active"][r["choices"][arm]]<r["active"][1-r["choices"][arm]] for r in unequal)
+    prediction_diagnostic={}
+    for arm in ("metadata","history","carry","direct_carry"):
+        pair_mean_error=[]; signed_gap_error=[]
+        for r in timed:
+            a,b=r["direct_rows"] if arm=="direct_carry" else r["predicted"][arm]
+            y,z=r["active"]
+            pair_mean_error.append(abs((a+b-y-z)/2))
+            signed_gap_error.append(abs((a-b)-(y-z)))
+        prediction_diagnostic[arm]=dict(pair_mean_mae=mean(pair_mean_error),signed_gap_mae=mean(signed_gap_error))
     accuracy={}
     for a in ("carry","history","direct_carry"):
         gains=[]
@@ -110,7 +119,7 @@ def summarize():
     for r in timed:
         delta=r["ms"][r["choices"][base]]-r["ms"][r["choices"]["carry"]]
         repo[r["task"].rsplit("-",1)[0]].append(delta)
-    return dict(lock=digest(OUT/"lock.json"),mae_reduction_vs_metadata=accuracy,
+    return dict(lock=digest(OUT/"lock.json"),mae_reduction_vs_metadata=accuracy,posthoc_prediction_diagnostic=prediction_diagnostic,
                 fewer_rows_chosen=ordering,unequal_count_tasks=len(unequal),
                 both_all_fresh=sum(min(r["active"])==1024 for r in timed),
 

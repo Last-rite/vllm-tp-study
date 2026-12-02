@@ -1,10 +1,12 @@
 # Can verifier history improve placement between two real GPU replicas?
 
-**Current decision.** Keep the policy as the research contribution. The single-H100 executor, timing check and first cross-prompt calibration are complete. Next validate a time-based policy on fresh requests. A physical donor swap on two H100s and a subsequent live two-replica test remain conditional on measured policy gains.
+**Current decision.** Keep the policy as the research contribution. The single-H100 executor, timing check and first cross-prompt calibration are complete. The first fresh time-based policy comparison is complete and its latency interval crosses zero. A physical donor swap on two H100s and a subsequent live two-replica test remain conditional on measured policy gains.
 
 **Evidence update after the chronological SWE timing run.** The new policy saved 4.875 active rows per held-out task and lost 0.017 ms of mean service time. A controlled one-H100 test reproduced a 4.49–4.57 ms penalty for increasing the active count from 831 to 832 at fixed prompt, donor and row order. Before booking the two-replica trial, calibrate the relation between active rows and service time on development prompts, estimate each donor’s absolute active-row distribution from dispatch-visible features and evaluate a frozen time-based router on new tasks. The 24 measured SWE tasks now serve as diagnostic data. [Experiment and evidence](KV_CAUSAL_TOOL_TIMING.md)
 
 **Development update.** A measured H100 time curve transferred to a second prompt across three lengths. History reduced absolute count error from 19.77 to 5.63 rows on the earlier SWE cohort, but the measured grid covered both donors for only one of 24 tasks. Build and validate coverage before a fresh time-based policy comparison. Explicitly weighting history by lexical question similarity had no demonstrated routing benefit on the SQuAD archive. [Timing and prediction](KV_SERVICE_CALIBRATION.md) · [Question experiment](KV_QUESTION_TRANSFER.md)
+
+**Prospective timing decision.** On 32 new SWE tasks the time-based carry policy lowered per-donor count MAE from 20.04 to 7.76 rows but averaged 53.296 ms against 53.289 ms for metadata-time. Five of ten changed placements improved. The predefined two-GPU promotion criterion failed. Analyze donor-specific history staleness and remaining timing headroom before another policy trial. [Fresh timing experiment](KV_FRESH_TIME_ROUTING.md)
 
 ## Which claim is at stake?
 

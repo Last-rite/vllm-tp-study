@@ -1,0 +1,2150 @@
+{
+  "aa_noise_ms": 0.0399784062500006,
+  "attempted": 32,
+  "both_all_fresh": 5,
+  "comparisons": {
+    "carry_minus_history": {
+      "leave_one_out": [
+        -0.0017241330645162171,
+        -0.0003377177419354798
+      ],
+      "losses": 2,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          -0.00468359765625026,
+          0.0
+        ],
+        "mean": -0.0016702539062500854
+      },
+      "switches": 2,
+      "ties": 0,
+      "wins": 0
+    },
+    "direct_carry_minus_carry": {
+      "leave_one_out": [
+        0.03451492338709662,
+        0.07303675806451586
+      ],
+      "losses": 0,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          0.0,
+          0.1779605468749994
+        ],
+        "mean": 0.07075435937499974
+      },
+      "switches": 3,
+      "ties": 0,
+      "wins": 3
+    },
+    "legacy_metadata_minus_carry": {
+      "leave_one_out": [
+        0.03715312096774151,
+        0.1063041975806448
+      ],
+      "losses": 3,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          -0.05373748574218824,
+          0.21175326240234335
+        ],
+        "mean": 0.07331011328124948
+      },
+      "switches": 7,
+      "ties": 0,
+      "wins": 4
+    },
+    "legacy_metadata_minus_direct_carry": {
+      "leave_one_out": [
+        -0.034508919354839046,
+        0.033267439516128934
+      ],
+      "losses": 3,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          -0.09089819140625055,
+          0.10420037109375002
+        ],
+        "mean": 0.002555753906249736
+      },
+      "switches": 4,
+      "ties": 0,
+      "wins": 1
+    },
+    "legacy_metadata_minus_metadata": {
+      "leave_one_out": [
+        0.044505951612902876,
+        0.08464066532258038
+      ],
+      "losses": 3,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          -0.0022168046875001846,
+          0.18790347402343682
+        ],
+        "mean": 0.08043316796874955
+      },
+      "switches": 7,
+      "ties": 0,
+      "wins": 4
+    },
+    "metadata_minus_carry": {
+      "leave_one_out": [
+        -0.0444999475806453,
+        0.023276411290322676
+      ],
+      "losses": 5,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          -0.10153184990234436,
+          0.09515443945312516
+        ],
+        "mean": -0.007123054687500074
+      },
+      "switches": 10,
+      "ties": 0,
+      "wins": 5
+    },
+    "metadata_minus_direct_carry": {
+      "leave_one_out": [
+        -0.11753670564516117,
+        -0.04186775403225799
+      ],
+      "losses": 7,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          -0.21408321630859398,
+          0.04942709414062554
+        ],
+        "mean": -0.07787741406249982
+      },
+      "switches": 11,
+      "ties": 0,
+      "wins": 4
+    },
+    "metadata_minus_history": {
+      "leave_one_out": [
+        -0.046224080645161515,
+        0.021552278225806458
+      ],
+      "losses": 5,
+      "saved_ms": {
+        "family_bootstrap_95": [
+          -0.1033238661132819,
+          0.09299749833984383
+        ],
+        "mean": -0.00879330859375016
+      },
+      "switches": 8,
+      "ties": 0,
+      "wins": 3
+    }
+  },
+  "covered": 31,
+  "fewer_rows_chosen": {
+    "carry": 16,
+    "direct_carry": 19,
+    "history": 16,
+    "legacy_metadata": 21,
+    "metadata": 20
+  },
+  "lock": "9dd0085dea1ed451a13892112402847ef908fb5f8f91ade90da012241e92943c",
+  "mae_reduction_vs_metadata": {
+    "carry": {
+      "family_bootstrap_95": [
+        3.7707377115885548,
+        22.540002441406262
+      ],
+      "mean": 12.282958984375012
+    },
+    "direct_carry": {
+      "family_bootstrap_95": [
+        4.3252807617187585,
+        22.88858235677083
+      ],
+      "mean": 12.710693359375005
+    },
+    "history": {
+      "family_bootstrap_95": [
+        4.228802490234381,
+        20.76129964192709
+      ],
+      "mean": 11.83357747395834
+    }
+  },
+  "max_ref_error": 0.0,
+  "median_donor_gap_ms": 0.16023418749999863,
+  "policies": {
+    "carry": {
+      "dense_first": 32,
+      "dense_greedy": 20,
+      "faster_donor": 21,
+      "faster_on_stable": 20,
+      "mae": 7.755859374999993,
+      "ms": 53.295849035156245,
+      "rows": 939.90625
+    },
+    "direct_carry": {
+      "dense_first": 32,
+      "dense_greedy": 21,
+      "faster_donor": 18,
+      "faster_on_stable": 17,
+      "mae": 7.328125,
+      "ms": 53.366603394531246,
+      "rows": 939.25
+    },
+    "history": {
+      "dense_first": 32,
+      "dense_greedy": 20,
+      "faster_donor": 19,
+      "faster_on_stable": 19,
+      "mae": 8.205240885416666,
+      "ms": 53.2975192890625,
+      "rows": 939.90625
+    },
+    "legacy_metadata": {
+      "dense_first": 32,
+      "dense_greedy": 21,
+      "faster_donor": 20,
+      "faster_on_stable": 19,
+      "ms": 53.3691591484375,
+      "rows": 939.15625
+    },
+    "metadata": {
+      "dense_first": 32,
+      "dense_greedy": 21,
+      "faster_donor": 21,
+      "faster_on_stable": 20,
+      "mae": 20.038818359375007,
+      "ms": 53.28872598046875,
+      "rows": 939.625
+    }
+  },
+  "posthoc_prediction_diagnostic": {
+    "carry": {
+      "pair_mean_mae": 7.134114583333314,
+      "signed_gap_mae": 13.371093749999993
+    },
+    "direct_carry": {
+      "pair_mean_mae": 6.671875,
+      "signed_gap_mae": 13.59375
+    },
+    "history": {
+      "pair_mean_mae": 7.2766927083333535,
+      "signed_gap_mae": 12.22656249999999
+    },
+    "metadata": {
+      "pair_mean_mae": 17.736083984374996,
+      "signed_gap_mae": 10.32080078125001
+    }
+  },
+  "ref_greedy_matches": 64,
+  "repository_count": 26,
+  "repository_sensitivity": {
+    "family_bootstrap_95": [
+      -0.11001805766225976,
+      0.12694558533653852
+    ],
+    "mean": 0.0019634290865384084
+  },
+  "split_oracle_ms": {
+    "family_bootstrap_95": [
+      0.004591513085937503,
+      0.17235312695312516
+    ],
+    "mean": 0.07325982421875005
+  },
+  "stable_donor_tasks": 29,
+  "tasks": [
+    {
+      "aa_abs": 0.03411450000000116,
+      "active": [
+        1024,
+        1024
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "half_gaps": [
+        0.023365999999999332,
+        -0.06801699999999933
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        55.172413125,
+        55.194738625
+      ],
+      "oracle_ms": -0.034008499999999664,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1023.4947916666666,
+          1023.4947916666666
+        ],
+        "history": [
+          1023.5520833333334,
+          1023.3958333333334
+        ],
+        "metadata": [
+          1022.9947916666666,
+          1022.4947916666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": false,
+      "task": "pylint-dev__astroid-1978"
+    },
+    {
+      "aa_abs": 0.044491500000003015,
+      "active": [
+        1024,
+        1011
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1012
+      ],
+      "half_gaps": [
+        -1.1833514999999988,
+        -1.2050022500000015
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        55.12785725,
+        56.322034124999995
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1022.6979166666666,
+          1012.1197916666666
+        ],
+        "history": [
+          1021.9739583333334,
+          1010.9947916666666
+        ],
+        "metadata": [
+          1015.8229166666666,
+          1008.984375
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "iterative__dvc-3935"
+    },
+    {
+      "aa_abs": 0.0623334999999976,
+      "active": [
+        1024,
+        1024
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "half_gaps": [
+        -0.008504750000000172,
+        0.05415999999999954
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        55.165308249999995,
+        55.142480625
+      ],
+      "oracle_ms": -0.004252375000000086,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1023.578125,
+          1023.578125
+        ],
+        "history": [
+          1023.5520833333334,
+          1023.5572916666666
+        ],
+        "metadata": [
+          1022.640625,
+          1022.7083333333334
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": false,
+      "task": "tobymao__sqlglot-2023"
+    },
+    {
+      "aa_abs": 0.05505949999999871,
+      "active": [
+        1024,
+        1024
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "half_gaps": [
+        0.056765749999998505,
+        0.043232750000001374
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        55.189345875,
+        55.139346624999995
+      ],
+      "oracle_ms": 0.04999924999999994,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1023.578125,
+          1023.578125
+        ],
+        "history": [
+          1022.671875,
+          1022.5052083333334
+        ],
+        "metadata": [
+          1019.453125,
+          1013.9375
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "bids-standard__pybids-613"
+    },
+    {
+      "aa_abs": 0.05626799999999932,
+      "active": [
+        749,
+        718
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        752,
+        715
+      ],
+      "half_gaps": [
+        0.6538347499999997,
+        0.660763750000001
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        47.0255855,
+        46.36828625
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          755.15625,
+          719.8125
+        ],
+        "history": [
+          755.6041666666666,
+          722.4739583333334
+        ],
+        "metadata": [
+          772.0,
+          741.15625
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "pydantic__pydantic-4884"
+    },
+    {
+      "aa_abs": 0.06994549999999933,
+      "active": [
+        1010,
+        1007
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1006,
+        1006
+      ],
+      "half_gaps": [
+        0.2977942500000008,
+        0.30112324999999807
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        56.468076249999996,
+        56.168617499999996
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1006.3020833333334,
+          1006.3020833333334
+        ],
+        "history": [
+          1006.0520833333334,
+          1005.2708333333334
+        ],
+        "metadata": [
+          1006.6979166666666,
+          1004.953125
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "tefra__xsdata-358"
+    },
+    {
+      "aa_abs": 0.02173000000000158,
+      "active": [
+        1024,
+        1024
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "half_gaps": [
+        0.06283649999999774,
+        0.02312125000000087
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        55.1445795,
+        55.101600624999996
+      ],
+      "oracle_ms": 0.042978874999999306,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1023.171875,
+          1023.171875
+        ],
+        "history": [
+          1022.609375,
+          1022.1041666666666
+        ],
+        "metadata": [
+          1020.2708333333334,
+          1016.4479166666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "iterative__dvc-7432"
+    },
+    {
+      "aa_abs": 0.01878900000000172,
+      "active": [
+        1017,
+        1017
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        1018,
+        1018
+      ],
+      "half_gaps": [
+        0.036548749999999686,
+        0.001740250000000998
+      ],
+      "job": "513433",
+      "max_error": 0.0,
+      "ms": [
+        56.261558,
+        56.2424135
+      ],
+      "oracle_ms": 0.019144500000000342,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1018.0364583333334,
+          1018.0364583333334
+        ],
+        "history": [
+          1017.4270833333334,
+          1017.4375
+        ],
+        "metadata": [
+          1016.71875,
+          1016.859375
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "sdispater__pendulum-726"
+    },
+    {
+      "aa_abs": 0.015994500000001466,
+      "active": [
+        1023,
+        1022
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        true
+      ],
+      "direct_rows": [
+        1023,
+        1022
+      ],
+      "half_gaps": [
+        -0.04668074999999838,
+        -0.027458000000001093
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        55.940003,
+        55.977072375
+      ],
+      "oracle_ms": 0.03706937499999974,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1022.7083333333334,
+          1021.84375
+        ],
+        "history": [
+          1021.8020833333334,
+          1020.9791666666666
+        ],
+        "metadata": [
+          1018.7864583333334,
+          1018.453125
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "asottile__add-trailing-comma-8"
+    },
+    {
+      "aa_abs": 0.031100500000000864,
+      "active": [
+        1016,
+        1010
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        false
+      ],
+      "direct_rows": [
+        1015,
+        1007
+      ],
+      "half_gaps": [
+        0.02190650000000005,
+        0.0012707500000015415
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        56.28791125,
+        56.276322625
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1014.8177083333334,
+          1007.2447916666666
+        ],
+        "history": [
+          1013.984375,
+          1006.7447916666666
+        ],
+        "metadata": [
+          1007.921875,
+          1004.5625
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "tylerwince__pydbg-4"
+    },
+    {
+      "aa_abs": 0.018562500000005144,
+      "active": [
+        998,
+        966
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        999,
+        968
+      ],
+      "half_gaps": [
+        1.1749660000000013,
+        1.1281552500000025
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        55.801583,
+        54.650022375
+      ],
+      "oracle_ms": 1.151560625000002,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          999.4010416666666,
+          968.734375
+        ],
+        "history": [
+          997.7916666666666,
+          972.1145833333334
+        ],
+        "metadata": [
+          986.5,
+          986.5
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "pre-commit__pre-commit-1364"
+    },
+    {
+      "aa_abs": 0.03398300000000276,
+      "active": [
+        1023,
+        1022
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        true
+      ],
+      "direct_rows": [
+        1020,
+        1017
+      ],
+      "half_gaps": [
+        -0.015250249999999355,
+        -0.040186499999999015
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        55.986307499999995,
+        56.014025874999994
+      ],
+      "oracle_ms": 0.027718374999999185,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1019.75,
+          1016.9739583333334
+        ],
+        "history": [
+          1018.7135416666666,
+          1016.328125
+        ],
+        "metadata": [
+          1014.3333333333334,
+          1014.0625
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "shaarli__python-shaarli-client-54"
+    },
+    {
+      "aa_abs": 0.02956700000000012,
+      "active": [
+        1022,
+        998
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        1022,
+        1001
+      ],
+      "half_gaps": [
+        0.2504749999999998,
+        0.2083557499999973
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        55.99863275,
+        55.769217375
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1020.7135416666666,
+          1001.375
+        ],
+        "history": [
+          1018.9427083333334,
+          1000.5416666666666
+        ],
+        "metadata": [
+          1009.0572916666666,
+          997.8177083333334
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "hylang__hy-2522"
+    },
+    {
+      "aa_abs": 0.04216100000000367,
+      "active": [
+        852,
+        790
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": false,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        851,
+        777
+      ],
+      "half_gaps": [
+        2.1291045000000004,
+        2.0876205
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        50.537404124999995,
+        48.429041624999996
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          853.7864583333334,
+          780.078125
+        ],
+        "history": [
+          835.1458333333334,
+          761.1770833333334
+        ],
+        "metadata": [
+          708.1822916666666,
+          663.2760416666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "iterative__dvc-4125"
+    },
+    {
+      "aa_abs": 0.021813500000003927,
+      "active": [
+        970,
+        966
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        908,
+        966
+      ],
+      "half_gaps": [
+        0.06367499999999993,
+        0.05677024999999958
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        54.73179225,
+        54.671569625
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          909.3020833333334,
+          967.0416666666666
+        ],
+        "history": [
+          915.71875,
+          962.265625
+        ],
+        "metadata": [
+          944.90625,
+          945.875
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "TheFriendlyCoder__friendlypins-77"
+    },
+    {
+      "aa_abs": 0.040242000000002776,
+      "active": [
+        1023,
+        1023
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1023,
+        1023
+      ],
+      "half_gaps": [
+        0.025029749999996298,
+        -0.004091249999998325
+      ],
+      "job": "513435",
+      "max_error": 0.0,
+      "ms": [
+        55.99560099999999,
+        55.985131749999994
+      ],
+      "oracle_ms": -0.0020456249999991627,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1022.5364583333334,
+          1022.5364583333334
+        ],
+        "history": [
+          1022.6145833333334,
+          1022.2135416666666
+        ],
+        "metadata": [
+          1021.1979166666666,
+          1019.9322916666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": false,
+      "task": "iterative__dvc-9138"
+    },
+    {
+      "aa_abs": 0.04203250000000125,
+      "active": [
+        1002,
+        912
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1003,
+        908
+      ],
+      "half_gaps": [
+        2.6634320000000002,
+        2.630279749999998
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        56.07029325,
+        53.423437375
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1002.78125,
+          909.3333333333334
+        ],
+        "history": [
+          997.1197916666666,
+          914.609375
+        ],
+        "metadata": [
+          965.6666666666666,
+          941.4010416666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "SirAnthony__slpp-32"
+    },
+    {
+      "aa_abs": 0.0258269999999996,
+      "active": [
+        990,
+        985
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        990,
+        987
+      ],
+      "half_gaps": [
+        0.048951249999998225,
+        0.10941700000000054
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        55.384237,
+        55.305052874999994
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          990.4791666666666,
+          987.4947916666666
+        ],
+        "history": [
+          992.578125,
+          988.6666666666666
+        ],
+        "metadata": [
+          1007.40625,
+          999.9010416666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "warpnet__salt-lint-231"
+    },
+    {
+      "aa_abs": 0.013540999999996473,
+      "active": [
+        1008,
+        1001
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1006,
+        1001
+      ],
+      "half_gaps": [
+        0.6272225000000002,
+        0.5583774999999989
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        56.64515025,
+        56.052350249999996
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1006.3333333333334,
+          1001.4375
+        ],
+        "history": [
+          1005.7291666666666,
+          1000.71875
+        ],
+        "metadata": [
+          1003.7916666666666,
+          1000.3177083333334
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "qiboteam__qibolab-549"
+    },
+    {
+      "aa_abs": 0.05161499999999819,
+      "active": [
+        1024,
+        1021
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "half_gaps": [
+        -0.9523720000000004,
+        -0.9554302500000009
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        55.319039499999995,
+        56.272940625
+      ],
+      "oracle_ms": 0.9539011250000007,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1023.3020833333334,
+          1023.3020833333334
+        ],
+        "history": [
+          1021.9010416666666,
+          1021.96875
+        ],
+        "metadata": [
+          1015.8229166666666,
+          1015.3697916666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "lifeomic__phc-sdk-py-69"
+    },
+    {
+      "aa_abs": 0.07119699999999796,
+      "active": [
+        938,
+        934
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        928,
+        931
+      ],
+      "half_gaps": [
+        0.09211049999999865,
+        0.06917400000000029
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        54.04164725,
+        53.961005
+      ],
+      "oracle_ms": 0.08064224999999947,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          929.0833333333334,
+          932.0625
+        ],
+        "history": [
+          936.2239583333334,
+          938.2708333333334
+        ],
+        "metadata": [
+          970.953125,
+          970.1458333333334
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "networkx__networkx-5894"
+    },
+    {
+      "aa_abs": 0.07120700000000113,
+      "active": [
+        773,
+        962
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        false
+      ],
+      "direct_rows": [
+        770,
+        965
+      ],
+      "half_gaps": [
+        -6.738983249999999,
+        -6.728674250000001
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        48.10208725,
+        54.835916
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          775.125,
+          965.9635416666666
+        ],
+        "history": [
+          782.4791666666666,
+          961.5625
+        ],
+        "metadata": [
+          819.3125,
+          935.25
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "TheFriendlyCoder__pyjen-136"
+    },
+    {
+      "aa_abs": 0.05399699999999896,
+      "active": [
+        1024,
+        1024
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1024
+      ],
+      "half_gaps": [
+        0.014053249999999906,
+        0.010011000000000436
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        55.298306249999996,
+        55.286274125
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1022.5625,
+          1022.5625
+        ],
+        "history": [
+          1019.4166666666666,
+          1018.921875
+        ],
+        "metadata": [
+          1003.8697916666666,
+          999.8802083333334
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "tobymao__sqlglot-3326"
+    },
+    {
+      "aa_abs": 0.039831500000001796,
+      "active": [
+        936,
+        809
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        false
+      ],
+      "direct_rows": [
+        936,
+        824
+      ],
+      "half_gaps": [
+        4.852020499999998,
+        4.8891832499999985
+      ],
+      "job": "513436",
+      "max_error": 0.0,
+      "ms": [
+        54.05598625,
+        49.185384375
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          937.3958333333334,
+          827.1510416666666
+        ],
+        "history": [
+          942.921875,
+          835.8229166666666
+        ],
+        "metadata": [
+          963.265625,
+          886.96875
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "zopefoundation__DateTime-42"
+    },
+    {
+      "aa_abs": 0.04570049999999881,
+      "active": [
+        1022,
+        1021
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1021,
+        1022
+      ],
+      "half_gaps": [
+        0.02251049999999921,
+        0.020702500000000512
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        55.749018375,
+        55.727411875
+      ],
+      "oracle_ms": 0.021606499999999862,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1021.0364583333334,
+          1021.9791666666666
+        ],
+        "history": [
+          1020.7604166666666,
+          1021.546875
+        ],
+        "metadata": [
+          1020.6927083333334,
+          1020.734375
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "marcosschroh__dataclasses-avroschema-236"
+    },
+    {
+      "aa_abs": 0.026326999999998435,
+      "active": [
+        677,
+        658
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        false
+      ],
+      "direct_rows": [
+        677,
+        657
+      ],
+      "half_gaps": [
+        0.6994152499999995,
+        0.6827179999999995
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        44.31586575,
+        43.624799124999996
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          681.4166666666666,
+          662.40625
+        ],
+        "history": [
+          676.3385416666666,
+          657.4166666666666
+        ],
+        "metadata": [
+          643.1822916666666,
+          631.9947916666666
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "Backblaze__B2_Command_Line_Tool-307"
+    },
+    {
+      "aa_abs": 0.029265000000002317,
+      "active": [
+        854,
+        852
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        870,
+        847
+      ],
+      "half_gaps": [
+        0.10051324999999878,
+        0.08159275000000044
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        50.431729624999996,
+        50.340676625
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          871.9895833333334,
+          849.109375
+        ],
+        "history": [
+          864.5625,
+          844.6614583333334
+        ],
+        "metadata": [
+          829.0520833333334,
+          824.828125
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "python-cmd2__cmd2-681"
+    },
+    {
+      "aa_abs": 0.05830150000000245,
+      "active": [
+        916,
+        882
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        919,
+        878
+      ],
+      "half_gaps": [
+        1.1935434999999988,
+        1.1294035000000004
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        52.4126075,
+        51.251134
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          920.7291666666666,
+          879.875
+        ],
+        "history": [
+          921.84375,
+          880.5052083333334
+        ],
+        "metadata": [
+          909.9635416666666,
+          891.6927083333334
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "scrapy__scrapy-5118"
+    },
+    {
+      "aa_abs": 0.026154500000000525,
+      "active": [
+        862,
+        867
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        867,
+        834
+      ],
+      "half_gaps": [
+        -0.4146777499999992,
+        -0.4224464999999995
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        50.579639875,
+        50.998202
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          868.765625,
+          836.328125
+        ],
+        "history": [
+          873.7916666666666,
+          849.84375
+        ],
+        "metadata": [
+          905.0729166666666,
+          912.28125
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "pydantic__pydantic-860"
+    },
+    {
+      "aa_abs": 0.06833699999999965,
+      "active": [
+        693,
+        664
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 0,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 1
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        false,
+        false
+      ],
+      "direct_rows": [
+        694,
+        864
+      ],
+      "half_gaps": [
+        0.9647292500000013,
+        0.9342837500000023
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        44.647908625,
+        43.698402124999994
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          699.1354166666666,
+          866.3229166666666
+        ],
+        "history": [
+          704.4479166666666,
+          845.3854166666666
+        ],
+        "metadata": [
+          741.3958333333334,
+          715.5208333333334
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "reframe-hpc__reframe-2999"
+    },
+    {
+      "aa_abs": 0.035084000000001225,
+      "active": [
+        950,
+        952
+      ],
+      "choices": {
+        "carry": 1,
+        "direct_carry": 1,
+        "history": 1,
+        "legacy_metadata": 0,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        945,
+        912
+      ],
+      "half_gaps": [
+        -0.038936000000001414,
+        -0.08115875000000017
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        53.891791125,
+        53.9518385
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          946.0,
+          913.2916666666666
+        ],
+        "history": [
+          949.7447916666666,
+          921.9322916666666
+        ],
+        "metadata": [
+          972.7447916666666,
+          972.515625
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "pydantic__pydantic-610"
+    },
+    {
+      "aa_abs": 0.024735999999997205,
+      "active": [
+        1024,
+        1017
+      ],
+      "choices": {
+        "carry": 0,
+        "direct_carry": 1,
+        "history": 0,
+        "legacy_metadata": 1,
+        "metadata": 0
+      },
+      "covered": true,
+      "dense_first": [
+        true,
+        true
+      ],
+      "dense_greedy": [
+        true,
+        true
+      ],
+      "direct_rows": [
+        1024,
+        1017
+      ],
+      "half_gaps": [
+        -1.028617999999998,
+        -1.0558704999999993
+      ],
+      "job": "513437",
+      "max_error": 0.0,
+      "ms": [
+        54.90219675,
+        55.944441
+      ],
+      "oracle_ms": 0.0,
+      "passed": true,
+      "predicted": {
+        "carry": [
+          1022.8229166666666,
+          1016.84375
+        ],
+        "history": [
+          1021.6510416666666,
+          1015.25
+        ],
+        "metadata": [
+          1015.296875,
+          1009.1875
+        ]
+      },
+      "ref_greedy": [
+        true,
+        true
+      ],
+      "stable_donor": true,
+      "task": "sciunto-org__python-bibtexparser-162"
+    }
+  ],
+  "timed": 32,
+  "unequal_count_tasks": 25
+}
