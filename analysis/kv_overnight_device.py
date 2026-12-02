@@ -33,8 +33,8 @@ def rosters():
     return records
 
 
-def ssh(cmd):
-    return subprocess.check_output(['ssh','-o','BatchMode=yes','-o','ProxyCommand=false','-o','ConnectTimeout=6','nano5',cmd],text=True,timeout=30).strip()
+def ssh(cmd,timeout=30):
+    return subprocess.check_output(['ssh','-o','BatchMode=yes','-o','ProxyCommand=false','-o','ConnectTimeout=6','nano5',cmd],text=True,timeout=timeout).strip()
 
 
 def scp(args):
