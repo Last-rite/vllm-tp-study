@@ -2,6 +2,7 @@ import unittest
 import numpy as np
 
 from analysis.kv_relative_history import row_transfer,rates
+from analysis.kv_paired_row_policy import design,probabilities
 from analysis.kv_byte_frontier import union_length
 from analysis.kv_history_volatility import similarities
 from analysis.kv_long_service import triplet_gaps
@@ -50,6 +51,13 @@ class RoutingTransferTest(unittest.TestCase):
         np.testing.assert_array_equal(a['row_metadata'],b['row_metadata'])
         np.testing.assert_array_equal(a['l1'],b['l1'])
         self.assertFalse(np.array_equal(a['mse'],b['mse']))
+
+    def test_paired_row_router_reverses_only_direction_when_workers_swap(self):
+        a=np.array([[4.,2.],[1.,5.]]); b=np.array([[3.,0.],[3.,1.]])
+        model=dict(disagreement=dict(coef=[.1,.2,.3,.4],intercept=-.7),direction=[.8,-.2])
+        p,q,g=probabilities(model,design(a,b));p2,q2,g2=probabilities(model,design(b,a))
+        np.testing.assert_allclose(p,p2);np.testing.assert_allclose(q,1-q2)
+        self.assertAlmostEqual(g,-g2);self.assertAlmostEqual(probabilities(model,design(a,a))[2],0.)
 
     def test_equal_family_weights_survive_row_duplication(self):
         x=np.array([[1.,2.],[-1.,3.],[.5,4.],[0.,1.]]);y=np.array([1.,0,1,0]);w=np.full(4,.5)
