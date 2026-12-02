@@ -1,13 +1,21 @@
-results/logs/NOTES.md <<'EOF'
-># Run notes
+# Run notes
 
 ## 2026-12-02 K0 stock LMCache smoke (executor, kv/executor)
 - K0 on hgpn01: slurmstepd could not chdir to the home directory; job.sh never ran. Later jobs use NODE_OPT=--exclude=hgpn01.
-- job 513053 (hgpn06): import failed (torchvision::nms); venv-lmc versions were then checked equal to the team venv.
+- jobs 513053 (hgpn06) and 513059 (hgpn18): import failed (torchvision::nms); venv-lmc versions were then checked equal to the team venv.
 - job 513071 (hgpn18): harness bug, LLM(**asdict(EngineArgs)) rejected by vLLM 0.32; fixed in kv_executor.py.
-- third K0 (hgpn06, 18:09): engine started; first save_kv_layer failed in LMCache torch fallback
+- job 513091 (hgpn06, 18:09): the vLLM patch worked (model registered, blender created, connector module
+  lmcache.inprocess.integration.vllm.lmcache_connector_v1, engine ready in 24 s); first save_kv_layer failed in LMCache torch fallback
   (mem_kernels.single_layer_kv_transfer expects a 5-D vLLM KV cache, vLLM 0.32 gives 4-D; IndexError size(4)).
   lmcache 0.5.9rc3 also lacks the compiled cuda_ops extension.
 - Decision (T7): stock LMCache blending is incompatible with the pinned vLLM 0.32 KV layout.
   Per plan, stop this route; deliver masks and QA with the full-shape reference (harness/kv_executor.py ref).
   K0 logs are kept for the report; no K0 result is used in analysis.
+- Budget: six K0/K1 submissions are in su_ledger.csv at the 6 GPU-minute cap each (36 GPU-min, ~30 SU worst case);
+  each job ended within about a minute. The plan's cap for stock compatibility was 10 SU.
+
+## 2026-12-02 K1 fixture forced masks (job 513075, hgpn18, git 7f972f4)
+- Full-shape reference, Qwen3-8B BF16 on one H100: dense repeats bit-identical (tolerance 0), all-fresh error 0.
+- A-03 fresh rows [2, 7], B-09 [1, 2, 5, 7] on blocks 5-35; visible keys match tests/fixtures/kv_expected/executor.json.
+- Logit gaps vs dense (10.0 and 8.0) and answers are meaningless: the fixture uses synthetic token IDs.
+- prefill_ms is not a timing result (eager full-shape path; first dense repeat includes warm-up).

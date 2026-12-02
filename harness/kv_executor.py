@@ -8,6 +8,8 @@ A row passes the gate when s <= tau (inclusive, as in the fixture).
 Sub-commands
   selftest  CPU, tiny random Qwen3: all-fresh == dense, identical-donor null, causal keys, fixture masks
   ref       HF transformers (team venv): dense repeats -> BF16 tolerance, all-fresh vs dense,
+            --sparse adds the packed executor (only active rows enter blocks >= first) with
+            CUDA-event times for probe / upper blocks / head and its gap to the full-shape logits,
             forced masks for both fixture donors (or --gate for measured layer-5 masks),
             fresh K/V rows per upper block and the keys each fresh query attends to -> runs CSV + JSON
   smoke     stock LMCache in-process blending in vLLM (needs VENV=$STORE/venv-lmc and the
@@ -334,6 +336,77 @@ class Reference:
         return s.cpu().tolist(), e.cpu().tolist(), mad.cpu().tolist()
 
 
+    def sparse(self, case, active, kv, timing=True):
+        """Packed executor: blocks < first compute every row; blocks >= first compute only the active
+        rows (QKV, MLP) and let them attend over all N keys, where reused rows hold donor K/V.
+        Returns first-token logits, rows that entered each block and CUDA-event component times."""
+        import torch
+        import torch.nn.functional as F
+        from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb
+        m, dev = self.m, self.m.device
+        N = len(case["tokens"])
+        active = sorted(set(active) | ({t for t in range(N) if t not in set(case["matched"])} if kv is not None else set(range(N))))
+        swap = [t for t in case["matched"] if t not in set(active)] if kv is not None else []
+        pos = {t: j for j, t in enumerate(case["matched"])}
+        cuda = dev.type == "cuda"
+        ev = [torch.cuda.Event(enable_timing=True) for _ in range(4)] if (cuda and timing) else None
+        rows_in = {}
+        with torch.inference_mode():
+            if ev:
+                ev[0].record()
+            ids = torch.tensor([case["tokens"]], device=dev)
+            x = m.model.embed_tokens(ids)                                        # [1, N, H]
+            position_ids = torch.arange(N, device=dev)[None]
+            cos, sin = m.model.rotary_emb(x, position_ids)
+            keys = torch.arange(N, device=dev)
+            all_rows = torch.arange(N, device=dev)
+            act = torch.tensor(active, device=dev)
+            if swap:
+                sw = torch.tensor(swap, device=dev)
+                j = torch.tensor([pos[t] for t in swap])
+            for l, layer in enumerate(m.model.layers):
+                if ev and l == self.first:
+                    ev[1].record()
+                rows = all_rows if (l < self.first or kv is None) else act
+                rows_in[l] = int(rows.numel())
+                at = layer.self_attn
+                hd = at.head_dim
+                h = x[:, rows]
+                hn = layer.input_layernorm(h)
+                q = at.q_norm(at.q_proj(hn).view(1, rows.numel(), -1, hd)).transpose(1, 2)
+                k = at.k_norm(at.k_proj(hn).view(1, rows.numel(), -1, hd)).transpose(1, 2)
+                v = at.v_proj(hn).view(1, rows.numel(), -1, hd).transpose(1, 2)
+                q, k = apply_rotary_pos_emb(q, k, cos[:, rows], sin[:, rows])
+                if l < self.first or kv is None or not swap:
+                    K, V = k, v
+                    if rows.numel() != N:                   # active-only rows with no donor rows cannot happen
+                        raise RuntimeError("missing keys")
+                else:
+                    Kd, Vd = kv[l]
+                    K = torch.empty((1, k.shape[1], N, hd), dtype=k.dtype, device=dev)
+                    V = torch.empty_like(K)
+                    K[0][:, sw, :] = Kd[:, j.to(Kd.device), :].to(k.dtype)
+                    V[0][:, sw, :] = Vd[:, j.to(Vd.device), :].to(v.dtype)
+                    K[:, :, rows] = k
+                    V[:, :, rows] = v
+                mask = keys[None, :] <= rows[:, None]                            # causal by target position
+                o = F.scaled_dot_product_attention(q, K, V, attn_mask=mask, scale=at.scaling,
+                                                   enable_gqa=True)
+                o = at.o_proj(o.transpose(1, 2).reshape(1, rows.numel(), -1))
+                h = h + o
+                h = h + layer.mlp(layer.post_attention_layernorm(h))
+                x[:, rows] = h
+            if ev:
+                ev[2].record()
+            logits = m.lm_head(m.model.norm(x[:, -1:]))[0, -1].float()
+            if ev:
+                ev[3].record()
+                ev[3].synchronize()
+        t = dict(probe_ms=ev[0].elapsed_time(ev[1]), upper_ms=ev[1].elapsed_time(ev[2]),
+                 head_ms=ev[2].elapsed_time(ev[3]), sparse_ms=ev[0].elapsed_time(ev[3])) if ev else {}
+        return dict(logits=logits, active=active, swapped=swap, rows_in=rows_in, **t)
+
+
 def load_hf(path, device, dtype):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -420,24 +493,43 @@ def cmd_ref(a):
                     status = "CAUSAL_FAIL"
                 elif mode == "forced" and res["fresh"] != act:
                     status = "MASK_MISMATCH"
+                sp = {}
+                if a.sparse:
+                    ref.sparse(case, act, kv)                       # warm the packed shapes once
+                    spr = ref.sparse(case, act, kv)
+                    sp_err = float((spr["logits"] - res["logits"]).abs().max())
+                    upper_rows = sorted({n for l, n in spr["rows_in"].items() if l >= ref.first})
+                    sp = dict(sparse_ms=round(spr.get("sparse_ms", float("nan")), 3),
+                              probe_ms=round(spr.get("probe_ms", float("nan")), 3),
+                              upper_ms=round(spr.get("upper_ms", float("nan")), 3),
+                              head_ms=round(spr.get("head_ms", float("nan")), 3),
+                              sparse_rows_per_upper_block=json.dumps(upper_rows),
+                              sparse_first_token=int(spr["logits"].argmax()),
+                              sparse_vs_full_max_abs_logit_err=sp_err)
+                    if status == "ok" and (sp["sparse_first_token"] != ft or sp_err > a.sparse_tol
+                                           or upper_rows != [len(res["fresh"])]):
+                        status = "SPARSE_MISMATCH"
                 rows.append(dict(base, mode=mode, worker=w, generation=gen, logical_donor=gen, repeat=rep,
                                  order=o, mask_ref=json.dumps(act), fresh_rows=len(res["fresh"]),
                                  fresh_kv_rows_per_block=json.dumps(sorted(set(res["per_layer"].values()))),
                                  prefill_ms=round(res["ms"], 3), first_token=ft, answer=ans,
                                  max_abs_logit_err_vs_dense=err, bf16_tol=tol, causal_ok=res["causal_ok"],
-                                 status=status))
+                                 **sp, status=status))
                 if rep == 0:
                     info = dict(generation=gen, fresh_positions=res["fresh"], swapped_rows=res["swapped"],
                                 fresh_kv_rows_per_block={str(k): v for k, v in res["per_layer"].items()},
                                 visible_keys_first_upper_block={str(k): v for k, v in res["keys_first_layer"].items()},
-                                causal_ok=res["causal_ok"], logit_err_vs_dense=err, answer=ans, **extra)
+                                causal_ok=res["causal_ok"], logit_err_vs_dense=err, answer=ans, **sp, **extra)
                     if case["expected"] and mode == "forced":
                         info["matches_fixture"] = res["fresh"] == sorted(case["expected"][w])
                     report["workers"].setdefault(w, {})[mode] = info
                     shown = res["fresh"] if len(res["fresh"]) <= 16 else f"{len(res['fresh'])} rows"
                     fx = f" fixture match {info['matches_fixture']}" if "matches_fixture" in info else ""
+                    spx = (f"; sparse rows/upper block {sp['sparse_rows_per_upper_block']}, "
+                           f"sparse-vs-full {sp['sparse_vs_full_max_abs_logit_err']:.3g}, "
+                           f"{sp['sparse_ms']} ms (probe {sp['probe_ms']}, upper {sp['upper_ms']})") if sp else ""
                     log(f"{w} {gen} {mode}: fresh {shown}{fx}; causal {res['causal_ok']}; "
-                        f"err {err:.3g}; answer {ans!r}")
+                        f"err {err:.3g}{spx}; answer {ans!r}")
     if dev.type == "cuda":
         report["peak_mem_mb"] = torch.cuda.max_memory_allocated(dev) / 2**20
     write_outputs(f"ref-{case['request']}", rows, report, meta)
@@ -493,6 +585,16 @@ def cmd_selftest(a):
     check("gate: one score per matched row", len(s) == len(case["matched"]) == len(e) == len(mad))
     s0, _, _ = ref.gate(same, ref.donor_kv(same, "S")[1])
     check("gate: identical donor scores zero", max(abs(x) for x in s0) < 1e-5)
+    # packed sparse executor == full-shape reference under the same mask
+    spd = ref.sparse(case, range(8), None, timing=False)
+    check("sparse all-fresh equals dense", float((spd["logits"] - dense).abs().max()) < 1e-4)
+    for w in ("A", "B"):
+        kv, _ = ref.donor_kv(case, w)
+        full = ref.run(case, case["expected"][w], kv)
+        spr = ref.sparse(case, case["expected"][w], kv, timing=False)
+        upper = {n for l, n in spr["rows_in"].items() if l >= 5}
+        check(f"{w}: sparse rows entering blocks 5-7", upper == {len(case["expected"][w])}, sorted(upper))
+        check(f"{w}: sparse equals full-shape", float((spr["logits"] - full["logits"]).abs().max()) < 1e-4)
     print("selftest", ("FAILED: " + ", ".join(fails)) if fails else "OK")
     return 1 if fails else 0
 
@@ -642,6 +744,8 @@ def main():
     r.add_argument("--new-tokens", type=int, default=16)
     r.add_argument("--dtype", default="bfloat16")
     r.add_argument("--device", default=None)
+    r.add_argument("--sparse", action="store_true", help="also run the packed sparse executor and compare")
+    r.add_argument("--sparse-tol", type=float, default=0.5, help="max |logit| gap sparse vs full-shape (BF16)")
     s = sub.add_parser("smoke")
     s.add_argument("--model", required=True)
     s.add_argument("--sep", default=" # # ")
