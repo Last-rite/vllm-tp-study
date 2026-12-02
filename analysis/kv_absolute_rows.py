@@ -12,44 +12,35 @@ from analysis.kv_nano5_history_gate import context_features, ridge, digest
 from analysis.kv_service_calibration import OUT, GAPS
 
 
-def freeze():
-    roster=WORK/"roster.json.gz"
-    previous=json.loads((CAUSAL/"input-manifest.json").read_text())
-    assert digest(roster)==json.loads((CAUSAL/"cohort.json").read_text())["roster_sha"]
-    assert digest(CAUSAL/"scores.npz")==previous["scores"]
-    labels=np.load(CAUSAL/"scores.npz")
-    tau=previous["fit"]["tau"]
-    entries={}
-    for split, tasks in read_gzip(roster).items():
-        rows=[]
-        for e in tasks:
-            t=e["task"]
-            z=e["views"]["Z"]
-            n=len(z["tokens"])
-            eligible=e["length"]-32
-            for w in "AB":
-                latest=float(np.mean(labels[t+"/prior"+w]>tau))
-                feats=[]
-                for role in (w,w+"2"):
-                    feats.extend(context_features(z,e["views"][role]))
-                feats.extend([eligible/n,latest])
-                row=dict(task=t,w=w,n=n,eligible=eligible,feats=feats)
-                if split=="train":
-                    row["y"]=float(np.mean(labels[t+"/target"+w]>tau))
-                else:
-                    assert t+"/target"+w not in labels
-                rows.append(row)
-        entries[split]=rows
-    labels.close()
-    train=entries["train"]
-    test=entries["test"]
+def make_entries(tasks, split, labels, tau):
+    rows=[]
+    for e in tasks:
+        t=e["task"]
+        z=e["views"]["Z"]
+        n=len(z["tokens"])
+        eligible=e["length"]-32
+        for w in "AB":
+            latest=float(np.mean(labels[t+"/prior"+w]>tau))
+            feats=[]
+            for role in (w,w+"2"):
+                feats.extend(context_features(z,e["views"][role]))
+            feats.extend([eligible/n,latest])
+            row=dict(task=t,w=w,n=n,eligible=eligible,feats=feats)
+            if split=="train":
+                row["y"]=float(np.mean(labels[t+"/target"+w]>tau))
+            else:
+                assert t+"/target"+w not in labels
+            rows.append(row)
+    return rows
+
+
+def forecasts(train,test):
     seen=sorted({r["task"] for r in train},key=lambda t:hashlib.sha256(t.encode()).digest())
     assert not set(seen) & {r["task"] for r in test}
     groups={t:i%5 for i,t in enumerate(seen)}
     folds=np.array([groups[r["task"]] for r in train])
     x=np.array([r["feats"] for r in train]); y=np.array([r["y"] for r in train])
     xt=np.array([r["feats"] for r in test])
-    predictions=[{k:r[k] for k in ("task","w","n","eligible")} for r in test]
     for arm in ("metadata","history","carry"):
         def predict(tr, dest):
             if arm=="carry":
@@ -66,16 +57,36 @@ def freeze():
             oof[valid]=predict(~valid,x[valid])
         offsets=y-oof
         centers=predict(np.ones(len(x),dtype=bool),xt)
+        yield arm, centers, offsets
+
+
+def active_counts(e,center,offsets):
+    fractions=np.clip(center+offsets,0,1)
+    return e["n"]-e["eligible"]+np.rint(e["eligible"]*fractions).astype(int)
+
+
+def freeze():
+    roster=WORK/"roster.json.gz"
+    previous=json.loads((CAUSAL/"input-manifest.json").read_text())
+    assert digest(roster)==json.loads((CAUSAL/"cohort.json").read_text())["roster_sha"]
+    assert digest(CAUSAL/"scores.npz")==previous["scores"]
+    labels=np.load(CAUSAL/"scores.npz")
+    tau=previous["fit"]["tau"]
+    entries={s:make_entries(tasks,s,labels,tau) for s,tasks in read_gzip(roster).items()}
+    labels.close()
+    train=entries["train"]
+    test=entries["test"]
+    predictions=[{k:r[k] for k in ("task","w","n","eligible")} for r in test]
+    for arm,centers,offsets in forecasts(train,test):
         for e,c in zip(predictions,centers,strict=True):
-            frac=np.clip(c+offsets,0,1)
-            counts=e["n"]-e["eligible"]+np.rint(e["eligible"]*frac).astype(int)
+            counts=active_counts(e,c,offsets)
             grid={e["n"]-gap+d for gap in GAPS for d in range(-2,3)}
             assert e["n"]==1024
             lo,hi=np.quantile(counts,[.1,.9],method="inverted_cdf")
             e[arm]=dict(mean=float(counts.mean()),low=int(lo),high=int(hi),
                         grid_probability=float(np.mean(np.isin(counts,sorted(grid)))),
                         direct_count=int(e["n"]-e["eligible"]+np.rint(e["eligible"]*np.clip(c,0,1))))
-    return dict(protocol=digest(OUT/"count-protocol.md"),source=previous["scores"],train_tasks=len(seen),predictions=predictions)
+    return dict(protocol=digest(OUT/"count-protocol.md"),source=previous["scores"],train_tasks=len({r["task"] for r in train}),predictions=predictions)
 
 
 def evaluate():
