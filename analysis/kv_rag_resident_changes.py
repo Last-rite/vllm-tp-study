@@ -54,6 +54,7 @@ class State:
         self.local=[PrefixCache(budget//2) for _ in range(2)]
         self.origins=[OrderedDict(),OrderedDict()];self.used=[0,0]
         self.count=Counter();self.lengths=[];self.positions=[];self.sessions=set();self.chunks=set()
+        self.reported_lengths=[];self.length_errors=[]
 
     def dispatch(self,r,turn):
         e=r.full
@@ -65,6 +66,7 @@ class State:
         sizes=[sum(r.passages[k][1] for k in m) for m in matches]
         worker=tie if self.place=='round_robin' else preferred(list(zip(local,sizes)),tie)
         covered=max(max(dense),max(local))*BLOCK
+        self.length_errors.append(e.length-r.stated)
         full_hit=local[worker]>0 and local[worker]==e.usable
         threshold=None;qualify=[];same=False
         both_any=False;distinct_any=False;outside_any=False;observed_any=False;exact_any=False
@@ -90,7 +92,7 @@ class State:
                 visible_input_tokens=e.length,dense_prefix_tokens=max(dense)*BLOCK,hybrid_prefix_tokens=max(local)*BLOCK,
                 length_discrepancy=e.length!=r.stated))
         if qualify:
-            self.lengths.append(e.length);self.positions.append(min(r.passages[k][0] for k in qualify))
+            self.lengths.append(e.length);self.reported_lengths.append(r.stated);self.positions.append(min(r.passages[k][0] for k in qualify))
             self.sessions.add(r.session);self.chunks.update(qualify)
         return dw,worker,full_hit,matches[worker]
 
@@ -116,7 +118,9 @@ class State:
 
     def result(self):
         return dict(budget=self.budget,placement=self.place,counts=self.count,qualifying_lengths=quantiles(self.lengths),
-                    qualifying_first_positions=quantiles(self.positions),qualified_sessions=len(self.sessions),qualified_passages=len(self.chunks))
+                    qualifying_first_positions=quantiles(self.positions),qualifying_reported_lengths=quantiles(self.reported_lengths),
+                    length_difference_component_minus_reported=quantiles(self.length_errors),
+                    qualifying_at_calibrated_length=self.lengths.count(1024),qualified_sessions=len(self.sessions),qualified_passages=len(self.chunks))
 
 
 def run():
