@@ -54,3 +54,19 @@ class QueueAndStorage(unittest.TestCase):
         self.assertEqual(d['peak_simultaneous_pair_mib'], 1.25)
         self.assertEqual(d['time_average_extra_rows_by_worker'], [5, 0])
         self.assertEqual(d['time_any_extra_fraction'], 0.5)
+
+
+class MultiSourceIdentity(unittest.TestCase):
+    def test_swap_must_be_consistent_across_both_spans(self):
+        from analysis.kv_multi_online import same_sources
+        s = {k:dict(A=f'{k}-a', A2=f'{k}-a2', B=f'{k}-b', B2=f'{k}-b2') for k in (1,2)}
+        physical = {k:tuple(row[r] for r in ('A','A2','B','B2')) for k,row in s.items()}
+        flipped = {k:tuple(row[r] for r in ('B','B2','A','A2')) for k,row in s.items()}
+        self.assertTrue(same_sources(physical,s))
+        self.assertTrue(same_sources(flipped,s))
+        self.assertFalse(same_sources({1:physical[1],2:flipped[2]},s))
+
+    def test_roster_rejects_repeated_session_or_either_passage(self):
+        from analysis.kv_multi_online import independent_roster
+        cases = [('a',0,'s',1,2),('b',1,'s',3,4),('c',2,'t',3,1),('d',3,'u',4,5)]
+        self.assertEqual([r['ordinal'] for r in independent_roster(cases)],[0,3])
