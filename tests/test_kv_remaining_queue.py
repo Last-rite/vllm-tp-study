@@ -22,6 +22,15 @@ class QueueInformationTests(unittest.TestCase):
         self.assertEqual(r['mean_wait_ms'],98.)
         self.assertEqual(r['tie_fraction'],0.)
 
+    def test_only_idle_replica_wins_when_peer_overruns_forecast(self):
+        service=np.full((1,2,2),20.)
+        args=([0.,3.],[0,0],[0],service,[2.],[0],'tokens')
+        unconstrained=replay(*args,warmup=1)
+        guarded=replay(*args,warmup=1,prefer_idle=True)
+        self.assertEqual(unconstrained['mean_wait_ms'],17.)
+        self.assertEqual(guarded['mean_wait_ms'],0.)
+        self.assertEqual(guarded['tie_fraction'],0.)
+
     def test_heldout_times_do_not_enter_calibration(self):
         dev=np.arange(12,dtype=float).reshape(3,2,2)+1
         lens=np.array([10,30,20]);mask=[0,1]

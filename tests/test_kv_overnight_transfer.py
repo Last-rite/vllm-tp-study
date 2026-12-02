@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 
+from analysis.kv_relative_history import row_transfer,rates
 from analysis.kv_byte_frontier import union_length
 from analysis.kv_history_volatility import similarities
 from analysis.kv_long_service import triplet_gaps
@@ -14,6 +15,17 @@ class RoutingTransferTest(unittest.TestCase):
         spans=[(12,14,0),(17,14,0),(40,20,0),(11,2,0)]
         self.assertEqual(union_length(spans,16,48),23)
         self.assertEqual(union_length(spans,48,25),0)
+
+    def test_absolute_prediction_can_be_perfect_without_a_worker_choice(self):
+        older=np.array([[True,False],[True,False]])
+        same=row_transfer(older,older)
+        self.assertEqual(rates(same)['absolute_selectivity'],1.)
+        self.assertIsNone(rates(same)['differential_selectivity'])
+        old=np.array([[True,True,False],[False,False,True]])
+        current=np.array([[True,False,False],[False,True,False]])
+        d=row_transfer(old,current)
+        self.assertEqual((d['same_direction'],d['reversed'],d['became_tied']),(1,1,1))
+        self.assertEqual(rates(d)['differential_selectivity'],0.)
 
     def test_balanced_triplet_cancels_linear_clock_drift(self):
         groups=[]
