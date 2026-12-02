@@ -33,3 +33,13 @@
   ("The Mekong River flows into the South China Sea."); sparse vs full-shape 0.625 under the 1.43 noise-based limit.
   The low pass rate reflects this short hand-written prompt, not the N42 workload (tau is near its 70% pass level there).
 
+## 2026-12-02 K4 E3 first pass (job 513187, hgpn04, git 96cd276, N42 test split, 240 episodes, 4 repeats)
+- Repeat 0 is cold: each new sequence length triggers kernel selection, so the first run of each variant took
+  about 70 ms instead of 30 ms (592 rows above 60 ms, all in repeat 0). Analyse repeats 1-3 only, or rerun.
+- Repeats 1-3: same-donor null median -0.016 ms (MAD 0.056 ms). Donor difference |A-B| median 0.39 ms for
+  non-identical donors vs 0.07 ms for identical donors; time difference tracks the active-row difference
+  (r = 0.61, about 18 us per row). Reuse removes 19% of upper-block rows (median).
+- The first packed sparse executor was slower than its own all-fresh baseline (median +0.9 ms; 29.97 vs 28.85 ms):
+  per-block K/V assembly and per-block gather/scatter of hidden states cost more than the rows saved.
+  Not used for latency claims; superseded by the hoisted-assembly executor (next K4 run).
+

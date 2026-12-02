@@ -261,6 +261,11 @@ def real_case(tok):
 # ------------------------------------------------------------------------------------------
 # the executor reference
 # ------------------------------------------------------------------------------------------
+class DonorKV(dict):
+    """{block: (K, V)} for the matched rows, plus .stack = (K, V) stacked over upper blocks."""
+    stack = None
+
+
 class Reference:
     def __init__(self, model, first_swap):
         cfg = model.config
@@ -286,6 +291,9 @@ class Reference:
             s = src.to(K.device)
             kv[l] = (rerotate(self.m, K[0][:, s, :], tgt - src), V[0][:, s, :])
         _, Vp = layer_kv(cache, self.probe)
+        kv = DonorKV(kv)
+        kv.stack = (torch.stack([kv[l][0] for l in range(self.first, self.L)]),
+                    torch.stack([kv[l][1] for l in range(self.first, self.L)]))     # [L_up, kv, n, d]
         return kv, Vp[0][:, src.to(Vp.device), :].float()
 
     def run(self, case, active, kv, record_keys=True):
@@ -339,73 +347,85 @@ class Reference:
 
 
     def sparse(self, case, active, kv, timing=True):
-        """Packed executor: blocks < first compute every row; blocks >= first compute only the active
-        rows (QKV, MLP) and let them attend over all N keys, where reused rows hold donor K/V.
-        Returns first-token logits, rows that entered each block and CUDA-event component times."""
+        """Packed executor. Blocks < first compute every row. Then the active rows are gathered once
+        (packed hidden states), the reused rows' donor K/V are placed into per-block K/V buffers once
+        (assembly), and blocks >= first compute only the active rows (QKV, MLP), write their fresh K/V
+        into the buffers and attend over all N keys. CUDA events time probe, assembly, upper and head."""
         import torch
         import torch.nn.functional as F
         from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb
         m, dev = self.m, self.m.device
         N = len(case["tokens"])
-        active = sorted(set(active) | ({t for t in range(N) if t not in set(case["matched"])} if kv is not None else set(range(N))))
+        matched = set(case["matched"])
+        active = sorted(set(active) | {t for t in range(N) if t not in matched}) if kv is not None else list(range(N))
         swap = [t for t in case["matched"] if t not in set(active)] if kv is not None else []
-        pos = {t: j for j, t in enumerate(case["matched"])}
-        cuda = dev.type == "cuda"
-        ev = [torch.cuda.Event(enable_timing=True) for _ in range(4)] if (cuda and timing) else None
+        if N - 1 not in active:
+            raise ValueError("the final prompt row must stay active")
+        ev = [torch.cuda.Event(enable_timing=True) for _ in range(5)] if (dev.type == "cuda" and timing) else None
         rows_in = {}
+
+        def qkv(layer, h, c, s_):
+            at = layer.self_attn
+            n, hd = h.shape[1], at.head_dim
+            hn = layer.input_layernorm(h)
+            q = at.q_norm(at.q_proj(hn).view(1, n, -1, hd)).transpose(1, 2)
+            k = at.k_norm(at.k_proj(hn).view(1, n, -1, hd)).transpose(1, 2)
+            v = at.v_proj(hn).view(1, n, -1, hd).transpose(1, 2)
+            q, k = apply_rotary_pos_emb(q, k, c, s_)
+            return at, q, k, v
+
+        def finish(layer, at, h, o):
+            h = h + at.o_proj(o.transpose(1, 2).reshape(1, h.shape[1], -1))
+            return h + layer.mlp(layer.post_attention_layernorm(h))
+
         with torch.inference_mode():
             if ev:
                 ev[0].record()
-            ids = torch.tensor([case["tokens"]], device=dev)
-            x = m.model.embed_tokens(ids)                                        # [1, N, H]
-            position_ids = torch.arange(N, device=dev)[None]
-            cos, sin = m.model.rotary_emb(x, position_ids)
-            keys = torch.arange(N, device=dev)
-            all_rows = torch.arange(N, device=dev)
-            act = torch.tensor(active, device=dev)
+            x = m.model.embed_tokens(torch.tensor([case["tokens"]], device=dev))
+            cos, sin = m.model.rotary_emb(x, torch.arange(N, device=dev)[None])
+            layers = m.model.layers
+            for l in range(self.first):                                          # probe blocks: every row
+                rows_in[l] = N
+                at, q, k, v = qkv(layers[l], x, cos, sin)
+                o = F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=at.scaling, enable_gqa=True)
+                x = finish(layers[l], at, x, o)
+            if ev:
+                ev[1].record()
+            act = torch.tensor(active, device=dev)                               # assembly
+            h = x[:, act]
+            ca, sa = cos[:, act], sin[:, act]
+            mask = torch.arange(N, device=dev)[None, :] <= act[:, None]
             if swap:
+                KS, VS = kv.stack
+                pos = {t: j for j, t in enumerate(case["matched"])}
                 sw = torch.tensor(swap, device=dev)
-                j = torch.tensor([pos[t] for t in swap])
-            for l, layer in enumerate(m.model.layers):
-                if ev and l == self.first:
-                    ev[1].record()
-                rows = all_rows if (l < self.first or kv is None) else act
-                rows_in[l] = int(rows.numel())
-                at = layer.self_attn
-                hd = at.head_dim
-                h = x[:, rows]
-                hn = layer.input_layernorm(h)
-                q = at.q_norm(at.q_proj(hn).view(1, rows.numel(), -1, hd)).transpose(1, 2)
-                k = at.k_norm(at.k_proj(hn).view(1, rows.numel(), -1, hd)).transpose(1, 2)
-                v = at.v_proj(hn).view(1, rows.numel(), -1, hd).transpose(1, 2)
-                q, k = apply_rotary_pos_emb(q, k, cos[:, rows], sin[:, rows])
-                if l < self.first or kv is None or not swap:
-                    K, V = k, v
-                    if rows.numel() != N:                   # active-only rows with no donor rows cannot happen
-                        raise RuntimeError("missing keys")
-                else:
-                    Kd, Vd = kv[l]
-                    K = torch.empty((1, k.shape[1], N, hd), dtype=k.dtype, device=dev)
-                    V = torch.empty_like(K)
-                    K[0][:, sw, :] = Kd[:, j.to(Kd.device), :].to(k.dtype)
-                    V[0][:, sw, :] = Vd[:, j.to(Vd.device), :].to(v.dtype)
-                    K[:, :, rows] = k
-                    V[:, :, rows] = v
-                mask = keys[None, :] <= rows[:, None]                            # causal by target position
-                o = F.scaled_dot_product_attention(q, K, V, attn_mask=mask, scale=at.scaling,
-                                                   enable_gqa=True)
-                o = at.o_proj(o.transpose(1, 2).reshape(1, rows.numel(), -1))
-                h = h + o
-                h = h + layer.mlp(layer.post_attention_layernorm(h))
-                x[:, rows] = h
+                jj = torch.tensor([pos[t] for t in swap], device=dev)
+                Kbuf = torch.empty((KS.shape[0], KS.shape[1], N, KS.shape[3]), dtype=x.dtype, device=dev)
+                Vbuf = torch.empty_like(Kbuf)
+                Kbuf[:, :, sw] = KS[:, :, jj].to(x.dtype)
+                Vbuf[:, :, sw] = VS[:, :, jj].to(x.dtype)
             if ev:
                 ev[2].record()
-            logits = m.lm_head(m.model.norm(x[:, -1:]))[0, -1].float()
+            for i, l in enumerate(range(self.first, self.L)):                    # upper blocks: active rows
+                rows_in[l] = len(active)
+                at, q, k, v = qkv(layers[l], h, ca, sa)
+                if swap:
+                    Kbuf[i][:, act] = k[0]
+                    Vbuf[i][:, act] = v[0]
+                    K, V = Kbuf[i][None], Vbuf[i][None]
+                else:
+                    K, V = k, v
+                o = F.scaled_dot_product_attention(q, K, V, attn_mask=mask, scale=at.scaling, enable_gqa=True)
+                h = finish(layers[l], at, h, o)
             if ev:
                 ev[3].record()
-                ev[3].synchronize()
-        t = dict(probe_ms=ev[0].elapsed_time(ev[1]), upper_ms=ev[1].elapsed_time(ev[2]),
-                 head_ms=ev[2].elapsed_time(ev[3]), sparse_ms=ev[0].elapsed_time(ev[3])) if ev else {}
+            logits = m.lm_head(m.model.norm(h[:, -1:]))[0, -1].float()
+            if ev:
+                ev[4].record()
+                ev[4].synchronize()
+        t = dict(probe_ms=ev[0].elapsed_time(ev[1]), assembly_ms=ev[1].elapsed_time(ev[2]),
+                 upper_ms=ev[2].elapsed_time(ev[3]), head_ms=ev[3].elapsed_time(ev[4]),
+                 sparse_ms=ev[0].elapsed_time(ev[4])) if ev else {}
         return dict(logits=logits, active=active, swapped=swap, rows_in=rows_in, **t)
 
 
@@ -522,6 +542,7 @@ def cmd_ref(a):
                     upper_rows = sorted({n for l, n in spr["rows_in"].items() if l >= ref.first})
                     sp = dict(sparse_ms=round(spr.get("sparse_ms", float("nan")), 3),
                               probe_ms=round(spr.get("probe_ms", float("nan")), 3),
+                              assembly_ms=round(spr.get("assembly_ms", float("nan")), 3),
                               upper_ms=round(spr.get("upper_ms", float("nan")), 3),
                               head_ms=round(spr.get("head_ms", float("nan")), 3),
                               sparse_rows_per_upper_block=json.dumps(upper_rows),
@@ -792,9 +813,8 @@ def cmd_e3(a):
 
     def timed(case, act, kv):
         r = ref.sparse(case, act, kv)
-        return r, {k: round(r[k], 4) for k in ("probe_ms", "upper_ms", "head_ms", "sparse_ms")}
+        return r, {k: round(r[k], 4) for k in ("probe_ms", "assembly_ms", "upper_ms", "head_ms", "sparse_ms")}
 
-    warm = True
     for e in eps:
         if time.perf_counter() - T0 > a.time_budget:
             log(f"time budget reached after {done} episodes")
@@ -814,17 +834,20 @@ def cmd_e3(a):
             fail = [t for t, si in zip(case["matched"], s_) if not si <= a.tau]
             masks[w] = (sorted(set(case["unmatched"]) | set(case["mandatory"]) | set(fail)), kv)
             info[w] = dict(passed=len(case["matched"]) - len(fail))
-        if warm:
-            for _ in range(2):
-                ref.sparse(case, range(N), None)
-                ref.sparse(case, *masks["A"])
-            warm = False
+        for _ in range(a.warmup):                     # untimed: new sequence lengths select new kernels
+            ref.sparse(case, range(N), None, timing=False)
+            ref.sparse(case, *masks["A"], timing=False)
+            ref.sparse(case, *masks["B"], timing=False)
         base = dict(run_id=run_id, request=case["request"], family=case["family"], split=case["split"],
                     episode=case["episode"], identical_donors=case["identical"], n_tokens=N,
                     matched=len(case["matched"]), physical_device=gpu, dense_first_token=dense_ft)
         for rep in range(a.repeats):
-            order = ("A", "B") if rep % 2 == 0 else ("B", "A")
-            seq = [("dense_packed", None)] + [(w, w) for w in order] + [(f"{order[0]}_null", order[0])]
+            # rotate [baseline, A, B, null] so every variant visits every position over 4 repeats;
+            # the null re-runs A on even repeats and B on odd ones
+            nd = "A" if rep % 2 == 0 else "B"
+            seq = [("dense_packed", None), ("A", "A"), ("B", "B"), (f"{nd}_null", nd)]
+            k = rep % len(seq)
+            seq = seq[k:] + seq[:k]
             for o, (label, w) in enumerate(seq):
                 if w is None:
                     r, t = timed(case, range(N), None)
@@ -894,7 +917,8 @@ def main():
     e.add_argument("--offset", type=int, default=0)
     e.add_argument("--n", type=int, default=0, help="episodes to run (0 = all from offset)")
     e.add_argument("--tau", type=float, required=True)
-    e.add_argument("--repeats", type=int, default=4, help="even number: groups 0/1 alternate the donor order")
+    e.add_argument("--repeats", type=int, default=4, help="multiple of 4: each variant visits each position")
+    e.add_argument("--warmup", type=int, default=1, help="untimed passes of each variant per episode")
     e.add_argument("--time-budget", type=float, default=270.0, help="seconds since start; stop and write before")
     e.add_argument("--first-swap-layer", type=int, default=5)
     e.add_argument("--dtype", default="bfloat16")
