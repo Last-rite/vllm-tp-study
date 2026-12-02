@@ -50,6 +50,8 @@ case "${1:-list}" in
   K3)  $S 1 6 kv ref --case fixture --sparse --dtype float32 --repeats 3 --pairs 2 ;;      # correctness: sparse == full-shape in fp32 ~6
   # E3 paired timing on frozen N42 episodes (test split first); tau frozen by the routing owner
   K4)  $S 1 6 kv e3 --splits test --offset "${KV_OFFSET:-0}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 ;;  # ~6
+  # T13 physical donor swap on a matched H100 pair: A/B swap GPUs between repeat pairs (time budget -> shard with KV_OFFSET)
+  K5)  $S 2 6 kv e3 --devices cuda:0,cuda:1 --splits test --offset "${KV_OFFSET:-0}" --n "${KV_N:-120}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 ;;  # ~12
   list) grep -E '^\s+[NK][0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac

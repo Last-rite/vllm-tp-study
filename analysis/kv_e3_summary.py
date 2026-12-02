@@ -60,10 +60,15 @@ def main():
         by[r["worker"]].append(r)
     out["components_ms"] = {
         w: {c: med([float(r[c]) for r in rs if r.get(c) not in (None, "")])
-            for c in ("sparse_ms", "probe_ms", "assembly_ms", "upper_ms", "head_ms") if rs[0].get(c) not in (None, "")}
+            for c in ("sparse_ms", "probe_ms", "gate_ms", "feedback_ms", "assembly_ms", "upper_ms", "head_ms")
+            if rs[0].get(c) not in (None, "")}
         for w, rs in sorted(by.items())}
     out["first_token_agreement"] = {w: round(sum(r["first_token_matches_dense"] == "True" for r in rs) / len(rs), 4)
                                     for w, rs in sorted(by.items())}
+    diff = [int(r["mask_rows_differing_from_hf_gate"]) for r in rows if r.get("mask_rows_differing_from_hf_gate")]
+    if diff:
+        out["inpath_vs_hf_gate_mask"] = dict(runs=len(diff), identical=round(sum(d == 0 for d in diff) / len(diff), 4),
+                                             median_rows=st.median(diff), max_rows=max(diff))
     per_rep = collections.defaultdict(dict)
     for r in rows:
         per_rep[(r["request"], r["repeat"])][r["worker"]] = float(r["sparse_ms"])
@@ -105,6 +110,23 @@ def main():
     out["choose_then_evaluate_gain_vs_random_ms"] = dict(
         mean=round(st.mean(gains.values()), 4), median=med(list(gains.values())),
         family_bootstrap_95=[round(q(boot, .025), 4), round(q(boot, .975), 4)], families=len(fams))
+    if rows and rows[0].get("device_index") not in (None, "") and len({r["device_index"] for r in rows}) > 1:
+        cell = collections.defaultdict(list)          # (request, placement, worker) -> ms ; (request, device) -> baseline
+        for r in rows:
+            if r["worker"] in ("A", "B"):
+                cell[(r["request"], r["placement"], r["worker"])].append(float(r["sparse_ms"]))
+            elif r["worker"] == "dense_packed":
+                cell[(r["request"], "dev" + r["device_index"])].append(float(r["sparse_ms"]))
+        ks = sorted(ep)
+        g0 = [st.median(cell[(k, "0", "A")]) - st.median(cell[(k, "0", "B")]) for k in ks]
+        g1 = [st.median(cell[(k, "1", "A")]) - st.median(cell[(k, "1", "B")]) for k in ks]
+        dev = [st.median(cell[(k, "dev1")]) - st.median(cell[(k, "dev0")]) for k in ks]
+        f = fit(g0, g1)
+        out["device_swap"] = dict(
+            r_gap_placement0_vs_1=round(f["r"], 3),
+            sign_agreement=round(sum((x > 0) == (y > 0) for x, y in zip(g0, g1)) / len(ks), 4),
+            baseline_gpu1_minus_gpu0_ms=dict(median=med(dev), iqr=[round(q(dev, .25), 4), round(q(dev, .75), 4)]),
+            note="A-B with A on GPU 0 / B on GPU 1 vs swapped; a donor effect keeps its sign, a device effect flips it")
     if a.replicate:
         _, ep2, _ = load(a.replicate, skip0=True)
         ks = sorted(set(ep) & set(ep2))

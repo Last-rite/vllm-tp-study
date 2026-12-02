@@ -57,3 +57,12 @@
 - Scope: batch 1, about 630-token prompts, one H100, HF-module executor (not vLLM); the baseline is the same packed
   code with every row fresh. Router CPU overhead and answer quality (E2) are measured by the other owners.
 
+## 2026-12-03 Gap found in the plan audit: verifier and feedback were not inside the timed path
+- Jobs 513187 and 513554 timed donors with masks precomputed by a separate HF-eager gate pass, so probe_ms covered
+  blocks 0-4 only. The plan's paired timing asks for probe, assembly, sparse layers, feedback and total.
+- kv_executor.py now runs the verifier inside the timed path (anchor attention and V deviation at block 4, s <= tau on
+  the GPU, compact (s, e) copied to the host) and reports gate_ms and feedback_ms; runs also carry mask_sha1 and the
+  number of rows where the in-path mask differs from the HF-eager gate mask. Rerun K4 before the 2.05 ms saving is
+  quoted; 513554 remains the "verifier excluded" number.
+- T13: e3 --devices cuda:0,cuda:1 (steps.sh K5) swaps the A/B GPU placement between repeat pairs.
+
