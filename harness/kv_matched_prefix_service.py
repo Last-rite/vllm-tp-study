@@ -20,7 +20,7 @@ from kv_full_prefix_precision import (
 from kv_packed_prefill import packed_prefill
 
 
-def qualify(model, entry, worker):
+def qualify(model, entry, worker, decode=prediction_path):
     tokens = entry["tokens"]
     p = worker["prefix"]
     _, prefix = forward(model, tokens[:p])
@@ -32,8 +32,8 @@ def qualify(model, entry, worker):
         and prefix.get_seq_length() == p
     )
     cache_max = {k: max(v) for k, v in cache_comparison(oc, fc, p).items()}
-    base, teacher = prediction_path(model, ordinary, oc, None)
-    alt, _ = prediction_path(model, fresh, fc, teacher)
+    base, teacher = decode(model, ordinary, oc, None)
+    alt, _ = decode(model, fresh, fc, teacher)
     err = [float((a - b).abs().max()) for a, b in zip(base, alt, strict=True)]
     return (
         dict(
@@ -47,7 +47,9 @@ def qualify(model, entry, worker):
     )
 
 
-def measure(model, entry, w, worker, prefix, base, teacher, tau):
+def measure(
+    model, entry, w, worker, prefix, base, teacher, tau, decode=prediction_path
+):
     tokens = entry["tokens"]
     p = worker["prefix"]
     length = entry["length"]
@@ -77,7 +79,7 @@ def measure(model, entry, w, worker, prefix, base, teacher, tau):
     with packed_attention(model):
         logits, cache, scores = verified()
     n = int((scores <= tau).sum())
-    actual, _ = prediction_path(model, logits, cache, teacher)
+    actual, _ = decode(model, logits, cache, teacher)
     quality = [difference(a, b) for a, b in zip(base, actual, strict=True)]
     del cache, logits, scores
     rounds = []
@@ -107,12 +109,8 @@ def measure(model, entry, w, worker, prefix, base, teacher, tau):
 
 
 @torch.inference_mode()
-def main():
-    with gzip.open("probe.json.gz", "rt") as stream:
-        packet = json.load(stream)
+def run_panel(model, packet, decode=prediction_path, diagnostic=None):
     device = torch.cuda.get_device_name()
-    assert "H100" in device
-    model, _ = reference.load_hf("model", "cuda", "bfloat16")
     rows = [
         dict(id=c["id"], phase=c["phase"], workers=[], status="unvisited")
         for c in packet["cases"]
@@ -129,9 +127,14 @@ def main():
         tmp.write_text(json.dumps(observed, allow_nan=False))
         tmp.replace("service.json")
 
+    if diagnostic is not None:
+        observed["decode_diagnostic"] = diagnostic
+        if not diagnostic["passed"]:
+            checkpoint()
+            return
     for row, entry in zip(rows, packet["cases"], strict=True):
         for w, worker in enumerate(entry["workers"]):
-            chk, prefix, base, teacher = qualify(model, entry, worker)
+            chk, prefix, base, teacher = qualify(model, entry, worker, decode)
             x = dict(worker=w, prefix=worker["prefix"], control=chk)
             row["workers"].append(x)
             if not chk["passed"]:
@@ -141,12 +144,30 @@ def main():
                 return
             if entry["phase"] == "holdout":
                 x["measurement"] = measure(
-                    model, entry, w, worker, prefix, base, teacher, packet["tau"]
+                    model,
+                    entry,
+                    w,
+                    worker,
+                    prefix,
+                    base,
+                    teacher,
+                    packet["tau"],
+                    decode,
                 )
             del prefix, base
         row["status"] = "complete"
         checkpoint()
         print(entry["phase"], entry["id"][:12], row["status"], flush=True)
+
+
+@torch.inference_mode()
+def main():
+    with gzip.open("probe.json.gz", "rt") as stream:
+        packet = json.load(stream)
+    device = torch.cuda.get_device_name()
+    assert "H100" in device
+    model, _ = reference.load_hf("model", "cuda", "bfloat16")
+    run_panel(model, packet)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 import argparse
 import math
-from pathlib import Path
+import subprocess
 from shutil import copyfile
 from statistics import mean, median
 
@@ -126,7 +126,9 @@ def prepare():
     for n in names[2:-1]:
         assert digest(PRIOR / n) == manifest[n]
         copyfile(PRIOR / n, ROOT / n)
-    copyfile(Path("harness") / names[-1], ROOT / names[-1])
+    (ROOT / names[-1]).write_bytes(
+        subprocess.check_output(["git", "show", "051f6d5:harness/" + names[-1]])
+    )
     template = (PRIOR / "submit.sbatch").read_text()
     assert template.count("-u kv_full_prefix_precision.py") == 1
     (ROOT / "submit.sbatch").write_text(
@@ -141,12 +143,12 @@ def prepare():
     copyfile(ROOT / "checksums", MANIFEST)
 
 
-def report():
-    path = OUT / (STAGE + "-raw.json")
+def report(stage=STAGE, seal_path=SEAL, manifest=MANIFEST, protocol=PROTOCOL):
+    path = OUT / (stage + "-raw.json")
     raw = read(path)
-    seal = read(SEAL)
-    receipt = read(OUT / (STAGE + "-accounting.json"))
-    sub = read(OUT / (STAGE + "-submission.json"))
+    seal = read(seal_path)
+    receipt = read(OUT / (stage + "-accounting.json"))
+    sub = read(OUT / (stage + "-submission.json"))
     assert (
         raw["job"] == receipt["job"] == sub["job"]
         and "gres/gpu=1" in receipt["tres"].split(",")
@@ -155,8 +157,8 @@ def report():
     assert receipt["state"] == "COMPLETED" and receipt["exit"] == "0:0"
     assert receipt["files"]["raw.json"] == digest(path) and receipt["files"][
         "inputs.sha256"
-    ] == sub["checksums"] == digest(MANIFEST)
-    assert raw["design"] == digest(SEAL) and seal["protocol"] == digest(PROTOCOL)
+    ] == sub["checksums"] == digest(manifest)
+    assert raw["design"] == digest(seal_path) and seal["protocol"] == digest(protocol)
     timed, controls, stopped = [], [], False
     for row, design in zip(raw["rows"], seal["rows"], strict=True):
         assert (row["id"], row["phase"]) == (design["id"], design["phase"])
@@ -246,9 +248,9 @@ def report():
         else {}
     )
     keep(
-        OUT / (STAGE + "-results.json"),
+        OUT / (stage + "-results.json"),
         dict(
-            design=digest(SEAL),
+            design=digest(seal_path),
             raw=digest(path),
             job=raw["job"],
             gpu_seconds=receipt["gpu_seconds"],
