@@ -52,6 +52,9 @@ case "${1:-list}" in
   N44) $S 1 5 probe kvroute_episodes.py probe --model "$HOME/vtp-store/hf/models/Qwen3-8B" --episodes "$HOME/vtp-store/data/swe_episodes_probe.json" --out results/raw/kvroute_swe_h100_qwen3-8b ;;  # ~5
   # selective-reuse break-even vs reusable passage length (256-4096 tokens), Last-rite's packed executor (12/02)
   N45) $S 1 6 probe kv_breakeven.py time --model "$HOME/vtp-store/hf/models/Qwen3-8B" --episodes "$HOME/vtp-store/data/breakeven_episodes.jsonl" --out results/raw/kvbreakeven_h100_qwen3-8b ;;  # ~6
+  N46) $S 1 6 probe kv_breakeven.py time --model "$HOME/vtp-store/hf/models/Qwen3-8B" --episodes "$HOME/vtp-store/data/breakeven_episodes.jsonl" --out results/raw/kvbreakeven2_h100_qwen3-8b --inpath-gate --time-budget 230 --sweep 1024:790-905,512:370-450 ;;  # ~5; N45 rerun on executor b520286 + in-path gate + row-count sweeps
+  N47) $S 1 6 probe kv_quality_len.py run --model "$HOME/vtp-store/hf/models/Qwen3-8B" --episodes "$HOME/vtp-store/data/quality_len_episodes.jsonl" --out results/raw/kvqualitylen_h100_qwen3-8b --time-budget 270 --max-new 16 ;;  # ~6; long-passage answer quality per reuse rule + GEMM row-count table + padding on real prompts
+  N48) $S 1 6 probe kv_quality_len.py run --model "$HOME/vtp-store/hf/models/Qwen3-8B" --episodes "$HOME/vtp-store/data/quality_len_episodes.jsonl" --out results/raw/kvqualitylen_timing_h100_qwen3-8b --skip-quality --time-budget 270 ;;  # ~3; N47's timing + padding part (N47 lost it to a CSV-writer bug)
   # original topic, model-size axis (same sweep as N4/N5): where does TP stop beating two copies?
   N30) MODEL="$HOME/vtp-store/hf/models/Qwen3-1.7B" $S 1 6 bench 1 main ;;      # ~6
   N31) MODEL="$HOME/vtp-store/hf/models/Qwen3-1.7B" $S 2 6 bench 2 main ;;      # ~12

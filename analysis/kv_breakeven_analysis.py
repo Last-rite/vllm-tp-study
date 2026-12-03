@@ -22,7 +22,8 @@ def main():
     ap.add_argument("--fig", default="figures/kv_breakeven.pdf")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    d = pd.read_csv(a.csv)
+    d_all = pd.read_csv(a.csv)
+    d = d_all[(d_all.config == "dense") | d_all.config.str.startswith("reuse")]
     med = d.groupby(["request", "passage_len", "n_tokens", "config", "reuse_frac", "active_rows"],
                     as_index=False)["sparse_ms"].median()
     out, per_ep = [], []
@@ -53,8 +54,44 @@ def main():
         per_frac = med[(med.passage_len == L)].groupby("config")["sparse_ms"].median()
         res["median_ms_by_config"] = {k: float(v) for k, v in per_frac.items()}
         out.append(res)
-    first = d.groupby(["passage_len", "config"])["first_token_matches_dense"].mean().unstack()
-    summary = dict(by_length=out, first_token_match=first.round(3).to_dict(orient="index"))
+    first = d_all[~d_all.config.str.startswith("sweep")].groupby(["passage_len", "config"])["first_token_matches_dense"].mean().unstack()
+    summary = dict(source=a.csv, by_length=out, first_token_match=first.round(3).to_dict(orient="index"))
+    g = d_all[d_all.config == "gate_inpath_n42"]
+    if len(g):                                     # verifier inside the clock (executor b520286)
+        gate = []
+        for L, gl in g.groupby("passage_len"):
+            ge = gl.groupby("request")[["sparse_ms", "gate_ms", "feedback_ms", "assembly_ms", "active_rows"]].median()
+            rq = d_all[(d_all.passage_len == L) & d_all.config.str.startswith("reuse")].groupby("request")["assembly_ms"].median()
+            de = d_all[(d_all.passage_len == L) & (d_all.config == "dense")].groupby("request")["sparse_ms"].median()
+            ge = ge.join(rq.rename("asm_mask_given")).join(de.rename("dense_ms"))
+            ge["proj_ms"] = ge.sparse_ms - (ge.assembly_ms - ge.asm_mask_given)
+            gate.append(dict(passage_len=int(L), dense_ms=float(ge.dense_ms.median()), gate_inpath_ms=float(ge.sparse_ms.median()),
+                             gate_ms=float(ge.gate_ms.median()), assembly_ms=float(ge.assembly_ms.median()),
+                             assembly_mask_given_ms=float(ge.asm_mask_given.median()),
+                             saving_pct=float(((ge.dense_ms - ge.sparse_ms) / ge.dense_ms).median() * 100),
+                             projected_saving_pct_without_row_sync=float(((ge.dense_ms - ge.proj_ms) / ge.dense_ms).median() * 100),
+                             active_share=float((ge.active_rows / gl.n_tokens.iloc[0]).median())))
+        summary["gate_inpath"] = gate
+        for r in gate:
+            print(f"gate in path L={r['passage_len']:5d}: dense {r['dense_ms']:6.2f} gated {r['gate_inpath_ms']:6.2f} ms "
+                  f"({r['saving_pct']:+5.1f}%; gate {r['gate_ms']:.2f}, assembly {r['assembly_ms']:.2f} vs {r['assembly_mask_given_ms']:.2f} ms) "
+                  f"-> without per-row sync {r['projected_saving_pct_without_row_sync']:+5.1f}%")
+    sw = d_all[d_all.config.str.startswith("sweep")]
+    summary["sweeps"] = []
+    for (req, L), gs in sw.groupby(["request", "passage_len"]):
+        t = gs.groupby("active_rows")["sparse_ms"].median()
+        b, a0 = np.polyfit(t.index, t.values, 1)
+        res = t - (a0 + b * t.index)
+        env = pd.Series([t.loc[n:n + 8].min() for n in t.index], index=t.index)
+        rec = dict(request=req, passage_len=int(L), n_tokens=int(gs.n_tokens.iloc[0]), counts=[int(t.index.min()), int(t.index.max())],
+                   us_per_row=float(b * 1e3), residual_sd_ms=float(res.std()), max_adjacent_jump_ms=float(t.diff().abs().max()),
+                   largest_residuals_ms={int(k): round(float(v), 3) for k, v in res.sort_values(ascending=False).head(5).items()},
+                   mean_residual_mult64=float(res[t.index % 64 == 0].mean()) if (t.index % 64 == 0).any() else None,
+                   pad8_mean_gain_ms=float((t - env).mean()), pad8_max_gain_ms=float((t - env).max()),
+                   within_rep_sd_ms=float(gs.groupby("active_rows")["sparse_ms"].std().median()))
+        summary["sweeps"].append(rec)
+        print(f"sweep L={L} N={rec['n_tokens']} counts {rec['counts']}: {rec['us_per_row']:.1f} us/row, residual sd {rec['residual_sd_ms']:.3f} ms, "
+              f"max adjacent jump {rec['max_adjacent_jump_ms']:.3f} ms, top residuals {rec['largest_residuals_ms']}, pad<=8 gain mean {rec['pad8_mean_gain_ms']:.3f} max {rec['pad8_max_gain_ms']:.3f}")
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w"), indent=2)
     pd.DataFrame([{k: v for k, v in r.items() if k != "median_ms_by_config"} for r in out]).to_csv(
         os.path.join(a.out, "by_length.csv"), index=False)

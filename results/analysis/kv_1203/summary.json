@@ -1,0 +1,179 @@
+{
+  "inputs": {
+    "ian": "10ab237",
+    "executor": "b520286"
+  },
+  "fresh_swe": {
+    "policy_mean_ms": {
+      "carry": 53.2958,
+      "direct_carry": 53.3666,
+      "history": 53.2975,
+      "legacy_metadata": 53.3692,
+      "metadata": 53.2887
+    },
+    "metadata_minus_carry_ms": -0.0071,
+    "split_oracle_ms": 0.07325982421875005,
+    "tasks": 32
+  },
+  "paired_squad_ian": {
+    "requests": 24,
+    "tau": 0.0005352537555154413,
+    "history_saved_ms": 0.0594,
+    "changed": 2
+  },
+  "lastrite_e3": {
+    "513554_mask_precomputed": {
+      "median_ms": {
+        "dense_packed": {
+          "probe_ms": 4.01,
+          "assembly_ms": 0.11,
+          "upper_ms": 23.13,
+          "head_ms": 0.454,
+          "sparse_ms": 27.742
+        },
+        "A": {
+          "probe_ms": 4.04,
+          "assembly_ms": 0.293,
+          "upper_ms": 21.009,
+          "head_ms": 0.453,
+          "sparse_ms": 25.901
+        },
+        "B": {
+          "probe_ms": 4.039,
+          "assembly_ms": 0.293,
+          "upper_ms": 20.851,
+          "head_ms": 0.453,
+          "sparse_ms": 25.642
+        }
+      },
+      "median_saving_vs_dense_ms": 2.053,
+      "share_donor_runs_faster_than_dense": 0.956
+    },
+    "513672_inpath_gate": {
+      "median_ms": {
+        "dense_packed": {
+          "probe_ms": 3.984,
+          "gate_ms": 0.003,
+          "feedback_ms": 0.003,
+          "assembly_ms": 0.096,
+          "upper_ms": 23.247,
+          "head_ms": 0.477,
+          "sparse_ms": 27.845
+        },
+        "A": {
+          "probe_ms": 3.985,
+          "gate_ms": 0.655,
+          "feedback_ms": 0.054,
+          "assembly_ms": 1.997,
+          "upper_ms": 21.229,
+          "head_ms": 0.476,
+          "sparse_ms": 28.478
+        },
+        "B": {
+          "probe_ms": 4.0,
+          "gate_ms": 0.635,
+          "feedback_ms": 0.053,
+          "assembly_ms": 2.009,
+          "upper_ms": 21.002,
+          "head_ms": 0.476,
+          "sparse_ms": 28.385
+        }
+      },
+      "median_saving_vs_dense_ms": -0.483,
+      "share_donor_runs_faster_than_dense": 0.321
+    },
+    "inpath_assembly": {
+      "us_per_matched_row": 11.34,
+      "intercept_ms": 0.172,
+      "r": 0.9994,
+      "extra_vs_precomputed_mask_ms": 1.711,
+      "projected_inpath_sparse_ms_without_per_row_sync": 26.726,
+      "dense_ms": 27.845,
+      "cause": "swap = [t for t in matched if not bool(keep[t])]: one GPU->host sync per matched row"
+    }
+  },
+  "same_requests_two_executors": {
+    "requests": 24,
+    "ian_mean_ms": 35.73,
+    "lastrite_mean_ms_precomputed_mask": 25.65,
+    "lastrite_dense_ms": 27.48,
+    "corr_AminusB_ian_vs_lastrite": 0.623,
+    "same_faster_donor": 18,
+    "mean_abs_gap_ms": {
+      "ian": 1.092,
+      "lastrite": 0.534
+    },
+    "note": "Ian's run used tau 5.35e-4 and eager attention; Last-rite's used tau 1.09e-3 and SDPA",
+    "history_saving_ms_ian": {
+      "mean": 0.0594,
+      "changed_requests": [
+        0.209,
+        1.218
+      ],
+      "best_of_two_over_metadata": 0.059
+    },
+    "history_saving_ms_lastrite_precomputed": {
+      "mean": 0.0045,
+      "changed_requests": [
+        0.025,
+        0.084
+      ],
+      "best_of_two_over_metadata": 0.049
+    },
+    "history_saving_ms_lastrite_inpath": {
+      "mean": -0.0309,
+      "changed_requests": [
+        -0.892,
+        0.15
+      ],
+      "best_of_two_over_metadata": 0.055
+    }
+  },
+  "service_grid": {
+    "range": [
+      604,
+      1024
+    ],
+    "us_per_row": 34.77,
+    "residual_sd_ms": 0.323,
+    "largest_residuals_ms": {
+      "832": 4.12,
+      "896": 1.29,
+      "704": 0.71,
+      "672": 0.64,
+      "960": 0.61,
+      "912": 0.58,
+      "976": 0.54,
+      "800": 0.53
+    },
+    "mean_residual_by_mod": {
+      "n%64==0": 0.73,
+      "n%32==0, not %64": 0.28,
+      "other": -0.02
+    },
+    "pad_gain_ms": {
+      "pad<=8": {
+        "mean": 0.07,
+        "max": 3.8,
+        "share_counts_gain_gt_0.1ms": 0.15
+      },
+      "pad<=32": {
+        "mean": 0.121,
+        "max": 3.8,
+        "share_counts_gain_gt_0.1ms": 0.192
+      }
+    }
+  },
+  "fresh_swe_workload": {
+    "eligible_rows_median": 80.5,
+    "reused_rows_selected_median": 24.5,
+    "reused_share_of_prompt_median": 0.0239,
+    "tasks_reusing_zero_rows_on_selected_donor": 7,
+    "tasks_with_256plus_eligible": 7,
+    "metadata_time_plus_padding_gain_ms_estimated": {
+      "pad<=8": 0.222,
+      "pad<=32": 0.359
+    },
+    "note": "padding estimate looks up Ian's development grid (another 1,024-token prompt); Ian validated that grid transfers with 0.041 ms MAE on adjacent differences"
+  }
+}

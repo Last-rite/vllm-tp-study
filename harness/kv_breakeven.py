@@ -91,6 +91,23 @@ def build(a):
         f"{sum(len(e['target']['tokens']) for e in eps) / len(eps):.0f}")
 
 
+TAU_E1, TAU_N42 = 1.0917953914031386e-3, 5.352537555154413e-4
+COMPONENTS = ("probe_ms", "gate_ms", "feedback_ms", "assembly_ms", "upper_ms", "head_ms", "sparse_ms")
+
+
+def run_configs(rows, ref, case, configs, repeats, base, dense_ft, N):
+    """One untimed warm-up per setting, then `repeats` timed calls; one CSV row per timed call."""
+    for name, f, act, kvx, gate in configs:
+        kw = {"gate": gate} if gate is not None else {}
+        ref.sparse(case, act, kvx, **kw)                                       # untimed warm-up
+        for rep in range(repeats):
+            r = ref.sparse(case, act, kvx, **kw)
+            row = dict(base, config=name, reuse_frac=f, active_rows=len(r["active"]) if kvx is not None else N, repeat=rep)
+            row.update({c: round(r.get(c, float("nan")), 4) for c in COMPONENTS})
+            row["first_token_matches_dense"] = int(int(r["logits"].argmax()) == dense_ft)
+            rows.append(row)
+
+
 def time_cmd(a):
     import torch
     import kv_executor as kx
@@ -106,7 +123,7 @@ def time_cmd(a):
     order = sorted(range(len(eps)), key=lambda i: (i % a.interleave, i))   # spread lengths over the budget
     done = 0
     for i in order:
-        if time.perf_counter() - T0 > a.time_budget:
+        if time.perf_counter() - T0 > a.time_budget:   # sweeps still run after this
             log(f"time budget reached after {done} episodes")
             break
         e = eps[i]
@@ -117,34 +134,49 @@ def time_cmd(a):
         kv, vp = ref.donor_kv(case, "A")
         s, _, _ = ref.gate(case, vp)
         order_rows = [t for _, t in sorted(zip(s, case["matched"]))]           # lowest score first
-        pass_e1 = sum(x <= 1.0917953914031386e-3 for x in s)
-        pass_n42 = sum(x <= 5.352537555154413e-4 for x in s)
+        pass_e1 = sum(x <= TAU_E1 for x in s)
+        pass_n42 = sum(x <= TAU_N42 for x in s)
         base_fresh = sorted(set(case["unmatched"]) | set(case["mandatory"]))
-        configs = [("dense", 0.0, list(range(N)), None)]
+        configs = [("dense", 0.0, list(range(N)), None, None)]
         for f in fracs:
             reuse = set(order_rows[:int(round(f * L))])
-            configs.append((f"reuse{f:g}", f, sorted(set(base_fresh) | (set(case["matched"]) - reuse)), kv))
-        for name, f, act, kvx in configs:
-            ref.sparse(case, act, kvx)                                         # untimed warm-up
-            for rep in range(a.repeats):
-                r = ref.sparse(case, act, kvx)
-                rows.append(dict(request=case["request"], family=case["family"], passage_len=L, n_tokens=N,
-                                 config=name, reuse_frac=f, active_rows=len(r["active"]) if kvx is not None else N,
-                                 repeat=rep, probe_ms=round(r.get("probe_ms", float("nan")), 4),
-                                 upper_ms=round(r.get("upper_ms", float("nan")), 4),
-                                 sparse_ms=round(r.get("sparse_ms", float("nan")), 4),
-                                 first_token_matches_dense=int(int(r["logits"].argmax()) == dense_ft),
-                                 pass_rows_tau_e1=pass_e1, pass_rows_tau_n42=pass_n42))
+            configs.append((f"reuse{f:g}", f, sorted(set(base_fresh) | (set(case["matched"]) - reuse)), kv, None))
+        if a.inpath_gate and hasattr(kx.DonorKV, "stack"):   # verifier inside the clock at Ian's N42 tau
+            configs.append(("gate_inpath_n42", float("nan"), None, kv, dict(vp=vp, tau=TAU_N42)))
+        run_configs(rows, ref, case, configs, a.repeats, dict(request=case["request"], family=case["family"],
+                    passage_len=L, n_tokens=N, pass_rows_tau_e1=pass_e1, pass_rows_tau_n42=pass_n42), dense_ft, N)
         done += 1
         log(f"ep {done}: L={L} N={N} pass(e1)={pass_e1} pass(n42)={pass_n42} "
-            f"dense={rows[-1 - a.repeats * len(fracs)]['sparse_ms']} reuse1={rows[-1]['sparse_ms']}")
+            f"dense={next(r['sparse_ms'] for r in rows if r['request'] == case['request'] and r['config'] == 'dense')} "
+            f"reuse1={next(r['sparse_ms'] for r in rows if r['request'] == case['request'] and r['config'] == 'reuse1')}")
+    sweeps = {}
+    for spec in filter(None, a.sweep.split(",")):                       # "L:lo-hi": every active count lo..hi
+        Ls, rng_ = spec.split(":")
+        lo, hi = (int(x) for x in rng_.split("-"))
+        e = next(e for e in eps if int(e["passage_len"]) == int(Ls))
+        case = kx.episode_case(e)
+        N, L = len(case["tokens"]), len(case["matched"])
+        lg, _, _ = kx.prefill(model, case["tokens"])
+        kv, vp = ref.donor_kv(case, "A")
+        s, _, _ = ref.gate(case, vp)
+        order_rows = [t for _, t in sorted(zip(s, case["matched"]))]
+        base_fresh = sorted(set(case["unmatched"]) | set(case["mandatory"]))
+        configs = []
+        for n in range(lo, hi + 1):
+            r_ = len(base_fresh) + L - n                                     # rows to reuse for n active rows
+            if 0 <= r_ <= L:
+                configs.append((f"sweep{n}", float("nan"), sorted(set(base_fresh) | (set(case["matched"]) - set(order_rows[:r_]))), kv, None))
+        run_configs(rows, ref, case, configs, a.repeats, dict(request=case["request"], family=case["family"],
+                    passage_len=L, n_tokens=N, pass_rows_tau_e1=-1, pass_rows_tau_n42=-1), int(lg.argmax()), N)
+        sweeps[spec] = len(configs)
+        log(f"sweep {spec}: {len(configs)} counts on {case['request']} (N={N})")
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out + ".csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
     json.dump(dict(model=a.model, gpu=gpu, episodes=a.episodes, done=done, fractions=fracs, repeats=a.repeats,
-                   dtype=a.dtype, executor="harness/kv_executor.py Reference.sparse (Last-rite, kv/executor f64d547)",
+                   dtype=a.dtype, executor="harness/kv_executor.py Reference.sparse (Last-rite, kv/executor b520286)", sweeps=sweeps,
                    slurm_job_id=os.environ.get("SLURM_JOB_ID"), step=os.environ.get("VTP_STEP"),
                    peak_mem_mb=torch.cuda.max_memory_allocated(dev) / 2**20 if dev.type == "cuda" else None),
               open(a.out + ".json", "w"), indent=2)
@@ -170,7 +202,9 @@ def main():
     t.add_argument("--interleave", type=int, default=8, help="order episodes so every length is reached early")
     t.add_argument("--dtype", default="bfloat16")
     t.add_argument("--device", default=None)
-    t.add_argument("--time-budget", type=float, default=270)
+    t.add_argument("--time-budget", type=float, default=270, help="stop starting new episodes after this (s)")
+    t.add_argument("--inpath-gate", action="store_true", help="also time the verifier inside the clock (tau N42)")
+    t.add_argument("--sweep", default="", help="row-count sweeps after the episodes, e.g. 1024:790-905,512:370-450")
     a = ap.parse_args()
     {"build": build, "time": time_cmd}[a.cmd](a)
 

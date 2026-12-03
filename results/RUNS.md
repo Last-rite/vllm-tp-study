@@ -160,3 +160,11 @@ GPU time about 2 GPU-min (job ran about 2 min on 1 GPU); about 26-27 GPU-min lef
 | job id | step | experiment | raw output | status |
 |---|---|---|---|---|
 | 513392 | N45 | packed sparse executor (Last-rite's `harness/kv_executor.py`) on 40 long-passage SQuAD episodes, passage 256-4096 tokens, reuse fractions 0.25-1.0, warm-up excluded | kvbreakeven_h100_qwen3-8b.csv/.json | ok, 144 s on 1 H100 (about 3 GPU-min) |
+
+## 2026-12-03: break-even rerun on the reworked executor (account u4781754)
+
+| job id | step | experiment | raw output | status |
+|---|---|---|---|---|
+| 514377 | N46 | N45 rerun with Last-rite's executor at `b520286` (hoisted K/V assembly); adds the verifier inside the clock at τ 5.35e-4 and row-count sweeps (every active count 790-905 on a 1,145-token prompt, 370-450 on a 651-token prompt) | kvbreakeven2_h100_qwen3-8b.csv/.json | ok, program 154 s; Slurm teardown hung after the output was written, cancelled at 5:18 (about 5.3 GPU-min) |
+| 514461 | N47 | long-passage quality: 64 chat-format SQuAD episodes (L 512-4096), reuse rules gate / gate_norm / top15 / rand15 / reuse_all, greedy answers (≤16 tokens) via the full-shape reference | kvqualitylen_h100_qwen3-8b_quality.csv | answers for 55 episodes saved; timing CSV lost to a writer bug (mixed columns), job FAILED at exit, 4:32 (about 4.5 GPU-min) |
+| 514472 | N48 | N47's timing part on all 64 episodes (packed executor, mask given) + one-block GEMM cost table (n 256-4352) + pad-up test on real prompts | kvqualitylen_timing_h100_qwen3-8b_timing.csv/.json | ok, 2:59 (about 3 GPU-min) |

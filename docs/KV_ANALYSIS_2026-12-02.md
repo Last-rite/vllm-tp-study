@@ -106,6 +106,10 @@ recommended.
 
 ## 7. Follow-up run: where selective reuse beats dense (step N45, job on 12/02 22:13)
 
+> **Update 12/03.** N45 used the executor at `f64d547` (≈3.8 ms fixed overhead). The rerun N46 on the reworked
+> executor (`b520286`) saves time from 512 tokens (+7% to +20%), so the break-even below is superseded; the length trends
+> and the τ finding still hold. See `docs/KV_ANALYSIS_2026-12-03.md` §5.
+
 `harness/kv_breakeven.py` (episodes: one SQuAD dev article each, reusable passage = consecutive paragraphs cut to
 L tokens, different 128-token prefixes per copy; timing: Last-rite's packed executor unchanged, one untimed
 warm-up then 3 timed repeats per setting; reuse the lowest-gate-score fraction f of the passage).
