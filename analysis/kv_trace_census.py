@@ -69,8 +69,8 @@ def roster():
     return groups,{h.hex():v for h,v in catalog.items() if h.hex() in seen},lengths
 
 
-def render():
-    groups,lookup,lengths=roster();tok=Tokenizer.from_file(str(ENC));sep=tok.encode('\n\n',add_special_tokens=False).ids
+def renderer(lookup,lengths):
+    tok=Tokenizer.from_file(str(ENC));sep=tok.encode('\n\n',add_special_tokens=False).ids
     dev=Path('../kv-e1-inputs/dev-v1.1.json');corpus=read(dev)['data'];titles=[fingerprint(a['title']) for a in corpus]
     query=set()
     for r in read_records(PRIVATE/'rag'/(FILES['user_input']+'.jsonl')):
@@ -97,6 +97,12 @@ def render():
     def full(h):
         n,parts,_=lookup[h];v=[x for k in parts for x in component(k)];assert len(v)==n
         return v
+    return lambda k:titles[owner(k)],component,full
+
+
+def render():
+    groups,lookup,lengths=roster()
+    title,component,full=renderer(lookup,lengths);dev=Path('../kv-e1-inputs/dev-v1.1.json')
     unique={};public={}
     for g in groups.values():
         for r in g['rows']:
@@ -105,7 +111,7 @@ def render():
             assert all(u['tokens'][u['start']:u['start']+n]==component(k) for u in v.values())
             equality=len({tuple(v[w]['tokens'][:v[w]['start']]) for w in 'ABZ'})<3
             e=dict(id=r['uid'],length=n,views=v);assert e==unique.setdefault(r['uid'],e)
-            meta=public.setdefault(r['uid'],dict(component=k,article=titles[owner(k)],sessions=[],alias=equality))
+            meta=public.setdefault(r['uid'],dict(component=k,article=title(k),sessions=[],alias=equality))
             if r['session'] not in meta['sessions']:meta['sessions'].append(r['session'])
     ROOT.mkdir(exist_ok=True);path=ROOT/'inputs.json.gz';atomic_json(path,list(unique.values()))
     return dict(protocol=digest(PROTO),release=digest(SOURCE),text=digest(dev),tokenizer=digest(ENC),groups=groups,metadata=public,

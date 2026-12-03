@@ -43,11 +43,16 @@ def context(z,p):
 
 
 def features(e,previous,tau):
+    fractions=[float((previous[e['id']+'/'+w][:,0]>tau).mean()) for w in 'AB']
+    return fraction_features(e,fractions)
+
+
+def fraction_features(e,fractions):
     x,_=signed_input(e);vv=e['views'];early={w:tuple(v['tokens'][:v['start']]) for w,v in vv.items()}
     docs=[];hist=[];frac=[]
     for w in 'AB':
         origin=context(early['Z'],early[w]);prior=context(early['Z'],early[w+'2'])
-        rate=float((previous[e['id']+'/'+w][:,0]>tau).mean())
+        rate=fractions['AB'.index(w)]
         docs.append(origin+prior);hist.append([rate,rate*prior[0]]);frac.append(rate)
     delta=np.asarray(docs[0])-docs[1];ob=np.asarray(hist[0])-hist[1]
     return dict(context=np.r_[x,delta],context_history=np.r_[x,delta,ob],carry=frac[0]-frac[1])
