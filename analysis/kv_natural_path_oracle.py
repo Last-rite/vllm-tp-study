@@ -29,12 +29,18 @@ class CacheState:
     def key(self):
         return tuple((tuple(self.local[j].blocks),tuple((u,*v,self.seen[j].get(u) if v[1] is not None else None)
                        for u,v in self.origin[j].cache.items())) for j in range(2))
-    def options(self,e,i,ordinary_max,excluded):
+    def options(self,e,i,ordinary_max,excluded,rule="equal"):
         pre=[c.match(e) for c in self.local];o=[c.cache.get(e.span) for c in self.origin];n=e.size-32
         default=preferred([(v,int(r is not None)) for v,r in zip(pre,o)],i%2)
-        permitted=(e.span is not None and e.length>=2048 and e.task.rsplit('-',1)[0] not in excluded and pre[0]==pre[1] and
-              max(ordinary_max,*pre)*BLOCK<=e.length-e.size and all(o) and len({o[0][0],o[1][0],e.prompt})==3 and
-              all(r[1] is not None and r[1]!=e.prompt and self.seen[j].get(e.span)==n for j,r in enumerate(o)))
+        start=e.length-e.size
+        fits=(max(ordinary_max,*pre)*BLOCK<=start and (rule!='equal' or pre[0]==pre[1]))
+        required=n
+        if rule=='partial':
+            fits=max(ordinary_max,*pre)*BLOCK<start+n
+            required=(n+1)//2
+        permitted=(e.span is not None and e.length>=2048 and e.task.rsplit('-',1)[0] not in excluded and fits
+              and all(o) and len({o[0][0],o[1][0],e.prompt})==3 and all(r[1] is not None and r[1]!=e.prompt
+              and self.seen[j].get(e.span,0)>=required for j,r in enumerate(o)))
         return default,permitted,pre,o
     def transition(self,e,j,p,o,lookup,apply=True):
         origin=o[0] if o is not None and not (p and p==e.usable) else None
@@ -97,11 +103,15 @@ def enumerate_order(events,order,excluded,get,views,models):
             v=single.transition(e,chosen,pre[chosen],o[chosen],get);total+=v
             if router:assert v==router.cover[-1][2]
         controls[arm]=dict(total=total,guarded=active)
+    return dynamic_program(events,order,ordinary,excluded,get,controls)
+
+
+def dynamic_program(events,order,ordinary,excluded,get,controls,rule='equal'):
     states=[(CacheState(),0,0,1)];visits=0;peak=1;merges=0
     for i,j in enumerate(order):
         e=events[j];expanded=[]
         for s,lo,hi,paths in states:
-            default,unlocked,pre,orig=s.options(e,i,ordinary[i],excluded)
+            default,unlocked,pre,orig=s.options(e,i,ordinary[i],excluded,rule)
             options=(0,1) if unlocked else (default,)
             for t,k in enumerate(options):
                 dest=s.fork() if len(options)>1 and t==0 else s
