@@ -1,0 +1,21 @@
+probe.json.gz: OK
+submit.sbatch: OK
+kv_executor.py: OK
+kv_anchor_attention.py: OK
+kv_packed_prefill.py: OK
+kv_cumulative_prefix.py: OK
+kv_full_prefix_precision.py: OK
+kv_matched_prefix_service.py: OK
+kv_stock_decode_repeat.py: OK
+model/config.json: OK
+model/model-00001-of-00005.safetensors: OK
+NVIDIA H100 80GB HBM3, 81559 MiB
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10017.10it/s]
+decoder repeat {'id': '4f35e625cd0a6951a4a44c87902676d802eac62ba767bd3c64672b70e5a6cbdf', 'worker': 0, 'teacher': [151667, 198, 32313], 'cache_max': {'prefix_keys': 0.0, 'suffix_keys': 0.0, 'prefix_values': 0.0, 'suffix_values': 0.0}, 'decoders': {'default': [{'arm': 'stock_repeat_1', 'delta': [0.0, 0.0, 0.0, 0.0], 'same_top': [True, True, True, True]}, {'arm': 'packed', 'delta': [0.0, 0.0, 0.28125, 0.78125], 'same_top': [True, True, True, True]}, {'arm': 'stock_repeat_2', 'delta': [0.0, 0.0, 0.0, 0.0], 'same_top': [True, True, True, True]}], 'math': [{'arm': 'stock_repeat_1', 'delta': [0.0, 0.0, 0.0, 0.0], 'same_top': [True, True, True, True]}, {'arm': 'packed', 'delta': [0.0, 0.0, 0.0, 0.0], 'same_top': [True, True, True, True]}, {'arm': 'stock_repeat_2', 'delta': [0.0, 0.0, 0.0, 0.0], 'same_top': [True, True, True, True]}]}, 'passed': True}
+qualification 4f35e625cd0a complete
+qualification 7cd31b6f2b5f complete
+qualification 1379bdd00eac complete
+holdout b9df68aa1df3 complete
+holdout fe43a8dd4f2b complete
+holdout 4e67c22a79df complete
+holdout 5868332804cf complete

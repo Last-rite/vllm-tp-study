@@ -125,3 +125,5 @@ python -m analysis.kv_openhands_figure
 [Complete CPU census](../results/kv/openhands_loops/full-census.json) · [Recorded H100 cohort](../results/kv/openhands_loops/natural-eligibility.json) · [Engineering journal](KV_OPENHANDS_LOOPS_JOURNAL.md)
 
 The cumulative-prefix pilot ran an exact-prefix continuation and a verified-interior continuation on the same recorded file view. Its dense-equivalence gate stopped the H100 test before timing. [Cumulative-prefix results and journal](KV_CUMULATIVE_PREFIX.md)
+
+A follow-up using a matched ordinary-prefix control measured a 68.31 ms mean service reduction on the longest-prefix worker over four held-out file views. That worker was the faster verified destination on all four. [Qualified H100 timings and output checks](KV_MATCHED_PREFIX_SERVICE.md)

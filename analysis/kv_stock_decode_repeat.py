@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 from shutil import copyfile
+from statistics import mean
 
 from analysis import kv_matched_prefix_service as original
 from analysis.kv_cache_residency import read, digest
@@ -68,6 +69,48 @@ def prepare():
     copyfile(ROOT / "checksums", MANIFEST)
 
 
+def placement_summary(timing, design):
+    """Exploratory fixed-placement contrast under the recorded equal waits."""
+    issues = []
+    for meta in design["rows"]:
+        if meta["phase"] != "holdout":
+            continue
+        rows = [x for x in timing["timed"] if x["issue"] == meta["issue"]]
+        assert (
+            meta["gap_ms"] == 0
+            and len(rows) == 2
+            and rows[0]["prefix"] != rows[1]["prefix"]
+        )
+        chosen = max(rows, key=lambda x: x["prefix"])
+        best = min(rows, key=lambda x: x["median_ms"]["verified"])
+        issues.append(
+            dict(
+                issue=meta["issue"],
+                worker=chosen["worker"],
+                same_worker_paired_saving_ms=chosen["saved_ms"],
+                longest_prefix_ms=chosen["median_ms"]["prefix"],
+                verified_ms=chosen["median_ms"]["verified"],
+                hindsight_verified_worker=best["worker"],
+                additional_hindsight_ms=chosen["median_ms"]["verified"]
+                - best["median_ms"]["verified"],
+            )
+        )
+    keep(
+        OUT / (STAGE + "-placement.json"),
+        dict(
+            design=digest(SEAL),
+            timing=digest(OUT / (STAGE + "-results.json")),
+            issues=issues,
+            same_worker_mean_saving_ms=mean(
+                x["same_worker_paired_saving_ms"] for x in issues
+            ),
+            mean_additional_hindsight_ms=mean(
+                x["additional_hindsight_ms"] for x in issues
+            ),
+        ),
+    )
+
+
 def report():
     raw = read(OUT / (STAGE + "-raw.json"))
     receipt = read(OUT / (STAGE + "-accounting.json"))
@@ -111,6 +154,9 @@ def report():
     assert d["passed"] == passed
     if passed:
         original.report(STAGE, SEAL, MANIFEST, PROTOCOL)
+        timing = read(OUT / (STAGE + "-results.json"))
+        if not timing["stopped"]:
+            placement_summary(timing, design)
     else:
         assert all(r["status"] == "unvisited" and not r["workers"] for r in raw["rows"])
         keep(
