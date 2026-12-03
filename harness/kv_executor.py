@@ -420,31 +420,31 @@ class Reference:
                 feedback = torch.stack([s_gpu, e_gpu]).cpu()                     # compact per-row (s, e) to host
                 if ev:
                     ev[3].record()
-                active = act.tolist()
-                swap = [t for t in case["matched"] if not bool(keep[t])] if kv is not None else []
+                has_swap = kv is not None and act.numel() < N                    # shape known after nonzero
             else:
                 if ev:
                     ev[2].record()
                     ev[3].record()
                 act = torch.tensor(active, device=dev)                           # assembly
+                has_swap = bool(swap)
             h = x[:, act]
             ca, sa = cos[:, act], sin[:, act]
             mask = torch.arange(N, device=dev)[None, :] <= act[:, None]
-            if swap:
+            if has_swap:
+                # Place every matched row's donor K/V; the upper blocks overwrite the active rows with
+                # fresh K/V, so no per-row index list (and no host sync) is needed here.
                 KS, VS = kv.stack
-                pos = {t: j for j, t in enumerate(case["matched"])}
-                sw = torch.tensor(swap, device=dev)
-                jj = torch.tensor([pos[t] for t in swap], device=dev)
+                mr = torch.tensor(case["matched"], device=dev)
                 Kbuf = torch.empty((KS.shape[0], KS.shape[1], N, KS.shape[3]), dtype=x.dtype, device=dev)
                 Vbuf = torch.empty_like(Kbuf)
-                Kbuf[:, :, sw] = KS[:, :, jj].to(x.dtype)
-                Vbuf[:, :, sw] = VS[:, :, jj].to(x.dtype)
+                Kbuf[:, :, mr] = KS.to(x.dtype)
+                Vbuf[:, :, mr] = VS.to(x.dtype)
             if ev:
                 ev[4].record()
             for i, l in enumerate(range(self.first, self.L)):                    # upper blocks: active rows
-                rows_in[l] = len(active)
+                rows_in[l] = h.shape[1]
                 at, q, k, v = qkv(layers[l], h, ca, sa)
-                if swap:
+                if has_swap:
                     Kbuf[i][:, act] = k[0]
                     Vbuf[i][:, act] = v[0]
                     K, V = Kbuf[i][None], Vbuf[i][None]
@@ -462,6 +462,10 @@ class Reference:
                  feedback_ms=ev[2].elapsed_time(ev[3]), assembly_ms=ev[3].elapsed_time(ev[4]),
                  upper_ms=ev[4].elapsed_time(ev[5]), head_ms=ev[5].elapsed_time(ev[6]),
                  sparse_ms=ev[0].elapsed_time(ev[6])) if ev else {}
+        if gate is not None:                                                     # host lists, after timing
+            kh = keep.cpu()
+            active = kh.nonzero().flatten().tolist()
+            swap = [t for t in case["matched"] if not bool(kh[t])] if kv is not None else []
         return dict(logits=logits, active=active, swapped=swap, rows_in=rows_in, feedback=feedback, **t)
 
 

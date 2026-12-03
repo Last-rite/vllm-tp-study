@@ -66,3 +66,18 @@
   quoted; 513554 remains the "verifier excluded" number.
 - T13: e3 --devices cuda:0,cuda:1 (steps.sh K5) swaps the A/B GPU placement between repeat pairs.
 
+
+## 2026-12-03 K4 with the verifier in the timed path (job 513672, hgpn02, git 51b10c0, test split, 240 episodes, 4 repeats)
+- Summary: results/kv/e3/summary_test_513672.json. All 3840 rows ok.
+- Sparse with in-path gate: 28.48 / 28.39 ms (A / B) vs packed all-fresh 27.84 ms; median -0.48 ms (slower), faster in
+  only 32% of donor runs. Upper blocks save 2.0-2.3 ms as before (21.2 / 21.0 vs 23.2 ms), but gate_ms 0.65,
+  feedback_ms 0.05 and assembly_ms 2.0 (was 0.29 in 513554) take it back.
+- Cause of the assembly jump: after the GPU gate, the swap list was built with bool(keep[t]) per matched row, one
+  host sync each (about 160 per request). This is a harness bug, not a cost of the method. Fixed in the next commit:
+  every matched row gets donor K/V, the upper blocks overwrite the active rows, and host lists are built after timing.
+  Rerun K4 before quoting any saving; 513672 stays as the record of the bug.
+- Unaffected by the bug: null median -0.015 ms (MAD 0.047); |A-B| 0.44 ms distinct vs 0.026 ms identical donors;
+  choose-then-evaluate gain 0.26 ms (CI 0.21-0.30); A-B replicates against 513554 (r = 0.954).
+- In-path vs HF-eager gate masks: identical in 49% of runs, median 1 row and at most 4 rows differ (rows at the tau
+  boundary; SDPA probe blocks vs HF eager in BF16). The in-path mask is the one the timing uses.
+- First-token agreement with HF dense: 0.988 all-fresh, 0.942 / 0.958 with reuse (A / B).
