@@ -18,7 +18,7 @@ def submit(mode):
     earlier = {"prior": [], "service": ["prior"], "quality": ["prior", "service"]}[mode]
     spent = sum(read(PUB / (s + "-accounting.json"))["su"] for s in earlier)
     count = 1 if mode == "prior" else 2
-    minutes = {"prior": 3, "service": 6, "quality": 10}[mode]
+    minutes = {"prior": 3, "service": 6, "quality": 9}[mode]
     assert spent + minutes * 60 * count / 72 <= 20
     data = WORK / (
         "prior-packet.json.gz" if mode == "prior" else "locked-packet.json.gz"
