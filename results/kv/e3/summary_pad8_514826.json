@@ -1,0 +1,143 @@
+{
+ "source": "results/kv/executor/runs_e3-test-o0_20261203-153216_514826.csv",
+ "episodes": 120,
+ "rows": 2880,
+ "status": {
+  "ok": 2880
+ },
+ "components_ms": {
+  "A": {
+   "sparse_ms": 26.3139,
+   "probe_ms": 3.9407,
+   "gate_ms": 0.4993,
+   "feedback_ms": 0.0377,
+   "assembly_ms": 0.1792,
+   "upper_ms": 21.1496,
+   "head_ms": 0.4542
+  },
+  "A_null": {
+   "sparse_ms": 26.3056,
+   "probe_ms": 3.9644,
+   "gate_ms": 0.496,
+   "feedback_ms": 0.0375,
+   "assembly_ms": 0.1779,
+   "upper_ms": 21.1332,
+   "head_ms": 0.4543
+  },
+  "A_pad": {
+   "sparse_ms": 26.4237,
+   "probe_ms": 3.9623,
+   "gate_ms": 0.6497,
+   "feedback_ms": 0.0358,
+   "assembly_ms": 0.1796,
+   "upper_ms": 21.1373,
+   "head_ms": 0.4541
+  },
+  "B": {
+   "sparse_ms": 25.8947,
+   "probe_ms": 3.9583,
+   "gate_ms": 0.4964,
+   "feedback_ms": 0.0375,
+   "assembly_ms": 0.179,
+   "upper_ms": 20.8053,
+   "head_ms": 0.4541
+  },
+  "B_null": {
+   "sparse_ms": 25.9187,
+   "probe_ms": 3.963,
+   "gate_ms": 0.4933,
+   "feedback_ms": 0.0373,
+   "assembly_ms": 0.1781,
+   "upper_ms": 20.8124,
+   "head_ms": 0.4541
+  },
+  "B_pad": {
+   "sparse_ms": 25.9756,
+   "probe_ms": 3.9652,
+   "gate_ms": 0.643,
+   "feedback_ms": 0.0357,
+   "assembly_ms": 0.1801,
+   "upper_ms": 20.8895,
+   "head_ms": 0.4541
+  },
+  "dense_packed": {
+   "sparse_ms": 27.6673,
+   "probe_ms": 3.9611,
+   "gate_ms": 0.0032,
+   "feedback_ms": 0.0032,
+   "assembly_ms": 0.0793,
+   "upper_ms": 23.1778,
+   "head_ms": 0.455
+  }
+ },
+ "first_token_agreement": {
+  "A": 0.9417,
+  "A_null": 0.9417,
+  "A_pad": 0.925,
+  "B": 0.9667,
+  "B_null": 0.9667,
+  "B_pad": 0.9583,
+  "dense_packed": 0.9917
+ },
+ "inpath_vs_hf_gate_mask": {
+  "runs": 2400,
+  "identical": 0.3092,
+  "median_rows": 1.0,
+  "max_rows": 8
+ },
+ "null_ms": {
+  "median": -0.0032,
+  "iqr": [
+   -0.0439,
+   0.0322
+  ],
+  "mad": 0.0374
+ },
+ "abs_A_minus_B_ms": {
+  "distinct_median": 0.359,
+  "distinct_p90": 1.4124,
+  "identical_median": 0.0421,
+  "identical_n": 15
+ },
+ "gap_vs_active_row_gap": {
+  "r": 0.678,
+  "us_per_row": 23.47
+ },
+ "saving_vs_packed_all_fresh": {
+  "median_ms": 1.8493,
+  "median_relative": 0.0684,
+  "frac_faster": 0.9208,
+  "us_per_removed_row": 21.17,
+  "fixed_ms": -0.968,
+  "r": 0.917,
+  "family_weighted_mean_ms": 1.9929
+ },
+ "choose_then_evaluate_gain_vs_random_ms": {
+  "mean": 0.2613,
+  "median": 0.1378,
+  "family_bootstrap_95": [
+   0.1958,
+   0.3326
+  ],
+  "families": 12
+ },
+ "padding": {
+  "pad_minus_unpadded_ms": {
+   "median": 0.1369,
+   "mean": 0.243,
+   "frac_faster": 0.1917
+  },
+  "rows_added_median": 3.0,
+  "by_donor": {
+   "A": 0.1454,
+   "B": 0.1134
+  },
+  "note": "negative = the padded mask (more recomputed rows) is faster"
+ },
+ "replication": {
+  "source": "results/kv/executor/runs_e3-test-o0_20261203-143316_514570.csv",
+  "episodes": 120,
+  "r": 0.995,
+  "note": "per-episode A-B in another job (repeat 0 dropped there)"
+ }
+}

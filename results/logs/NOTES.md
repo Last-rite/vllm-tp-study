@@ -100,3 +100,27 @@
 - GPU 0 rows are valid: within-GPU-0 saving 1.72 ms (92% faster); within-GPU-0 A-B vs K4 single GPU r = 0.979.
 - Fixed in the next commit (events recorded on torch.cuda.current_stream(model device)); summary now compares A-B
   within each GPU. Rerun K5 before T13 is reported. Summary kept as results/kv/e3/summary_swap_514589.json.
+
+## 2026-12-03 K6 service curve (job 514813, git f4fbf06, 4 test prompts N 702-787, every active count, 3 repeats)
+- Raw: results/kv/executor/runs_curve_20261203-152806_514813.csv (3084 rows ok). Repeat spread median 0.05-0.11 ms.
+- About 20.5 us per active row, plus shape steps that recur at the same active count on all four prompts:
+  513-520 (+2.0 ms, back down at 521), 544 and 576 (+1.0 / +1.9 ms at that count only, down at the next), 450-456
+  (+1.0 ms, prompt N 702), 672 and 704 (+0.8 / +1.1 ms). Multiples of 8 are not systematically faster.
+- Transfer to K4 (514570) donor runs: upper_ms MAE 0.63 ms for a linear rows model vs 0.55 ms with the curve table;
+  70 of 480 donor runs land on slow counts. Moving those to the cheapest count within +8 rows is estimated at
+  0.7 ms each, 0.10 ms per request on average (estimate only, not measured).
+
+## 2026-12-03 K7 padding to multiples of 8 (job 514826, git f4fbf06, test offset 0, 120 episodes)
+- Summary: results/kv/e3/summary_pad8_514826.json. Padding added a median 3 rows and was slower: +0.14 ms median,
+  faster in 19% of runs. upper_ms barely moved (A 21.15 -> 21.14, B 20.81 -> 20.89); gate_ms rose 0.50 -> 0.65 ms
+  (count sync and top-k). First-token agreement A 0.942 -> 0.925, B 0.967 -> 0.958 (2 and 1 of 120 requests).
+- Unpadded runs in the same job: saving 1.85 ms vs packed all-fresh (92% faster). Padding to a multiple is dropped;
+  K6 shows the slow counts are specific values, which a fixed multiple can land on (544, 576).
+
+## 2026-12-03 K5 two-GPU swap after the stream fix (job 514831, hgpn03, git 44da36e, 120 episodes)
+- Summary: results/kv/e3/summary_swap_514831.json. Both GPUs now time alike: all-fresh GPU1-GPU0 median +0.03 ms;
+  saving vs same-GPU all-fresh 1.85 ms (GPU 0) and 1.77 ms (GPU 1), about 92% faster on each.
+- Within-GPU A-B on GPU 0 vs GPU 1: r = 0.990 (sign agreement 0.76; disagreements are near-zero gaps). Per-episode
+  A-B vs single-GPU K4 514570: r = 0.995. The donor timing difference follows the donor, not the device. T13 closed.
+- su_ledger.csv has two K5 submissions (15:34, 15:36) and one log (514831); the earlier entry needs a note if it
+  was cancelled before starting.
