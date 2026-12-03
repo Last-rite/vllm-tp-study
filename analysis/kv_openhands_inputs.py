@@ -5,6 +5,7 @@ from collections import defaultdict
 from functools import lru_cache
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import numpy as np
 import pyarrow as pa
@@ -38,6 +39,35 @@ def nonnull(x):
     if isinstance(x, dict):
         return {k: nonnull(v) for k, v in x.items() if v is not None}
     return x
+
+
+def tool_labels(messages):
+    calls = {}
+    latest = "no-tool"
+    labels = []
+    for m in messages:
+        if m["role"] == "assistant":
+            labels.append(latest)
+            latest = "no-tool"
+            for call in m.get("tool_calls") or []:
+                f = call.get("function") or {}
+                name = f.get("name") or "unknown"
+                if name == "str_replace_editor":
+                    try:
+                        args = json.loads(f["arguments"])
+                        op = args.get("command") if isinstance(args, dict) else None
+                    except (KeyError, ValueError, TypeError):
+                        op = None
+                    name = "editor." + (
+                        op
+                        if op
+                        in ("view", "str_replace", "create", "insert", "undo_edit")
+                        else "other"
+                    )
+                calls[call.get("id")] = name
+        elif m["role"] == "tool":
+            latest = calls.get(m.get("tool_call_id"), m.get("name") or "unknown")
+    return labels
 
 
 def build(row, encode):
@@ -78,7 +108,7 @@ def load(issue):
         return [(m, z["r" + str(i)]) for i, m in enumerate(json.loads(str(z["meta"])))]
 
 
-def prepare():
+def prepare(full=False):
     paths = sorted(WORK.glob("*.parquet"))
     assert tuple(digest(p) for p in paths) == HASHES
     assert (
@@ -92,7 +122,11 @@ def prepare():
     ]
     selected = sorted(
         set(all_ids), key=lambda s: fingerprint("openhands-loop-issue-v1", s)
-    )[:128]
+    )
+    if not full:
+        selected = selected[:128]
+    assert all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", i) for i in selected)
+    chosen = set(selected)
     tok = Tokenizer.from_file(str(TOKENIZER))
 
     @lru_cache(maxsize=8192)
@@ -112,7 +146,7 @@ def prepare():
             indices = [
                 i
                 for i, issue in enumerate(batch.column(0).to_pylist())
-                if issue in selected
+                if issue in chosen
             ]
             first = record
             record += batch.num_rows
@@ -131,6 +165,7 @@ def prepare():
                             record=first + ix,
                             run=row["run_id"],
                             turns=turns,
+                            tools=tool_labels(row["messages"]),
                             system=system,
                         ),
                         ids,
@@ -170,7 +205,7 @@ def prepare():
         issues=selected,
         transcripts=ids_by_issue,
     )
-    keep(SOURCE, data)
+    keep(OUT / "full-source.json" if full else SOURCE, data)
     print(
         {
             k: v
@@ -182,4 +217,8 @@ def prepare():
 
 
 if __name__ == "__main__":
-    prepare()
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("--full", action="store_true")
+    prepare(p.parse_args().full)

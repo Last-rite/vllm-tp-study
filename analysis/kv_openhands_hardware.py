@@ -56,7 +56,10 @@ def trial(issue):
                     break
         if len(later) < 2:
             continue
-        dist = lambda arr, end: arr[end - 2016 : end - 512].tolist()
+
+        def dist(arr, end):
+            return arr[end - 2016 : end - 512].tolist()
+
         fixed = ids[lo - 512 : lo + 2080].tolist()
         distals = [dist(ids, lo)] + [dist(ids, end) for k, end in later]
         others = [

@@ -141,16 +141,17 @@ class Sidecar:
         if gen is not None:
             if u in bank and bank[u][2] == gen:
                 bank[u][1] = ctx
+                bank[u][3] = idx
                 bank.move_to_end(u)
         elif u not in bank:
-            bank[u] = [ctx, None, idx]
+            bank[u] = [ctx, None, idx, None]
             if len(bank) > self.slots:
                 bank.popitem(last=False)
         else:
             bank.move_to_end(u)
 
 
-def simulate(group, fan, ignore_prefix=False):
+def simulate(group, fan, ignore_prefix=False, observe=None):
     ready = []
     done = []
     serial = 0
@@ -200,6 +201,8 @@ def simulate(group, fan, ignore_prefix=False):
             ),
         )
         fractions.append(p / e.length)
+        if observe is not None:
+            observe(run, t, pre, rank, free, now, arms, ix)
         obs = [
             a.inspect(s, [0, 0] if ignore_prefix else pre, rank, ix, run)
             for a, s in zip(arms, t.units)
