@@ -66,8 +66,9 @@ def history(frame):
 def main():
     frame = read(PUB / "frame.json")["rows"]
     dec = read(PUB / "decisions.json")["rows"]
-    panel = read(PUB / "panel.json")
-    assert digest(PUB / "decisions.json") == panel["decisions"]
+    panel = read(PUB / "execution.json")
+    assert digest(PUB / "panel.json") == panel["candidate"]
+    assert digest(PUB / "decisions.json") == read(PUB / "panel.json")["decisions"]
     receipt = read(PUB / "service-cost.json")
     assert digest(PUB / "service-raw.json") == receipt["raw"]
     cards = sorted(read(PUB / "service-raw.json")["cards"], key=lambda c: c["rank"])
@@ -178,7 +179,7 @@ def main():
         PUB / "results.json",
         dict(
             frame=digest(PUB / "frame.json"),
-            panel=digest(PUB / "panel.json"),
+            panel=digest(PUB / "execution.json"),
             service=receipt["raw"],
             summary=summary,
             history=history(frame),

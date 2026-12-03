@@ -137,7 +137,7 @@ def collect(mode):
         scp(["nano5:" + s["remote"] + "/" + name, d / name])
     assert digest(d / "checksums") == s["inputs"]
     raw = read(d / "result.json")["cards"]
-    seal = digest(PUB / ("frame.json" if mode == "past" else "panel.json"))
+    seal = digest(PUB / ("frame.json" if mode == "past" else "execution.json"))
     assert {c["rank"] for c in raw} == {0, 1} and len({c["uuid"] for c in raw}) == 2
     assert all(
         c["job"] == j
