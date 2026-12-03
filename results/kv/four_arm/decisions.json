@@ -1,0 +1,314 @@
+{
+  "development_rows": 16,
+  "fits": "136828ab6adba824f56d1d5d4fb3fdd4c56a86c140d68b58c4776c95909ef54d",
+  "margin_ms": 3.1611453306701565,
+  "ordinary_beta": [
+    -39.40822324134879,
+    37.31921750190616,
+    2.1259545395436947
+  ],
+  "origin": "128292e2e0041394dc363ef712d6fddcb4ac10d3d7a265bcb980f08493b693be",
+  "rows": [
+    {
+      "actions": {
+        "A_plus": 1,
+        "A_star": 1,
+        "B": 1,
+        "C": 1
+      },
+      "donor_hash": "47018337e35a05660025510f2599a3832dda5e7ef5bf24b8fd55e00a0e2e1006",
+      "donor_worker": 0,
+      "feedback_gain": 49.96917621944217,
+      "hash": "beb6a5a3435bb2ec0309c399dbe03f323450ddcd1fdf6a471742defd1d35ac77",
+      "issue": "pydantic__pydantic-6043",
+      "native": {
+        "decision": {
+          "block_size": 16,
+          "dp_rank": 0,
+          "effective_prefill_tokens": 2431,
+          "endpoint": "fixture-0",
+          "model_name": "default",
+          "overlap": {
+            "cpu": 1904,
+            "disk": 1904,
+            "dp": {
+              "0": 1904
+            },
+            "gpu": 1904,
+            "longest_matched": 1904
+          },
+          "potential_decode_blocks": 271,
+          "routing_group": "default",
+          "worker_id": 1
+        },
+        "loads": [
+          {
+            "loads": [
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 1
+              },
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 2
+              }
+            ],
+            "model_name": "default",
+            "pending_count": 0,
+            "pending_isl_tokens": 0,
+            "routing_group": "default"
+          }
+        ],
+        "observed": [
+          1904,
+          1408
+        ],
+        "worker": 0
+      },
+      "ordinary_ms": [
+        83.55916614063517,
+        105.5619140933251
+      ],
+      "prefixes": [
+        1904,
+        1408
+      ],
+      "previous_failed": 640,
+      "text_gain": 52.15307317418318,
+      "tokens": 4335,
+      "tool": "execute_bash"
+    },
+    {
+      "actions": {
+        "A_plus": 3,
+        "A_star": 3,
+        "B": 3,
+        "C": 3
+      },
+      "donor_hash": "3ea274af8e54d4e14b18c33a1e297cae4b1264db3715b1f0c6db83b6c050ae11",
+      "donor_worker": 1,
+      "feedback_gain": 56.64294921952022,
+      "hash": "b6c9450bd734db345ca924abd59c43e62e1df47c8ad7d88be60b2355729a70a0",
+      "issue": "iterative__dvc-4785",
+      "native": {
+        "decision": {
+          "block_size": 16,
+          "dp_rank": 0,
+          "effective_prefill_tokens": 2962,
+          "endpoint": "fixture-1",
+          "model_name": "default",
+          "overlap": {
+            "cpu": 2080,
+            "disk": 2080,
+            "dp": {
+              "0": 2080
+            },
+            "gpu": 2080,
+            "longest_matched": 2080
+          },
+          "potential_decode_blocks": 316,
+          "routing_group": "default",
+          "worker_id": 2
+        },
+        "loads": [
+          {
+            "loads": [
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 1
+              },
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 2
+              }
+            ],
+            "model_name": "default",
+            "pending_count": 0,
+            "pending_isl_tokens": 0,
+            "routing_group": "default"
+          }
+        ],
+        "observed": [
+          1904,
+          2080
+        ],
+        "worker": 1
+      },
+      "ordinary_ms": [
+        124.03795144661478,
+        115.97908385842389
+      ],
+      "prefixes": [
+        1904,
+        2080
+      ],
+      "previous_failed": 481,
+      "text_gain": 57.85758849562378,
+      "tokens": 5042,
+      "tool": "execute_bash"
+    },
+    {
+      "actions": {
+        "A_plus": 2,
+        "A_star": 2,
+        "B": 1,
+        "C": 1
+      },
+      "donor_hash": "fcd43c49e7e88841157f457677e90726bb50c4b6069adb26f08df0e9c0d08bb9",
+      "donor_worker": 0,
+      "feedback_gain": 40.55002453349765,
+      "hash": "43eca0cfe0d3bd60c17881dbd273908bc98381351ed6bd7519e2a293fe244896",
+      "issue": "pydantic__pydantic-6283",
+      "native": {
+        "decision": {
+          "block_size": 16,
+          "dp_rank": 0,
+          "effective_prefill_tokens": 2155,
+          "endpoint": "fixture-1",
+          "model_name": "default",
+          "overlap": {
+            "cpu": 2096,
+            "disk": 2096,
+            "dp": {
+              "0": 2096
+            },
+            "gpu": 2096,
+            "longest_matched": 2096
+          },
+          "potential_decode_blocks": 266,
+          "routing_group": "default",
+          "worker_id": 2
+        },
+        "loads": [
+          {
+            "loads": [
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 1
+              },
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 2
+              }
+            ],
+            "model_name": "default",
+            "pending_count": 0,
+            "pending_isl_tokens": 0,
+            "routing_group": "default"
+          }
+        ],
+        "observed": [
+          1936,
+          2096
+        ],
+        "worker": 1
+      },
+      "ordinary_ms": [
+        77.43561017976705,
+        70.09303958691163
+      ],
+      "prefixes": [
+        1936,
+        2096
+      ],
+      "previous_failed": 873,
+      "text_gain": 44.6092454301715,
+      "tokens": 4251,
+      "tool": "editor.view"
+    },
+    {
+      "actions": {
+        "A_plus": 3,
+        "A_star": 3,
+        "B": 3,
+        "C": 3
+      },
+      "donor_hash": "d0fa4c038f6c24a64e6b8d761a413194a885e23e22bd28ceaa6048ea48c43efa",
+      "donor_worker": 1,
+      "feedback_gain": 49.216623121452635,
+      "hash": "bd22952e0fc673a9f7ced4b3d517d9006693be4ad89a3c32c82c61afb1814fef",
+      "issue": "pydantic__pydantic-8316",
+      "native": {
+        "decision": {
+          "block_size": 16,
+          "dp_rank": 0,
+          "effective_prefill_tokens": 2226,
+          "endpoint": "fixture-1",
+          "model_name": "default",
+          "overlap": {
+            "cpu": 2352,
+            "disk": 2352,
+            "dp": {
+              "0": 2352
+            },
+            "gpu": 2352,
+            "longest_matched": 2352
+          },
+          "potential_decode_blocks": 287,
+          "routing_group": "default",
+          "worker_id": 2
+        },
+        "loads": [
+          {
+            "loads": [
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 1
+              },
+              {
+                "active_requests": 0,
+                "dp_rank": 0,
+                "potential_decode_blocks": 0,
+                "potential_prefill_tokens": 0,
+                "worker_id": 2
+              }
+            ],
+            "model_name": "default",
+            "pending_count": 0,
+            "pending_isl_tokens": 0,
+            "routing_group": "default"
+          }
+        ],
+        "observed": [
+          944,
+          2352
+        ],
+        "worker": 1
+      },
+      "ordinary_ms": [
+        138.87123235596545,
+        76.45971231671247
+      ],
+      "prefixes": [
+        944,
+        2352
+      ],
+      "previous_failed": 637,
+      "text_gain": 50.97244138279481,
+      "tokens": 4578,
+      "tool": "editor.view"
+    }
+  ],
+  "wheel": "c70a3f0ed1a756fc199c44c1558314dd44cdab82233849d0b1e53f4f41267f0b"
+}
