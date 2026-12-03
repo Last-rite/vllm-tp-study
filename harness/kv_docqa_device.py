@@ -35,6 +35,21 @@ def measure(rank, mode):
         return data, donor_state(model, data, n)
 
     results = []
+    out = dict(
+        rank=rank,
+        uuid=str(torch.cuda.get_device_properties(0).uuid),
+        device=torch.cuda.get_device_name(),
+        job=os.environ["SLURM_JOB_ID"],
+        mode=mode,
+        seal=packet["seal"],
+        rows=results,
+    )
+
+    def record(row):
+        results.append(row)
+        if len(results) % 16 == 0:
+            save(Path(f"card-{rank}.partial.json"), out)
+
     for j, t in enumerate(packet["tasks"]):
         if mode in ("past", "answer") and j % 2 != rank:
             continue
@@ -90,7 +105,7 @@ def measure(rank, mode):
                     tokenizer.eos_token_id,
                     tokenizer.convert_tokens_to_ids("<|im_end|>"),
                 }
-                out = {}
+                answer_outputs = {}
                 for a in acts:
                     lg, cache, _ = execute(a)
                     tokens = []
@@ -104,9 +119,9 @@ def measure(rank, mode):
                             tokens.append(token)
                             if ix < 63:
                                 lg, cache = forward(model, [token], cache)
-                    out[a] = dict(ids=tokens, ended=ended)
+                    answer_outputs[a] = dict(ids=tokens, ended=ended)
                     del lg, cache
-                results.append(dict(i=i, n=n, outputs=out))
+                record(dict(i=i, n=n, outputs=answer_outputs))
                 continue
             quality = {}
             for w, (z, _, _) in states.items():
@@ -152,24 +167,22 @@ def measure(rank, mode):
                 },
                 quality=quality,
             )
-        results.append(row)
+        record(row)
         if len(results) % 100 == 0:
             print(mode, rank, len(results), flush=True)
-    out = dict(
-        rank=rank,
-        uuid=str(torch.cuda.get_device_properties(0).uuid),
-        device=torch.cuda.get_device_name(),
-        job=os.environ["SLURM_JOB_ID"],
-        mode=mode,
-        seal=packet["seal"],
-        rows=results,
-    )
     save(Path(f"card-{rank}.json"), out)
 
 
 if __name__ == "__main__":
     mode = sys.argv[1]
-    if len(sys.argv) > 2:
+    if mode == "replicate":
+        assert torch.cuda.device_count() == 1
+        measure(0, mode)
+        save(
+            Path("result.json"),
+            dict(cards=[json.loads(Path("card-0.json").read_text())]),
+        )
+    elif len(sys.argv) > 2:
         measure(int(sys.argv[2]), mode)
     else:
         ids = os.environ["CUDA_VISIBLE_DEVICES"].split(",")

@@ -72,20 +72,20 @@ def main():
     receipt = read(PUB / "service-cost.json")
     assert digest(PUB / "service-raw.json") == receipt["raw"]
     cards = sorted(read(PUB / "service-raw.json")["cards"], key=lambda c: c["rank"])
-    assert len(cards) == 2
+    assert 1 <= len(cards) <= 2
     observed = defaultdict(list)
-    for t, c0, c1 in zip(
-        panel["tasks"], cards[0]["rows"], cards[1]["rows"], strict=True
+    for t, *device_rows in zip(
+        panel["tasks"], *(c["rows"] for c in cards), strict=True
     ):
         i, n = t["i"], t["n"]
         expected = set(t["choices"].values())
-        for c in [c0, c1]:
+        for c in device_rows:
             assert (c["i"], c["n"]) == (i, n) and set(map(int, c["ms"])) == expected
             assert all(
                 len(ts) == 2 and all(math.isfinite(v) and v > 0 for v in ts)
                 for ts in c["ms"].values()
             )
-        maps = {a: [median(c["ms"][str(a)]) for c in (c0, c1)] for a in expected}
+        maps = {a: [median(c["ms"][str(a)]) for c in device_rows] for a in expected}
         row = dict(
             i=i,
             n=n,
@@ -93,14 +93,16 @@ def main():
             ms={k: mean(maps[a]) for k, a in t["choices"].items()},
             mappings={
                 k: [maps[a][(a // 2) ^ swap] for swap in (0, 1)]
+                if len(cards) == 2
+                else []
                 for k, a in t["choices"].items()
             },
-            quality=[c0["quality"], c1["quality"]],
+            quality=[c["quality"] for c in device_rows],
             ordinary_at_choice={
-                k: mean(median(c["ordinary_ms"][str(a // 2)]) for c in (c0, c1))
+                k: mean(median(c["ordinary_ms"][str(a // 2)]) for c in device_rows)
                 for k, a in t["choices"].items()
             },
-            same_c=[c0["same_C"], c1["same_C"]],
+            same_c=[c["same_C"] for c in device_rows],
         )
         observed[t["source"], n, t["group"]].append(row)
     summary = {}
@@ -123,10 +125,14 @@ def main():
                 if v["forced_fresh"] is not None
             ]
             quality = [v["same"] for r in sampled for v in r["quality"][0].values()]
-            mismatched_cards = sum(
-                a["same"] != r["quality"][1][w]["same"]
-                for r in sampled
-                for w, a in r["quality"][0].items()
+            mismatched_cards = (
+                None
+                if len(cards) == 1
+                else sum(
+                    a["same"] != r["quality"][1][w]["same"]
+                    for r in sampled
+                    for w, a in r["quality"][0].items()
+                )
             )
             arms = {k: estimate(groups, lambda r: r["ms"][k])[0] for k in ARMS}
             pair = {}
@@ -141,7 +147,7 @@ def main():
                         estimate(
                             groups, lambda r: r["mappings"][a][j] - r["mappings"][b][j]
                         )[0]
-                        for j in (0, 1)
+                        for j in (range(2) if len(cards) == 2 else [])
                     ],
                 )
             # All history disagreements were timed, so their exact matched differences
@@ -241,6 +247,7 @@ def main():
             summary=summary,
             history=history(frame),
             prior_controls=[sum(ck), len(ck)],
+            complete_service_devices=[c["uuid"] for c in cards],
             su=sum(read(PUB / (k + "-cost.json"))["su"] for k in ["past", "service"]),
         ),
     )

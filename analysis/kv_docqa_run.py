@@ -47,14 +47,26 @@ def submit(mode):
     assert not (d / "attempt").exists() and not (PUB / (mode + "-job.json")).exists()
     used = sum(
         read(PUB / (m + "-cost.json"))["su"]
-        for m in {"past": [], "service": ["past"], "answer": ["past", "service"]}[mode]
+        for m in {
+            "past": [],
+            "service": ["past"],
+            "answer": ["past", "service"],
+            "replicate": ["past", "service"],
+        }[mode]
     )
-    if mode == "answer":
+    ngpu = 1 if mode == "replicate" else 2
+    if mode == "answer" and (PUB / "replicate-cost.json").exists():
+        used += read(PUB / "replicate-cost.json")["su"]
+    if mode == "replicate" and (PUB / "answer-cost.json").exists():
+        used += read(PUB / "answer-cost.json")["su"]
+    if mode == "replicate":
+        seconds = 60
+    elif mode == "answer":
         seconds = read(PUB / "answers-panel.json")["seconds"]
         assert seconds in (120, 180)
     else:
         seconds = 360 if mode == "past" else 60 * min(10, int((20 - used) * 36 // 60))
-    assert seconds > 30 and used + seconds / 36 <= 20
+    assert seconds > 30 and used + seconds * ngpu / 72 <= 20
     base = WORK.parent / "pilot"
     lines = []
     for line in (base / "checksums").read_text().splitlines():
@@ -79,6 +91,10 @@ def submit(mode):
         .replace("kv-four-pilot", "kv-docqa-" + mode)
         .replace("kv_four_arm_receiver.py", "kv_docqa_device.py " + mode)
     )
+    if mode == "replicate":
+        script = script.replace("gpus-per-node=2", "gpus-per-node=1").replace(
+            "cpus-per-task=8", "cpus-per-task=4"
+        )
     (d / "submit.sbatch").write_text(script)
     lines += [
         digest(d / f) + "  " + f
@@ -139,7 +155,11 @@ def collect(mode):
         "sacct -X -n -P -j " + j + " -o JobIDRaw,State,ExitCode,ElapsedRaw,AllocTRES"
     ).split("|")
     print(acct, flush=True)
-    assert acct[:3] == [j, "COMPLETED", "0:0"] and "gres/gpu=2" in acct[4].split(",")
+    ngpu = 1 if mode == "replicate" else 2
+    recovered = mode == "replicate" and acct[:2] == [j, "TIMEOUT"]
+    assert (
+        recovered or acct[:3] == [j, "COMPLETED", "0:0"]
+    ) and f"gres/gpu={ngpu}" in acct[4].split(",")
     for name in ["result.json", "checksums", "slurm-" + j + ".log"]:
         scp(["nano5:" + s["remote"] + "/" + name, d / name])
     assert digest(d / "checksums") == s["inputs"]
@@ -150,9 +170,12 @@ def collect(mode):
             "past": "frame.json",
             "service": "execution.json",
             "answer": "answers-panel.json",
+            "replicate": "replicate-panel.json",
         }[mode]
     )
-    assert {c["rank"] for c in raw} == {0, 1} and len({c["uuid"] for c in raw}) == 2
+    assert {c["rank"] for c in raw} == set(range(ngpu)) and len(
+        {c["uuid"] for c in raw}
+    ) == ngpu
     assert all(
         c["job"] == j
         and c["mode"] == mode
@@ -160,11 +183,23 @@ def collect(mode):
         and "H100" in c["device"]
         for c in raw
     )
+    if recovered:
+        tasks = read(PUB / "replicate-panel.json")["tasks"]
+        assert [(r["i"], r["n"]) for r in raw[0]["rows"]] == [
+            (r["i"], r["n"]) for r in tasks
+        ]
+        assert all(
+            {int(k) for k in r["ms"]} == set(t["choices"].values())
+            and all(len(v) == 2 for v in r["ms"].values())
+            for r, t in zip(raw[0]["rows"], tasks, strict=True)
+        )
     if mode != "answer":
         shutil.copyfile(d / "result.json", PUB / (mode + "-raw.json"))
     keep(
         PUB / (mode + "-cost.json"),
-        dict(accounting=acct, su=int(acct[3]) / 36, raw=digest(d / "result.json")),
+        dict(
+            accounting=acct, su=int(acct[3]) * ngpu / 72, raw=digest(d / "result.json")
+        ),
     )
 
 

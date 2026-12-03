@@ -69,7 +69,7 @@ def main():
             panel_rows=len(panel["tasks"]),
             different_panel_arrivals=len({r["i"] for r in panel["tasks"]}),
             dynamo_binary=actual,
-            total_su=cost,
+            prior_and_service_su=cost,
         ),
     )
 

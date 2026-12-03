@@ -1,0 +1,581 @@
+{
+  "complete_service_devices": [
+    "d9a38c2c-9833-8818-61a6-a275f70f05b2"
+  ],
+  "frame": "98f303c79fc45b6f0610e351fc2eaad66b2db05f3393d9d61e3076f753f63420",
+  "history": {
+    "512": {
+      "across_sessions": 443,
+      "carry_mae_fraction": 0.04699987512487513,
+      "cluster_ci_mae_saved_fraction": [
+        0.013489689026216696,
+        0.029129438597135508
+      ],
+      "guides": 203,
+      "pairs": 2002,
+      "past_mean_mae_fraction": 0.06763056532716506,
+      "sessions": 468
+    },
+    "2048": {
+      "across_sessions": 59,
+      "carry_mae_fraction": 0.08294705861175115,
+      "cluster_ci_mae_saved_fraction": [
+        -0.011544515248489014,
+        0.03059646674674715
+      ],
+      "guides": 15,
+      "pairs": 217,
+      "past_mean_mae_fraction": 0.08899715949701087,
+      "sessions": 44
+    }
+  },
+  "panel": "78b2082f2e0558d5ab7cf2487bf3b301ca52a6061c67f6ec59fb275b7bf0f835",
+  "prior_controls": [
+    172,
+    172
+  ],
+  "service": "7e1768af8c701ab2ffe9d14a03b481fb6e3d953ed7e4a5f57a28cca673102f01",
+  "su": 18.444444444444443,
+  "summary": {
+    "Doc2Dial/2048": {
+      "cards_differ_on_quality": null,
+      "comparisons": {
+        "A_plus_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "percent": 0.0,
+          "saved_ms": 0.0
+        },
+        "B_vs_A_plus": {
+          "by_mapping_saved_ms": [],
+          "changed": 133,
+          "frame_sampling_ci_ms": [
+            -0.07531162306253733,
+            -0.00889910804673038
+          ],
+          "percent": -0.09796387382776278,
+          "saved_ms": -0.04210536555463385
+        },
+        "C_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 133,
+          "frame_sampling_ci_ms": [
+            -0.07531162306253733,
+            -0.00889910804673038
+          ],
+          "percent": -0.09796387382776278,
+          "saved_ms": -0.04210536555463385
+        },
+        "C_vs_B": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "changed_guides": 0,
+          "changed_sessions": 0,
+          "faster_on_changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "guide_bootstrap_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "length_bands": {
+            "0-511": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 424
+            },
+            "1024-2047": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 1731
+            },
+            "2048-12288": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 328
+            },
+            "512-1023": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 1736
+            }
+          },
+          "mean_on_changed_ms": null,
+          "percent": 0.0,
+          "same_next_token_on_changed": 0,
+          "same_worker_on_changed": 0,
+          "saved_ms": 0.0,
+          "slower_on_changed": 0
+        }
+      },
+      "eligible": 277,
+      "forced_fresh": [
+        0,
+        0
+      ],
+      "mean_ms": {
+        "A_plus": 42.98050282154243,
+        "A_star": 42.98050282154243,
+        "B": 43.02260818709706,
+        "C": 43.02260818709706
+      },
+      "next_token_matches_ordinary_same_split": [
+        58,
+        80
+      ],
+      "opportunity": 262,
+      "prompt_median": 1012,
+      "requests": 4219,
+      "sampled": 80,
+      "sampled_first_token_equal_to_C": {
+        "A_plus": 77,
+        "A_star": 77,
+        "B": 80,
+        "C": 80
+      },
+      "saved_vs_same_worker_ordinary_ms": {
+        "A_plus": [
+          0.6441392648465276,
+          [
+            0.5848390614702851,
+            0.7034394682227701
+          ]
+        ],
+        "A_star": [
+          0.6441392648465276,
+          [
+            0.5848390614702851,
+            0.7034394682227701
+          ]
+        ],
+        "B": [
+          0.650603738279213,
+          [
+            0.5886922580411262,
+            0.7125152185172998
+          ]
+        ],
+        "C": [
+          0.650603738279213,
+          [
+            0.5886922580411262,
+            0.7125152185172998
+          ]
+        ]
+      },
+      "two_histories": 202,
+      "verified": {
+        "A_plus": 259,
+        "A_star": 259,
+        "B": 262,
+        "C": 262
+      }
+    },
+    "Doc2Dial/512": {
+      "cards_differ_on_quality": null,
+      "comparisons": {
+        "A_plus_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 227,
+          "frame_sampling_ci_ms": [
+            0.17782703004094805,
+            0.187899383783418
+          ],
+          "percent": 0.375956415106848,
+          "saved_ms": 0.18286320691218302
+        },
+        "B_vs_A_plus": {
+          "by_mapping_saved_ms": [],
+          "changed": 1189,
+          "frame_sampling_ci_ms": [
+            -0.6117791851062626,
+            -0.3211099028707448
+          ],
+          "percent": -0.96260257780154,
+          "saved_ms": -0.4664445439885037
+        },
+        "C_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 1329,
+          "frame_sampling_ci_ms": [
+            -0.3550899507778319,
+            -0.06451539414987473
+          ],
+          "percent": -0.43134243323877447,
+          "saved_ms": -0.2098026724638533
+        },
+        "C_vs_B": {
+          "by_mapping_saved_ms": [],
+          "changed": 82,
+          "changed_guides": 34,
+          "changed_sessions": 54,
+          "faster_on_changed": 82,
+          "frame_sampling_ci_ms": [
+            0.0737786646124674,
+            0.0737786646124674
+          ],
+          "guide_bootstrap_ci_ms": [
+            0.03561969517083278,
+            0.12407439023010194
+          ],
+          "length_bands": {
+            "0-511": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 424
+            },
+            "1024-2047": {
+              "changed": 2,
+              "mean_on_changed_ms": 2.3812207499999936,
+              "mean_saved_ms": 0.0027512660311958333,
+              "requests": 1731
+            },
+            "2048-12288": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 328
+            },
+            "512-1023": {
+              "changed": 80,
+              "mean_on_changed_ms": 3.8313718062500004,
+              "mean_saved_ms": 0.17656091273041474,
+              "requests": 1736
+            }
+          },
+          "mean_on_changed_ms": 3.7960022682926833,
+          "percent": 0.15080552608172976,
+          "same_next_token_on_changed": 78,
+          "same_worker_on_changed": 47,
+          "saved_ms": 0.0737786646124674,
+          "slower_on_changed": 0
+        }
+      },
+      "eligible": 2991,
+      "forced_fresh": [
+        0,
+        0
+      ],
+      "mean_ms": {
+        "A_plus": 48.45660657317195,
+        "A_star": 48.63946978008414,
+        "B": 48.92305111716046,
+        "C": 48.849272452548
+      },
+      "next_token_matches_ordinary_same_split": [
+        321,
+        337
+      ],
+      "opportunity": 2736,
+      "prompt_median": 1012,
+      "requests": 4219,
+      "sampled": 242,
+      "sampled_first_token_equal_to_C": {
+        "A_plus": 237,
+        "A_star": 231,
+        "B": 238,
+        "C": 242
+      },
+      "saved_vs_same_worker_ordinary_ms": {
+        "A_plus": [
+          -1.078571487819982,
+          [
+            -1.5156004348412901,
+            -0.6415425407986737
+          ]
+        ],
+        "A_star": [
+          -1.2614346947321649,
+          [
+            -1.6984926584075013,
+            -0.8243767310568284
+          ]
+        ],
+        "B": [
+          -1.1070418232875088,
+          [
+            -1.550682691642579,
+            -0.6634009549324384
+          ]
+        ],
+        "C": [
+          -1.0399993543375206,
+          [
+            -1.4836402226925909,
+            -0.5963584859824502
+          ]
+        ]
+      },
+      "two_histories": 1653,
+      "verified": {
+        "A_plus": 2462,
+        "A_star": 2689,
+        "B": 2641,
+        "C": 2559
+      }
+    },
+    "MSMARCO/2048": {
+      "cards_differ_on_quality": null,
+      "comparisons": {
+        "A_plus_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "percent": 0.0,
+          "saved_ms": 0.0
+        },
+        "B_vs_A_plus": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "percent": 0.0,
+          "saved_ms": 0.0
+        },
+        "C_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "percent": 0.0,
+          "saved_ms": 0.0
+        },
+        "C_vs_B": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "changed_guides": 0,
+          "changed_sessions": 0,
+          "faster_on_changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "guide_bootstrap_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "length_bands": {
+            "0-511": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 2048
+            }
+          },
+          "mean_on_changed_ms": null,
+          "percent": 0.0,
+          "same_next_token_on_changed": 0,
+          "same_worker_on_changed": 0,
+          "saved_ms": 0.0,
+          "slower_on_changed": 0
+        }
+      },
+      "eligible": 0,
+      "forced_fresh": [
+        0,
+        0
+      ],
+      "mean_ms": {
+        "A_plus": 23.424682162499998,
+        "A_star": 23.424682162499998,
+        "B": 23.424682162499998,
+        "C": 23.424682162499998
+      },
+      "next_token_matches_ordinary_same_split": [
+        0,
+        0
+      ],
+      "opportunity": 0,
+      "prompt_median": 149.0,
+      "requests": 2048,
+      "sampled": 40,
+      "sampled_first_token_equal_to_C": {
+        "A_plus": 40,
+        "A_star": 40,
+        "B": 40,
+        "C": 40
+      },
+      "saved_vs_same_worker_ordinary_ms": {
+        "A_plus": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "A_star": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "B": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "C": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "two_histories": 0,
+      "verified": {
+        "A_plus": 0,
+        "A_star": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "MSMARCO/512": {
+      "cards_differ_on_quality": null,
+      "comparisons": {
+        "A_plus_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "percent": 0.0,
+          "saved_ms": 0.0
+        },
+        "B_vs_A_plus": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "percent": 0.0,
+          "saved_ms": 0.0
+        },
+        "C_vs_A_star": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "percent": 0.0,
+          "saved_ms": 0.0
+        },
+        "C_vs_B": {
+          "by_mapping_saved_ms": [],
+          "changed": 0,
+          "changed_guides": 0,
+          "changed_sessions": 0,
+          "faster_on_changed": 0,
+          "frame_sampling_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "guide_bootstrap_ci_ms": [
+            0.0,
+            0.0
+          ],
+          "length_bands": {
+            "0-511": {
+              "changed": 0,
+              "mean_on_changed_ms": null,
+              "mean_saved_ms": 0.0,
+              "requests": 2048
+            }
+          },
+          "mean_on_changed_ms": null,
+          "percent": 0.0,
+          "same_next_token_on_changed": 0,
+          "same_worker_on_changed": 0,
+          "saved_ms": 0.0,
+          "slower_on_changed": 0
+        }
+      },
+      "eligible": 0,
+      "forced_fresh": [
+        0,
+        0
+      ],
+      "mean_ms": {
+        "A_plus": 23.3752513875,
+        "A_star": 23.3752513875,
+        "B": 23.3752513875,
+        "C": 23.3752513875
+      },
+      "next_token_matches_ordinary_same_split": [
+        0,
+        0
+      ],
+      "opportunity": 0,
+      "prompt_median": 149.0,
+      "requests": 2048,
+      "sampled": 40,
+      "sampled_first_token_equal_to_C": {
+        "A_plus": 40,
+        "A_star": 40,
+        "B": 40,
+        "C": 40
+      },
+      "saved_vs_same_worker_ordinary_ms": {
+        "A_plus": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "A_star": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "B": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "C": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "two_histories": 0,
+      "verified": {
+        "A_plus": 0,
+        "A_star": 0,
+        "B": 0,
+        "C": 0
+      }
+    }
+  }
+}
