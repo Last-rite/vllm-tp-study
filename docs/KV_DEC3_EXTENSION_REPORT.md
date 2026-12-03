@@ -72,3 +72,9 @@ A larger evaluation sampled **4,096 of 8,563 affected target prompts**, with bot
 ![Cumulative differences in worker assignments, resident sources and cache coverage at light load](figures/kv-dec3-light-load-path.png)
 
 ![Mean repair regret on the long natural software-agent repository holdout](figures/kv-dec3-natural-donor-regret.png)
+
+## Does more accurate prediction improve the worker choice?
+
+On the 146 natural-tool repositories, a donor-level regression with full-context metadata averaged 55.95 rows of absolute count error. Adding the previous failed fraction reduced it to 42.19 rows, a paired improvement of 13.76 (4.54–22.69). Even its numerical error predicting the difference between workers improved, from 54.40 to 48.90. Yet routing by these predictions raised regret from 1.13 to 6.81 repair rows per request. A cost forecast may move closer to the actual gap while crossing zero in the wrong direction on an expensive request. Directly carrying forward the last fraction achieved 52.43 rows of count MAE and 12.10 rows of placement regret. [Absolute, shared and difference errors](../results/kv/overnight_residency/natural-count-primary.json)
+
+On four complete original software-tool segments, the strong router and its history augmentation were run with separate evolving caches. The H100 evaluator measured every distinct recurring donor–target pair. Of 31,141 arrivals at eight-stream interleaving, only 11 exposed both complete histories under the equal-prefix, new-repository guard. Four worker assignments changed, with a total gain of 74 accepted rows, or **0.00238 per arrival**. The corresponding one-stream and 32-stream effects were −0.00902 and −0.00032. These are actual verifier masks and simulated cache state; the input trajectories supply no cross-session timestamps. [Full case accounting](../results/kv/overnight_residency/natural-tool-causal-paths.json)

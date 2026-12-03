@@ -1,0 +1,2167 @@
+{
+  "cohort": "594a3b33a9cf1783e7090f6de149fb00bdec3e6f6b01015f4e0d251e8a2dd5dc",
+  "fit": "5d34f1c24444c89dcbc3c25e9736876818229889a90640042ec435fa5b3c13a9",
+  "groups": {
+    "1/0": {
+      "arrivals": 31141,
+      "changed_workers": 11,
+      "context_guarded": 31,
+      "history_guarded": 33,
+      "history_minus_context_accepted": -281,
+      "per_arrival": -0.009023473876882567,
+      "per_segment": [
+        -0.05655425797139483,
+        0.022041024334310103,
+        -0.002492684512842744,
+        0.0
+      ]
+    },
+    "1/128": {
+      "arrivals": 31141,
+      "changed_workers": 11,
+      "context_guarded": 32,
+      "history_guarded": 34,
+      "history_minus_context_accepted": -281,
+      "per_arrival": -0.009023473876882567,
+      "per_segment": [
+        -0.05655425797139483,
+        0.022041024334310103,
+        -0.002492684512842744,
+        0.0
+      ]
+    },
+    "32/0": {
+      "arrivals": 31141,
+      "changed_workers": 4,
+      "context_guarded": 9,
+      "history_guarded": 9,
+      "history_minus_context_accepted": -10,
+      "per_arrival": -0.0003211200667929739,
+      "per_segment": [
+        0.0,
+        -0.0012740476493820869,
+        0.0,
+        0.0
+      ]
+    },
+    "32/128": {
+      "arrivals": 31141,
+      "changed_workers": 4,
+      "context_guarded": 10,
+      "history_guarded": 10,
+      "history_minus_context_accepted": -10,
+      "per_arrival": -0.0003211200667929739,
+      "per_segment": [
+        0.0,
+        -0.0012740476493820869,
+        0.0,
+        0.0
+      ]
+    },
+    "8/0": {
+      "arrivals": 31141,
+      "changed_workers": 4,
+      "context_guarded": 11,
+      "history_guarded": 11,
+      "history_minus_context_accepted": 74,
+      "per_arrival": 0.002376288494268007,
+      "per_segment": [
+        -0.0014433801338407032,
+        0.010829405019747738,
+        0.0,
+        0.0
+      ]
+    },
+    "8/128": {
+      "arrivals": 31141,
+      "changed_workers": 4,
+      "context_guarded": 11,
+      "history_guarded": 11,
+      "history_minus_context_accepted": 74,
+      "per_arrival": 0.002376288494268007,
+      "per_segment": [
+        -0.0014433801338407032,
+        0.010829405019747738,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "individual": {
+    "00-15/1/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 602,
+            "guarded": 2,
+            "partial_verifications": 948,
+            "published_complete": 948,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "36e8efdfbd3754b8e5a5eab8c3acae72b820b640aebf8b363d2499880710ddca",
+          "source_sha": "9327940c780dcc3dca81b6d4002d0cf594a13acf64a6f22b12b2c91d5ae97f7a",
+          "verified_generation_proofs": 0,
+          "work": [
+            5187872,
+            5810265,
+            5248953
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 602,
+            "guarded": 2,
+            "partial_verifications": 948,
+            "published_complete": 948,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "33c135d429d1f215be0932c40cabb1ff7b61ec1f5c56a725a08c8a818dfa5025",
+          "route_sha": "ab814e48ae24ad18e016d68ec38c5ec94b3555557d8bf2dee6a5ca410108507e",
+          "source_sha": "be35255cf0fee8a37219da09a21e6db9b859e67de82e1671e00e32ee82644e8b",
+          "verified_generation_proofs": 2,
+          "work": [
+            5187872,
+            5810265,
+            5248953
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 602,
+            "guarded": 2,
+            "partial_verifications": 948,
+            "published_complete": 948,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "341c25cf2313abf6f90d250f2f5dcecacfd592dc9bac4bf23e87d9ac8e76422e",
+          "route_sha": "32019f84477b1bb6ee66d6fd4104ef85bfb63b74c517971096540d7d072691bb",
+          "source_sha": "5b746d704f32524d19b6f84abfaa83019845872201d0be5855db4f9b3069fd35",
+          "verified_generation_proofs": 2,
+          "work": [
+            5187872,
+            5810265,
+            5248953
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": 4341,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 2,
+          "changed_worker": 2,
+          "changes_at_shared_opportunity": 2,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": 4341,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 2
+        }
+      }
+    },
+    "00-15/1/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 602,
+            "guarded": 2,
+            "partial_verifications": 948,
+            "published_complete": 948,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "36e8efdfbd3754b8e5a5eab8c3acae72b820b640aebf8b363d2499880710ddca",
+          "source_sha": "9327940c780dcc3dca81b6d4002d0cf594a13acf64a6f22b12b2c91d5ae97f7a",
+          "verified_generation_proofs": 0,
+          "work": [
+            5187872,
+            5810265,
+            5248953
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 602,
+            "guarded": 2,
+            "partial_verifications": 948,
+            "published_complete": 948,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "33c135d429d1f215be0932c40cabb1ff7b61ec1f5c56a725a08c8a818dfa5025",
+          "route_sha": "ab814e48ae24ad18e016d68ec38c5ec94b3555557d8bf2dee6a5ca410108507e",
+          "source_sha": "be35255cf0fee8a37219da09a21e6db9b859e67de82e1671e00e32ee82644e8b",
+          "verified_generation_proofs": 2,
+          "work": [
+            5187872,
+            5810265,
+            5248953
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 602,
+            "guarded": 2,
+            "partial_verifications": 948,
+            "published_complete": 948,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "341c25cf2313abf6f90d250f2f5dcecacfd592dc9bac4bf23e87d9ac8e76422e",
+          "route_sha": "32019f84477b1bb6ee66d6fd4104ef85bfb63b74c517971096540d7d072691bb",
+          "source_sha": "5b746d704f32524d19b6f84abfaa83019845872201d0be5855db4f9b3069fd35",
+          "verified_generation_proofs": 2,
+          "work": [
+            5187872,
+            5810265,
+            5248953
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": 4341,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 2,
+          "changed_worker": 2,
+          "changes_at_shared_opportunity": 2,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": 4341,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 2
+        }
+      }
+    },
+    "00-15/32/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 544,
+            "partial_verifications": 996,
+            "published_complete": 996,
+            "raw_ready": 1
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "d050e3ff79fbf5c31544631c094a9a10a24bcb1c2d8a0b60fd42be13396fb239",
+          "source_sha": "1d371c546b0536b3c830ff3bea282dfe952214a7f1e451a434f32dd977e38671",
+          "verified_generation_proofs": 0,
+          "work": [
+            3707888,
+            4377275,
+            3786140
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 544,
+            "partial_verifications": 996,
+            "published_complete": 996,
+            "raw_ready": 1
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "d050e3ff79fbf5c31544631c094a9a10a24bcb1c2d8a0b60fd42be13396fb239",
+          "source_sha": "1d371c546b0536b3c830ff3bea282dfe952214a7f1e451a434f32dd977e38671",
+          "verified_generation_proofs": 0,
+          "work": [
+            3707888,
+            4377275,
+            3786140
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 544,
+            "partial_verifications": 996,
+            "published_complete": 996,
+            "raw_ready": 1
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "d050e3ff79fbf5c31544631c094a9a10a24bcb1c2d8a0b60fd42be13396fb239",
+          "source_sha": "1d371c546b0536b3c830ff3bea282dfe952214a7f1e451a434f32dd977e38671",
+          "verified_generation_proofs": 0,
+          "work": [
+            3707888,
+            4377275,
+            3786140
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        }
+      }
+    },
+    "00-15/32/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 544,
+            "guarded": 1,
+            "partial_verifications": 996,
+            "published_complete": 996,
+            "raw_ready": 1
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "d050e3ff79fbf5c31544631c094a9a10a24bcb1c2d8a0b60fd42be13396fb239",
+          "source_sha": "1d371c546b0536b3c830ff3bea282dfe952214a7f1e451a434f32dd977e38671",
+          "verified_generation_proofs": 0,
+          "work": [
+            3707888,
+            4377275,
+            3786140
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 544,
+            "guarded": 1,
+            "partial_verifications": 996,
+            "published_complete": 996,
+            "raw_ready": 1
+          },
+          "past_receipt_proof": "e07acc06c6dcf43966b5003ac438a01bd7891779dd8bec6d0188d64c62766337",
+          "route_sha": "d050e3ff79fbf5c31544631c094a9a10a24bcb1c2d8a0b60fd42be13396fb239",
+          "source_sha": "1d371c546b0536b3c830ff3bea282dfe952214a7f1e451a434f32dd977e38671",
+          "verified_generation_proofs": 1,
+          "work": [
+            3707888,
+            4377275,
+            3786140
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 544,
+            "guarded": 1,
+            "partial_verifications": 996,
+            "published_complete": 996,
+            "raw_ready": 1
+          },
+          "past_receipt_proof": "e07acc06c6dcf43966b5003ac438a01bd7891779dd8bec6d0188d64c62766337",
+          "route_sha": "d050e3ff79fbf5c31544631c094a9a10a24bcb1c2d8a0b60fd42be13396fb239",
+          "source_sha": "1d371c546b0536b3c830ff3bea282dfe952214a7f1e451a434f32dd977e38671",
+          "verified_generation_proofs": 1,
+          "work": [
+            3707888,
+            4377275,
+            3786140
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 1
+        }
+      }
+    },
+    "00-15/8/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 597,
+            "guarded": 1,
+            "partial_verifications": 943,
+            "published_complete": 943,
+            "raw_ready": 3
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "a57bc809263819f18147e6aed39c2d7bf6fefdc60c9f42cb04ff9f2baef42163",
+          "source_sha": "5e819621e80d5fa841c8814b41b97db55176883e19a29eb9c9121b160746b35b",
+          "verified_generation_proofs": 0,
+          "work": [
+            5209888,
+            5827708,
+            5269520
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 597,
+            "guarded": 1,
+            "partial_verifications": 943,
+            "published_complete": 943,
+            "raw_ready": 3
+          },
+          "past_receipt_proof": "4c512a80d8c5831e981fbe0e17076885862613f606722fb70a5cda4454ca4578",
+          "route_sha": "34bce6445269f46419c4981b2883a3ec7f4c3fd87716aedf72b2d9cab5fd92dc",
+          "source_sha": "5fb04f77fbb9cd287bcb314daae1fe82686600db6b38b809e698ce3d196b162e",
+          "verified_generation_proofs": 1,
+          "work": [
+            5209888,
+            5827708,
+            5269520
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 597,
+            "guarded": 1,
+            "partial_verifications": 943,
+            "published_complete": 943,
+            "raw_ready": 3
+          },
+          "past_receipt_proof": "4c512a80d8c5831e981fbe0e17076885862613f606722fb70a5cda4454ca4578",
+          "route_sha": "34bce6445269f46419c4981b2883a3ec7f4c3fd87716aedf72b2d9cab5fd92dc",
+          "source_sha": "5fb04f77fbb9cd287bcb314daae1fe82686600db6b38b809e698ce3d196b162e",
+          "verified_generation_proofs": 1,
+          "work": [
+            5209888,
+            5827708,
+            5269520
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": 4284,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 1
+        }
+      }
+    },
+    "00-15/8/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 597,
+            "guarded": 1,
+            "partial_verifications": 943,
+            "published_complete": 943,
+            "raw_ready": 3
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "a57bc809263819f18147e6aed39c2d7bf6fefdc60c9f42cb04ff9f2baef42163",
+          "source_sha": "5e819621e80d5fa841c8814b41b97db55176883e19a29eb9c9121b160746b35b",
+          "verified_generation_proofs": 0,
+          "work": [
+            5209888,
+            5827708,
+            5269520
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 597,
+            "guarded": 1,
+            "partial_verifications": 943,
+            "published_complete": 943,
+            "raw_ready": 3
+          },
+          "past_receipt_proof": "4c512a80d8c5831e981fbe0e17076885862613f606722fb70a5cda4454ca4578",
+          "route_sha": "34bce6445269f46419c4981b2883a3ec7f4c3fd87716aedf72b2d9cab5fd92dc",
+          "source_sha": "5fb04f77fbb9cd287bcb314daae1fe82686600db6b38b809e698ce3d196b162e",
+          "verified_generation_proofs": 1,
+          "work": [
+            5209888,
+            5827708,
+            5269520
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 6444,
+            "exact_hits": 597,
+            "guarded": 1,
+            "partial_verifications": 943,
+            "published_complete": 943,
+            "raw_ready": 3
+          },
+          "past_receipt_proof": "4c512a80d8c5831e981fbe0e17076885862613f606722fb70a5cda4454ca4578",
+          "route_sha": "34bce6445269f46419c4981b2883a3ec7f4c3fd87716aedf72b2d9cab5fd92dc",
+          "source_sha": "5fb04f77fbb9cd287bcb314daae1fe82686600db6b38b809e698ce3d196b162e",
+          "verified_generation_proofs": 1,
+          "work": [
+            5209888,
+            5827708,
+            5269520
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": 4284,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 1
+        }
+      }
+    },
+    "03-22/1/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1802,
+            "guarded": 6,
+            "partial_verifications": 1101,
+            "published_complete": 1101,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "6e812f665950837619a448029960db73a931953c9b47e6c25f473158dc1326c1",
+          "source_sha": "8df8344902aebe3480aded35ed2612aaaa01511ca5bedd185f52fe4cecffb928",
+          "verified_generation_proofs": 0,
+          "work": [
+            11074512,
+            11953464,
+            11155589
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1802,
+            "guarded": 7,
+            "partial_verifications": 1101,
+            "published_complete": 1101,
+            "raw_ready": 16
+          },
+          "past_receipt_proof": "64d53a69e9630e9db42d3e9954860711b3752465429a1160bfee4a64c6beecda",
+          "route_sha": "b0a2cae2be41e7dfe8e9954bf50ca0990e08e331530e0429d530f595d00f2fbe",
+          "source_sha": "881a0ecd9a3b1f6635f38dd3a56396d9e3c20381e1d32104f831be5f14263a56",
+          "verified_generation_proofs": 7,
+          "work": [
+            11074512,
+            11953464,
+            11155725
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1802,
+            "guarded": 7,
+            "partial_verifications": 1101,
+            "published_complete": 1101,
+            "raw_ready": 16
+          },
+          "past_receipt_proof": "7ae94d22e8903dc108c3b74cff358322b6254245c0f5f0fbdf5f0bb8ba8c6022",
+          "route_sha": "59a547a0a0951db8a66a6a7d474027dc31baf7d629a078d16c6955802951d6d0",
+          "source_sha": "9d486ab92ee73075d5e8b6063e20a0f579c7acfbd4c388bc9a480ccd542f56aa",
+          "verified_generation_proofs": 7,
+          "work": [
+            11074512,
+            11953464,
+            11155702
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 113,
+          "accepted_delta_per_arrival": 0.012246667389183917,
+          "changed_origin": 6,
+          "changed_worker": 6,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 1211,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -23,
+          "accepted_delta_per_arrival": -0.002492684512842744,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 1,
+          "changes_to_accepted_coverage": 1,
+          "first_changed": 4271,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 7
+        }
+      }
+    },
+    "03-22/1/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1802,
+            "guarded": 6,
+            "partial_verifications": 1101,
+            "published_complete": 1101,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "6e812f665950837619a448029960db73a931953c9b47e6c25f473158dc1326c1",
+          "source_sha": "8df8344902aebe3480aded35ed2612aaaa01511ca5bedd185f52fe4cecffb928",
+          "verified_generation_proofs": 0,
+          "work": [
+            11074512,
+            11953464,
+            11155589
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1802,
+            "guarded": 7,
+            "partial_verifications": 1101,
+            "published_complete": 1101,
+            "raw_ready": 16
+          },
+          "past_receipt_proof": "64d53a69e9630e9db42d3e9954860711b3752465429a1160bfee4a64c6beecda",
+          "route_sha": "b0a2cae2be41e7dfe8e9954bf50ca0990e08e331530e0429d530f595d00f2fbe",
+          "source_sha": "881a0ecd9a3b1f6635f38dd3a56396d9e3c20381e1d32104f831be5f14263a56",
+          "verified_generation_proofs": 7,
+          "work": [
+            11074512,
+            11953464,
+            11155725
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1802,
+            "guarded": 7,
+            "partial_verifications": 1101,
+            "published_complete": 1101,
+            "raw_ready": 16
+          },
+          "past_receipt_proof": "7ae94d22e8903dc108c3b74cff358322b6254245c0f5f0fbdf5f0bb8ba8c6022",
+          "route_sha": "59a547a0a0951db8a66a6a7d474027dc31baf7d629a078d16c6955802951d6d0",
+          "source_sha": "9d486ab92ee73075d5e8b6063e20a0f579c7acfbd4c388bc9a480ccd542f56aa",
+          "verified_generation_proofs": 7,
+          "work": [
+            11074512,
+            11953464,
+            11155702
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 113,
+          "accepted_delta_per_arrival": 0.012246667389183917,
+          "changed_origin": 6,
+          "changed_worker": 6,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 1211,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -23,
+          "accepted_delta_per_arrival": -0.002492684512842744,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 1,
+          "changes_to_accepted_coverage": 1,
+          "first_changed": 4271,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 7
+        }
+      }
+    },
+    "03-22/32/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 971,
+            "partial_verifications": 1115,
+            "published_complete": 1115,
+            "raw_ready": 19
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "0ac63d760b317ef1ec914d6d7effd61ac23157f695086eb2033d5d6fbbe0fa80",
+          "source_sha": "cff99b1ff206350b460ab9e46f54241575255e1c405d9d1eadeea02989c7f5c3",
+          "verified_generation_proofs": 0,
+          "work": [
+            6100880,
+            6996319,
+            6201568
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 971,
+            "partial_verifications": 1115,
+            "published_complete": 1115,
+            "raw_ready": 19
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "0ac63d760b317ef1ec914d6d7effd61ac23157f695086eb2033d5d6fbbe0fa80",
+          "source_sha": "cff99b1ff206350b460ab9e46f54241575255e1c405d9d1eadeea02989c7f5c3",
+          "verified_generation_proofs": 0,
+          "work": [
+            6100880,
+            6996319,
+            6201568
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 971,
+            "partial_verifications": 1115,
+            "published_complete": 1115,
+            "raw_ready": 19
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "0ac63d760b317ef1ec914d6d7effd61ac23157f695086eb2033d5d6fbbe0fa80",
+          "source_sha": "cff99b1ff206350b460ab9e46f54241575255e1c405d9d1eadeea02989c7f5c3",
+          "verified_generation_proofs": 0,
+          "work": [
+            6100880,
+            6996319,
+            6201568
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        }
+      }
+    },
+    "03-22/32/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 971,
+            "partial_verifications": 1115,
+            "published_complete": 1115,
+            "raw_ready": 19
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "0ac63d760b317ef1ec914d6d7effd61ac23157f695086eb2033d5d6fbbe0fa80",
+          "source_sha": "cff99b1ff206350b460ab9e46f54241575255e1c405d9d1eadeea02989c7f5c3",
+          "verified_generation_proofs": 0,
+          "work": [
+            6100880,
+            6996319,
+            6201568
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 971,
+            "partial_verifications": 1115,
+            "published_complete": 1115,
+            "raw_ready": 19
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "0ac63d760b317ef1ec914d6d7effd61ac23157f695086eb2033d5d6fbbe0fa80",
+          "source_sha": "cff99b1ff206350b460ab9e46f54241575255e1c405d9d1eadeea02989c7f5c3",
+          "verified_generation_proofs": 0,
+          "work": [
+            6100880,
+            6996319,
+            6201568
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 971,
+            "partial_verifications": 1115,
+            "published_complete": 1115,
+            "raw_ready": 19
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "0ac63d760b317ef1ec914d6d7effd61ac23157f695086eb2033d5d6fbbe0fa80",
+          "source_sha": "cff99b1ff206350b460ab9e46f54241575255e1c405d9d1eadeea02989c7f5c3",
+          "verified_generation_proofs": 0,
+          "work": [
+            6100880,
+            6996319,
+            6201568
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        }
+      }
+    },
+    "03-22/8/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1717,
+            "partial_verifications": 1102,
+            "published_complete": 1102,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "38d761bfc4f0f1af681f5d00884f2b8c5191777c279fa8a9c5c2499a15fedebe",
+          "source_sha": "62c2b2ba7c951fb7d3296cabd596167556e37b8741969952b8d28bf1f469eaad",
+          "verified_generation_proofs": 0,
+          "work": [
+            10756656,
+            11642196,
+            10850133
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1717,
+            "partial_verifications": 1102,
+            "published_complete": 1102,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "38d761bfc4f0f1af681f5d00884f2b8c5191777c279fa8a9c5c2499a15fedebe",
+          "source_sha": "62c2b2ba7c951fb7d3296cabd596167556e37b8741969952b8d28bf1f469eaad",
+          "verified_generation_proofs": 0,
+          "work": [
+            10756656,
+            11642196,
+            10850133
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1717,
+            "partial_verifications": 1102,
+            "published_complete": 1102,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "38d761bfc4f0f1af681f5d00884f2b8c5191777c279fa8a9c5c2499a15fedebe",
+          "source_sha": "62c2b2ba7c951fb7d3296cabd596167556e37b8741969952b8d28bf1f469eaad",
+          "verified_generation_proofs": 0,
+          "work": [
+            10756656,
+            11642196,
+            10850133
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        }
+      }
+    },
+    "03-22/8/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1717,
+            "partial_verifications": 1102,
+            "published_complete": 1102,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "38d761bfc4f0f1af681f5d00884f2b8c5191777c279fa8a9c5c2499a15fedebe",
+          "source_sha": "62c2b2ba7c951fb7d3296cabd596167556e37b8741969952b8d28bf1f469eaad",
+          "verified_generation_proofs": 0,
+          "work": [
+            10756656,
+            11642196,
+            10850133
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1717,
+            "partial_verifications": 1102,
+            "published_complete": 1102,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "38d761bfc4f0f1af681f5d00884f2b8c5191777c279fa8a9c5c2499a15fedebe",
+          "source_sha": "62c2b2ba7c951fb7d3296cabd596167556e37b8741969952b8d28bf1f469eaad",
+          "verified_generation_proofs": 0,
+          "work": [
+            10756656,
+            11642196,
+            10850133
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 9227,
+            "exact_hits": 1717,
+            "partial_verifications": 1102,
+            "published_complete": 1102,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "38d761bfc4f0f1af681f5d00884f2b8c5191777c279fa8a9c5c2499a15fedebe",
+          "source_sha": "62c2b2ba7c951fb7d3296cabd596167556e37b8741969952b8d28bf1f469eaad",
+          "verified_generation_proofs": 0,
+          "work": [
+            10756656,
+            11642196,
+            10850133
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        }
+      }
+    },
+    "07-22/1/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1644,
+            "guarded": 12,
+            "partial_verifications": 917,
+            "published_complete": 917,
+            "raw_ready": 16
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "64f76aa7028c98737baaaa3f74613c164c4ce1e5346dadeba98aeea3d03a0b6b",
+          "source_sha": "1e5cae85ea0d3a0ba0ceedbeb6c3f81e8cc6c6fb398d35b91c3bc7c5001f7dde",
+          "verified_generation_proofs": 0,
+          "work": [
+            9565792,
+            10389207,
+            9670124
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1644,
+            "guarded": 9,
+            "partial_verifications": 916,
+            "published_complete": 916,
+            "raw_ready": 11
+          },
+          "past_receipt_proof": "0eec13434fffa456e868c9747be8574cb45aea87cd9ee8f6ee37148d9e81620b",
+          "route_sha": "6117d0028acf535bbd1b185464e2fec7cd5386fce80523fe2a6d1f21b8f9b3ad",
+          "source_sha": "0a533f7547e7aae22594649f3009d62145657ea920638ab6fc1f256afae028d2",
+          "verified_generation_proofs": 9,
+          "work": [
+            9565792,
+            10388080,
+            9669978
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1644,
+            "guarded": 11,
+            "partial_verifications": 917,
+            "published_complete": 917,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "8065f099392d72ba6472539d30e9ae2dd0c45c764dea48683191829f4cb0b864",
+          "route_sha": "93f0666b908db5aca9ed4078b78648044ffb5f73e0854cb8f4f5e07846eab633",
+          "source_sha": "ca759d908bbd2f3f9925cd89cf1bc209bee9443b1b8a89573579d3442a5b5f51",
+          "verified_generation_proofs": 11,
+          "work": [
+            9565792,
+            10389207,
+            9670151
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 27,
+          "accepted_delta_per_arrival": 0.0034399286533316345,
+          "changed_origin": 6,
+          "changed_worker": 6,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 3,
+          "first_changed": 5603,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 173,
+          "accepted_delta_per_arrival": 0.022041024334310103,
+          "changed_origin": 15,
+          "changed_worker": 6,
+          "changes_at_shared_opportunity": 3,
+          "changes_to_accepted_coverage": 3,
+          "first_changed": 5434,
+          "prefix_delta": 0,
+          "raw_delta": 1127,
+          "shared_opportunities": 7
+        }
+      }
+    },
+    "07-22/1/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1644,
+            "guarded": 13,
+            "partial_verifications": 917,
+            "published_complete": 917,
+            "raw_ready": 16
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "64f76aa7028c98737baaaa3f74613c164c4ce1e5346dadeba98aeea3d03a0b6b",
+          "source_sha": "1e5cae85ea0d3a0ba0ceedbeb6c3f81e8cc6c6fb398d35b91c3bc7c5001f7dde",
+          "verified_generation_proofs": 0,
+          "work": [
+            9565792,
+            10389207,
+            9670124
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1644,
+            "guarded": 10,
+            "partial_verifications": 916,
+            "published_complete": 916,
+            "raw_ready": 11
+          },
+          "past_receipt_proof": "bc57dffcdf6c3fb53df4d607e0c152922a2b84cad97847316f25ece5de65d961",
+          "route_sha": "19c855a9a8027a00418c4dd8c96de7c8958294738a6d4895d1c440da50886d23",
+          "source_sha": "585227743bb2440a6098b66a2e97a87a0fcc1cbe5f716c9d5e4ca54a19a00ab1",
+          "verified_generation_proofs": 10,
+          "work": [
+            9565776,
+            10388064,
+            9670081
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1644,
+            "guarded": 12,
+            "partial_verifications": 917,
+            "published_complete": 917,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "c9a9c3e731ab61e527d9c7814f186c6bf37749c55888d837271503e16dbf7f1e",
+          "route_sha": "714afb4fbbe1b2adfe1a79c17aefd1d922264cee8a75d19e443e8086312d63e1",
+          "source_sha": "b91c535d4a53d307c26c0e7b5707bdb40f59e0077c33cbd5d04a66900daa3205",
+          "verified_generation_proofs": 12,
+          "work": [
+            9565776,
+            10389191,
+            9670254
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 130,
+          "accepted_delta_per_arrival": 0.01656261944196713,
+          "changed_origin": 7,
+          "changed_worker": 7,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 4,
+          "first_changed": 5288,
+          "prefix_delta": -16,
+          "raw_delta": -16,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 173,
+          "accepted_delta_per_arrival": 0.022041024334310103,
+          "changed_origin": 15,
+          "changed_worker": 6,
+          "changes_at_shared_opportunity": 3,
+          "changes_to_accepted_coverage": 3,
+          "first_changed": 5434,
+          "prefix_delta": 0,
+          "raw_delta": 1127,
+          "shared_opportunities": 8
+        }
+      }
+    },
+    "07-22/32/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1230,
+            "guarded": 1,
+            "partial_verifications": 958,
+            "published_complete": 958,
+            "raw_ready": 2
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "4457ecdf8c2f55403f2001aa037b0a08e847393032121cd608b5810405742697",
+          "source_sha": "b6640cbbcf3eeb6853e78247c7de8ffb9a19c44029ef02b3c105db910bdcc14b",
+          "verified_generation_proofs": 0,
+          "work": [
+            6339936,
+            7212415,
+            6482275
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1230,
+            "guarded": 6,
+            "partial_verifications": 958,
+            "published_complete": 958,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "a18d3a349c91cb1c2449aacb519aee378fe57cc98576055455507db288361c6a",
+          "route_sha": "feec2ca81aff755f27c15fc6ba42f316f703e7065483ec7176e1e593f8d20ef4",
+          "source_sha": "3c98dd6c0cbb0fdf9462f72443480e50a934fff9ce2370d0f368ac7e60bd9ed1",
+          "verified_generation_proofs": 6,
+          "work": [
+            6339936,
+            7212415,
+            6482271
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1230,
+            "guarded": 6,
+            "partial_verifications": 958,
+            "published_complete": 958,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "0516455d5d27c6dd1ba563e2973bd3af7fe86e4acd8391b7ceeb393b679073c9",
+          "route_sha": "ceed8a4eebfb548229efa6b14606c894020808e90bc2c1e3bfd757e8e96cf962",
+          "source_sha": "7af43dd799d13d1c605fd796634cf2d05b02d3d3b0fdef9fb959807adee06dd3",
+          "verified_generation_proofs": 6,
+          "work": [
+            6339936,
+            7212415,
+            6482261
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": -14,
+          "accepted_delta_per_arrival": -0.0017836667091349217,
+          "changed_origin": 4,
+          "changed_worker": 4,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 2,
+          "first_changed": 6035,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -10,
+          "accepted_delta_per_arrival": -0.0012740476493820869,
+          "changed_origin": 4,
+          "changed_worker": 4,
+          "changes_at_shared_opportunity": 4,
+          "changes_to_accepted_coverage": 2,
+          "first_changed": 6162,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 6
+        }
+      }
+    },
+    "07-22/32/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1230,
+            "guarded": 1,
+            "partial_verifications": 958,
+            "published_complete": 958,
+            "raw_ready": 2
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "4457ecdf8c2f55403f2001aa037b0a08e847393032121cd608b5810405742697",
+          "source_sha": "b6640cbbcf3eeb6853e78247c7de8ffb9a19c44029ef02b3c105db910bdcc14b",
+          "verified_generation_proofs": 0,
+          "work": [
+            6339936,
+            7212415,
+            6482275
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1230,
+            "guarded": 6,
+            "partial_verifications": 958,
+            "published_complete": 958,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "a18d3a349c91cb1c2449aacb519aee378fe57cc98576055455507db288361c6a",
+          "route_sha": "feec2ca81aff755f27c15fc6ba42f316f703e7065483ec7176e1e593f8d20ef4",
+          "source_sha": "3c98dd6c0cbb0fdf9462f72443480e50a934fff9ce2370d0f368ac7e60bd9ed1",
+          "verified_generation_proofs": 6,
+          "work": [
+            6339936,
+            7212415,
+            6482271
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1230,
+            "guarded": 6,
+            "partial_verifications": 958,
+            "published_complete": 958,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "0516455d5d27c6dd1ba563e2973bd3af7fe86e4acd8391b7ceeb393b679073c9",
+          "route_sha": "ceed8a4eebfb548229efa6b14606c894020808e90bc2c1e3bfd757e8e96cf962",
+          "source_sha": "7af43dd799d13d1c605fd796634cf2d05b02d3d3b0fdef9fb959807adee06dd3",
+          "verified_generation_proofs": 6,
+          "work": [
+            6339936,
+            7212415,
+            6482261
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": -14,
+          "accepted_delta_per_arrival": -0.0017836667091349217,
+          "changed_origin": 4,
+          "changed_worker": 4,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 2,
+          "first_changed": 6035,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -10,
+          "accepted_delta_per_arrival": -0.0012740476493820869,
+          "changed_origin": 4,
+          "changed_worker": 4,
+          "changes_at_shared_opportunity": 4,
+          "changes_to_accepted_coverage": 2,
+          "first_changed": 6162,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 6
+        }
+      }
+    },
+    "07-22/8/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1458,
+            "guarded": 5,
+            "partial_verifications": 931,
+            "published_complete": 931,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "89feb12c1b832d104846c3bb0e62cb6b65b98f3ae0b225c9f14cf701ac8138d4",
+          "source_sha": "b488cba7211fbf437b9daec5d78aea62dddd8eb663067f6ecea37043324aa5dc",
+          "verified_generation_proofs": 0,
+          "work": [
+            8820112,
+            9662076,
+            8945015
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1458,
+            "guarded": 5,
+            "partial_verifications": 931,
+            "published_complete": 931,
+            "raw_ready": 9
+          },
+          "past_receipt_proof": "4f22e03d0ac39297702957602b43334fd4e54e430964de7422d5b50a8fa35902",
+          "route_sha": "489e19022e594a6e2c8cf8c9c3c15c52fc4755eb9a04fe6b400f7cb354828d67",
+          "source_sha": "373ab39bc3081cf25eaa712bc6e40f31a601a882961f7633ed80c238c81c818a",
+          "verified_generation_proofs": 5,
+          "work": [
+            8820112,
+            9662076,
+            8945015
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1458,
+            "guarded": 5,
+            "partial_verifications": 932,
+            "published_complete": 932,
+            "raw_ready": 10
+          },
+          "past_receipt_proof": "d8e88e1a445855325cbda254681c0b3647253fbfe2f9c4ec075c8b7f304e6952",
+          "route_sha": "cd9c07ee4f057080bef13685d476b7822c7bafe6cf78d1859135919d83752f24",
+          "source_sha": "4b8a08c8459afc40aa71fad46149c7192ffa5097b1af1469d53ebf2aec7e39fe",
+          "verified_generation_proofs": 5,
+          "work": [
+            8820112,
+            9663203,
+            8945100
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 85,
+          "accepted_delta_per_arrival": 0.010829405019747738,
+          "changed_origin": 7,
+          "changed_worker": 4,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 3,
+          "first_changed": 5300,
+          "prefix_delta": 0,
+          "raw_delta": 1127,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 85,
+          "accepted_delta_per_arrival": 0.010829405019747738,
+          "changed_origin": 27,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 1,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 5479,
+          "prefix_delta": 0,
+          "raw_delta": 1127,
+          "shared_opportunities": 5
+        }
+      }
+    },
+    "07-22/8/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1458,
+            "guarded": 5,
+            "partial_verifications": 931,
+            "published_complete": 931,
+            "raw_ready": 7
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "89feb12c1b832d104846c3bb0e62cb6b65b98f3ae0b225c9f14cf701ac8138d4",
+          "source_sha": "b488cba7211fbf437b9daec5d78aea62dddd8eb663067f6ecea37043324aa5dc",
+          "verified_generation_proofs": 0,
+          "work": [
+            8820112,
+            9662076,
+            8945015
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1458,
+            "guarded": 5,
+            "partial_verifications": 931,
+            "published_complete": 931,
+            "raw_ready": 9
+          },
+          "past_receipt_proof": "4f22e03d0ac39297702957602b43334fd4e54e430964de7422d5b50a8fa35902",
+          "route_sha": "489e19022e594a6e2c8cf8c9c3c15c52fc4755eb9a04fe6b400f7cb354828d67",
+          "source_sha": "373ab39bc3081cf25eaa712bc6e40f31a601a882961f7633ed80c238c81c818a",
+          "verified_generation_proofs": 5,
+          "work": [
+            8820112,
+            9662076,
+            8945015
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7849,
+            "exact_hits": 1458,
+            "guarded": 5,
+            "partial_verifications": 932,
+            "published_complete": 932,
+            "raw_ready": 10
+          },
+          "past_receipt_proof": "d8e88e1a445855325cbda254681c0b3647253fbfe2f9c4ec075c8b7f304e6952",
+          "route_sha": "cd9c07ee4f057080bef13685d476b7822c7bafe6cf78d1859135919d83752f24",
+          "source_sha": "4b8a08c8459afc40aa71fad46149c7192ffa5097b1af1469d53ebf2aec7e39fe",
+          "verified_generation_proofs": 5,
+          "work": [
+            8820112,
+            9663203,
+            8945100
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 85,
+          "accepted_delta_per_arrival": 0.010829405019747738,
+          "changed_origin": 7,
+          "changed_worker": 4,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 3,
+          "first_changed": 5300,
+          "prefix_delta": 0,
+          "raw_delta": 1127,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 85,
+          "accepted_delta_per_arrival": 0.010829405019747738,
+          "changed_origin": 27,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 1,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 5479,
+          "prefix_delta": 0,
+          "raw_delta": 1127,
+          "shared_opportunities": 5
+        }
+      }
+    },
+    "11-07/1/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 2070,
+            "guarded": 13,
+            "partial_verifications": 787,
+            "published_complete": 787,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "aabb2ca59d19ba33b77db19bd4c1f267cac2e0d929af2c4586ef32625e98428c",
+          "source_sha": "8c0d203ba32666709cd6bd93d67cfe523286405967e91d0bd86790275f7d368c",
+          "verified_generation_proofs": 0,
+          "work": [
+            11802768,
+            12486004,
+            11920916
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 2070,
+            "guarded": 13,
+            "partial_verifications": 788,
+            "published_complete": 788,
+            "raw_ready": 18
+          },
+          "past_receipt_proof": "adf335bc0c78ab754afe62d5fd21931b7c1764e731a81729e4210745b5df0a63",
+          "route_sha": "f1c6b59dd552aa9bef9172463e6d7b20553176fd66ad33b4d678872b30b1e6a8",
+          "source_sha": "a1315567e83b3d4bed1e39a19b5e021b73419417e3dfe2a52f40f9a782c6ed76",
+          "verified_generation_proofs": 13,
+          "work": [
+            11802768,
+            12487309,
+            11921905
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 2070,
+            "guarded": 13,
+            "partial_verifications": 787,
+            "published_complete": 787,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "28b5cb777c3882da97e3c6fdc4f49d766b83afc7c10de5552c3e0c7bcf576a69",
+          "route_sha": "aadd8ffe88a960cff4fda9cbb5fa54d12191e0458002e4a150e95fa067f8c165",
+          "source_sha": "651af96f39ae39181e0fe78a693a773f9ed2aad5dd220b5607f7c4ca7a4c0259",
+          "verified_generation_proofs": 13,
+          "work": [
+            11802768,
+            12486004,
+            11921474
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 558,
+          "accepted_delta_per_arrival": 0.07321873769846476,
+          "changed_origin": 6,
+          "changed_worker": 6,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 995,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -431,
+          "accepted_delta_per_arrival": -0.05655425797139483,
+          "changed_origin": 4,
+          "changed_worker": 2,
+          "changes_at_shared_opportunity": 2,
+          "changes_to_accepted_coverage": 4,
+          "first_changed": 1007,
+          "prefix_delta": 0,
+          "raw_delta": -1305,
+          "shared_opportunities": 13
+        }
+      }
+    },
+    "11-07/1/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 2070,
+            "guarded": 13,
+            "partial_verifications": 787,
+            "published_complete": 787,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "aabb2ca59d19ba33b77db19bd4c1f267cac2e0d929af2c4586ef32625e98428c",
+          "source_sha": "8c0d203ba32666709cd6bd93d67cfe523286405967e91d0bd86790275f7d368c",
+          "verified_generation_proofs": 0,
+          "work": [
+            11802768,
+            12486004,
+            11920916
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 2070,
+            "guarded": 13,
+            "partial_verifications": 788,
+            "published_complete": 788,
+            "raw_ready": 18
+          },
+          "past_receipt_proof": "adf335bc0c78ab754afe62d5fd21931b7c1764e731a81729e4210745b5df0a63",
+          "route_sha": "f1c6b59dd552aa9bef9172463e6d7b20553176fd66ad33b4d678872b30b1e6a8",
+          "source_sha": "a1315567e83b3d4bed1e39a19b5e021b73419417e3dfe2a52f40f9a782c6ed76",
+          "verified_generation_proofs": 13,
+          "work": [
+            11802768,
+            12487309,
+            11921905
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 2070,
+            "guarded": 13,
+            "partial_verifications": 787,
+            "published_complete": 787,
+            "raw_ready": 15
+          },
+          "past_receipt_proof": "28b5cb777c3882da97e3c6fdc4f49d766b83afc7c10de5552c3e0c7bcf576a69",
+          "route_sha": "aadd8ffe88a960cff4fda9cbb5fa54d12191e0458002e4a150e95fa067f8c165",
+          "source_sha": "651af96f39ae39181e0fe78a693a773f9ed2aad5dd220b5607f7c4ca7a4c0259",
+          "verified_generation_proofs": 13,
+          "work": [
+            11802768,
+            12486004,
+            11921474
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 558,
+          "accepted_delta_per_arrival": 0.07321873769846476,
+          "changed_origin": 6,
+          "changed_worker": 6,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 995,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -431,
+          "accepted_delta_per_arrival": -0.05655425797139483,
+          "changed_origin": 4,
+          "changed_worker": 2,
+          "changes_at_shared_opportunity": 2,
+          "changes_to_accepted_coverage": 4,
+          "first_changed": 1007,
+          "prefix_delta": 0,
+          "raw_delta": -1305,
+          "shared_opportunities": 13
+        }
+      }
+    },
+    "11-07/32/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1405,
+            "guarded": 3,
+            "partial_verifications": 818,
+            "published_complete": 818,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "d1e8780542f4922d3e9eb5e769f78d1d3969e507a85cd8719f93e9454b962d40",
+          "source_sha": "1438d736d7925a4ce7a6f0e9fca1f0055d2759fe1dcd544e79f7570de30a927b",
+          "verified_generation_proofs": 0,
+          "work": [
+            7917936,
+            8642825,
+            8062801
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1405,
+            "guarded": 3,
+            "partial_verifications": 818,
+            "published_complete": 818,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "7176c52be7564da27cfde506203229f2c0d577add436c451bca0aca8bc533d54",
+          "route_sha": "91d1d06a9230d0b7a9df4d604b4f905fc8a1a3d52ebf647532f8eb731302ea96",
+          "source_sha": "8d67dcaf32369ce2087ef7b6d13de85a6ba85833cc7d1bb323fc66fe3e702ac4",
+          "verified_generation_proofs": 3,
+          "work": [
+            7917936,
+            8642825,
+            8062802
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1405,
+            "guarded": 3,
+            "partial_verifications": 818,
+            "published_complete": 818,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "7176c52be7564da27cfde506203229f2c0d577add436c451bca0aca8bc533d54",
+          "route_sha": "91d1d06a9230d0b7a9df4d604b4f905fc8a1a3d52ebf647532f8eb731302ea96",
+          "source_sha": "8d67dcaf32369ce2087ef7b6d13de85a6ba85833cc7d1bb323fc66fe3e702ac4",
+          "verified_generation_proofs": 3,
+          "work": [
+            7917936,
+            8642825,
+            8062802
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 1,
+          "accepted_delta_per_arrival": 0.0001312163758037003,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 1,
+          "first_changed": 6631,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 3
+        }
+      }
+    },
+    "11-07/32/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1405,
+            "guarded": 3,
+            "partial_verifications": 818,
+            "published_complete": 818,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "d1e8780542f4922d3e9eb5e769f78d1d3969e507a85cd8719f93e9454b962d40",
+          "source_sha": "1438d736d7925a4ce7a6f0e9fca1f0055d2759fe1dcd544e79f7570de30a927b",
+          "verified_generation_proofs": 0,
+          "work": [
+            7917936,
+            8642825,
+            8062801
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1405,
+            "guarded": 3,
+            "partial_verifications": 818,
+            "published_complete": 818,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "7176c52be7564da27cfde506203229f2c0d577add436c451bca0aca8bc533d54",
+          "route_sha": "91d1d06a9230d0b7a9df4d604b4f905fc8a1a3d52ebf647532f8eb731302ea96",
+          "source_sha": "8d67dcaf32369ce2087ef7b6d13de85a6ba85833cc7d1bb323fc66fe3e702ac4",
+          "verified_generation_proofs": 3,
+          "work": [
+            7917936,
+            8642825,
+            8062802
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1405,
+            "guarded": 3,
+            "partial_verifications": 818,
+            "published_complete": 818,
+            "raw_ready": 8
+          },
+          "past_receipt_proof": "7176c52be7564da27cfde506203229f2c0d577add436c451bca0aca8bc533d54",
+          "route_sha": "91d1d06a9230d0b7a9df4d604b4f905fc8a1a3d52ebf647532f8eb731302ea96",
+          "source_sha": "8d67dcaf32369ce2087ef7b6d13de85a6ba85833cc7d1bb323fc66fe3e702ac4",
+          "verified_generation_proofs": 3,
+          "work": [
+            7917936,
+            8642825,
+            8062802
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": 1,
+          "accepted_delta_per_arrival": 0.0001312163758037003,
+          "changed_origin": 1,
+          "changed_worker": 1,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 1,
+          "first_changed": 6631,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": 0,
+          "accepted_delta_per_arrival": 0.0,
+          "changed_origin": 0,
+          "changed_worker": 0,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 0,
+          "first_changed": null,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 3
+        }
+      }
+    },
+    "11-07/8/0": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1988,
+            "guarded": 5,
+            "partial_verifications": 790,
+            "published_complete": 790,
+            "raw_ready": 12
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "e601d3056b7698d97f4c5684e3c2586b6fbe0b2fe3c6e711e4b3eb5737e00760",
+          "source_sha": "43b45f828a1813c2b2ff3acc51d88d8d26037bb60c6531f7554935d18628b5da",
+          "verified_generation_proofs": 0,
+          "work": [
+            11544672,
+            12233047,
+            11668705
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1988,
+            "guarded": 5,
+            "partial_verifications": 791,
+            "published_complete": 791,
+            "raw_ready": 12
+          },
+          "past_receipt_proof": "d2a654033922017ddd526d2209ae3c1ed822b5d418d3dbae201bc5a722251610",
+          "route_sha": "d2576770a9fad0aab4d3f919997a27da64332fbaf245436d43a8b9b197808775",
+          "source_sha": "98ee5587462c8e25127e3ef4ad7a1b5d2a47bdc434a0481fa710bd4b7a36510a",
+          "verified_generation_proofs": 5,
+          "work": [
+            11543264,
+            12232944,
+            11666709
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1988,
+            "guarded": 5,
+            "partial_verifications": 791,
+            "published_complete": 791,
+            "raw_ready": 12
+          },
+          "past_receipt_proof": "4e50ea12e7e0bcce09eef7c9605410237d2dcf4497aba7c752430fba9ed972d4",
+          "route_sha": "226ba8a41a68c4b3285e6944d934dc2ccbf74ba22304f5d15a50b33a3e3920e2",
+          "source_sha": "fdb2585f5b82815160cb28281983a756c132e0824d4165dbac1b834ee38731f1",
+          "verified_generation_proofs": 5,
+          "work": [
+            11543264,
+            12232944,
+            11666698
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": -2007,
+          "accepted_delta_per_arrival": -0.2633512662380265,
+          "changed_origin": 5,
+          "changed_worker": 2,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 4782,
+          "prefix_delta": -1408,
+          "raw_delta": -103,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -11,
+          "accepted_delta_per_arrival": -0.0014433801338407032,
+          "changed_origin": 3,
+          "changed_worker": 3,
+          "changes_at_shared_opportunity": 3,
+          "changes_to_accepted_coverage": 3,
+          "first_changed": 4778,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 5
+        }
+      }
+    },
+    "11-07/8/128": {
+      "arms": {
+        "affinity": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1988,
+            "guarded": 5,
+            "partial_verifications": 790,
+            "published_complete": 790,
+            "raw_ready": 12
+          },
+          "past_receipt_proof": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "route_sha": "e601d3056b7698d97f4c5684e3c2586b6fbe0b2fe3c6e711e4b3eb5737e00760",
+          "source_sha": "43b45f828a1813c2b2ff3acc51d88d8d26037bb60c6531f7554935d18628b5da",
+          "verified_generation_proofs": 0,
+          "work": [
+            11544672,
+            12233047,
+            11668705
+          ]
+        },
+        "context": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1988,
+            "guarded": 5,
+            "partial_verifications": 791,
+            "published_complete": 791,
+            "raw_ready": 12
+          },
+          "past_receipt_proof": "d2a654033922017ddd526d2209ae3c1ed822b5d418d3dbae201bc5a722251610",
+          "route_sha": "d2576770a9fad0aab4d3f919997a27da64332fbaf245436d43a8b9b197808775",
+          "source_sha": "98ee5587462c8e25127e3ef4ad7a1b5d2a47bdc434a0481fa710bd4b7a36510a",
+          "verified_generation_proofs": 5,
+          "work": [
+            11543264,
+            12232944,
+            11666709
+          ]
+        },
+        "history": {
+          "counters": {
+            "arrivals": 7621,
+            "exact_hits": 1988,
+            "guarded": 5,
+            "partial_verifications": 791,
+            "published_complete": 791,
+            "raw_ready": 12
+          },
+          "past_receipt_proof": "4e50ea12e7e0bcce09eef7c9605410237d2dcf4497aba7c752430fba9ed972d4",
+          "route_sha": "226ba8a41a68c4b3285e6944d934dc2ccbf74ba22304f5d15a50b33a3e3920e2",
+          "source_sha": "fdb2585f5b82815160cb28281983a756c132e0824d4165dbac1b834ee38731f1",
+          "verified_generation_proofs": 5,
+          "work": [
+            11543264,
+            12232944,
+            11666698
+          ]
+        }
+      },
+      "history_minus": {
+        "affinity": {
+          "accepted_delta": -2007,
+          "accepted_delta_per_arrival": -0.2633512662380265,
+          "changed_origin": 5,
+          "changed_worker": 2,
+          "changes_at_shared_opportunity": 0,
+          "changes_to_accepted_coverage": 6,
+          "first_changed": 4782,
+          "prefix_delta": -1408,
+          "raw_delta": -103,
+          "shared_opportunities": 0
+        },
+        "context": {
+          "accepted_delta": -11,
+          "accepted_delta_per_arrival": -0.0014433801338407032,
+          "changed_origin": 3,
+          "changed_worker": 3,
+          "changes_at_shared_opportunity": 3,
+          "changes_to_accepted_coverage": 3,
+          "first_changed": 4778,
+          "prefix_delta": 0,
+          "raw_delta": 0,
+          "shared_opportunities": 5
+        }
+      }
+    }
+  },
+  "labels": "08b5226281374b6ddbe8f837e378af47eda9a88093071b2d7d052a9b12e0ec35",
+  "protocol": "d8cb078076b934375f3a7603a0caa29cb1a4a3c4323836d0d66bd3e287ca2897"
+}
