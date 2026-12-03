@@ -60,3 +60,22 @@ submitted_at,user,ngpus,minutes_limit,max_gpu_min,args,step
 2026-12-01T01:44:58+08:00,b14902075,2,6,12,"bench 2 main --disable-custom-all-reduce",N18
 2026-12-01T01:53:54+08:00,b14902075,2,4,8,"allreduce 2 --mode graph",N21
 2026-12-01T01:54:27+08:00,b14902075,2,6,12,"bench 2 main --disable-custom-all-reduce",N18
+2026-12-02T17:29:41+08:00,b14902075,1,6,6,"kv smoke",K0
+2026-12-02T17:47:22+08:00,b14902075,1,6,6,"kv smoke",K0
+2026-12-02T17:51:18+08:00,b14902075,1,6,6,"kv smoke",K0
+2026-12-02T17:55:52+08:00,b14902075,1,6,6,"kv smoke",K0
+2026-12-02T17:58:41+08:00,b14902075,1,6,6,"kv ref --case fixture --repeats 5 --pairs 2",K1
+2026-12-02T18:08:48+08:00,b14902075,1,6,6,"kv smoke",K0
+2026-12-02T18:57:53+08:00,b14902075,1,6,6,"kv ref --case fixture --sparse --dtype float32 --repeats 3 --pairs 2",K3
+2026-12-02T18:58:25+08:00,b14902075,1,6,6,"kv ref --case real --gate --sparse --tau 0.0010917953914031386 --pairs 2",K2
+2026-12-02T19:35:38+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0010917953914031386 --repeats 4",K4
+2026-12-02T23:49:35+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0010917953914031386 --repeats 4",K4
+2026-12-03T01:24:59+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0010917953914031386 --repeats 4",K4
+2026-12-03T14:27:29+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0010917953914031386 --repeats 4",K4
+2026-12-03T14:34:45+08:00,b14902075,2,6,12,"kv e3 --devices cuda:0,cuda:1 --splits test --offset 0 --n 120 --tau 0.0010917953914031386 --repeats 4",K5
+2026-12-03T15:24:55+08:00,b14902075,1,6,6,"kv curve --splits test --k 4 --repeats 3",K6
+2026-12-03T15:29:19+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --n 120 --tau 0.0010917953914031386 --repeats 4 --pad-multiple 8",K7
+2026-12-03T15:34:11+08:00,b14902075,2,6,12,"kv e3 --devices cuda:0,cuda:1 --splits test --offset 0 --n 120 --tau 0.0010917953914031386 --repeats 4",K5
+2026-12-03T15:36:49+08:00,b14902075,2,6,12,"kv e3 --devices cuda:0,cuda:1 --splits test --offset 0 --n 120 --tau 0.0010917953914031386 --repeats 4",K5
+2026-12-03T16:46:31+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0005352537555154413 --repeats 4",K4
+2026-12-03T16:53:26+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0005352537555154413 --repeats 4",K4

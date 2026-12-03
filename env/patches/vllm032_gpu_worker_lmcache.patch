@@ -1,0 +1,16 @@
+--- a/vllm/v1/worker/gpu_worker.py
++++ b/vllm/v1/worker/gpu_worker.py
+@@ -608,6 +608,13 @@
+         # for profiling and compilation so Dynamo's global-state guards remain
+         # valid when requests arrive.
+         set_torch_threads_for_runtime()
++        # [kv-executor] register model for LMCache blending
++        try:
++            from lmcache.inprocess.v1.compute.models.utils import VLLMModelTracker
++            from lmcache.inprocess.integration.vllm.utils import ENGINE_NAME
++            VLLMModelTracker.register_model(ENGINE_NAME, self.model_runner.get_model())
++        except ImportError as e:
++            logger.warning("kv-executor: LMCache model registration skipped: %s", e)
+ 
+     def update_config(self, overrides: dict[str, Any]) -> None:
+         """Apply config overrides to the worker, its model runner and the

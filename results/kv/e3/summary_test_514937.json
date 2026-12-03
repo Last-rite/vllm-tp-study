@@ -1,0 +1,156 @@
+{
+ "source": "results/kv/executor/runs_e3-test-o0_20261203-165941_514937.csv",
+ "episodes": 240,
+ "rows": 3840,
+ "status": {
+  "ok": 3840
+ },
+ "components_ms": {
+  "A": {
+   "sparse_ms": 27.3119,
+   "probe_ms": 3.9646,
+   "gate_ms": 0.5387,
+   "feedback_ms": 0.0395,
+   "assembly_ms": 0.1797,
+   "upper_ms": 22.178,
+   "head_ms": 0.4548
+  },
+  "A_null": {
+   "sparse_ms": 27.3131,
+   "probe_ms": 3.9901,
+   "gate_ms": 0.5177,
+   "feedback_ms": 0.0386,
+   "assembly_ms": 0.1782,
+   "upper_ms": 22.1705,
+   "head_ms": 0.4549
+  },
+  "B": {
+   "sparse_ms": 27.2481,
+   "probe_ms": 3.9815,
+   "gate_ms": 0.523,
+   "feedback_ms": 0.0388,
+   "assembly_ms": 0.1789,
+   "upper_ms": 21.952,
+   "head_ms": 0.4547
+  },
+  "B_null": {
+   "sparse_ms": 27.22,
+   "probe_ms": 3.9912,
+   "gate_ms": 0.5087,
+   "feedback_ms": 0.0381,
+   "assembly_ms": 0.1777,
+   "upper_ms": 21.9348,
+   "head_ms": 0.4548
+  },
+  "dense_packed": {
+   "sparse_ms": 27.9193,
+   "probe_ms": 3.9918,
+   "gate_ms": 0.003,
+   "feedback_ms": 0.003,
+   "assembly_ms": 0.0814,
+   "upper_ms": 23.3873,
+   "head_ms": 0.4554
+  }
+ },
+ "first_token_agreement": {
+  "A": 0.9542,
+  "A_null": 0.9542,
+  "B": 0.9458,
+  "B_null": 0.9458,
+  "dense_packed": 0.9875
+ },
+ "inpath_vs_hf_gate_mask": {
+  "runs": 2880,
+  "identical": 0.3792,
+  "median_rows": 1.0,
+  "max_rows": 7
+ },
+ "null_ms": {
+  "median": -0.0139,
+  "iqr": [
+   -0.0801,
+   0.0331
+  ],
+  "mad": 0.0545
+ },
+ "abs_A_minus_B_ms": {
+  "distinct_median": 0.5053,
+  "distinct_p90": 1.6936,
+  "identical_median": 0.0271,
+  "identical_n": 32
+ },
+ "gap_vs_active_row_gap": {
+  "r": 0.855,
+  "us_per_row": 23.11
+ },
+ "saving_vs_packed_all_fresh": {
+  "median_ms": 0.557,
+  "median_relative": 0.0215,
+  "frac_faster": 0.7083,
+  "us_per_removed_row": 20.29,
+  "fixed_ms": -1.034,
+  "r": 0.916,
+  "family_weighted_mean_ms": 0.8173
+ },
+ "choose_then_evaluate_gain_vs_random_ms": {
+  "mean": 0.3175,
+  "median": 0.1661,
+  "family_bootstrap_95": [
+   0.2705,
+   0.3668
+  ],
+  "families": 24
+ },
+ "policies": {
+  "source": "results/kv/e3/n42_lock_test_decisions.json",
+  "baseline": "metadata",
+  "by_policy": {
+   "history": {
+    "requests": 240,
+    "mean_ms": 26.9623,
+    "saving_vs_baseline_ms": 0.007,
+    "family_bootstrap_95": [
+     -0.0013,
+     0.0181
+    ],
+    "changed_choices": 33
+   },
+   "metadata": {
+    "requests": 240,
+    "mean_ms": 26.9693,
+    "saving_vs_baseline_ms": 0.0,
+    "family_bootstrap_95": [
+     0.0,
+     0.0
+    ],
+    "changed_choices": 0
+   },
+   "selective": {
+    "requests": 240,
+    "mean_ms": 26.9623,
+    "saving_vs_baseline_ms": 0.007,
+    "family_bootstrap_95": [
+     -0.0013,
+     0.0181
+    ],
+    "changed_choices": 33
+   },
+   "oracle_split_half": {
+    "requests": 240,
+    "mean_ms": 26.9359,
+    "saving_vs_baseline_ms": 0.0335,
+    "family_bootstrap_95": [
+     0.0128,
+     0.0582
+    ],
+    "changed_choices": null
+   }
+  }
+ },
+ "replication": {
+  "source": "results/kv/executor/runs_e3-test-o0_20261203-143316_514570.csv",
+  "episodes": 240,
+  "r": 0.407,
+  "note": "per-episode A-B in another job (repeat 0 dropped there)"
+ }
+}

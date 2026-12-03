@@ -1,0 +1,242 @@
+{
+ "meta": {
+  "created": "2026-12-02T18:58:09",
+  "host": "hgpn06",
+  "job_id": "513154",
+  "step": "K3",
+  "git": "839c240",
+  "venv": "/home/b14902075/vtp-store/venv",
+  "python": "3.11.18",
+  "argv": [
+   "ref",
+   "--model",
+   "/home/b14902075/vtp-store/hf/models/Qwen3-8B",
+   "--case",
+   "fixture",
+   "--sparse",
+   "--dtype",
+   "float32",
+   "--repeats",
+   "3",
+   "--pairs",
+   "2"
+  ],
+  "versions": {
+   "torch": "2.13.0+cu129",
+   "transformers": "5.19.0",
+   "vllm": "0.32.0+cu129",
+   "lmcache": null,
+   "lmcache_inprocess": null
+  },
+  "model": "/home/b14902075/vtp-store/hf/models/Qwen3-8B",
+  "device": "cuda",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "case": "fixture:/home/b14902075/vllm-tp-study/tests/fixtures/kv_handoff.json",
+  "request": "target-01",
+  "first_swap_layer": 5,
+  "probe_block": 4,
+  "tau": 1,
+  "n_tokens": 8,
+  "executor": "full-shape reference (HF eager)"
+ },
+ "report": {
+  "case": {
+   "request": "target-01",
+   "matched": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "unmatched": [
+    2
+   ],
+   "mandatory": [
+    7
+   ],
+   "anchors": [
+    7
+   ]
+  },
+  "note": "full-shape reference: every row is computed in every block; fresh_kv_rows_per_block counts rows whose K/V stay fresh at blocks >= first_swap_layer (no sparse timing)",
+  "bf16_repeat_max_abs_logit_diff": 0.0,
+  "dense_answer": "\n\nhi&r\n\nhi&rs\n\nhi&rs\n\nhi&rs",
+  "all_fresh_max_abs_logit_err": 0.0,
+  "all_fresh_ok": true,
+  "sparse_all_fresh_vs_dense": 2.193450927734375e-05,
+  "sparse_tol_used": 0.5,
+  "workers": {
+   "A": {
+    "forced": {
+     "generation": "A-03",
+     "fresh_positions": [
+      2,
+      7
+     ],
+     "swapped_rows": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+     ],
+     "fresh_kv_rows_per_block": {
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 2,
+      "12": 2,
+      "13": 2,
+      "14": 2,
+      "15": 2,
+      "16": 2,
+      "17": 2,
+      "18": 2,
+      "19": 2,
+      "20": 2,
+      "21": 2,
+      "22": 2,
+      "23": 2,
+      "24": 2,
+      "25": 2,
+      "26": 2,
+      "27": 2,
+      "28": 2,
+      "29": 2,
+      "30": 2,
+      "31": 2,
+      "32": 2,
+      "33": 2,
+      "34": 2,
+      "35": 2
+     },
+     "visible_keys_first_upper_block": {
+      "2": [
+       0,
+       1,
+       2
+      ],
+      "7": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     "causal_ok": true,
+     "logit_err_vs_dense": 9.967864990234375,
+     "answer": "hhi&h\nh\nh\nh\nh\nh\n\n",
+     "sparse_ms": 28.92,
+     "probe_ms": 4.4,
+     "upper_ms": 23.714,
+     "head_ms": 0.806,
+     "sparse_rows_per_upper_block": "[2]",
+     "sparse_first_token": 71,
+     "sparse_vs_full_max_abs_logit_err": 3.9577484130859375e-05,
+     "matches_fixture": true
+    }
+   },
+   "B": {
+    "forced": {
+     "generation": "B-09",
+     "fresh_positions": [
+      1,
+      2,
+      5,
+      7
+     ],
+     "swapped_rows": [
+      0,
+      3,
+      4,
+      6
+     ],
+     "fresh_kv_rows_per_block": {
+      "5": 4,
+      "6": 4,
+      "7": 4,
+      "8": 4,
+      "9": 4,
+      "10": 4,
+      "11": 4,
+      "12": 4,
+      "13": 4,
+      "14": 4,
+      "15": 4,
+      "16": 4,
+      "17": 4,
+      "18": 4,
+      "19": 4,
+      "20": 4,
+      "21": 4,
+      "22": 4,
+      "23": 4,
+      "24": 4,
+      "25": 4,
+      "26": 4,
+      "27": 4,
+      "28": 4,
+      "29": 4,
+      "30": 4,
+      "31": 4,
+      "32": 4,
+      "33": 4,
+      "34": 4,
+      "35": 4
+     },
+     "visible_keys_first_upper_block": {
+      "1": [
+       0,
+       1
+      ],
+      "2": [
+       0,
+       1,
+       2
+      ],
+      "5": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "7": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     "causal_ok": true,
+     "logit_err_vs_dense": 7.6491899490356445,
+     "answer": "r\nh\nh\nh\nh\nh\nh\nh\n",
+     "sparse_ms": 30.32,
+     "probe_ms": 4.402,
+     "upper_ms": 25.113,
+     "head_ms": 0.805,
+     "sparse_rows_per_upper_block": "[4]",
+     "sparse_first_token": 81,
+     "sparse_vs_full_max_abs_logit_err": 2.7179718017578125e-05,
+     "matches_fixture": true
+    }
+   }
+  },
+  "peak_mem_mb": 31321.2392578125
+ }
+}

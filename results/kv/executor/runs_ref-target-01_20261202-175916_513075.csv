@@ -1,0 +1,39 @@
+run_id,request,physical_device,mode,repeat,order,prefill_ms,first_token,status,max_abs_logit_err_vs_dense,bf16_tol,causal_ok,worker,generation,logical_donor,mask_ref,fresh_rows,fresh_kv_rows_per_block,answer
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,dense,0,0,306.848,198,ok,,,,,,,,,,
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,dense,1,0,26.384,198,ok,,,,,,,,,,
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,dense,2,0,25.446,198,ok,,,,,,,,,,
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,dense,3,0,25.597,198,ok,,,,,,,,,,
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,dense,4,0,25.981,198,ok,,,,,,,,,,
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,all_fresh,0,0,38.76,198,ok,0.0,0.0,True,,,,,,,
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,forced,0,0,30.966,71,ok,10.03125,0.0,True,A,A-03,A-03,"[2, 7]",2,[2],"hhi&h
+h
+h
+h
+h
+h
+
+"
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,forced,0,1,33.813,81,ok,8.0,0.0,True,B,B-09,B-09,"[1, 2, 5, 7]",4,[4],"rr
+rt
+rt
+rt
+rt
+rt
+rt
+rt"
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,forced,1,0,30.637,81,ok,8.0,0.0,True,B,B-09,B-09,"[1, 2, 5, 7]",4,[4],"rr
+rt
+rt
+rt
+rt
+rt
+rt
+rt"
+513075-2026-12-02T17:59:13,target-01,NVIDIA H100 80GB HBM3,forced,1,1,30.296,71,ok,10.03125,0.0,True,A,A-03,A-03,"[2, 7]",2,[2],"hhi&h
+h
+h
+h
+h
+h
+
+"

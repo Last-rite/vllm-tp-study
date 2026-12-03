@@ -1,0 +1,37 @@
+== step K4  experiment kv-e3  git 1f7a232
+== job 514937 on hgpn03 at Thu Dec  3 16:55:59 CST 2026  args: kv e3 --splits test --offset 0 --tau 0.0005352537555154413 --repeats 4
+== platform h100  NCCL env: 
+== venv /home/b14902075/vtp-store/venv
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+23.57 23.62 23.16 25/2442 643674
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 72.61 W, 40, 0x0000000000000001
+	[4mGPU0	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	SYS	SYS	SYS	SYS	SYS	SYS	PXB	PXB	NODE	NODE	NODE	NODE	64-67	1		N/A
+NIC0	SYS	 X 	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	SYS	PXB	 X 	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/b14902075/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 65/399 [00:00<00:00, 625.00it/s]Loading weights:  32%|███▏      | 128/399 [00:00<00:00, 473.49it/s]Loading weights:  45%|████▍     | 178/399 [00:00<00:00, 460.08it/s]Loading weights:  58%|█████▊    | 230/399 [00:00<00:00, 471.25it/s]Loading weights:  75%|███████▌  | 300/399 [00:00<00:00, 539.69it/s]Loading weights:  89%|████████▉ | 356/399 [00:00<00:00, 537.86it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 579.00it/s]
+[kvexec    13.5s] E3: 240 episodes (test, offset 0), tau 0.0005352537555154413, 4 repeats, ['0:NVIDIA H100 80GB HBM3']
+[kvexec    32.3s] 20 episodes; last 57265700dd62a815002e8211: N 706, matched 206, passed A 101 B 102
+[kvexec    49.7s] 40 episodes; last 5728151b4b864d1900164429: N 560, matched 97, passed A 15 B 19
+[kvexec    67.2s] 60 episodes; last 5726887e708984140094c918: N 745, matched 256, passed A 147 B 174
+[kvexec    84.6s] 80 episodes; last 572a1c943f37b319004786e1: N 530, matched 165, passed A 61 B 115
+[kvexec   102.3s] 100 episodes; last 5733f309d058e614000b664a: N 751, matched 227, passed A 165 B 103
+[kvexec   119.7s] 120 episodes; last 57265d08708984140094c398: N 648, matched 170, passed A 134 B 81
+[kvexec   137.4s] 140 episodes; last 572a10cd6aef051400155222: N 777, matched 256, passed A 180 B 180
+[kvexec   154.1s] 160 episodes; last 56dfb0c8231d4119001abc84: N 618, matched 95, passed A 13 B 13
+[kvexec   170.8s] 180 episodes; last 572647e2dd62a815002e805c: N 674, matched 156, passed A 48 B 57
+[kvexec   187.2s] 200 episodes; last 57300888b2c2fd1400568775: N 521, matched 163, passed A 47 B 76
+[kvexec   204.0s] 220 episodes; last 5730ab288ab72b1400f9c657: N 622, matched 154, passed A 66 B 67
+[kvexec   221.0s] 240 episodes; last 57287ccb2ca10214002da3da: N 733, matched 256, passed A 162 B 193
+[kvexec   221.0s] done 240 episodes; {'episodes_done': 240, 'skipped': [], 'peak_mem_mb': [16161.6396484375], 'note': 'raw timings; choose the faster donor on one repeat group and evaluate on the other', 'median_ms_dense_packed': 27.9193, 'median_ms_A': 27.3119, 'median_ms_B': 27.2481, 'first_token_agreement': 0.959375}
+[kvexec   221.0s] wrote /home/b14902075/vllm-tp-study/results/kv/executor/runs_e3-test-o0_20261203-165941_514937.csv, runs_e3-test-o0_20261203-165941_514937.meta.json and e3-test-o0_20261203-165941_514937.json
+== node state at end:
+23.45 23.60 23.26 23/2440 655628
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1980 MHz, 2619 MHz, 164.87 W, 50, 0x0000000000000000
+== exit code 0 at Thu Dec  3 16:59:42 CST 2026

@@ -43,6 +43,19 @@ case "${1:-list}" in
   N19) $S 2 4 allreduce 2 --mode graph ;;                                                               # ~8
   N20) PLATFORM=h100_shm NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 --mode graph ;;   # ~8
   N21) PLATFORM=h100_net NCCL_P2P_DISABLE=1 NCCL_SHM_DISABLE=1 NCCL_DEBUG=INFO $S 2 4 allreduce 2 --mode graph ;;  # ~8
-  list) grep -E '^\s+N[0-9]+b?\)' "$0" ;;
+  # ---- KV executor (workstream B, added 12/01); outputs in results/kv/executor/ ----
+  K0)  VENV="${STORE:-$HOME/vtp-store}/venv-lmc" $S 1 6 kv smoke ;;                      # stock LMCache blending ~6
+  K1)  $S 1 6 kv ref --case fixture --repeats 5 --pairs 2 ;;                               # forced masks A/B ~6
+  K2)  $S 1 6 kv ref --case real --gate --sparse --tau "${KV_TAU:?set KV_TAU from validation}" --pairs 2 ;;  # real prompt ~6
+  K3)  $S 1 6 kv ref --case fixture --sparse --dtype float32 --repeats 3 --pairs 2 ;;      # correctness: sparse == full-shape in fp32 ~6
+  # E3 paired timing on frozen N42 episodes (test split first); tau frozen by the routing owner
+  K4)  $S 1 6 kv e3 --splits test --offset "${KV_OFFSET:-0}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 ;;  # ~6
+  # T13 physical donor swap on a matched H100 pair: A/B swap GPUs between repeat pairs (time budget -> shard with KV_OFFSET)
+  K5)  $S 2 6 kv e3 --devices cuda:0,cuda:1 --splits test --offset "${KV_OFFSET:-0}" --n "${KV_N:-120}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 ;;  # ~12
+  # K6: rows-to-ms curve of this executor on SQuAD-shaped prompts (shape steps, router time table)
+  K6)  $S 1 6 kv curve --splits test --k "${KV_K:-4}" --repeats 3 ;;                     # ~6
+  # K7: E3 with shape-aware padding variants A_pad/B_pad (active count rounded up to a multiple)
+  K7)  $S 1 6 kv e3 --splits test --offset "${KV_OFFSET:-0}" --n "${KV_N:-120}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 --pad-multiple "${KV_PAD:-8}" ;;  # ~6
+  list) grep -E '^\s+[NK][0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac
