@@ -101,6 +101,52 @@
   ],
   "families": 24
  },
+ "policies": {
+  "source": "results/kv/e3/n42_lock_test_decisions.json",
+  "baseline": "metadata",
+  "by_policy": {
+   "history": {
+    "requests": 240,
+    "mean_ms": 25.9002,
+    "saving_vs_baseline_ms": -0.0189,
+    "family_bootstrap_95": [
+     -0.0475,
+     0.0027
+    ],
+    "changed_choices": 33
+   },
+   "metadata": {
+    "requests": 240,
+    "mean_ms": 25.8813,
+    "saving_vs_baseline_ms": 0.0,
+    "family_bootstrap_95": [
+     0.0,
+     0.0
+    ],
+    "changed_choices": 0
+   },
+   "selective": {
+    "requests": 240,
+    "mean_ms": 25.9002,
+    "saving_vs_baseline_ms": -0.0189,
+    "family_bootstrap_95": [
+     -0.0475,
+     0.0027
+    ],
+    "changed_choices": 33
+   },
+   "oracle_split_half": {
+    "requests": 240,
+    "mean_ms": 25.7995,
+    "saving_vs_baseline_ms": 0.0818,
+    "family_bootstrap_95": [
+     0.0448,
+     0.1228
+    ],
+    "changed_choices": null
+   }
+  }
+ },
  "replication": {
   "source": "results/kv/executor/runs_e3-test-o0_20261202-235342_513554.csv",
   "episodes": 240,

@@ -127,3 +127,17 @@
 
 ## 2026-12-03 T14: no submissions needed
 - Teammate 2 confirmed there are no quality or calibration jobs for the executor owner to submit. No SU used.
+
+## 2026-12-03 Data freeze for the executor workstream (T15)
+- Index of results to quote and runs not to quote: results/kv/e3/README.md. All summaries rebuild byte for byte
+  from the raw CSVs with `bash scripts/kv_reproduce_e3.sh` (no GPU). Earlier summaries gained only the
+  family-weighted saving field; no number changed.
+- Routing policies on this executor's clock: Ian's frozen N42 test choices (kv/ian-fresh-time-routing 10ab237,
+  results/kv/nano5_history_gate/N42-lock.json, copied with its sha256 to results/kv/e3/n42_lock_test_decisions.json)
+  joined to K4 514570: metadata 25.88 ms; history -0.019 ms vs metadata (family CI -0.048 to +0.003, 33 changed
+  choices of 240); split-half oracle +0.082 ms (0.045 to 0.123). Same picture as Ian's fresh SWE cohort.
+- Open: tau. The rule (median positive training score) gives a value per workload. E3 used 1.0918e-3, the E1 CPU
+  pilot's value; the rule on N42 H100 training data gives 5.3525e-4 (N42 lock, Ian's paired executor). About 75% of
+  matched rows pass at 1.09e-3. For E3 on N42 to follow the rule, rerun K4 (6 GPU-minutes) with
+  KV_TAU=0.0005352537555154413 and report 1.09e-3 as a sensitivity point.
+- Service curve table: results/kv/e3/curve_514813.json (analysis/kv_curve_summary.py).
