@@ -1,0 +1,51 @@
+== step N49  experiment probe2-kv_tp2  git 32cec06-dirty
+== job 515429 on hgpn01 at Thu Dec  3 22:07:48 CST 2026  args: probe2 kv_tp2.py --model /home/u4781754/vtp-store/hf/models/Qwen3-8B --episodes /home/u4781754/vtp-store/data/breakeven_episodes.jsonl --out results/raw/kvtp2_h100_qwen3-8b --lengths 512,1024,2048,4096 --per-length 6 --time-budget 170
+== platform h100  NCCL env: 
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+1, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+29.45 29.20 27.54 27/2069 986249
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 72.88 W, 30, 0x0000000000000001
+1, 345 MHz, 2619 MHz, 70.88 W, 28, 0x0000000000000001
+	[4mGPU0	GPU1	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV18	PXB	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS	0-3	0		N/A
+GPU1	NV18	 X 	NODE	NODE	NODE	NODE	PXB	PXB	SYS	SYS	SYS	SYS	SYS	SYS	0-3	0		N/A
+NIC0	PXB	NODE	 X 	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/u4781754/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 66/399 [00:00<00:00, 565.10it/s]Loading weights:  17%|█▋        | 69/399 [00:00<00:00, 554.97it/s]Loading weights:  31%|███       | 123/399 [00:00<00:00, 527.57it/s]Loading weights:  32%|███▏      | 126/399 [00:00<00:00, 550.35it/s]Loading weights:  44%|████▍     | 176/399 [00:00<00:00, 485.09it/s]Loading weights:  45%|████▌     | 181/399 [00:00<00:00, 519.39it/s]Loading weights:  56%|█████▋    | 225/399 [00:00<00:00, 474.06it/s]Loading weights:  58%|█████▊    | 233/399 [00:00<00:00, 495.29it/s]Loading weights:  69%|██████▊   | 274/399 [00:00<00:00, 458.27it/s]Loading weights:  71%|███████   | 283/399 [00:00<00:00, 464.78it/s]Loading weights:  80%|████████  | 321/399 [00:00<00:00, 453.59it/s]Loading weights:  83%|████████▎ | 330/399 [00:00<00:00, 452.67it/s]Loading weights:  93%|█████████▎| 370/399 [00:00<00:00, 451.86it/s]Loading weights:  95%|█████████▍| 378/399 [00:00<00:00, 454.74it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 492.36it/s]
+Loading weights: 100%|██████████| 399/399 [00:00<00:00, 484.32it/s]
+[kvtp2    12.7s] world 2 on NVIDIA H100 80GB HBM3; 24 episodes {512: 6, 1024: 6, 2048: 6, 4096: 6}; repeats 3
+[kvtp2    15.0s] ep 1: L=512 N=651 TP2 dense 25.11 reuse_all 27.31 gate 27.99 | TP1 dense 29.26 reuse_all 21.56 gate 21.64 | agree 1 maxdiff 0.375
+[kvtp2    16.7s] ep 2: L=1024 N=1145 TP2 dense 33.99 reuse_all 28.14 gate 28.73 | TP1 dense 44.28 reuse_all 23.47 gate 23.58 | agree 1 maxdiff 0.5
+[kvtp2    19.2s] ep 3: L=2048 N=2196 TP2 dense 57.23 reuse_all 31.07 gate 31.32 | TP1 dense 82.16 reuse_all 28.07 gate 28.39 | agree 1 maxdiff 0.625
+[kvtp2    24.0s] ep 4: L=4096 N=4223 TP2 dense 116.65 reuse_all 37.67 gate 37.93 | TP1 dense 182.36 reuse_all 42.19 gate 43.03 | agree 1 maxdiff 0.4375
+[kvtp2    25.4s] ep 5: L=512 N=652 TP2 dense 25.47 reuse_all 26.98 gate 27.48 | TP1 dense 28.44 reuse_all 21.32 gate 21.53 | agree 1 maxdiff 0.34375
+[kvtp2    27.1s] ep 6: L=1024 N=1167 TP2 dense 35.68 reuse_all 27.82 gate 28.54 | TP1 dense 45.72 reuse_all 23.43 gate 23.9 | agree 1 maxdiff 0.375
+[kvtp2    29.6s] ep 7: L=2048 N=2186 TP2 dense 57.09 reuse_all 30.18 gate 30.96 | TP1 dense 82.16 reuse_all 27.87 gate 28.6 | agree 1 maxdiff 0.5625
+[kvtp2    34.0s] ep 8: L=4096 N=4240 TP2 dense 110.61 reuse_all 36.48 gate 37.81 | TP1 dense 167.74 reuse_all 39.8 gate 40.77 | agree 1 maxdiff 0.421875
+[kvtp2    35.1s] ep 9: L=512 N=652 TP2 dense 25.61 reuse_all 27.08 gate 28.13 | TP1 dense 28.47 reuse_all 21.56 gate 22.27 | agree 1 maxdiff 0.5
+[kvtp2    36.7s] ep 10: L=1024 N=1166 TP2 dense 34.23 reuse_all 28.05 gate 28.71 | TP1 dense 43.81 reuse_all 23.43 gate 24.13 | agree 1 maxdiff 0.3515625
+[kvtp2    39.3s] ep 11: L=2048 N=2167 TP2 dense 59.55 reuse_all 30.99 gate 31.62 | TP1 dense 84.72 reuse_all 28.55 gate 29.18 | agree 1 maxdiff 0.4375
+[kvtp2    44.1s] ep 12: L=4096 N=4241 TP2 dense 123.51 reuse_all 38.31 gate 38.05 | TP1 dense 188.82 reuse_all 42.39 gate 43.2 | agree 1 maxdiff 0.75
+[kvtp2    45.5s] ep 13: L=512 N=658 TP2 dense 25.77 reuse_all 27.04 gate 27.99 | TP1 dense 28.55 reuse_all 21.28 gate 21.88 | agree 1 maxdiff 0.8125
+[kvtp2    46.8s] ep 14: L=1024 N=1166 TP2 dense 34.27 reuse_all 28.03 gate 28.51 | TP1 dense 43.79 reuse_all 23.64 gate 24.01 | agree 1 maxdiff 0.53125
+[kvtp2    49.3s] ep 15: L=2048 N=2191 TP2 dense 60.74 reuse_all 30.97 gate 31.14 | TP1 dense 87.63 reuse_all 29.07 gate 29.76 | agree 1 maxdiff 0.34375
+[kvtp2    54.2s] ep 16: L=4096 N=4239 TP2 dense 122.92 reuse_all 37.39 gate 37.93 | TP1 dense 187.67 reuse_all 42.1 gate 42.75 | agree 1 maxdiff 0.578125
+[kvtp2    55.6s] ep 17: L=512 N=655 TP2 dense 24.98 reuse_all 26.95 gate 27.35 | TP1 dense 29.2 reuse_all 21.53 gate 22.03 | agree 1 maxdiff 0.4375
+[kvtp2    57.2s] ep 18: L=1024 N=1164 TP2 dense 34.29 reuse_all 28.55 gate 29.27 | TP1 dense 43.86 reuse_all 23.41 gate 23.79 | agree 1 maxdiff 0.4638671875
+[kvtp2    59.7s] ep 19: L=2048 N=2202 TP2 dense 57.96 reuse_all 31.21 gate 31.6 | TP1 dense 82.79 reuse_all 28.34 gate 28.88 | agree 1 maxdiff 0.375
+[kvtp2    64.6s] ep 20: L=4096 N=4235 TP2 dense 123.01 reuse_all 37.09 gate 37.51 | TP1 dense 188.17 reuse_all 42.24 gate 43.1 | agree 1 maxdiff 0.609375
+[kvtp2    66.0s] ep 21: L=512 N=654 TP2 dense 25.37 reuse_all 27.2 gate 28.47 | TP1 dense 28.5 reuse_all 21.52 gate 21.5 | agree 1 maxdiff 0.6796875
+[kvtp2    67.7s] ep 22: L=1024 N=1153 TP2 dense 34.99 reuse_all 28.07 gate 28.14 | TP1 dense 46.0 reuse_all 23.46 gate 23.67 | agree 1 maxdiff 0.625
+[kvtp2    69.9s] ep 23: L=2048 N=2191 TP2 dense 60.66 reuse_all 30.72 gate 31.02 | TP1 dense 87.96 reuse_all 29.01 gate 30.13 | agree 1 maxdiff 0.46875
+[kvtp2    74.4s] ep 24: L=4096 N=4234 TP2 dense 110.62 reuse_all 37.22 gate 38.7 | TP1 dense 168.27 reuse_all 39.47 gate 40.14 | agree 1 maxdiff 0.421875
+[kvtp2    74.4s] wrote results/raw/kvtp2_h100_qwen3-8b.csv (576 rows, 24 episodes)
+== node state at end:
+30.42 29.54 27.79 29/2081 991934
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1980 MHz, 2619 MHz, 143.72 W, 42, 0x0000000000000000
+1, 1980 MHz, 2619 MHz, 128.44 W, 35, 0x0000000000000000
+== exit code 0 at Thu Dec  3 22:09:08 CST 2026

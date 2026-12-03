@@ -29,6 +29,7 @@ case "$1" in
   pserve)        WHAT="pserve-tp${2:-?}-${3:-?}" ;;
   pservedp)      WHAT="pservedp-${2:-?}" ;;
   probe)         WHAT="probe-${2%.py}" ;;
+  probe2)        WHAT="probe2-${2%.py}" ;;
   *)             WHAT="$1" ;;
 esac
 export VTP_GIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)$(git diff --quiet -- . ':(exclude)results' 2>/dev/null || echo -dirty)"
@@ -125,6 +126,11 @@ case "$1" in
   probe)        # Proposals 2/3, HF transformers:  job.sh probe <script> [args]
     script=$2; shift 2
     timeout $LIMIT "$PY" "harness/$script" "$@"
+    rc=$?
+    ;;
+  probe2)       # HF transformers on both GPUs (torch.distributed, one process per GPU):  job.sh probe2 <script> [args]
+    script=$2; shift 2
+    timeout $LIMIT "$PY" -m torch.distributed.run --standalone --nproc_per_node=2 "harness/$script" "$@"
     rc=$?
     ;;
   bench)
