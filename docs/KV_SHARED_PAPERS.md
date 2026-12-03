@@ -64,3 +64,32 @@ The 96-paper error comparison uses the same H100 count-only verifier for its ear
 The frozen update changes how a router breaks a tie between two profitable donor routes. If the net metadata benefits tie and both previous contexts are similar to the arriving context under the old 4-gram Jaccard gate, choose the donor with the larger previous accepted-row count. Otherwise choose the donor whose originating context most closely matches the current one. The original narrow veto remains available when metadata recommends verification only marginally. The strong context-only comparator applies the same current-to-origin comparison whenever metadata ties. It has access to the same incoming prompt and cached-origin text. [Confirmation protocol](../results/kv/shared_papers/confirmation-protocol.md) · [Router implementation](../analysis/kv_shared_paper_confirm.py)
 
 Of 42 eligible validation papers, 32 were chosen by hash. Each paper supplied five distinct original questions, two donor origins and two completed observations. The same fifth question was evaluated twice as a paired counterfactual from the same starting state. The history remained fixed, and only the note on the focal request was retained or switched. The origin-to-worker mapping and the original tie-break were counterbalanced. Choices for all 64 target renderings were frozen in Git before timing. Source quality is measured as next-token agreement with dense fresh. It does not establish full-answer correctness. [Cohort](../results/kv/shared_papers/confirmation-cases.json) · [Sealed decisions](../results/kv/shared_papers/confirmation-choices.json)
+
+## Reproduction
+
+Use the project checkout as the working directory. Keep the raw archive outside Git in `../kv-qasper-work/train-dev.tgz`. The published v0.3 train/dev archive is 10,835,856 bytes and has SHA-256 `a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a`. The upstream tokenizer, policy fits and experiment environment are the same ones used for the previous crossover. [Upstream archive checksums](https://huggingface.co/datasets/allenai/qasper/blob/main/dataset_infos.json)
+
+The following local commands rebuild the structural counts and recompute the scores using the archived device measurements. Preparing the three private view stores also permits the independent input-packet audit.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+py=../kv-e1-inputs/.pilot-env/bin/python
+"$py" -m analysis.kv_shared_papers prepare
+"$py" -m analysis.kv_shared_papers census
+"$py" -m analysis.kv_shared_paper_hardware lock
+"$py" -m analysis.kv_shared_paper_hardware report
+"$py" -m analysis.kv_shared_paper_sample prepare
+"$py" -m analysis.kv_shared_paper_sample lock
+"$py" -m analysis.kv_shared_paper_sample report
+"$py" -m analysis.kv_shared_paper_conditions
+"$py" -m analysis.kv_shared_paper_transfer
+"$py" -m analysis.kv_shared_paper_confirm prepare
+"$py" -m analysis.kv_shared_paper_confirm lock
+"$py" -m analysis.kv_shared_paper_confirm report
+"$py" -m analysis.kv_shared_paper_mixture
+"$py" -m analysis.kv_shared_paper_audit
+python -m analysis.kv_shared_paper_figure
+"$py" -m unittest discover -s tests -q
+```
+
+The GPU pipeline staged the manifests, ran a prior-only job, froze the choices, and then submitted the focal timing packets sequentially to Nano5 dev with one H100 each. The `submit` and `collect` actions in each hardware module are for a separately authorized replication in a new staging directory. The `report` commands above use the saved receipts. [Journal](KV_SHARED_PAPERS_JOURNAL.md) · [Measurement seals and raw results](../results/kv/shared_papers)
