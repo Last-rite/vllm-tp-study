@@ -1,0 +1,110 @@
+{
+  "allocated_H100_seconds": 614,
+  "controlled_choice": "4b505b3e435718ad35c0d5b2a625f80ec9785ed6d9ab07645e5c1debbf0e4f4d",
+  "prior_and_focal_donor_pairs": 88,
+  "receipts": {
+    "openhands-recorded-focal": {
+      "elapsed": 110,
+      "job": "515364",
+      "pairs": 16
+    },
+    "openhands-recorded-prior": {
+      "elapsed": 109,
+      "job": "515361",
+      "pairs": 16
+    },
+    "openhands-reread-calibration": {
+      "elapsed": 65,
+      "job": "515338",
+      "pairs": 8
+    },
+    "openhands-reread-focal": {
+      "elapsed": 165,
+      "job": "515352",
+      "pairs": 24
+    },
+    "openhands-reread-prior": {
+      "elapsed": 165,
+      "job": "515339",
+      "pairs": 24
+    }
+  },
+  "recorded_choice": "078fdaeef0c79bae9c9304bcbc8ccbe1f7b96b40a832a6d46d6ba11dacdb2295",
+  "workload": {
+    "append": {
+      "counts": {
+        "any_prefix": 110208,
+        "arrivals": 114461,
+        "at_least_half": 100343,
+        "beyond_scaffold": 1573666576,
+        "full_previous_completion": 83908,
+        "over_32k": 16609,
+        "prefix_tokens": 1676931472,
+        "prompt_tokens": 2038464827,
+        "within_4k": 25531
+      },
+      "dual_by_tool": {
+        "editor.undo_edit": 69,
+        "editor.view": 187,
+        "execute_bash": 39
+      },
+      "dual_cross_rollout_origins": 225,
+      "dual_issues": 83,
+      "dual_repos": 10,
+      "median_prefix_gap_tokens": 5248.0,
+      "near_issues": 35,
+      "near_repos": 9,
+      "near_wait_and_prefix": 46,
+      "ready_issues": 271,
+      "stage_counts": {
+        "bootstrap": 954,
+        "candidate": 8730,
+        "dual": 295,
+        "new_observation": 1823,
+        "prefix_uncovered": 8730,
+        "prior_distinct_context": 2415,
+        "prior_other_rollout_context": 1669,
+        "prior_text": 2415,
+        "ready": 1135
+      },
+      "zero_prefix_dual": 0
+    },
+    "tail4k": {
+      "counts": {
+        "any_prefix": 21871,
+        "arrivals": 114461,
+        "at_least_half": 20990,
+        "beyond_scaffold": 26559152,
+        "full_previous_completion": 16725,
+        "prefix_tokens": 45907136,
+        "prompt_tokens": 418981341,
+        "within_4k": 114461
+      },
+      "dual_by_tool": {
+        "editor.undo_edit": 16,
+        "editor.view": 61,
+        "execute_bash": 49
+      },
+      "dual_cross_rollout_origins": 67,
+      "dual_issues": 36,
+      "dual_repos": 8,
+      "median_prefix_gap_tokens": 0.0,
+      "near_issues": 21,
+      "near_repos": 8,
+      "near_wait_and_prefix": 52,
+      "ready_issues": 86,
+      "stage_counts": {
+        "bootstrap": 294,
+        "candidate": 2749,
+        "dual": 126,
+        "new_observation": 518,
+        "prefix_uncovered": 2749,
+        "prior_distinct_context": 699,
+        "prior_other_rollout_context": 534,
+        "prior_text": 699,
+        "ready": 324
+      },
+      "zero_prefix_dual": 120
+    }
+  }
+}
