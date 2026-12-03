@@ -83,7 +83,12 @@ def submit(root=ROOT,stage=STAGE,minutes=7,*,publication=OUT):
 
 def collect(root=ROOT,stage=STAGE,design=SEAL,output="quality.json",*,publication=OUT):
     remote=(root/'remote').read_text().strip();job=(root/'job').read_text().strip()
-    line=ssh('sacct -n -X -j '+job+' --format=JobID,State,ExitCode,ElapsedRaw,AllocTRES -P');print(line)
+    query='sacct -n -X -j '+job+' --format=JobID,State,ExitCode,ElapsedRaw,AllocTRES -P'
+    line=ssh(query)
+    if not line:
+        # Nano5's default accounting window can omit a just-finished job near a date boundary.
+        line=ssh(query+' -S now-2days -E now+1day')
+    print(line)
     g=line.split('|')
     if len(g)<5 or g[1] in ('RUNNING','PENDING','COMPLETING'):return
     assert g[:3]==[job,'COMPLETED','0:0']

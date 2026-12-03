@@ -41,6 +41,8 @@ Four single-H100 Nano5 dev jobs used 146 allocated GPU-seconds in total. They me
 
 For the next independent test, select arrivals using information available before dispatch: a long eligible tool, a donor whose historical accepted fraction differs materially from the metadata estimate, and a wait gap near the two forecasts' break-even points. Keep the full arrival count and a random comparison sample. Then test whether the current request's preceding context resembles the prior's enough to tell a stable low-acceptance case like `cfdm` from a rebound like `touvlo`. Freeze the trust rule and sample selection before current-target GPU measurement. The result to beat is completion time against both metadata and always fresh across independent repositories. Today's natural waits supplied no worker changes, and one repository explained the conditional aggregate win. The live promotion criterion remains unmet.
 
+The proposed context-trust test is complete. On 48 new repositories the gate reduced accepted-row forecast error. On the full eligible panel it reproduced all 1,363 original-wait routing decisions of unconditional history. [Independent context-trust experiment](KV_CONTEXT_TRUST.md)
+
 ## Reproduce the results locally
 
 Run from the repository root with the existing project Python environment. These commands read saved hardware outputs and recompute the analysis.
