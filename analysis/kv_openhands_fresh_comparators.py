@@ -37,6 +37,10 @@ def compare():
             queue_blind_selective_over_fresh=(fresh, blind),
             selective_over_queue_blind=(blind, selective),
             always_verify_shortest_over_fresh=(fresh, fresh + 1),
+            selective_over_always_verify_same_worker=(
+                2 * (selective // 2) + 1,
+                selective,
+            ),
         )
         gains = [gain(raw[k]) if k in raw else None for k in r["ids"]]
         waits = [max(0, -r["gap"]), max(0, r["gap"])]
@@ -49,6 +53,7 @@ def compare():
         name: dict(
             requests=len(v),
             missing=v.count(None),
+            observed_sum_ms=sum(value for value in v if value is not None),
             verified=verified[name],
             picked_longer_wait=longer[name],
             savings_ms=interval(v) if None not in v else None,

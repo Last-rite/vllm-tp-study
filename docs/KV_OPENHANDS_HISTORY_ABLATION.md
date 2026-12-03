@@ -64,6 +64,14 @@ As a retrospective diagnostic, apply the selective router's already sealed equal
 
 The proposed design forecasts accepted rows for each resident interior span, translates that forecast to expected verifier savings on the target hardware, and compares worker and execution mode before dispatch. History is an optional input. Published work provides precedents for hit-rate scheduling with selective recomputation, for context-conditioned chunk reuse, and for prefix-aware load balancing. Our candidate contribution is how a per-donor forecast enters the worker and mode decision. An external comparison should give all reuse-capable routers the same executor and compare against ordinary prefix execution on cumulative prompts. [KVShare](https://arxiv.org/html/2503.16525v2) · [Cache-Craft](https://arxiv.org/abs/2502.15734) · [Preble](https://arxiv.org/abs/2407.00023)
 
+## Does choosing the mode beat always verifying on the same worker?
+
+For each arrival, keep the worker chosen by selective history and force verified execution on that worker. When selective history itself chose verification, the two actions are identical. When it chose fresh, the paired saving is the time of forced verification minus fresh on that worker. This isolates the execution-mode decision at fixed placement. The contrast is retrospective and holds the cache and queues fixed.
+
+On the 12 constructed rereads with equal queues, mode choice saved **7.49 ms/request** (95% issue-bootstrap interval 2.54–12.99), choosing fresh six times. On the eight recorded discovery issues at replay waits it saved **6.15 ms/request** (0.49–14.00), choosing fresh three times. In both cases both donors were timed on a single H100. [Constructed measurements](../results/kv/openhands_loops/measured.json) · [Discovery measurements](../results/kv/openhands_loops/natural-measured.json)
+
+On the 26 held-out issues, 19 actions already use the same verified route. Of seven fresh choices, two have timings for the same worker's forced-verification alternative. Together those two fresh choices saved **20.25 ms**. Five forced routes lack timings, so the full mean remains unknown. A shortest-queue worker with an independent parity tie rule is a different comparator and lacks six timings. Ordinary prefix caching was modeled for coverage on the cumulative trace. Its H100 latency on that workload has yet to be compared against selective reuse.
+
 ## Reproduction
 
 From the study checkout with the existing private trace inputs and original measurement receipts available locally:
