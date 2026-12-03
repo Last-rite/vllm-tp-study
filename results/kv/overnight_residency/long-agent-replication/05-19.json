@@ -1,0 +1,253 @@
+{
+  "candidates": [
+    {
+      "chunk": 19,
+      "id": "89f6f9a869cee3cf18e32d55e283778f43fd4901d88881e1c9250c9ee034c18e",
+      "length": 1027,
+      "pos": 17,
+      "repo": "dandi__dandi-cli",
+      "row": 5035,
+      "shard": 5,
+      "task": "dandi__dandi-cli-555",
+      "unit": "5349ffb2b7849150efcaa28921695357f61affcc7dae5151b6c815a0ca0b7a05"
+    },
+    {
+      "chunk": 19,
+      "id": "0dcec56acc8954cfff783cd86e961cd91a3efda0c0edad099b5d8e3065b7845f",
+      "length": 415,
+      "pos": 39,
+      "repo": "beartype__plum",
+      "row": 4985,
+      "shard": 5,
+      "task": "beartype__plum-106",
+      "unit": "63a5254dd035c5e8ee86472ec8a2b5596f98366ba7966c3e11f8969ccdd9b303"
+    },
+    {
+      "chunk": 19,
+      "id": "858574fe79c8ebde61cd48905a9bd6d8ec83dbbde22db7ec22da1b3195fba4bc",
+      "length": 997,
+      "pos": 35,
+      "repo": "PyCQA__flake8-bugbear",
+      "row": 4886,
+      "shard": 5,
+      "task": "PyCQA__flake8-bugbear-261",
+      "unit": "7bb91b8f86ef433d0394f6b4f5f928e9f89beb424cfde50e621b9c03da0a5a3e"
+    },
+    {
+      "chunk": 19,
+      "id": "4275c8630ca0fb9c48333a719b21e16b355a3e2cd39e2e2572545626aeae5cce",
+      "length": 1008,
+      "pos": 87,
+      "repo": "dandi__dandi-cli",
+      "row": 5053,
+      "shard": 5,
+      "task": "dandi__dandi-cli-654",
+      "unit": "f07a68e7bb8da61e4c9add134d6d3ee8e5d039d0ef875c8d451da4f8f5a41368"
+    },
+    {
+      "chunk": 19,
+      "id": "17addae9b1601e8e22431f00f3b674d2cb9cae54298915433458854c5d2a8268",
+      "length": 366,
+      "pos": 69,
+      "repo": "godatadriven__evol",
+      "row": 5110,
+      "shard": 5,
+      "task": "godatadriven__evol-164",
+      "unit": "d6363e9f88ffe7f6b07f25d56c3ff9b2fe382d233fbf76b00622234ae690e6f7"
+    },
+    {
+      "chunk": 19,
+      "id": "71022c357c81acab98fee11dfcc446691083bef2b9772eb7f062ca28ab87343f",
+      "length": 1062,
+      "pos": 19,
+      "repo": "beartype__plum",
+      "row": 4987,
+      "shard": 5,
+      "task": "beartype__plum-106",
+      "unit": "bc5b927390b5a9a6f06d5efd098fd4e2e1778161fd924d099ba580d6206bc9a1"
+    },
+    {
+      "chunk": 19,
+      "id": "16dda92cc643a6470bdc72ef07bd7e36976a0f064294c93fceecf141c3ba45bc",
+      "length": 1286,
+      "pos": 81,
+      "repo": "andialbrecht__sqlparse",
+      "row": 4932,
+      "shard": 5,
+      "task": "andialbrecht__sqlparse-676",
+      "unit": "4311a65974870ef67de218801ca2e547335760128130642587e52053bef2d885"
+    },
+    {
+      "chunk": 19,
+      "id": "9e01b1583be5aa4cd99209f68c84544264a3d1bd729b00c8e06af9b60c8ae56f",
+      "length": 875,
+      "pos": 13,
+      "repo": "Tinche__cattrs",
+      "row": 4912,
+      "shard": 5,
+      "task": "Tinche__cattrs-117",
+      "unit": "7d445912074fd7b0b8c37b3c1b38d706e30e3f2b772abfa644997185ce2265f2"
+    },
+    {
+      "chunk": 19,
+      "id": "3f0ae181b5238f1a099383d700a697a365def25bced11db8478f96290ecef116",
+      "length": 1251,
+      "pos": 23,
+      "repo": "Tinche__cattrs",
+      "row": 4912,
+      "shard": 5,
+      "task": "Tinche__cattrs-117",
+      "unit": "27523d4f1a2ee8aecd64032898b255064b1845281fb322e04f73680983be6731"
+    },
+    {
+      "chunk": 19,
+      "id": "0abde2706700fb361deeb34d173a5d53dc3dd8ea233259e0d6d70697ed4d42fa",
+      "length": 381,
+      "pos": 125,
+      "repo": "dandi__dandi-cli",
+      "row": 5044,
+      "shard": 5,
+      "task": "dandi__dandi-cli-555",
+      "unit": "d1d627aec43930f382bf526bb61e9ff34306212166a001c620b284080ff46e61"
+    }
+  ],
+  "chunk": 19,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2908,
+        "arrivals": 7086,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 32,
+        "dual_changed": 7,
+        "outside_prefix": 17
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "beartype__plum",
+        "godatadriven__evol"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-261",
+        "beartype__plum-106",
+        "godatadriven__evol-164"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2908,
+        "arrivals": 7086,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 294,
+        "dual_changed": 42,
+        "outside_prefix": 135
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "Tinche__cattrs",
+        "beartype__plum",
+        "canonical__operator",
+        "dandi__dandi-cli",
+        "datafolklabs__cement",
+        "godatadriven__evol"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-261",
+        "Tinche__cattrs-117",
+        "beartype__plum-106",
+        "canonical__operator-949",
+        "dandi__dandi-cli-555",
+        "dandi__dandi-cli-654",
+        "datafolklabs__cement-559",
+        "godatadriven__evol-164"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2908,
+        "arrivals": 7086
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2908,
+        "arrivals": 7086,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 279,
+        "dual_changed": 34,
+        "outside_prefix": 147
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "Tinche__cattrs",
+        "andialbrecht__sqlparse",
+        "beartype__plum",
+        "dandi__dandi-cli",
+        "godatadriven__evol"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-261",
+        "Tinche__cattrs-117",
+        "andialbrecht__sqlparse-676",
+        "beartype__plum-106",
+        "dandi__dandi-cli-555",
+        "dandi__dandi-cli-654",
+        "godatadriven__evol-164"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2908,
+        "arrivals": 7086,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 10,
+        "dual_changed": 3,
+        "outside_prefix": 8
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-261"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2908,
+        "arrivals": 7086,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 219,
+        "dual_changed": 28,
+        "outside_prefix": 118
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "Tinche__cattrs",
+        "andialbrecht__sqlparse",
+        "beartype__plum",
+        "canonical__operator",
+        "dandi__dandi-cli",
+        "datafolklabs__cement",
+        "godatadriven__evol"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-261",
+        "Tinche__cattrs-117",
+        "andialbrecht__sqlparse-676",
+        "beartype__plum-106",
+        "canonical__operator-949",
+        "dandi__dandi-cli-555",
+        "datafolklabs__cement-559",
+        "godatadriven__evol-164"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "8c79208db410c6057532fec719ce96d8c8fa2119650fa2e2c3dc5e24ef27b61f",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 5,
+  "source": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

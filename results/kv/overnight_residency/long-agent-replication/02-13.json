@@ -1,0 +1,203 @@
+{
+  "candidates": [
+    {
+      "chunk": 13,
+      "id": "09d148affd5d42a1e88c91dc6a5e895940dae50288c949686be060ddc6b8b788",
+      "length": 1077,
+      "pos": 19,
+      "repo": "barrust__pyspellchecker",
+      "row": 3544,
+      "shard": 2,
+      "task": "barrust__pyspellchecker-101",
+      "unit": "59ea2bdc428b0901fcb4b25b9ee1185caea60fdd7903d78bb0d18d589d168e45"
+    },
+    {
+      "chunk": 13,
+      "id": "070afebf30d25c92daea09054e4d234ba72a17ea5cfc94d5383a67c74b328120",
+      "length": 957,
+      "pos": 17,
+      "repo": "barrust__pyspellchecker",
+      "row": 3544,
+      "shard": 2,
+      "task": "barrust__pyspellchecker-101",
+      "unit": "56b1923b75197258e59985699b52780799244f83521182c460a2fa82cc59e8af"
+    },
+    {
+      "chunk": 13,
+      "id": "04f061b31574b093c3a01d1093a159cac0914339fb3bf5b2260612e080f12dbb",
+      "length": 1239,
+      "pos": 49,
+      "repo": "abs-tudelft__vhdeps",
+      "row": 3423,
+      "shard": 2,
+      "task": "abs-tudelft__vhdeps-22",
+      "unit": "ee6b6307bf6d28baa70002c30bbdc3d1461c6e969ec6d173772c97baf477c8a6"
+    },
+    {
+      "chunk": 13,
+      "id": "3cc74a0ed2ab3451ba25e6079006d9c5e85737c2a2983ca402ee6e98debb2c80",
+      "length": 615,
+      "pos": 51,
+      "repo": "TheFriendlyCoder__pyjen",
+      "row": 3403,
+      "shard": 2,
+      "task": "TheFriendlyCoder__pyjen-38",
+      "unit": "7fb56c8e252f1c0f9124111ff0b081e78e6bda64b09a78658f1946c53268e7f8"
+    },
+    {
+      "chunk": 13,
+      "id": "032ed60a17d86e6e1ea47c90187771c5927dc74fd78b9a692d5b0e9e1ce374f4",
+      "length": 968,
+      "pos": 45,
+      "repo": "Textualize__textual",
+      "row": 3397,
+      "shard": 2,
+      "task": "Textualize__textual-441",
+      "unit": "54a88265f048f7b5a48bcfc6d09339b728b403cca87f484d5f6f5c28df1f8cab"
+    },
+    {
+      "chunk": 13,
+      "id": "596bc425e13416c18fe48cc22e13867cdf65fafc2903e9a0ac3f9e4cd0a68c5b",
+      "length": 838,
+      "pos": 51,
+      "repo": "abs-tudelft__vhdeps",
+      "row": 3450,
+      "shard": 2,
+      "task": "abs-tudelft__vhdeps-22",
+      "unit": "92d4507538879de6e662ea1dc11f74a766640f340282f4596a8cf4180bd322a2"
+    }
+  ],
+  "chunk": 13,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2336,
+        "arrivals": 5360,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 60,
+        "dual_changed": 15,
+        "outside_prefix": 57
+      },
+      "repositories": [
+        "Textualize__textual",
+        "barrust__pyspellchecker"
+      ],
+      "tasks": [
+        "Textualize__textual-441",
+        "barrust__pyspellchecker-101"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2336,
+        "arrivals": 5360,
+        "at_least_1024_rows": 32,
+        "distinct_origins": 308,
+        "dual_changed": 82,
+        "outside_prefix": 217
+      },
+      "repositories": [
+        "Textualize__textual",
+        "TheFriendlyCoder__pyjen",
+        "abs-tudelft__vhdeps",
+        "andreoliwa__nitpick",
+        "barrust__pyspellchecker",
+        "boxed__mutmut"
+      ],
+      "tasks": [
+        "Textualize__textual-441",
+        "TheFriendlyCoder__pyjen-38",
+        "abs-tudelft__vhdeps-22",
+        "andreoliwa__nitpick-603",
+        "barrust__pyspellchecker-101",
+        "boxed__mutmut-226"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2336,
+        "arrivals": 5360,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 13,
+        "dual_changed": 7,
+        "outside_prefix": 13
+      },
+      "repositories": [
+        "barrust__pyspellchecker"
+      ],
+      "tasks": [
+        "barrust__pyspellchecker-101"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2336,
+        "arrivals": 5360,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 241,
+        "dual_changed": 90,
+        "outside_prefix": 212
+      },
+      "repositories": [
+        "Textualize__textual",
+        "TheFriendlyCoder__pyjen",
+        "abs-tudelft__vhdeps",
+        "barrust__pyspellchecker"
+      ],
+      "tasks": [
+        "Textualize__textual-441",
+        "TheFriendlyCoder__pyjen-38",
+        "abs-tudelft__vhdeps-22",
+        "barrust__pyspellchecker-101"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2336,
+        "arrivals": 5360,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 38,
+        "dual_changed": 14,
+        "outside_prefix": 38
+      },
+      "repositories": [
+        "andreoliwa__nitpick",
+        "barrust__pyspellchecker"
+      ],
+      "tasks": [
+        "andreoliwa__nitpick-603",
+        "barrust__pyspellchecker-101"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2336,
+        "arrivals": 5360,
+        "at_least_1024_rows": 35,
+        "distinct_origins": 232,
+        "dual_changed": 69,
+        "outside_prefix": 179
+      },
+      "repositories": [
+        "Textualize__textual",
+        "abs-tudelft__vhdeps",
+        "andreoliwa__nitpick",
+        "asottile__pyupgrade",
+        "barrust__pyspellchecker"
+      ],
+      "tasks": [
+        "Textualize__textual-441",
+        "abs-tudelft__vhdeps-22",
+        "andreoliwa__nitpick-603",
+        "asottile__pyupgrade-217",
+        "barrust__pyspellchecker-101"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "431252ec27f19119ffe15cdeccec7c33c0da37a4e6268c46de254c1818473968",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

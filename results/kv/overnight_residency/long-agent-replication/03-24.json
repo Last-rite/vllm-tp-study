@@ -1,0 +1,245 @@
+{
+  "candidates": [
+    {
+      "chunk": 24,
+      "id": "0d06c527e8896db1717f2f67f572663bb6104ae836069b5d8ae2c0db306fc15b",
+      "length": 1019,
+      "pos": 5,
+      "repo": "sloria__environs",
+      "row": 6195,
+      "shard": 3,
+      "task": "sloria__environs-77",
+      "unit": "b923d20929faa78d38ba026bcfab3833d6469ecfc2d4bdb038b8b102d80db912"
+    },
+    {
+      "chunk": 24,
+      "id": "10b781ce31f903e95ef6d9cc195ecbb2a30e85252e9b8cbfa477a028d58a5e65",
+      "length": 532,
+      "pos": 7,
+      "repo": "tobymao__sqlglot",
+      "row": 6399,
+      "shard": 3,
+      "task": "tobymao__sqlglot-2049",
+      "unit": "160465a3856544e09fed39339a1cca22219647eb0b0e6182a4e698a957ebaa7c"
+    },
+    {
+      "chunk": 24,
+      "id": "c024112452facbf9416f9904b268a9b8fb5520bedb7a01d623a6923708b104c2",
+      "length": 1154,
+      "pos": 19,
+      "repo": "tobymao__sqlglot",
+      "row": 6370,
+      "shard": 3,
+      "task": "tobymao__sqlglot-2049",
+      "unit": "6762f76e7214a5cfb974b9292d1b3c9b485100afeb342850114322a538f76494"
+    },
+    {
+      "chunk": 24,
+      "id": "0ba38b3ad8d51f09f779806abb69ddea52f2d28d1090b85e3f7df9529d2b8424",
+      "length": 269,
+      "pos": 55,
+      "repo": "sealor__junkie",
+      "row": 6161,
+      "shard": 3,
+      "task": "sealor__junkie-4",
+      "unit": "8632c4685470013862e9818768651b248280630a5dc987ac081d8dba015c7c48"
+    },
+    {
+      "chunk": 24,
+      "id": "291c68b46aff8dbb9237726d49719f4891924566a25b04f8397ec61db774ee11",
+      "length": 232,
+      "pos": 181,
+      "repo": "tobymao__sqlglot",
+      "row": 6341,
+      "shard": 3,
+      "task": "tobymao__sqlglot-1744",
+      "unit": "e03fb6f9884a0a45676662f1e4a6dbe635540467ade44faefd67f7891f47201c"
+    },
+    {
+      "chunk": 24,
+      "id": "1a1da4e1af37e96795c5e4df7045fd599482499a3d4e368fa3754db6791499e4",
+      "length": 1022,
+      "pos": 17,
+      "repo": "terrencepreilly__darglint",
+      "row": 6330,
+      "shard": 3,
+      "task": "terrencepreilly__darglint-24",
+      "unit": "4ccacfa075d19517ac43687a763272093af5736a43a65f29033136cae6d6bc62"
+    },
+    {
+      "chunk": 24,
+      "id": "39ba683236914fa069ba97bdb61356cb222115cd1e2af3e8caaf2103e691a646",
+      "length": 1114,
+      "pos": 43,
+      "repo": "stummjr__flake8-scrapy",
+      "row": 6296,
+      "shard": 3,
+      "task": "stummjr__flake8-scrapy-19",
+      "unit": "96e51c0d0ff09810d4e361c26620c87f7652a2368395fa46b724500e5a47b91a"
+    },
+    {
+      "chunk": 24,
+      "id": "d939ff3ff9f7b1868ad374b5a3ab154456d81dc5d51574a7b845daac04db8a4f",
+      "length": 351,
+      "pos": 77,
+      "repo": "spacetelescope__tweakwcs",
+      "row": 6233,
+      "shard": 3,
+      "task": "spacetelescope__tweakwcs-136",
+      "unit": "3d8113fab8e069418da38bffb3c1e8d31f7efd81c6000dc6fec5dc85400c045c"
+    },
+    {
+      "chunk": 24,
+      "id": "13eff7e67702264f1d01fa32ab168a9fc57ee08d929ea64c5416fdfc0ba7bc0c",
+      "length": 951,
+      "pos": 13,
+      "repo": "stummjr__flake8-scrapy",
+      "row": 6292,
+      "shard": 3,
+      "task": "stummjr__flake8-scrapy-19",
+      "unit": "d65b323412caaf397a101d06ff5b9df6e700382bdc783e53672f59d78f28df18"
+    },
+    {
+      "chunk": 24,
+      "id": "b30f455089d2a076b68b93672703ea3ebdb0cb617a7c684b05fee2c7bbd16984",
+      "length": 287,
+      "pos": 149,
+      "repo": "stfc__PSyclone",
+      "row": 6259,
+      "shard": 3,
+      "task": "stfc__PSyclone-1138",
+      "unit": "f8f28cacd7638b233e28f4b82dc3bdc384d00a0def939a720531ec936fd6b576"
+    }
+  ],
+  "chunk": 24,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2614,
+        "arrivals": 5332,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 21,
+        "dual_changed": 1,
+        "outside_prefix": 21
+      },
+      "repositories": [
+        "sloria__environs"
+      ],
+      "tasks": [
+        "sloria__environs-77"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2614,
+        "arrivals": 5332,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 254,
+        "dual_changed": 29,
+        "outside_prefix": 158
+      },
+      "repositories": [
+        "sloria__environs",
+        "stfc__PSyclone",
+        "stummjr__flake8-scrapy",
+        "terrencepreilly__darglint",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "sloria__environs-77",
+        "stfc__PSyclone-1138",
+        "stummjr__flake8-scrapy-19",
+        "terrencepreilly__darglint-24",
+        "tobymao__sqlglot-2049"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2614,
+        "arrivals": 5332,
+        "distinct_origins": 5,
+        "outside_prefix": 5
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2614,
+        "arrivals": 5332,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 318,
+        "dual_changed": 72,
+        "outside_prefix": 226
+      },
+      "repositories": [
+        "sealor__junkie",
+        "sloria__environs",
+        "spacetelescope__tweakwcs",
+        "stfc__PSyclone",
+        "stummjr__flake8-scrapy",
+        "terrencepreilly__darglint",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "sealor__junkie-4",
+        "sloria__environs-77",
+        "spacetelescope__tweakwcs-136",
+        "stfc__PSyclone-1138",
+        "stummjr__flake8-scrapy-19",
+        "terrencepreilly__darglint-24",
+        "tobymao__sqlglot-1744",
+        "tobymao__sqlglot-2049"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2614,
+        "arrivals": 5332,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 32,
+        "dual_changed": 5,
+        "outside_prefix": 32
+      },
+      "repositories": [
+        "sloria__environs",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "sloria__environs-77",
+        "tobymao__sqlglot-2049"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2614,
+        "arrivals": 5332,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 237,
+        "dual_changed": 32,
+        "outside_prefix": 150
+      },
+      "repositories": [
+        "sloria__environs",
+        "spacetelescope__tweakwcs",
+        "stfc__PSyclone",
+        "stummjr__flake8-scrapy",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "sloria__environs-77",
+        "spacetelescope__tweakwcs-136",
+        "stfc__PSyclone-1138",
+        "stummjr__flake8-scrapy-19",
+        "tobymao__sqlglot-1744",
+        "tobymao__sqlglot-2049"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "89219d7b7cdc942392b1483dd2170b5bd8b35eeec7195a7454828f3ee8d5032d",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

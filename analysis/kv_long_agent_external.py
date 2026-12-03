@@ -26,7 +26,7 @@ def keep(path,data):
     else:atomic_json(path,data)
 
 
-def cohort():
+def matching():
     primary=read(ORIGINAL);banned_repo={r['repo'] for r in primary['rows']};banned_tool={r['unit'] for r in primary['rows']}
     segs=sorted(PUB.glob('*.json'));assert len(segs)==264
     edges=defaultdict(dict);counts=defaultdict(int);source={}
@@ -52,7 +52,11 @@ def cohort():
     for repo in sorted(edges,key=lambda x:fingerprint('independent-agent-repo-v1',x)):add(repo,set())
     chosen=[edges[repo][u] for u,repo in matches.items()]
     chosen.sort(key=lambda v:fingerprint('external-agent-cap-v1',v['repo']))
-    nmatched=len(chosen);chosen=chosen[:96];order={r['id']:i for i,r in enumerate(chosen)}
+    return chosen,segs,source,counts
+
+
+def materialize(chosen,segs):
+    order={r['id']:i for i,r in enumerate(chosen)}
     full=[]
     for f in segs:
         doc=read(f)
@@ -61,6 +65,12 @@ def cohort():
         full.extend(r for r in private_rows(gz) if r['id'] in order)
     full.sort(key=lambda r:order[r['id']]);assert [r['id'] for r in full]==list(order)
     assert len({r['repo'] for r in full})==len({r['unit'] for r in full})==len(full)
+    return full
+
+
+def cohort():
+    chosen,segs,source,counts=matching();nmatched=len(chosen);chosen=chosen[:96];full=materialize(chosen,segs)
+    old=read(ORIGINAL)['rows'];banned_repo={r['repo'] for r in old};banned_tool={r['unit'] for r in old}
     assert not any(r['repo'] in banned_repo or r['unit'] in banned_tool for r in full)
     atomic_json(RAW,full)
     obj=dict(protocol=digest(PROTO),original=digest(ORIGINAL),source_files=source,filters=counts,
@@ -91,13 +101,13 @@ def score(e,obs,fit,tau,scales):
     return dict(id=e['id'],choices=choices,gaps=gaps)
 
 
-def observations(kind):
-    prefix=LAYOUT+'-device-'+kind;path=OUT/(prefix+'-scores.npz');r=read(OUT/(prefix+'-accounting.json'))
-    local=stage_dir(kind,LAYOUT)
+def observations(kind,layout=LAYOUT,get_data=data,choice_file=LOCK):
+    prefix=layout+'-device-'+kind;path=OUT/(prefix+'-scores.npz');r=read(OUT/(prefix+'-accounting.json'))
+    local=stage_dir(kind,layout)
     input_=private_rows(local/'probe.json.gz')
     assert r['scores_sha256']==digest(path) and r['inputs']==digest(local/'checksums')
-    if kind=='reveal':assert input_['decision_sha256']==digest(LOCK)
-    es=data();assert [v['id'] for v in input_['cases']]==[e['id'] for e in es]
+    if kind=='reveal':assert input_['decision_sha256']==digest(choice_file)
+    es=get_data();assert [v['id'] for v in input_['cases']]==[e['id'] for e in es]
     for e,v in zip(es,input_['cases'],strict=True):
         for w,q in v['views'].items():assert q==e['views'][w]
     with np.load(path) as f:

@@ -1,0 +1,248 @@
+{
+  "candidates": [
+    {
+      "chunk": 13,
+      "id": "0f56cf2afe77d19af9c5cfbaba6f6fb07deba2700cde641f404ba57c8e46d693",
+      "length": 1171,
+      "pos": 7,
+      "repo": "canonical__operator",
+      "row": 3528,
+      "shard": 10,
+      "task": "canonical__operator-860",
+      "unit": "89d2ac2bb5e0e9fd9323ffa9f5b98272b12a80d0110617b5bfb7e7e7b78152f2"
+    },
+    {
+      "chunk": 13,
+      "id": "24a92d2f12ebef3bf46fdd2fbf3fdc781992cc7c55edf7272155dbecc16285aa",
+      "length": 1054,
+      "pos": 13,
+      "repo": "asottile__yesqa",
+      "row": 3429,
+      "shard": 10,
+      "task": "asottile__yesqa-27",
+      "unit": "90554784e9f0ba847d9b3067815d932663616d6b9fda1fe4eeb58b95a468e9a1"
+    },
+    {
+      "chunk": 13,
+      "id": "0a2adf5c7bffcf4b8712985f95dbf3ebba0ff8088a6d389bd2255e7eedeeeb8d",
+      "length": 1131,
+      "pos": 23,
+      "repo": "antirotor__speedcopy",
+      "row": 3372,
+      "shard": 10,
+      "task": "antirotor__speedcopy-6",
+      "unit": "162110bcdb2dd85a7a09480dcbdb7f3193bfb7e4ddcf13e44c65e0e2cca732cc"
+    },
+    {
+      "chunk": 13,
+      "id": "16301e661a0e77972d4981883b49a64bfc914628f8b2e4e4e918554642cf0a72",
+      "length": 544,
+      "pos": 39,
+      "repo": "canonical__operator",
+      "row": 3583,
+      "shard": 10,
+      "task": "canonical__operator-860",
+      "unit": "0e0cef1ebad9413304684ec264fb29c10f42b5123eb755695177428f3d9fec21"
+    },
+    {
+      "chunk": 13,
+      "id": "3504f4d6f69505d7454b6bb3af3054ed338b078561b6de359bc983f157bcc191",
+      "length": 913,
+      "pos": 27,
+      "repo": "benjamincorcoran__sasdocs",
+      "row": 3477,
+      "shard": 10,
+      "task": "benjamincorcoran__sasdocs-37",
+      "unit": "c6fa97139407784a390494455eca3f4a4985f31b0094fcfa69740f45b1bc48a1"
+    },
+    {
+      "chunk": 13,
+      "id": "278240ae20fecae36af7a465bb4969414b64d7182a89ae6a41a5f3277ea1dc47",
+      "length": 530,
+      "pos": 45,
+      "repo": "antirotor__speedcopy",
+      "row": 3335,
+      "shard": 10,
+      "task": "antirotor__speedcopy-6",
+      "unit": "778115d63e20f65dd4cdb0d30c429dc06dfdd0c420dd2733df4e758f313db8bc"
+    },
+    {
+      "chunk": 13,
+      "id": "002d376f8969a98c327c5ca3ced54413f2ce61f57a40778d0b7d5998130b766b",
+      "length": 1111,
+      "pos": 75,
+      "repo": "bryanyang0528__ksql-python",
+      "row": 3495,
+      "shard": 10,
+      "task": "bryanyang0528__ksql-python-73",
+      "unit": "334209aca1e51c8edb77929c48bc4eea60c9cc3d6e9b695f7069a1f8eaf679b7"
+    },
+    {
+      "chunk": 13,
+      "id": "01ecb3821f411f14e9302ffd982f53e9ea6772d0deaa3bd8e4b81754509aa4e3",
+      "length": 382,
+      "pos": 79,
+      "repo": "bryanyang0528__ksql-python",
+      "row": 3495,
+      "shard": 10,
+      "task": "bryanyang0528__ksql-python-73",
+      "unit": "86a3e869e2407043a1ab9aa3db2c9b4fdf9aeef3fa3b7101c4ddf9d9284ff0dd"
+    },
+    {
+      "chunk": 13,
+      "id": "09f0870296bce0ddd2374011fb6bcfd967f4a6d8d17fa6458b12862bdb964a3f",
+      "length": 423,
+      "pos": 35,
+      "repo": "asottile__yesqa",
+      "row": 3438,
+      "shard": 10,
+      "task": "asottile__yesqa-27",
+      "unit": "21a7be4e89f3676988603079d1f8fda6ca1641f8c70ff9a12953ac9f4a4b6ba5"
+    }
+  ],
+  "chunk": 13,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2098,
+        "arrivals": 5321,
+        "at_least_1024_rows": 22,
+        "distinct_origins": 55,
+        "dual_changed": 24,
+        "outside_prefix": 55
+      },
+      "repositories": [
+        "antirotor__speedcopy",
+        "asottile__yesqa",
+        "bryanyang0528__ksql-python",
+        "canonical__operator"
+      ],
+      "tasks": [
+        "antirotor__speedcopy-6",
+        "asottile__yesqa-27",
+        "bryanyang0528__ksql-python-73",
+        "canonical__operator-860"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2098,
+        "arrivals": 5321,
+        "at_least_1024_rows": 46,
+        "distinct_origins": 473,
+        "dual_changed": 90,
+        "outside_prefix": 213
+      },
+      "repositories": [
+        "antirotor__speedcopy",
+        "asottile__yesqa",
+        "benjamincorcoran__sasdocs",
+        "bryanyang0528__ksql-python",
+        "canonical__operator"
+      ],
+      "tasks": [
+        "antirotor__speedcopy-6",
+        "asottile__yesqa-27",
+        "benjamincorcoran__sasdocs-37",
+        "bryanyang0528__ksql-python-73",
+        "canonical__operator-860"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2098,
+        "arrivals": 5321,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 23,
+        "dual_changed": 14,
+        "outside_prefix": 23
+      },
+      "repositories": [
+        "antirotor__speedcopy",
+        "asottile__yesqa",
+        "bryanyang0528__ksql-python"
+      ],
+      "tasks": [
+        "antirotor__speedcopy-6",
+        "asottile__yesqa-27",
+        "bryanyang0528__ksql-python-73"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2098,
+        "arrivals": 5321,
+        "at_least_1024_rows": 57,
+        "distinct_origins": 494,
+        "dual_changed": 104,
+        "outside_prefix": 240
+      },
+      "repositories": [
+        "antirotor__speedcopy",
+        "asottile__yesqa",
+        "benjamincorcoran__sasdocs",
+        "bryanyang0528__ksql-python",
+        "canonical__operator"
+      ],
+      "tasks": [
+        "antirotor__speedcopy-6",
+        "asottile__yesqa-27",
+        "benjamincorcoran__sasdocs-37",
+        "bryanyang0528__ksql-python-73",
+        "canonical__operator-860"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2098,
+        "arrivals": 5321,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 27,
+        "dual_changed": 11,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "antirotor__speedcopy",
+        "asottile__yesqa",
+        "bryanyang0528__ksql-python",
+        "canonical__operator"
+      ],
+      "tasks": [
+        "antirotor__speedcopy-6",
+        "asottile__yesqa-27",
+        "bryanyang0528__ksql-python-73",
+        "canonical__operator-860"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2098,
+        "arrivals": 5321,
+        "at_least_1024_rows": 34,
+        "distinct_origins": 363,
+        "dual_changed": 65,
+        "outside_prefix": 181
+      },
+      "repositories": [
+        "antirotor__speedcopy",
+        "asottile__pyupgrade",
+        "asottile__yesqa",
+        "bryanyang0528__ksql-python",
+        "canonical__operator"
+      ],
+      "tasks": [
+        "antirotor__speedcopy-6",
+        "asottile__pyupgrade-135",
+        "asottile__yesqa-27",
+        "bryanyang0528__ksql-python-73",
+        "canonical__operator-860"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "56419d2d6f138e6b0e782e1052d62210fc9e3667cc87801a450c8feda4488b17",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

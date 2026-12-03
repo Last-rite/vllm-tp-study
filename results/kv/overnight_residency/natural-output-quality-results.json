@@ -1,0 +1,262 @@
+{
+  "controls": [
+    {
+      "all_fresh_output": {
+        "correct": 5,
+        "dense_correct": 5,
+        "equal_argmax": 8,
+        "extra_nll": 0.0,
+        "nll": 2.2852015495300293,
+        "nll_dense": 2.2852015495300293,
+        "sum_kl": 0.0,
+        "tokens": 8
+      },
+      "all_fresh_rows": 2485,
+      "dense_repeat_max": 0.0,
+      "next_dense_repeat": 0.0,
+      "next_fresh_top1": true
+    },
+    {
+      "all_fresh_output": {
+        "correct": 7,
+        "dense_correct": 7,
+        "equal_argmax": 8,
+        "extra_nll": 0.0,
+        "nll": 0.7438704371452332,
+        "nll_dense": 0.7438704371452332,
+        "sum_kl": 0.0,
+        "tokens": 8
+      },
+      "all_fresh_rows": 4096,
+      "dense_repeat_max": 0.0,
+      "next_dense_repeat": 0.0,
+      "next_fresh_top1": true
+    }
+  ],
+  "design": "7a16b28146e2ec7bb39f59b3b59c32b5c64bd31341d2a87350fdd2fc018cafae",
+  "estimand": "eligible-repository-weighted mean of eight observed-response content positions, conditional on matching the role",
+  "hardware_flags_checked": 79882,
+  "raw": "d966da9c74ef447f5640ca02f1958549df925d329776722ac5ab2329f18a7111",
+  "stats": {
+    "base": {
+      "dense_kl_nats": {
+        "mean": 0.0023291954864775493,
+        "repository_interval_95": [
+          0.0014537299742821625,
+          0.0033432344802860536
+        ]
+      },
+      "extra_nll_nats": {
+        "mean": -0.0004254488810602197,
+        "repository_interval_95": [
+          -0.01595475919841836,
+          0.015198560997869967
+        ]
+      },
+      "gold_accuracy_change": {
+        "mean": 0.003824869791666667,
+        "repository_interval_95": [
+          -0.002766927083333333,
+          0.014241536458333334
+        ]
+      },
+      "top1_agreement": {
+        "mean": 0.9888916015625,
+        "repository_interval_95": [
+          0.975341796875,
+          0.9986165364583334
+        ]
+      }
+    },
+    "close_history": {
+      "dense_kl_nats": {
+        "mean": 0.0022772222847068,
+        "repository_interval_95": [
+          0.001434528868116051,
+          0.003235285962503435
+        ]
+      },
+      "extra_nll_nats": {
+        "mean": -0.001903166677417782,
+        "repository_interval_95": [
+          -0.017280309399330916,
+          0.013679268922228009
+        ]
+      },
+      "gold_accuracy_change": {
+        "mean": 0.005900065104166666,
+        "repository_interval_95": [
+          -0.0006917317708333333,
+          0.016316731770833332
+        ]
+      },
+      "top1_agreement": {
+        "mean": 0.9875081380208334,
+        "repository_interval_95": [
+          0.9739583333333334,
+          0.9979248046875
+        ]
+      }
+    },
+    "close_history_minus_base": {
+      "dense_kl_nats": {
+        "mean": -5.197320177074971e-05,
+        "repository_interval_95": [
+          -0.0004107527428062123,
+          0.00027472313067817086
+        ]
+      },
+      "extra_nll_nats": {
+        "mean": -0.0014777177963575618,
+        "repository_interval_95": [
+          -0.003333906888633464,
+          0.0002700614911570166
+        ]
+      },
+      "gold_accuracy_change": {
+        "mean": 0.0020751953125,
+        "repository_interval_95": [
+          0.0,
+          0.004150390625
+        ]
+      },
+      "top1_agreement": {
+        "mean": -0.0013834635416666665,
+        "repository_interval_95": [
+          -0.004150390625,
+          0.0013834635416666665
+        ]
+      }
+    },
+    "close_history_minus_close_order": {
+      "dense_kl_nats": {
+        "mean": -9.309243541603487e-05,
+        "repository_interval_95": [
+          -0.0004372207041662671,
+          0.0002177439215032585
+        ]
+      },
+      "extra_nll_nats": {
+        "mean": -0.0017172018681321788,
+        "repository_interval_95": [
+          -0.005228475581119103,
+          0.0010254071222163925
+        ]
+      },
+      "gold_accuracy_change": {
+        "mean": 0.0020751953125,
+        "repository_interval_95": [
+          0.0,
+          0.004150390625
+        ]
+      },
+      "top1_agreement": {
+        "mean": -0.0013834635416666665,
+        "repository_interval_95": [
+          -0.004150390625,
+          0.0013834635416666665
+        ]
+      }
+    },
+    "close_order": {
+      "dense_kl_nats": {
+        "mean": 0.0023703147201228347,
+        "repository_interval_95": [
+          0.0014904830023518536,
+          0.0033837267367589517
+        ]
+      },
+      "extra_nll_nats": {
+        "mean": -0.00018596480928560278,
+        "repository_interval_95": [
+          -0.015289820087658276,
+          0.014997699315731926
+        ]
+      },
+      "gold_accuracy_change": {
+        "mean": 0.003824869791666667,
+        "repository_interval_95": [
+          -0.002766927083333333,
+          0.014241536458333334
+        ]
+      },
+      "top1_agreement": {
+        "mean": 0.9888916015625,
+        "repository_interval_95": [
+          0.975341796875,
+          0.9986165364583334
+        ]
+      }
+    },
+    "history": {
+      "dense_kl_nats": {
+        "mean": 0.0021787881656252965,
+        "repository_interval_95": [
+          0.0013915150261231061,
+          0.0030557416049510496
+        ]
+      },
+      "extra_nll_nats": {
+        "mean": -0.003004971850183817,
+        "repository_interval_95": [
+          -0.018325676057272252,
+          0.012505430642274475
+        ]
+      },
+      "gold_accuracy_change": {
+        "mean": 0.005900065104166666,
+        "repository_interval_95": [
+          -0.0006917317708333333,
+          0.016316731770833332
+        ]
+      },
+      "top1_agreement": {
+        "mean": 0.9875081380208334,
+        "repository_interval_95": [
+          0.9739583333333334,
+          0.9979248046875
+        ]
+      }
+    },
+    "order": {
+      "dense_kl_nats": {
+        "mean": 0.0023703147201228347,
+        "repository_interval_95": [
+          0.0014904830023518536,
+          0.0033837267367589517
+        ]
+      },
+      "extra_nll_nats": {
+        "mean": -0.00018596480928560278,
+        "repository_interval_95": [
+          -0.015289820087658276,
+          0.014997699315731926
+        ]
+      },
+      "gold_accuracy_change": {
+        "mean": 0.003824869791666667,
+        "repository_interval_95": [
+          -0.002766927083333333,
+          0.014241536458333334
+        ]
+      },
+      "top1_agreement": {
+        "mean": 0.9888916015625,
+        "repository_interval_95": [
+          0.975341796875,
+          0.9986165364583334
+        ]
+      }
+    }
+  },
+  "strata": {
+    "different": {
+      "eligible": 34,
+      "sample": 24
+    },
+    "same": {
+      "eligible": 222,
+      "sample": 24
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "candidates": [
+    {
+      "chunk": 11,
+      "id": "00bac519556d9bcc105ab0bce048bce90a147569726735511214b05b8b6dba83",
+      "length": 1070,
+      "pos": 13,
+      "repo": "geomet__geomet",
+      "row": 2882,
+      "shard": 0,
+      "task": "geomet__geomet-101",
+      "unit": "b1aa3d6ce5114dc900a36de07b80ab033f2349add103e61b3b0731c57c232ce8"
+    },
+    {
+      "chunk": 11,
+      "id": "7dea5ae05c39b394354f6515237d67fe3f3bbadf5f6154b8132ff3a944feec8b",
+      "length": 1038,
+      "pos": 23,
+      "repo": "iterative__dvc",
+      "row": 3001,
+      "shard": 0,
+      "task": "iterative__dvc-2815",
+      "unit": "55ec1bad0a1c83f1d339fe3c5fa1b51159c1075b67488ea16ead88f47ac88518"
+    },
+    {
+      "chunk": 11,
+      "id": "0acfddb848d7b5191ef193ed2355e1c95bb327d762372119c2033058fe97cd06",
+      "length": 448,
+      "pos": 29,
+      "repo": "geomet__geomet",
+      "row": 2854,
+      "shard": 0,
+      "task": "geomet__geomet-101",
+      "unit": "c01d4689fdb3350dfb1f4b631b29a5bd29c2563a69ac0e54974112c8dbb2104d"
+    },
+    {
+      "chunk": 11,
+      "id": "414ae3bd093dc80c1a12445351642269a304e0aa68c1cef59c17796819767699",
+      "length": 517,
+      "pos": 95,
+      "repo": "iterative__dvc",
+      "row": 2992,
+      "shard": 0,
+      "task": "iterative__dvc-2815",
+      "unit": "729cf866f94342c0128fd501412d8d419033a57f855990a091b7cb4a25600a24"
+    },
+    {
+      "chunk": 11,
+      "id": "4e4353cbc5b2960b09e6f572e83f06f7e72e678ed4b3565c05c9af180670cc40",
+      "length": 252,
+      "pos": 97,
+      "repo": "iterative__dvc",
+      "row": 3028,
+      "shard": 0,
+      "task": "iterative__dvc-3493",
+      "unit": "c4844a2650ab12547eb8df5517c62504a7c089298b84dadd0847729ddcacd1da"
+    },
+    {
+      "chunk": 11,
+      "id": "13f4f56b9b2905ef09263b1e50b85a1db5d843b3d784d04d196adac735c7262c",
+      "length": 252,
+      "pos": 83,
+      "repo": "iterative__dvc",
+      "row": 3067,
+      "shard": 0,
+      "task": "iterative__dvc-7497",
+      "unit": "00c5608c66bb4f538ec97e2b18b851f22c375173455d48eec81cb4e39785d2ba"
+    },
+    {
+      "chunk": 11,
+      "id": "11823dcd1f5659ebbe994891e104552fda03aaba8c52fff3cf1f26ceebfd50b5",
+      "length": 1221,
+      "pos": 39,
+      "repo": "google__docker-explorer",
+      "row": 2971,
+      "shard": 0,
+      "task": "google__docker-explorer-64",
+      "unit": "77515d93994ee80f018c8e432889be6a2c12da50fb4e56d9880d3b5917d59bba"
+    },
+    {
+      "chunk": 11,
+      "id": "0b76e7bc6c1d2e773b29291ba6c3f167af498473806c5707dfb6bc727fbe832b",
+      "length": 370,
+      "pos": 113,
+      "repo": "google__mobly",
+      "row": 2974,
+      "shard": 0,
+      "task": "google__mobly-328",
+      "unit": "8ea59096229e16066b79914c6954dc5dd9c54d426628d11e2f0bf3db0570eed5"
+    },
+    {
+      "chunk": 11,
+      "id": "111524b346dc9456c67b426536d7fb7533fa026ce11287825f285695edee0ec5",
+      "length": 570,
+      "pos": 59,
+      "repo": "devopshq__artifactory",
+      "row": 2821,
+      "shard": 0,
+      "task": "devopshq__artifactory-439",
+      "unit": "595a44cf6c028e07ea50166318b6c5e8ec577dec5226d94306a23edfff2bb708"
+    },
+    {
+      "chunk": 11,
+      "id": "30dbeb8852aa5e8a027e2d6b57850ceeb5692850d4204f91041cedac651593ef",
+      "length": 1159,
+      "pos": 91,
+      "repo": "glue-viz__glue-astronomy",
+      "row": 2958,
+      "shard": 0,
+      "task": "glue-viz__glue-astronomy-25",
+      "unit": "1a5d03acfb86d9cc060e83935ffcdb8a7eef29c31f5b36ad7cc5c14c4bc109f3"
+    }
+  ],
+  "chunk": 11,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2461,
+        "arrivals": 8009,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 92,
+        "dual_changed": 26,
+        "outside_prefix": 52
+      },
+      "repositories": [
+        "geomet__geomet",
+        "google__mobly",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "geomet__geomet-101",
+        "google__mobly-328",
+        "iterative__dvc-3493"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2461,
+        "arrivals": 8009,
+        "at_least_1024_rows": 41,
+        "distinct_origins": 442,
+        "dual_changed": 70,
+        "outside_prefix": 229
+      },
+      "repositories": [
+        "devopshq__artifactory",
+        "geomet__geomet",
+        "google__docker-explorer",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "devopshq__artifactory-439",
+        "geomet__geomet-101",
+        "google__docker-explorer-64",
+        "iterative__dvc-2815",
+        "iterative__dvc-3405",
+        "iterative__dvc-3493"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2461,
+        "arrivals": 8009
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2461,
+        "arrivals": 8009,
+        "at_least_1024_rows": 67,
+        "distinct_origins": 439,
+        "dual_changed": 125,
+        "outside_prefix": 297
+      },
+      "repositories": [
+        "devopshq__artifactory",
+        "geomet__geomet",
+        "glue-viz__glue-astronomy",
+        "google__docker-explorer",
+        "google__mobly",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "devopshq__artifactory-439",
+        "geomet__geomet-101",
+        "glue-viz__glue-astronomy-25",
+        "google__docker-explorer-64",
+        "google__mobly-328",
+        "iterative__dvc-2815",
+        "iterative__dvc-3493",
+        "iterative__dvc-7497"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2461,
+        "arrivals": 8009,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 25,
+        "dual_changed": 12,
+        "outside_prefix": 25
+      },
+      "repositories": [
+        "geomet__geomet",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "geomet__geomet-101",
+        "iterative__dvc-3493"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2461,
+        "arrivals": 8009,
+        "at_least_1024_rows": 31,
+        "distinct_origins": 374,
+        "dual_changed": 46,
+        "outside_prefix": 195
+      },
+      "repositories": [
+        "devopshq__artifactory",
+        "geomet__geomet",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "devopshq__artifactory-439",
+        "geomet__geomet-101",
+        "iterative__dvc-3405",
+        "iterative__dvc-3493"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "7990aac5d2bad327bb0020eed474b76d198b0cbbc6776c8d0a425136d2fee595",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

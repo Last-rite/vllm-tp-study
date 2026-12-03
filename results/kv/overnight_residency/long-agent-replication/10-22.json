@@ -1,0 +1,239 @@
+{
+  "candidates": [
+    {
+      "chunk": 22,
+      "id": "00117956d0f3b0729b5be95919e4ad8fd09b29e4385348efd28e96201ef0157f",
+      "length": 414,
+      "pos": 19,
+      "repo": "colinfike__easy-ptvsd",
+      "row": 5715,
+      "shard": 10,
+      "task": "colinfike__easy-ptvsd-2",
+      "unit": "e7094ddd564148ba53670eebce2eb02293ff69363aef52bc01d79faa4bc93985"
+    },
+    {
+      "chunk": 22,
+      "id": "03f074f2ae86e40ca9f35899b3117c3ce6b7fbd9a66b75cf85606d0abc4348cd",
+      "length": 622,
+      "pos": 55,
+      "repo": "geopandas__geopandas",
+      "row": 5806,
+      "shard": 10,
+      "task": "geopandas__geopandas-2542",
+      "unit": "9ef0cfe0c57e3ec4dc95f26c8458b3794caf79e3ae6ea85339d294497bd357a8"
+    },
+    {
+      "chunk": 22,
+      "id": "6c2a7401c9beb611754041e34088172cb43ae68c9f5c74495b66e0f2fa852e81",
+      "length": 426,
+      "pos": 57,
+      "repo": "fairlearn__fairlearn",
+      "row": 5762,
+      "shard": 10,
+      "task": "fairlearn__fairlearn-906",
+      "unit": "b9ff0f4b30b7805647f66af6245ae7e680e27b377ce6b8eeae4f0a1e5d725437"
+    },
+    {
+      "chunk": 22,
+      "id": "031582b78b3c1f0a098717ef5f5834b85456ed9b988ccdf0fbfea493c28009e9",
+      "length": 409,
+      "pos": 49,
+      "repo": "googlefonts__nanoemoji",
+      "row": 5822,
+      "shard": 10,
+      "task": "googlefonts__nanoemoji-280",
+      "unit": "081a9f0edc40b40296793ecf0f5fc4185c898c21d2d094245ea3bbb4bda214e6"
+    },
+    {
+      "chunk": 22,
+      "id": "2722f6b8889bac73eaf1638428746cca9a53efbd9c4de1b650559a2333f6af90",
+      "length": 468,
+      "pos": 29,
+      "repo": "eWaterCycle__era5cli",
+      "row": 5744,
+      "shard": 10,
+      "task": "eWaterCycle__era5cli-58",
+      "unit": "c2e2ae82f948f18750bd06d5c7012c4d42a2cbc5ef302fcfee07840e416a6932"
+    },
+    {
+      "chunk": 22,
+      "id": "1259a697d786d9fbe0fe09e8600d71a11c8f0b5041b128b53858958a8f9e95ef",
+      "length": 988,
+      "pos": 29,
+      "repo": "duosecurity__duo_client_python",
+      "row": 5740,
+      "shard": 10,
+      "task": "duosecurity__duo_client_python-137",
+      "unit": "b6cc83475f9cebcb6c3f07d58bab7859a4dbee46e5bc04365e71214a2a460a2a"
+    },
+    {
+      "chunk": 22,
+      "id": "5f1f1c2adda5a16ca0147e5ac3a460b59bd670e2703ad80a7f0549c354061b03",
+      "length": 1239,
+      "pos": 65,
+      "repo": "cuthbertLab__music21",
+      "row": 5730,
+      "shard": 10,
+      "task": "cuthbertLab__music21-855",
+      "unit": "f19ad18e1143f977d9b0d35b3834fe88b69e16a7dbcda893a213503960591e2f"
+    },
+    {
+      "chunk": 22,
+      "id": "27eb67c81594ff26fd77dc4b3ea2a9c33781c0749affa3eb1901793dce8d0b8e",
+      "length": 264,
+      "pos": 77,
+      "repo": "geopandas__dask-geopandas",
+      "row": 5781,
+      "shard": 10,
+      "task": "geopandas__dask-geopandas-64",
+      "unit": "e5dfa2a743dc8ec6715663d3637e2c6671fd0d4aa7fe1e48a219a9a74d27067b"
+    }
+  ],
+  "chunk": 22,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2823,
+        "arrivals": 8152,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 66,
+        "dual_changed": 37,
+        "outside_prefix": 60
+      },
+      "repositories": [
+        "colinfike__easy-ptvsd",
+        "geopandas__geopandas"
+      ],
+      "tasks": [
+        "colinfike__easy-ptvsd-2",
+        "geopandas__geopandas-2542"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2823,
+        "arrivals": 8152,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 611,
+        "dual_changed": 200,
+        "outside_prefix": 338
+      },
+      "repositories": [
+        "colinfike__easy-ptvsd",
+        "duosecurity__duo_client_python",
+        "eWaterCycle__era5cli",
+        "fairlearn__fairlearn",
+        "geopandas__geopandas",
+        "googlefonts__nanoemoji",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "colinfike__easy-ptvsd-2",
+        "duosecurity__duo_client_python-137",
+        "eWaterCycle__era5cli-58",
+        "fairlearn__fairlearn-906",
+        "geopandas__geopandas-2542",
+        "googlefonts__nanoemoji-280",
+        "iterative__dvc-2612"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2823,
+        "arrivals": 8152,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 13,
+        "dual_changed": 8,
+        "outside_prefix": 13
+      },
+      "repositories": [
+        "geopandas__geopandas"
+      ],
+      "tasks": [
+        "geopandas__geopandas-2542"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2823,
+        "arrivals": 8152,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 597,
+        "dual_changed": 192,
+        "outside_prefix": 371
+      },
+      "repositories": [
+        "colinfike__easy-ptvsd",
+        "cuthbertLab__music21",
+        "duosecurity__duo_client_python",
+        "eWaterCycle__era5cli",
+        "fairlearn__fairlearn",
+        "geopandas__dask-geopandas",
+        "geopandas__geopandas",
+        "googlefonts__nanoemoji"
+      ],
+      "tasks": [
+        "colinfike__easy-ptvsd-2",
+        "cuthbertLab__music21-855",
+        "duosecurity__duo_client_python-137",
+        "eWaterCycle__era5cli-58",
+        "fairlearn__fairlearn-906",
+        "geopandas__dask-geopandas-64",
+        "geopandas__geopandas-2542",
+        "googlefonts__nanoemoji-280"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2823,
+        "arrivals": 8152,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 88,
+        "dual_changed": 46,
+        "outside_prefix": 68
+      },
+      "repositories": [
+        "colinfike__easy-ptvsd",
+        "geopandas__geopandas"
+      ],
+      "tasks": [
+        "colinfike__easy-ptvsd-2",
+        "geopandas__geopandas-2542"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2823,
+        "arrivals": 8152,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 589,
+        "dual_changed": 184,
+        "outside_prefix": 310
+      },
+      "repositories": [
+        "colinfike__easy-ptvsd",
+        "duosecurity__duo_client_python",
+        "eWaterCycle__era5cli",
+        "fairlearn__fairlearn",
+        "geopandas__dask-geopandas",
+        "geopandas__geopandas",
+        "googlefonts__nanoemoji"
+      ],
+      "tasks": [
+        "colinfike__easy-ptvsd-2",
+        "duosecurity__duo_client_python-137",
+        "eWaterCycle__era5cli-58",
+        "fairlearn__fairlearn-906",
+        "geopandas__dask-geopandas-64",
+        "geopandas__geopandas-2542",
+        "googlefonts__nanoemoji-280"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "b9174f789e1bb969877b9d668bf752b767e291afc4a3cd9859cb3df6086e8d55",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

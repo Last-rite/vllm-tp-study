@@ -1,0 +1,215 @@
+{
+  "candidates": [
+    {
+      "chunk": 10,
+      "id": "7a54a4b4562df423b2132f19e4a29122c07fa829e3df01957e3e2af04328102f",
+      "length": 1175,
+      "pos": 9,
+      "repo": "adamchainz__ec2-metadata",
+      "row": 2569,
+      "shard": 0,
+      "task": "adamchainz__ec2-metadata-350",
+      "unit": "4867795ddff6fdba8edade5f7a3d9d1f79824c36eac6ace4ef8c85a593b7976a"
+    },
+    {
+      "chunk": 10,
+      "id": "01366573bae01308653d60412b9ff2f9982c5fe0aa7085e15a018ddde4f09200",
+      "length": 1044,
+      "pos": 13,
+      "repo": "adbar__simplemma",
+      "row": 2636,
+      "shard": 0,
+      "task": "adbar__simplemma-114",
+      "unit": "b3b76be99d077e7de36d4266f5fb8a29830b3751c48551145e6fba8e8cd54456"
+    },
+    {
+      "chunk": 10,
+      "id": "11b7e82f57f756795dd30f8e888930f98aceedb8937114e88a566d7e68cd70f5",
+      "length": 1335,
+      "pos": 39,
+      "repo": "amplify-education__python-hcl2",
+      "row": 2679,
+      "shard": 0,
+      "task": "amplify-education__python-hcl2-73",
+      "unit": "e61645269946522f23c8fc1ee3985152c7d9113d16dfdf0d7da47e0d07b7363f"
+    },
+    {
+      "chunk": 10,
+      "id": "dcccd427d378c31d6791eb938535f81d07af3bc949ef2497dc9764f298c7ae7e",
+      "length": 989,
+      "pos": 23,
+      "repo": "canonical__operator",
+      "row": 2750,
+      "shard": 0,
+      "task": "canonical__operator-823",
+      "unit": "51c63e30c2267578dfb34a0469003f2b6eedbb1ce06b2bf6cfb401329ef09f9d"
+    },
+    {
+      "chunk": 10,
+      "id": "0668051674a5cbf04bb330c132e265ec275682148fc8488b3af04bfb0f51b70d",
+      "length": 646,
+      "pos": 41,
+      "repo": "alexander-akhmetov__python-telegram",
+      "row": 2670,
+      "shard": 0,
+      "task": "alexander-akhmetov__python-telegram-168",
+      "unit": "8aa0736e68d4d75d5f505b5956451a61f5f92e22677871c78ab5e81b5886c401"
+    },
+    {
+      "chunk": 10,
+      "id": "98abaa48c515935dfc3ad2567d90ebe11d19c81e7962980aa19e9c127cdcd567",
+      "length": 1139,
+      "pos": 29,
+      "repo": "devopshq__artifactory",
+      "row": 2797,
+      "shard": 0,
+      "task": "devopshq__artifactory-439",
+      "unit": "28b8835a101fb917a09617ca07c1498f287710c370ec7ade9f97310ccf22ebb7"
+    },
+    {
+      "chunk": 10,
+      "id": "1ef76707b9962289ebef10a76b68e20911528bc87d0954625d40f3d41e1888cf",
+      "length": 1117,
+      "pos": 67,
+      "repo": "astroML__astroML",
+      "row": 2699,
+      "shard": 0,
+      "task": "astroML__astroML-237",
+      "unit": "4dd07ee62fcd87b9e114f07161fe757fb6c8c55c406654d51266cba173ee4a1b"
+    },
+    {
+      "chunk": 10,
+      "id": "4116dd03f3e51a0ecb6c12d57766162f223025cb053adeeca418b7757613cfc9",
+      "length": 973,
+      "pos": 83,
+      "repo": "amplify-education__python-hcl2",
+      "row": 2686,
+      "shard": 0,
+      "task": "amplify-education__python-hcl2-73",
+      "unit": "8f5883ef03ec3b74f0eb348f5add1b7b2fa96b22679671c6dfd6c57b9200957e"
+    }
+  ],
+  "chunk": 10,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2630,
+        "arrivals": 6046,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 13,
+        "dual_changed": 1,
+        "outside_prefix": 13
+      },
+      "repositories": [
+        "adamchainz__ec2-metadata"
+      ],
+      "tasks": [
+        "adamchainz__ec2-metadata-350"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2630,
+        "arrivals": 6046,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 163,
+        "dual_changed": 35,
+        "outside_prefix": 111
+      },
+      "repositories": [
+        "adamchainz__ec2-metadata",
+        "adbar__simplemma",
+        "alexander-akhmetov__python-telegram",
+        "amplify-education__python-hcl2",
+        "canonical__operator",
+        "devopshq__artifactory"
+      ],
+      "tasks": [
+        "adamchainz__ec2-metadata-350",
+        "adbar__simplemma-114",
+        "alexander-akhmetov__python-telegram-168",
+        "amplify-education__python-hcl2-73",
+        "canonical__operator-823",
+        "devopshq__artifactory-439"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2630,
+        "arrivals": 6046,
+        "distinct_origins": 3,
+        "outside_prefix": 3
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2630,
+        "arrivals": 6046,
+        "at_least_1024_rows": 31,
+        "distinct_origins": 247,
+        "dual_changed": 54,
+        "outside_prefix": 179
+      },
+      "repositories": [
+        "adamchainz__ec2-metadata",
+        "adbar__simplemma",
+        "alexander-akhmetov__python-telegram",
+        "amplify-education__python-hcl2",
+        "astroML__astroML",
+        "canonical__operator",
+        "devopshq__artifactory"
+      ],
+      "tasks": [
+        "adamchainz__ec2-metadata-350",
+        "adbar__simplemma-114",
+        "alexander-akhmetov__python-telegram-168",
+        "amplify-education__python-hcl2-73",
+        "astroML__astroML-237",
+        "canonical__operator-823",
+        "devopshq__artifactory-439"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2630,
+        "arrivals": 6046,
+        "distinct_origins": 7,
+        "outside_prefix": 7
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2630,
+        "arrivals": 6046,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 164,
+        "dual_changed": 23,
+        "outside_prefix": 109
+      },
+      "repositories": [
+        "TheUncleKai__bbutils",
+        "adamchainz__ec2-metadata",
+        "adbar__simplemma",
+        "amplify-education__python-hcl2",
+        "devopshq__artifactory"
+      ],
+      "tasks": [
+        "TheUncleKai__bbutils-20",
+        "adamchainz__ec2-metadata-350",
+        "adbar__simplemma-114",
+        "amplify-education__python-hcl2-73",
+        "devopshq__artifactory-439"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "4c2427b923d0f46b3c01c9c884012b103d057a96a6a0f34f6581c706e21adf12",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

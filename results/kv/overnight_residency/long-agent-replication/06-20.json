@@ -1,0 +1,235 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "483bff515dee8476b93fd9a9c12b9cb1850bcb7c168ab71a797b902a5f6773f8",
+      "length": 1090,
+      "pos": 15,
+      "repo": "adamjstewart__fiscalyear",
+      "row": 5238,
+      "shard": 6,
+      "task": "adamjstewart__fiscalyear-9",
+      "unit": "4db2d42c58362ddec136b2312f2360a83ca5062fa7244732e011b86dfb809507"
+    },
+    {
+      "chunk": 20,
+      "id": "0b644966b39cf9a81395f0cfe7d6fe83394cf692dc64dc05dfc0c7a9371740ed",
+      "length": 835,
+      "pos": 29,
+      "repo": "aesara-devs__aesara",
+      "row": 5264,
+      "shard": 6,
+      "task": "aesara-devs__aesara-854",
+      "unit": "d424e56a7e6eb6caa2c244a1c2bf1af4f3f1bff50d1d7f66da8f52f75ed01178"
+    },
+    {
+      "chunk": 20,
+      "id": "1f3e81e939490c2545c184fd83ca45238eb307c4cec25515fe57d49702687133",
+      "length": 1218,
+      "pos": 101,
+      "repo": "aesara-devs__aesara",
+      "row": 5290,
+      "shard": 6,
+      "task": "aesara-devs__aesara-854",
+      "unit": "8872e5fa984ee725d401ed419f5799da8463ffdcc79e98a870b00b43a1158776"
+    },
+    {
+      "chunk": 20,
+      "id": "04e5c20b08845fc0c963145dfafcd393f65c6e372cc570f9f63d3329d8ff2718",
+      "length": 996,
+      "pos": 45,
+      "repo": "asottile__git-code-debt",
+      "row": 5312,
+      "shard": 6,
+      "task": "asottile__git-code-debt-85",
+      "unit": "92c841537028b2d867c38ae32df80acc86018275a10e04bd35ab86444a52a390"
+    },
+    {
+      "chunk": 20,
+      "id": "3d07993a72ff50d3d2ea5c91579007470f24f1161908de95e44798cdbfa371dd",
+      "length": 423,
+      "pos": 63,
+      "repo": "asottile__pyupgrade",
+      "row": 5317,
+      "shard": 6,
+      "task": "asottile__pyupgrade-247",
+      "unit": "ccdbe41805ffaebe57946db3e0f42a54e952af1377d91fda12d2222b88c2f4ed"
+    },
+    {
+      "chunk": 20,
+      "id": "190c489a3a4b5aef9a8dfd6976f4de46ed13460a8420b6b2067f9b9453040049",
+      "length": 1313,
+      "pos": 43,
+      "repo": "ImagingDataCommons__highdicom",
+      "row": 5176,
+      "shard": 6,
+      "task": "ImagingDataCommons__highdicom-211",
+      "unit": "a9625b171f7b886a9ff71aaaed9d26a7d930052f66206cf65fc7c40c3511dda0"
+    },
+    {
+      "chunk": 20,
+      "id": "7dadc5729a924966b19c10cbf022c6f371535ba4f3ba7bf1d8be1f7134cd85ca",
+      "length": 562,
+      "pos": 83,
+      "repo": "PyCQA__pyflakes",
+      "row": 5191,
+      "shard": 6,
+      "task": "PyCQA__pyflakes-275",
+      "unit": "3a090e408ea541188e7f39e6d1da966d65f9c0a28d9df4bcee03ff9d7faafa2a"
+    },
+    {
+      "chunk": 20,
+      "id": "cb3405b1201a3d2d4dcfe6c1046e71eba6bcad2aae664cb570af01addf9cfd46",
+      "length": 848,
+      "pos": 13,
+      "repo": "astanin__python-tabulate",
+      "row": 5334,
+      "shard": 6,
+      "task": "astanin__python-tabulate-152",
+      "unit": "9cf61dde8fc59ceff37e15f2016362cdc904ae120be7d634b908fb9c8e1c1dd1"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 6156,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 24,
+        "dual_changed": 2,
+        "outside_prefix": 24
+      },
+      "repositories": [
+        "European-XFEL__EXtra-data"
+      ],
+      "tasks": [
+        "European-XFEL__EXtra-data-375"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 6156,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 296,
+        "dual_changed": 53,
+        "outside_prefix": 154
+      },
+      "repositories": [
+        "European-XFEL__EXtra-data",
+        "ImagingDataCommons__highdicom",
+        "PyCQA__pyflakes",
+        "adamjstewart__fiscalyear",
+        "aesara-devs__aesara",
+        "asottile__git-code-debt",
+        "asottile__pyupgrade",
+        "astanin__python-tabulate"
+      ],
+      "tasks": [
+        "European-XFEL__EXtra-data-375",
+        "ImagingDataCommons__highdicom-211",
+        "PyCQA__pyflakes-275",
+        "adamjstewart__fiscalyear-9",
+        "aesara-devs__aesara-854",
+        "asottile__git-code-debt-85",
+        "asottile__pyupgrade-247",
+        "astanin__python-tabulate-152"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 6156,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 6,
+        "dual_changed": 1,
+        "outside_prefix": 6
+      },
+      "repositories": [
+        "European-XFEL__EXtra-data"
+      ],
+      "tasks": [
+        "European-XFEL__EXtra-data-375"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 6156,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 346,
+        "dual_changed": 40,
+        "outside_prefix": 191
+      },
+      "repositories": [
+        "ImagingDataCommons__highdicom",
+        "PyCQA__pyflakes",
+        "adamjstewart__fiscalyear",
+        "aesara-devs__aesara",
+        "asottile__git-code-debt",
+        "asottile__pyupgrade",
+        "astanin__python-tabulate"
+      ],
+      "tasks": [
+        "ImagingDataCommons__highdicom-211",
+        "PyCQA__pyflakes-275",
+        "adamjstewart__fiscalyear-9",
+        "aesara-devs__aesara-854",
+        "asottile__git-code-debt-85",
+        "asottile__pyupgrade-247",
+        "astanin__python-tabulate-152"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 6156,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 18,
+        "dual_changed": 1,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "awslabs__aws-embedded-metrics-python"
+      ],
+      "tasks": [
+        "awslabs__aws-embedded-metrics-python-44"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 6156,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 258,
+        "dual_changed": 38,
+        "outside_prefix": 146
+      },
+      "repositories": [
+        "ImagingDataCommons__highdicom",
+        "PyCQA__pyflakes",
+        "adamjstewart__fiscalyear",
+        "aesara-devs__aesara",
+        "asottile__git-code-debt",
+        "asottile__pyupgrade",
+        "astanin__python-tabulate"
+      ],
+      "tasks": [
+        "ImagingDataCommons__highdicom-211",
+        "PyCQA__pyflakes-275",
+        "adamjstewart__fiscalyear-9",
+        "aesara-devs__aesara-854",
+        "asottile__git-code-debt-85",
+        "asottile__pyupgrade-247",
+        "astanin__python-tabulate-152"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "94a778d272586783c88708cd2cf4cadf06e5289ae89344b223c3435790ab671c",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 6,
+  "source": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

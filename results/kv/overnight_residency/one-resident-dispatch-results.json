@@ -1,0 +1,1775 @@
+{
+  "cells": {
+    "independent/32/25/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 43.08440755116739,
+        "metadata": 58.926817283347766
+      },
+      "eligible_pct": 2.0827704777109175,
+      "history_changes_pct": 0.008186990871505179,
+      "one_step_history_gain_per_arrival": 0.0015554398940873884,
+      "one_step_oracle_headroom_per_arrival": 0.002480618358659747,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 2,
+          "mean_p95_percent": -0.028162091665512225,
+          "per_segment": {
+            "01-24": 0.0933745049357112,
+            "04-23": 0.0,
+            "05-01": 0.0003433759381731482,
+            "06-09": -0.6216650269249416,
+            "09-24": 0.2201164403203549,
+            "10-04": 0.13885815573762902
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.274146440075745,
+              0.14320242519757875
+            ],
+            "mean": -0.028162091665512225
+          },
+          "wins": 5
+        },
+        "metadata_over_default": {
+          "losses": 3,
+          "mean_p95_percent": 0.004056153105703262,
+          "per_segment": {
+            "01-24": 0.10391435760991051,
+            "04-23": 0.5842603211918326,
+            "05-01": 0.0,
+            "06-09": -0.022119103890602232,
+            "09-24": -1.0213530300447278,
+            "10-04": 0.3796343737678063
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.4474041193943961,
+              0.3517160389087836
+            ],
+            "mean": 0.004056153105703231
+          },
+          "wins": 6
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.08186990871505179
+    },
+    "independent/32/25/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 43.102428006419004,
+        "metadata": 57.62121492209199
+      },
+      "eligible_pct": 2.117155839371239,
+      "history_changes_pct": 0.008186990871505179,
+      "one_step_history_gain_per_arrival": 9.577071399620926e-05,
+      "one_step_oracle_headroom_per_arrival": 0.0026689091500916103,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 2,
+          "mean_p95_percent": 0.4295899731676598,
+          "per_segment": {
+            "01-24": 1.4089747625853146,
+            "04-23": 0.0,
+            "05-01": 0.0749181722234869,
+            "06-09": 0.0,
+            "09-24": 1.3091778641112712,
+            "10-04": -0.2155309599141142
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.05935729126745692,
+              0.935170054015117
+            ],
+            "mean": 0.42958997316765973
+          },
+          "wins": 5
+        },
+        "metadata_over_default": {
+          "losses": 5,
+          "mean_p95_percent": 0.026459612548390934,
+          "per_segment": {
+            "01-24": -1.286741447166157,
+            "04-23": 2.2863486302577543,
+            "05-01": -0.8804867305273195,
+            "06-09": 1.5384262146310295,
+            "09-24": -1.1699413376259196,
+            "10-04": -0.32884765427904217
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.0159049694069322,
+              1.1653090635365804
+            ],
+            "mean": 0.026459612548390948
+          },
+          "wins": 8
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.11134307585247043
+    },
+    "independent/32/70/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 47.175925268407276,
+        "metadata": 63.143031972131986
+      },
+      "eligible_pct": 1.4302673052519546,
+      "history_changes_pct": 0.005730893610053625,
+      "one_step_history_gain_per_arrival": 0.001533116565439284,
+      "one_step_oracle_headroom_per_arrival": 0.0028506956266504866,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 3,
+          "mean_p95_percent": 0.08047119768141632,
+          "per_segment": {
+            "01-24": -0.007053080847657103,
+            "04-23": 0.0,
+            "05-01": -0.024740412391115966,
+            "06-09": -0.44892324668054434,
+            "09-24": 0.9635439260078154,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.2256371368148817,
+              0.4776485609387217
+            ],
+            "mean": 0.08047119768141632
+          },
+          "wins": 2
+        },
+        "metadata_over_default": {
+          "losses": 3,
+          "mean_p95_percent": 0.3070490876538268,
+          "per_segment": {
+            "01-24": 1.4680470359009379,
+            "04-23": 0.7868784502804669,
+            "05-01": 0.15294080650254926,
+            "06-09": 0.36943459567823816,
+            "09-24": 0.7526357525140629,
+            "10-04": -1.687642114953294
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.5617452225938006,
+              0.988314791556626
+            ],
+            "mean": 0.3070490876538268
+          },
+          "wins": 9
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.0826886078022023
+    },
+    "independent/32/70/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 46.64499249437741,
+        "metadata": 59.59899719984555
+      },
+      "eligible_pct": 1.492488435875394,
+      "history_changes_pct": 0.006549592697204142,
+      "one_step_history_gain_per_arrival": 0.0009055592300523108,
+      "one_step_oracle_headroom_per_arrival": 0.0021658356714739425,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 1,
+          "mean_p95_percent": 0.030403334918990204,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.0,
+            "05-01": 0.0,
+            "06-09": 0.396426579515238,
+            "09-24": -0.21400657000129683,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.10700328500064842,
+              0.198213289757619
+            ],
+            "mean": 0.030403334918990197
+          },
+          "wins": 1
+        },
+        "metadata_over_default": {
+          "losses": 6,
+          "mean_p95_percent": 0.5152884737825371,
+          "per_segment": {
+            "01-24": 0.40145875005502,
+            "04-23": 0.7073285959170971,
+            "05-01": 0.05350322677504719,
+            "06-09": -0.26694257041350944,
+            "09-24": 0.80534651381579,
+            "10-04": 1.391036326545778
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.11122211789478549,
+              0.9565478860242113
+            ],
+            "mean": 0.5152884737825372
+          },
+          "wins": 9
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.15800892382004994
+    },
+    "independent/32/95/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 44.3634489615911,
+        "metadata": 58.642782491923384
+      },
+      "eligible_pct": 1.2730770805190552,
+      "history_changes_pct": 0.004093495435752589,
+      "one_step_history_gain_per_arrival": -0.00043509591668597656,
+      "one_step_oracle_headroom_per_arrival": 0.0008191278660860875,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 2,
+          "mean_p95_percent": 0.33947009354713764,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": -0.5142842719529896,
+            "05-01": 0.0,
+            "06-09": -0.32305255290966284,
+            "09-24": 0.0,
+            "10-04": 2.8741573861454786
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.3013299592868441,
+              1.3832366009211288
+            ],
+            "mean": 0.3394700935471377
+          },
+          "wins": 3
+        },
+        "metadata_over_default": {
+          "losses": 5,
+          "mean_p95_percent": -0.35324434519955783,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": -0.3450910742454472,
+            "05-01": 1.2261748272281712,
+            "06-09": -0.20143274646685128,
+            "09-24": -0.9545228782298825,
+            "10-04": -1.8445941994833372
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.0813842461133156,
+              0.39648508820153067
+            ],
+            "mean": -0.3532443451995578
+          },
+          "wins": 3
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.09415039502230955
+    },
+    "independent/32/95/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 47.60505410899724,
+        "metadata": 59.600477689706125
+      },
+      "eligible_pct": 1.2403291170330346,
+      "history_changes_pct": 0.004912194522903107,
+      "one_step_history_gain_per_arrival": -0.00467957009028013,
+      "one_step_oracle_headroom_per_arrival": 0.0019799281165353458,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 0,
+          "mean_p95_percent": 0.023295273226792923,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.0,
+            "05-01": 0.0,
+            "06-09": 0.13977163936075754,
+            "09-24": 0.0,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.0,
+              0.06988581968037877
+            ],
+            "mean": 0.023295273226792923
+          },
+          "wins": 2
+        },
+        "metadata_over_default": {
+          "losses": 6,
+          "mean_p95_percent": 0.0881706702554701,
+          "per_segment": {
+            "01-24": -0.3462985504881708,
+            "04-23": 0.7095039821581915,
+            "05-01": -0.2576823436427867,
+            "06-09": 0.3784889589515359,
+            "09-24": 0.39961856727525036,
+            "10-04": -0.35460659272119993
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.21488528555717024,
+              0.4288570813839792
+            ],
+            "mean": 0.08817067025547005
+          },
+          "wins": 5
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.12280486307257768
+    },
+    "independent/8/25/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 36.65853860214022,
+        "metadata": 57.14839840580099
+      },
+      "eligible_pct": 1.9403168365467272,
+      "history_changes_pct": 0.004093495435752589,
+      "one_step_history_gain_per_arrival": 0.001083799392638989,
+      "one_step_oracle_headroom_per_arrival": 0.0013330408632369467,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 2,
+          "mean_p95_percent": -0.0068597154392180705,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": -0.012984192862172577,
+            "05-01": 0.015073649343713127,
+            "06-09": 0.0,
+            "09-24": -0.04324774911684897,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.023787906702119915,
+              0.005372792528161134
+            ],
+            "mean": -0.00685971543921807
+          },
+          "wins": 1
+        },
+        "metadata_over_default": {
+          "losses": 1,
+          "mean_p95_percent": -0.11506754550331783,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.01297913715357298,
+            "05-01": 0.21146595250649403,
+            "06-09": -0.9580420734686594,
+            "09-24": 0.04319171078868547,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.4696592287439533,
+              0.10789616577884252
+            ],
+            "mean": -0.11506754550331783
+          },
+          "wins": 3
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.06303982971058987
+    },
+    "independent/8/25/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 36.214815523787564,
+        "metadata": 56.181564348421524
+      },
+      "eligible_pct": 2.0025379671701664,
+      "history_changes_pct": 0.009005689958655696,
+      "one_step_history_gain_per_arrival": 0.0010501818894276013,
+      "one_step_oracle_headroom_per_arrival": 0.002189327539046739,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 4,
+          "mean_p95_percent": -0.22017357905799814,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.6990820927319362,
+            "05-01": 0.021160478303924184,
+            "06-09": -0.6076256090127169,
+            "09-24": -1.1633216406450484,
+            "10-04": -0.2703367957260837
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.6804280151279496,
+              0.23655411062796614
+            ],
+            "mean": -0.2201735790579981
+          },
+          "wins": 4
+        },
+        "metadata_over_default": {
+          "losses": 9,
+          "mean_p95_percent": -0.8206938351336962,
+          "per_segment": {
+            "01-24": -0.9818956160430364,
+            "04-23": -1.2536788336797713,
+            "05-01": -2.02714760912643,
+            "06-09": -0.3822242038225701,
+            "09-24": -1.299455897363561,
+            "10-04": 1.0202391492331915
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.495170783093567,
+              -0.0146816548407273
+            ],
+            "mean": -0.8206938351336963
+          },
+          "wins": 4
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.12771705759548077
+    },
+    "independent/8/70/0.0": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 41.65974594624516,
+        "metadata": 59.191348641557305
+      },
+      "eligible_pct": 1.2264112325514758,
+      "history_changes_pct": 0.0,
+      "one_step_history_gain_per_arrival": 0.0,
+      "one_step_oracle_headroom_per_arrival": 0.0,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 0,
+          "mean_p95_percent": 0.0,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.0,
+            "05-01": 0.0,
+            "06-09": 0.0,
+            "09-24": 0.0,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": 0
+        },
+        "metadata_over_default": {
+          "losses": 0,
+          "mean_p95_percent": 0.0,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.0,
+            "05-01": 0.0,
+            "06-09": 0.0,
+            "09-24": 0.0,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": 0
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.0
+    },
+    "independent/8/70/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 40.33369835858867,
+        "metadata": 58.11539213617397
+      },
+      "eligible_pct": 1.2779892750419584,
+      "history_changes_pct": 0.006549592697204142,
+      "one_step_history_gain_per_arrival": 0.0011704885793410924,
+      "one_step_oracle_headroom_per_arrival": 0.0029899194478861754,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 3,
+          "mean_p95_percent": 0.14625431849521497,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.0,
+            "05-01": 0.319821528577719,
+            "06-09": 0.11146678672261838,
+            "09-24": 0.5681158058112344,
+            "10-04": -0.12187821014028183
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.022048272259657543,
+              0.33738039873920744
+            ],
+            "mean": 0.146254318495215
+          },
+          "wins": 4
+        },
+        "metadata_over_default": {
+          "losses": 6,
+          "mean_p95_percent": 0.10204189338404447,
+          "per_segment": {
+            "01-24": 0.34111673395176956,
+            "04-23": 0.5055458834408199,
+            "05-01": 0.0,
+            "06-09": 0.17501739791522794,
+            "09-24": -0.33224367278988115,
+            "10-04": -0.07718498221366941
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.12213321110525721,
+              0.3131551468544307
+            ],
+            "mean": 0.10204189338404446
+          },
+          "wins": 5
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.08596340415080438
+    },
+    "independent/8/70/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 40.40885365278304,
+        "metadata": 58.33558956978139
+      },
+      "eligible_pct": 1.261615293298948,
+      "history_changes_pct": 0.004912194522903107,
+      "one_step_history_gain_per_arrival": 0.002292518059090739,
+      "one_step_oracle_headroom_per_arrival": 0.005406638232488348,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 1,
+          "mean_p95_percent": 0.3033306076173841,
+          "per_segment": {
+            "01-24": -0.020053780949509683,
+            "04-23": 1.4976154831658406,
+            "05-01": 0.0,
+            "06-09": 0.0,
+            "09-24": 0.34242194348797383,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.006684593649836561,
+              0.8025357686726644
+            ],
+            "mean": 0.3033306076173841
+          },
+          "wins": 3
+        },
+        "metadata_over_default": {
+          "losses": 6,
+          "mean_p95_percent": -0.2670725569355088,
+          "per_segment": {
+            "01-24": -0.5738637708047383,
+            "04-23": -0.18830942787473137,
+            "05-01": 0.03572601045147594,
+            "06-09": 0.0,
+            "09-24": -0.045508780656762005,
+            "10-04": -0.8304793727282972
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.5422685528107268,
+              -0.02706103127142358
+            ],
+            "mean": -0.2670725569355088
+          },
+          "wins": 3
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.11789266854967456
+    },
+    "independent/8/95/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 40.07913900188138,
+        "metadata": 58.41987069087678
+      },
+      "eligible_pct": 1.1764705882352942,
+      "history_changes_pct": 0.004912194522903107,
+      "one_step_history_gain_per_arrival": 0.0015713737030356076,
+      "one_step_oracle_headroom_per_arrival": 0.002985601439109376,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 3,
+          "mean_p95_percent": -0.052706761752479694,
+          "per_segment": {
+            "01-24": -0.31713032180914286,
+            "04-23": 0.09622277405967121,
+            "05-01": 0.0,
+            "06-09": 0.0,
+            "09-24": -0.2586910182013294,
+            "10-04": 0.16335799543592291
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.19194044667015742,
+              0.08167899771796146
+            ],
+            "mean": -0.05270676175247968
+          },
+          "wins": 2
+        },
+        "metadata_over_default": {
+          "losses": 3,
+          "mean_p95_percent": 0.10575506615795272,
+          "per_segment": {
+            "01-24": 0.3141416069420477,
+            "04-23": 0.4067781738347624,
+            "05-01": 0.05279679528876078,
+            "06-09": 0.07447249503031021,
+            "09-24": 0.17396159210896434,
+            "10-04": -0.3876202662571291
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.10841483905985054,
+              0.28171227478214916
+            ],
+            "mean": 0.10575506615795276
+          },
+          "wins": 7
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.0687707233206435
+    },
+    "independent/8/95/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 41.35198931866123,
+        "metadata": 57.78782122997254
+      },
+      "eligible_pct": 1.130623439354865,
+      "history_changes_pct": 0.004093495435752589,
+      "one_step_history_gain_per_arrival": 0.0007936347267438536,
+      "one_step_oracle_headroom_per_arrival": 0.0019043256322990572,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 2,
+          "mean_p95_percent": -0.028834454771266275,
+          "per_segment": {
+            "01-24": 0.0,
+            "04-23": 0.0,
+            "05-01": 0.0,
+            "06-09": -0.07880701663970345,
+            "09-24": -0.09419971198789423,
+            "10-04": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.060234358767231024,
+              0.0
+            ],
+            "mean": -0.028834454771266282
+          },
+          "wins": 0
+        },
+        "metadata_over_default": {
+          "losses": 4,
+          "mean_p95_percent": 0.2450464070761832,
+          "per_segment": {
+            "01-24": -0.06419504698759303,
+            "04-23": 0.31424976715977104,
+            "05-01": -0.1500320707935845,
+            "06-09": 0.2418401891276182,
+            "09-24": -0.0849083484993734,
+            "10-04": 1.2133239524502608
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.05094385703662153,
+              0.6731239811844408
+            ],
+            "mean": 0.2450464070761832
+          },
+          "wins": 8
+        }
+      },
+      "records": 18,
+      "straddles_pct": 0.12444226124687871
+    },
+    "initial/32/25/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 54.57101242949751,
+        "metadata": 60.80778772964814
+      },
+      "eligible_pct": 1.4279138970060905,
+      "history_changes_pct": 0.004281600890572985,
+      "one_step_history_gain_per_arrival": 0.0018686367733336232,
+      "one_step_oracle_headroom_per_arrival": 0.0019417805466892743,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 1,
+          "mean_p95_percent": 0.44537982485182015,
+          "per_segment": {
+            "00-15": 0.461699393904013,
+            "03-22": -0.5923469651289722,
+            "07-22": 0.19267419103451852,
+            "11-07": 1.7194926795977217
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.32883537537072594,
+              1.337788057456921
+            ],
+            "mean": 0.4453798248518202
+          },
+          "wins": 3
+        },
+        "metadata_over_default": {
+          "losses": 4,
+          "mean_p95_percent": -0.07256330603679235,
+          "per_segment": {
+            "00-15": 0.836469038729231,
+            "03-22": -0.804796594878748,
+            "07-22": 0.9289052984193504,
+            "11-07": -1.2508309664170028
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.0278137806478753,
+              0.8826871685742907
+            ],
+            "mean": -0.07256330603679231
+          },
+          "wins": 4
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.06101281269066504
+    },
+    "initial/32/25/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 54.7262290358785,
+        "metadata": 61.27542204198634
+      },
+      "eligible_pct": 1.4097170932211553,
+      "history_changes_pct": 0.005352001113216232,
+      "one_step_history_gain_per_arrival": -0.0075680414497427744,
+      "one_step_oracle_headroom_per_arrival": 0.0013212438352321403,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 1,
+          "mean_p95_percent": 0.04036810996495331,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": 0.0,
+            "07-22": 0.0661971056433611,
+            "11-07": 0.09527533421645214
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.0,
+              0.08073621992990662
+            ],
+            "mean": 0.04036810996495331
+          },
+          "wins": 2
+        },
+        "metadata_over_default": {
+          "losses": 5,
+          "mean_p95_percent": 0.05321416876019177,
+          "per_segment": {
+            "00-15": -1.6191879350951135,
+            "03-22": 0.2567635420553258,
+            "07-22": 1.1344497490532912,
+            "11-07": 0.44083131902726375
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.1041831215645193,
+              0.9150281973037999
+            ],
+            "mean": 0.053214168760191805
+          },
+          "wins": 5
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.09419521959260567
+    },
+    "initial/32/70/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 54.48334971126703,
+        "metadata": 58.882215722687356
+      },
+      "eligible_pct": 1.0158098112884408,
+      "history_changes_pct": 0.005352001113216232,
+      "one_step_history_gain_per_arrival": -0.0005650102145183947,
+      "one_step_oracle_headroom_per_arrival": 0.0013668176534733037,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 3,
+          "mean_p95_percent": -0.12489439904454315,
+          "per_segment": {
+            "00-15": 0.036520163850195915,
+            "03-22": -0.5475834959276419,
+            "07-22": -0.0872194254485258,
+            "11-07": 0.09870516134779916
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.4015575809831824,
+              0.06761266259899754
+            ],
+            "mean": -0.12489439904454315
+          },
+          "wins": 2
+        },
+        "metadata_over_default": {
+          "losses": 3,
+          "mean_p95_percent": 0.2838097065304957,
+          "per_segment": {
+            "00-15": 2.446875828572909,
+            "03-22": -1.0121057021333832,
+            "07-22": 0.08704424384741956,
+            "11-07": -0.3865755441649627
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.7373182156381826,
+              1.7385129853884411
+            ],
+            "mean": 0.28380970653049564
+          },
+          "wins": 6
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.05566081157744881
+    },
+    "initial/32/70/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 57.50800993632644,
+        "metadata": 60.83789114312719
+      },
+      "eligible_pct": 0.9655010008242082,
+      "history_changes_pct": 0.005352001113216232,
+      "one_step_history_gain_per_arrival": 0.0003123433949150284,
+      "one_step_oracle_headroom_per_arrival": 0.003633206801957014,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 1,
+          "mean_p95_percent": -0.1352860702718122,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": 0.22768817644677983,
+            "07-22": 0.9458531553299631,
+            "11-07": -1.7146856128639918
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.229092165536299,
+              0.7093898664974723
+            ],
+            "mean": -0.13528607027181222
+          },
+          "wins": 4
+        },
+        "metadata_over_default": {
+          "losses": 7,
+          "mean_p95_percent": -0.833928007084561,
+          "per_segment": {
+            "00-15": -2.114675181328477,
+            "03-22": -0.3802008907395677,
+            "07-22": 0.31763557667662723,
+            "11-07": -1.1584715329468267
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.6810566086812497,
+              -0.031282657031470235
+            ],
+            "mean": -0.8339280070845612
+          },
+          "wins": 2
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.0877728182567462
+    },
+    "initial/32/95/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 59.85743641940966,
+        "metadata": 60.99632084195101
+      },
+      "eligible_pct": 0.9890498057223596,
+      "history_changes_pct": 0.0021408004452864926,
+      "one_step_history_gain_per_arrival": -0.0005525027879861942,
+      "one_step_oracle_headroom_per_arrival": 1.8423338729420926e-05,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 0,
+          "mean_p95_percent": 0.0,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": 0.0,
+            "07-22": 0.0,
+            "11-07": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": 0
+        },
+        "metadata_over_default": {
+          "losses": 5,
+          "mean_p95_percent": -0.17588614401806998,
+          "per_segment": {
+            "00-15": -0.35087468632857366,
+            "03-22": -0.6829613197629726,
+            "07-22": 1.1869389245192967,
+            "11-07": -0.8566474945000303
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.7698044071315014,
+              0.7194638634487294
+            ],
+            "mean": -0.17588614401806996
+          },
+          "wins": 2
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.06529441358123803
+    },
+    "initial/32/95/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 59.34542452376395,
+        "metadata": 63.255748906139964
+      },
+      "eligible_pct": 0.9109105894694026,
+      "history_changes_pct": 0.007492801558502724,
+      "one_step_history_gain_per_arrival": 4.802486173648879e-05,
+      "one_step_oracle_headroom_per_arrival": 0.00447755863725534,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 0,
+          "mean_p95_percent": 0.3228390796306574,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": 0.8905930816020265,
+            "07-22": 0.23624509785866213,
+            "11-07": 0.16451813906194082
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.05906127446466553,
+              0.7090743459670051
+            ],
+            "mean": 0.3228390796306574
+          },
+          "wins": 5
+        },
+        "metadata_over_default": {
+          "losses": 5,
+          "mean_p95_percent": -0.2816876235881574,
+          "per_segment": {
+            "00-15": -0.45193074215644274,
+            "03-22": -0.18813703213046076,
+            "07-22": -0.3655183077974549,
+            "11-07": -0.12116441226827113
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.40872452497694883,
+              -0.15465072219936593
+            ],
+            "mean": -0.2816876235881574
+          },
+          "wins": 4
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.08884321847938945
+    },
+    "initial/8/25/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 52.16583400146139,
+        "metadata": 60.52672434945775
+      },
+      "eligible_pct": 1.3979426907720798,
+      "history_changes_pct": 0.009633602003789217,
+      "one_step_history_gain_per_arrival": 0.0011114619984563497,
+      "one_step_oracle_headroom_per_arrival": 0.0013576540496643159,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 4,
+          "mean_p95_percent": -0.013340649730130688,
+          "per_segment": {
+            "00-15": -0.11389905251487233,
+            "03-22": -0.09503539884131729,
+            "07-22": 0.7757727835761301,
+            "11-07": -0.6202009311404632
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.48890954806567666,
+              0.5533548245533795
+            ],
+            "mean": -0.013340649730130664
+          },
+          "wins": 2
+        },
+        "metadata_over_default": {
+          "losses": 4,
+          "mean_p95_percent": 0.14934953046383082,
+          "per_segment": {
+            "00-15": 0.30868001372275033,
+            "03-22": -0.9058273077741328,
+            "07-22": -0.8925759936832169,
+            "11-07": 2.087121409589922
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.8992016507286749,
+              1.3421970587716374
+            ],
+            "mean": 0.1493495304638307
+          },
+          "wins": 5
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.08135041692088672
+    },
+    "initial/8/25/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 53.03084542159155,
+        "metadata": 61.907801361333924
+      },
+      "eligible_pct": 1.3679714845380688,
+      "history_changes_pct": 0.007492801558502724,
+      "one_step_history_gain_per_arrival": -0.0013398379034104664,
+      "one_step_oracle_headroom_per_arrival": 0.002770422788582963,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 2,
+          "mean_p95_percent": 0.6604185735353707,
+          "per_segment": {
+            "00-15": 2.359823295695524,
+            "03-22": 0.0,
+            "07-22": 0.6919502198151405,
+            "11-07": -0.41009922136918187
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.20504961068459093,
+              1.7698674717716432
+            ],
+            "mean": 0.6604185735353707
+          },
+          "wins": 4
+        },
+        "metadata_over_default": {
+          "losses": 4,
+          "mean_p95_percent": -0.5766598835479515,
+          "per_segment": {
+            "00-15": -1.7941390715204515,
+            "03-22": 0.20180682624850863,
+            "07-22": -0.9533268619225407,
+            "11-07": 0.23901957300267784
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.3737329667214961,
+              0.22041319962559325
+            ],
+            "mean": -0.5766598835479514
+          },
+          "wins": 5
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.08456161758881646
+    },
+    "initial/8/70/0.0": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 51.85633640371963,
+        "metadata": 60.15412816046323
+      },
+      "eligible_pct": 0.9836978046091434,
+      "history_changes_pct": 0.0,
+      "one_step_history_gain_per_arrival": 0.0,
+      "one_step_oracle_headroom_per_arrival": 0.0,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 0,
+          "mean_p95_percent": 0.0,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": 0.0,
+            "07-22": 0.0,
+            "11-07": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": 0
+        },
+        "metadata_over_default": {
+          "losses": 0,
+          "mean_p95_percent": 0.0,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": 0.0,
+            "07-22": 0.0,
+            "11-07": 0.0
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": 0
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.0
+    },
+    "initial/8/70/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 54.577836077845696,
+        "metadata": 64.10974190573445
+      },
+      "eligible_pct": 0.9451633965939865,
+      "history_changes_pct": 0.007492801558502724,
+      "one_step_history_gain_per_arrival": 0.0016000181595048856,
+      "one_step_oracle_headroom_per_arrival": 0.002994299580633953,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 2,
+          "mean_p95_percent": 0.06041842485383275,
+          "per_segment": {
+            "00-15": -0.3618868519866609,
+            "03-22": -0.02552448830527596,
+            "07-22": 0.23072716682971628,
+            "11-07": 0.3983578728775516
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.2137333472825666,
+              0.3145425198536339
+            ],
+            "mean": 0.06041842485383274
+          },
+          "wins": 4
+        },
+        "metadata_over_default": {
+          "losses": 5,
+          "mean_p95_percent": -0.42505687143137766,
+          "per_segment": {
+            "00-15": -0.17842531782881818,
+            "03-22": 0.03762840200413204,
+            "07-22": -1.0879809630995474,
+            "11-07": -0.4714496068012773
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.860592051781865,
+              -0.07039845791234307
+            ],
+            "mean": -0.4250568714313777
+          },
+          "wins": 2
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.07278721513974075
+    },
+    "initial/8/70/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 56.35712207358531,
+        "metadata": 62.915420800850875
+      },
+      "eligible_pct": 0.9676418012694946,
+      "history_changes_pct": 0.010704002226432464,
+      "one_step_history_gain_per_arrival": 0.0010604728825067786,
+      "one_step_oracle_headroom_per_arrival": 0.004624719037722068,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 6,
+          "mean_p95_percent": -0.47857683348542523,
+          "per_segment": {
+            "00-15": -0.9074377995464807,
+            "03-22": -0.01388034932367987,
+            "07-22": -0.5650894369245357,
+            "11-07": -0.4278997481470046
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.7875532866966117,
+              -0.15168262122389384
+            ],
+            "mean": -0.47857683348542523
+          },
+          "wins": 1
+        },
+        "metadata_over_default": {
+          "losses": 5,
+          "mean_p95_percent": 0.006028308845356424,
+          "per_segment": {
+            "00-15": -0.2139481784634012,
+            "03-22": 0.12742853736395918,
+            "07-22": -0.011446994369663602,
+            "11-07": 0.12207987085053136
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.12994116613491807,
+              0.12475420410724528
+            ],
+            "mean": 0.006028308845356434
+          },
+          "wins": 3
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.09419521959260567
+    },
+    "initial/8/95/0.5": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 52.23721912120067,
+        "metadata": 59.1311792979196
+      },
+      "eligible_pct": 0.8424049752202348,
+      "history_changes_pct": 0.006422401335859478,
+      "one_step_history_gain_per_arrival": -0.0011250952355663312,
+      "one_step_oracle_headroom_per_arrival": 0.0013015805725341127,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 3,
+          "mean_p95_percent": -0.14577803989701535,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": -0.858725062434026,
+            "07-22": 0.2986652345472209,
+            "11-07": -0.023052331701256135
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.6440437968255195,
+              0.21823584298510162
+            ],
+            "mean": -0.14577803989701532
+          },
+          "wins": 1
+        },
+        "metadata_over_default": {
+          "losses": 6,
+          "mean_p95_percent": -0.48273523583924116,
+          "per_segment": {
+            "00-15": -1.047111473875839,
+            "03-22": 0.33628902084686696,
+            "07-22": -0.9788865532141694,
+            "11-07": -0.24123193711382318
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -1.0129990135450042,
+              0.04752854186652189
+            ],
+            "mean": -0.48273523583924116
+          },
+          "wins": 1
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.05137921068687582
+    },
+    "initial/8/95/0.85": {
+      "complete": true,
+      "current_forecast_mae": {
+        "history": 52.7347376868276,
+        "metadata": 59.70991614496033
+      },
+      "eligible_pct": 0.8766577823448187,
+      "history_changes_pct": 0.00856320178114597,
+      "one_step_history_gain_per_arrival": 0.00019849558508183804,
+      "one_step_oracle_headroom_per_arrival": 0.005152166159531738,
+      "paired": {
+        "history_over_metadata": {
+          "losses": 3,
+          "mean_p95_percent": -0.09772426959816931,
+          "per_segment": {
+            "00-15": 0.0,
+            "03-22": 0.3258688490401657,
+            "07-22": 0.08052634428430573,
+            "11-07": -0.7972922717171488
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.5778376177167852,
+              0.24440163678012428
+            ],
+            "mean": -0.09772426959816934
+          },
+          "wins": 2
+        },
+        "metadata_over_default": {
+          "losses": 4,
+          "mean_p95_percent": 0.20318100165519692,
+          "per_segment": {
+            "00-15": -0.4541886559843684,
+            "03-22": 0.28024912292820375,
+            "07-22": 0.4533873746313028,
+            "11-07": 0.5332761650456497
+          },
+          "segment_interval": {
+            "family_bootstrap_95": [
+              -0.2272946483304506,
+              0.49333176983847626
+            ],
+            "mean": 0.20318100165519698
+          },
+          "wins": 6
+        }
+      },
+      "records": 12,
+      "straddles_pct": 0.09419521959260567
+    }
+  },
+  "protocol": "7116b70ce25cbf96f8fc9a3d12e59cd3d2d620f9974ec0ab8f3c0c6fd9cd6b7e",
+  "sources": {
+    "00-15-32-25-50-20947.json": "75b96137c32237459d80e9b68ac52e155c977b44706e47ddf1831ba083a43b6c",
+    "00-15-32-25-50-6241.json": "93a593de0b80b56232b2c5094c3a7170dd65e310b4966488a7ded861d534c9ba",
+    "00-15-32-25-50-71261.json": "f19379dce3bf2225c8b4ba43258f75d1c56c4051e54ba1a50317514d87f8877e",
+    "00-15-32-25-85-20947.json": "a31b1963cb09d1bbb98c294c37e8745b5fe3b17221583c3c9094e8fce3efab5e",
+    "00-15-32-25-85-6241.json": "05ef1b2574e6abf98176f432ce53de6539df7f27765c9a64ed45c1c53617b5f3",
+    "00-15-32-25-85-71261.json": "376195ab9ad8d3a96915ab6699ea3d2921c2fba5e82ad472a196e4f2743efae4",
+    "00-15-32-70-50-20947.json": "e82d985f14a62509e799c945b353fa2a4ac2a40d4e51722c4e18fc0681418c43",
+    "00-15-32-70-50-6241.json": "f2314c3233588e5c2a575d91dbaeee596269cbd63d2a761305a6208bb8577dc4",
+    "00-15-32-70-50-71261.json": "c5e2ed94906c54851deac7845cf1886a6acaa1985279e4b65fd499c7382eb8fd",
+    "00-15-32-70-85-20947.json": "2f075166d4ca962840cad0894563688401b3b32990c84f3ff8f2a0930b33c7d6",
+    "00-15-32-70-85-6241.json": "2ad0576eb3383ca355e734f05d338614078da7c18965ffe7190ac8a460970067",
+    "00-15-32-70-85-71261.json": "86e45da4cd926492c79182d2a7919020e57d8d3182ef7ce997782a6fbd93d5e1",
+    "00-15-32-95-50-20947.json": "27bbb8e78c168a09c34dd5985ceeb1be2147916593eb4d728aef09b6b7540ba7",
+    "00-15-32-95-50-6241.json": "fadca0cbb85c487beaf3d0c9847a7a20d705af0a7dee8f91d9e0897d7b36ed43",
+    "00-15-32-95-50-71261.json": "f9b62cf0bd73ca634cf8ad3c7402d593e1116862c27de1303db14b7bda23240a",
+    "00-15-32-95-85-20947.json": "4359d5907d28803f5a4059a647ef212b8cb5e9cc7e92ef0cab849e878bb5af13",
+    "00-15-32-95-85-6241.json": "a2b321572c418c195bf816cf89461649444ab9494ea3c2e7ac2b0a37b358c839",
+    "00-15-32-95-85-71261.json": "78587d3ce1a75e6ba76676e704b16183b32c156bf26569455156b4b8615be432",
+    "00-15-8-25-50-20947.json": "c08b674d54b716949a34dd7157bdd4292d6bdccef14b05f784ce2e5c0571c130",
+    "00-15-8-25-50-6241.json": "5d4ace540a41094a07599af97ee65baaebd16102de1e5c0f203b8dc58a7bd1f7",
+    "00-15-8-25-50-71261.json": "1f06346729d98fe2e1e23d8bc25d83f73833227d44739ef2760cad0fb6d75fa0",
+    "00-15-8-25-85-20947.json": "42b9a851b35021d144ef70fb351acf5b1ad507986dff40a7ef27eaeb8e0cf418",
+    "00-15-8-25-85-6241.json": "579aede3ffe104fd47212f8eb1b1aaec13395ae5ef476f41a249a95d0d596f0b",
+    "00-15-8-25-85-71261.json": "ca5b9e37e31ba5ce7f09e4b5b0c06214afda1f0d9ec3e7e014ef18c5417a05af",
+    "00-15-8-70-0-20947.json": "dee31a7c915fcd56e06a2f739084cc1aaccb407b780f5470fa01e966a5c1d5c4",
+    "00-15-8-70-0-6241.json": "80b410aa9b25a24d09f04049f95859a47dde130e14c476d768c2be0e37632686",
+    "00-15-8-70-0-71261.json": "f8e93d0420a57b3732062d791086a63cc0a758aa2f08708f17abc8e41f1ac67a",
+    "00-15-8-70-50-20947.json": "3a3b91b1abed2f7999eee299d04e6107824823a2a1b9e5a65f6be662d75cddb7",
+    "00-15-8-70-50-6241.json": "48c7b7da96c7dc56328d424538e3d59787d60aed00f622ed95f1addc1031da77",
+    "00-15-8-70-50-71261.json": "7d2f8761752cb9ebe61a0aca00a33a23570a65ae9c81e8c77a218fa37f90c78a",
+    "00-15-8-70-85-20947.json": "22928db868a99101e77eae08c4c9a8c8b15a05ad226f1f5f612e9f36e233045b",
+    "00-15-8-70-85-6241.json": "9950e007a0269e24c350ed53ba5e18244d1ed4f0ce8c7672a68c52a286983ff1",
+    "00-15-8-70-85-71261.json": "db5c6260b7d47e520f8c9186146b566fc370ddcb12aef9c6bc5582b5968232c2",
+    "00-15-8-95-50-20947.json": "c1d3056211e2b42a4f1d051f8c094864c4b37f6db9340af8de9aaa3973b3806d",
+    "00-15-8-95-50-6241.json": "6675e7a493b4ff5532729dc6c4455fc92211f5c0bfe3a29a073549e77a455fb4",
+    "00-15-8-95-50-71261.json": "1fec4b61118b06761206c3d873c1021b8a5aa0aa34a475db0fa817622f249881",
+    "00-15-8-95-85-20947.json": "615b422e3ac02f3cb98e5739c6bf69658c4f7b6be95eeaffa697d7fedf664246",
+    "00-15-8-95-85-6241.json": "51b702039f000f4c3486b241444cb37e435b8a7cecae5bbe425a3b018db3895f",
+    "00-15-8-95-85-71261.json": "695a39b32e5240be73a0bb51be7ba7f2b03cb726653135fbedd0157cadea42d9",
+    "01-24-32-25-50-20947.json": "283f4b7c6b740303f02cde60a2d3b51e1d1bc00b3ac5c6adb4ff19cdb139cf41",
+    "01-24-32-25-50-6241.json": "20c7598051e515e6369dfcc46c5fa549e4f7feb527932b08aef89f20f02459f7",
+    "01-24-32-25-50-71261.json": "a6bf462d75d2a76c2f0db5b227e1b31c0d77d985a025bdc9db76a69f6b7f26db",
+    "01-24-32-25-85-20947.json": "7311fbde82baf0567d956c3e9bd6e143d5579539affde96621c707433d5b4a79",
+    "01-24-32-25-85-6241.json": "e9aeaca1dd7e5463d1c8ecfc1100862a8272d50ccb66384dd0cf568158ad67b6",
+    "01-24-32-25-85-71261.json": "f46c9a522e2f03a12a8cfe37d00e95962d7b90ca6de4a631476d710a6e8265f0",
+    "01-24-32-70-50-20947.json": "06d65bd60b35807158ffea1f27e27cae081bb4618265fcb7ad9cc1723bc9bdf9",
+    "01-24-32-70-50-6241.json": "287cf798afaca38d9795a96649243dab74a4860f44d1811f1bfc12776c954f49",
+    "01-24-32-70-50-71261.json": "7fce222b64b8db22ac22790d5ec6e56c1065cb9c5a0a053acee8c5ad4894d8ab",
+    "01-24-32-70-85-20947.json": "0f187aa002cb2b944b4b3d492e45d127add265dc1807ececdfbc02ecb4d62648",
+    "01-24-32-70-85-6241.json": "e16efecc701116bfa11d1240283bf9fcc04c0c25195d757bda6491b1bdbcb28c",
+    "01-24-32-70-85-71261.json": "6ed7cf06bc5462e4694a807617782390be5b506704f2f6682f30b3fcdc9a294f",
+    "01-24-32-95-50-20947.json": "29d7ffd5e87344c33a97da50cc59813343f810b71fc1fbfc9f7ac600bcca7657",
+    "01-24-32-95-50-6241.json": "0e812b96bf867da093bd7535a3b66395e8883ebf90d6872650d446d91e7927e8",
+    "01-24-32-95-50-71261.json": "a1fd11938d49e11fad125fb9e08c729602ffb2411db96dfce82647d0183ea46b",
+    "01-24-32-95-85-20947.json": "a2fa8627fc3eaf41a9ebb326dcd17da944ccd3ff5a75148db9b4a630af642207",
+    "01-24-32-95-85-6241.json": "9a744081a82784794dd54f2537fcb44e76f2923f461d256a8f8e92449b64d1cc",
+    "01-24-32-95-85-71261.json": "c9537b2f4b3307d1ae048d67199b3120ccd11ace2aa7c5b584b4344e3a3b045f",
+    "01-24-8-25-50-20947.json": "030d897bcc749f3daae3989e0694f9a3ee79102a3bcfa4425936589020e695c5",
+    "01-24-8-25-50-6241.json": "77ea28712b5ced66b794c16ae10f3bdd83bcbbe36531fef5fd485ec4b1907532",
+    "01-24-8-25-50-71261.json": "3ba7f2524b81dc85fd8df57de06b1f25e673a517345a1c5f4d7d0f6d82714e97",
+    "01-24-8-25-85-20947.json": "508694c3679f97f6a5f3e4caf4fadd06b3030a46be26be5249b6a7adfef844e2",
+    "01-24-8-25-85-6241.json": "4aa4d1d681a018d89b7aa6d1550baa6e43ad4793e7d269756e16baa05ddc6441",
+    "01-24-8-25-85-71261.json": "9e5634b20ab6fa2962246f5ee94031a821644a8833897fd8a585b542b47ee767",
+    "01-24-8-70-0-20947.json": "f7cf9edcff6dad0d7598835502ca8dd5d8aa6ed88eaebcef8219cad6e6fe5b8c",
+    "01-24-8-70-0-6241.json": "1ba03c03389f5b3637b317b36621efea32659e6023b3999099e002cdefa295ad",
+    "01-24-8-70-0-71261.json": "6c77d2dc0ac88805e15b51bfb7ffb2ed32d767c86abc0df4bab17a8c853654a2",
+    "01-24-8-70-50-20947.json": "e7702eb4d7d86cb72a229e9e8b9b8d5136600bcf1b3bee987d2f70a600749ea2",
+    "01-24-8-70-50-6241.json": "24c489923c570e2b10234bceaf7347987aa3fad8d127dc39b3fde2d2215ba060",
+    "01-24-8-70-50-71261.json": "65c34c38b1ef326b722620d672309f1dc8c50aa5aedecf602227323cdb65bd0f",
+    "01-24-8-70-85-20947.json": "b288fdb9b1b721aee182d180885124551612d447ac3982090020d51f3b4d0b09",
+    "01-24-8-70-85-6241.json": "176f9bdfc7fe8bcd4b6c6592f1cd2f40aac6fde2ffe2e975707580265f85cfd3",
+    "01-24-8-70-85-71261.json": "75ac5e9e20087b03be14d9dcb8b73051522c4494b41c3de6e5c347a67d45cd00",
+    "01-24-8-95-50-20947.json": "24fd7328cd4ff036f86d1a9ca13fcf894b3b5b897764b4c8471b788d69c45e19",
+    "01-24-8-95-50-6241.json": "c7529aad0866c2875b93231da8b2db57fbff90c19188172eb6c6b244476c2a13",
+    "01-24-8-95-50-71261.json": "f5831efd5ada91b739aafe724d6d56c783339ffdab8f00be974e7f7e4d6c0bbe",
+    "01-24-8-95-85-20947.json": "ad95a0760f240e605340f41d6c01e5a490a13807b2dd33149b6161e62755e135",
+    "01-24-8-95-85-6241.json": "61bb4d445ea96729633d9091667e327512a557b303641612c368dbcbefeef8ad",
+    "01-24-8-95-85-71261.json": "34ffa8b2dbddd7f61b4981a208fc322698488c316253612c444fbab16dbe51fa",
+    "03-22-32-25-50-20947.json": "a14b2aa6183c59282f7162de4cf417e33db258325fdcda9822cd589d31aecee7",
+    "03-22-32-25-50-6241.json": "aff53bc636523dbef7e2618217e1c5bbb97c1435f66c64196445409d7c593822",
+    "03-22-32-25-50-71261.json": "2c40edf9f3de278c2903529187f820fbc48798872e8c20a5ed4bd3eab95e7857",
+    "03-22-32-25-85-20947.json": "5844d45cd1862c00d48e0dc4d6317fa8f4fddccf9d7ac6da71a8dd95ae50ea4b",
+    "03-22-32-25-85-6241.json": "5d19a181e7571e8880b70b72ac3bb28793566dfca45075bda1bb95dadf59438f",
+    "03-22-32-25-85-71261.json": "0c0c775183f7c92f09b4cad01f138791267bb90424ead7fc73e6299acf9400b7",
+    "03-22-32-70-50-20947.json": "3c76a8362a9ec1de166d7659eaa1cf3bb392733149ada7ed67bdb86217a6d745",
+    "03-22-32-70-50-6241.json": "455339b50ffed22a5b4e2f67001e9af6f68b4f347e5b8dce4e3315d566109c61",
+    "03-22-32-70-50-71261.json": "60db72bc2751cb253f35d90243321c70e75e18cf69453a5592d742b541235ca6",
+    "03-22-32-70-85-20947.json": "cd88873c3515f3ad61d5e27c9983f279e483db63d42e8ea0a4226b1e0085d655",
+    "03-22-32-70-85-6241.json": "de1c1271abae3a0ccdd222c6ccf874d332a3d3f2895ded4463e3f13dd8d5a8f2",
+    "03-22-32-70-85-71261.json": "3e1cff4b1d94951028f73c9e24750ab661a9d851859c0ed7d5a6657183726171",
+    "03-22-32-95-50-20947.json": "d05a82191e32544e15ebf65a2527fc0cc095fe36494036a20cdf6802a49974c8",
+    "03-22-32-95-50-6241.json": "0c3e648fbf68bb91d87ea4ee00c6e9a2148e2344c087340f7cc53d461b08b5c2",
+    "03-22-32-95-50-71261.json": "a274681f838e475374f6f62b3a929c361f8d115ccb9445849f4ec56603aa8afb",
+    "03-22-32-95-85-20947.json": "647ba5da295ec03c8a40a05e4d03a205adc8883d99838f9b798629723688bf6d",
+    "03-22-32-95-85-6241.json": "60d34361013df015c7fd232763bbf1ec74f55245cf040598bca3f363edbcbdce",
+    "03-22-32-95-85-71261.json": "9b4e6b1c3b039d126a3f0b88cec920543f7f7d9ed7ae974a0fac53204de5361c",
+    "03-22-8-25-50-20947.json": "f3d252ae331f86e8cf19fa78b62b8e22669bcb7431cd5dfc540f85c16b3d7760",
+    "03-22-8-25-50-6241.json": "c9bcf87f3950d2792b7da00f96dee4e3f0ed7b6140f4312f65c76b10fd3f32bb",
+    "03-22-8-25-50-71261.json": "6de2637e5a276fa5443bd6982988f9ba705beacca431e30378ec6688f6a65546",
+    "03-22-8-25-85-20947.json": "9381d4bdfcd37646ac7c8962d441819544edc662480437b30f72910f9da6961b",
+    "03-22-8-25-85-6241.json": "8270d428c6555f5129d0c02517183549dc2e24a539791b4c38bdace4ad9ce061",
+    "03-22-8-25-85-71261.json": "fdac81b434cdc2c3d4b2cea2118111c67d73a3f55ca068524ee6b281499f4483",
+    "03-22-8-70-0-20947.json": "f06123cbc22e5c32a5d86ff74ca7ff87e0f2a25165cc151d210a7f278e881668",
+    "03-22-8-70-0-6241.json": "fd82bd346e0dc7d9af09596d520f84826c25af4eebcb7852025b54a43560b82a",
+    "03-22-8-70-0-71261.json": "a0cd96a9c13fb67f267037f574c011e3da706c0f0edc11acf64ca37c2bc9c977",
+    "03-22-8-70-50-20947.json": "6054d345b07a1fec7f00e7b6dcf1d1c80aa57743ba83243fa6d6eb4a6133ab05",
+    "03-22-8-70-50-6241.json": "7fe3e556de255c75c038a681c8cedf0a0317cb576097685bb58a1ffa0c2afe96",
+    "03-22-8-70-50-71261.json": "5b892e13e56dee41fb268ecba40266e17111e02825ff5678ba445d884b910bbd",
+    "03-22-8-70-85-20947.json": "e2a4eac760b53af57f28584f1d887159c38b13340f15aa719e5e805949e03113",
+    "03-22-8-70-85-6241.json": "1185673d02e12aec35c5fb4dbb8ab3cd1c05aa273da5a636a28ef099f9bbfc54",
+    "03-22-8-70-85-71261.json": "5f7e0b1a571740495ce2870fabb1c2215f74cb63b703dff16c6e0a91deb5176f",
+    "03-22-8-95-50-20947.json": "e8c1721339f4c892af23e4802809b227516d5cd231785d9a7cf18dec6d3f11d0",
+    "03-22-8-95-50-6241.json": "e1a963b75d37653c76c444fbed5bb58cc6eed285eb9f0b2b00628eee35f7927c",
+    "03-22-8-95-50-71261.json": "c60678547f4dddf15ae252bc37571dde565341dc6c5e9073b83f3d1972d55460",
+    "03-22-8-95-85-20947.json": "13830b2f69d823f0c2e4ebf094eca0defb6ec19a7f480e602829066cbfa1b3ce",
+    "03-22-8-95-85-6241.json": "5fdf9d3bf413917007376e92f1120d4094e85fcf99c4947533be55e290597efd",
+    "03-22-8-95-85-71261.json": "abea41835339ee0f331e10ee2bd3678dc4b14c1be35cc13ab1f03db6328c857a",
+    "04-23-32-25-50-20947.json": "304311509fa22a27de4fd2fe74cff48a24b303789cbdaa1428b3245a6aa16376",
+    "04-23-32-25-50-6241.json": "be9c50445e715696126db7b3a5caa08a26f775ff6e3012f7ebf6295486c19778",
+    "04-23-32-25-50-71261.json": "7841b437a6e358c6cf87c85428495f86a5603f6af81985c2aed44790689d4aa5",
+    "04-23-32-25-85-20947.json": "9acf98fe70643a0ddd1d601172950edb28a5a3703c337613e28e5052e9cd1048",
+    "04-23-32-25-85-6241.json": "8db57f01e1bdb2da765313bd68a63df4d5b7efe80d5566fe14da0f4339e58b0f",
+    "04-23-32-25-85-71261.json": "63c4de79b5b2b59d4990f49e472d65f896c7ba9bcd9849ad86152cd1ba85aac9",
+    "04-23-32-70-50-20947.json": "30718faebb45e939ff7c4e9cb7caa3f1ceadc128d4d516497a1f6da769881835",
+    "04-23-32-70-50-6241.json": "357ad18c6f3ed38a2db55362e261e8d97de0c3fff90a7abd72a0be1b80011921",
+    "04-23-32-70-50-71261.json": "ca8de40e3a1242243dade6f61b9a64ceac93dcc24884d35d0f1e78fb9ef9085a",
+    "04-23-32-70-85-20947.json": "101f329bb9fccc72642a8ea11367373cbcf43f1a95d0c7a17a4098571aa56ce6",
+    "04-23-32-70-85-6241.json": "bcd52f04c83444526fba68f1acfa8a3761f6958e4c14a4e808a1566b791aa101",
+    "04-23-32-70-85-71261.json": "0765b4fdb89993e8740a460db1d643c8597c70a3a01de81467f3b2a5aef0ebd8",
+    "04-23-32-95-50-20947.json": "45d58f4c2da8d48e0c5f1155f126075d8d42891759181eff2910686f8dc3a3c5",
+    "04-23-32-95-50-6241.json": "4173d59ab84af7b83917d7f93b7247428b64e093afa12b94f067af9c0a612a54",
+    "04-23-32-95-50-71261.json": "a35471169dc00090d1f8c9b5bf1a7c89b6a275c93833faffd3c0c0d1ea784a05",
+    "04-23-32-95-85-20947.json": "f589a443570897f11bcf47f09e18b7e29ea205f20feb6f86cc05143132236cc5",
+    "04-23-32-95-85-6241.json": "8f6067d41443622c8f14c661b64b54de454f68a00aafc79b2f640e31c04f7e5c",
+    "04-23-32-95-85-71261.json": "9f9c8604023d73210b8ac7802b729777312f756fe6b96405319bdaf0c94cebd6",
+    "04-23-8-25-50-20947.json": "9f1d18e4d385c4d918df8b8346f53cf5ecfaf8130b400cf10981ee1abe9c4eac",
+    "04-23-8-25-50-6241.json": "ff829e02120e2f94e661c56f7ad7062a8d01399cccbff9617ab0cd81b77408e0",
+    "04-23-8-25-50-71261.json": "4e6937d7692ec5d79d284bb91ecc9db215fea40184b36cf8fa83e572325471ee",
+    "04-23-8-25-85-20947.json": "2688f0bd451767ed32b0046500e67304bb6bfdcffbea6af449ade5e15b8b9a8a",
+    "04-23-8-25-85-6241.json": "70c02ad534a0cfc60bdf880e31098265f07dc509b98a472121538d76249f526c",
+    "04-23-8-25-85-71261.json": "1b898d5ed784111c13c87e151b6779ec655a79a53a69aee485aafa53319db9a0",
+    "04-23-8-70-0-20947.json": "0c344c63bc2fea278e35fb7233aa2c78447e2de3857e2626b787dccbfb9782c1",
+    "04-23-8-70-0-6241.json": "709aa1a184a0a335855b3475e78600a5a091cfc566afb239c1dc53965d30ae46",
+    "04-23-8-70-0-71261.json": "7f370ef37ee27c767fa76fcdfff9843025cb33c88926d2271e57f070e4d3b938",
+    "04-23-8-70-50-20947.json": "a77ff72f48c44de5c140a641a28de203c6ce0697016e8169dcf7093425e43153",
+    "04-23-8-70-50-6241.json": "2272a96eb3f34ba81117bb2d3afbda4ec46571b459e57aff442e2e62ab3e91e9",
+    "04-23-8-70-50-71261.json": "d8a9b81f56762a54a829b7479e78e32a2c2497bb54e081a8e81354180d0ce705",
+    "04-23-8-70-85-20947.json": "8fdf623d358c710ca612441cc5ce23b03eaf5b929e1116e9e1e77785e792582b",
+    "04-23-8-70-85-6241.json": "b8c6a9dc55f8d03be138260ab51c2e9e82279408c3cfa70878b02d6b78e3f7c7",
+    "04-23-8-70-85-71261.json": "7a37aba0e6301e5fd3398df8fcb7fbc88decbc0a5795fdf034c32e708cdd2ca6",
+    "04-23-8-95-50-20947.json": "c71e6bb4a7035a88a4b7c2ab360516af80f42e09b14f833b0c8d293222cd1115",
+    "04-23-8-95-50-6241.json": "d9b672026d39a7b7842f04f8d513bfdca451a3ce4adb19094452dd0a29410ace",
+    "04-23-8-95-50-71261.json": "18024f88f34b50ba0994c0f1c013ec8b268c4d433773abef1d1f95cce2ad2680",
+    "04-23-8-95-85-20947.json": "cf693aebb6f2d165267a321c0e8059aaa2450977c4cb8957cd2c789585d617ac",
+    "04-23-8-95-85-6241.json": "6015943b51c8149a225ae5d3c9f8a94cd08084d3a5d2d8fa8f10bf212c767300",
+    "04-23-8-95-85-71261.json": "16bb369bc827ea684c01726dfb88dc871333bbaaa7642eb20c299dd4ee86ba50",
+    "05-01-32-25-50-20947.json": "bbfa03a7add16250ade32b8a18d209270c53c492e232fba8ebf36463c69ce176",
+    "05-01-32-25-50-6241.json": "974b085f8d71a9a2b6aad23d17c2e070da9c2dacbb8be29b875bf5de327a7417",
+    "05-01-32-25-50-71261.json": "0cbaa27d825366dbb06813cc9939dff5d80a1fb8629c9a883b2aae1ec6662b09",
+    "05-01-32-25-85-20947.json": "f4c54e90aac0c6e955bb1cb1cd5486e73c12527dda3613d5429a4cc62cf538ea",
+    "05-01-32-25-85-6241.json": "239e04545249c204b0175ede6b2e9a72adac4c5bf3d58685295e06896976dcbe",
+    "05-01-32-25-85-71261.json": "2433f7415b52f62597a1f1769f16bdb2faceb1c99e4e7f881a2428edc513bea0",
+    "05-01-32-70-50-20947.json": "c12c752c790e7894007244f613eacc1b67637ec7a18ee2117a4d120b1656f9f3",
+    "05-01-32-70-50-6241.json": "c2c9d3c5193dfe023ff908553e2c588686407fee828c495125b16510f1d58cb2",
+    "05-01-32-70-50-71261.json": "a824ef8b916a4461dc92acc793cc6d2d9aacd73dbf2ce96ebb2f32004a7b700e",
+    "05-01-32-70-85-20947.json": "b3d3c26601f792016ea888ceaec4270874e321b74ab183d59ce58917690b71ed",
+    "05-01-32-70-85-6241.json": "408bb101dcff2b09c312f22871a0eef0500a0b7b0512058f2c87715183d5f9ed",
+    "05-01-32-70-85-71261.json": "07b5024608305a4820b67642b6188b6e2c635a0b5566f778d92de61df7dbc4a1",
+    "05-01-32-95-50-20947.json": "a898ee43d68872d4d4a5d39d1c40641cd7165a7794ca50885f8b1f89b6956b5c",
+    "05-01-32-95-50-6241.json": "a036f19ec93214cc7aec2bc999d26c1bb63d9e87ecd9bd6423445eb33dc4c447",
+    "05-01-32-95-50-71261.json": "90c47140e3b2bf38f8b9b9cc25e01462a818b925605b70e2480cd1053aaf71e8",
+    "05-01-32-95-85-20947.json": "342bef6b73bfde1b7bf2637fca2ee49c7db404531a4ecc095236ed2015f0522a",
+    "05-01-32-95-85-6241.json": "0d1428ded2640a32e84ee4f977ea0f9e83908d1df4397686a510112d6cb5cb15",
+    "05-01-32-95-85-71261.json": "f67936dba935dd73a4ad99626371815570769f143a453200817609921b147b02",
+    "05-01-8-25-50-20947.json": "a09a40f15644939c183dda9e878b267def7c18c3fcc1386548858ad4683ae1f9",
+    "05-01-8-25-50-6241.json": "32a833ff3ff75b4534b62804f92a75bb190ff27e615517467a30759fb8397be1",
+    "05-01-8-25-50-71261.json": "8f055f6901dec5f100c77e039231673486bae83353c7a09d429a5a98674ea521",
+    "05-01-8-25-85-20947.json": "a157b2d31db9e085610e34eec1fcab72252b19d0791ad3da954b52d6cca34ebe",
+    "05-01-8-25-85-6241.json": "35ef58625591452925cc84c4ac115fd3100a230922c795d2e570e39d924472a3",
+    "05-01-8-25-85-71261.json": "78da69a1844417d38c2c0f165f6f5ac148d96562717eb4537928acac2393a037",
+    "05-01-8-70-0-20947.json": "3690efb25d8df20bb4ca8bffd5fe597f938edb3bd52751f0bd0dc6d131661d02",
+    "05-01-8-70-0-6241.json": "1d9f7970fd72c76aa5e2931eca8c2aa461ef315e473ca285b86368f65d967977",
+    "05-01-8-70-0-71261.json": "015f12f489991a962f9cdd3857364d165d945529426ed3ab2903093972549e1c",
+    "05-01-8-70-50-20947.json": "710d92f5572593c1061221e58dc898532c86b26e05840175ba757a83b6834e12",
+    "05-01-8-70-50-6241.json": "ad7bb2d389abe846ae874129194c77b9ed1b41d0c1c4951e8a97e2379d33f20e",
+    "05-01-8-70-50-71261.json": "1704998b292c597073fd559a04619cace62c8e97235bc418b3fef84062c5d0cf",
+    "05-01-8-70-85-20947.json": "162aebe4672677712b5f732e7d66d957fd8bea5ef89d4d0b793e964c1024544d",
+    "05-01-8-70-85-6241.json": "4e431d60d3410df591052345fad7bd6830d69813afecdd7c6f8c6dcce7bee730",
+    "05-01-8-70-85-71261.json": "8b40979bc9b82e906b0fe711982a6ac46f30a5b448f66a9a0568237f1646123e",
+    "05-01-8-95-50-20947.json": "a5410e8d3799e89fa965a15c5e955047abedc965cd14d5dfa01d3bd2765ee090",
+    "05-01-8-95-50-6241.json": "b03bd177edebdfd101743e0fca1671169424191176dbdda593d0762b38d0bbc9",
+    "05-01-8-95-50-71261.json": "8d5609cb4740eead1581a629c9279adcc03077680ab7da200590b5926ec9f815",
+    "05-01-8-95-85-20947.json": "c29a88f19d5e980a25fe7872518a58f1752155588e37f2c161c7517061077b62",
+    "05-01-8-95-85-6241.json": "a5bb91766865f5d095c03131550bccb3388e76723d7e24d88aa9cf95d7205ea9",
+    "05-01-8-95-85-71261.json": "8576d0ec29260a9c1a32351cd6ac80d4bb3ed10914125330042261445ed0000c",
+    "06-09-32-25-50-20947.json": "27658eacf33f717c1acc17cf5fd4bbb2b5399d630ecccb94448089cde3d83810",
+    "06-09-32-25-50-6241.json": "de7ac25102003622009d68fa9a5f6770e333d1d7504e13d20eb538db6c4dd7d0",
+    "06-09-32-25-50-71261.json": "7fb5dce2f97a42c8a6c70f6e4b81abcaeb13a387e50b004772935612344e6328",
+    "06-09-32-25-85-20947.json": "3780e896df29b99887a7fb9f05c50e1ce81343bec439b57874a8236c23a1b1b3",
+    "06-09-32-25-85-6241.json": "e9fc434eaaf5c59fd1d8759495bed4781a263378c5d5d8c09ebee193f8c7fa83",
+    "06-09-32-25-85-71261.json": "30bf9056eaaa3fe452ffac1b42c3a0586e829e9e8818c05511a2eab9a597bda8",
+    "06-09-32-70-50-20947.json": "ff548242f35f3e75905a68632df216325a614c40fea3f439f96baf5939a96342",
+    "06-09-32-70-50-6241.json": "f20717a488ccaa8be16e59f41df9a7b07c2e81d6b1eb12d75a23c5cf35aa528f",
+    "06-09-32-70-50-71261.json": "b2600d21ac76c3e27d3f35ab14b5e8d7ad03e12cf2e36d7a8e724d2eb365ee56",
+    "06-09-32-70-85-20947.json": "646f8bfcd64d4e369f0f21ba4a6a7b4a2d2c5ffd8e2a00f015dd3bdc677de3d0",
+    "06-09-32-70-85-6241.json": "7a2d93380a03a01a9de760d9c25edb0a29b802dc90dec99aaeb47d75710143a6",
+    "06-09-32-70-85-71261.json": "4d1ed734611c69da6e7a17662e3a5b0054d32b73dbea12ba904d7480ffe00045",
+    "06-09-32-95-50-20947.json": "678c1c52c61137e204653258fcf4b5ddb574b1b55177de3c94abd5a5cfde83fb",
+    "06-09-32-95-50-6241.json": "53ddd8d6f0b047fd1aa497503ae7f6e1ea0f39d362cc6969f4254cac275c559c",
+    "06-09-32-95-50-71261.json": "5c33ac28586819b55255804171fbd9888509a14b3c8130b471a961338009ece8",
+    "06-09-32-95-85-20947.json": "296b92653af58ea2b0fc50ceee455ccce91744fd6aa019174375f473ed475656",
+    "06-09-32-95-85-6241.json": "d8023f8ce5f0428b4196ded7f7631adb7c989f0803c208a1ec6a78c66e8207ec",
+    "06-09-32-95-85-71261.json": "848386a891ee4667659bd185446b94f83b6a98da0c7c0bbc48f35bcc7502517e",
+    "06-09-8-25-50-20947.json": "7bdbe227c0e96957fb3fd598f7957c6dc708488befd650494244f80c91513b65",
+    "06-09-8-25-50-6241.json": "e2ee1169eaffd461bd14e8686a4ffc02f7abb343be45f24ef9a1fad8daaf46ec",
+    "06-09-8-25-50-71261.json": "d90740473d91720ac05e0641b123af7afd52e3051e616a5eacb2e044c058215c",
+    "06-09-8-25-85-20947.json": "9c47f6026821aceb20636b37fa4feb915747c0053f93af83379ce7d2a125cf82",
+    "06-09-8-25-85-6241.json": "b4b5067e8a06778d2725a189b3de89a97828acf67736a9d019dd0d537d8d6333",
+    "06-09-8-25-85-71261.json": "b4f1a75c717d2098f3a167c5bf51e4b2c9f4f98b47d07ac69bdc556ffe54d9c7",
+    "06-09-8-70-0-20947.json": "f5099285e67578d91037aea3b07d88a811cedc23e65d0cc33235e8cc639293ca",
+    "06-09-8-70-0-6241.json": "ad15fb1f425a71bc92a598865e5d9c1ad7cee860a1c9163df54ea31f5ef0217c",
+    "06-09-8-70-0-71261.json": "cbec4ccc0106500cee20fbea5e15d5252e60ca6a644f2774b78d3192c54f3bcb",
+    "06-09-8-70-50-20947.json": "7180b839bac3a061e57b9a5f7e91a7dde76451f16e2c4a22606d181a8df0e58b",
+    "06-09-8-70-50-6241.json": "d6075fb754655840fe37cb0236524b93186d20ef1c3fb147c6ddfadfd352d462",
+    "06-09-8-70-50-71261.json": "68dc68745e5a8b27d92762d78b94bcce62fcf3b43b4a036f7957bdcfd35fec81",
+    "06-09-8-70-85-20947.json": "ae792289babe17518f2914d66779d9f358305512b813a4839257dfd03b8f36ad",
+    "06-09-8-70-85-6241.json": "805037ab8f2b9d9398c0cfac5b420aece3baa0b8ec73317ef90e3ea7341ed8ca",
+    "06-09-8-70-85-71261.json": "08d74b20e0c73dd3ad0f8c0bd61f7e61811f324fbbb32f81df209ff29dba517c",
+    "06-09-8-95-50-20947.json": "eacf4c68b9a3c25ad0266543fdc18e01ef8f907aa236d7197d6f8c25ac705aec",
+    "06-09-8-95-50-6241.json": "ece965dd667fb7fe92b1aff5aa611abdad5a6d0d424f362ca47e8c10f19439ce",
+    "06-09-8-95-50-71261.json": "623330a83d91730b71331923d43d75e2f6e8d568c7886850c03996c2ebedf8fe",
+    "06-09-8-95-85-20947.json": "1fda8fd24acd19e507dd799b6b9e8d96525fa5095d33442d26c98e16cc921997",
+    "06-09-8-95-85-6241.json": "725a0909c3fdf5b2bb35063fd0389d24bc5cf3ca713bac693c2e087e84afea4b",
+    "06-09-8-95-85-71261.json": "1a092d831b9733ad8e8f3e06cfd3c309f18814c2597c2ebe2c3f1310fb25ee1a",
+    "07-22-32-25-50-20947.json": "b28e8d75c36b112152c77717735a9a839508eefcfc84743621215627eef74cdb",
+    "07-22-32-25-50-6241.json": "a87fc330abdb5b74dc4e0b0a1223f40e19c1b7a541c7792397f548e1a34cd38d",
+    "07-22-32-25-50-71261.json": "2c19ff4441bad34e5ffc2378135f36121be2002a98729ee3c87a9fb03808760d",
+    "07-22-32-25-85-20947.json": "22f1cb8f62cbee8894983c8a9a36f7cbe5d25845ac1cf14b1473db7c42bf9e95",
+    "07-22-32-25-85-6241.json": "cedb581a4e93f52638e4606ed3125955607149ab7f2126b9d37483b22eeb4f6c",
+    "07-22-32-25-85-71261.json": "99a2996769c7594a2c734db018cfa07d66d610d3eea52fd43b7dba26d8b95b09",
+    "07-22-32-70-50-20947.json": "cd7da2453af149b3e8d89e58f6f70cce254da4f06ebafcd1e8be3bc33683096b",
+    "07-22-32-70-50-6241.json": "bcc53c4e7598db7df15a09e243e9d263af37444a2db54fe7171cc0c6ffb66b3f",
+    "07-22-32-70-50-71261.json": "13fad849ad90f43e9a4d61e5c982e8eb7ca4bafa7493813ed305cd4f3061d33e",
+    "07-22-32-70-85-20947.json": "d4c72686e9ae1ee70b8bc79268d39d68f5d6c0b15ef921c9d29aa679d28bc2fb",
+    "07-22-32-70-85-6241.json": "baf5ebe2e6721b2b7d0ba36a7a3bbf2a66dcf581034d4eff78132c7e77e22d0a",
+    "07-22-32-70-85-71261.json": "c45dec7e07d2ae11345d7f3f5efae97fedc465b18e12e1d36e68139cebabde30",
+    "07-22-32-95-50-20947.json": "360c48c53fa131e169a6ef8cb2753b2213a2b2f61462d19101ee215cab700836",
+    "07-22-32-95-50-6241.json": "0a75bef822353e1667b8e1488e1cadb038feb8ca5b9e9c4bf3e5dc1effe4370b",
+    "07-22-32-95-50-71261.json": "4e867f7d3f6c3fed5c4559414ab85cb242d013dea368f2dc3c0f5d56955570e8",
+    "07-22-32-95-85-20947.json": "f7ec170f0123c9a2e14e94ad4852a49025250d977cefc5a5f4c6c53cadbc9786",
+    "07-22-32-95-85-6241.json": "38421636f7d57784d4228238868f11b232eb3165cf085157006f9287fdfee155",
+    "07-22-32-95-85-71261.json": "5e03aea28a1e431111ded418168a284358203be82dbef95ae0c89eeb852375c5",
+    "07-22-8-25-50-20947.json": "b40f3af13862e4a3a34a2ead36c38e35afedb7605b976edb911625d59d2764b5",
+    "07-22-8-25-50-6241.json": "397011b7d2492290ccc46e9c224ea4a1cc9323b8a2d632fd6933d6116a517eb4",
+    "07-22-8-25-50-71261.json": "a61309f1bd50cc9c0958a823eed62e3842d4b7c6e560271dce5e59143d89ec44",
+    "07-22-8-25-85-20947.json": "bc8e7a0f2541522ee3cf042f49021f16116aa02d44fdf7e9ba8de30befe8f4a2",
+    "07-22-8-25-85-6241.json": "b9e6d96405f6361dfa615b877e81ab5254eb238b3e54ab0f3eda731a7988eed2",
+    "07-22-8-25-85-71261.json": "77d10bd306e616252c88cba717546f50974fd6f763215a416a29f5ddf5ddd109",
+    "07-22-8-70-0-20947.json": "9d0368a35d46dd9bcd232fc0ca93aed68981eaf576285b54db8319e2577a99ed",
+    "07-22-8-70-0-6241.json": "f96acdd01cbd3ea86e8ec0533ee5fe2fc900d591629597cc40cb2ba0325d124c",
+    "07-22-8-70-0-71261.json": "d8b195077beda8e41aeac67e13cfb7edd86d4f9241ed4b431d15112830a0ab1e",
+    "07-22-8-70-50-20947.json": "4d3ecae83324c4798ded7b69ac89daa9e255f6edb7f0dfe6f9727a73b55ab091",
+    "07-22-8-70-50-6241.json": "079eab732e9d2d357689c85cd8a57a7831e5801df0a5bfd92836c57554a2e21d",
+    "07-22-8-70-50-71261.json": "36ca06623a65004936b314f203f43d1862f58b5007cac3d83aa74e1fac6c4ccf",
+    "07-22-8-70-85-20947.json": "27f3eccd65ac609bf7df39e44ac4b4b531a11faeeb5e5832067d65c049c81d99",
+    "07-22-8-70-85-6241.json": "2b8d17054e5678058601f665f5c60a403f6d9e1054bc0ccf2575fc7399075c2f",
+    "07-22-8-70-85-71261.json": "42bd0fa20ecfd5f6f0b49fb9948956c7d1081f9c9f3472b5236682bcd1415777",
+    "07-22-8-95-50-20947.json": "2722be3b6500c3ea227b451cd7bb2ef31a66e6a7ab711420a87891120d51e419",
+    "07-22-8-95-50-6241.json": "bafd4d538607eb0499a6377a978a34c25e6bd6b081c97ba94784023e1d52313a",
+    "07-22-8-95-50-71261.json": "d063401cd55fb6529264ad26273c116885ed5e38752c8c1c069f559c36096477",
+    "07-22-8-95-85-20947.json": "f5eb7ddd326842923f5198302a09ff7fa24523e9a5acda81594fd4d16ee5e603",
+    "07-22-8-95-85-6241.json": "6712c7539e02c969ae9b1ea69ddcb3035503f765e51b7b4920a6cda93dda5390",
+    "07-22-8-95-85-71261.json": "3d70423d3821679189c2f7a6d8aee73a060d897ab4cb8975cf2b64d4afd87485",
+    "09-24-32-25-50-20947.json": "10ee9dd41522e48e1630112ae8a7a82200cc178c064bef0a3a79f745ec65709e",
+    "09-24-32-25-50-6241.json": "60f1b6fae7aa902e2598b75ad67c837608661b685d1aab8d9323ee68df2b9225",
+    "09-24-32-25-50-71261.json": "e3ba3ed492865accbdeb484961608340103963707fcc19cf44f27794e3a35f53",
+    "09-24-32-25-85-20947.json": "b33fb9cf3248a6e5b382d790ebc364ed785cc8d1e12c015969540da9e070aa9e",
+    "09-24-32-25-85-6241.json": "857d7fe17d22c5e3b95fcea839dafc54215ab4e39522a7400054167457abd6cc",
+    "09-24-32-25-85-71261.json": "8439abcd750fbe5e491def24212667d760d6ab1280fe2220af3ea1ccde3ba415",
+    "09-24-32-70-50-20947.json": "4ab4af96f3fb5453040129b065d8bd6be6ab421b269b318f5944729903e28513",
+    "09-24-32-70-50-6241.json": "0a64f6bd151b42b1193c12cb44ad8dba762ef46f9cda5b3fd65912f486b2ef2c",
+    "09-24-32-70-50-71261.json": "3638889e486dcf0d0de82e8959cfdc03fa9f589d5d4844c9b52ecd7941aa8823",
+    "09-24-32-70-85-20947.json": "b9de51cf84bc8d55cbd63c8a953f92564254ba3ef5f5ff01907ced6397c189ae",
+    "09-24-32-70-85-6241.json": "5870c0015ed45047f75eca10d7504d8997e116ae414cf2548e8ac12e214067cf",
+    "09-24-32-70-85-71261.json": "5f5c02b85a5bd8f1ca12bab1849d00575a59df20a691808b4485a5f50174908a",
+    "09-24-32-95-50-20947.json": "9cae3f979e4f60a8cf4f4f3d454c3bfd09c647ccae613ce984840b83ff18a7e1",
+    "09-24-32-95-50-6241.json": "95eec58cc02003587d9b7c40014d14f276e631b337e67357b51fee1fc50e49c1",
+    "09-24-32-95-50-71261.json": "0786140e2309a0185f72ce4b08de80a5c78d6a0fa319505b4e6b3de9b5d9e957",
+    "09-24-32-95-85-20947.json": "159d0f2620ea60f7c5f0640285eba91d69015b5721a0489dcd3310a603ea7b54",
+    "09-24-32-95-85-6241.json": "33755956ac2f4cf7551c2d1abe1e512bbd8a39dea3bd2fb8ef077202fd0daad3",
+    "09-24-32-95-85-71261.json": "ea9f8303701797afc7057d22bf480b91a9a78f53a041803f55b18229de961fbf",
+    "09-24-8-25-50-20947.json": "6f637c5e028d63a8ff9f50542ec124f9576c5aaa5c8efd91f35bda1cc131ac02",
+    "09-24-8-25-50-6241.json": "ff818642bcc94329ab8b9e7a34bcba37994e3da2bcbcfc51c951eeb5919c5d7e",
+    "09-24-8-25-50-71261.json": "c67fc3164dab04d5e0bb83e1b25b99a449b598462773cc4774235a2ec63ad1b3",
+    "09-24-8-25-85-20947.json": "bef63540946254792ed94dfb7f76bc58b989ab0811dfea588d131473aa13b7d3",
+    "09-24-8-25-85-6241.json": "bf109804f644619b504492db8ef8f5029d211cfdde2887959979d96e7ed8444c",
+    "09-24-8-25-85-71261.json": "8719b30101aaf76629689a9d2883545374c8bb54712c2ddab8d833893dffde84",
+    "09-24-8-70-0-20947.json": "886b3928236b40427809b8f757a8e84eabe3e57eb26368c9c809a4a30f7b0728",
+    "09-24-8-70-0-6241.json": "ce03133d8abaab3f49b1245bf277dfcb439a44f53723b4375f961f9b8f7dcd55",
+    "09-24-8-70-0-71261.json": "03716e9398971420a68a667df7c3a79ec1c643ecee1700226feaa2149c1932bf",
+    "09-24-8-70-50-20947.json": "30180b61d360209e57014fb23eb23e57b7c30a7c536e84103822be680f3fdaea",
+    "09-24-8-70-50-6241.json": "7ae560b4106dee9638532c4f429d70fe40b50cc3d6c2bb715bb6384d75fac328",
+    "09-24-8-70-50-71261.json": "9b5dd2ded8022dce1ce1ad1d7ddc32b25cf15fe524ad1647554353a85c4021f2",
+    "09-24-8-70-85-20947.json": "8d837bec2aac922fb04b2a6090166ce5a9ad74be11d91e6fe48ddd8903524dcf",
+    "09-24-8-70-85-6241.json": "62e6e49532316d1b6d5ae27ae9945e8c5fac52aaf9e54545313568e948552369",
+    "09-24-8-70-85-71261.json": "5cbb92d7a8e8cab1ba602360f9c33360615f4d56a20291eec10ba777c6242647",
+    "09-24-8-95-50-20947.json": "41539e9fcea451613c851b3af50c054097d27aba8008d7b8d1979da6473533bb",
+    "09-24-8-95-50-6241.json": "846710feaf761efbf658da8a9ac16e2af0186b1a817e22a2adc743700a46f880",
+    "09-24-8-95-50-71261.json": "b4ad6e927d6ceec9a680c07a9c442889b31b3120cb7537885a66c7e039c7cc9c",
+    "09-24-8-95-85-20947.json": "5a931b38af7579fb1311ea9257b89b486984049a298854757b163019dd1536a6",
+    "09-24-8-95-85-6241.json": "c4f5a7283de993bf18e4670ded936e74e84d84599f888b929531e6ff41d7ed20",
+    "09-24-8-95-85-71261.json": "1313572ca005adfe2570eff32f1e71e63d770fe83e561327b303c8cad920520b",
+    "10-04-32-25-50-20947.json": "e157a23ce420a79026368f77ac5a632adb959ef13583558b9e64308e281d2fa1",
+    "10-04-32-25-50-6241.json": "37943d3af584d837cf8aa988edbcfc8f4509a3cc69bd3814610fb5e8707b0d1b",
+    "10-04-32-25-50-71261.json": "ffaf1012b880109781eb16720b0b73b4c8fa1938b40c00d05e06a64ae7384978",
+    "10-04-32-25-85-20947.json": "8589adf94aa7299597d5ef6984c08958951baf684d35ca97d16e79596baa41ac",
+    "10-04-32-25-85-6241.json": "acef8c511391f8c80e4f8144362b86d711f5fdc973b40122603f610e5ea2874d",
+    "10-04-32-25-85-71261.json": "1d3abff791d4837f35661b4e14bdf6b886336d792ff67c03c15c216a70303e02",
+    "10-04-32-70-50-20947.json": "9cc539be6104a2249ae68c0cd4d6269bfa80b5821bdabaa36b321a9b66e4fc10",
+    "10-04-32-70-50-6241.json": "a291ce9e3d9c58bdf74ab2b4c81f021b8df30296dc7e9b61c0507d9f68904caa",
+    "10-04-32-70-50-71261.json": "bee4fcbc43ad699b95458e1001350dbe8fc655621e3cb48e6ab3ec8e8cb7b16a",
+    "10-04-32-70-85-20947.json": "5d90958be01f5d7f119ca2d8f5a9815096382298bb850d217c165586c6e24bfa",
+    "10-04-32-70-85-6241.json": "f9b28a9502d1f246aa3407ff75ade0c6043da0537acec708ea7c30b629ee4cc8",
+    "10-04-32-70-85-71261.json": "efcdc583a8be6922600e0c9c85034e729ecbca030e3427ccd28da6660861f104",
+    "10-04-32-95-50-20947.json": "e112fb36ec0e49d6e8ee4f751f59dc3f31cf10660f0649826f9d1cce707ca748",
+    "10-04-32-95-50-6241.json": "3b3867c12d55398b28fbfc24c29b44db4e1d9cfae0169a1e8505a4f7d691a03a",
+    "10-04-32-95-50-71261.json": "6d22423305879652e6618c9496f7486dd67c68d7c7f8842ac492a9bda5cf7cc0",
+    "10-04-32-95-85-20947.json": "9deba3f49301e7e4ee768e21da13290c33746f845e46bd30e31b8b6312cf8114",
+    "10-04-32-95-85-6241.json": "462763e7f682422179ae026d15dd60d737164b16227a8668d3c851d05c3da5b3",
+    "10-04-32-95-85-71261.json": "b9b7ae301f13d8d054f301fe3e4e91dd64ea4474f1a6d0008e3776e6870eae42",
+    "10-04-8-25-50-20947.json": "8cbdab2fa887bad14cf08903022e4f7ef6f8eaea6b35c8aa7d428df6dc3042ff",
+    "10-04-8-25-50-6241.json": "d5a42b881b71b6f33e0008bed05a0d69af84099d046874a83ac746f1638e5d5f",
+    "10-04-8-25-50-71261.json": "bb47492b07e5ebe749a55a7506703021e9d57eb15bbf713f1538e2c357fe233c",
+    "10-04-8-25-85-20947.json": "1783b912271c4c22745e3fcc09546d55bdb746d757a868c0a35458cc76121eec",
+    "10-04-8-25-85-6241.json": "45552901040110b9a22f5d421cca117ae3eee3b835fe8d14c82e33c0fcf9631a",
+    "10-04-8-25-85-71261.json": "b9fd2247ed0fae1517169e1df4af3d0a5e3d0a08efdaf33b7e0e4b4932b9430c",
+    "10-04-8-70-0-20947.json": "864d7fa9e2c4662c26c1b6608bad04c8afea6159be89573d1381c141c9a0b664",
+    "10-04-8-70-0-6241.json": "a2b2e92e1fcd3360a204970ea8f6c159eadcfbea25a87f576c75126b4153c1b0",
+    "10-04-8-70-0-71261.json": "7e6d954eb17b66d0d58c892f24e8cd449a4315897ac322d3b5dbf2554dce731c",
+    "10-04-8-70-50-20947.json": "50d9a824c1961011b805a8ba3f2e8100d3ce6370a7b0b18afa25ed0ce893bf09",
+    "10-04-8-70-50-6241.json": "b0e8103e238f363b35da0b2ada5207dc59dddb0449da36fbbd2a7700320e7c61",
+    "10-04-8-70-50-71261.json": "f6c27ad1e88a9cbe1361ef33a92ba44e8e589d7bcb2beebd20d296705917bb51",
+    "10-04-8-70-85-20947.json": "f5887430553542ee3c1eb0ac7c55f4462dee92155882501cf1b91428beb4c8e8",
+    "10-04-8-70-85-6241.json": "30ebe8c28cb31e79f10f6860755d0b31a7a425ac08de7a45faa6e8e5bafc75c8",
+    "10-04-8-70-85-71261.json": "572e3bbd3cb7bb18f7938c95f006fb210dbd64bf82aa5e2f1a602f609c197a53",
+    "10-04-8-95-50-20947.json": "e715bc5e217450b67a7e679a8c74acc7b7db7edb228a34ebaa45a47d9692f65e",
+    "10-04-8-95-50-6241.json": "1ddb0d6ee5a1daf543fab7369557414a7ee16319c275524f829d087593919c37",
+    "10-04-8-95-50-71261.json": "8fbd13bb7f79c62b4c5b2d7282bf1de3663cc9dfa646e9407782432d97c702b1",
+    "10-04-8-95-85-20947.json": "aafdc9a765f936504ba07bdd56eaa8cc0eadecc2ecd39250a7ebf6d622c73220",
+    "10-04-8-95-85-6241.json": "58d1828a787e430494a6c88db9116a5ddc9f39cfafa004bd61929f30e2b8776a",
+    "10-04-8-95-85-71261.json": "832bdd1be2955b1a8f6f9f385d34fa3698c68183c5c8b297618731d0c5a1d130",
+    "11-07-32-25-50-20947.json": "758ae0129de5800f78efe4d7518836f24e52715c6a35a50fee3ebf1eb78db525",
+    "11-07-32-25-50-6241.json": "6ab2a417f281797c5dd0ddf96eeae8830b62a043ae3a74c57803841e957f6ac4",
+    "11-07-32-25-50-71261.json": "145baf4ea033d4f8b421a7e4f65fa968f8b3cfffd0bc7bb961ddecb02f62ed19",
+    "11-07-32-25-85-20947.json": "0f7e37e689b3d994f7f82474ee88c724c87887cc1ea6e393e16ba8049563bb72",
+    "11-07-32-25-85-6241.json": "dd3b5fc9a69b90e856320bc8ded506acb13276fc1fb341a37b7ee41364c692fe",
+    "11-07-32-25-85-71261.json": "3af841ddeafdb9307323e462b6e80be33503375f3b9fd7a715f96f71fa9855e0",
+    "11-07-32-70-50-20947.json": "767ac6bee012adcb34810ddacaaf0ef0a980e74cf4bc1ec05ab54f8568859541",
+    "11-07-32-70-50-6241.json": "6bdbc8b36d12a529858d6283757c0556850b1d2e5e999b021fab1dfa3080cb80",
+    "11-07-32-70-50-71261.json": "d8a72a4c5249266d4be3098453cdb251a27df5f45c9bd39c61fafb8dfd35f2c6",
+    "11-07-32-70-85-20947.json": "ee3796254808c455017a69f078c7c8d2acad9cf9e6c91d16bdb99e94a8c3b547",
+    "11-07-32-70-85-6241.json": "ace1c9e0aa1fc3ddf407711da1f82c5a2c0716314fab0601538fc10dde4a8cf4",
+    "11-07-32-70-85-71261.json": "3a9c3c046e273664ba4eea1d2f6e03bc3a0c1d482af539e5b94f160560d7382a",
+    "11-07-32-95-50-20947.json": "778c17f00f3bf7810ec09e1430218075eeed16d3e1e97db61721d63cf1c28519",
+    "11-07-32-95-50-6241.json": "1234ae0a7b4a7db3127491aeda67dc4205dea7253a447363d155488aa143205c",
+    "11-07-32-95-50-71261.json": "e12bfb7b86226b7b041da123743575ffd8851f48b2234b68815b7aa35f3c5ec8",
+    "11-07-32-95-85-20947.json": "c7fadf695b252fa4539a5df2c0f9376abf4a20cc03840eee743c9039f501ebe3",
+    "11-07-32-95-85-6241.json": "7afd87b47001a9d771797f1feb0376c9559977b7cd586ad955e1bb19c80505a1",
+    "11-07-32-95-85-71261.json": "408dc04e6996da782a492a5f0b321e6e9e6e8508456b06fdee7e7f2ad898a774",
+    "11-07-8-25-50-20947.json": "af5a6f120be7efe40c70260af85a702cdf7c55c09ede4e75e28886c2217722d3",
+    "11-07-8-25-50-6241.json": "a96364c569fcdca5114b80b807e71ec58ac5362e9c02d811f46b01b8b712f268",
+    "11-07-8-25-50-71261.json": "5dfd2744d4773c9e3f5a6a05602e14590de3e43f56ecc1f697572d21f0271e1a",
+    "11-07-8-25-85-20947.json": "69b0573c2d6ab6b0d439dc7ac837be82e2be6a06350c7fec1457a54bfd0a9388",
+    "11-07-8-25-85-6241.json": "69e89ff1660986a2c5fd7f08b0e803ed90218a5d8967b4d379fbb1e41780beab",
+    "11-07-8-25-85-71261.json": "dc53cc122d843a938b25d7c761c6fc47dd2309dcb57cd42a73485ff62475bd88",
+    "11-07-8-70-0-20947.json": "8d31bf077f317767a16d34dc9d77bfb44f66f35541807b64a7bcad3e4c3d83e3",
+    "11-07-8-70-0-6241.json": "5d051f48147b36e69319d22b35618095a844625f0475ef951654c170daefb494",
+    "11-07-8-70-0-71261.json": "3c6e430c1d2d6d244c33ab5dc72e38db336be9e90cc83766891fa6595a53b6aa",
+    "11-07-8-70-50-20947.json": "d31f55478d69fdd80d9220bd89e5af212bb43324e8868728ebff0288073d8500",
+    "11-07-8-70-50-6241.json": "57ae1c09fc022e759cffe5b069c387e9e97c19af6bb31809679ed60395cbe8e7",
+    "11-07-8-70-50-71261.json": "2c097dc88febb8a299bde69d05a90c996694a039dbdbb41fd7ae89d0087aca12",
+    "11-07-8-70-85-20947.json": "82d8a4eac51d384f045a2a3ddfce8d01ac39ad9b0251e1a021b229e0ffae0037",
+    "11-07-8-70-85-6241.json": "4008bfa7e003f0025ca3e54500e70d42b016715b36036570dee497ab91545c6c",
+    "11-07-8-70-85-71261.json": "44a1e055e85e7206a41436f32cb72cb704d8c37d601496c0432c9f99cef77884",
+    "11-07-8-95-50-20947.json": "e8a3eaba59b7ba889fedb397f779a9b0748bff6863e8b86fffc57352e943e475",
+    "11-07-8-95-50-6241.json": "30c0784a900b5b22f057eb456d0c0232ee03315140f01fc8971343062b43ac0a",
+    "11-07-8-95-50-71261.json": "2f972484212216a4096ec8b8192f9cc2d2f24acb8d4d156478c796167453e4c3",
+    "11-07-8-95-85-20947.json": "53249e79caae54206ddfa0d397d429563fb89d30284974e6c65b3935fa7ee655",
+    "11-07-8-95-85-6241.json": "b42eea21531f5f00ce79d1152256b8b91765df76da6f57ad489871f34dfaec72",
+    "11-07-8-95-85-71261.json": "d640e2de9f9e4225f925a2c7060dda620ef2f6c1c5688cab9beba919fec9db78"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "candidates": [
+    {
+      "chunk": 9,
+      "id": "08c2bfb34c96cd0535179fdf0b5b7b0770785e288ebad06dbf511b25f2a67c48",
+      "length": 1201,
+      "pos": 13,
+      "repo": "mapbox__untiler",
+      "row": 2525,
+      "shard": 1,
+      "task": "mapbox__untiler-28",
+      "unit": "ff72ee4e3b27004096b807b85d716c2a73432a01095c4cb34d0a5c63fb3b772c"
+    },
+    {
+      "chunk": 9,
+      "id": "0c2eb64e187d8bcbba2bc5e4200ed54b7f9d82935a451f18ff4bef8fbdb2a221",
+      "length": 1190,
+      "pos": 13,
+      "repo": "joke2k__faker",
+      "row": 2339,
+      "shard": 1,
+      "task": "joke2k__faker-1569",
+      "unit": "236c1fe3d8285e4eef6fe72094461fac798199218a43073fb293088c8d1d441d"
+    },
+    {
+      "chunk": 9,
+      "id": "116364dbe0225e24d4e3e120ddc184d774d60dc7744c7112781f6426d6e1cbe8",
+      "length": 363,
+      "pos": 127,
+      "repo": "mapbox__untiler",
+      "row": 2493,
+      "shard": 1,
+      "task": "mapbox__untiler-28",
+      "unit": "3ee1c7e9718b7c65ddf3243a118cf3bddc7197d925f64e555e2ed5d79a842ba8"
+    },
+    {
+      "chunk": 9,
+      "id": "0ff5c9a87ed1eb9c84cb573ec9eb5d488c80d16d86fbaaf70022ba8e466af4cf",
+      "length": 1019,
+      "pos": 15,
+      "repo": "laterpay__laterpay-client-python",
+      "row": 2434,
+      "shard": 1,
+      "task": "laterpay__laterpay-client-python-85",
+      "unit": "3f9961f09e8070229c49bc391457ac2db7d6d88d1ac2a679f5adda10b1b60337"
+    },
+    {
+      "chunk": 9,
+      "id": "2adfde2e721d65876c42309acd140576d1117e2c81528d9f933d9e74a99b63c8",
+      "length": 431,
+      "pos": 19,
+      "repo": "kiwicom__structlog-sentry",
+      "row": 2428,
+      "shard": 1,
+      "task": "kiwicom__structlog-sentry-13",
+      "unit": "ac7b3567062bb31396c1d7212a01d791fb5cbe26cd969c8460f25a9585a62793"
+    },
+    {
+      "chunk": 9,
+      "id": "0485bb1b7d1b3c6bdbfabc50eac6825b1a132bb96916e59cdc20c74e2bf7ef26",
+      "length": 1155,
+      "pos": 9,
+      "repo": "kiwicom__structlog-sentry",
+      "row": 2421,
+      "shard": 1,
+      "task": "kiwicom__structlog-sentry-13",
+      "unit": "0861cb67ff4b529b76fc2f0205339cb1b549a6b79937993b28119c70a543490b"
+    },
+    {
+      "chunk": 9,
+      "id": "15ebd3472a6e43aa1269a6946ffa180dc979825459b102dfb07496fad301d354",
+      "length": 451,
+      "pos": 43,
+      "repo": "joke2k__faker",
+      "row": 2338,
+      "shard": 1,
+      "task": "joke2k__faker-1569",
+      "unit": "849cc242992dee454ad3dc71d6e2720686295568d77ce50e126b90aa3b506b7e"
+    },
+    {
+      "chunk": 9,
+      "id": "26568c76c76bd6b64ef87a1f87e9d1987c8a86b59e9262abd2f101cfb864b76e",
+      "length": 1152,
+      "pos": 13,
+      "repo": "laterpay__laterpay-client-python",
+      "row": 2453,
+      "shard": 1,
+      "task": "laterpay__laterpay-client-python-85",
+      "unit": "53fd2bbd1f03c0b44825c93abe685e5776417600865983df7c58233af8d658ce"
+    }
+  ],
+  "chunk": 9,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2626,
+        "arrivals": 6955,
+        "at_least_1024_rows": 36,
+        "distinct_origins": 98,
+        "dual_changed": 54,
+        "outside_prefix": 84
+      },
+      "repositories": [
+        "joke2k__faker",
+        "laterpay__laterpay-client-python",
+        "mapbox__untiler"
+      ],
+      "tasks": [
+        "joke2k__faker-1569",
+        "laterpay__laterpay-client-python-85",
+        "mapbox__untiler-28"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2626,
+        "arrivals": 6955,
+        "at_least_1024_rows": 81,
+        "distinct_origins": 502,
+        "dual_changed": 125,
+        "outside_prefix": 300
+      },
+      "repositories": [
+        "joke2k__faker",
+        "kiorky__croniter",
+        "kiwicom__structlog-sentry",
+        "laterpay__laterpay-client-python",
+        "lidatong__dataclasses-json",
+        "lundberg__respx",
+        "mapbox__untiler"
+      ],
+      "tasks": [
+        "joke2k__faker-1569",
+        "kiorky__croniter-69",
+        "kiwicom__structlog-sentry-13",
+        "laterpay__laterpay-client-python-85",
+        "lidatong__dataclasses-json-123",
+        "lundberg__respx-259",
+        "mapbox__untiler-28"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2626,
+        "arrivals": 6955,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 19,
+        "dual_changed": 10,
+        "outside_prefix": 19
+      },
+      "repositories": [
+        "laterpay__laterpay-client-python",
+        "mapbox__untiler"
+      ],
+      "tasks": [
+        "laterpay__laterpay-client-python-85",
+        "mapbox__untiler-28"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2626,
+        "arrivals": 6955,
+        "at_least_1024_rows": 80,
+        "distinct_origins": 472,
+        "dual_changed": 119,
+        "outside_prefix": 312
+      },
+      "repositories": [
+        "joke2k__faker",
+        "kiwicom__structlog-sentry",
+        "laterpay__laterpay-client-python",
+        "mapbox__untiler"
+      ],
+      "tasks": [
+        "joke2k__faker-1569",
+        "kiwicom__structlog-sentry-13",
+        "laterpay__laterpay-client-python-85",
+        "mapbox__untiler-28"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2626,
+        "arrivals": 6955,
+        "at_least_1024_rows": 34,
+        "distinct_origins": 76,
+        "dual_changed": 38,
+        "outside_prefix": 66
+      },
+      "repositories": [
+        "joke2k__faker",
+        "kiwicom__structlog-sentry",
+        "laterpay__laterpay-client-python",
+        "mapbox__untiler"
+      ],
+      "tasks": [
+        "joke2k__faker-1569",
+        "kiwicom__structlog-sentry-13",
+        "laterpay__laterpay-client-python-85",
+        "mapbox__untiler-28"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2626,
+        "arrivals": 6955,
+        "at_least_1024_rows": 58,
+        "distinct_origins": 439,
+        "dual_changed": 85,
+        "outside_prefix": 278
+      },
+      "repositories": [
+        "joke2k__faker",
+        "kiwicom__structlog-sentry",
+        "laterpay__laterpay-client-python",
+        "lidatong__dataclasses-json",
+        "mapbox__untiler"
+      ],
+      "tasks": [
+        "joke2k__faker-1569",
+        "kiwicom__structlog-sentry-13",
+        "laterpay__laterpay-client-python-85",
+        "lidatong__dataclasses-json-123",
+        "mapbox__untiler-28"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "168456cd9606a6c6d4fcad84afffbade59fb273a927d98248291423c81594bd1",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 1,
+  "source": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

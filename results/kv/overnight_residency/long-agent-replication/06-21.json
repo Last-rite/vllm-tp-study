@@ -1,0 +1,243 @@
+{
+  "candidates": [
+    {
+      "chunk": 21,
+      "id": "013693327a54d96be1f2c08209808120f3cecf31b1a41d6c52325cb641ef099a",
+      "length": 1072,
+      "pos": 5,
+      "repo": "encode__starlette",
+      "row": 5613,
+      "shard": 6,
+      "task": "encode__starlette-1106",
+      "unit": "56254bd3ef31e9eeb994ee833066197863695a1fb8efcb9175b093dcd0fac74b"
+    },
+    {
+      "chunk": 21,
+      "id": "0187af524dea9a7f96d3ee91a013a5ea97d8de84620c63d34da9d3a008da0e12",
+      "length": 509,
+      "pos": 23,
+      "repo": "cltk__cltk",
+      "row": 5514,
+      "shard": 6,
+      "task": "cltk__cltk-629",
+      "unit": "d9f0451266e5b9b679dc7cf5c9d044c627da4aacafec00bf7691cec6b71fe930"
+    },
+    {
+      "chunk": 21,
+      "id": "0919946580329a42d0a12b8882302c2821e2f3d901b17597f1ef3256ce105807",
+      "length": 608,
+      "pos": 41,
+      "repo": "eliben__pycparser",
+      "row": 5543,
+      "shard": 6,
+      "task": "eliben__pycparser-364",
+      "unit": "d5afa48bcb4e23392a2758ff058607d6f36cb98fb90ce8d743557799eee9cf00"
+    },
+    {
+      "chunk": 21,
+      "id": "1a814d85cda160d191ed8c5b4a26fab784e17c19938ce0c157cc749b09014b2e",
+      "length": 1115,
+      "pos": 9,
+      "repo": "blairconrad__dicognito",
+      "row": 5446,
+      "shard": 6,
+      "task": "blairconrad__dicognito-158",
+      "unit": "363415acc26b7d27b91cc6fe1cdf3ab41821f262aedc09bc7c27877614f026e9"
+    },
+    {
+      "chunk": 21,
+      "id": "9406ff97c896e742fc346959f0d43ff7bbf3b4f91547fc863eed94e55af1b139",
+      "length": 1136,
+      "pos": 27,
+      "repo": "c0fec0de__anytree",
+      "row": 5483,
+      "shard": 6,
+      "task": "c0fec0de__anytree-232",
+      "unit": "ec8141bed03b3d3a0e49aa12fb07ac73059d0635ade82c89ca1090e04fb3a3f0"
+    },
+    {
+      "chunk": 21,
+      "id": "17c441fcdf422e8082ceffefe15dad62fc45c0e189b5c2cb26bf82bde6f9c21b",
+      "length": 556,
+      "pos": 65,
+      "repo": "boxed__mutmut",
+      "row": 5464,
+      "shard": 6,
+      "task": "boxed__mutmut-239",
+      "unit": "5c0fec35da027fbe66da1867d8441d1c42c46eb1cc62d3d5e82bde67e26e3659"
+    },
+    {
+      "chunk": 21,
+      "id": "3b471366601d12ef9ae78a9cd09f8280d22eb1490148c91776c9e46e6b1724b1",
+      "length": 692,
+      "pos": 15,
+      "repo": "awslabs__aws-embedded-metrics-python",
+      "row": 5383,
+      "shard": 6,
+      "task": "awslabs__aws-embedded-metrics-python-44",
+      "unit": "7168aa651c5fe0754ed77e20701e4930f27db1fd68a33d3285c89d442f431ab1"
+    },
+    {
+      "chunk": 21,
+      "id": "0dd754d5de051ba1129290d14c81e7e8bbda74c3f50b5179c812e475fc6a44cb",
+      "length": 434,
+      "pos": 51,
+      "repo": "feature-engine__feature_engine",
+      "row": 5621,
+      "shard": 6,
+      "task": "feature-engine__feature_engine-500",
+      "unit": "c907fe3d6b278403b4f89b3b567c4bea95e9fc07ec01e0d63685b10e307820f7"
+    }
+  ],
+  "chunk": 21,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2323,
+        "arrivals": 5274,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 56,
+        "dual_changed": 11,
+        "outside_prefix": 56
+      },
+      "repositories": [
+        "awslabs__aws-embedded-metrics-python",
+        "boxed__mutmut",
+        "encode__starlette"
+      ],
+      "tasks": [
+        "awslabs__aws-embedded-metrics-python-44",
+        "boxed__mutmut-239",
+        "encode__starlette-1106"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2323,
+        "arrivals": 5274,
+        "at_least_1024_rows": 47,
+        "distinct_origins": 605,
+        "dual_changed": 132,
+        "outside_prefix": 286
+      },
+      "repositories": [
+        "awslabs__aws-embedded-metrics-python",
+        "blairconrad__dicognito",
+        "box__box-python-sdk",
+        "boxed__mutmut",
+        "c0fec0de__anytree",
+        "cloudevents__sdk-python",
+        "cltk__cltk",
+        "eliben__pycparser",
+        "encode__starlette",
+        "feature-engine__feature_engine"
+      ],
+      "tasks": [
+        "awslabs__aws-embedded-metrics-python-44",
+        "blairconrad__dicognito-158",
+        "box__box-python-sdk-343",
+        "boxed__mutmut-239",
+        "c0fec0de__anytree-232",
+        "cloudevents__sdk-python-72",
+        "cltk__cltk-629",
+        "eliben__pycparser-364",
+        "encode__starlette-1106",
+        "feature-engine__feature_engine-500"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2323,
+        "arrivals": 5274,
+        "distinct_origins": 2,
+        "outside_prefix": 2
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2323,
+        "arrivals": 5274,
+        "at_least_1024_rows": 53,
+        "distinct_origins": 483,
+        "dual_changed": 105,
+        "outside_prefix": 258
+      },
+      "repositories": [
+        "awslabs__aws-embedded-metrics-python",
+        "blairconrad__dicognito",
+        "boxed__mutmut",
+        "c0fec0de__anytree",
+        "cltk__cltk",
+        "eliben__pycparser",
+        "encode__starlette",
+        "feature-engine__feature_engine"
+      ],
+      "tasks": [
+        "awslabs__aws-embedded-metrics-python-44",
+        "blairconrad__dicognito-158",
+        "boxed__mutmut-239",
+        "c0fec0de__anytree-232",
+        "cltk__cltk-629",
+        "eliben__pycparser-364",
+        "encode__starlette-1106",
+        "feature-engine__feature_engine-500"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2323,
+        "arrivals": 5274,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 44,
+        "dual_changed": 23,
+        "outside_prefix": 44
+      },
+      "repositories": [
+        "awslabs__aws-embedded-metrics-python",
+        "encode__starlette"
+      ],
+      "tasks": [
+        "awslabs__aws-embedded-metrics-python-44",
+        "encode__starlette-1106"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2323,
+        "arrivals": 5274,
+        "at_least_1024_rows": 66,
+        "distinct_origins": 463,
+        "dual_changed": 121,
+        "outside_prefix": 234
+      },
+      "repositories": [
+        "awslabs__aws-embedded-metrics-python",
+        "blairconrad__dicognito",
+        "boxed__mutmut",
+        "cloudevents__sdk-python",
+        "cltk__cltk",
+        "eliben__pycparser",
+        "encode__starlette",
+        "feature-engine__feature_engine"
+      ],
+      "tasks": [
+        "awslabs__aws-embedded-metrics-python-44",
+        "blairconrad__dicognito-158",
+        "boxed__mutmut-239",
+        "cloudevents__sdk-python-72",
+        "cltk__cltk-629",
+        "eliben__pycparser-364",
+        "encode__starlette-1106",
+        "feature-engine__feature_engine-500"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "081e2fe0d2158434051c29559e4778544618791361a82f454f91d40ad78fec0f",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 6,
+  "source": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

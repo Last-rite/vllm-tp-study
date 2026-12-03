@@ -1,0 +1,238 @@
+{
+  "candidates": [
+    {
+      "chunk": 19,
+      "id": "14e7187de1e65d29a1fe52ce03ef29fd5b5055e1864a8f41e3faba666a254071",
+      "length": 1214,
+      "pos": 11,
+      "repo": "ameily__cincoconfig",
+      "row": 4932,
+      "shard": 0,
+      "task": "ameily__cincoconfig-26",
+      "unit": "cf1183b3c24fe19527eab16d665b2f772d0c58d780ba93f50753bdb6e0f6e199"
+    },
+    {
+      "chunk": 19,
+      "id": "010082f9f1322e512b27724cf7f86aae28ede8049e4c0ac9bb158a6651870ebf",
+      "length": 1060,
+      "pos": 77,
+      "repo": "alvinwan__TexSoup",
+      "row": 4873,
+      "shard": 0,
+      "task": "alvinwan__TexSoup-140",
+      "unit": "341680fb50e747b31713df09271ea4e2b5e7bf0bff29edae3e4d761209597699"
+    },
+    {
+      "chunk": 19,
+      "id": "005aa700f684581d20906cb0bfd4b274da97d90106f848d287384dacf1758f3f",
+      "length": 560,
+      "pos": 51,
+      "repo": "alvinwan__TexSoup",
+      "row": 4871,
+      "shard": 0,
+      "task": "alvinwan__TexSoup-140",
+      "unit": "1a3ccb2c9bea572383037d354a81eb23086ffbbdd8ff2d04c82c70770781314a"
+    },
+    {
+      "chunk": 19,
+      "id": "1ed50269dd32a88ca70b3ff19cc50b616a9f3be744fbd4ac836bcf46a4d3c3a9",
+      "length": 861,
+      "pos": 71,
+      "repo": "astropenguin__pandas-dataclasses",
+      "row": 5046,
+      "shard": 0,
+      "task": "astropenguin__pandas-dataclasses-120",
+      "unit": "b504cef61b7b9f4d81ed8ac653a0bd30fbcd05fcd70703f44928c4c6123cbdc4"
+    },
+    {
+      "chunk": 19,
+      "id": "041807c27a071d21d7365dfb9606381e405ab53d561938ecd937219cb6cbe24f",
+      "length": 563,
+      "pos": 79,
+      "repo": "asottile__pyupgrade",
+      "row": 4978,
+      "shard": 0,
+      "task": "asottile__pyupgrade-166",
+      "unit": "033ac5c0b40423127ce24997ffe10d324a639c4bb412cfd422b31f69b19e9ce8"
+    },
+    {
+      "chunk": 19,
+      "id": "006642f29ae57d24bd0fab081b1f84e8c1e790da289f8bbc0b1813948082b87c",
+      "length": 676,
+      "pos": 39,
+      "repo": "benmoran56__esper",
+      "row": 5112,
+      "shard": 0,
+      "task": "benmoran56__esper-81",
+      "unit": "dbbd119fe2aa59d0a0032bbc6745dd12f507d8c07fa40805922405b193de2ebe"
+    },
+    {
+      "chunk": 19,
+      "id": "955a56e27ec8103d1c138e94b51ad60b2786d6530ce94507dc62e9aaf08bff91",
+      "length": 1281,
+      "pos": 23,
+      "repo": "benmoran56__esper",
+      "row": 5100,
+      "shard": 0,
+      "task": "benmoran56__esper-81",
+      "unit": "2930c87cc807b5e6ee394e13b8ef3555c429401d8997bb44dc756e9fb8528609"
+    },
+    {
+      "chunk": 19,
+      "id": "22201280cf8c92fd569720f6de2bbf34c9aa4b23e2762d84f377d5e1d3b7a3c5",
+      "length": 943,
+      "pos": 45,
+      "repo": "asottile__pyupgrade",
+      "row": 4986,
+      "shard": 0,
+      "task": "asottile__pyupgrade-330",
+      "unit": "9d921ea1180d59615c7a869feff0a8c8796ea52df70b95a6f20ae4daa076b26c"
+    }
+  ],
+  "chunk": 19,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2827,
+        "arrivals": 6622,
+        "at_least_1024_rows": 30,
+        "distinct_origins": 169,
+        "dual_changed": 76,
+        "outside_prefix": 140
+      },
+      "repositories": [
+        "alvinwan__TexSoup",
+        "ameily__cincoconfig",
+        "asottile__pyupgrade",
+        "astropenguin__pandas-dataclasses"
+      ],
+      "tasks": [
+        "alvinwan__TexSoup-140",
+        "ameily__cincoconfig-26",
+        "asottile__pyupgrade-166",
+        "astropenguin__pandas-dataclasses-120"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2827,
+        "arrivals": 6622,
+        "at_least_1024_rows": 94,
+        "distinct_origins": 706,
+        "dual_changed": 224,
+        "outside_prefix": 445
+      },
+      "repositories": [
+        "alvinwan__TexSoup",
+        "ameily__cincoconfig",
+        "asottile__pyupgrade",
+        "astropenguin__pandas-dataclasses",
+        "benmoran56__esper"
+      ],
+      "tasks": [
+        "alvinwan__TexSoup-140",
+        "ameily__cincoconfig-26",
+        "asottile__pyupgrade-166",
+        "astropenguin__pandas-dataclasses-120",
+        "benmoran56__esper-81"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2827,
+        "arrivals": 6622,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 52,
+        "dual_changed": 38,
+        "outside_prefix": 52
+      },
+      "repositories": [
+        "alvinwan__TexSoup",
+        "asottile__pyupgrade",
+        "astropenguin__pandas-dataclasses"
+      ],
+      "tasks": [
+        "alvinwan__TexSoup-140",
+        "asottile__pyupgrade-166",
+        "asottile__pyupgrade-330",
+        "astropenguin__pandas-dataclasses-120"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2827,
+        "arrivals": 6622,
+        "at_least_1024_rows": 120,
+        "distinct_origins": 724,
+        "dual_changed": 260,
+        "outside_prefix": 510
+      },
+      "repositories": [
+        "alvinwan__TexSoup",
+        "ameily__cincoconfig",
+        "asottile__pyupgrade",
+        "astropenguin__pandas-dataclasses",
+        "benmoran56__esper"
+      ],
+      "tasks": [
+        "alvinwan__TexSoup-140",
+        "ameily__cincoconfig-26",
+        "asottile__pyupgrade-166",
+        "asottile__pyupgrade-330",
+        "astropenguin__pandas-dataclasses-120",
+        "benmoran56__esper-81"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2827,
+        "arrivals": 6622,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 132,
+        "dual_changed": 55,
+        "outside_prefix": 108
+      },
+      "repositories": [
+        "alvinwan__TexSoup",
+        "ameily__cincoconfig",
+        "astropenguin__pandas-dataclasses"
+      ],
+      "tasks": [
+        "alvinwan__TexSoup-140",
+        "ameily__cincoconfig-26",
+        "astropenguin__pandas-dataclasses-120"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2827,
+        "arrivals": 6622,
+        "at_least_1024_rows": 57,
+        "distinct_origins": 639,
+        "dual_changed": 144,
+        "outside_prefix": 382
+      },
+      "repositories": [
+        "alvinwan__TexSoup",
+        "ameily__cincoconfig",
+        "asottile__pyupgrade",
+        "astropenguin__pandas-dataclasses",
+        "benmoran56__esper"
+      ],
+      "tasks": [
+        "alvinwan__TexSoup-140",
+        "ameily__cincoconfig-26",
+        "asottile__pyupgrade-166",
+        "asottile__pyupgrade-330",
+        "astropenguin__pandas-dataclasses-120",
+        "benmoran56__esper-81"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "fbf274f6c75189f2823e89771d884551fc458cb9e27ec14eb1ecf6bb3323eae0",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

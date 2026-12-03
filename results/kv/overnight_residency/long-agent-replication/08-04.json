@@ -1,0 +1,258 @@
+{
+  "candidates": [
+    {
+      "chunk": 4,
+      "id": "4c308a0199bbde1b4b03d0fe1622dccdc9adc137e9a847d71b20800cd46edfe3",
+      "length": 455,
+      "pos": 51,
+      "repo": "tobymao__sqlglot",
+      "row": 1267,
+      "shard": 8,
+      "task": "tobymao__sqlglot-2640",
+      "unit": "06a1f3c30cad893d17e6432d504d3944d0bba297f3afefe0ed923d9ed1a07bb5"
+    },
+    {
+      "chunk": 4,
+      "id": "0dd4332d7c5fe4713edb63ee889870057577dd3e78adea76e927b09c78d82315",
+      "length": 1313,
+      "pos": 21,
+      "repo": "tobymao__sqlglot",
+      "row": 1250,
+      "shard": 8,
+      "task": "tobymao__sqlglot-2640",
+      "unit": "191961791596d5b9220882f5cd39b52bf021bb556f06337b4a0975161138f9fd"
+    },
+    {
+      "chunk": 4,
+      "id": "03662e27d8314d59beb1f1c3970c23d9e9f4b74a3db17d37c880f5c4fa54d2de",
+      "length": 765,
+      "pos": 41,
+      "repo": "pydantic__pydantic",
+      "row": 1073,
+      "shard": 8,
+      "task": "pydantic__pydantic-2000",
+      "unit": "08a015ba33a908e17d83509d03916601c2070a450b922047cf09511d624ca3ab"
+    },
+    {
+      "chunk": 4,
+      "id": "0bdb76c9d428cb513403d5eae0b0f992fed29958f646ba1aa7608d3a5b8db789",
+      "length": 974,
+      "pos": 63,
+      "repo": "tarohi24__typedflow",
+      "row": 1196,
+      "shard": 8,
+      "task": "tarohi24__typedflow-16",
+      "unit": "dfa5bf5e045cb84753fff8438fb538c5ed241362e049b3f1d50ed6c81083ce10"
+    },
+    {
+      "chunk": 4,
+      "id": "8238999e033f71114aa6af25a6926d643933d4f24312c37f2552630618837183",
+      "length": 871,
+      "pos": 89,
+      "repo": "pika__pika",
+      "row": 1034,
+      "shard": 8,
+      "task": "pika__pika-1072",
+      "unit": "b0cf357740c198b20034fe7b6dd16c2df200a3cd1a60ba63bbdf6a4b1e63cca8"
+    },
+    {
+      "chunk": 4,
+      "id": "865d05fbd03c2cf5bbd12117138fd4f09e26927a726622c21067257e157c9cdb",
+      "length": 340,
+      "pos": 9,
+      "repo": "tarohi24__typedflow",
+      "row": 1207,
+      "shard": 8,
+      "task": "tarohi24__typedflow-68",
+      "unit": "2aa9c6bae2f10e8a90bd381d0fd96b11612fa3663436bf5dd6db1f63fbc55a53"
+    },
+    {
+      "chunk": 4,
+      "id": "992c45f1fbd9acf1d3a0e82b2c75e73004c98ef7937838abf1e37478b675b07b",
+      "length": 483,
+      "pos": 85,
+      "repo": "pydicom__pydicom",
+      "row": 1117,
+      "shard": 8,
+      "task": "pydicom__pydicom-996",
+      "unit": "763cf9750c11d64d9c16519ebfc567030a9ff1eac02df330267072b87f43060d"
+    },
+    {
+      "chunk": 4,
+      "id": "244351c5787221f1af64719fd6c6fada0161240561f36241f352641dc53ac637",
+      "length": 739,
+      "pos": 97,
+      "repo": "palantir__python-language-server",
+      "row": 1024,
+      "shard": 8,
+      "task": "palantir__python-language-server-220",
+      "unit": "29187e12ca2783d0a384fd4da21987a5dd9ac30fdcde2a825ed6f5417ca440d5"
+    },
+    {
+      "chunk": 4,
+      "id": "04383243f967e0a27542313a65f911bbfc09be72b5ad42c6f427eadc4501fcc5",
+      "length": 377,
+      "pos": 113,
+      "repo": "reframe-hpc__reframe",
+      "row": 1120,
+      "shard": 8,
+      "task": "reframe-hpc__reframe-3058",
+      "unit": "6fbeb77d3194537d823c58b0c4f46ebf83358dbe92fdcac0062299d89fd63b2d"
+    }
+  ],
+  "chunk": 4,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3087,
+        "arrivals": 6324,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 41,
+        "dual_changed": 11,
+        "outside_prefix": 41
+      },
+      "repositories": [
+        "reframe-hpc__reframe",
+        "tarohi24__typedflow",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-3058",
+        "tarohi24__typedflow-16",
+        "tarohi24__typedflow-68",
+        "tobymao__sqlglot-2640"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3087,
+        "arrivals": 6324,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 484,
+        "dual_changed": 132,
+        "outside_prefix": 274
+      },
+      "repositories": [
+        "pika__pika",
+        "pydantic__pydantic",
+        "pydicom__pydicom",
+        "reframe-hpc__reframe",
+        "sanic-org__sanic",
+        "sloria__sphinx-issues",
+        "tarohi24__typedflow",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "pika__pika-1072",
+        "pydantic__pydantic-2000",
+        "pydicom__pydicom-996",
+        "reframe-hpc__reframe-3058",
+        "sanic-org__sanic-2636",
+        "sloria__sphinx-issues-29",
+        "tarohi24__typedflow-16",
+        "tarohi24__typedflow-68",
+        "tobymao__sqlglot-2640"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3087,
+        "arrivals": 6324,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 5,
+        "dual_changed": 2,
+        "outside_prefix": 5
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2000"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3087,
+        "arrivals": 6324,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 463,
+        "dual_changed": 109,
+        "outside_prefix": 292
+      },
+      "repositories": [
+        "palantir__python-language-server",
+        "pika__pika",
+        "pydantic__pydantic",
+        "pydicom__pydicom",
+        "reframe-hpc__reframe",
+        "tarohi24__typedflow",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "palantir__python-language-server-220",
+        "pika__pika-1072",
+        "pydantic__pydantic-2000",
+        "pydicom__pydicom-996",
+        "reframe-hpc__reframe-3058",
+        "tarohi24__typedflow-16",
+        "tarohi24__typedflow-68",
+        "tobymao__sqlglot-2640"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3087,
+        "arrivals": 6324,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 23,
+        "dual_changed": 7,
+        "outside_prefix": 23
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "reframe-hpc__reframe",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2000",
+        "reframe-hpc__reframe-3058",
+        "tobymao__sqlglot-2640"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3087,
+        "arrivals": 6324,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 477,
+        "dual_changed": 112,
+        "outside_prefix": 257
+      },
+      "repositories": [
+        "palantir__python-language-server",
+        "pydantic__pydantic",
+        "pydicom__pydicom",
+        "reframe-hpc__reframe",
+        "sanic-org__sanic",
+        "tarohi24__typedflow",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "palantir__python-language-server-220",
+        "pydantic__pydantic-2000",
+        "pydicom__pydicom-996",
+        "reframe-hpc__reframe-3058",
+        "sanic-org__sanic-2636",
+        "tarohi24__typedflow-16",
+        "tarohi24__typedflow-68",
+        "tobymao__sqlglot-2640"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "157a0d4d9f22e592c09a6af991f2ef2d4cca9d8baced17550d0ec7bad9406130",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

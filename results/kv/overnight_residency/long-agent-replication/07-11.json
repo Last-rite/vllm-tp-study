@@ -1,0 +1,233 @@
+{
+  "candidates": [
+    {
+      "chunk": 11,
+      "id": "3e1a30a0f158723da7f0976496f2b4d4d37ae6baafee3b8423ae155e62e3eb7a",
+      "length": 934,
+      "pos": 61,
+      "repo": "asottile__pyupgrade",
+      "row": 3042,
+      "shard": 7,
+      "task": "asottile__pyupgrade-146",
+      "unit": "7e45469e1ad6ef1516dc930c1dd914135f1d1a6989480c2dab3135ef48ed5f97"
+    },
+    {
+      "chunk": 11,
+      "id": "028820e610d64a0015ec47e5229862b707508bdf03f0be52fa18baa126b635e2",
+      "length": 1234,
+      "pos": 11,
+      "repo": "asottile__pyupgrade",
+      "row": 3043,
+      "shard": 7,
+      "task": "asottile__pyupgrade-146",
+      "unit": "56b0f3b2d7a261189d8f7c5dcf97a373bcecc927f759bddaf9bfb74e793eeeb1"
+    },
+    {
+      "chunk": 11,
+      "id": "14f246f257b5307b0a5c1e33cfd03abe340c9ab9d05d966b77d84163532011c1",
+      "length": 476,
+      "pos": 41,
+      "repo": "Sceptre__sceptre",
+      "row": 2985,
+      "shard": 7,
+      "task": "Sceptre__sceptre-1260",
+      "unit": "4c4920a20ac00752df8840d9750c735ac8d96bd0aa2e80cc154fbab8a58535f0"
+    },
+    {
+      "chunk": 11,
+      "id": "2fbe7f1e7cc03180e469169dc55edcacae8cf01d16550d8d639112a8da6bc23b",
+      "length": 603,
+      "pos": 71,
+      "repo": "DCC-Lab__RayTracing",
+      "row": 2819,
+      "shard": 7,
+      "task": "DCC-Lab__RayTracing-223",
+      "unit": "47cd7db8c5d537948ef0ea140dafc2aed0538a10516ccef1f1fdef2511672845"
+    },
+    {
+      "chunk": 11,
+      "id": "2171668b594bff1e47405cba2136d5db0a0b9f0f6fe4a705e6eceebeb9f179ba",
+      "length": 1103,
+      "pos": 15,
+      "repo": "ResearchObject__ro-crate-py",
+      "row": 2948,
+      "shard": 7,
+      "task": "ResearchObject__ro-crate-py-169",
+      "unit": "465fbc6bcb0188e7d46d3369c378dc58c052c1c2324a353c969570fb3644d46a"
+    },
+    {
+      "chunk": 11,
+      "id": "3b5542e85a9fd2f634643c5d7706ab101a6b7c4ccabfef332f25f6d584678fa7",
+      "length": 895,
+      "pos": 39,
+      "repo": "ResearchObject__ro-crate-py",
+      "row": 2948,
+      "shard": 7,
+      "task": "ResearchObject__ro-crate-py-169",
+      "unit": "13f61504c2076bee835e46aa7525baffa0908db934e648ec87bb67f8b726f8f4"
+    },
+    {
+      "chunk": 11,
+      "id": "022744ead8814b336be6ae144880f94e850d25bacce9ebf091a9dc1d5ca6dea7",
+      "length": 969,
+      "pos": 43,
+      "repo": "RDFLib__rdflib",
+      "row": 2899,
+      "shard": 7,
+      "task": "RDFLib__rdflib-2474",
+      "unit": "70f78f922b4cb2827673a87a23dd05a0f2088f1fd93f7c7d5f1e19d2f7191102"
+    },
+    {
+      "chunk": 11,
+      "id": "6326789fe18cee33c7d0a7963aeb1e59e8d5ffae9beb1047e884af886eb97736",
+      "length": 841,
+      "pos": 63,
+      "repo": "Parquery__pylddwrap",
+      "row": 2831,
+      "shard": 7,
+      "task": "Parquery__pylddwrap-13",
+      "unit": "75ca76dd42ba1bb4f9b46100898bf3f74a5e954102b25ac1353c918abeab6fd1"
+    }
+  ],
+  "chunk": 11,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3080,
+        "arrivals": 6751,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 37,
+        "dual_changed": 5,
+        "outside_prefix": 31
+      },
+      "repositories": [
+        "ResearchObject__ro-crate-py",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "ResearchObject__ro-crate-py-169",
+        "asottile__pyupgrade-146"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3080,
+        "arrivals": 6751,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 429,
+        "dual_changed": 82,
+        "outside_prefix": 222
+      },
+      "repositories": [
+        "DCC-Lab__RayTracing",
+        "Parquery__pylddwrap",
+        "RDFLib__rdflib",
+        "ResearchObject__ro-crate-py",
+        "Sceptre__sceptre",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "DCC-Lab__RayTracing-223",
+        "Parquery__pylddwrap-13",
+        "RDFLib__rdflib-2474",
+        "ResearchObject__ro-crate-py-169",
+        "Sceptre__sceptre-1260",
+        "asottile__pyupgrade-146",
+        "asottile__pyupgrade-360"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3080,
+        "arrivals": 6751,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 10,
+        "dual_changed": 2,
+        "outside_prefix": 10
+      },
+      "repositories": [
+        "ResearchObject__ro-crate-py"
+      ],
+      "tasks": [
+        "ResearchObject__ro-crate-py-169"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3080,
+        "arrivals": 6751,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 352,
+        "dual_changed": 81,
+        "outside_prefix": 226
+      },
+      "repositories": [
+        "DCC-Lab__RayTracing",
+        "Parquery__pylddwrap",
+        "RDFLib__rdflib",
+        "ResearchObject__ro-crate-py",
+        "Sceptre__sceptre",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "DCC-Lab__RayTracing-223",
+        "Parquery__pylddwrap-13",
+        "RDFLib__rdflib-2474",
+        "ResearchObject__ro-crate-py-169",
+        "Sceptre__sceptre-1260",
+        "asottile__pyupgrade-146"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3080,
+        "arrivals": 6751,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 27,
+        "dual_changed": 5,
+        "outside_prefix": 25
+      },
+      "repositories": [
+        "RDFLib__rdflib",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "RDFLib__rdflib-2474",
+        "asottile__pyupgrade-146"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3080,
+        "arrivals": 6751,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 356,
+        "dual_changed": 44,
+        "outside_prefix": 173
+      },
+      "repositories": [
+        "DCC-Lab__RayTracing",
+        "Parquery__pylddwrap",
+        "RDFLib__rdflib",
+        "ResearchObject__ro-crate-py",
+        "Sceptre__sceptre",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "DCC-Lab__RayTracing-223",
+        "Parquery__pylddwrap-13",
+        "RDFLib__rdflib-2474",
+        "ResearchObject__ro-crate-py-169",
+        "Sceptre__sceptre-1260",
+        "asottile__pyupgrade-146",
+        "asottile__pyupgrade-360"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "451e19e3678e64a85c4950f364493ea2a20b736bf34bef13f4517c29a69ff154",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 7,
+  "source": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

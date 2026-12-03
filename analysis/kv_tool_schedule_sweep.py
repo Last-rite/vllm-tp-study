@@ -58,12 +58,12 @@ def mix(streams,width,continuation,seed,tag):
     return order,same
 
 
-def run(tag,deadline):
-    cfg=read(SEAL);assert tag in cfg['segments']
+def run(tag,deadline,design=SEAL,protocol=PROTO,proof_file='natural-path-mask-concordance.json',stage=STAGE,output=PUB,conditions=None):
+    cfg=read(design);assert tag in cfg['segments']
     f=ROOT/(tag+'.json.gz');info=read(OUT/('natural-tool-segment-'+tag+'.json'));assert digest(f)==info['private']
     d=private_rows(f);streams=lanes(tag,d);events=[Event(r[0],'background',r[1],tuple(r[2]),r[3],r[4],r[5],False) for r in d['records']]
     idx={u:{h:i for i,h in enumerate(ids)} for u,ids in d['units'].items()}
-    labels=OUT/(STAGE+'-scores.npz');proof=read(OUT/'natural-path-mask-concordance.json')
+    labels=OUT/(stage+'-scores.npz');proof=read(OUT/proof_file)
     assert digest(labels)==proof['source'] and proof['errors']==0
     with np.load(labels) as zz:bank={u:zz[tag+'/'+u] for u in d['units']}
     @lru_cache(maxsize=1024)
@@ -73,11 +73,11 @@ def run(tag,deadline):
         return int(np.unpackbits(bits,bitorder='little',count=n)[n-visible:].sum())
     co=read(TRAIN);dev=set(co['development']);banned={r['repo'] for r in co['rows'] if r['id'] in dev}
     models=read(MODEL)['models']['development_median']['fit'];cut=read(CUT)['gap'][0]
-    conditions=[(w,p,b,s) for w in (8,32) for p in (0,50,90) for b in (16384,65536) for s in SEEDS]
+    if conditions is None:conditions=[(w,p,b,s) for w in (8,32) for p in (0,50,90) for b in (16384,65536) for s in SEEDS]
     conditions.sort(key=lambda g:(0 if g[:3]==(8,50,65536) else 1,fingerprint('tool-sweep-run',*g)))
     for width,percent,budget,seed in conditions:
         if time.time()>=deadline:return
-        path=PUB/f'{tag}-{width}-{percent}-{budget}-{seed}.json'
+        path=output/f'{tag}-{width}-{percent}-{budget}-{seed}.json'
         if path.exists():continue
         order,consecutive=mix(streams,width,percent/100,seed,tag)
         arms={k:Router(k,0,models,banned,budget=budget,cutoff=cut) for k in ('context','history','gated')}
@@ -95,7 +95,7 @@ def run(tag,deadline):
             x,y=arms[a],arms['context'];delta=np.asarray(x.cover)[:,2]-np.asarray(y.cover)[:,2]
             comparisons[a]=dict(accepted_delta=int(delta.sum()),changed_workers=int(np.count_nonzero(np.array(x.worker)!=y.worker)),
                  higher=int(np.sum(delta>0)),lower=int(np.sum(delta<0)),per_arrival=float(delta.mean()))
-        atomic_json(path,dict(protocol=digest(PROTO),label_source=proof['source'],tag=tag,width=width,requested_percent=percent,
+        atomic_json(path,dict(protocol=digest(protocol),label_source=proof['source'],tag=tag,width=width,requested_percent=percent,
                   budget=budget,seed=seed,arrivals=len(order),consecutive_trajectory=consecutive,consecutive_focal_output=repeat,
                   arrival_order_sha=fingerprint(order),arms=stats,comparisons=comparisons))
         if (width,percent,budget)==(8,50,65536):print(datetime.now().isoformat(timespec='seconds'),path.name,comparisons,flush=True)

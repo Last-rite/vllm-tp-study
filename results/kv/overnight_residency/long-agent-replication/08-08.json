@@ -1,0 +1,210 @@
+{
+  "candidates": [
+    {
+      "chunk": 8,
+      "id": "09ea3ced7989f03372981c64b72315f975135c13ecc208f3bff95322c364501a",
+      "length": 1105,
+      "pos": 47,
+      "repo": "iterative__dvc",
+      "row": 2068,
+      "shard": 8,
+      "task": "iterative__dvc-2302",
+      "unit": "ab9672b00b104f71412670697243979ca1d78a445958b315b21a21f20b0beb4a"
+    },
+    {
+      "chunk": 8,
+      "id": "01e5db03608c3ab044600813cb53413a07f7f051ec1f191de575b76b48fb82cf",
+      "length": 287,
+      "pos": 53,
+      "repo": "iterative__dvc",
+      "row": 2242,
+      "shard": 8,
+      "task": "iterative__dvc-3711",
+      "unit": "414796701e3fdc4e9d1c2abef3e887db30c7be8c3682e86dab812d5676cbdca7"
+    },
+    {
+      "chunk": 8,
+      "id": "0910b7a10b46d9f9e367e839f87bc2e3df88f5ead75a2e595b933e6e4b706836",
+      "length": 356,
+      "pos": 89,
+      "repo": "iterative__dvc",
+      "row": 2256,
+      "shard": 8,
+      "task": "iterative__dvc-6855",
+      "unit": "62089fd9873b15db6f209117b4c746698610fdcc24a69959c28f3ba82ce65811"
+    },
+    {
+      "chunk": 8,
+      "id": "3b9951040e30bc9f95997c8e13663028673df674b452b3bba961c1c827f76806",
+      "length": 560,
+      "pos": 67,
+      "repo": "iterative__dvc",
+      "row": 2179,
+      "shard": 8,
+      "task": "iterative__dvc-3351",
+      "unit": "d62aa1d8d01016f7465f95f0c3c65d97cd6d4439978221706390a8267c9c46de"
+    },
+    {
+      "chunk": 8,
+      "id": "5cc6b39ed3ff7b7de8b88dc3b18946e2a7427511afee17f503206aede250b873",
+      "length": 1001,
+      "pos": 71,
+      "repo": "iterative__dvc",
+      "row": 2299,
+      "shard": 8,
+      "task": "iterative__dvc-7803",
+      "unit": "c1ecc69ec04f2788877ce42d50b124b57f266beb81eff7586115cb3a55117089"
+    },
+    {
+      "chunk": 8,
+      "id": "3398f332d9787c1b10b56d42b9c78cb254757cf62bf25c09bae62853a25ac6fb",
+      "length": 992,
+      "pos": 15,
+      "repo": "iterative__dvc",
+      "row": 2077,
+      "shard": 8,
+      "task": "iterative__dvc-2302",
+      "unit": "8581f00e0fe6a2647fc2012960e0279d6417fe80634ad4a4a74620e11342e69b"
+    },
+    {
+      "chunk": 8,
+      "id": "58fb7a6bea6dcaf3fd587d69bf754dfea3f8379d438a040e156230ec513092eb",
+      "length": 927,
+      "pos": 63,
+      "repo": "iterative__dvc",
+      "row": 2275,
+      "shard": 8,
+      "task": "iterative__dvc-7103",
+      "unit": "5e90456979f93604a919eebe19bf8d9843419bf845edf2785a9c31c768f5fe5c"
+    },
+    {
+      "chunk": 8,
+      "id": "b7257e4a89ebbe6842b248f5b44dcb91a25ecac91e5faa11a796d5e97708369e",
+      "length": 966,
+      "pos": 13,
+      "repo": "iterative__dvc",
+      "row": 2143,
+      "shard": 8,
+      "task": "iterative__dvc-3132",
+      "unit": "098019ab5320daf0722b5886b458b06804e9894e97e98cf7af5fe07983825dc0"
+    }
+  ],
+  "chunk": 8,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2489,
+        "arrivals": 7924,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 18,
+        "dual_changed": 4,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-3711"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2489,
+        "arrivals": 7924,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 333,
+        "dual_changed": 47,
+        "outside_prefix": 146
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-2302",
+        "iterative__dvc-3351",
+        "iterative__dvc-3711",
+        "iterative__dvc-6855",
+        "iterative__dvc-7803"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2489,
+        "arrivals": 7924,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 6,
+        "dual_changed": 1,
+        "outside_prefix": 6
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-3132"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2489,
+        "arrivals": 7924,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 350,
+        "dual_changed": 50,
+        "outside_prefix": 197
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-2302",
+        "iterative__dvc-3132",
+        "iterative__dvc-3351",
+        "iterative__dvc-3711",
+        "iterative__dvc-6855",
+        "iterative__dvc-7103",
+        "iterative__dvc-7803"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2489,
+        "arrivals": 7924,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 37,
+        "dual_changed": 6,
+        "outside_prefix": 30
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-3711"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2489,
+        "arrivals": 7924,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 259,
+        "dual_changed": 35,
+        "outside_prefix": 122
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-2302",
+        "iterative__dvc-3351",
+        "iterative__dvc-3711",
+        "iterative__dvc-7803"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "d004f29681b9aa73e2b97b4476ba40a572c9d8719543cf297291fdbc2dc30858",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

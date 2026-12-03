@@ -1,0 +1,237 @@
+{
+  "candidates": [
+    {
+      "chunk": 3,
+      "id": "1f307752c4788060926400da36bc49ae4cdbf46858dab9954dbf9417b6361bf7",
+      "length": 1058,
+      "pos": 35,
+      "repo": "level12__morphi",
+      "row": 807,
+      "shard": 1,
+      "task": "level12__morphi-6",
+      "unit": "9c9215f6bd028bca7b0f3118e839278d46ee9de2a55609aec63be67ac9db1266"
+    },
+    {
+      "chunk": 3,
+      "id": "0dd06054910b90d399a5851dec4d3ffa6d4f635157c04f5912d6b057a1f72dec",
+      "length": 268,
+      "pos": 57,
+      "repo": "matrix-org__matrix-synapse-ldap3",
+      "row": 921,
+      "shard": 1,
+      "task": "matrix-org__matrix-synapse-ldap3-163",
+      "unit": "3c19bfa80ac7bf98cc7eb89dc792b8a365ae9b80a545da30f1867265f1a76010"
+    },
+    {
+      "chunk": 3,
+      "id": "07af2f6e43cf4018313e2af29f9a1a9986f80c6b8093779eba0d6120a7599bc0",
+      "length": 961,
+      "pos": 7,
+      "repo": "mkdocs__mkdocs",
+      "row": 941,
+      "shard": 1,
+      "task": "mkdocs__mkdocs-2507",
+      "unit": "8db9a0ce32a0641ee2db0865fcc31a32934e20b50cc739f3e24a867345871b18"
+    },
+    {
+      "chunk": 3,
+      "id": "17a0024d42c07b0d2c9c8c0a4ab72bcccc1e1bd8e0261a61e1f521b1ddc9d857",
+      "length": 867,
+      "pos": 13,
+      "repo": "level12__morphi",
+      "row": 831,
+      "shard": 1,
+      "task": "level12__morphi-6",
+      "unit": "582e7ec8536926a116b1b3ad949bdd29ebd3fde10f032f67cea6bb8a5974428a"
+    },
+    {
+      "chunk": 3,
+      "id": "152fa4856899aa27e6fe6482900b42678d4c1f01e8f2fb839dd0fd227aec77bc",
+      "length": 847,
+      "pos": 17,
+      "repo": "mkdocs__mkdocs",
+      "row": 1020,
+      "shard": 1,
+      "task": "mkdocs__mkdocs-2916",
+      "unit": "173b467a71aa75e3fa0e16604b4cb235b9d479f317e6e095f205b6f613960a48"
+    },
+    {
+      "chunk": 3,
+      "id": "130d63ab2b688d55e481c92399589c9ce90cee5801674b041ef08a32e77f4bac",
+      "length": 1024,
+      "pos": 7,
+      "repo": "mkdocs__mkdocs",
+      "row": 981,
+      "shard": 1,
+      "task": "mkdocs__mkdocs-2507",
+      "unit": "c05ea2ccf03963ae19110a69c770e9c8382f6cba599fd791c6d5e0ea03b52968"
+    },
+    {
+      "chunk": 3,
+      "id": "879a9d729abf78f05e0ada1674cc4700b4bc27531561af34f7fb7ba950fad124",
+      "length": 244,
+      "pos": 55,
+      "repo": "mahmoud__glom",
+      "row": 881,
+      "shard": 1,
+      "task": "mahmoud__glom-49",
+      "unit": "559df37064da9d6244e024534252c2792f3622e696d72be8de161d08c9fe119c"
+    },
+    {
+      "chunk": 3,
+      "id": "032c1f0493f06b26ae48fda941b044f161bc896d9204e8c8d4865e53b5deff9b",
+      "length": 336,
+      "pos": 73,
+      "repo": "mantidproject__mslice",
+      "row": 891,
+      "shard": 1,
+      "task": "mantidproject__mslice-848",
+      "unit": "1023ee3a484da52c80c18e57c8a4ebd8b79f8abc52d845384ef1694a8663a4e6"
+    }
+  ],
+  "chunk": 3,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2634,
+        "arrivals": 6752,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 47,
+        "dual_changed": 23,
+        "outside_prefix": 47
+      },
+      "repositories": [
+        "level12__morphi",
+        "mkdocs__mkdocs"
+      ],
+      "tasks": [
+        "level12__morphi-6",
+        "mkdocs__mkdocs-2507",
+        "mkdocs__mkdocs-2916"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2634,
+        "arrivals": 6752,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 481,
+        "dual_changed": 76,
+        "outside_prefix": 235
+      },
+      "repositories": [
+        "jupyterhub__kubespawner",
+        "level12__morphi",
+        "linkml__linkml",
+        "mahmoud__glom",
+        "mantidproject__mslice",
+        "matrix-org__matrix-synapse-ldap3",
+        "microsoft__electionguard-python",
+        "mkdocs__mkdocs"
+      ],
+      "tasks": [
+        "jupyterhub__kubespawner-38",
+        "level12__morphi-6",
+        "linkml__linkml-1795",
+        "mahmoud__glom-49",
+        "mantidproject__mslice-848",
+        "matrix-org__matrix-synapse-ldap3-163",
+        "microsoft__electionguard-python-169",
+        "mkdocs__mkdocs-2507",
+        "mkdocs__mkdocs-2916"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2634,
+        "arrivals": 6752,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 14,
+        "dual_changed": 6,
+        "outside_prefix": 14
+      },
+      "repositories": [
+        "mkdocs__mkdocs"
+      ],
+      "tasks": [
+        "mkdocs__mkdocs-2507"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2634,
+        "arrivals": 6752,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 491,
+        "dual_changed": 79,
+        "outside_prefix": 244
+      },
+      "repositories": [
+        "level12__morphi",
+        "mahmoud__glom",
+        "mantidproject__mslice",
+        "matrix-org__matrix-synapse-ldap3",
+        "mkdocs__mkdocs"
+      ],
+      "tasks": [
+        "level12__morphi-6",
+        "mahmoud__glom-49",
+        "mantidproject__mslice-848",
+        "matrix-org__matrix-synapse-ldap3-163",
+        "mkdocs__mkdocs-2507",
+        "mkdocs__mkdocs-2916"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2634,
+        "arrivals": 6752,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 51,
+        "dual_changed": 27,
+        "outside_prefix": 51
+      },
+      "repositories": [
+        "level12__morphi",
+        "mkdocs__mkdocs"
+      ],
+      "tasks": [
+        "level12__morphi-6",
+        "mkdocs__mkdocs-2507"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2634,
+        "arrivals": 6752,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 433,
+        "dual_changed": 85,
+        "outside_prefix": 213
+      },
+      "repositories": [
+        "jupyterhub__kubespawner",
+        "level12__morphi",
+        "mahmoud__glom",
+        "mantidproject__mslice",
+        "matrix-org__matrix-synapse-ldap3",
+        "mkdocs__mkdocs"
+      ],
+      "tasks": [
+        "jupyterhub__kubespawner-38",
+        "level12__morphi-6",
+        "mahmoud__glom-49",
+        "mantidproject__mslice-848",
+        "matrix-org__matrix-synapse-ldap3-163",
+        "mkdocs__mkdocs-2507",
+        "mkdocs__mkdocs-2916"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "df24b78ce545a283bf815130e47fd1bfe2b565d3db2099225214b1e10c8c0fc0",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 1,
+  "source": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

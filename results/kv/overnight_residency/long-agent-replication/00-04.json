@@ -1,0 +1,220 @@
+{
+  "candidates": [
+    {
+      "chunk": 4,
+      "id": "21258a761955b7ffbb392df1b6322914cb067e95261e3d992caff3afa392540a",
+      "length": 249,
+      "pos": 7,
+      "repo": "python-visualization__folium",
+      "row": 1104,
+      "shard": 0,
+      "task": "python-visualization__folium-1633",
+      "unit": "628bd522643badb4ff01d4eebc3b8947fffc7ded14ceac72e083fe856402b145"
+    },
+    {
+      "chunk": 4,
+      "id": "1cd81571c316f6fbfd94e998df5acb412b0bfdbe3896373a1151584b7007d32c",
+      "length": 703,
+      "pos": 71,
+      "repo": "reata__sqllineage",
+      "row": 1141,
+      "shard": 0,
+      "task": "reata__sqllineage-17",
+      "unit": "d9b59bdfd7835652e38b1370be82af92106e952046012591bb1f526362b6bd64"
+    },
+    {
+      "chunk": 4,
+      "id": "00704ad8f79f6d59962dbf2bbd8b9661e96eae68707b49b87414f98518162843",
+      "length": 1165,
+      "pos": 9,
+      "repo": "reata__sqllineage",
+      "row": 1137,
+      "shard": 0,
+      "task": "reata__sqllineage-17",
+      "unit": "fa87647f096706fef254077672d2a6d8317b5df8307f5e2b5e7894a72588b4c8"
+    },
+    {
+      "chunk": 4,
+      "id": "96daff1129fa9351d98d9b9f2c3530279f62386608aaa1c6946e0147a655092a",
+      "length": 1071,
+      "pos": 29,
+      "repo": "python-visualization__folium",
+      "row": 1096,
+      "shard": 0,
+      "task": "python-visualization__folium-1633",
+      "unit": "0325d8fd098e6cab22d542d5937b65d146ebc4a33629fa2289050db3aa8cf770"
+    },
+    {
+      "chunk": 4,
+      "id": "0b5d48746e351e23a6b2b9b54f0d0bf266fa6b2974c16b33f27ad4bdfe09804b",
+      "length": 1392,
+      "pos": 9,
+      "repo": "scikit-hep__cabinetry",
+      "row": 1250,
+      "shard": 0,
+      "task": "scikit-hep__cabinetry-396",
+      "unit": "ec291a0df9a21e5d1bff2f300cfdda7372c834e7d0451a252e8ac05f8bec9687"
+    },
+    {
+      "chunk": 4,
+      "id": "2e77152071348b9852bd420d6879bcc7c3f6ad406d56dd8c2bf5f3f89eb03c04",
+      "length": 1505,
+      "pos": 31,
+      "repo": "pydantic__pydantic",
+      "row": 1051,
+      "shard": 0,
+      "task": "pydantic__pydantic-4350",
+      "unit": "a2e30e60e99602dbaf3534f341bc9e572fb422db6e27b5201440b240bbcb0a6b"
+    },
+    {
+      "chunk": 4,
+      "id": "0dee191b95093d3e58a82f60e9283321240f32f26e27b19cb735255f94567e0a",
+      "length": 472,
+      "pos": 89,
+      "repo": "scikit-hep__cabinetry",
+      "row": 1257,
+      "shard": 0,
+      "task": "scikit-hep__cabinetry-396",
+      "unit": "b8b61cf2e2c51403e761b1acf8f2a1a655d3fb95d94033d18ecfaba8e5c9c9ff"
+    }
+  ],
+  "chunk": 4,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2261,
+        "arrivals": 5985,
+        "at_least_1024_rows": 29,
+        "distinct_origins": 79,
+        "dual_changed": 37,
+        "outside_prefix": 78
+      },
+      "repositories": [
+        "python-visualization__folium",
+        "reata__sqllineage",
+        "scikit-hep__cabinetry"
+      ],
+      "tasks": [
+        "python-visualization__folium-1633",
+        "reata__sqllineage-17",
+        "scikit-hep__cabinetry-396"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2261,
+        "arrivals": 5985,
+        "at_least_1024_rows": 71,
+        "distinct_origins": 427,
+        "dual_changed": 105,
+        "outside_prefix": 256
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "python-visualization__folium",
+        "reata__sqllineage",
+        "santoshphilip__eppy",
+        "scikit-hep__cabinetry",
+        "serge-sans-paille__beniget"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4350",
+        "python-visualization__folium-1633",
+        "reata__sqllineage-17",
+        "santoshphilip__eppy-286",
+        "scikit-hep__cabinetry-396",
+        "serge-sans-paille__beniget-70"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2261,
+        "arrivals": 5985,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 36,
+        "dual_changed": 27,
+        "outside_prefix": 36
+      },
+      "repositories": [
+        "reata__sqllineage"
+      ],
+      "tasks": [
+        "reata__sqllineage-17"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2261,
+        "arrivals": 5985,
+        "at_least_1024_rows": 98,
+        "distinct_origins": 398,
+        "dual_changed": 125,
+        "outside_prefix": 285
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "python-visualization__folium",
+        "reata__sqllineage",
+        "scikit-hep__cabinetry"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4350",
+        "python-visualization__folium-1633",
+        "reata__sqllineage-17",
+        "scikit-hep__cabinetry-396"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2261,
+        "arrivals": 5985,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 71,
+        "dual_changed": 37,
+        "outside_prefix": 59
+      },
+      "repositories": [
+        "reata__sqllineage",
+        "scikit-hep__cabinetry"
+      ],
+      "tasks": [
+        "reata__sqllineage-17",
+        "scikit-hep__cabinetry-396"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2261,
+        "arrivals": 5985,
+        "at_least_1024_rows": 86,
+        "distinct_origins": 364,
+        "dual_changed": 104,
+        "outside_prefix": 241
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "python-visualization__folium",
+        "reata__sqllineage",
+        "robotpy__robotpy-cppheaderparser",
+        "santoshphilip__eppy",
+        "scikit-hep__cabinetry",
+        "serge-sans-paille__beniget"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4350",
+        "python-visualization__folium-1633",
+        "reata__sqllineage-17",
+        "robotpy__robotpy-cppheaderparser-28",
+        "santoshphilip__eppy-286",
+        "scikit-hep__cabinetry-396",
+        "serge-sans-paille__beniget-70"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "398518ffff275c500fb5f1426ed8b09f6826947575eaae5dfb9835093d52ec73",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

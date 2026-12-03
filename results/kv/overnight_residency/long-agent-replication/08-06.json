@@ -1,0 +1,252 @@
+{
+  "candidates": [
+    {
+      "chunk": 6,
+      "id": "153708a254c6e39be4ca710ad143af2eba8c978d7538c4735574934ec64678c9",
+      "length": 1116,
+      "pos": 7,
+      "repo": "blairconrad__dicognito",
+      "row": 1557,
+      "shard": 8,
+      "task": "blairconrad__dicognito-73",
+      "unit": "dfe85e98544859a6913a6bd78f2510673822caeb00ad78a50519c20adcfbc16f"
+    },
+    {
+      "chunk": 6,
+      "id": "0709423f3fa3b9168f6efa18da889ec2730dbe891152f61a12b9fcfd904889cd",
+      "length": 1111,
+      "pos": 7,
+      "repo": "druid-io__pydruid",
+      "row": 1724,
+      "shard": 8,
+      "task": "druid-io__pydruid-58",
+      "unit": "5e658628b84710ab04a20a67a5b45feab7383a3923703bb5108467b9d33ad08e"
+    },
+    {
+      "chunk": 6,
+      "id": "00876a26a62876ffec498ce76e6618ae5ddd568e1ee6a2abd207be84de62a847",
+      "length": 1046,
+      "pos": 73,
+      "repo": "docker__docker-py",
+      "row": 1689,
+      "shard": 8,
+      "task": "docker__docker-py-1150",
+      "unit": "debb415bd05342daef55606289d3932bdb6517c724128d19c7ea02eb29690384"
+    },
+    {
+      "chunk": 6,
+      "id": "d444d9925410e5ed69095b033de8f78cd73c9b7be7d18931e09aee3408885a7c",
+      "length": 884,
+      "pos": 35,
+      "repo": "cekit__cekit",
+      "row": 1600,
+      "shard": 8,
+      "task": "cekit__cekit-429",
+      "unit": "5c5bb4dd3174a20c806b23d97c0efaa9e43da5e11c97f166eb6c77026a553d97"
+    },
+    {
+      "chunk": 6,
+      "id": "fa6bd2a2e980ce4b7e0e9e20b491e2b064e1a84324a5b292b8e3203ad0c8279a",
+      "length": 1136,
+      "pos": 9,
+      "repo": "cunla__fakeredis-py",
+      "row": 1641,
+      "shard": 8,
+      "task": "cunla__fakeredis-py-102",
+      "unit": "322356d46abed4f3064579aa3607a303dd6bd3002aaff57df73d39603d17a40a"
+    },
+    {
+      "chunk": 6,
+      "id": "0c5d7b3147f24d67a3551abab85e5b0c3f4242d56ed258d1a90fd4313a271e90",
+      "length": 1210,
+      "pos": 7,
+      "repo": "cekit__cekit",
+      "row": 1589,
+      "shard": 8,
+      "task": "cekit__cekit-429",
+      "unit": "cbd6c45a23a9a144c7ba9d4fb0a9da62041983138d9aee30fe80887f256fb314"
+    },
+    {
+      "chunk": 6,
+      "id": "b09f72b6bce3222bfbfd35acc7a1adf9328a0f0001b440cfe2367a6216bcbe46",
+      "length": 376,
+      "pos": 107,
+      "repo": "druid-io__pydruid",
+      "row": 1737,
+      "shard": 8,
+      "task": "druid-io__pydruid-58",
+      "unit": "8c69c30525b664ef0a405e7ce25a435696a9d270bc654facd2d298a0466171d7"
+    },
+    {
+      "chunk": 6,
+      "id": "012b9ec394d2ed66c70c4d60f21e53a5319045aa6980bbc26a188173461b4b28",
+      "length": 1284,
+      "pos": 13,
+      "repo": "eliben__pycparser",
+      "row": 1768,
+      "shard": 8,
+      "task": "eliben__pycparser-255",
+      "unit": "ac21faf2ac5bf8c6a2aa9f8987ab406fb933a864d77255360c26a08119733ae1"
+    },
+    {
+      "chunk": 6,
+      "id": "01b0429f1364c94c5984a5ae6572a348cd3af823c64e079ec56e5cd07bf4cdc1",
+      "length": 289,
+      "pos": 63,
+      "repo": "docker__docker-py",
+      "row": 1662,
+      "shard": 8,
+      "task": "docker__docker-py-1150",
+      "unit": "fb55430184d861b47ddebb9d82c25ca7e8d4519d3eccc4f5abbb188fdff024d4"
+    }
+  ],
+  "chunk": 6,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2190,
+        "arrivals": 5089,
+        "at_least_1024_rows": 36,
+        "distinct_origins": 103,
+        "dual_changed": 37,
+        "outside_prefix": 84
+      },
+      "repositories": [
+        "cekit__cekit",
+        "docker__docker-py",
+        "druid-io__pydruid",
+        "eliben__pycparser"
+      ],
+      "tasks": [
+        "cekit__cekit-429",
+        "docker__docker-py-1150",
+        "druid-io__pydruid-58",
+        "eliben__pycparser-255"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2190,
+        "arrivals": 5089,
+        "at_least_1024_rows": 83,
+        "distinct_origins": 404,
+        "dual_changed": 95,
+        "outside_prefix": 218
+      },
+      "repositories": [
+        "blairconrad__dicognito",
+        "cekit__cekit",
+        "cunla__fakeredis-py",
+        "docker__docker-py",
+        "druid-io__pydruid",
+        "eliben__pycparser"
+      ],
+      "tasks": [
+        "blairconrad__dicognito-73",
+        "cekit__cekit-429",
+        "cunla__fakeredis-py-102",
+        "docker__docker-py-1150",
+        "druid-io__pydruid-58",
+        "eliben__pycparser-255"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2190,
+        "arrivals": 5089,
+        "at_least_1024_rows": 28,
+        "distinct_origins": 59,
+        "dual_changed": 28,
+        "outside_prefix": 42
+      },
+      "repositories": [
+        "docker__docker-py",
+        "eliben__pycparser"
+      ],
+      "tasks": [
+        "docker__docker-py-1150",
+        "eliben__pycparser-255"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2190,
+        "arrivals": 5089,
+        "at_least_1024_rows": 108,
+        "distinct_origins": 434,
+        "dual_changed": 121,
+        "outside_prefix": 280
+      },
+      "repositories": [
+        "blairconrad__dicognito",
+        "cekit__cekit",
+        "cunla__fakeredis-py",
+        "docker__docker-py",
+        "druid-io__pydruid",
+        "eliben__pycparser"
+      ],
+      "tasks": [
+        "blairconrad__dicognito-73",
+        "cekit__cekit-429",
+        "cunla__fakeredis-py-102",
+        "docker__docker-py-1150",
+        "druid-io__pydruid-58",
+        "eliben__pycparser-255"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2190,
+        "arrivals": 5089,
+        "at_least_1024_rows": 30,
+        "distinct_origins": 97,
+        "dual_changed": 30,
+        "outside_prefix": 68
+      },
+      "repositories": [
+        "cekit__cekit",
+        "cunla__fakeredis-py",
+        "docker__docker-py",
+        "druid-io__pydruid",
+        "eliben__pycparser"
+      ],
+      "tasks": [
+        "cekit__cekit-429",
+        "cunla__fakeredis-py-102",
+        "docker__docker-py-1150",
+        "druid-io__pydruid-58",
+        "eliben__pycparser-255"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2190,
+        "arrivals": 5089,
+        "at_least_1024_rows": 85,
+        "distinct_origins": 407,
+        "dual_changed": 92,
+        "outside_prefix": 222
+      },
+      "repositories": [
+        "cekit__cekit",
+        "cunla__fakeredis-py",
+        "docker__docker-py",
+        "druid-io__pydruid",
+        "eliben__pycparser"
+      ],
+      "tasks": [
+        "cekit__cekit-429",
+        "cunla__fakeredis-py-102",
+        "docker__docker-py-1150",
+        "druid-io__pydruid-58",
+        "eliben__pycparser-255"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "37891b2a57feccf6b4af2852456cf99d958c11c154e08252736cc0fac44ece09",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

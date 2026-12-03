@@ -1,0 +1,240 @@
+{
+  "candidates": [
+    {
+      "chunk": 18,
+      "id": "07a65d077a1bd384dcb8496f5d38f6f56c99763795f1c1cca5089493832fc4e7",
+      "length": 928,
+      "pos": 21,
+      "repo": "ESSS__conda-devenv",
+      "row": 4738,
+      "shard": 0,
+      "task": "ESSS__conda-devenv-51",
+      "unit": "c73c4a2e559a5b7d571e567294b550b71549c729a869d87d3bb3a62ed98a4556"
+    },
+    {
+      "chunk": 18,
+      "id": "0e0e9081bfc345cc2a79f11ae3ec5ab1c6fb6e64b0dd54ae5d200ba55f79deb3",
+      "length": 1284,
+      "pos": 23,
+      "repo": "ESSS__conda-devenv",
+      "row": 4743,
+      "shard": 0,
+      "task": "ESSS__conda-devenv-51",
+      "unit": "494e6c001f538de1b3bca52d84b1636001785ce851727a14a52271bfe6f0f228"
+    },
+    {
+      "chunk": 18,
+      "id": "073235f81bdc33911ca8ac85e352e8b68b0e6dc648bb63269a66ce757994909d",
+      "length": 494,
+      "pos": 37,
+      "repo": "Azure__msrest-for-python",
+      "row": 4663,
+      "shard": 0,
+      "task": "Azure__msrest-for-python-208",
+      "unit": "dc3fdd5cc60d1961739915fb900ac20848aa238778c8bb835cedab69d7e44dd9"
+    },
+    {
+      "chunk": 18,
+      "id": "05f7981e275806e45ed7a350ceda2021c1aaae74bf1a92f23469c8e6db5c6296",
+      "length": 1125,
+      "pos": 13,
+      "repo": "Azure__msrest-for-python",
+      "row": 4658,
+      "shard": 0,
+      "task": "Azure__msrest-for-python-208",
+      "unit": "8c4599d38205a0e5f105f5518c728dfd3e746661a862172fb17f196d28374e46"
+    },
+    {
+      "chunk": 18,
+      "id": "0fac5b55b5ab88eedb5d0bac60790bab14f9ce05c8b46c8eaccf2da0e1aeaed3",
+      "length": 1401,
+      "pos": 27,
+      "repo": "UC-Davis-molecular-computing__scadnano-python-package",
+      "row": 4831,
+      "shard": 0,
+      "task": "UC-Davis-molecular-computing__scadnano-python-package-288",
+      "unit": "d347c6f1091f1286dacdf4941025adab47ad122c08e97d21a3a3cace8ad35246"
+    },
+    {
+      "chunk": 18,
+      "id": "34fe761f74f73b17ac8b44ec1c968ee256cfbc4f6dc45ad92a9a6b3918388bcc",
+      "length": 490,
+      "pos": 57,
+      "repo": "PyCQA__flake8-bugbear",
+      "row": 4786,
+      "shard": 0,
+      "task": "PyCQA__flake8-bugbear-316",
+      "unit": "8a0c0164c074c5cf55bfd6239ab968795ab1f143f2cd210bc25b5cd8e7ff092a"
+    },
+    {
+      "chunk": 18,
+      "id": "0329849a07e5068ff6dd9ab3dc05671a7c43649fc648eab07eab9d55c7b447f4",
+      "length": 1041,
+      "pos": 53,
+      "repo": "airspeed-velocity__asv",
+      "row": 4861,
+      "shard": 0,
+      "task": "airspeed-velocity__asv-734",
+      "unit": "ddce13cc9211737106a4a26c1056a052c7b193fd54184e664fd350a3f81a56cc"
+    },
+    {
+      "chunk": 18,
+      "id": "1626a7c6b54801adc35c66af9e32fa2ce3eb94fda030444f13a859d9619be710",
+      "length": 310,
+      "pos": 65,
+      "repo": "airspeed-velocity__asv",
+      "row": 4849,
+      "shard": 0,
+      "task": "airspeed-velocity__asv-734",
+      "unit": "86aa477842eedfcac3fe5bddcbdd9103be5b8434918a84f66cbdbf354ee23625"
+    },
+    {
+      "chunk": 18,
+      "id": "000b9640772ef35e068ce1b9af9162186a5c869ac10d7b572962c04a6cbb312c",
+      "length": 1100,
+      "pos": 51,
+      "repo": "EdinburghGenomics__EGCG-Core",
+      "row": 4775,
+      "shard": 0,
+      "task": "EdinburghGenomics__EGCG-Core-11",
+      "unit": "60b653d62c5c8e44f3e463e23ce6550b126f5f22919490964e6c7f394e89a35d"
+    }
+  ],
+  "chunk": 18,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2234,
+        "arrivals": 4795,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 49,
+        "dual_changed": 17,
+        "outside_prefix": 48
+      },
+      "repositories": [
+        "Azure__msrest-for-python",
+        "ESSS__conda-devenv"
+      ],
+      "tasks": [
+        "Azure__msrest-for-python-208",
+        "ESSS__conda-devenv-51"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2234,
+        "arrivals": 4795,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 442,
+        "dual_changed": 87,
+        "outside_prefix": 220
+      },
+      "repositories": [
+        "Azure__msrest-for-python",
+        "ESSS__conda-devenv",
+        "PyCQA__flake8-bugbear",
+        "UC-Davis-molecular-computing__scadnano-python-package",
+        "airspeed-velocity__asv"
+      ],
+      "tasks": [
+        "Azure__msrest-for-python-208",
+        "ESSS__conda-devenv-51",
+        "PyCQA__flake8-bugbear-316",
+        "UC-Davis-molecular-computing__scadnano-python-package-288",
+        "airspeed-velocity__asv-734"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2234,
+        "arrivals": 4795,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 9,
+        "dual_changed": 3,
+        "outside_prefix": 6
+      },
+      "repositories": [
+        "ESSS__conda-devenv",
+        "airspeed-velocity__asv"
+      ],
+      "tasks": [
+        "ESSS__conda-devenv-51",
+        "airspeed-velocity__asv-734"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2234,
+        "arrivals": 4795,
+        "at_least_1024_rows": 56,
+        "distinct_origins": 486,
+        "dual_changed": 128,
+        "outside_prefix": 282
+      },
+      "repositories": [
+        "Azure__msrest-for-python",
+        "ESSS__conda-devenv",
+        "EdinburghGenomics__EGCG-Core",
+        "PyCQA__flake8-bugbear",
+        "UC-Davis-molecular-computing__scadnano-python-package",
+        "airspeed-velocity__asv"
+      ],
+      "tasks": [
+        "Azure__msrest-for-python-208",
+        "ESSS__conda-devenv-51",
+        "EdinburghGenomics__EGCG-Core-11",
+        "PyCQA__flake8-bugbear-316",
+        "UC-Davis-molecular-computing__scadnano-python-package-288",
+        "airspeed-velocity__asv-734"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2234,
+        "arrivals": 4795,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 47,
+        "dual_changed": 12,
+        "outside_prefix": 43
+      },
+      "repositories": [
+        "Azure__msrest-for-python",
+        "ESSS__conda-devenv"
+      ],
+      "tasks": [
+        "Azure__msrest-for-python-208",
+        "ESSS__conda-devenv-51"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2234,
+        "arrivals": 4795,
+        "at_least_1024_rows": 38,
+        "distinct_origins": 359,
+        "dual_changed": 86,
+        "outside_prefix": 207
+      },
+      "repositories": [
+        "Azure__msrest-for-python",
+        "ESSS__conda-devenv",
+        "EdinburghGenomics__EGCG-Core",
+        "UC-Davis-molecular-computing__scadnano-python-package",
+        "airspeed-velocity__asv"
+      ],
+      "tasks": [
+        "Azure__msrest-for-python-208",
+        "ESSS__conda-devenv-51",
+        "EdinburghGenomics__EGCG-Core-11",
+        "UC-Davis-molecular-computing__scadnano-python-package-288",
+        "airspeed-velocity__asv-734"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "5e5aebb672bf3e74a3cf1bdb4fbdddb11623bca10e3399bda711fa60ace06cef",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

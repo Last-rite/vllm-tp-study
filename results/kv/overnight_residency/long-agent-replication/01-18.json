@@ -1,0 +1,221 @@
+{
+  "candidates": [
+    {
+      "chunk": 18,
+      "id": "5ceaa3a763feaab8d289ac851de7f4e23816aa7ec8edc1999e20d02540aac6c7",
+      "length": 352,
+      "pos": 47,
+      "repo": "jonathanj__eliottree",
+      "row": 4850,
+      "shard": 1,
+      "task": "jonathanj__eliottree-61",
+      "unit": "5cf0e078369e3de9e4b97c33c9c04b72320e5721b7909758c8946d4988964725"
+    },
+    {
+      "chunk": 18,
+      "id": "13d27e54f6b7e6658f1e9b63ccd4d1814202d13520e6253d5351010080eef3de",
+      "length": 594,
+      "pos": 47,
+      "repo": "beartype__beartype",
+      "row": 4652,
+      "shard": 1,
+      "task": "beartype__beartype-88",
+      "unit": "1dfb209bfa79653cb378e07ad0a139038ab9c3675fe16a3316b8685eb63112c1"
+    },
+    {
+      "chunk": 18,
+      "id": "0960e5d72fe51b58852926d15b260bfe875b3bdb56856da04d398de956f929fd",
+      "length": 393,
+      "pos": 147,
+      "repo": "iterative__dvc",
+      "row": 4821,
+      "shard": 1,
+      "task": "iterative__dvc-8119",
+      "unit": "b2fe999f7afb39f968c91f0e9c81fdc19efb9bab3379f660cb75bf75cbaf24b3"
+    },
+    {
+      "chunk": 18,
+      "id": "2ae1bb360f35b3003ca8c4939a3dd7b90ec974ae367c45685be08fdb39c2fdb2",
+      "length": 1311,
+      "pos": 15,
+      "repo": "beartype__beartype",
+      "row": 4624,
+      "shard": 1,
+      "task": "beartype__beartype-88",
+      "unit": "e3d6777c787807b1a0630481efc4d40f18cd2c365b41090dc5fa45bc0eea9ba3"
+    },
+    {
+      "chunk": 18,
+      "id": "3632f499cd5bfc60c9b49c64c2a4fc55f4fa02fbb723cfafd27efd083a96f501",
+      "length": 411,
+      "pos": 75,
+      "repo": "iterative__dvc",
+      "row": 4765,
+      "shard": 1,
+      "task": "iterative__dvc-4124",
+      "unit": "b41372e9c52f30dbd28f31d7077dee01cde0aaf02856b9f1441e6abe1b01ada4"
+    },
+    {
+      "chunk": 18,
+      "id": "6fecfa31062acad44d896d4662769108e20b9e0cbcdf513791af6cad1601c72d",
+      "length": 1279,
+      "pos": 73,
+      "repo": "biolink__biolink-model-toolkit",
+      "row": 4655,
+      "shard": 1,
+      "task": "biolink__biolink-model-toolkit-51",
+      "unit": "4f65bd01750cde9505c2388e7dc04483ffb69502455efed543ba378bb21175e8"
+    },
+    {
+      "chunk": 18,
+      "id": "3ef39c8809df6d89803fc00188b15a794e1b16ee09eaa448dee2a74138d95ce7",
+      "length": 263,
+      "pos": 87,
+      "repo": "hsahovic__poke-env",
+      "row": 4719,
+      "shard": 1,
+      "task": "hsahovic__poke-env-153",
+      "unit": "0e66b8c9fec1d1c44b5f9b0d6b5e61b297cc6bc1db0d29e0e9be1f2ff1f6a3a6"
+    },
+    {
+      "chunk": 18,
+      "id": "1ff9e1ed1632cc9da69fcd0e7e5f603b9b2578fb363f34aa7dad5590f461b9c9",
+      "length": 530,
+      "pos": 67,
+      "repo": "iterative__dvc",
+      "row": 4806,
+      "shard": 1,
+      "task": "iterative__dvc-7823",
+      "unit": "4bffc34cab32eff0938db2a45279803c7cb2d3b64a07086711681dae09685ee3"
+    }
+  ],
+  "chunk": 18,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2749,
+        "arrivals": 8110,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 20,
+        "dual_changed": 4,
+        "outside_prefix": 20
+      },
+      "repositories": [
+        "beartype__beartype",
+        "hsahovic__poke-env"
+      ],
+      "tasks": [
+        "beartype__beartype-88",
+        "hsahovic__poke-env-153"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2749,
+        "arrivals": 8110,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 394,
+        "dual_changed": 80,
+        "outside_prefix": 199
+      },
+      "repositories": [
+        "beartype__beartype",
+        "hsahovic__poke-env",
+        "iterative__dvc",
+        "jonathanj__eliottree"
+      ],
+      "tasks": [
+        "beartype__beartype-88",
+        "hsahovic__poke-env-153",
+        "iterative__dvc-4124",
+        "iterative__dvc-7823",
+        "iterative__dvc-8119",
+        "jonathanj__eliottree-61"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2749,
+        "arrivals": 8110,
+        "distinct_origins": 6,
+        "outside_prefix": 6
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2749,
+        "arrivals": 8110,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 365,
+        "dual_changed": 77,
+        "outside_prefix": 232
+      },
+      "repositories": [
+        "beartype__beartype",
+        "biolink__biolink-model-toolkit",
+        "hsahovic__poke-env",
+        "iterative__dvc",
+        "jonathanj__eliottree"
+      ],
+      "tasks": [
+        "beartype__beartype-88",
+        "biolink__biolink-model-toolkit-51",
+        "hsahovic__poke-env-153",
+        "iterative__dvc-4124",
+        "iterative__dvc-7823",
+        "iterative__dvc-8119",
+        "jonathanj__eliottree-61"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2749,
+        "arrivals": 8110,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 21,
+        "dual_changed": 8,
+        "outside_prefix": 21
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-4124"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2749,
+        "arrivals": 8110,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 348,
+        "dual_changed": 89,
+        "outside_prefix": 206
+      },
+      "repositories": [
+        "beartype__beartype",
+        "biolink__biolink-model-toolkit",
+        "hsahovic__poke-env",
+        "iterative__dvc",
+        "jonathanj__eliottree"
+      ],
+      "tasks": [
+        "beartype__beartype-88",
+        "biolink__biolink-model-toolkit-51",
+        "hsahovic__poke-env-153",
+        "iterative__dvc-4124",
+        "iterative__dvc-7823",
+        "iterative__dvc-8119",
+        "jonathanj__eliottree-61"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "d9ca3962b6ba01fb479e2f6ffe97a8095892a16e4fa64c1beddc4d9ef450a936",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 1,
+  "source": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

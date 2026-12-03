@@ -1,0 +1,239 @@
+{
+  "candidates": [
+    {
+      "chunk": 25,
+      "id": "11f29cb785ff7122b11ff541f4dec8c8c50cbbdc082548bfc6f251c12364de35",
+      "length": 944,
+      "pos": 7,
+      "repo": "witchard__grole",
+      "row": 6484,
+      "shard": 6,
+      "task": "witchard__grole-21",
+      "unit": "2f07464770b42445e9de58ec0e4bf562a74186ce7dd3fb56a30aea98ce8bbdcb"
+    },
+    {
+      "chunk": 25,
+      "id": "08202097480b6e0579224b0d701ce76b09bfd0c03c61f7bc71f753e649ecbd3d",
+      "length": 1149,
+      "pos": 15,
+      "repo": "tobymao__sqlglot",
+      "row": 6458,
+      "shard": 6,
+      "task": "tobymao__sqlglot-2619",
+      "unit": "205fe64f058b64aee7436e2d2506698fbf77aff4674daa4d2e907ad49a5d83bd"
+    },
+    {
+      "chunk": 25,
+      "id": "7365e04d4138e220628eca21e9ff3210bf3bfee38e2fbf847aa1321fca7670a6",
+      "length": 364,
+      "pos": 65,
+      "repo": "tobymao__sqlglot",
+      "row": 6475,
+      "shard": 6,
+      "task": "tobymao__sqlglot-2619",
+      "unit": "301e090a3b3f807dd325334c368b47a5e6bb8dbe52f13e90a588c282a68dd4ab"
+    },
+    {
+      "chunk": 25,
+      "id": "1bcbc7442a2ba44959bee42ec3f08fad22893dc2277ceec6a1884a42260fc6c3",
+      "length": 1266,
+      "pos": 9,
+      "repo": "zalando-stups__senza",
+      "row": 6603,
+      "shard": 6,
+      "task": "zalando-stups__senza-522",
+      "unit": "fbe9737a689e61caf9775a1e63e2355b9e8e1bf26c7c3ea2ac529186a63dc256"
+    },
+    {
+      "chunk": 25,
+      "id": "045e90539f67e5474e9446bd2a0fcd91d92b7f9c06dc30e38b45a1a7c187a4a2",
+      "length": 282,
+      "pos": 41,
+      "repo": "zalando-stups__senza",
+      "row": 6613,
+      "shard": 6,
+      "task": "zalando-stups__senza-522",
+      "unit": "4616d9810b43f3ee645c118826e76f6fe42ea93037a33ea2a4969f7b8dd28f88"
+    },
+    {
+      "chunk": 25,
+      "id": "0abd1a7d1279b7539da98ecc5d1608235c58802e9a1ffe7fa4d3fc5933d6a943",
+      "length": 947,
+      "pos": 13,
+      "repo": "wright-group__WrightTools",
+      "row": 6571,
+      "shard": 6,
+      "task": "wright-group__WrightTools-534",
+      "unit": "475aeba6bd358d2d631c95b4b36f164fcc94239c326f0a0300e048aec30add5d"
+    },
+    {
+      "chunk": 25,
+      "id": "f15ee1ab688597965edc94cdc5febe5bda8b44e4b52097c86d5c690ba6238cb2",
+      "length": 1108,
+      "pos": 21,
+      "repo": "tobymao__sqlglot",
+      "row": 6410,
+      "shard": 6,
+      "task": "tobymao__sqlglot-2443",
+      "unit": "bf12208ac998208255542c03172000be11d853590e0472a10c6f2a9d076de644"
+    },
+    {
+      "chunk": 25,
+      "id": "7ac3780d1f96f424333299c0e48150aad992d87ee359955c9a9715211bee20c4",
+      "length": 1017,
+      "pos": 39,
+      "repo": "tobymao__sqlglot",
+      "row": 6414,
+      "shard": 6,
+      "task": "tobymao__sqlglot-2443",
+      "unit": "1efc1d0c64228b5a3a66831374c009a45458842af2632b08263761c6f6737260"
+    },
+    {
+      "chunk": 25,
+      "id": "63d03193cfe681abb3e994a221c793c1fefe712e6613b5309761a019a6eee2f2",
+      "length": 1109,
+      "pos": 15,
+      "repo": "wright-group__WrightTools",
+      "row": 6539,
+      "shard": 6,
+      "task": "wright-group__WrightTools-534",
+      "unit": "264a9115e3697448c6a0971985a8ee7e9f440879e89cd5152095af0b4d8bdecf"
+    }
+  ],
+  "chunk": 25,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2586,
+        "arrivals": 5564,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 96,
+        "dual_changed": 21,
+        "outside_prefix": 58
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "wright-group__WrightTools",
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2619",
+        "wright-group__WrightTools-534",
+        "zalando-stups__senza-522"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2586,
+        "arrivals": 5564,
+        "at_least_1024_rows": 28,
+        "distinct_origins": 526,
+        "dual_changed": 88,
+        "outside_prefix": 275
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "witchard__grole",
+        "wright-group__WrightTools",
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2443",
+        "tobymao__sqlglot-2619",
+        "witchard__grole-21",
+        "wright-group__WrightTools-534",
+        "zalando-stups__senza-522"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2586,
+        "arrivals": 5564,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 28,
+        "dual_changed": 12,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2619",
+        "zalando-stups__senza-522"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2586,
+        "arrivals": 5564,
+        "at_least_1024_rows": 42,
+        "distinct_origins": 512,
+        "dual_changed": 106,
+        "outside_prefix": 306
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "witchard__grole",
+        "wright-group__WrightTools",
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2443",
+        "tobymao__sqlglot-2619",
+        "witchard__grole-21",
+        "wright-group__WrightTools-534",
+        "zalando-stups__senza-522"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2586,
+        "arrivals": 5564,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 74,
+        "dual_changed": 15,
+        "outside_prefix": 56
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "wright-group__WrightTools",
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2619",
+        "wright-group__WrightTools-534",
+        "zalando-stups__senza-522"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2586,
+        "arrivals": 5564,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 398,
+        "dual_changed": 49,
+        "outside_prefix": 218
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "witchard__grole",
+        "wright-group__WrightTools",
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2443",
+        "tobymao__sqlglot-2619",
+        "witchard__grole-21",
+        "wright-group__WrightTools-534",
+        "zalando-stups__senza-522"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "6d520a26c33180a1b69af9eb041e01122a602a9ed4a47c7c8717f376aee1f66b",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 6,
+  "source": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

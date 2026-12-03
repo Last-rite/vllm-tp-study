@@ -1,0 +1,269 @@
+{
+  "candidates": [
+    {
+      "chunk": 5,
+      "id": "06c6ebaa5509495e304533c5c413b17baaec8551a3f03819ca5fca046482fa23",
+      "length": 406,
+      "pos": 67,
+      "repo": "jaraco__zipp",
+      "row": 1390,
+      "shard": 10,
+      "task": "jaraco__zipp-59",
+      "unit": "3ed3fddb7aba4cd9c32288bf97754740117d3475e78eefcfa81cec8d096e9728"
+    },
+    {
+      "chunk": 5,
+      "id": "036d382668c49f451e0e0b8c1cab9cf2c08701a1117a4e58c557be8d88fd3335",
+      "length": 1048,
+      "pos": 31,
+      "repo": "jaraco__zipp",
+      "row": 1395,
+      "shard": 10,
+      "task": "jaraco__zipp-59",
+      "unit": "4fcce0b15b152619206ee643d67012662246d22308cd7eb584028d619e8b8145"
+    },
+    {
+      "chunk": 5,
+      "id": "0664c2ea62ca497c65cdf95296db841259d3986be7c625f769dfdd423c0efccf",
+      "length": 263,
+      "pos": 51,
+      "repo": "linkedin__shiv",
+      "row": 1510,
+      "shard": 10,
+      "task": "linkedin__shiv-94",
+      "unit": "05e89f758f3a9ca78c40a655931eac4ddc0ce3844b42dd3fa99d0f289da9ea77"
+    },
+    {
+      "chunk": 5,
+      "id": "05f8279ffd19bb870857871d88bf3750507b73686d79222c0a1c319b6fd1b7f5",
+      "length": 990,
+      "pos": 53,
+      "repo": "joergbuchwald__ogs6py",
+      "row": 1479,
+      "shard": 10,
+      "task": "joergbuchwald__ogs6py-44",
+      "unit": "7ec8a88275083f343031c41c3eaf457a0513a58883ae149b18f283965a33d061"
+    },
+    {
+      "chunk": 5,
+      "id": "00fa2c4e0727170c82066d71a0e2c2ddc32593374ee384e0379ebdb5d5e2e5f4",
+      "length": 427,
+      "pos": 113,
+      "repo": "hynek__structlog",
+      "row": 1300,
+      "shard": 10,
+      "task": "hynek__structlog-586",
+      "unit": "db1f1308cdd3ab1f8188740406162846b8c53658c81d2d136975aa812bf656e4"
+    },
+    {
+      "chunk": 5,
+      "id": "7437f4048aed4c03c2a5dfed118f3afa75850f156b02c4a565379ad775c4ea5a",
+      "length": 1283,
+      "pos": 23,
+      "repo": "hynek__structlog",
+      "row": 1296,
+      "shard": 10,
+      "task": "hynek__structlog-586",
+      "unit": "44e59e5601ddc374647c3e7e05cc19aa3f8ddd69c323bfd095f571474d579719"
+    },
+    {
+      "chunk": 5,
+      "id": "0bcba0672a4992391be92899b8984fa8340d11ff2d6890a9b69b5e7bb340005c",
+      "length": 1198,
+      "pos": 63,
+      "repo": "jd__tenacity",
+      "row": 1436,
+      "shard": 10,
+      "task": "jd__tenacity-201",
+      "unit": "86291c08017b78db72ee7da46037d5d7a7e7c727d2b1e4bab08036482e8a4652"
+    },
+    {
+      "chunk": 5,
+      "id": "0a444679da1e8b217dce6176f1f2a21ca77aabe4d719aa39ac7ad8c5999088ca",
+      "length": 282,
+      "pos": 77,
+      "repo": "ikalchev__HAP-python",
+      "row": 1334,
+      "shard": 10,
+      "task": "ikalchev__HAP-python-335",
+      "unit": "0e61c7a20ba7914ffd224b7ef7695d7901076cafa123a2aff7d39aef7b2a7297"
+    },
+    {
+      "chunk": 5,
+      "id": "38908791c6b399c071711bceb6686e36e16a783a3fc7312cac3246fdf68c96fe",
+      "length": 346,
+      "pos": 65,
+      "repo": "janehmueller__python-json-config",
+      "row": 1371,
+      "shard": 10,
+      "task": "janehmueller__python-json-config-3",
+      "unit": "1918f816952896a8071541a27652adb1021ae23448a28ac8e4eadca0383942dd"
+    },
+    {
+      "chunk": 5,
+      "id": "2cd2a9efc6e143b0ea69619614f2bc38686642137fe4c911b100c161a30cdd7b",
+      "length": 1495,
+      "pos": 25,
+      "repo": "joergbuchwald__ogs6py",
+      "row": 1456,
+      "shard": 10,
+      "task": "joergbuchwald__ogs6py-44",
+      "unit": "882c1fb98ec0a5ece76aa9952d074f18cc2aa14b0cc7cc7cbfd02bb92b19c295"
+    }
+  ],
+  "chunk": 5,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3103,
+        "arrivals": 6435,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 64,
+        "dual_changed": 17,
+        "outside_prefix": 60
+      },
+      "repositories": [
+        "hynek__structlog",
+        "jaraco__zipp",
+        "jd__tenacity",
+        "joergbuchwald__ogs6py"
+      ],
+      "tasks": [
+        "hynek__structlog-586",
+        "jaraco__zipp-59",
+        "jd__tenacity-201",
+        "joergbuchwald__ogs6py-44"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3103,
+        "arrivals": 6435,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 546,
+        "dual_changed": 122,
+        "outside_prefix": 297
+      },
+      "repositories": [
+        "hynek__structlog",
+        "ikalchev__HAP-python",
+        "iterative__dvc",
+        "jaraco__zipp",
+        "jd__tenacity",
+        "joergbuchwald__ogs6py",
+        "linkedin__shiv",
+        "locustio__locust"
+      ],
+      "tasks": [
+        "hynek__structlog-586",
+        "ikalchev__HAP-python-335",
+        "iterative__dvc-6375",
+        "jaraco__zipp-59",
+        "jd__tenacity-201",
+        "joergbuchwald__ogs6py-44",
+        "linkedin__shiv-94",
+        "locustio__locust-1380"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3103,
+        "arrivals": 6435,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 20,
+        "dual_changed": 9,
+        "outside_prefix": 20
+      },
+      "repositories": [
+        "jaraco__zipp",
+        "joergbuchwald__ogs6py"
+      ],
+      "tasks": [
+        "jaraco__zipp-59",
+        "joergbuchwald__ogs6py-44"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3103,
+        "arrivals": 6435,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 536,
+        "dual_changed": 180,
+        "outside_prefix": 379
+      },
+      "repositories": [
+        "hynek__structlog",
+        "ikalchev__HAP-python",
+        "janehmueller__python-json-config",
+        "jaraco__zipp",
+        "jd__tenacity",
+        "joergbuchwald__ogs6py",
+        "linkedin__shiv"
+      ],
+      "tasks": [
+        "hynek__structlog-586",
+        "ikalchev__HAP-python-335",
+        "janehmueller__python-json-config-3",
+        "jaraco__zipp-59",
+        "jd__tenacity-201",
+        "joergbuchwald__ogs6py-44",
+        "linkedin__shiv-94"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3103,
+        "arrivals": 6435,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 51,
+        "dual_changed": 10,
+        "outside_prefix": 44
+      },
+      "repositories": [
+        "hynek__structlog",
+        "jaraco__zipp",
+        "joergbuchwald__ogs6py"
+      ],
+      "tasks": [
+        "hynek__structlog-586",
+        "jaraco__zipp-59",
+        "joergbuchwald__ogs6py-44"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3103,
+        "arrivals": 6435,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 468,
+        "dual_changed": 112,
+        "outside_prefix": 266
+      },
+      "repositories": [
+        "hynek__structlog",
+        "iterative__dvc",
+        "jaraco__zipp",
+        "jd__tenacity",
+        "joergbuchwald__ogs6py",
+        "linkedin__shiv",
+        "locustio__locust"
+      ],
+      "tasks": [
+        "hynek__structlog-586",
+        "iterative__dvc-6375",
+        "jaraco__zipp-59",
+        "jd__tenacity-201",
+        "joergbuchwald__ogs6py-44",
+        "linkedin__shiv-94",
+        "locustio__locust-1380"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "2e2c354677dbb357e8ceabcb851f84fbd0f79461d24e18e702e16f52b9878c0d",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

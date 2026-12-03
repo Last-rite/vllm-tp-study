@@ -1,0 +1,248 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "0232eee1d518d15101add86f56d3672f591eb3b1ca734c3abda4dd472e5edc61",
+      "length": 1168,
+      "pos": 19,
+      "repo": "globocom__m3u8",
+      "row": 5172,
+      "shard": 4,
+      "task": "globocom__m3u8-149",
+      "unit": "51db242233f735eab79fc6b7d66d7c3ddeb3bf4361a130d1974c5dea3fed9bf1"
+    },
+    {
+      "chunk": 20,
+      "id": "06e54dc29ecc22e4c405827a3c63abfe47d224b4cdbc2e466a447c9f34e13cb4",
+      "length": 497,
+      "pos": 31,
+      "repo": "iterative__dvc",
+      "row": 5299,
+      "shard": 4,
+      "task": "iterative__dvc-3097",
+      "unit": "eae6537b93521ecde1cff41805529c845f113835754179575a7e9f7255c1a5b9"
+    },
+    {
+      "chunk": 20,
+      "id": "0bf30291b70c2dfb28d82abb83f443d309c2bb296be0cbb982779f5badc7799a",
+      "length": 932,
+      "pos": 79,
+      "repo": "iterative__dvc",
+      "row": 5344,
+      "shard": 4,
+      "task": "iterative__dvc-5161",
+      "unit": "dde7abe497419b08c4af3da1a44be54bf8f6540a262c7df7cb01838ffdf268af"
+    },
+    {
+      "chunk": 20,
+      "id": "0e327edfd854bccd3e60c5ed8b8eebd3d3b82d29f11834c83487a9b61dfb7794",
+      "length": 496,
+      "pos": 61,
+      "repo": "hgrecco__pint-pandas",
+      "row": 5244,
+      "shard": 4,
+      "task": "hgrecco__pint-pandas-207",
+      "unit": "7ecc8b7afe58cd9eee2a9bbe5188ab2798a43a2a2acd277350b8181de86a8c72"
+    },
+    {
+      "chunk": 20,
+      "id": "17d110cec2281d7659ac8d82be9a64bef6c43275004205578a6ad042968d9522",
+      "length": 889,
+      "pos": 41,
+      "repo": "fatiando__boule",
+      "row": 5159,
+      "shard": 4,
+      "task": "fatiando__boule-146",
+      "unit": "840e2d6aad67fadd538c82aa038bc08a0ad0b1d3759aec09200897084df0f6d8"
+    },
+    {
+      "chunk": 20,
+      "id": "a06d6981b7d81b8dea200165e71bd744cb3e89bcb13ce6c0460a6be107ea09cb",
+      "length": 1019,
+      "pos": 61,
+      "repo": "globocom__m3u8",
+      "row": 5173,
+      "shard": 4,
+      "task": "globocom__m3u8-149",
+      "unit": "3654247311491f2fa9fa2dc3b2939523fb836f22f0eb299954891991b475988e"
+    },
+    {
+      "chunk": 20,
+      "id": "1494eec08008bacc5ada7bdf31088b6b3967ddd2f4486171430195fe996aa05f",
+      "length": 1140,
+      "pos": 59,
+      "repo": "hgrecco__pint-pandas",
+      "row": 5257,
+      "shard": 4,
+      "task": "hgrecco__pint-pandas-207",
+      "unit": "ef7d5b396a9d35d714d01220e28043cde1b587c2fb9f5c54cda758b4a6fd1901"
+    },
+    {
+      "chunk": 20,
+      "id": "2b1b3b198063f1b5ca0524fc61f5e013a1214243047a9f66947cffd950b755d4",
+      "length": 489,
+      "pos": 27,
+      "repo": "iterative__dvc",
+      "row": 5317,
+      "shard": 4,
+      "task": "iterative__dvc-3527",
+      "unit": "c5b7c2710360c9b7ae0553da0541afa0969a3536065dd36d73f57b37a3072e99"
+    },
+    {
+      "chunk": 20,
+      "id": "012596ea3ac85758d517681fb73ab747f94f06ff7c57ec9a2266abdfae826ead",
+      "length": 903,
+      "pos": 33,
+      "repo": "iterative__dvc",
+      "row": 5323,
+      "shard": 4,
+      "task": "iterative__dvc-4309",
+      "unit": "16781bd541734e7231d9e05b14496cda0e74faf6d10c3ada7e9a69cd23430e59"
+    },
+    {
+      "chunk": 20,
+      "id": "fecfc5b1741f62f3a7ce7322cd52688fe2d33b0381d921d6d4bdc15c4c702468",
+      "length": 1042,
+      "pos": 55,
+      "repo": "iterative__dvc",
+      "row": 5321,
+      "shard": 4,
+      "task": "iterative__dvc-4309",
+      "unit": "5a6cd5ed5ef50b6f5a6eccb2189b0ab9cd55410cb10aaae38a95b86bfaf5b626"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3173,
+        "arrivals": 8348,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 34,
+        "dual_changed": 11,
+        "outside_prefix": 33
+      },
+      "repositories": [
+        "globocom__m3u8",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "globocom__m3u8-149",
+        "iterative__dvc-5161"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3173,
+        "arrivals": 8348,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 540,
+        "dual_changed": 113,
+        "outside_prefix": 278
+      },
+      "repositories": [
+        "fatiando__boule",
+        "globocom__m3u8",
+        "hgrecco__pint-pandas",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "fatiando__boule-146",
+        "globocom__m3u8-149",
+        "hgrecco__pint-pandas-207",
+        "iterative__dvc-3097",
+        "iterative__dvc-3527",
+        "iterative__dvc-4309",
+        "iterative__dvc-5161"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3173,
+        "arrivals": 8348,
+        "distinct_origins": 7,
+        "outside_prefix": 6
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3173,
+        "arrivals": 8348,
+        "at_least_1024_rows": 31,
+        "distinct_origins": 496,
+        "dual_changed": 108,
+        "outside_prefix": 302
+      },
+      "repositories": [
+        "fatiando__boule",
+        "globocom__m3u8",
+        "hgrecco__pint-pandas",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "fatiando__boule-146",
+        "globocom__m3u8-149",
+        "hgrecco__pint-pandas-207",
+        "iterative__dvc-3097",
+        "iterative__dvc-3527",
+        "iterative__dvc-4309",
+        "iterative__dvc-5161"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3173,
+        "arrivals": 8348,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 30,
+        "dual_changed": 12,
+        "outside_prefix": 29
+      },
+      "repositories": [
+        "globocom__m3u8",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "globocom__m3u8-149",
+        "iterative__dvc-5161"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3173,
+        "arrivals": 8348,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 406,
+        "dual_changed": 93,
+        "outside_prefix": 221
+      },
+      "repositories": [
+        "ettoreleandrotognoli__python-cdi",
+        "fatiando__boule",
+        "feature-engine__feature_engine",
+        "globocom__m3u8",
+        "hgrecco__pint-pandas",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "ettoreleandrotognoli__python-cdi-16",
+        "fatiando__boule-146",
+        "feature-engine__feature_engine-665",
+        "globocom__m3u8-149",
+        "hgrecco__pint-pandas-207",
+        "iterative__dvc-3097",
+        "iterative__dvc-3527",
+        "iterative__dvc-4309",
+        "iterative__dvc-5161"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "4616211259d7b145d9a58834b7e58178d7c1d5a606b083421ee875a3ac929e8f",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 4,
+  "source": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

@@ -1,0 +1,239 @@
+{
+  "candidates": [
+    {
+      "chunk": 2,
+      "id": "0773d3e35f11d5c0a0390fe2a7069dadd1e2e0590f1c88af9c7df013cc1aa65a",
+      "length": 1158,
+      "pos": 29,
+      "repo": "python-metar__python-metar",
+      "row": 574,
+      "shard": 10,
+      "task": "python-metar__python-metar-125",
+      "unit": "39bbc96b1877c0563b7e976dd43e37f35a1ada3ae00dde5962100917bb6dc460"
+    },
+    {
+      "chunk": 2,
+      "id": "02843421d34e5dbe60d8cf2cb4126d3a6aec9a892164a7737148a57c1404c954",
+      "length": 1131,
+      "pos": 41,
+      "repo": "reata__sqllineage",
+      "row": 628,
+      "shard": 10,
+      "task": "reata__sqllineage-63",
+      "unit": "c68a20d042c34e26d6585c2112d1cedde36a1939d7ea835716920dfe1a964bc6"
+    },
+    {
+      "chunk": 2,
+      "id": "063dbad0ea2b1552ca025c5ddde8b9f3f9d6949e5560ca93d4119542781c14ee",
+      "length": 699,
+      "pos": 33,
+      "repo": "scverse__scanpy",
+      "row": 704,
+      "shard": 10,
+      "task": "scverse__scanpy-2859",
+      "unit": "2f8c977e1f9396d3341f687ddcb7050b7b21490e7f6019796ceced31ed5b12d8"
+    },
+    {
+      "chunk": 2,
+      "id": "e5a359ff99dc693276bd3ce707865da8c62324625485740ecb1698e0feddb63e",
+      "length": 934,
+      "pos": 33,
+      "repo": "qiboteam__qibolab",
+      "row": 605,
+      "shard": 10,
+      "task": "qiboteam__qibolab-660",
+      "unit": "26310156df1aaeddea8a98f4ab257c9dd0e745740d4fac1a71a3cc03f7cae65d"
+    },
+    {
+      "chunk": 2,
+      "id": "0190dd6089dea234f19c6d327b6fb645a0d516e1cfe55dd5c24272d126569677",
+      "length": 465,
+      "pos": 41,
+      "repo": "smarkets__marge-bot",
+      "row": 756,
+      "shard": 10,
+      "task": "smarkets__marge-bot-29",
+      "unit": "7ccddd0b5fa1625de24198ae928d8593d9c69aab1fca0c722f9be20818d47196"
+    },
+    {
+      "chunk": 2,
+      "id": "2b29f82fc39b841e61cc7cabe29243649aaec48b980b9685341617a864e606d1",
+      "length": 1188,
+      "pos": 11,
+      "repo": "scverse__scanpy",
+      "row": 713,
+      "shard": 10,
+      "task": "scverse__scanpy-2859",
+      "unit": "19dc2a6d8025ec218efb8f9c1bac6420142584aeceebbf94c27bd6943b1c11a6"
+    },
+    {
+      "chunk": 2,
+      "id": "394b8cbbc09ca27819fc9f3c9aad17c743edb713bb4038fcd726af6d741b69ce",
+      "length": 991,
+      "pos": 11,
+      "repo": "python-metar__python-metar",
+      "row": 558,
+      "shard": 10,
+      "task": "python-metar__python-metar-125",
+      "unit": "f9976e4ee6a40739d90bc8d24c1a67e2cc5f95f2b1e1d9b50ba25d08c5c0e257"
+    },
+    {
+      "chunk": 2,
+      "id": "04fd4e71e3050657d4e9b6337b96868a5681d61fd03a21f729a0d1326ea5041e",
+      "length": 278,
+      "pos": 37,
+      "repo": "seequent__pure_interface",
+      "row": 733,
+      "shard": 10,
+      "task": "seequent__pure_interface-48",
+      "unit": "677be6abbd7723c09ff7c33ffb4eac582b246dd9faf0734e9e8696fff35354b2"
+    }
+  ],
+  "chunk": 2,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3050,
+        "arrivals": 6109,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 42,
+        "dual_changed": 6,
+        "outside_prefix": 36
+      },
+      "repositories": [
+        "python-metar__python-metar",
+        "reata__sqllineage",
+        "scverse__scanpy"
+      ],
+      "tasks": [
+        "python-metar__python-metar-125",
+        "reata__sqllineage-63",
+        "scverse__scanpy-2859"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3050,
+        "arrivals": 6109,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 497,
+        "dual_changed": 37,
+        "outside_prefix": 185
+      },
+      "repositories": [
+        "python-metar__python-metar",
+        "python-odin__odinweb",
+        "qiboteam__qibolab",
+        "raphaelm__defusedcsv",
+        "reata__sqllineage",
+        "scverse__scanpy",
+        "seequent__pure_interface"
+      ],
+      "tasks": [
+        "python-metar__python-metar-125",
+        "python-odin__odinweb-11",
+        "qiboteam__qibolab-660",
+        "raphaelm__defusedcsv-6",
+        "reata__sqllineage-63",
+        "scverse__scanpy-2859",
+        "seequent__pure_interface-48"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3050,
+        "arrivals": 6109,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 8,
+        "dual_changed": 2,
+        "outside_prefix": 8
+      },
+      "repositories": [
+        "python-metar__python-metar"
+      ],
+      "tasks": [
+        "python-metar__python-metar-125"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3050,
+        "arrivals": 6109,
+        "at_least_1024_rows": 29,
+        "distinct_origins": 366,
+        "dual_changed": 59,
+        "outside_prefix": 213
+      },
+      "repositories": [
+        "python-metar__python-metar",
+        "qiboteam__qibolab",
+        "reata__sqllineage",
+        "scverse__scanpy",
+        "seequent__pure_interface",
+        "smarkets__marge-bot"
+      ],
+      "tasks": [
+        "python-metar__python-metar-125",
+        "qiboteam__qibolab-660",
+        "reata__sqllineage-63",
+        "scverse__scanpy-2859",
+        "seequent__pure_interface-48",
+        "smarkets__marge-bot-29"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3050,
+        "arrivals": 6109,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 34,
+        "dual_changed": 12,
+        "outside_prefix": 29
+      },
+      "repositories": [
+        "python-metar__python-metar",
+        "reata__sqllineage",
+        "scverse__scanpy",
+        "seequent__pure_interface"
+      ],
+      "tasks": [
+        "python-metar__python-metar-125",
+        "reata__sqllineage-63",
+        "scverse__scanpy-2859",
+        "seequent__pure_interface-48"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3050,
+        "arrivals": 6109,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 349,
+        "dual_changed": 53,
+        "outside_prefix": 166
+      },
+      "repositories": [
+        "python-metar__python-metar",
+        "python-odin__odinweb",
+        "reata__sqllineage",
+        "scverse__scanpy",
+        "seequent__pure_interface",
+        "smarkets__marge-bot"
+      ],
+      "tasks": [
+        "python-metar__python-metar-125",
+        "python-odin__odinweb-11",
+        "reata__sqllineage-63",
+        "scverse__scanpy-2859",
+        "seequent__pure_interface-48",
+        "smarkets__marge-bot-29"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "e38ba2c8c01cd6a7c99595be7e34ab4a8775b8cbd11df90f43d636ff2cecb6ab",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

@@ -1,0 +1,251 @@
+{
+  "candidates": [
+    {
+      "chunk": 4,
+      "id": "0620205c622ba846e47c074b19f558d2447810d8153846f06b6fb49937fa64d8",
+      "length": 334,
+      "pos": 133,
+      "repo": "palantir__python-language-server",
+      "row": 1094,
+      "shard": 1,
+      "task": "palantir__python-language-server-211",
+      "unit": "8032dcf6d323bd4e845038f2429e4177a05f2cc4b7a1a49e3fa29a604f138c74"
+    },
+    {
+      "chunk": 4,
+      "id": "03e3fdc22c9753ca9a4ec095a566bb7aeb0c08b71a7532fa2e5cc6dc6fb7858f",
+      "length": 1322,
+      "pos": 43,
+      "repo": "pydantic__pydantic",
+      "row": 1271,
+      "shard": 1,
+      "task": "pydantic__pydantic-4361",
+      "unit": "451ad6b6cc73d883a427a07842709e53d8a14ea9d552d9402700cb27af1a36d0"
+    },
+    {
+      "chunk": 4,
+      "id": "000fb9139b540846914ba7c4e9062b066ddeed47fe93c05b9560787a965e61a9",
+      "length": 267,
+      "pos": 77,
+      "repo": "pydantic__pydantic",
+      "row": 1211,
+      "shard": 1,
+      "task": "pydantic__pydantic-4361",
+      "unit": "12d1dfff87579284307d487334fa05137f07d03e3d48bf2811798447a2042281"
+    },
+    {
+      "chunk": 4,
+      "id": "02915cffc7b8cc6cbc557ec725d93fbe3d56535d5d92a3ca63be969d16ab6a7a",
+      "length": 228,
+      "pos": 97,
+      "repo": "pydantic__pydantic",
+      "row": 1171,
+      "shard": 1,
+      "task": "pydantic__pydantic-1581",
+      "unit": "d2a51d3a00a2a2cbd15275a155fa0ee9b00786d2461330b79b616dce8dc5d36a"
+    },
+    {
+      "chunk": 4,
+      "id": "04dc1da102a2c91ec80b2d34a6a65133aba5ff6a38e96c11ed517a4f8fed48ee",
+      "length": 287,
+      "pos": 55,
+      "repo": "pydantic__pydantic",
+      "row": 1185,
+      "shard": 1,
+      "task": "pydantic__pydantic-1678",
+      "unit": "a6a7ce468144eda02836608f397a50e285924cece642ec8067dabb7779e31685"
+    },
+    {
+      "chunk": 4,
+      "id": "0d5aa44cd0f4ebac6c1e8c8a3db5087417b3be4ef5d710ae29b0bce99fa7c247",
+      "length": 325,
+      "pos": 41,
+      "repo": "neogeny__TatSu",
+      "row": 1055,
+      "shard": 1,
+      "task": "neogeny__TatSu-309",
+      "unit": "b712f9aecd75381c117e201c8f61f37ba961295461096de51a8eecd9e4f8fbe7"
+    },
+    {
+      "chunk": 4,
+      "id": "1491ce9632b9401cb5eb2d61fe86104339b93b09548fa02bcbe6608f6b384a8f",
+      "length": 1032,
+      "pos": 35,
+      "repo": "nose-devs__nose2",
+      "row": 1074,
+      "shard": 1,
+      "task": "nose-devs__nose2-410",
+      "unit": "cb421355e92ab2173557741e35ef32fd934445c149fb2ee6f5230257c7bb4927"
+    },
+    {
+      "chunk": 4,
+      "id": "0ee18db758dcac93864d1e3ab13e27a1ea875a225f049789e76fab23cf92004c",
+      "length": 307,
+      "pos": 57,
+      "repo": "nose-devs__nose2",
+      "row": 1069,
+      "shard": 1,
+      "task": "nose-devs__nose2-410",
+      "unit": "625c42f38703275edb48434084c39d2ebcde0e20145fdbd60d73e0c76b1c5160"
+    },
+    {
+      "chunk": 4,
+      "id": "00d58013a8b4172a606acd07189a081fa9274aa36ed96c1e81a02ae9bd6e5adf",
+      "length": 357,
+      "pos": 89,
+      "repo": "mkdocs__mkdocs",
+      "row": 1026,
+      "shard": 1,
+      "task": "mkdocs__mkdocs-2916",
+      "unit": "f10e1d2c22557d2b5051f35ca08ffdce3903a5c40965a55124dbdf6ea2e3535e"
+    }
+  ],
+  "chunk": 4,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3009,
+        "arrivals": 6357,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 65,
+        "dual_changed": 24,
+        "outside_prefix": 62
+      },
+      "repositories": [
+        "nose-devs__nose2",
+        "palantir__python-language-server",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "nose-devs__nose2-410",
+        "palantir__python-language-server-211",
+        "pydantic__pydantic-4361"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3009,
+        "arrivals": 6357,
+        "at_least_1024_rows": 13,
+        "distinct_origins": 751,
+        "dual_changed": 243,
+        "outside_prefix": 413
+      },
+      "repositories": [
+        "mkdocs__mkdocs",
+        "neogeny__TatSu",
+        "nose-devs__nose2",
+        "palantir__python-language-server",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mkdocs__mkdocs-2916",
+        "neogeny__TatSu-309",
+        "nose-devs__nose2-410",
+        "palantir__python-language-server-211",
+        "pydantic__pydantic-1581",
+        "pydantic__pydantic-1678",
+        "pydantic__pydantic-2252",
+        "pydantic__pydantic-4361"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3009,
+        "arrivals": 6357,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 25,
+        "dual_changed": 16,
+        "outside_prefix": 25
+      },
+      "repositories": [
+        "nose-devs__nose2",
+        "palantir__python-language-server",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "nose-devs__nose2-410",
+        "palantir__python-language-server-211",
+        "pydantic__pydantic-4361"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3009,
+        "arrivals": 6357,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 696,
+        "dual_changed": 231,
+        "outside_prefix": 415
+      },
+      "repositories": [
+        "mkdocs__mkdocs",
+        "neogeny__TatSu",
+        "nose-devs__nose2",
+        "palantir__python-language-server",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mkdocs__mkdocs-2916",
+        "neogeny__TatSu-309",
+        "nose-devs__nose2-410",
+        "palantir__python-language-server-211",
+        "pydantic__pydantic-1581",
+        "pydantic__pydantic-1678",
+        "pydantic__pydantic-4361"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3009,
+        "arrivals": 6357,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 100,
+        "dual_changed": 20,
+        "outside_prefix": 47
+      },
+      "repositories": [
+        "nose-devs__nose2",
+        "palantir__python-language-server",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "nose-devs__nose2-410",
+        "palantir__python-language-server-211",
+        "pydantic__pydantic-4361"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3009,
+        "arrivals": 6357,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 688,
+        "dual_changed": 194,
+        "outside_prefix": 348
+      },
+      "repositories": [
+        "mkdocs__mkdocs",
+        "neogeny__TatSu",
+        "nose-devs__nose2",
+        "palantir__python-language-server",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mkdocs__mkdocs-2916",
+        "neogeny__TatSu-309",
+        "nose-devs__nose2-410",
+        "palantir__python-language-server-211",
+        "pydantic__pydantic-1581",
+        "pydantic__pydantic-1678",
+        "pydantic__pydantic-4361"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "d86072302b20f215918bef96767401c4bab6291c19704f0550fca8e0c26af990",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 1,
+  "source": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

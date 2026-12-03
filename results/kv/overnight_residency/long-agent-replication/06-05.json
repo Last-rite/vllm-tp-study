@@ -1,0 +1,215 @@
+{
+  "candidates": [
+    {
+      "chunk": 5,
+      "id": "34f2bbbe87f9e624b8844e6680cd1181f7981f3216478cc236780ce88162cba0",
+      "length": 1233,
+      "pos": 13,
+      "repo": "cloudevents__sdk-python",
+      "row": 1453,
+      "shard": 6,
+      "task": "cloudevents__sdk-python-172",
+      "unit": "b0b64f1f4c6138d76e13b0311e602d3a4ba4f954a3eb39764c193c5906036e8d"
+    },
+    {
+      "chunk": 5,
+      "id": "08afee33d1e8aa87c7676cd3cf3532e47d67d111cb35440ddbab850c8a25374d",
+      "length": 763,
+      "pos": 137,
+      "repo": "asottile__all-repos",
+      "row": 1325,
+      "shard": 6,
+      "task": "asottile__all-repos-91",
+      "unit": "9778ea8b56a4d8a90c80d4096d30fd5f3e71aca3ea3125452bc416e43748a7d3"
+    },
+    {
+      "chunk": 5,
+      "id": "28fc6eec2cd9cba50808a7d84c8c26eb9dc0d889a9b8051147b65a05b7df88d7",
+      "length": 570,
+      "pos": 49,
+      "repo": "caronc__apprise",
+      "row": 1408,
+      "shard": 6,
+      "task": "caronc__apprise-324",
+      "unit": "28621e202ada3e0a9be1c41a5fbc75d0451168f078e89a41ddbe170c73a1238a"
+    },
+    {
+      "chunk": 5,
+      "id": "00d5978973cfd4adcc71b643051167035c9ed57ed148df092524db01a445072c",
+      "length": 1136,
+      "pos": 55,
+      "repo": "caronc__apprise",
+      "row": 1398,
+      "shard": 6,
+      "task": "caronc__apprise-324",
+      "unit": "2c61187cee6a950de334f20bb51b5972655cc1ce012f5769dc28dc5f2429c209"
+    },
+    {
+      "chunk": 5,
+      "id": "02a5fe3f757943a056bf5a60046f508602d8a65c328e7a0558d1bc50b590419c",
+      "length": 444,
+      "pos": 57,
+      "repo": "d-Rickyy-b__pyBrematic",
+      "row": 1507,
+      "shard": 6,
+      "task": "d-Rickyy-b__pyBrematic-22",
+      "unit": "bbef8382486ba27115bf107f45f0e2cf8691c3adde331009d626e0e4d35e64dc"
+    },
+    {
+      "chunk": 5,
+      "id": "34aa55d4ef48f794b953eb19c0d10a7822a7f9f122db514b5ecc2398a1abff73",
+      "length": 1206,
+      "pos": 93,
+      "repo": "conda__conda-pack",
+      "row": 1492,
+      "shard": 6,
+      "task": "conda__conda-pack-50",
+      "unit": "c9281db952ba32777a271c37c828ae5d80ea4a2e2f0887a36634c48965890dae"
+    }
+  ],
+  "chunk": 5,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2353,
+        "arrivals": 6077,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 62,
+        "dual_changed": 22,
+        "outside_prefix": 56
+      },
+      "repositories": [
+        "asottile__all-repos",
+        "aws__aws-xray-sdk-python",
+        "caronc__apprise",
+        "cloudevents__sdk-python"
+      ],
+      "tasks": [
+        "asottile__all-repos-91",
+        "aws__aws-xray-sdk-python-93",
+        "caronc__apprise-324",
+        "cloudevents__sdk-python-172"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2353,
+        "arrivals": 6077,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 343,
+        "dual_changed": 69,
+        "outside_prefix": 203
+      },
+      "repositories": [
+        "asottile__all-repos",
+        "aws__aws-xray-sdk-python",
+        "caronc__apprise",
+        "cloudevents__sdk-python",
+        "conda__conda-pack",
+        "d-Rickyy-b__pyBrematic"
+      ],
+      "tasks": [
+        "asottile__all-repos-91",
+        "aws__aws-xray-sdk-python-93",
+        "caronc__apprise-324",
+        "cloudevents__sdk-python-172",
+        "conda__conda-pack-50",
+        "d-Rickyy-b__pyBrematic-22"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2353,
+        "arrivals": 6077,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 28,
+        "dual_changed": 14,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "asottile__all-repos",
+        "aws__aws-xray-sdk-python"
+      ],
+      "tasks": [
+        "asottile__all-repos-91",
+        "aws__aws-xray-sdk-python-93"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2353,
+        "arrivals": 6077,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 360,
+        "dual_changed": 75,
+        "outside_prefix": 228
+      },
+      "repositories": [
+        "asottile__all-repos",
+        "caronc__apprise",
+        "cloudevents__sdk-python",
+        "conda__conda-pack",
+        "d-Rickyy-b__pyBrematic"
+      ],
+      "tasks": [
+        "asottile__all-repos-91",
+        "caronc__apprise-324",
+        "cloudevents__sdk-python-172",
+        "conda__conda-pack-50",
+        "d-Rickyy-b__pyBrematic-22"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2353,
+        "arrivals": 6077,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 42,
+        "dual_changed": 9,
+        "outside_prefix": 42
+      },
+      "repositories": [
+        "asottile__all-repos",
+        "caronc__apprise",
+        "cloudevents__sdk-python"
+      ],
+      "tasks": [
+        "asottile__all-repos-91",
+        "caronc__apprise-324",
+        "cloudevents__sdk-python-172"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2353,
+        "arrivals": 6077,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 287,
+        "dual_changed": 59,
+        "outside_prefix": 188
+      },
+      "repositories": [
+        "asottile__all-repos",
+        "aws__aws-xray-sdk-python",
+        "caronc__apprise",
+        "cloudevents__sdk-python",
+        "conda__conda-pack",
+        "d-Rickyy-b__pyBrematic"
+      ],
+      "tasks": [
+        "asottile__all-repos-91",
+        "aws__aws-xray-sdk-python-93",
+        "caronc__apprise-324",
+        "cloudevents__sdk-python-172",
+        "conda__conda-pack-50",
+        "d-Rickyy-b__pyBrematic-22"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "d12a6a699496da5a292fc1045bbef623ad955c457eee16e275dcd84f51630ed3",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 6,
+  "source": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

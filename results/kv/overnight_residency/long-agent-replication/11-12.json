@@ -1,0 +1,250 @@
+{
+  "candidates": [
+    {
+      "chunk": 12,
+      "id": "03250d2e1b49f2db6957cb3432812d879f3b0cafe8750776f3749f8724808557",
+      "length": 1484,
+      "pos": 5,
+      "repo": "nipy__nipype",
+      "row": 3125,
+      "shard": 11,
+      "task": "nipy__nipype-3325",
+      "unit": "24f475e1a1332e0d6bea7e6e0b245fcb4d8fbddff948f19a18bca23cba1f45dd"
+    },
+    {
+      "chunk": 12,
+      "id": "0391ce964e2aaa13697131455314cfa60ded48790008554220f62294ce43a849",
+      "length": 1030,
+      "pos": 17,
+      "repo": "omni-us__jsonargparse",
+      "row": 3290,
+      "shard": 11,
+      "task": "omni-us__jsonargparse-223",
+      "unit": "956b0139b204ed8b911c1cc83b47a83fbecacbdc688e347ac3d76eae02672a4d"
+    },
+    {
+      "chunk": 12,
+      "id": "139bf55d68c64503618c98e73049eff86a9c8b3622009c4bc007e13d74fa81c0",
+      "length": 293,
+      "pos": 39,
+      "repo": "omni-us__jsonargparse",
+      "row": 3284,
+      "shard": 11,
+      "task": "omni-us__jsonargparse-223",
+      "unit": "fcb38a456f244c5b9df4694f876f470c39be24fa15c3a2bac5215dd11bfa91f0"
+    },
+    {
+      "chunk": 12,
+      "id": "02e60af49b2fd0a587a4d4a6fd7608b8caa926fe4299546928b2570ec204a4a2",
+      "length": 646,
+      "pos": 67,
+      "repo": "oasis-open__cti-python-stix2",
+      "row": 3249,
+      "shard": 11,
+      "task": "oasis-open__cti-python-stix2-534",
+      "unit": "de0f927748074051d84451e718b947a1b8eeef09221f6920dc930564abaaee06"
+    },
+    {
+      "chunk": 12,
+      "id": "085f3e398eb1fdd66ebe5e93bd54d5464551b2d524b1f0c72656e45b2aff8c7c",
+      "length": 262,
+      "pos": 125,
+      "repo": "nipy__nipype",
+      "row": 3187,
+      "shard": 11,
+      "task": "nipy__nipype-3325",
+      "unit": "db89a87ed65baa9da129f641c5b047269aec51e2adaa713b27b19a9f48c94538"
+    },
+    {
+      "chunk": 12,
+      "id": "de31b24225fbe44ddd82477bb2799cf82a9bc73817c84e71ab3c709b5016d656",
+      "length": 599,
+      "pos": 73,
+      "repo": "mozilla__bleach",
+      "row": 3104,
+      "shard": 11,
+      "task": "mozilla__bleach-691",
+      "unit": "76c55343ecac5c0933c2a5d9d876e63e687edc52a452818b77734e610f46d3d0"
+    },
+    {
+      "chunk": 12,
+      "id": "12c139f8fe040ca7dd06bd8bd43e226972c8fc495eac8f99f88619fe5f5098d9",
+      "length": 1033,
+      "pos": 7,
+      "repo": "oasis-open__cti-python-stix2",
+      "row": 3232,
+      "shard": 11,
+      "task": "oasis-open__cti-python-stix2-534",
+      "unit": "a68ddac8eccf98c210820f44cea45b3d154ccb76f3f8cbd395faa309887cc2df"
+    },
+    {
+      "chunk": 12,
+      "id": "16c41bc770d80531e66120b179ea6e7bc3f2d5b909a6aae2b9119a6a3cb9b61f",
+      "length": 502,
+      "pos": 71,
+      "repo": "nose-devs__nose2",
+      "row": 3196,
+      "shard": 11,
+      "task": "nose-devs__nose2-439",
+      "unit": "8533a3872af957b6d1854e73ba62458f7499914609f2f5128e468355cbd2bca1"
+    },
+    {
+      "chunk": 12,
+      "id": "601accf54c19bf945188337c95d31007482eba62636fb60c42d65e2dc15d51b0",
+      "length": 509,
+      "pos": 67,
+      "repo": "mjs__imapclient",
+      "row": 3081,
+      "shard": 11,
+      "task": "mjs__imapclient-307",
+      "unit": "4060dbd09c2f93bbf2f72b4ad40959598fb8af8ae29febe39a23267c5b154802"
+    }
+  ],
+  "chunk": 12,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3161,
+        "arrivals": 6726,
+        "at_least_1024_rows": 40,
+        "distinct_origins": 102,
+        "dual_changed": 42,
+        "outside_prefix": 80
+      },
+      "repositories": [
+        "mozilla__bleach",
+        "nipy__nipype",
+        "omni-us__jsonargparse"
+      ],
+      "tasks": [
+        "mozilla__bleach-647",
+        "nipy__nipype-3325",
+        "omni-us__jsonargparse-223"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3161,
+        "arrivals": 6726,
+        "at_least_1024_rows": 103,
+        "distinct_origins": 916,
+        "dual_changed": 247,
+        "outside_prefix": 430
+      },
+      "repositories": [
+        "mjs__imapclient",
+        "mozilla__bleach",
+        "nipy__nipype",
+        "nose-devs__nose2",
+        "oasis-open__cti-python-stix2",
+        "omni-us__jsonargparse"
+      ],
+      "tasks": [
+        "mjs__imapclient-307",
+        "mozilla__bleach-647",
+        "mozilla__bleach-691",
+        "nipy__nipype-3325",
+        "nose-devs__nose2-439",
+        "oasis-open__cti-python-stix2-534",
+        "omni-us__jsonargparse-223"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3161,
+        "arrivals": 6726,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 9,
+        "dual_changed": 6,
+        "outside_prefix": 9
+      },
+      "repositories": [
+        "oasis-open__cti-python-stix2"
+      ],
+      "tasks": [
+        "oasis-open__cti-python-stix2-534"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3161,
+        "arrivals": 6726,
+        "at_least_1024_rows": 120,
+        "distinct_origins": 909,
+        "dual_changed": 260,
+        "outside_prefix": 471
+      },
+      "repositories": [
+        "mjs__imapclient",
+        "mozilla__bleach",
+        "nipy__nipype",
+        "nose-devs__nose2",
+        "oasis-open__cti-python-stix2",
+        "omni-us__jsonargparse"
+      ],
+      "tasks": [
+        "mjs__imapclient-307",
+        "mozilla__bleach-691",
+        "nipy__nipype-3325",
+        "nose-devs__nose2-439",
+        "oasis-open__cti-python-stix2-534",
+        "omni-us__jsonargparse-223"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3161,
+        "arrivals": 6726,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 87,
+        "dual_changed": 28,
+        "outside_prefix": 60
+      },
+      "repositories": [
+        "mozilla__bleach",
+        "nipy__nipype",
+        "oasis-open__cti-python-stix2",
+        "omni-us__jsonargparse",
+        "pimutils__todoman"
+      ],
+      "tasks": [
+        "mozilla__bleach-647",
+        "nipy__nipype-3325",
+        "oasis-open__cti-python-stix2-534",
+        "omni-us__jsonargparse-223",
+        "pimutils__todoman-299"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3161,
+        "arrivals": 6726,
+        "at_least_1024_rows": 90,
+        "distinct_origins": 848,
+        "dual_changed": 189,
+        "outside_prefix": 386
+      },
+      "repositories": [
+        "mjs__imapclient",
+        "mozilla__bleach",
+        "nipy__nipype",
+        "oasis-open__cti-python-stix2",
+        "omni-us__jsonargparse"
+      ],
+      "tasks": [
+        "mjs__imapclient-307",
+        "mozilla__bleach-647",
+        "mozilla__bleach-691",
+        "nipy__nipype-3325",
+        "oasis-open__cti-python-stix2-534",
+        "omni-us__jsonargparse-223"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "60093a32155ccd9fe536eb6df5f56dcdc5f6f9ae664966d7fee8db0986be1d82",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

@@ -1,0 +1,259 @@
+{
+  "candidates": [
+    {
+      "chunk": 15,
+      "id": "02e0fb2e07ac6d80937864168501bdab88e1fdc9766d1b0397a3381934b8b2b1",
+      "length": 1053,
+      "pos": 51,
+      "repo": "miyuchina__mistletoe",
+      "row": 3961,
+      "shard": 2,
+      "task": "miyuchina__mistletoe-57",
+      "unit": "e77afb39f42ed596df08611b5974ddb505a4c94183d97385789825051cf13bc7"
+    },
+    {
+      "chunk": 15,
+      "id": "131db06270ce091df26c2130cd2c6722afeead6c2e05a6b7fbf498a998b53d10",
+      "length": 446,
+      "pos": 25,
+      "repo": "mjs__imapclient",
+      "row": 3991,
+      "shard": 2,
+      "task": "mjs__imapclient-277",
+      "unit": "bb2be9b01591513f3d0377d1932b5a168a83ea2ae00714e01f1f6cc090cba8f3"
+    },
+    {
+      "chunk": 15,
+      "id": "3410feb454d51226a7db989271fc54bb4ff3ea393bd1c863730096e05b6b4c3a",
+      "length": 1122,
+      "pos": 27,
+      "repo": "marcosschroh__dataclasses-avroschema",
+      "row": 3917,
+      "shard": 2,
+      "task": "marcosschroh__dataclasses-avroschema-236",
+      "unit": "320e58fce8d6ddf05f94894472258808c958f866a8597e544b1cb44df01538ad"
+    },
+    {
+      "chunk": 15,
+      "id": "13393277ba6e58622e25cdbccd0a48503699b38bbd3793dfcf793df74b4b452d",
+      "length": 368,
+      "pos": 119,
+      "repo": "miyuchina__mistletoe",
+      "row": 3973,
+      "shard": 2,
+      "task": "miyuchina__mistletoe-57",
+      "unit": "bf725eeb47503f957a84593314062d2d80ddd3896f17f04cebef98622f86110d"
+    },
+    {
+      "chunk": 15,
+      "id": "3b2b33cab9f5908aa5192920a521f33434039b708f200c5287b9c4c57b1ab27f",
+      "length": 1130,
+      "pos": 21,
+      "repo": "networkx__networkx",
+      "row": 4002,
+      "shard": 2,
+      "task": "networkx__networkx-4066",
+      "unit": "08e06e0d10e0753874d52d07e7a714f604768d1521339f805dd35a18c1a8a3a5"
+    },
+    {
+      "chunk": 15,
+      "id": "1858678be56ab35090e528b31fbe78f4244aea5c5c4607ce19c5726472795a72",
+      "length": 1037,
+      "pos": 13,
+      "repo": "oasis-open__cti-python-stix2",
+      "row": 4077,
+      "shard": 2,
+      "task": "oasis-open__cti-python-stix2-354",
+      "unit": "5fa7830cdb079256668b8530477ae72cbf1780413e2437493f0e2c2465677530"
+    },
+    {
+      "chunk": 15,
+      "id": "4231a5261ff24beb7f1041e2e982d6a3b23529ef4e3941f88b244a61e5e26bf2",
+      "length": 235,
+      "pos": 67,
+      "repo": "marcosschroh__dataclasses-avroschema",
+      "row": 3885,
+      "shard": 2,
+      "task": "marcosschroh__dataclasses-avroschema-236",
+      "unit": "85095c213ae9b648c0b48e5e408b7fb600b8e0cd8fbb28ecbde8057cafd32234"
+    },
+    {
+      "chunk": 15,
+      "id": "3c28a57bebef11a451488a0b5354c44b8121bd922cadc52dc74982766d459302",
+      "length": 506,
+      "pos": 39,
+      "repo": "phfaist__pylatexenc",
+      "row": 4093,
+      "shard": 2,
+      "task": "phfaist__pylatexenc-4",
+      "unit": "8e655492b1aef66376106cb8e3f63eb83ea5fa4a4c0151d4495e81f01d7c99a6"
+    },
+    {
+      "chunk": 15,
+      "id": "1f29484fb8875cc026b477b47fe45789e2b67533dbc510da5997b9622f4c8be8",
+      "length": 1358,
+      "pos": 67,
+      "repo": "iterative__dvc",
+      "row": 3843,
+      "shard": 2,
+      "task": "iterative__dvc-9138",
+      "unit": "8ae7c4933d7dd0710edb9f475a5abf8cee2abf64e291d395607c234bec305c04"
+    },
+    {
+      "chunk": 15,
+      "id": "08cd33e3ac7c0020f32e84afc2bc584dc87f5759079f0e9569f0491834fbc555",
+      "length": 691,
+      "pos": 187,
+      "repo": "iterative__dvc",
+      "row": 3843,
+      "shard": 2,
+      "task": "iterative__dvc-9138",
+      "unit": "6ff060719107aefae55a7212d22a911997e92266e1ce743c1f5bc5d1950d28d6"
+    }
+  ],
+  "chunk": 15,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2832,
+        "arrivals": 5713,
+        "at_least_1024_rows": 22,
+        "distinct_origins": 60,
+        "dual_changed": 22,
+        "outside_prefix": 56
+      },
+      "repositories": [
+        "miyuchina__mistletoe",
+        "oasis-open__cti-python-stix2"
+      ],
+      "tasks": [
+        "miyuchina__mistletoe-57",
+        "oasis-open__cti-python-stix2-354"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2832,
+        "arrivals": 5713,
+        "at_least_1024_rows": 47,
+        "distinct_origins": 528,
+        "dual_changed": 88,
+        "outside_prefix": 235
+      },
+      "repositories": [
+        "marcosschroh__dataclasses-avroschema",
+        "miyuchina__mistletoe",
+        "mjs__imapclient",
+        "networkx__networkx",
+        "oasis-open__cti-python-stix2",
+        "phfaist__pylatexenc"
+      ],
+      "tasks": [
+        "marcosschroh__dataclasses-avroschema-236",
+        "miyuchina__mistletoe-57",
+        "mjs__imapclient-277",
+        "networkx__networkx-4066",
+        "oasis-open__cti-python-stix2-354",
+        "phfaist__pylatexenc-4"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2832,
+        "arrivals": 5713,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 34,
+        "dual_changed": 14,
+        "outside_prefix": 24
+      },
+      "repositories": [
+        "marcosschroh__dataclasses-avroschema",
+        "miyuchina__mistletoe"
+      ],
+      "tasks": [
+        "marcosschroh__dataclasses-avroschema-236",
+        "miyuchina__mistletoe-57"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2832,
+        "arrivals": 5713,
+        "at_least_1024_rows": 67,
+        "distinct_origins": 478,
+        "dual_changed": 116,
+        "outside_prefix": 283
+      },
+      "repositories": [
+        "iterative__dvc",
+        "marcosschroh__dataclasses-avroschema",
+        "miyuchina__mistletoe",
+        "mjs__imapclient",
+        "networkx__networkx",
+        "oasis-open__cti-python-stix2",
+        "phfaist__pylatexenc"
+      ],
+      "tasks": [
+        "iterative__dvc-9138",
+        "marcosschroh__dataclasses-avroschema-236",
+        "miyuchina__mistletoe-57",
+        "mjs__imapclient-277",
+        "networkx__networkx-4066",
+        "oasis-open__cti-python-stix2-354",
+        "phfaist__pylatexenc-4"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2832,
+        "arrivals": 5713,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 32,
+        "dual_changed": 10,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "marcosschroh__dataclasses-avroschema",
+        "oasis-open__cti-python-stix2"
+      ],
+      "tasks": [
+        "marcosschroh__dataclasses-avroschema-236",
+        "oasis-open__cti-python-stix2-354"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2832,
+        "arrivals": 5713,
+        "at_least_1024_rows": 56,
+        "distinct_origins": 465,
+        "dual_changed": 87,
+        "outside_prefix": 227
+      },
+      "repositories": [
+        "iterative__dvc",
+        "marcosschroh__dataclasses-avroschema",
+        "miyuchina__mistletoe",
+        "mjs__imapclient",
+        "networkx__networkx",
+        "oasis-open__cti-python-stix2",
+        "phfaist__pylatexenc"
+      ],
+      "tasks": [
+        "iterative__dvc-9138",
+        "marcosschroh__dataclasses-avroschema-236",
+        "miyuchina__mistletoe-57",
+        "mjs__imapclient-277",
+        "networkx__networkx-4066",
+        "oasis-open__cti-python-stix2-354",
+        "phfaist__pylatexenc-4"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "bbd7b2b4468e5e7351732cd7c8eb2bc6a1ae7dd0fc5644c75db922f40975ca1a",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

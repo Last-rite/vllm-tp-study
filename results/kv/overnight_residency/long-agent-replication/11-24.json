@@ -1,0 +1,241 @@
+{
+  "candidates": [
+    {
+      "chunk": 24,
+      "id": "4d01f1849655af34f68e3c922b894b1b3473c6ce5082d91c95b2c3fdc3741d1b",
+      "length": 1085,
+      "pos": 15,
+      "repo": "reframe-hpc__reframe",
+      "row": 6181,
+      "shard": 11,
+      "task": "reframe-hpc__reframe-2790",
+      "unit": "a74def529eaf3c6b52e28f2b990f81510ff0cc1e9cd12aea82849dfd4c095876"
+    },
+    {
+      "chunk": 24,
+      "id": "01119825dfb2dac54860179d558f178149b966f4f624f6a69aa880d92d346919",
+      "length": 692,
+      "pos": 37,
+      "repo": "reframe-hpc__reframe",
+      "row": 6182,
+      "shard": 11,
+      "task": "reframe-hpc__reframe-2790",
+      "unit": "1f2bd2c45484ebb16522b60be65fb875a6235280f32597c1fbea83280f197887"
+    },
+    {
+      "chunk": 24,
+      "id": "286db42f4765e09ac08e788cc686971d1fc0ffc75fb7ab3f8f84ffb3d87c0426",
+      "length": 1163,
+      "pos": 5,
+      "repo": "sphinx-gallery__sphinx-gallery",
+      "row": 6302,
+      "shard": 11,
+      "task": "sphinx-gallery__sphinx-gallery-625",
+      "unit": "bb2c429b08e265eaac782f505efcae15cbccfd3a9c6537fb8f780d58f596b8ff"
+    },
+    {
+      "chunk": 24,
+      "id": "0e0a51da14ba45697c7e9cd4d96f4a241adeddc379a9c10cb86aaeffeec8072e",
+      "length": 944,
+      "pos": 7,
+      "repo": "repobee__repobee",
+      "row": 6231,
+      "shard": 11,
+      "task": "repobee__repobee-371",
+      "unit": "2c371eac7c50a9a925f27be9c81ab9de0b7a4e46ae963d22a7e9b692b790787f"
+    },
+    {
+      "chunk": 24,
+      "id": "09afdb289fb4947c8743941f885830e5109783686e2c7ac4f03e1f6b394f73e7",
+      "length": 517,
+      "pos": 47,
+      "repo": "tobymao__sqlglot",
+      "row": 6375,
+      "shard": 11,
+      "task": "tobymao__sqlglot-2317",
+      "unit": "43843faf6549c1742e6b02dd3a48ca9ac194f94f24d82e47dba95cce08c364d5"
+    },
+    {
+      "chunk": 24,
+      "id": "01350fede0b72eb83477e3c0e76d10405cfc4adfd0b8ce3213471b13daa4345b",
+      "length": 1155,
+      "pos": 9,
+      "repo": "repobee__repobee",
+      "row": 6206,
+      "shard": 11,
+      "task": "repobee__repobee-371",
+      "unit": "074a67edee6b7a9fbed78a1951f072844c3e74a13b827ba0c433c2ff69640474"
+    },
+    {
+      "chunk": 24,
+      "id": "036d11543e50b18b5ec7e25af498a648aedb7294fb9b2a531c13b67d8903aad3",
+      "length": 1011,
+      "pos": 5,
+      "repo": "sqlfluff__sqlfluff",
+      "row": 6314,
+      "shard": 11,
+      "task": "sqlfluff__sqlfluff-905",
+      "unit": "ef6e913b3abf48cd4cd299c32e8ec472586cba8ab2704aad4343111b94289b34"
+    },
+    {
+      "chunk": 24,
+      "id": "667216dff1dcb4486e091eca1d1e715e725474500d580425ae3d591562b1fa3f",
+      "length": 1056,
+      "pos": 21,
+      "repo": "sqlfluff__sqlfluff",
+      "row": 6344,
+      "shard": 11,
+      "task": "sqlfluff__sqlfluff-905",
+      "unit": "575de638103e6c6549e568436a190566604824beff93ef06001f33f9a2446652"
+    },
+    {
+      "chunk": 24,
+      "id": "5cd91841e44cbd32ce69f9f0df4eb579b627906b78abb89b3d313700801c58f0",
+      "length": 1106,
+      "pos": 41,
+      "repo": "tobymao__sqlglot",
+      "row": 6394,
+      "shard": 11,
+      "task": "tobymao__sqlglot-3223",
+      "unit": "31aef76b69a752566968f324ccb24e38e729ec7a662188a31c6df4acd67f9ac7"
+    }
+  ],
+  "chunk": 24,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2998,
+        "arrivals": 6123,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 41,
+        "dual_changed": 12,
+        "outside_prefix": 41
+      },
+      "repositories": [
+        "reframe-hpc__reframe",
+        "sphinx-gallery__sphinx-gallery",
+        "sqlfluff__sqlfluff"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-2790",
+        "sphinx-gallery__sphinx-gallery-625",
+        "sqlfluff__sqlfluff-905"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2998,
+        "arrivals": 6123,
+        "at_least_1024_rows": 25,
+        "distinct_origins": 670,
+        "dual_changed": 89,
+        "outside_prefix": 261
+      },
+      "repositories": [
+        "reframe-hpc__reframe",
+        "repobee__repobee",
+        "sphinx-gallery__sphinx-gallery",
+        "sqlfluff__sqlfluff",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-2790",
+        "repobee__repobee-371",
+        "sphinx-gallery__sphinx-gallery-625",
+        "sqlfluff__sqlfluff-905",
+        "tobymao__sqlglot-2317"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2998,
+        "arrivals": 6123,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 23,
+        "dual_changed": 6,
+        "outside_prefix": 11
+      },
+      "repositories": [
+        "reframe-hpc__reframe",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-2790",
+        "tobymao__sqlglot-2317"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2998,
+        "arrivals": 6123,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 561,
+        "dual_changed": 89,
+        "outside_prefix": 268
+      },
+      "repositories": [
+        "reframe-hpc__reframe",
+        "repobee__repobee",
+        "sphinx-gallery__sphinx-gallery",
+        "sqlfluff__sqlfluff",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-2790",
+        "repobee__repobee-371",
+        "sphinx-gallery__sphinx-gallery-625",
+        "sqlfluff__sqlfluff-905",
+        "tobymao__sqlglot-2317",
+        "tobymao__sqlglot-3223"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2998,
+        "arrivals": 6123,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 17,
+        "dual_changed": 3,
+        "outside_prefix": 17
+      },
+      "repositories": [
+        "reframe-hpc__reframe",
+        "sphinx-gallery__sphinx-gallery"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-2790",
+        "sphinx-gallery__sphinx-gallery-625"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2998,
+        "arrivals": 6123,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 513,
+        "dual_changed": 75,
+        "outside_prefix": 219
+      },
+      "repositories": [
+        "reframe-hpc__reframe",
+        "repobee__repobee",
+        "sphinx-gallery__sphinx-gallery",
+        "sqlfluff__sqlfluff",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-2790",
+        "repobee__repobee-371",
+        "sphinx-gallery__sphinx-gallery-625",
+        "sqlfluff__sqlfluff-905",
+        "tobymao__sqlglot-2317"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "70d1032dea182b7d3d00e97f9c5acff9d3767c7b6a3794f949afdec8328d0860",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

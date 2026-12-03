@@ -1,0 +1,260 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "0f47fd9675b095db99a35c47689c9298bcb635f2a655df89e0f6d65bfebb88f3",
+      "length": 1193,
+      "pos": 89,
+      "repo": "astropy__astroquery",
+      "row": 5226,
+      "shard": 11,
+      "task": "astropy__astroquery-2444",
+      "unit": "dd5a52ab564f82e02a31e0a598408019c080313c4281074f9f99e5b2c94a5073"
+    },
+    {
+      "chunk": 20,
+      "id": "12f9950cc79a635ec6c39e0d9ecb285fb9e4bae429879adfe1ca3901662c7719",
+      "length": 741,
+      "pos": 51,
+      "repo": "boxed__mutmut",
+      "row": 5306,
+      "shard": 11,
+      "task": "boxed__mutmut-228",
+      "unit": "c29dca5019062276a0c77a1a681774b1ae9248dfb0705438eaa05b71dbc8d967"
+    },
+    {
+      "chunk": 20,
+      "id": "0443d10a10bbd2a44c9cb73d8ea7568d1b193d6bab08e3f0077076824ef9f50e",
+      "length": 507,
+      "pos": 53,
+      "repo": "ebmdatalab__datalab-pandas",
+      "row": 5358,
+      "shard": 11,
+      "task": "ebmdatalab__datalab-pandas-29",
+      "unit": "2296d3abee3953dd004ad6bd7743ca4c8ed75cbe1164ca67d8e4b889c8fe128a"
+    },
+    {
+      "chunk": 20,
+      "id": "5640166155539c63a162891855d1f6083aa878971298465b455a5850e3826b89",
+      "length": 1279,
+      "pos": 35,
+      "repo": "boxed__mutmut",
+      "row": 5310,
+      "shard": 11,
+      "task": "boxed__mutmut-228",
+      "unit": "adb9ab46b40ade8f3081481a3479a49f0e374a6e3ac5796bbf88a3550b5bf214"
+    },
+    {
+      "chunk": 20,
+      "id": "06714c04913b7e244c2b3ec44a174480a4eb6dc0cd677270edbc8695e54d1482",
+      "length": 397,
+      "pos": 19,
+      "repo": "allrod5__parameters-validation",
+      "row": 5136,
+      "shard": 11,
+      "task": "allrod5__parameters-validation-3",
+      "unit": "faa1803af5253dc40033f51ad2cc3b5e300cdf109122548f91bcb6b10864e37d"
+    },
+    {
+      "chunk": 20,
+      "id": "331a44f9e72332e3659e09d0b297b12762fd8b3a2d409e1a92ab05502c963aeb",
+      "length": 1204,
+      "pos": 53,
+      "repo": "cthoyt__class-resolver",
+      "row": 5317,
+      "shard": 11,
+      "task": "cthoyt__class-resolver-42",
+      "unit": "c50c7c70b42b3869eb5fd0012aa66dabb43f034a13fcd217021c8279f25ebbcf"
+    },
+    {
+      "chunk": 20,
+      "id": "419ecb07c6ddb30d54370752006e4c7f1b3a6d14925f0de2e8a4a7cb3f33419d",
+      "length": 482,
+      "pos": 67,
+      "repo": "bids-standard__pybids",
+      "row": 5292,
+      "shard": 11,
+      "task": "bids-standard__pybids-997",
+      "unit": "f5ac042be5edcba9a8310529414ff8aea81424374b7bf8e0e3420093bf19a4ed"
+    },
+    {
+      "chunk": 20,
+      "id": "2c8f8bd58baee155c85e95bb90f5b858f0daef7f1828a0bea5318305fba5836a",
+      "length": 1224,
+      "pos": 27,
+      "repo": "bids-standard__pybids",
+      "row": 5254,
+      "shard": 11,
+      "task": "bids-standard__pybids-997",
+      "unit": "154931397f0858ac72407c6a535dff9bcbc26b5e71a37254ef4e109c6493720c"
+    },
+    {
+      "chunk": 20,
+      "id": "3971e283b755ca1a721197aa60e6537edc6e86e25b35865d7b7154a8189f7ad2",
+      "length": 813,
+      "pos": 31,
+      "repo": "asottile__pyupgrade",
+      "row": 5174,
+      "shard": 11,
+      "task": "asottile__pyupgrade-939",
+      "unit": "2de1872263856595e5c0b1dbe151f06e7f5f661856c7cbca1b6abdb47b1aabb6"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2271,
+        "arrivals": 5078,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 110,
+        "dual_changed": 59,
+        "outside_prefix": 109
+      },
+      "repositories": [
+        "allrod5__parameters-validation",
+        "asottile__pyupgrade",
+        "astropy__astroquery",
+        "bids-standard__pybids",
+        "ebmdatalab__datalab-pandas"
+      ],
+      "tasks": [
+        "allrod5__parameters-validation-3",
+        "asottile__pyupgrade-939",
+        "astropy__astroquery-2444",
+        "bids-standard__pybids-997",
+        "ebmdatalab__datalab-pandas-29"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2271,
+        "arrivals": 5078,
+        "at_least_1024_rows": 46,
+        "distinct_origins": 761,
+        "dual_changed": 196,
+        "outside_prefix": 343
+      },
+      "repositories": [
+        "allrod5__parameters-validation",
+        "asottile__pyupgrade",
+        "astropy__astroquery",
+        "bids-standard__pybids",
+        "boxed__mutmut",
+        "ebmdatalab__datalab-pandas"
+      ],
+      "tasks": [
+        "allrod5__parameters-validation-3",
+        "asottile__pyupgrade-939",
+        "astropy__astroquery-2444",
+        "bids-standard__pybids-997",
+        "boxed__mutmut-228",
+        "ebmdatalab__datalab-pandas-29"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2271,
+        "arrivals": 5078,
+        "at_least_1024_rows": 25,
+        "distinct_origins": 55,
+        "dual_changed": 29,
+        "outside_prefix": 55
+      },
+      "repositories": [
+        "asottile__pyupgrade",
+        "astropy__astroquery",
+        "bids-standard__pybids"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-939",
+        "astropy__astroquery-2444",
+        "bids-standard__pybids-997"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2271,
+        "arrivals": 5078,
+        "at_least_1024_rows": 46,
+        "distinct_origins": 732,
+        "dual_changed": 178,
+        "outside_prefix": 341
+      },
+      "repositories": [
+        "allrod5__parameters-validation",
+        "asottile__pyupgrade",
+        "astropy__astroquery",
+        "bids-standard__pybids",
+        "boxed__mutmut",
+        "cthoyt__class-resolver",
+        "ebmdatalab__datalab-pandas"
+      ],
+      "tasks": [
+        "allrod5__parameters-validation-3",
+        "asottile__pyupgrade-939",
+        "astropy__astroquery-2444",
+        "bids-standard__pybids-997",
+        "boxed__mutmut-228",
+        "cthoyt__class-resolver-42",
+        "ebmdatalab__datalab-pandas-29"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2271,
+        "arrivals": 5078,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 86,
+        "dual_changed": 47,
+        "outside_prefix": 86
+      },
+      "repositories": [
+        "allrod5__parameters-validation",
+        "astropy__astroquery",
+        "bids-standard__pybids",
+        "ebmdatalab__datalab-pandas"
+      ],
+      "tasks": [
+        "allrod5__parameters-validation-3",
+        "astropy__astroquery-2444",
+        "bids-standard__pybids-997",
+        "ebmdatalab__datalab-pandas-29"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2271,
+        "arrivals": 5078,
+        "at_least_1024_rows": 39,
+        "distinct_origins": 695,
+        "dual_changed": 189,
+        "outside_prefix": 303
+      },
+      "repositories": [
+        "allrod5__parameters-validation",
+        "asottile__pyupgrade",
+        "astropy__astroquery",
+        "bids-standard__pybids",
+        "boxed__mutmut",
+        "cthoyt__class-resolver",
+        "ebmdatalab__datalab-pandas"
+      ],
+      "tasks": [
+        "allrod5__parameters-validation-3",
+        "asottile__pyupgrade-939",
+        "astropy__astroquery-2444",
+        "bids-standard__pybids-997",
+        "boxed__mutmut-228",
+        "cthoyt__class-resolver-42",
+        "ebmdatalab__datalab-pandas-29"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "69389739e343b17785de6f73f1d62d8c1ac4780909dee4dcab67eb9f8a98a394",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

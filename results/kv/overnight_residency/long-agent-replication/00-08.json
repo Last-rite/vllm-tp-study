@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "chunk": 8,
+      "id": "28f9629414ecd46dd6d75ff9c03031bc0a90eb2c7a6c7f155fe2df658ab1e806",
+      "length": 1310,
+      "pos": 57,
+      "repo": "konradhalas__dacite",
+      "row": 2148,
+      "shard": 0,
+      "task": "konradhalas__dacite-216",
+      "unit": "c68939cecc039f4e9a1ab0bd1ad3e72787bfda70481ab7281bc4a551e1810083"
+    },
+    {
+      "chunk": 8,
+      "id": "085e187246c37b4501bafdc19fed84c4f5b52b1a82a9bd0c9d4f28dfa8d361fa",
+      "length": 353,
+      "pos": 55,
+      "repo": "konradhalas__dacite",
+      "row": 2148,
+      "shard": 0,
+      "task": "konradhalas__dacite-216",
+      "unit": "afecb06c84d0a6cea33128e132b29c6b5eca01781a569adf0bed20d5d9cd6362"
+    },
+    {
+      "chunk": 8,
+      "id": "07175ad7fb012aa3aa13ef052f277d58683f7cdb971608876fe2c93a5aeee456",
+      "length": 998,
+      "pos": 27,
+      "repo": "joke2k__faker",
+      "row": 2093,
+      "shard": 0,
+      "task": "joke2k__faker-828",
+      "unit": "472fd38d395da9b04aa180752c24b861bd61a4f5e710852eb8178863c7072317"
+    },
+    {
+      "chunk": 8,
+      "id": "10d8f9fe14a502e950ea80d4bcd8fb063cd1b84124d249564f1699603294b12a",
+      "length": 448,
+      "pos": 75,
+      "repo": "iterative__dvc",
+      "row": 2066,
+      "shard": 0,
+      "task": "iterative__dvc-9212",
+      "unit": "8cf34b894b78b16690eeb7bcc6209e03d77d2bb020dedffe22c8cb1978d7114e"
+    },
+    {
+      "chunk": 8,
+      "id": "031a0b4311f2d668870067246f952d87be27a35930cae5d04bd8be4da8fd23bf",
+      "length": 1013,
+      "pos": 15,
+      "repo": "package-url__packageurl-python",
+      "row": 2245,
+      "shard": 0,
+      "task": "package-url__packageurl-python-29",
+      "unit": "d328d976b02bcc9d890355eadf45d76c0b547bb769ff880662de60ee602f8b17"
+    },
+    {
+      "chunk": 8,
+      "id": "5286157a1d988f1495c3227d537467bbdcdeed4360f282e73ffc42a2752e74d6",
+      "length": 909,
+      "pos": 11,
+      "repo": "pydantic__pydantic",
+      "row": 2267,
+      "shard": 0,
+      "task": "pydantic__pydantic-2167",
+      "unit": "c0cfaec8c985d23c495a9b91e1a73dbe2ceba632c52847833f629f7fb50c01f9"
+    },
+    {
+      "chunk": 8,
+      "id": "04283923c6e4f829af5f4683a17403ed9636e9915c49a85bf463669e7e53dc49",
+      "length": 1152,
+      "pos": 19,
+      "repo": "package-url__packageurl-python",
+      "row": 2194,
+      "shard": 0,
+      "task": "package-url__packageurl-python-29",
+      "unit": "1cbd94065c6b9164ccdb141a2b754c83bfa2e5f27d0e8082d45e80942e0ba2a1"
+    },
+    {
+      "chunk": 8,
+      "id": "3751c0f007911de5a33d2d1f8be97a2c65c5f7fd67cc27a6ef2ff4e88ddf9aa6",
+      "length": 292,
+      "pos": 123,
+      "repo": "multiply-org__multiply-ui",
+      "row": 2170,
+      "shard": 0,
+      "task": "multiply-org__multiply-ui-13",
+      "unit": "2c2a219b739a57c4bfac2fef6e7da24c5b4254eed5400ba43713d3ae49ffc55f"
+    },
+    {
+      "chunk": 8,
+      "id": "5cd4e9f2b64cc748ec3c711cf7d04e0064b001e51b9d627d3b6b79a089a04494",
+      "length": 1158,
+      "pos": 41,
+      "repo": "joke2k__faker",
+      "row": 2088,
+      "shard": 0,
+      "task": "joke2k__faker-828",
+      "unit": "16e7fe929461b0d0727be46f66888e90de893e41813acb9a8817c86c76f2eccb"
+    }
+  ],
+  "chunk": 8,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2332,
+        "arrivals": 5576,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 77,
+        "dual_changed": 44,
+        "outside_prefix": 77
+      },
+      "repositories": [
+        "joke2k__faker",
+        "konradhalas__dacite",
+        "package-url__packageurl-python"
+      ],
+      "tasks": [
+        "joke2k__faker-828",
+        "konradhalas__dacite-216",
+        "package-url__packageurl-python-29"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2332,
+        "arrivals": 5576,
+        "at_least_1024_rows": 34,
+        "distinct_origins": 465,
+        "dual_changed": 134,
+        "outside_prefix": 287
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joke2k__faker",
+        "konradhalas__dacite",
+        "multiply-org__multiply-ui",
+        "package-url__packageurl-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "iterative__dvc-9212",
+        "joke2k__faker-828",
+        "konradhalas__dacite-216",
+        "multiply-org__multiply-ui-13",
+        "package-url__packageurl-python-29",
+        "pydantic__pydantic-2167"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2332,
+        "arrivals": 5576,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 4,
+        "dual_changed": 2,
+        "outside_prefix": 4
+      },
+      "repositories": [
+        "konradhalas__dacite"
+      ],
+      "tasks": [
+        "konradhalas__dacite-216"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2332,
+        "arrivals": 5576,
+        "at_least_1024_rows": 59,
+        "distinct_origins": 507,
+        "dual_changed": 165,
+        "outside_prefix": 338
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joke2k__faker",
+        "konradhalas__dacite",
+        "multiply-org__multiply-ui",
+        "package-url__packageurl-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "iterative__dvc-9212",
+        "joke2k__faker-828",
+        "konradhalas__dacite-216",
+        "multiply-org__multiply-ui-13",
+        "package-url__packageurl-python-29",
+        "pydantic__pydantic-2167"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2332,
+        "arrivals": 5576,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 79,
+        "dual_changed": 45,
+        "outside_prefix": 79
+      },
+      "repositories": [
+        "joke2k__faker",
+        "konradhalas__dacite",
+        "package-url__packageurl-python"
+      ],
+      "tasks": [
+        "joke2k__faker-828",
+        "konradhalas__dacite-216",
+        "package-url__packageurl-python-29"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2332,
+        "arrivals": 5576,
+        "at_least_1024_rows": 33,
+        "distinct_origins": 395,
+        "dual_changed": 129,
+        "outside_prefix": 267
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joke2k__faker",
+        "konradhalas__dacite",
+        "multiply-org__multiply-ui",
+        "package-url__packageurl-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "iterative__dvc-9212",
+        "joke2k__faker-828",
+        "konradhalas__dacite-216",
+        "multiply-org__multiply-ui-13",
+        "package-url__packageurl-python-29",
+        "pydantic__pydantic-2167"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "4aa8c7c408a90024779c1af5b29e6533a51816d32a71051fd8b8040ed5737fb4",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

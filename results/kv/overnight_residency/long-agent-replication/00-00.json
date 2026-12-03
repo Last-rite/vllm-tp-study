@@ -1,0 +1,252 @@
+{
+  "candidates": [
+    {
+      "chunk": 0,
+      "id": "03a43547c64f82c2d6a8a061071f02320d05d194fbd1bed5a57ef86eaf77d515",
+      "length": 934,
+      "pos": 5,
+      "repo": "asottile__pyupgrade",
+      "row": 200,
+      "shard": 0,
+      "task": "asottile__pyupgrade-142",
+      "unit": "a5454b3b30531c06da94bc8921aff5d6b171e557045f4062f42bd2beda546f9d"
+    },
+    {
+      "chunk": 0,
+      "id": "09c371073ebc1ba7e3938fd287649c209dc73d14be49e97b5d9dd37173a36092",
+      "length": 267,
+      "pos": 19,
+      "repo": "TACC__agavepy",
+      "row": 113,
+      "shard": 0,
+      "task": "TACC__agavepy-62",
+      "unit": "c1c73b71b6eae16efffb8c55ea310ba90dfb071c325a66fd0c7c199fcf504033"
+    },
+    {
+      "chunk": 0,
+      "id": "061d0b332a03abdcfd97d140caa8d8b8225fbd44d0ee5b7715af66fd8a9ffe46",
+      "length": 593,
+      "pos": 87,
+      "repo": "absent1706__sqlalchemy-mixins",
+      "row": 133,
+      "shard": 0,
+      "task": "absent1706__sqlalchemy-mixins-108",
+      "unit": "07228d65b0b9dc0d32df43f696097eedf71fb94908aa954bb488455abe37fc9f"
+    },
+    {
+      "chunk": 0,
+      "id": "456c8c8f2efb25bc5c1c6c4b303c5b7585a8bec36bb477e48c495f0e57dcc2b4",
+      "length": 1092,
+      "pos": 11,
+      "repo": "Azure__azure-functions-python-worker",
+      "row": 23,
+      "shard": 0,
+      "task": "Azure__azure-functions-python-worker-890",
+      "unit": "d884b44fcc25e808a0c2ad5f2ec51e5d89afbcfd1f3f9766b4b2753ab96bc13f"
+    },
+    {
+      "chunk": 0,
+      "id": "51bf3b14209d2c2e8e1600be65c22d88512cfe0b4a687013ffaec53665533035",
+      "length": 387,
+      "pos": 63,
+      "repo": "ReproNim__reproman",
+      "row": 89,
+      "shard": 0,
+      "task": "ReproNim__reproman-518",
+      "unit": "a50ff72e3a73f867cf85beca7f8ed753173738e618cc5e6c46ede54d46827683"
+    },
+    {
+      "chunk": 0,
+      "id": "00c4ddafafe4826d24f78f59926c2efc2b435dc0e0e8cca6265bbab38425c2ab",
+      "length": 951,
+      "pos": 27,
+      "repo": "Melevir__cognitive_complexity",
+      "row": 32,
+      "shard": 0,
+      "task": "Melevir__cognitive_complexity-15",
+      "unit": "aa2a18077b8b8b0a90615e03d9588e0d496c2cbba385ad448a5c6f36cf48255c"
+    },
+    {
+      "chunk": 0,
+      "id": "0ce09fd1c23b6f20b4e642bb813a47d83d103fe2a4658e2425ec682b9bd4fea7",
+      "length": 490,
+      "pos": 121,
+      "repo": "airspeed-velocity__asv",
+      "row": 160,
+      "shard": 0,
+      "task": "airspeed-velocity__asv-702",
+      "unit": "a06e0322bb2ef2207c6b507c86a9f4a8c5cc2dd133179d6a2e844b0f9a302ced"
+    },
+    {
+      "chunk": 0,
+      "id": "45f80e8bb4f5bcdba639c0f6dcb728661d9721bb92d127c64091593fc527d34f",
+      "length": 1226,
+      "pos": 25,
+      "repo": "asottile__pyupgrade",
+      "row": 194,
+      "shard": 0,
+      "task": "asottile__pyupgrade-142",
+      "unit": "0ff1f07c2a34b73bf64a26c6b74eed82d236aa603a7f7ca4946be80075b1dd41"
+    },
+    {
+      "chunk": 0,
+      "id": "0d63ed2c6a40af4eb9447566994f17bf955e4c3188631f81a5341fdd715036a5",
+      "length": 360,
+      "pos": 111,
+      "repo": "asottile__pyupgrade",
+      "row": 235,
+      "shard": 0,
+      "task": "asottile__pyupgrade-147",
+      "unit": "fe3bff2251f23bbd19850e4b0fac76a927e4b73e04d49eeb7fb614a4873d65b1"
+    }
+  ],
+  "chunk": 0,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2667,
+        "arrivals": 6360,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 27,
+        "dual_changed": 11,
+        "outside_prefix": 26
+      },
+      "repositories": [
+        "Melevir__cognitive_complexity",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "Melevir__cognitive_complexity-15",
+        "asottile__pyupgrade-142"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2667,
+        "arrivals": 6360,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 405,
+        "dual_changed": 58,
+        "outside_prefix": 180
+      },
+      "repositories": [
+        "Melevir__cognitive_complexity",
+        "ReproNim__reproman",
+        "TACC__agavepy",
+        "absent1706__sqlalchemy-mixins",
+        "airspeed-velocity__asv",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "Melevir__cognitive_complexity-15",
+        "ReproNim__reproman-518",
+        "TACC__agavepy-62",
+        "absent1706__sqlalchemy-mixins-108",
+        "airspeed-velocity__asv-702",
+        "asottile__pyupgrade-142"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2667,
+        "arrivals": 6360,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 29,
+        "dual_changed": 17,
+        "outside_prefix": 29
+      },
+      "repositories": [
+        "Melevir__cognitive_complexity",
+        "airspeed-velocity__asv",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "Melevir__cognitive_complexity-15",
+        "airspeed-velocity__asv-702",
+        "asottile__pyupgrade-142"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2667,
+        "arrivals": 6360,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 404,
+        "dual_changed": 94,
+        "outside_prefix": 232
+      },
+      "repositories": [
+        "Azure__azure-functions-python-worker",
+        "Melevir__cognitive_complexity",
+        "ReproNim__reproman",
+        "TACC__agavepy",
+        "absent1706__sqlalchemy-mixins",
+        "airspeed-velocity__asv",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "Azure__azure-functions-python-worker-890",
+        "Melevir__cognitive_complexity-15",
+        "ReproNim__reproman-518",
+        "TACC__agavepy-62",
+        "absent1706__sqlalchemy-mixins-108",
+        "airspeed-velocity__asv-702",
+        "asottile__pyupgrade-142",
+        "asottile__pyupgrade-147"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2667,
+        "arrivals": 6360,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 88,
+        "dual_changed": 38,
+        "outside_prefix": 60
+      },
+      "repositories": [
+        "Melevir__cognitive_complexity",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "Melevir__cognitive_complexity-15",
+        "asottile__pyupgrade-142"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2667,
+        "arrivals": 6360,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 426,
+        "dual_changed": 89,
+        "outside_prefix": 198
+      },
+      "repositories": [
+        "Azure__azure-functions-python-worker",
+        "Melevir__cognitive_complexity",
+        "ReproNim__reproman",
+        "TACC__agavepy",
+        "absent1706__sqlalchemy-mixins",
+        "airspeed-velocity__asv",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "Azure__azure-functions-python-worker-890",
+        "Melevir__cognitive_complexity-15",
+        "ReproNim__reproman-518",
+        "TACC__agavepy-62",
+        "absent1706__sqlalchemy-mixins-108",
+        "airspeed-velocity__asv-702",
+        "asottile__pyupgrade-142",
+        "asottile__pyupgrade-147"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "ce63594cf722125cd40c48dbe14c698f0473334985a2ee573b09f13f2c1ded11",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

@@ -1,0 +1,226 @@
+{
+  "candidates": [
+    {
+      "chunk": 7,
+      "id": "4525b8685d8a4f559e2767db151d663500420d2cca2f6d16ad2586a1f69d8498",
+      "length": 1141,
+      "pos": 7,
+      "repo": "jd__tenacity",
+      "row": 1919,
+      "shard": 7,
+      "task": "jd__tenacity-164",
+      "unit": "0b6e8e36e77ff42f859d7b9d86f397837bbdbb5b2bda7cf42be9294906d9c930"
+    },
+    {
+      "chunk": 7,
+      "id": "0646ba16b68673b6d9564d0c9bedb6189ca4c926f8f46cd23ba37dadcc88c873",
+      "length": 371,
+      "pos": 83,
+      "repo": "iterative__dvc",
+      "row": 1840,
+      "shard": 7,
+      "task": "iterative__dvc-7501",
+      "unit": "cf6eadb544e384b53cedfadb13135585dcabc95d4895c93c1030f9d686819f8a"
+    },
+    {
+      "chunk": 7,
+      "id": "00b56435b0d2c19a8747602cc412185f3a426b9deecbba03da7d6018558bb636",
+      "length": 606,
+      "pos": 63,
+      "repo": "macports__upt-macports",
+      "row": 2039,
+      "shard": 7,
+      "task": "macports__upt-macports-18",
+      "unit": "7ca464b375132a98aa28670308511ece39a83407d2cffe1f9c00c080f30710cc"
+    },
+    {
+      "chunk": 7,
+      "id": "0a72e5974bcbac4b12cf744cc2cd645c88ecfb6885ebe01dd992f4e4d30c346d",
+      "length": 231,
+      "pos": 19,
+      "repo": "iterative__dvc",
+      "row": 1868,
+      "shard": 7,
+      "task": "iterative__dvc-7966",
+      "unit": "ddb495e28d97f0c01654420acaafd1d4994a4b478899dd90e1caaed5e7aed99c"
+    },
+    {
+      "chunk": 7,
+      "id": "32378181e30d2b0a4dbbcb9195ec0f343241562fdd2dc77fafb0776a10131b80",
+      "length": 1386,
+      "pos": 37,
+      "repo": "macports__upt-macports",
+      "row": 2033,
+      "shard": 7,
+      "task": "macports__upt-macports-18",
+      "unit": "d90712b8c96ba0fd3ab88b745435a05c6ff4c7e3f63b927e83dfe055a2d6674d"
+    },
+    {
+      "chunk": 7,
+      "id": "0c322a6b50bf19622069dcfe5436f9cb03e82596d403502b7abc146bc39d8087",
+      "length": 412,
+      "pos": 59,
+      "repo": "iterative__dvc",
+      "row": 1803,
+      "shard": 7,
+      "task": "iterative__dvc-4848",
+      "unit": "4e5b3aec01c05d19fe307b096e2a1e0ca77fd93ed1cdd0217908919e523d3785"
+    },
+    {
+      "chunk": 7,
+      "id": "0c921df96748aa8cc4130f245ff4cefee9252ab1c367651770f42905dd9b9215",
+      "length": 484,
+      "pos": 71,
+      "repo": "koaning__clumper",
+      "row": 1991,
+      "shard": 7,
+      "task": "koaning__clumper-53",
+      "unit": "a684b189ae3f79211b962d97e0b623e948a4d58e39289fa87671f0f15cb7c30d"
+    },
+    {
+      "chunk": 7,
+      "id": "681a743847b7f160e004405b73b712342cb52f7ada46a1b70a6e4caa3fbeac8e",
+      "length": 298,
+      "pos": 67,
+      "repo": "iterative__dvc",
+      "row": 1902,
+      "shard": 7,
+      "task": "iterative__dvc-8849",
+      "unit": "a347a6ac5c53ba80ed9c678f0d9c4fcdc03bc8808f324db3e75f544a0748921e"
+    }
+  ],
+  "chunk": 7,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2574,
+        "arrivals": 7840,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 24,
+        "dual_changed": 8,
+        "outside_prefix": 20
+      },
+      "repositories": [
+        "jd__tenacity",
+        "macports__upt-macports"
+      ],
+      "tasks": [
+        "jd__tenacity-164",
+        "macports__upt-macports-18"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2574,
+        "arrivals": 7840,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 422,
+        "dual_changed": 81,
+        "outside_prefix": 189
+      },
+      "repositories": [
+        "iterative__dvc",
+        "jd__tenacity",
+        "koaning__clumper",
+        "macports__upt-macports"
+      ],
+      "tasks": [
+        "iterative__dvc-4848",
+        "iterative__dvc-7501",
+        "iterative__dvc-7966",
+        "iterative__dvc-8849",
+        "jd__tenacity-164",
+        "koaning__clumper-53",
+        "macports__upt-macports-18"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2574,
+        "arrivals": 7840
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2574,
+        "arrivals": 7840,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 411,
+        "dual_changed": 110,
+        "outside_prefix": 237
+      },
+      "repositories": [
+        "iterative__dvc",
+        "jd__tenacity",
+        "koaning__clumper",
+        "macports__upt-macports"
+      ],
+      "tasks": [
+        "iterative__dvc-4848",
+        "iterative__dvc-7501",
+        "iterative__dvc-7966",
+        "iterative__dvc-8849",
+        "jd__tenacity-164",
+        "koaning__clumper-53",
+        "macports__upt-macports-18"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2574,
+        "arrivals": 7840,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 50,
+        "dual_changed": 22,
+        "outside_prefix": 38
+      },
+      "repositories": [
+        "iterative__dvc",
+        "jd__tenacity",
+        "macports__upt-macports"
+      ],
+      "tasks": [
+        "iterative__dvc-4848",
+        "jd__tenacity-164",
+        "macports__upt-macports-18"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2574,
+        "arrivals": 7840,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 371,
+        "dual_changed": 72,
+        "outside_prefix": 171
+      },
+      "repositories": [
+        "iterative__dvc",
+        "jd__tenacity",
+        "joke2k__django-environ",
+        "just-work__fffw",
+        "koaning__clumper",
+        "macports__upt-macports"
+      ],
+      "tasks": [
+        "iterative__dvc-4848",
+        "iterative__dvc-7501",
+        "iterative__dvc-7966",
+        "iterative__dvc-8849",
+        "jd__tenacity-164",
+        "joke2k__django-environ-332",
+        "just-work__fffw-174",
+        "koaning__clumper-53",
+        "macports__upt-macports-18"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "8255d0467562e4c3d10496668608ac43a64d941f2de9ff2569b413a8a8a4b43f",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 7,
+  "source": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

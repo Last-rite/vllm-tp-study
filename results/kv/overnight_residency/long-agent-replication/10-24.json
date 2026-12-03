@@ -1,0 +1,229 @@
+{
+  "candidates": [
+    {
+      "chunk": 24,
+      "id": "02665305ea4eb5643535359a7d1574421e48b5fb8b52ffc6855416be84c9a8cf",
+      "length": 1057,
+      "pos": 17,
+      "repo": "matthewwithanm__python-markdownify",
+      "row": 6192,
+      "shard": 10,
+      "task": "matthewwithanm__python-markdownify-34",
+      "unit": "da7706cfe7abc21a790294e47cd179a6d0c41d4a305d00cc63e8a60b0a40801b"
+    },
+    {
+      "chunk": 24,
+      "id": "0842f6c97738e78e7f034a00ac096d137bb7bfe31b582bd0c8e634fd7dab79f2",
+      "length": 1195,
+      "pos": 19,
+      "repo": "numpy__numpydoc",
+      "row": 6276,
+      "shard": 10,
+      "task": "numpy__numpydoc-283",
+      "unit": "659bff192ca2ba68f272321f2180b696bfed29cb709a321cf44f67f348ff46c6"
+    },
+    {
+      "chunk": 24,
+      "id": "44a55c03653870b6bf03ebdecdefaca5d28b8fab5ce01522d12be8645e55f917",
+      "length": 840,
+      "pos": 35,
+      "repo": "numpy__numpydoc",
+      "row": 6306,
+      "shard": 10,
+      "task": "numpy__numpydoc-283",
+      "unit": "ffcf2639450b509a4ebf544223929b476a0af6cd32c1a89a07655e7a67b0cf2d"
+    },
+    {
+      "chunk": 24,
+      "id": "1f1d62619b9ec7aa58b8c65c204ca73a21ef2162c9ccb6ffdfcb6da993838515",
+      "length": 620,
+      "pos": 69,
+      "repo": "oduwsdl__MementoEmbed",
+      "row": 6355,
+      "shard": 10,
+      "task": "oduwsdl__MementoEmbed-137",
+      "unit": "13c487b61d9ff2b536745742c1c6b35a969e98bc5ece0d824feb7e0076292a25"
+    },
+    {
+      "chunk": 24,
+      "id": "04bbfff4814694b17b3d027e01f30b713253ba71869685862f92c8afd58e59f8",
+      "length": 369,
+      "pos": 51,
+      "repo": "peopledoc__vault-cli",
+      "row": 6381,
+      "shard": 10,
+      "task": "peopledoc__vault-cli-111",
+      "unit": "64045fdb9c55fb3d78fb9b49ab88b46b9b4fd61422e9f611d84d1b0e8e1813ce"
+    },
+    {
+      "chunk": 24,
+      "id": "0ad0883ee557121e72021ddaf6b2d597986b55d1bd99aa77976f37cbebde3e66",
+      "length": 1057,
+      "pos": 17,
+      "repo": "oduwsdl__MementoEmbed",
+      "row": 6355,
+      "shard": 10,
+      "task": "oduwsdl__MementoEmbed-137",
+      "unit": "cfd1e6520137496835bba6a44ca7ba79429ae529a881e3883e19de4791a1c821"
+    },
+    {
+      "chunk": 24,
+      "id": "0141fc7c122bf39614f34722c2470b479e8783e6a0179699424ffa72e2280c97",
+      "length": 628,
+      "pos": 73,
+      "repo": "matthewwithanm__python-markdownify",
+      "row": 6183,
+      "shard": 10,
+      "task": "matthewwithanm__python-markdownify-34",
+      "unit": "e3e74e7cd00082bc0c865e5b251e40d6ff9b9cb513d2370bead35e846151b105"
+    },
+    {
+      "chunk": 24,
+      "id": "530586326c4237c07eef7d49a10932355fa641a88e883458f13c48241e56de14",
+      "length": 1068,
+      "pos": 37,
+      "repo": "peopledoc__vault-cli",
+      "row": 6390,
+      "shard": 10,
+      "task": "peopledoc__vault-cli-111",
+      "unit": "83cd15b58c6b54b44ff05bc890f727cd57be8c15942c22ba7b243d05634db6ef"
+    }
+  ],
+  "chunk": 24,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2527,
+        "arrivals": 6522,
+        "at_least_1024_rows": 33,
+        "distinct_origins": 83,
+        "dual_changed": 42,
+        "outside_prefix": 80
+      },
+      "repositories": [
+        "matthewwithanm__python-markdownify",
+        "numpy__numpydoc",
+        "oduwsdl__MementoEmbed",
+        "peopledoc__vault-cli"
+      ],
+      "tasks": [
+        "matthewwithanm__python-markdownify-34",
+        "numpy__numpydoc-283",
+        "oduwsdl__MementoEmbed-137",
+        "peopledoc__vault-cli-111"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2527,
+        "arrivals": 6522,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 453,
+        "dual_changed": 121,
+        "outside_prefix": 265
+      },
+      "repositories": [
+        "lepture__mistune",
+        "matthewwithanm__python-markdownify",
+        "neo4j__neo4j-python-driver",
+        "nhoad__flake8-unused-arguments",
+        "numpy__numpydoc",
+        "oduwsdl__MementoEmbed",
+        "peopledoc__vault-cli"
+      ],
+      "tasks": [
+        "lepture__mistune-277",
+        "matthewwithanm__python-markdownify-34",
+        "neo4j__neo4j-python-driver-803",
+        "nhoad__flake8-unused-arguments-25",
+        "numpy__numpydoc-283",
+        "oduwsdl__MementoEmbed-137",
+        "peopledoc__vault-cli-111"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2527,
+        "arrivals": 6522,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 14,
+        "dual_changed": 5,
+        "outside_prefix": 14
+      },
+      "repositories": [
+        "peopledoc__vault-cli"
+      ],
+      "tasks": [
+        "peopledoc__vault-cli-111"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2527,
+        "arrivals": 6522,
+        "at_least_1024_rows": 61,
+        "distinct_origins": 482,
+        "dual_changed": 125,
+        "outside_prefix": 288
+      },
+      "repositories": [
+        "matthewwithanm__python-markdownify",
+        "numpy__numpydoc",
+        "oduwsdl__MementoEmbed",
+        "peopledoc__vault-cli"
+      ],
+      "tasks": [
+        "matthewwithanm__python-markdownify-34",
+        "numpy__numpydoc-283",
+        "oduwsdl__MementoEmbed-137",
+        "peopledoc__vault-cli-111"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2527,
+        "arrivals": 6522,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 28,
+        "dual_changed": 14,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "matthewwithanm__python-markdownify",
+        "numpy__numpydoc"
+      ],
+      "tasks": [
+        "matthewwithanm__python-markdownify-34",
+        "numpy__numpydoc-283"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2527,
+        "arrivals": 6522,
+        "at_least_1024_rows": 47,
+        "distinct_origins": 436,
+        "dual_changed": 119,
+        "outside_prefix": 269
+      },
+      "repositories": [
+        "matthewwithanm__python-markdownify",
+        "numpy__numpydoc",
+        "oduwsdl__MementoEmbed",
+        "peopledoc__vault-cli"
+      ],
+      "tasks": [
+        "matthewwithanm__python-markdownify-34",
+        "numpy__numpydoc-283",
+        "oduwsdl__MementoEmbed-137",
+        "peopledoc__vault-cli-111"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "34df1dc040758a4bb8c5384b330d97f1b47025366e368d5372c32886741a022a",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

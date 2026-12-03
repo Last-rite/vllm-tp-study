@@ -1,0 +1,203 @@
+{
+  "candidates": [
+    {
+      "chunk": 8,
+      "id": "013eadd7c75b98e5b8a91a40b2ee05369acdcd2e4619c76f82a9514db94218d0",
+      "length": 1473,
+      "pos": 5,
+      "repo": "weaveworks__grafanalib",
+      "row": 2102,
+      "shard": 9,
+      "task": "weaveworks__grafanalib-584",
+      "unit": "3b951e941a67b2e118b81918c3023e62985923b6d4f4f3283f48464faacc29bf"
+    },
+    {
+      "chunk": 8,
+      "id": "2efa1bb01edb5e482ea03abe5051d0c7e70fd51156cc270c559c8e44d3817311",
+      "length": 816,
+      "pos": 39,
+      "repo": "ResearchObject__ro-crate-py",
+      "row": 2204,
+      "shard": 9,
+      "task": "ResearchObject__ro-crate-py-95",
+      "unit": "cf26b86d0c4ccba5a4d1e1d9677c0aa64ed620d765ddcd260e1ce73b786c934d"
+    },
+    {
+      "chunk": 8,
+      "id": "0b14e951ec5630a371c48cafa4b1345231a8e6b8f7684c771cfcc7994a215d91",
+      "length": 612,
+      "pos": 49,
+      "repo": "spatial-image__spatial-image",
+      "row": 2053,
+      "shard": 9,
+      "task": "spatial-image__spatial-image-20",
+      "unit": "4403ecc1df5293029511c81b3e1590cc2f0100a66b2556ae5adc31a75847fb3f"
+    },
+    {
+      "chunk": 8,
+      "id": "30c3dce103c4b237980dc45c3f2f6a7423dc5ddffaa5701329c8668990a3eba7",
+      "length": 1504,
+      "pos": 11,
+      "repo": "asottile__setup-cfg-fmt",
+      "row": 2257,
+      "shard": 9,
+      "task": "asottile__setup-cfg-fmt-48",
+      "unit": "8e718281c2593310bd89f637f8c427ee8689895e11904b94a7cbdf96d1cc3c50"
+    },
+    {
+      "chunk": 8,
+      "id": "1a7c4fcf41c4a2fa12164df0f1c7f54864c51c8f208f0ecf20aca8b464d083ef",
+      "length": 429,
+      "pos": 55,
+      "repo": "asottile__setup-cfg-fmt",
+      "row": 2269,
+      "shard": 9,
+      "task": "asottile__setup-cfg-fmt-48",
+      "unit": "6241ac6045fa9b3dde1c2a3ad727638113e0addf9d08c977699c33c173837e43"
+    },
+    {
+      "chunk": 8,
+      "id": "062ef1b02d5e8219cdb18ede2208524b4e53cc2ecf89c062f63d7f19078ab690",
+      "length": 376,
+      "pos": 7,
+      "repo": "ReactiveX__RxPY",
+      "row": 2170,
+      "shard": 9,
+      "task": "ReactiveX__RxPY-507",
+      "unit": "24fe71485f39ddfa4adc53f2ff50d90d305e60d9900e9356c5183a54d42c39c7"
+    }
+  ],
+  "chunk": 8,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2196,
+        "arrivals": 4205,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 29,
+        "dual_changed": 9,
+        "outside_prefix": 29
+      },
+      "repositories": [
+        "asottile__pyupgrade",
+        "asottile__setup-cfg-fmt",
+        "weaveworks__grafanalib"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-308",
+        "asottile__setup-cfg-fmt-48",
+        "weaveworks__grafanalib-584"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2196,
+        "arrivals": 4205,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 256,
+        "dual_changed": 57,
+        "outside_prefix": 176
+      },
+      "repositories": [
+        "ResearchObject__ro-crate-py",
+        "asottile__pyupgrade",
+        "asottile__setup-cfg-fmt",
+        "spatial-image__spatial-image",
+        "stfc__fparser",
+        "weaveworks__grafanalib"
+      ],
+      "tasks": [
+        "ResearchObject__ro-crate-py-95",
+        "asottile__pyupgrade-308",
+        "asottile__setup-cfg-fmt-48",
+        "spatial-image__spatial-image-20",
+        "stfc__fparser-414",
+        "weaveworks__grafanalib-584"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2196,
+        "arrivals": 4205
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2196,
+        "arrivals": 4205,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 265,
+        "dual_changed": 45,
+        "outside_prefix": 177
+      },
+      "repositories": [
+        "ReactiveX__RxPY",
+        "ResearchObject__ro-crate-py",
+        "asottile__setup-cfg-fmt",
+        "spatial-image__spatial-image",
+        "weaveworks__grafanalib"
+      ],
+      "tasks": [
+        "ReactiveX__RxPY-507",
+        "ResearchObject__ro-crate-py-95",
+        "asottile__setup-cfg-fmt-48",
+        "spatial-image__spatial-image-20",
+        "weaveworks__grafanalib-584"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2196,
+        "arrivals": 4205,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 37,
+        "dual_changed": 9,
+        "outside_prefix": 37
+      },
+      "repositories": [
+        "ReactiveX__RxPY",
+        "asottile__setup-cfg-fmt",
+        "weaveworks__grafanalib"
+      ],
+      "tasks": [
+        "ReactiveX__RxPY-507",
+        "asottile__setup-cfg-fmt-48",
+        "weaveworks__grafanalib-584"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2196,
+        "arrivals": 4205,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 205,
+        "dual_changed": 41,
+        "outside_prefix": 151
+      },
+      "repositories": [
+        "ResearchObject__ro-crate-py",
+        "asottile__pyupgrade",
+        "asottile__setup-cfg-fmt",
+        "spatial-image__spatial-image",
+        "stfc__fparser",
+        "weaveworks__grafanalib"
+      ],
+      "tasks": [
+        "ResearchObject__ro-crate-py-95",
+        "asottile__pyupgrade-308",
+        "asottile__setup-cfg-fmt-48",
+        "spatial-image__spatial-image-20",
+        "stfc__fparser-414",
+        "weaveworks__grafanalib-584"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "dd21f36e134b8ac8b735bd8295194d2f4a634535fff9c91f2d43d1d4181c6428",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

@@ -80,19 +80,24 @@ def parse(shard,chunk,path):
     atomic_json(info,res);return res
 
 
-def prepare():
+def prepare(selection=None, design=SEAL, stage="natural-path-h100", protocol=PROTO, controls_name="natural-path-controls.json", confirmation=False):
     ROOT.mkdir(parents=True,exist_ok=True)
-    selected=select_segments();audit=[parse(s,c,path) for s,c,path in selected]
+    selected=select_segments() if selection is None else selection;audit=[parse(s,c,path) for s,c,path in selected]
     rate=read(OUT/'paired-census-pilot-evaluation.json')['estimated_work_rate'];est={}
-    for n in (1,2,4):
+    for n in ([2,4,6,8] if confirmation else [1,2,4]):
         est[n]=60+1.4*sum(a['work'] for a in audit[:n])/rate+0.00022*sum(a['pairs'] for a in audit[:n])
-    usable=[n for n in est if est[n]<660 and sum(a['pairs'] for a in audit[:n])<=500000]
+    if confirmation:
+        discovery=read(SEAL)
+        old=sum(a['cost_work'] for a in discovery['audited'] if a['segment'] in discovery['segments'])
+        reference=read(OUT/'natural-path-h100-metrics.json')['elapsed_s']
+        est={n:45+1.2*reference*sum(a['work'] for a in audit[:n])/old+0.00022*sum(a['pairs'] for a in audit[:n]) for n in est}
+    usable=[n for n in est if est[n]<(650 if confirmation else 660) and sum(a['pairs'] for a in audit[:n])<=(400000 if confirmation else 500000)]
     if not usable:raise RuntimeError('No source segment meets the advance GPU cap')
     n=max(usable);kept=audit[:n]
-    manifest=dict(protocol=digest(PROTO),segments=[r['segment'] for r in kept],audited=[dict(segment=r['segment'],cost_work=r['work'],pairs=r['pairs']) for r in audit],
+    manifest=dict(protocol=digest(protocol),segments=[r['segment'] for r in kept],audited=[dict(segment=r['segment'],cost_work=r['work'],pairs=r['pairs']) for r in audit],
                cost_estimates=est,wall_minutes=12,selection='fixed hash order',training=digest(OUT/'long-agent-cohort.json'))
-    if SEAL.exists():assert read(SEAL)==json.loads(json.dumps(manifest))
-    else:atomic_json(SEAL,manifest)
+    if design.exists():assert read(design)==json.loads(json.dumps(manifest))
+    else:atomic_json(design,manifest)
     # Publish counts/hashes only. GPU receives human-readable token arrays in private scratch.
     chunks=[]
     for a in kept:
@@ -103,9 +108,9 @@ def prepare():
     units={e['id']:['A'+e['id'],'Z'+e['id']] for e in controls}
     views={w+e['id']:e['views'][w] for e in controls for w in 'AZ'}
     chunks.append(dict(segment='control',units=units,views=views))
-    atomic_json(OUT/'natural-path-controls.json',dict(source=digest(verified('reveal')),ids=[e['id'] for e in controls]))
-    local=PRIVATE/'natural-path-h100';local.mkdir(exist_ok=True)
-    atomic_json(local/'population.json.gz',dict(design=digest(SEAL),chunks=chunks,tau=read(OUT/'rag-fit-lock.json')['arms']['development_median']['threshold']))
+    atomic_json(OUT/controls_name,dict(source=digest(verified('reveal')),ids=[e['id'] for e in controls]))
+    local=PRIVATE/stage;local.mkdir(exist_ok=True)
+    atomic_json(local/'population.json.gz',dict(design=digest(design),chunks=chunks,tau=read(OUT/'rag-fit-lock.json')['arms']['development_median']['threshold']))
     src={'kv_path_census.py':Path('harness/kv_path_census.py'),'kv_tool_pair_masks.py':Path('harness/kv_tool_pair_masks.py'),
         'kv_long_context_labels.py':Path('harness/kv_long_context_labels.py'),'kv_executor.py':Path('../kv-sparse-timing-work/kv_executor.py'),
         'kv_packed_prefill.py':Path('harness/kv_packed_prefill.py'),'submit.sbatch':Path('scripts/nano5/path_census.sbatch')}
@@ -115,7 +120,7 @@ def prepare():
     checks+=[v for v in (OUT.parent/'paired_executor/test-articles/run-513062/input-sha256').read_text().splitlines()
               if v.endswith(('  model/config.json','  model/model-00001-of-00005.safetensors'))]
     assert len(checks)==9;(local/'checksums').write_text('\n'.join(checks)+'\n')
-    copyfile(local/'checksums',OUT/'natural-path-h100-inputs.sha256')
+    copyfile(local/'checksums',OUT/(stage+'-inputs.sha256'))
     print('natural paths',[(x['segment'],x['arrivals'],x['recurring_prompts'],x['pairs']) for x in audit],'selected',n,'predicted',est[n],flush=True)
 
 

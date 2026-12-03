@@ -1,0 +1,252 @@
+{
+  "candidates": [
+    {
+      "chunk": 14,
+      "id": "08d67edf2ce8c403c854efd0794c2fcc10124c79a63895d30f47ecf398fa8abc",
+      "length": 719,
+      "pos": 7,
+      "repo": "cta-observatory__pyirf",
+      "row": 3716,
+      "shard": 2,
+      "task": "cta-observatory__pyirf-193",
+      "unit": "57f8528faeb42a7485c606bb68fecccd719723dbb5f76ce1a151f85c9a46f76f"
+    },
+    {
+      "chunk": 14,
+      "id": "0284f3ccac6ac9f1d63b932d90bee3cf924e2fccc662d83971d92b6e60456057",
+      "length": 255,
+      "pos": 77,
+      "repo": "celery__py-amqp",
+      "row": 3599,
+      "shard": 2,
+      "task": "celery__py-amqp-357",
+      "unit": "fb957574212e755d3841e6ff4a5ac298e7753c6ab3da4cad91f6093fa3d70853"
+    },
+    {
+      "chunk": 14,
+      "id": "0275e4d7a79380246cfb3872b9d06a6ad9c9c3f71af2949450f86c1d918f23c7",
+      "length": 393,
+      "pos": 57,
+      "repo": "iterative__dvc",
+      "row": 3819,
+      "shard": 2,
+      "task": "iterative__dvc-5818",
+      "unit": "cb846a0e8c57e6171129f6ce0ce8bdd203711c88273001312ed786e596715481"
+    },
+    {
+      "chunk": 14,
+      "id": "030f0c48a35af6dca39d1b3c08260ac2eb19295375cbbff4331240a9c8d83fd1",
+      "length": 932,
+      "pos": 15,
+      "repo": "encode__starlette",
+      "row": 3732,
+      "shard": 2,
+      "task": "encode__starlette-699",
+      "unit": "e4808c99cb243f41ecf9f838f247bbfafca548adc87e3d050cfa26f627538cc8"
+    },
+    {
+      "chunk": 14,
+      "id": "1849dd01407475d9a846c8a0330c14d3337cb136215e1f55c03ea758e8557ec4",
+      "length": 1151,
+      "pos": 9,
+      "repo": "encode__starlette",
+      "row": 3735,
+      "shard": 2,
+      "task": "encode__starlette-699",
+      "unit": "f15b4c277813a2258b8159e7a3da874f0cc5783824ea75ca4a9d88971e4e8ce3"
+    },
+    {
+      "chunk": 14,
+      "id": "29dc58f98833bb9fede6f6d02a47bed353a5e9fdf20abfe62736bda5658e25da",
+      "length": 1194,
+      "pos": 55,
+      "repo": "hhursev__recipe-scrapers",
+      "row": 3806,
+      "shard": 2,
+      "task": "hhursev__recipe-scrapers-500",
+      "unit": "370052510756ab5de87a5724095a0546482a2a47f2ef4ae937625eb347b9817b"
+    },
+    {
+      "chunk": 14,
+      "id": "62123618c4906f81f474e996e6b7890baee3c2fa4fc3509fad6dff2d4a13ea4b",
+      "length": 789,
+      "pos": 65,
+      "repo": "hhursev__recipe-scrapers",
+      "row": 3803,
+      "shard": 2,
+      "task": "hhursev__recipe-scrapers-500",
+      "unit": "e37210fd65f3986ea502523eb3e39c76d265e428750de5462d5105a86f1f75f6"
+    },
+    {
+      "chunk": 14,
+      "id": "847b1c7bdf58e3241dd3c30f2ffd3b34d6132038bc38dc584d023c0624256e1b",
+      "length": 1078,
+      "pos": 23,
+      "repo": "celery__py-amqp",
+      "row": 3626,
+      "shard": 2,
+      "task": "celery__py-amqp-357",
+      "unit": "197510550eb1fafe95a457332f4817bf055c394d1bb8ec0e3efcd71c3a8fa708"
+    },
+    {
+      "chunk": 14,
+      "id": "f010099fad02c2bbad2bd63f5f577bf544fa4c3bcc45018fc183d1928b725355",
+      "length": 1323,
+      "pos": 19,
+      "repo": "craigjmidwinter__total-connect-client",
+      "row": 3675,
+      "shard": 2,
+      "task": "craigjmidwinter__total-connect-client-206",
+      "unit": "827d3e1a0bb0042518fe7635cccf7b779c1a0e21b07e794e2f8c60d0e2cb135c"
+    }
+  ],
+  "chunk": 14,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2366,
+        "arrivals": 5237,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 85,
+        "dual_changed": 22,
+        "outside_prefix": 77
+      },
+      "repositories": [
+        "celery__py-amqp",
+        "craigjmidwinter__total-connect-client",
+        "cta-observatory__pyirf",
+        "encode__starlette"
+      ],
+      "tasks": [
+        "celery__py-amqp-357",
+        "craigjmidwinter__total-connect-client-206",
+        "cta-observatory__pyirf-193",
+        "encode__starlette-699"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2366,
+        "arrivals": 5237,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 332,
+        "dual_changed": 62,
+        "outside_prefix": 195
+      },
+      "repositories": [
+        "celery__py-amqp",
+        "craigjmidwinter__total-connect-client",
+        "cta-observatory__pyirf",
+        "encode__starlette",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "celery__py-amqp-357",
+        "craigjmidwinter__total-connect-client-206",
+        "cta-observatory__pyirf-193",
+        "encode__starlette-699",
+        "iterative__dvc-5818"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2366,
+        "arrivals": 5237,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 19,
+        "dual_changed": 9,
+        "outside_prefix": 12
+      },
+      "repositories": [
+        "encode__starlette",
+        "hhursev__recipe-scrapers"
+      ],
+      "tasks": [
+        "encode__starlette-699",
+        "hhursev__recipe-scrapers-500"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2366,
+        "arrivals": 5237,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 418,
+        "dual_changed": 104,
+        "outside_prefix": 268
+      },
+      "repositories": [
+        "celery__py-amqp",
+        "craigjmidwinter__total-connect-client",
+        "cta-observatory__pyirf",
+        "encode__starlette",
+        "hhursev__recipe-scrapers",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "celery__py-amqp-357",
+        "craigjmidwinter__total-connect-client-206",
+        "cta-observatory__pyirf-193",
+        "encode__starlette-699",
+        "hhursev__recipe-scrapers-500",
+        "iterative__dvc-5818"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2366,
+        "arrivals": 5237,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 66,
+        "dual_changed": 19,
+        "outside_prefix": 58
+      },
+      "repositories": [
+        "celery__py-amqp",
+        "craigjmidwinter__total-connect-client",
+        "cta-observatory__pyirf",
+        "encode__starlette",
+        "hhursev__recipe-scrapers"
+      ],
+      "tasks": [
+        "celery__py-amqp-357",
+        "craigjmidwinter__total-connect-client-206",
+        "cta-observatory__pyirf-193",
+        "encode__starlette-699",
+        "hhursev__recipe-scrapers-500"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2366,
+        "arrivals": 5237,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 303,
+        "dual_changed": 77,
+        "outside_prefix": 198
+      },
+      "repositories": [
+        "celery__py-amqp",
+        "craigjmidwinter__total-connect-client",
+        "cta-observatory__pyirf",
+        "encode__starlette",
+        "hhursev__recipe-scrapers",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "celery__py-amqp-357",
+        "craigjmidwinter__total-connect-client-206",
+        "cta-observatory__pyirf-193",
+        "encode__starlette-699",
+        "hhursev__recipe-scrapers-500",
+        "iterative__dvc-5818"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "7333f25a87548ad97aead5cc6c8f4ff01720a3bb922df658e28130d9295413f3",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

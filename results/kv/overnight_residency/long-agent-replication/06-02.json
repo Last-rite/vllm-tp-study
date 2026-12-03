@@ -1,0 +1,230 @@
+{
+  "candidates": [
+    {
+      "chunk": 2,
+      "id": "20d7b270826b2f0adfbd2e97a255a4fd34e39f1dac6599f903cc833852177fd0",
+      "length": 666,
+      "pos": 27,
+      "repo": "pypa__hatch",
+      "row": 540,
+      "shard": 6,
+      "task": "pypa__hatch-234",
+      "unit": "906c14380fd8d4eac9bbfc265f12a894483bca7eddc8a3c5c8e02fd704b20c90"
+    },
+    {
+      "chunk": 2,
+      "id": "3d1809437b74da31ceb9dde2acc22061a2f547f0e78ec6b9b7452a01c2cb0285",
+      "length": 1126,
+      "pos": 25,
+      "repo": "pypa__hatch",
+      "row": 542,
+      "shard": 6,
+      "task": "pypa__hatch-234",
+      "unit": "a27688a7483fb1ac61439698dcb48856ae26a6c6e046105c157c600895c8ffef"
+    },
+    {
+      "chunk": 2,
+      "id": "1f0de44cb7be1bf1eb1f092934b8ae1a35573b245385409512a8a0006e82505d",
+      "length": 481,
+      "pos": 81,
+      "repo": "springload__typed_environment_configuration",
+      "row": 758,
+      "shard": 6,
+      "task": "springload__typed_environment_configuration-7",
+      "unit": "81589700a3cd258f448fa38a3165f3aa9461bfbb3f4932be0f43b1feb9d5c156"
+    },
+    {
+      "chunk": 2,
+      "id": "01a96388d36720f001205adff9d0a50d3861bbda5fe0b9810a44d416776f8804",
+      "length": 651,
+      "pos": 39,
+      "repo": "scalableminds__cluster_tools",
+      "row": 601,
+      "shard": 6,
+      "task": "scalableminds__cluster_tools-93",
+      "unit": "d5b05e6ab79ac583ef9bb016cbbc17e92ebb7c5ffa57fba0a903e62de6fdf29f"
+    },
+    {
+      "chunk": 2,
+      "id": "14448bb475c50f6ed3991e65f9760a1f44c614e3d2e3b41fe729a5038d46747a",
+      "length": 1231,
+      "pos": 17,
+      "repo": "scalableminds__cluster_tools",
+      "row": 614,
+      "shard": 6,
+      "task": "scalableminds__cluster_tools-93",
+      "unit": "14d5ca7c0643185a0ee225fe204740555c8c3471ffb22231bad6ab8a58e6b66a"
+    },
+    {
+      "chunk": 2,
+      "id": "1940483434b92e5441950650f772c5de22261919c7f3e2181adfb210b0e32976",
+      "length": 1050,
+      "pos": 15,
+      "repo": "scikit-hep__particle",
+      "row": 664,
+      "shard": 6,
+      "task": "scikit-hep__particle-494",
+      "unit": "39f673886c309be04bee597cf9329e5fab74fcac16fccabaabe0126c1184944c"
+    },
+    {
+      "chunk": 2,
+      "id": "07fefa5900d46828c3712b51326d3a2bd8280e94f5a02d6b3a64118ef940824e",
+      "length": 485,
+      "pos": 67,
+      "repo": "pydicom__pydicom",
+      "row": 519,
+      "shard": 6,
+      "task": "pydicom__pydicom-901",
+      "unit": "e65d8bd2dd05f90a75dc9e93ac90651d9089712712ae019d84ad69750c87de88"
+    }
+  ],
+  "chunk": 2,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2849,
+        "arrivals": 7070,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 68,
+        "dual_changed": 27,
+        "outside_prefix": 64
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pypa__hatch",
+        "scalableminds__cluster_tools",
+        "scikit-hep__particle"
+      ],
+      "tasks": [
+        "pydantic__pydantic-758",
+        "pypa__hatch-234",
+        "scalableminds__cluster_tools-93",
+        "scikit-hep__particle-494"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2849,
+        "arrivals": 7070,
+        "at_least_1024_rows": 50,
+        "distinct_origins": 603,
+        "dual_changed": 120,
+        "outside_prefix": 320
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pydicom__pydicom",
+        "pypa__hatch",
+        "scalableminds__cluster_tools",
+        "scikit-hep__particle",
+        "spdx__tools-python",
+        "springload__typed_environment_configuration"
+      ],
+      "tasks": [
+        "pydantic__pydantic-758",
+        "pydicom__pydicom-901",
+        "pypa__hatch-234",
+        "scalableminds__cluster_tools-93",
+        "scikit-hep__particle-494",
+        "spdx__tools-python-724",
+        "springload__typed_environment_configuration-7"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2849,
+        "arrivals": 7070,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 56,
+        "dual_changed": 19,
+        "outside_prefix": 38
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pypa__hatch",
+        "scikit-hep__particle"
+      ],
+      "tasks": [
+        "pydantic__pydantic-758",
+        "pypa__hatch-234",
+        "scikit-hep__particle-494"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2849,
+        "arrivals": 7070,
+        "at_least_1024_rows": 33,
+        "distinct_origins": 497,
+        "dual_changed": 80,
+        "outside_prefix": 287
+      },
+      "repositories": [
+        "pydicom__pydicom",
+        "pypa__hatch",
+        "scalableminds__cluster_tools",
+        "scikit-hep__particle",
+        "springload__typed_environment_configuration"
+      ],
+      "tasks": [
+        "pydicom__pydicom-901",
+        "pypa__hatch-234",
+        "scalableminds__cluster_tools-93",
+        "scikit-hep__particle-494",
+        "springload__typed_environment_configuration-7"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2849,
+        "arrivals": 7070,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 45,
+        "dual_changed": 17,
+        "outside_prefix": 43
+      },
+      "repositories": [
+        "pypa__hatch",
+        "scalableminds__cluster_tools",
+        "scikit-hep__particle"
+      ],
+      "tasks": [
+        "pypa__hatch-234",
+        "scalableminds__cluster_tools-93",
+        "scikit-hep__particle-494"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2849,
+        "arrivals": 7070,
+        "at_least_1024_rows": 39,
+        "distinct_origins": 468,
+        "dual_changed": 77,
+        "outside_prefix": 256
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pydicom__pydicom",
+        "pypa__hatch",
+        "scalableminds__cluster_tools",
+        "scikit-hep__particle",
+        "springload__typed_environment_configuration"
+      ],
+      "tasks": [
+        "pydantic__pydantic-758",
+        "pydicom__pydicom-901",
+        "pypa__hatch-234",
+        "scalableminds__cluster_tools-93",
+        "scikit-hep__particle-494",
+        "springload__typed_environment_configuration-7"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "a9010aed322fa5d9390228a49622bee03eacf31772e0879fda067fe9871f82d8",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 6,
+  "source": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

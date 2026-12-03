@@ -1,0 +1,213 @@
+{
+  "candidates": [
+    {
+      "chunk": 12,
+      "id": "00f6440b201a982e74715ce4e96ed05d2b53ef45645547bdbb52bbdeb1190e3e",
+      "length": 1117,
+      "pos": 11,
+      "repo": "pydantic__pydantic",
+      "row": 3091,
+      "shard": 5,
+      "task": "pydantic__pydantic-2384",
+      "unit": "0ab41937dba931d61089d86424b4e86a2e921efeacb9bdae81268fbd9c3f2338"
+    },
+    {
+      "chunk": 12,
+      "id": "2e56383d8ad0328c2c0305e63981ed059983d6faf69d267f33dc79c3fb89494e",
+      "length": 996,
+      "pos": 19,
+      "repo": "python-metar__python-metar",
+      "row": 3264,
+      "shard": 5,
+      "task": "python-metar__python-metar-149",
+      "unit": "d742c05b9f66bf8b141aaa9a6b704087a7d51da4087a3b963d55875e82eaa011"
+    },
+    {
+      "chunk": 12,
+      "id": "06a0129b2779cfb5e820494e7efaffb2162dc41252e9adf3d4c13e58d1b2c797",
+      "length": 1295,
+      "pos": 39,
+      "repo": "python-metar__python-metar",
+      "row": 3305,
+      "shard": 5,
+      "task": "python-metar__python-metar-149",
+      "unit": "e23b8b18ec62a16119a8ce53ebaa95aaf22271aac8da093b15173b6426659c8a"
+    },
+    {
+      "chunk": 12,
+      "id": "012663c994252e437e9da4a1bd86ada8211d7c202d3c2ececc016fe83ae79c8f",
+      "length": 355,
+      "pos": 57,
+      "repo": "pydantic__pydantic",
+      "row": 3119,
+      "shard": 5,
+      "task": "pydantic__pydantic-2384",
+      "unit": "c03621f00b5fdd3ec031da08ea7d16ecba7ca716ab3e03e4d89e16218f3b8e03"
+    },
+    {
+      "chunk": 12,
+      "id": "2da4bcda55e072aed810498b9de4bf7fd44386cb69d011be74a203bf649a6256",
+      "length": 594,
+      "pos": 39,
+      "repo": "pvlib__pvlib-python",
+      "row": 3073,
+      "shard": 5,
+      "task": "pvlib__pvlib-python-1653",
+      "unit": "eb02e0e148c6a553a76f325e133ce13e358f03a78f3b23342cef826d780a5028"
+    },
+    {
+      "chunk": 12,
+      "id": "010826fd8d305da2101dbe57d1ba08a6a8b3d7713be48b6cc27504a865008b8c",
+      "length": 409,
+      "pos": 87,
+      "repo": "pydantic__pydantic",
+      "row": 3196,
+      "shard": 5,
+      "task": "pydantic__pydantic-4335",
+      "unit": "867d388a106bf04d1fa20ca53e7dea02e4d0669b871b1e6ff6518ac9c0496075"
+    },
+    {
+      "chunk": 12,
+      "id": "34571fba9698018abd3076acb2af1cb7b0e35b47d4e356e0a3418c26e3bbbbad",
+      "length": 751,
+      "pos": 51,
+      "repo": "pydantic__pydantic",
+      "row": 3173,
+      "shard": 5,
+      "task": "pydantic__pydantic-3304",
+      "unit": "fb57df91d7db881e000d0ce2ee5bf36a485abd45ebe9dea7cfc095b4cbddf719"
+    }
+  ],
+  "chunk": 12,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 4463,
+        "arrivals": 8196,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 39,
+        "dual_changed": 12,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "python-metar__python-metar"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2384",
+        "python-metar__python-metar-149"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 4463,
+        "arrivals": 8196,
+        "at_least_1024_rows": 50,
+        "distinct_origins": 901,
+        "dual_changed": 146,
+        "outside_prefix": 385
+      },
+      "repositories": [
+        "pvlib__pvlib-python",
+        "pydantic__pydantic",
+        "pydicom__pynetdicom",
+        "python-metar__python-metar",
+        "redis__redis-py"
+      ],
+      "tasks": [
+        "pvlib__pvlib-python-1653",
+        "pydantic__pydantic-2384",
+        "pydantic__pydantic-2536",
+        "pydantic__pydantic-3304",
+        "pydantic__pydantic-4335",
+        "pydicom__pynetdicom-343",
+        "python-metar__python-metar-149",
+        "redis__redis-py-2982"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 4463,
+        "arrivals": 8196,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 18,
+        "dual_changed": 11,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2384"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 4463,
+        "arrivals": 8196,
+        "at_least_1024_rows": 90,
+        "distinct_origins": 587,
+        "dual_changed": 154,
+        "outside_prefix": 357
+      },
+      "repositories": [
+        "pvlib__pvlib-python",
+        "pydantic__pydantic",
+        "python-metar__python-metar"
+      ],
+      "tasks": [
+        "pvlib__pvlib-python-1653",
+        "pydantic__pydantic-2384",
+        "pydantic__pydantic-3304",
+        "pydantic__pydantic-4335",
+        "python-metar__python-metar-149"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 4463,
+        "arrivals": 8196,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 29,
+        "dual_changed": 6,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2384"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 4463,
+        "arrivals": 8196,
+        "at_least_1024_rows": 49,
+        "distinct_origins": 673,
+        "dual_changed": 104,
+        "outside_prefix": 302
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pydicom__pynetdicom",
+        "python-metar__python-metar",
+        "redis__redis-py"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2384",
+        "pydantic__pydantic-3304",
+        "pydantic__pydantic-4335",
+        "pydicom__pynetdicom-343",
+        "python-metar__python-metar-149",
+        "redis__redis-py-2982"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "ccc0e1c4619f6258193ee0db670244ff961de23d465902bd523f8e5b5b777223",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 5,
+  "source": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

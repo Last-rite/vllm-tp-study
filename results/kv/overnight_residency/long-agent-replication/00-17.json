@@ -1,0 +1,264 @@
+{
+  "candidates": [
+    {
+      "chunk": 17,
+      "id": "2e5ae25de06e294f62c44ffd84b482d019aeee6e8add7a967031f6e0218f1a34",
+      "length": 1146,
+      "pos": 13,
+      "repo": "scrapy__scrapy",
+      "row": 4477,
+      "shard": 0,
+      "task": "scrapy__scrapy-2847",
+      "unit": "cf6461166421ad763d61dbfce011b586f3460960c6adae340723547948577b37"
+    },
+    {
+      "chunk": 17,
+      "id": "198465542a4358a1ad64eaa368ee036eb081546e3ddc19aba33f59c57a8e83ce",
+      "length": 268,
+      "pos": 65,
+      "repo": "pydantic__pydantic",
+      "row": 4357,
+      "shard": 0,
+      "task": "pydantic__pydantic-2262",
+      "unit": "9fe1110ba918beccce5f1c3ccc2b9967c1beac90f50823db97f7fa8f075830e7"
+    },
+    {
+      "chunk": 17,
+      "id": "039b46d53be5001393cf6157eee2203920ec42e3afd07aaa02bc775a30f1e49b",
+      "length": 1216,
+      "pos": 29,
+      "repo": "reata__sqllineage",
+      "row": 4427,
+      "shard": 0,
+      "task": "reata__sqllineage-38",
+      "unit": "ac7623306835e5a067fe21b5594cbe951885f65231f6382bc96dd7d115563c7d"
+    },
+    {
+      "chunk": 17,
+      "id": "2b2e5b67eb45bf03fe09a7e59f1d2c117d24f95a134e8ee06eb006a7b2b559a4",
+      "length": 1375,
+      "pos": 15,
+      "repo": "simonsobs__ocs",
+      "row": 4529,
+      "shard": 0,
+      "task": "simonsobs__ocs-332",
+      "unit": "d52f8ae58e6b35963520f3d39231b2b185a021d2dde9c80412e150ed4f5bac6d"
+    },
+    {
+      "chunk": 17,
+      "id": "01cb1ca46a9113eebc5f9b48d9744d879d6b9ff5fff2fa78b8d6b129a419c190",
+      "length": 262,
+      "pos": 171,
+      "repo": "AzureAD__azure-activedirectory-library-for-python",
+      "row": 4606,
+      "shard": 0,
+      "task": "AzureAD__azure-activedirectory-library-for-python-120",
+      "unit": "c35220222b9dd7480e9bfad5a2575dc2bd2ecf0f60cadddfdcb5243c13a67b7c"
+    },
+    {
+      "chunk": 17,
+      "id": "03c6792889a429aee00b7e0056ddab898aeeb5323ee873d0e91df41d6381be68",
+      "length": 257,
+      "pos": 117,
+      "repo": "pydantic__pydantic",
+      "row": 4373,
+      "shard": 0,
+      "task": "pydantic__pydantic-2366",
+      "unit": "00fd7224e29093307e5b426432e85d8e176c247dab94a3aaa2c995666d76bebc"
+    },
+    {
+      "chunk": 17,
+      "id": "1d3166e471c23d213cf49e774506a26a7ea71cef3e33d97de0d8f7358f6fd6de",
+      "length": 499,
+      "pos": 53,
+      "repo": "typesafehub__conductr-cli",
+      "row": 4559,
+      "shard": 0,
+      "task": "typesafehub__conductr-cli-339",
+      "unit": "a4d48d62989aa1777a17d6aa837647040e8035cf61fd95509824e8b848efe95b"
+    },
+    {
+      "chunk": 17,
+      "id": "18bf98062444f365e356e099972220bec0dcb68dcebda5634137cd31b28a5ac3",
+      "length": 493,
+      "pos": 31,
+      "repo": "pypa__wheel",
+      "row": 4375,
+      "shard": 0,
+      "task": "pypa__wheel-213",
+      "unit": "086a910342b56dcfe8b14496de9f9a2dea9d72b847ff6f8325e14a3f56cb6c38"
+    },
+    {
+      "chunk": 17,
+      "id": "6b17544f20ff9dc9b925dbf99d5a9c656cb1456d5c3311fdcb4bc56122801b02",
+      "length": 1120,
+      "pos": 45,
+      "repo": "zamzterz__Flask-pyoidc",
+      "row": 4593,
+      "shard": 0,
+      "task": "zamzterz__Flask-pyoidc-79",
+      "unit": "402ee96e887934cb9665bebb2b3fde037c8ecfbdca1e99b082ac846399b2daf6"
+    }
+  ],
+  "chunk": 17,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2621,
+        "arrivals": 5890,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 41,
+        "dual_changed": 11,
+        "outside_prefix": 33
+      },
+      "repositories": [
+        "reata__sqllineage",
+        "simonsobs__ocs",
+        "typesafehub__conductr-cli"
+      ],
+      "tasks": [
+        "reata__sqllineage-38",
+        "simonsobs__ocs-332",
+        "typesafehub__conductr-cli-339"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2621,
+        "arrivals": 5890,
+        "at_least_1024_rows": 33,
+        "distinct_origins": 430,
+        "dual_changed": 88,
+        "outside_prefix": 241
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pypa__wheel",
+        "reata__sqllineage",
+        "scrapy__scrapy",
+        "simonsobs__ocs",
+        "typesafehub__conductr-cli",
+        "wandera__1password-client",
+        "zamzterz__Flask-pyoidc"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2262",
+        "pypa__wheel-213",
+        "reata__sqllineage-38",
+        "scrapy__scrapy-2847",
+        "simonsobs__ocs-332",
+        "typesafehub__conductr-cli-339",
+        "wandera__1password-client-16",
+        "zamzterz__Flask-pyoidc-79"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2621,
+        "arrivals": 5890,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 13,
+        "dual_changed": 6,
+        "outside_prefix": 13
+      },
+      "repositories": [
+        "reata__sqllineage"
+      ],
+      "tasks": [
+        "reata__sqllineage-38"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2621,
+        "arrivals": 5890,
+        "at_least_1024_rows": 40,
+        "distinct_origins": 395,
+        "dual_changed": 88,
+        "outside_prefix": 254
+      },
+      "repositories": [
+        "AzureAD__azure-activedirectory-library-for-python",
+        "pydantic__pydantic",
+        "pypa__wheel",
+        "reata__sqllineage",
+        "scrapy__scrapy",
+        "simonsobs__ocs",
+        "typesafehub__conductr-cli",
+        "zamzterz__Flask-pyoidc"
+      ],
+      "tasks": [
+        "AzureAD__azure-activedirectory-library-for-python-120",
+        "pydantic__pydantic-2262",
+        "pydantic__pydantic-2366",
+        "pypa__wheel-213",
+        "reata__sqllineage-38",
+        "scrapy__scrapy-2847",
+        "simonsobs__ocs-332",
+        "typesafehub__conductr-cli-339",
+        "zamzterz__Flask-pyoidc-79"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2621,
+        "arrivals": 5890,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 39,
+        "dual_changed": 9,
+        "outside_prefix": 39
+      },
+      "repositories": [
+        "reata__sqllineage",
+        "scrapy__scrapy",
+        "wandera__1password-client"
+      ],
+      "tasks": [
+        "reata__sqllineage-38",
+        "scrapy__scrapy-2847",
+        "wandera__1password-client-16"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2621,
+        "arrivals": 5890,
+        "at_least_1024_rows": 29,
+        "distinct_origins": 340,
+        "dual_changed": 88,
+        "outside_prefix": 205
+      },
+      "repositories": [
+        "AzureAD__azure-activedirectory-library-for-python",
+        "pydantic__pydantic",
+        "pypa__wheel",
+        "reata__sqllineage",
+        "scrapy__scrapy",
+        "simonsobs__ocs",
+        "tobymao__sqlglot",
+        "typesafehub__conductr-cli",
+        "wandera__1password-client",
+        "zamzterz__Flask-pyoidc"
+      ],
+      "tasks": [
+        "AzureAD__azure-activedirectory-library-for-python-120",
+        "pydantic__pydantic-2262",
+        "pydantic__pydantic-2366",
+        "pypa__wheel-213",
+        "reata__sqllineage-38",
+        "scrapy__scrapy-2847",
+        "simonsobs__ocs-332",
+        "tobymao__sqlglot-1765",
+        "typesafehub__conductr-cli-339",
+        "wandera__1password-client-16",
+        "zamzterz__Flask-pyoidc-79"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "cb2ad24a81449eca48238ef6401b7abefc3d2862cd091bb4e401a6cf88171ca7",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

@@ -1,0 +1,231 @@
+{
+  "candidates": [
+    {
+      "chunk": 7,
+      "id": "0e4e4258595a1db3801b6f5249819be6cf408ee332a7d85192bfa9dd23d7d466",
+      "length": 1145,
+      "pos": 11,
+      "repo": "dirty-cat__dirty_cat",
+      "row": 1932,
+      "shard": 1,
+      "task": "dirty-cat__dirty_cat-378",
+      "unit": "c8756b88d3f6bf6ab09fc9f29a579d3a6d41fbca2f1a6cd20d3ee05cd061c503"
+    },
+    {
+      "chunk": 7,
+      "id": "0c50e87f244393de8a18d8b7ebc5392b2bdb0db795efadfccfa4d71d10f4d263",
+      "length": 800,
+      "pos": 19,
+      "repo": "disqus__python-phabricator",
+      "row": 2004,
+      "shard": 1,
+      "task": "disqus__python-phabricator-64",
+      "unit": "d0430cc2b8cdfe75fdb6c4968dc050708592cd1a5e5cc4c42da604eea20b2d84"
+    },
+    {
+      "chunk": 7,
+      "id": "14d2a4ca56d79d6757c1b6c73c49507bbaa7f5efa71f0223bdbe673e565024c5",
+      "length": 1245,
+      "pos": 23,
+      "repo": "disqus__python-phabricator",
+      "row": 2004,
+      "shard": 1,
+      "task": "disqus__python-phabricator-64",
+      "unit": "8ce28e2a397f4fa6b4b8689bbdf0ff0fa7497a3105d020a3106a5146f654649f"
+    },
+    {
+      "chunk": 7,
+      "id": "0a87b913d364d180f98b9c0b79f426bc862bbeaa50a28ec1109239342564ed1a",
+      "length": 454,
+      "pos": 31,
+      "repo": "dirty-cat__dirty_cat",
+      "row": 1952,
+      "shard": 1,
+      "task": "dirty-cat__dirty_cat-378",
+      "unit": "7e84d06f2d4920c2c11595d2315ba2412ff78d4a280da07a794a501851fc0a4b"
+    },
+    {
+      "chunk": 7,
+      "id": "04204fde0b2811875176361fceef6dffde12919e82dca2bbbc2851d117ceccbd",
+      "length": 402,
+      "pos": 29,
+      "repo": "bids-standard__pybids",
+      "row": 1853,
+      "shard": 1,
+      "task": "bids-standard__pybids-492",
+      "unit": "0423edd74cf95b80d58bbc83fcff89f6b1abf7c6d2365edeccce77eab18e2e74"
+    },
+    {
+      "chunk": 7,
+      "id": "00a30259318f34c943096b3cdcbdeb54ce45c44460a3bd50fb013ba47cb7195e",
+      "length": 1113,
+      "pos": 15,
+      "repo": "bids-standard__pybids",
+      "row": 1889,
+      "shard": 1,
+      "task": "bids-standard__pybids-492",
+      "unit": "9b14270e860903c769a026e55515f3f2b0d05bee9b4eb7c5ae35b0c3cad8e0f3"
+    },
+    {
+      "chunk": 7,
+      "id": "1fa15fe194ef2fdcd105a111cf47bd60501f68543ef0c45e2a381d9b469c0850",
+      "length": 472,
+      "pos": 35,
+      "repo": "asottile__pyupgrade",
+      "row": 1811,
+      "shard": 1,
+      "task": "asottile__pyupgrade-324",
+      "unit": "348a3da292adb8660c08db8d1beb90c6e911e1f002ac258452d4062dcf231acb"
+    },
+    {
+      "chunk": 7,
+      "id": "3257d7ba331b08fc94d0e497dadc179afd476bb1b0cd18f3fa396682a6c7abd7",
+      "length": 1228,
+      "pos": 21,
+      "repo": "fnl__syntok",
+      "row": 2031,
+      "shard": 1,
+      "task": "fnl__syntok-17",
+      "unit": "2b844bc433bad31d3b46be2af90bf78c57f1128e1be93bcc6646a3d5e5d719b9"
+    }
+  ],
+  "chunk": 7,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2821,
+        "arrivals": 4934,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 70,
+        "dual_changed": 35,
+        "outside_prefix": 64
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "dirty-cat__dirty_cat",
+        "disqus__python-phabricator"
+      ],
+      "tasks": [
+        "bids-standard__pybids-492",
+        "dirty-cat__dirty_cat-378",
+        "disqus__python-phabricator-64"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2821,
+        "arrivals": 4934,
+        "at_least_1024_rows": 33,
+        "distinct_origins": 723,
+        "dual_changed": 158,
+        "outside_prefix": 353
+      },
+      "repositories": [
+        "asottile__pyupgrade",
+        "bids-standard__pybids",
+        "dirty-cat__dirty_cat",
+        "disqus__python-phabricator"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-324",
+        "bids-standard__pybids-492",
+        "dirty-cat__dirty_cat-378",
+        "disqus__python-phabricator-64"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2821,
+        "arrivals": 4934,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 39,
+        "dual_changed": 15,
+        "outside_prefix": 34
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "dirty-cat__dirty_cat",
+        "disqus__python-phabricator"
+      ],
+      "tasks": [
+        "bids-standard__pybids-492",
+        "dirty-cat__dirty_cat-378",
+        "disqus__python-phabricator-64"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2821,
+        "arrivals": 4934,
+        "at_least_1024_rows": 43,
+        "distinct_origins": 749,
+        "dual_changed": 169,
+        "outside_prefix": 400
+      },
+      "repositories": [
+        "asottile__pyupgrade",
+        "bids-standard__pybids",
+        "dirty-cat__dirty_cat",
+        "disqus__python-phabricator",
+        "fnl__syntok"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-324",
+        "bids-standard__pybids-492",
+        "dirty-cat__dirty_cat-378",
+        "disqus__python-phabricator-64",
+        "fnl__syntok-17"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2821,
+        "arrivals": 4934,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 66,
+        "dual_changed": 25,
+        "outside_prefix": 45
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "dirty-cat__dirty_cat",
+        "disqus__python-phabricator"
+      ],
+      "tasks": [
+        "bids-standard__pybids-492",
+        "dirty-cat__dirty_cat-378",
+        "disqus__python-phabricator-64"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2821,
+        "arrivals": 4934,
+        "at_least_1024_rows": 38,
+        "distinct_origins": 609,
+        "dual_changed": 140,
+        "outside_prefix": 298
+      },
+      "repositories": [
+        "asottile__covdefaults",
+        "asottile__pyupgrade",
+        "bids-standard__pybids",
+        "dirty-cat__dirty_cat",
+        "disqus__python-phabricator"
+      ],
+      "tasks": [
+        "asottile__covdefaults-57",
+        "asottile__pyupgrade-324",
+        "bids-standard__pybids-492",
+        "dirty-cat__dirty_cat-378",
+        "disqus__python-phabricator-64"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "ad70f7fcc42e76fe38173c9b6edf019d6e7de55e1b65998fe492c518f2a798ad",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 1,
+  "source": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

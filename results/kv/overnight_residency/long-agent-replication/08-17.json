@@ -1,0 +1,266 @@
+{
+  "candidates": [
+    {
+      "chunk": 17,
+      "id": "1cabcc6ea575ec4ec5ea09648f6fb3c0d446d20ab0c2e2412b4140535ea505f0",
+      "length": 1058,
+      "pos": 21,
+      "repo": "simphony__simphony-remote",
+      "row": 4422,
+      "shard": 8,
+      "task": "simphony__simphony-remote-117",
+      "unit": "430618770a96cf528747f736aa48339e167082acdadce1c4febc76eb22d3822b"
+    },
+    {
+      "chunk": 17,
+      "id": "0cc111a4e2a19c61ff1420ccdbd0ccac42da2846b65c56c9e09baad713b9f844",
+      "length": 788,
+      "pos": 27,
+      "repo": "springload__draftjs_exporter",
+      "row": 4524,
+      "shard": 8,
+      "task": "springload__draftjs_exporter-107",
+      "unit": "9db9dfbe54f3e99a536b21a8440d1a9cee7a82407db4a26c931f37ec40b2b538"
+    },
+    {
+      "chunk": 17,
+      "id": "240004e6526cda1866a5e97226b454c394e1ce56ac3596ae27db748109f07a8f",
+      "length": 776,
+      "pos": 15,
+      "repo": "simphony__simphony-remote",
+      "row": 4458,
+      "shard": 8,
+      "task": "simphony__simphony-remote-117",
+      "unit": "7edfc904fa87531c3146419bf77c752b4835e89b39ba56d45d28ca0814b4899b"
+    },
+    {
+      "chunk": 17,
+      "id": "ceed8db09102205002fc58f263f93527260c72f13dc0a43a33e6cb12a64480eb",
+      "length": 1086,
+      "pos": 15,
+      "repo": "scottwernervt__favicon",
+      "row": 4412,
+      "shard": 8,
+      "task": "scottwernervt__favicon-17",
+      "unit": "532d40eb5a8e9bc648ae5f20875c5de388eb5e67bb2a322c897b13c12b1bba71"
+    },
+    {
+      "chunk": 17,
+      "id": "0ac05de1d2f7c208889875b9f5095929bd9659e2a83342cd457ffad5713e6b2c",
+      "length": 238,
+      "pos": 65,
+      "repo": "smartystreets__smartystreets-python-sdk",
+      "row": 4463,
+      "shard": 8,
+      "task": "smartystreets__smartystreets-python-sdk-28",
+      "unit": "aefbd93406b8ee79e351da2553c2d5bf8672c25ba1952ac6c4a2e23dd062448d"
+    },
+    {
+      "chunk": 17,
+      "id": "93c67c484e37777694096a636edeb617c1821ef2960088e4854a8057367f87a8",
+      "length": 1001,
+      "pos": 15,
+      "repo": "snakemake__snakemake",
+      "row": 4505,
+      "shard": 8,
+      "task": "snakemake__snakemake-469",
+      "unit": "836746b953c9f399577484e1112b1691431957a6d0a55d0f78b87c59f5a46cdb"
+    },
+    {
+      "chunk": 17,
+      "id": "91a650fd724e2567f73e75241cbb4e77dbe4e3cc4de377b85412be283532907a",
+      "length": 1170,
+      "pos": 33,
+      "repo": "snakemake__snakemake",
+      "row": 4484,
+      "shard": 8,
+      "task": "snakemake__snakemake-469",
+      "unit": "2790b20f7be3d3f3f6d10e4422b34d88877a133575771e80af52fdd92826b700"
+    },
+    {
+      "chunk": 17,
+      "id": "2985cb0408d8e423cfbfbeb0b50f8b72a3344c039847094bc921f728468a186a",
+      "length": 1121,
+      "pos": 11,
+      "repo": "zarr-developers__zarr-python",
+      "row": 4602,
+      "shard": 8,
+      "task": "zarr-developers__zarr-python-1397",
+      "unit": "906d0bdc9e84d384da6f575c8ebb442ec93d6eb6d537875c967ba1d28e899564"
+    },
+    {
+      "chunk": 17,
+      "id": "032bf911f961ff1b961eee8db9b1586b4d84f18dbd2c96e2782d7ea2904d05c0",
+      "length": 934,
+      "pos": 55,
+      "repo": "vitalik__django-ninja",
+      "row": 4555,
+      "shard": 8,
+      "task": "vitalik__django-ninja-838",
+      "unit": "4d1e3031c121c59905342c7b60f652b5f67a14dd4d26b16a503f4caa712d6a89"
+    }
+  ],
+  "chunk": 17,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2006,
+        "arrivals": 4576,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 100,
+        "dual_changed": 39,
+        "outside_prefix": 99
+      },
+      "repositories": [
+        "robotframework__SeleniumLibrary",
+        "simphony__simphony-remote",
+        "snakemake__snakemake",
+        "zarr-developers__zarr-python"
+      ],
+      "tasks": [
+        "robotframework__SeleniumLibrary-1431",
+        "simphony__simphony-remote-117",
+        "snakemake__snakemake-469",
+        "zarr-developers__zarr-python-1397"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2006,
+        "arrivals": 4576,
+        "at_least_1024_rows": 28,
+        "distinct_origins": 338,
+        "dual_changed": 88,
+        "outside_prefix": 219
+      },
+      "repositories": [
+        "robotframework__SeleniumLibrary",
+        "simphony__simphony-remote",
+        "smartystreets__smartystreets-python-sdk",
+        "snakemake__snakemake",
+        "softlayer__softlayer-python",
+        "tableau__server-client-python",
+        "vitalik__django-ninja",
+        "zarr-developers__zarr-python"
+      ],
+      "tasks": [
+        "robotframework__SeleniumLibrary-1431",
+        "simphony__simphony-remote-117",
+        "smartystreets__smartystreets-python-sdk-28",
+        "snakemake__snakemake-469",
+        "softlayer__softlayer-python-2126",
+        "tableau__server-client-python-274",
+        "vitalik__django-ninja-838",
+        "zarr-developers__zarr-python-1397"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2006,
+        "arrivals": 4576,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 22,
+        "dual_changed": 12,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "scottwernervt__favicon",
+        "simphony__simphony-remote",
+        "snakemake__snakemake"
+      ],
+      "tasks": [
+        "scottwernervt__favicon-17",
+        "simphony__simphony-remote-117",
+        "snakemake__snakemake-469"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2006,
+        "arrivals": 4576,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 314,
+        "dual_changed": 51,
+        "outside_prefix": 206
+      },
+      "repositories": [
+        "scottwernervt__favicon",
+        "simphony__simphony-remote",
+        "smartystreets__smartystreets-python-sdk",
+        "snakemake__snakemake",
+        "springload__draftjs_exporter",
+        "vitalik__django-ninja",
+        "zarr-developers__zarr-python"
+      ],
+      "tasks": [
+        "scottwernervt__favicon-17",
+        "simphony__simphony-remote-117",
+        "smartystreets__smartystreets-python-sdk-28",
+        "snakemake__snakemake-469",
+        "springload__draftjs_exporter-107",
+        "vitalik__django-ninja-838",
+        "zarr-developers__zarr-python-1397"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2006,
+        "arrivals": 4576,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 72,
+        "dual_changed": 27,
+        "outside_prefix": 72
+      },
+      "repositories": [
+        "scottwernervt__favicon",
+        "simphony__simphony-remote",
+        "snakemake__snakemake",
+        "zarr-developers__zarr-python"
+      ],
+      "tasks": [
+        "scottwernervt__favicon-17",
+        "simphony__simphony-remote-117",
+        "snakemake__snakemake-469",
+        "zarr-developers__zarr-python-1397"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2006,
+        "arrivals": 4576,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 332,
+        "dual_changed": 76,
+        "outside_prefix": 189
+      },
+      "repositories": [
+        "robotframework__SeleniumLibrary",
+        "scottwernervt__favicon",
+        "simphony__simphony-remote",
+        "smartystreets__smartystreets-python-sdk",
+        "snakemake__snakemake",
+        "softlayer__softlayer-python",
+        "springload__draftjs_exporter",
+        "vitalik__django-ninja",
+        "zarr-developers__zarr-python"
+      ],
+      "tasks": [
+        "robotframework__SeleniumLibrary-1431",
+        "scottwernervt__favicon-17",
+        "simphony__simphony-remote-117",
+        "smartystreets__smartystreets-python-sdk-28",
+        "snakemake__snakemake-469",
+        "softlayer__softlayer-python-2126",
+        "springload__draftjs_exporter-107",
+        "vitalik__django-ninja-838",
+        "zarr-developers__zarr-python-1397"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "86bccd8a08062d19d6be2727e78c748056e4c00254b463513befff80a17c74c4",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

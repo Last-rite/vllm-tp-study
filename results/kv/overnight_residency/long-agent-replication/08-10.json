@@ -1,0 +1,244 @@
+{
+  "candidates": [
+    {
+      "chunk": 10,
+      "id": "01aebe9381e700c19b6ee2c99099d2bf56216e65e8b5bdf320427ca94511e0c2",
+      "length": 417,
+      "pos": 61,
+      "repo": "mgcth__mysgen",
+      "row": 2587,
+      "shard": 8,
+      "task": "mgcth__mysgen-49",
+      "unit": "446d123b8d401afdd04bb6be79acd512b04010b5c6c8f502de746bc0ad5d70d0"
+    },
+    {
+      "chunk": 10,
+      "id": "1108d75450bfa6885fc3b2fd492edc0f99df3c460ab37b6942c8915c0f7967ce",
+      "length": 628,
+      "pos": 7,
+      "repo": "mirumee__ariadne",
+      "row": 2634,
+      "shard": 8,
+      "task": "mirumee__ariadne-266",
+      "unit": "4da20b7a14634871fbbb3bc7cb1520e11988de52e48e4f8a69781c40af1dd25a"
+    },
+    {
+      "chunk": 10,
+      "id": "ace6c88bd4194db15bc67c6dc907a1ae290ecf557d8e5fbaa969be116c402de6",
+      "length": 651,
+      "pos": 53,
+      "repo": "numpy__numpydoc",
+      "row": 2711,
+      "shard": 8,
+      "task": "numpy__numpydoc-347",
+      "unit": "e772cd5d575857e56d30279857eeb7a46edbf5b1b5441cb66bca344d4b51788a"
+    },
+    {
+      "chunk": 10,
+      "id": "6baaefb2cdd052f1d1069ad8efb6d1e5b90c4aab227fe503bd8d2446bd7c1d7f",
+      "length": 873,
+      "pos": 39,
+      "repo": "mkdocs__mkdocs",
+      "row": 2647,
+      "shard": 8,
+      "task": "mkdocs__mkdocs-1018",
+      "unit": "243011748d083f9102d53a90cf6f4abf0ce119b7bf997f8c2ff727cff0804a38"
+    },
+    {
+      "chunk": 10,
+      "id": "39f4bf12aed9da1f3742ff45dfee971a5a943bb6bd0b5a479a3d6aaf1ca3362e",
+      "length": 1307,
+      "pos": 37,
+      "repo": "pydantic__pydantic",
+      "row": 2806,
+      "shard": 8,
+      "task": "pydantic__pydantic-3642",
+      "unit": "991bdaa53e990566b39f5fb95cbf89ff5a405457fb3e0bf5a5b0a56cd23e8f02"
+    },
+    {
+      "chunk": 10,
+      "id": "80c355dac9fd68d9824afbf280eb955ee568403162bbf25071dfc778db31ac93",
+      "length": 315,
+      "pos": 115,
+      "repo": "palantir__python-language-server",
+      "row": 2730,
+      "shard": 8,
+      "task": "palantir__python-language-server-146",
+      "unit": "f734404754fc30aaca2807419abe1d134b0c191790f21b0efd8cdfe2d0345200"
+    },
+    {
+      "chunk": 10,
+      "id": "16608a1148f2645aaf4681bc127aa0a7db39f8673039d35ab92dc6514e6a945b",
+      "length": 483,
+      "pos": 41,
+      "repo": "nipy__nipype",
+      "row": 2694,
+      "shard": 8,
+      "task": "nipy__nipype-2375",
+      "unit": "f3db4c02534b875bc3f14c855add7445f5157bea04091c5785009b560a3acaeb"
+    },
+    {
+      "chunk": 10,
+      "id": "1147539267f6970052fe3ca58a3e3810fe085e107931d8ff1dbb2cae9d1bf8f1",
+      "length": 675,
+      "pos": 63,
+      "repo": "pre-commit__pre-commit",
+      "row": 2752,
+      "shard": 8,
+      "task": "pre-commit__pre-commit-1299",
+      "unit": "11c5a11623642d588d7d20220416fabb3c2a6d1f560fa1025ab3b41ecc34d974"
+    }
+  ],
+  "chunk": 10,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2392,
+        "arrivals": 5576,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 31,
+        "dual_changed": 5,
+        "outside_prefix": 26
+      },
+      "repositories": [
+        "mgcth__mysgen",
+        "mirumee__ariadne",
+        "numpy__numpydoc"
+      ],
+      "tasks": [
+        "mgcth__mysgen-49",
+        "mirumee__ariadne-266",
+        "numpy__numpydoc-347"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2392,
+        "arrivals": 5576,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 316,
+        "dual_changed": 49,
+        "outside_prefix": 147
+      },
+      "repositories": [
+        "mgcth__mysgen",
+        "mirumee__ariadne",
+        "nipy__nipype",
+        "numpy__numpydoc",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mgcth__mysgen-49",
+        "mirumee__ariadne-266",
+        "nipy__nipype-2375",
+        "numpy__numpydoc-347",
+        "pydantic__pydantic-3642"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2392,
+        "arrivals": 5576,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 21,
+        "dual_changed": 3,
+        "outside_prefix": 10
+      },
+      "repositories": [
+        "numpy__numpydoc",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "numpy__numpydoc-347",
+        "pydantic__pydantic-3642"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2392,
+        "arrivals": 5576,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 286,
+        "dual_changed": 49,
+        "outside_prefix": 161
+      },
+      "repositories": [
+        "mgcth__mysgen",
+        "mirumee__ariadne",
+        "mkdocs__mkdocs",
+        "nipy__nipype",
+        "numpy__numpydoc",
+        "palantir__python-language-server",
+        "pre-commit__pre-commit",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mgcth__mysgen-49",
+        "mirumee__ariadne-266",
+        "mkdocs__mkdocs-1018",
+        "nipy__nipype-2375",
+        "numpy__numpydoc-347",
+        "palantir__python-language-server-146",
+        "pre-commit__pre-commit-1299",
+        "pydantic__pydantic-3642"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2392,
+        "arrivals": 5576,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 24,
+        "dual_changed": 7,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "mgcth__mysgen",
+        "mirumee__ariadne",
+        "numpy__numpydoc"
+      ],
+      "tasks": [
+        "mgcth__mysgen-49",
+        "mirumee__ariadne-266",
+        "numpy__numpydoc-347"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2392,
+        "arrivals": 5576,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 335,
+        "dual_changed": 47,
+        "outside_prefix": 155
+      },
+      "repositories": [
+        "mgcth__mysgen",
+        "mirumee__ariadne",
+        "mkdocs__mkdocs",
+        "nipy__nipype",
+        "numpy__numpydoc",
+        "palantir__python-language-server",
+        "pre-commit__pre-commit",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mgcth__mysgen-49",
+        "mirumee__ariadne-266",
+        "mkdocs__mkdocs-1018",
+        "nipy__nipype-2375",
+        "numpy__numpydoc-347",
+        "palantir__python-language-server-146",
+        "pre-commit__pre-commit-1299",
+        "pydantic__pydantic-2567",
+        "pydantic__pydantic-3642"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "702982b11bed938260063f3697f94d5be223c3b577ac27cb5f02ce30b96c3775",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

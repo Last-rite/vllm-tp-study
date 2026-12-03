@@ -1,0 +1,248 @@
+{
+  "candidates": [
+    {
+      "chunk": 25,
+      "id": "ed623d4823ac515af973ddc688cd851f17a78db7727a98af0adfa69bc655ab6a",
+      "length": 1233,
+      "pos": 7,
+      "repo": "pika__pika",
+      "row": 6452,
+      "shard": 10,
+      "task": "pika__pika-1386",
+      "unit": "4e65c1f65070de9d7081f0c8ad6d5ff8450fa36c037e20fba2ada18e27c95348"
+    },
+    {
+      "chunk": 25,
+      "id": "54a8af603da96a1b6d5290f382bf91fcf9fba9668d3eddcb86dbce94b22e0958",
+      "length": 950,
+      "pos": 13,
+      "repo": "psf__black",
+      "row": 6596,
+      "shard": 10,
+      "task": "psf__black-4176",
+      "unit": "7310be2969590a98448a43ce4d4123f5bb13088dbb6a4fbcbf2b3ba097a49d99"
+    },
+    {
+      "chunk": 25,
+      "id": "0676aca7ef2b5971a37ef461eedb4c827a314cca63bb174f9285eb3cbfe33ba6",
+      "length": 954,
+      "pos": 15,
+      "repo": "peopledoc__vault-cli",
+      "row": 6431,
+      "shard": 10,
+      "task": "peopledoc__vault-cli-111",
+      "unit": "e8c4df1068efbde2f6773063ef0c3dfe01b7af3cab3e77369edb8c5efb2c5b89"
+    },
+    {
+      "chunk": 25,
+      "id": "2e41c2cf5e4f94938877bf26380aee29940bd11c8d8eae692dc2efd0f6f37552",
+      "length": 321,
+      "pos": 49,
+      "repo": "pimutils__khal",
+      "row": 6493,
+      "shard": 10,
+      "task": "pimutils__khal-1074",
+      "unit": "13bbae5bd458f98d7e1b61c5b665d7cf93196aaa6e3afa31dd0b1be06cb4c869"
+    },
+    {
+      "chunk": 25,
+      "id": "3c86894801ab59e864968795cfd648cb738c1fcff53a8753c52a728f9c93a024",
+      "length": 831,
+      "pos": 31,
+      "repo": "pri22296__beautifultable",
+      "row": 6555,
+      "shard": 10,
+      "task": "pri22296__beautifultable-111",
+      "unit": "1e0f291da4e8caaa925245d9e245d9645db63b9986f652148a23b757f9fbbc0e"
+    },
+    {
+      "chunk": 25,
+      "id": "477a3d697c7344e228ade3c844167b6719253dca24210537ce6476c9187e4150",
+      "length": 1271,
+      "pos": 25,
+      "repo": "pydantic__pydantic",
+      "row": 6651,
+      "shard": 10,
+      "task": "pydantic__pydantic-1148",
+      "unit": "45f640ac8faec72dd0ec5ab671d3da5b2e760d7d3c08bdfa874985d042a17e3d"
+    },
+    {
+      "chunk": 25,
+      "id": "786297c490d9d3a1a8014a74db90a25010afcc48df90d6fbf8d9a59b3a2d03bb",
+      "length": 1147,
+      "pos": 91,
+      "repo": "pimutils__khal",
+      "row": 6519,
+      "shard": 10,
+      "task": "pimutils__khal-1074",
+      "unit": "c6a960c4fef9bbbeddb270e695d72552c445e154f7f7388f969347b8f51fc550"
+    },
+    {
+      "chunk": 25,
+      "id": "153d73039a8e9badf446bf1c401a2e05aa8d79474996a16bc4175bc3fc6639c2",
+      "length": 1213,
+      "pos": 19,
+      "repo": "pri22296__beautifultable",
+      "row": 6530,
+      "shard": 10,
+      "task": "pri22296__beautifultable-111",
+      "unit": "a0043ad02ff14bd1b6817fcda7551de7619c3a4d0afca972ad697b93f29765a7"
+    },
+    {
+      "chunk": 25,
+      "id": "11a47993f53b2c6791b225b4916d9855653da6ac4d2acc5d23a2ce14ca21474b",
+      "length": 512,
+      "pos": 75,
+      "repo": "pydantic__pydantic",
+      "row": 6647,
+      "shard": 10,
+      "task": "pydantic__pydantic-1148",
+      "unit": "e802ca757ffb61f075176049733988ac3c05a907a27c353164966e4d27a166fe"
+    }
+  ],
+  "chunk": 25,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2403,
+        "arrivals": 7197,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 78,
+        "dual_changed": 23,
+        "outside_prefix": 61
+      },
+      "repositories": [
+        "peopledoc__vault-cli",
+        "pimutils__khal",
+        "pri22296__beautifultable",
+        "psf__black",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "peopledoc__vault-cli-111",
+        "pimutils__khal-1074",
+        "pri22296__beautifultable-111",
+        "psf__black-4176",
+        "pydantic__pydantic-1148"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2403,
+        "arrivals": 7197,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 529,
+        "dual_changed": 120,
+        "outside_prefix": 275
+      },
+      "repositories": [
+        "peopledoc__vault-cli",
+        "pimutils__khal",
+        "pri22296__beautifultable",
+        "psf__black",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "peopledoc__vault-cli-111",
+        "pimutils__khal-1074",
+        "pri22296__beautifultable-111",
+        "psf__black-4176",
+        "pydantic__pydantic-1148"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2403,
+        "arrivals": 7197,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 12,
+        "dual_changed": 5,
+        "outside_prefix": 12
+      },
+      "repositories": [
+        "peopledoc__vault-cli",
+        "pri22296__beautifultable"
+      ],
+      "tasks": [
+        "peopledoc__vault-cli-111",
+        "pri22296__beautifultable-111"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2403,
+        "arrivals": 7197,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 480,
+        "dual_changed": 123,
+        "outside_prefix": 307
+      },
+      "repositories": [
+        "peopledoc__vault-cli",
+        "pika__pika",
+        "pimutils__khal",
+        "pri22296__beautifultable",
+        "psf__black",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "peopledoc__vault-cli-111",
+        "pika__pika-1386",
+        "pimutils__khal-1074",
+        "pri22296__beautifultable-111",
+        "psf__black-4176",
+        "pydantic__pydantic-1148"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2403,
+        "arrivals": 7197,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 73,
+        "dual_changed": 19,
+        "outside_prefix": 50
+      },
+      "repositories": [
+        "peopledoc__vault-cli",
+        "pri22296__beautifultable",
+        "psf__black"
+      ],
+      "tasks": [
+        "peopledoc__vault-cli-111",
+        "pri22296__beautifultable-111",
+        "psf__black-4176"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2403,
+        "arrivals": 7197,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 454,
+        "dual_changed": 100,
+        "outside_prefix": 249
+      },
+      "repositories": [
+        "peopledoc__vault-cli",
+        "pimutils__khal",
+        "pri22296__beautifultable",
+        "psf__black",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "peopledoc__vault-cli-111",
+        "pimutils__khal-1074",
+        "pri22296__beautifultable-111",
+        "psf__black-4176",
+        "pydantic__pydantic-1148"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "008a52578104d52481517aee49fdeca22436fb0be33ed7775308dcb54d346d0c",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

@@ -1,0 +1,221 @@
+{
+  "candidates": [
+    {
+      "chunk": 4,
+      "id": "5836292e82ac60110a516f8dce16438ef1b8ec8bfad24badd1b91257d3830b37",
+      "length": 979,
+      "pos": 91,
+      "repo": "canonical__charmcraft",
+      "row": 1064,
+      "shard": 11,
+      "task": "canonical__charmcraft-545",
+      "unit": "38b354ac44813ddd595d9bb88e5aa9b3d05287f13729309489c5298ac044f316"
+    },
+    {
+      "chunk": 4,
+      "id": "014ab0417eedae11b0ef9b58b9d4ca2b05d1afce1cffa924b51692fab612a438",
+      "length": 764,
+      "pos": 55,
+      "repo": "cunla__fakeredis-py",
+      "row": 1170,
+      "shard": 11,
+      "task": "cunla__fakeredis-py-127",
+      "unit": "505fd4a6d0dcf22e691cc6d108adc0931aad1d0c0534db0b0d009f725d982b49"
+    },
+    {
+      "chunk": 4,
+      "id": "0deb4b5baeb63b5549206132a918aa47547e559e5eb605c03779b1fc031b3e79",
+      "length": 1133,
+      "pos": 51,
+      "repo": "deepchem__deepchem",
+      "row": 1234,
+      "shard": 11,
+      "task": "deepchem__deepchem-2979",
+      "unit": "7535bd9ba11157b0d5f675a438e80595000753cbf7a104d8a6d3756fc3206b03"
+    },
+    {
+      "chunk": 4,
+      "id": "1272b7522248ce2aa25d2ce4037abdad9d338dba8d1cc6f8f98b44bebe024a38",
+      "length": 1146,
+      "pos": 53,
+      "repo": "construct__construct",
+      "row": 1118,
+      "shard": 11,
+      "task": "construct__construct-1040",
+      "unit": "368ff057a0ebb4684d9b1dee0103e7fd33f138c557687f6f97e64e781b28ced4"
+    },
+    {
+      "chunk": 4,
+      "id": "25f6b28da7bdf9be8d5778335d49f9a7d584eb5ce29ff0437ca124789b098a99",
+      "length": 338,
+      "pos": 95,
+      "repo": "construct__construct",
+      "row": 1119,
+      "shard": 11,
+      "task": "construct__construct-1040",
+      "unit": "f833cfe9cbb7f5a8863c4a9d5182d7a5643ecbacf62fc2281c896ad2666f0f07"
+    },
+    {
+      "chunk": 4,
+      "id": "13ad6b277410fd3f9393e8436f58620528ea827aac1d108607f1c72107256fbb",
+      "length": 342,
+      "pos": 37,
+      "repo": "cookiecutter__cookiecutter",
+      "row": 1143,
+      "shard": 11,
+      "task": "cookiecutter__cookiecutter-2029",
+      "unit": "af748fff2458d6636464da5bed3bc772c61eb000c921f4bd5c26206898cd1f67"
+    },
+    {
+      "chunk": 4,
+      "id": "75f3f43a3a7bb8da81cb4f746bf394022a504c95644cf25fa9ef5f0384f21013",
+      "length": 642,
+      "pos": 47,
+      "repo": "deepchem__deepchem",
+      "row": 1221,
+      "shard": 11,
+      "task": "deepchem__deepchem-2979",
+      "unit": "ea334f21acf120b621911dc6052015743ea9825683d5f97ea445a0aa264a4508"
+    },
+    {
+      "chunk": 4,
+      "id": "16521f608c066d754f86bdcb4daf733a0eb36ad4b70e1c697f6e9aed6d279ead",
+      "length": 872,
+      "pos": 41,
+      "repo": "corteva__rioxarray",
+      "row": 1151,
+      "shard": 11,
+      "task": "corteva__rioxarray-346",
+      "unit": "2a75c926c093c4379b1c3b45524ddc1a37b80c3cc28d3e9436a112e2b9be55f8"
+    }
+  ],
+  "chunk": 4,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3184,
+        "arrivals": 8012,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 18,
+        "dual_changed": 2,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "canonical__charmcraft"
+      ],
+      "tasks": [
+        "canonical__charmcraft-545"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3184,
+        "arrivals": 8012,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 572,
+        "dual_changed": 89,
+        "outside_prefix": 239
+      },
+      "repositories": [
+        "canonical__charmcraft",
+        "construct__construct",
+        "cookiecutter__cookiecutter",
+        "corteva__rioxarray",
+        "cunla__fakeredis-py",
+        "deepchem__deepchem",
+        "dr-prodigy__python-holidays"
+      ],
+      "tasks": [
+        "canonical__charmcraft-545",
+        "construct__construct-1040",
+        "cookiecutter__cookiecutter-2029",
+        "corteva__rioxarray-346",
+        "cunla__fakeredis-py-127",
+        "deepchem__deepchem-2979",
+        "dr-prodigy__python-holidays-555"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3184,
+        "arrivals": 8012
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3184,
+        "arrivals": 8012,
+        "at_least_1024_rows": 26,
+        "distinct_origins": 433,
+        "dual_changed": 80,
+        "outside_prefix": 235
+      },
+      "repositories": [
+        "canonical__charmcraft",
+        "construct__construct",
+        "cookiecutter__cookiecutter",
+        "corteva__rioxarray",
+        "cunla__fakeredis-py",
+        "deepchem__deepchem"
+      ],
+      "tasks": [
+        "canonical__charmcraft-545",
+        "construct__construct-1040",
+        "cookiecutter__cookiecutter-2029",
+        "corteva__rioxarray-346",
+        "cunla__fakeredis-py-127",
+        "deepchem__deepchem-2979"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3184,
+        "arrivals": 8012,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 18,
+        "dual_changed": 7,
+        "outside_prefix": 15
+      },
+      "repositories": [
+        "cunla__fakeredis-py"
+      ],
+      "tasks": [
+        "cunla__fakeredis-py-127"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3184,
+        "arrivals": 8012,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 536,
+        "dual_changed": 66,
+        "outside_prefix": 219
+      },
+      "repositories": [
+        "canonical__charmcraft",
+        "construct__construct",
+        "cookiecutter__cookiecutter",
+        "corteva__rioxarray",
+        "cunla__fakeredis-py",
+        "deepchem__deepchem"
+      ],
+      "tasks": [
+        "canonical__charmcraft-545",
+        "construct__construct-1040",
+        "cookiecutter__cookiecutter-2029",
+        "corteva__rioxarray-346",
+        "cunla__fakeredis-py-127",
+        "deepchem__deepchem-2979"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "5ec57c674530b801d0b7682b9ab86201a900b64830e6b2124332619366135b41",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

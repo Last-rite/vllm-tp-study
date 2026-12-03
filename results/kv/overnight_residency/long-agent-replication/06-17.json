@@ -1,0 +1,249 @@
+{
+  "candidates": [
+    {
+      "chunk": 17,
+      "id": "0c2022954b971b22570497458c9d2973e2b5a4c125e39e25c07ee1d22e7de29a",
+      "length": 970,
+      "pos": 21,
+      "repo": "nficano__humps",
+      "row": 4449,
+      "shard": 6,
+      "task": "nficano__humps-194",
+      "unit": "0f014c9e58515048c5338f68532fcaba9752dd947fa92f3b01a57489380504f1"
+    },
+    {
+      "chunk": 17,
+      "id": "0194db856404e4ea0543d13ecf5dd509c2b6fd636b237e2f7eb101bbd228e3bf",
+      "length": 1084,
+      "pos": 17,
+      "repo": "nficano__humps",
+      "row": 4471,
+      "shard": 6,
+      "task": "nficano__humps-194",
+      "unit": "6f6a0ac393139d7b5f540e0e50c7a876c507afd8a608c3826b481d79bd6811eb"
+    },
+    {
+      "chunk": 17,
+      "id": "036ebe8fc066b8f4deea8dd95e4895bf53e6fe89b2690d32569b4e205ffcce7d",
+      "length": 400,
+      "pos": 33,
+      "repo": "pydantic__pydantic",
+      "row": 4607,
+      "shard": 6,
+      "task": "pydantic__pydantic-3946",
+      "unit": "80c1b109b600cccc7a5f223a71b87506801332033fecdde091042a97d69b460a"
+    },
+    {
+      "chunk": 17,
+      "id": "67ec99e8efdd059ed9a3bde65b4ebeeb740aa78f1263ca2e9773d55fbf572c4a",
+      "length": 1222,
+      "pos": 11,
+      "repo": "pydantic__pydantic",
+      "row": 4590,
+      "shard": 6,
+      "task": "pydantic__pydantic-3946",
+      "unit": "22db51934461a1484493d6c3a2f4a788f832bc64ed0347d98558acaf71ad9812"
+    },
+    {
+      "chunk": 17,
+      "id": "025aaf9a61975e4bf7e1ea2bb1566e9531e5c5d8b66627ac9a09376931a6a13b",
+      "length": 983,
+      "pos": 19,
+      "repo": "mirumee__prices",
+      "row": 4363,
+      "shard": 6,
+      "task": "mirumee__prices-26",
+      "unit": "fc76461474aee03f95d294dc8733ab24ea1c25f9e0d2d821372bcb37edfc4603"
+    },
+    {
+      "chunk": 17,
+      "id": "3ccc9b5a11c82d845518d557b88b53a6b37dcb41fcfd9978aa0ae23962bfcf29",
+      "length": 402,
+      "pos": 35,
+      "repo": "pydantic__pydantic",
+      "row": 4588,
+      "shard": 6,
+      "task": "pydantic__pydantic-2114",
+      "unit": "59f5c69037689d96566c3250e10eeae4f0f597d3743d2f5fb8f4e4df7aa46cc7"
+    },
+    {
+      "chunk": 17,
+      "id": "205af55ed242f6b3d6c2525c7507d3241360a6f296a69de788ff098ed8e161db",
+      "length": 494,
+      "pos": 69,
+      "repo": "mwouts__jupytext",
+      "row": 4427,
+      "shard": 6,
+      "task": "mwouts__jupytext-380",
+      "unit": "53a41da83b502afb20a6a807f0dcfdf26bafadcdec880075d39344d46c536918"
+    },
+    {
+      "chunk": 17,
+      "id": "0529e27db1549eeae21293d118748819d063580132772c291662de5ddab611e0",
+      "length": 421,
+      "pos": 55,
+      "repo": "openfoodfacts__openfoodfacts-python",
+      "row": 4515,
+      "shard": 6,
+      "task": "openfoodfacts__openfoodfacts-python-26",
+      "unit": "599dc757f68fabd26bf218f30004959c5368df87de30caf8d68590e9001ba06e"
+    },
+    {
+      "chunk": 17,
+      "id": "08d102c4ae8cc42357dee32c7f931b9f794b90e671050fa618cbc45b2f9609a8",
+      "length": 517,
+      "pos": 89,
+      "repo": "numpy__numpydoc",
+      "row": 4493,
+      "shard": 6,
+      "task": "numpy__numpydoc-286",
+      "unit": "b58c77fefb9824227a2f6441e1ba4c497999a4253100f3f1bdb0b28cdff6d8b1"
+    }
+  ],
+  "chunk": 17,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2207,
+        "arrivals": 5803,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 52,
+        "dual_changed": 29,
+        "outside_prefix": 50
+      },
+      "repositories": [
+        "mirumee__prices",
+        "nficano__humps"
+      ],
+      "tasks": [
+        "mirumee__prices-26",
+        "nficano__humps-194"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2207,
+        "arrivals": 5803,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 391,
+        "dual_changed": 88,
+        "outside_prefix": 223
+      },
+      "repositories": [
+        "mirumee__prices",
+        "mwouts__jupytext",
+        "nficano__humps",
+        "numpy__numpydoc",
+        "openfoodfacts__openfoodfacts-python",
+        "pckroon__pysmiles",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mirumee__prices-26",
+        "mwouts__jupytext-380",
+        "nficano__humps-194",
+        "numpy__numpydoc-286",
+        "openfoodfacts__openfoodfacts-python-26",
+        "pckroon__pysmiles-24",
+        "pydantic__pydantic-2114",
+        "pydantic__pydantic-3946"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2207,
+        "arrivals": 5803,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 7,
+        "dual_changed": 1,
+        "outside_prefix": 7
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-3946"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2207,
+        "arrivals": 5803,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 453,
+        "dual_changed": 112,
+        "outside_prefix": 272
+      },
+      "repositories": [
+        "mirumee__prices",
+        "mwouts__jupytext",
+        "nficano__humps",
+        "numpy__numpydoc",
+        "openfoodfacts__openfoodfacts-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mirumee__prices-26",
+        "mwouts__jupytext-380",
+        "nficano__humps-194",
+        "numpy__numpydoc-286",
+        "openfoodfacts__openfoodfacts-python-26",
+        "pydantic__pydantic-2114",
+        "pydantic__pydantic-3946"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2207,
+        "arrivals": 5803,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 78,
+        "dual_changed": 25,
+        "outside_prefix": 46
+      },
+      "repositories": [
+        "mirumee__prices",
+        "nficano__humps",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mirumee__prices-26",
+        "nficano__humps-194",
+        "pydantic__pydantic-3946"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2207,
+        "arrivals": 5803,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 408,
+        "dual_changed": 93,
+        "outside_prefix": 229
+      },
+      "repositories": [
+        "mirumee__prices",
+        "mwouts__jupytext",
+        "nficano__humps",
+        "numpy__numpydoc",
+        "openfoodfacts__openfoodfacts-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mirumee__prices-26",
+        "mwouts__jupytext-380",
+        "nficano__humps-194",
+        "numpy__numpydoc-286",
+        "openfoodfacts__openfoodfacts-python-26",
+        "pydantic__pydantic-2114",
+        "pydantic__pydantic-3946"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "7f9d48cc0397fb0b82af344be433fdc920817edb312e977bde20c01bebd16b45",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 6,
+  "source": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

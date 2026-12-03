@@ -1,0 +1,206 @@
+{
+  "candidates": [
+    {
+      "chunk": 4,
+      "id": "066058a46f5f508a6da0252ab9dbfa4a2cb65c5295ac203971792180c4ba9848",
+      "length": 1136,
+      "pos": 5,
+      "repo": "agronholm__anyio",
+      "row": 1181,
+      "shard": 6,
+      "task": "agronholm__anyio-273",
+      "unit": "200e17b7e20b4f6d67b123dd434e6dbaae2c282a38a2a06c6c64d43ec3406c09"
+    },
+    {
+      "chunk": 4,
+      "id": "4cf5f2af2d5ea8b43ba2485069379439ab206ca4d672054400fc1898bc0f3ab1",
+      "length": 232,
+      "pos": 19,
+      "repo": "asottile__all-repos",
+      "row": 1275,
+      "shard": 6,
+      "task": "asottile__all-repos-91",
+      "unit": "3cbe667550783281087a614d8da4d279bff484965f4929c3b3dabbcccf64bde5"
+    },
+    {
+      "chunk": 4,
+      "id": "27f8b25b37751654be2c3f657863a97812adeb9b61ad405eab2d7d99914793d3",
+      "length": 440,
+      "pos": 99,
+      "repo": "Textualize__textual",
+      "row": 1108,
+      "shard": 6,
+      "task": "Textualize__textual-3965",
+      "unit": "212f40128c11f902e70c469655f5cbfadd8447e8d32585fc9b6f5320a2c5ea5e"
+    },
+    {
+      "chunk": 4,
+      "id": "1221bcd1a659efab09ce175681847341424b2fe7734fce49937adb3cfedd6c41",
+      "length": 1437,
+      "pos": 7,
+      "repo": "UC-Davis-molecular-computing__scadnano-python-package",
+      "row": 1127,
+      "shard": 6,
+      "task": "UC-Davis-molecular-computing__scadnano-python-package-269",
+      "unit": "eded861191ed3e38ad1003f8a5adbf91bc555d45d1ba9f9ab37560ba942adb5a"
+    },
+    {
+      "chunk": 4,
+      "id": "13e3943e784e651fa8bb3cd4105a85dcce2d5654b2e8b6534ddc2833105a3134",
+      "length": 965,
+      "pos": 71,
+      "repo": "agronholm__anyio",
+      "row": 1206,
+      "shard": 6,
+      "task": "agronholm__anyio-597",
+      "unit": "0f115cdd787eb92bd0a15ef4565453f9a90702b2a4584b3279bf0740809e2e7f"
+    },
+    {
+      "chunk": 4,
+      "id": "b341651dc2dc4f228df5303b56c046e4142f3f8fad37cbe2426b2527d96294a8",
+      "length": 1121,
+      "pos": 29,
+      "repo": "agronholm__anyio",
+      "row": 1203,
+      "shard": 6,
+      "task": "agronholm__anyio-597",
+      "unit": "bc7f072768f0f42094d103de70e8b1a861d017c327fdb4998d10d42347fb9a37"
+    },
+    {
+      "chunk": 4,
+      "id": "56822019efa6da77cba749068ccb0b1f1a0bc67ceff306643712d337719e1a3e",
+      "length": 1161,
+      "pos": 9,
+      "repo": "Textualize__textual",
+      "row": 1062,
+      "shard": 6,
+      "task": "Textualize__textual-2532",
+      "unit": "7d42ce9854db1a73cbad8c239a30ffb49195a63d0e590b7c4ee72b3d5944c725"
+    }
+  ],
+  "chunk": 4,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2236,
+        "arrivals": 4385,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 27,
+        "dual_changed": 7,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "Textualize__textual",
+        "agronholm__anyio"
+      ],
+      "tasks": [
+        "Textualize__textual-2532",
+        "agronholm__anyio-273",
+        "agronholm__anyio-597"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2236,
+        "arrivals": 4385,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 175,
+        "dual_changed": 44,
+        "outside_prefix": 135
+      },
+      "repositories": [
+        "Textualize__textual",
+        "Viatorus__quom",
+        "agronholm__anyio",
+        "asottile__all-repos"
+      ],
+      "tasks": [
+        "Textualize__textual-2532",
+        "Textualize__textual-3965",
+        "Viatorus__quom-44",
+        "agronholm__anyio-273",
+        "agronholm__anyio-597",
+        "asottile__all-repos-91"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2236,
+        "arrivals": 4385
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2236,
+        "arrivals": 4385,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 233,
+        "dual_changed": 40,
+        "outside_prefix": 161
+      },
+      "repositories": [
+        "Textualize__textual",
+        "UC-Davis-molecular-computing__scadnano-python-package",
+        "agronholm__anyio",
+        "asottile__all-repos"
+      ],
+      "tasks": [
+        "Textualize__textual-2532",
+        "Textualize__textual-3965",
+        "UC-Davis-molecular-computing__scadnano-python-package-269",
+        "agronholm__anyio-273",
+        "agronholm__anyio-597",
+        "asottile__all-repos-91"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2236,
+        "arrivals": 4385,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 44,
+        "dual_changed": 13,
+        "outside_prefix": 41
+      },
+      "repositories": [
+        "Textualize__textual",
+        "agronholm__anyio",
+        "asottile__all-repos"
+      ],
+      "tasks": [
+        "Textualize__textual-2532",
+        "agronholm__anyio-273",
+        "agronholm__anyio-597",
+        "asottile__all-repos-91"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2236,
+        "arrivals": 4385,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 194,
+        "dual_changed": 42,
+        "outside_prefix": 131
+      },
+      "repositories": [
+        "Textualize__textual",
+        "agronholm__anyio"
+      ],
+      "tasks": [
+        "Textualize__textual-2532",
+        "Textualize__textual-3965",
+        "agronholm__anyio-273",
+        "agronholm__anyio-597"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "9ed114ad944d2f49d6f5e3c9bebe39c879320c8ae154f5773435b5b70b623e5f",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 6,
+  "source": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

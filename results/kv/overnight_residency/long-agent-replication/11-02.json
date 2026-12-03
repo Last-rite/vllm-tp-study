@@ -1,0 +1,215 @@
+{
+  "candidates": [
+    {
+      "chunk": 2,
+      "id": "044ef7fd20d97ae1cf465f961e621f546a4a67856815eae2da62821d2a2b5cea",
+      "length": 943,
+      "pos": 9,
+      "repo": "Bachmann1234__diff_cover",
+      "row": 546,
+      "shard": 11,
+      "task": "Bachmann1234__diff_cover-210",
+      "unit": "c7e877b635181112bb4420f637e3900710ade554f8da2bfbe4c8f5bab3865fd3"
+    },
+    {
+      "chunk": 2,
+      "id": "03f1cb6021a0303ace6c23febeb072572f06800a3cfe9c255892abe9b8d989aa",
+      "length": 1474,
+      "pos": 31,
+      "repo": "MycroftAI__lingua-franca",
+      "row": 648,
+      "shard": 11,
+      "task": "MycroftAI__lingua-franca-90",
+      "unit": "f1153ee11b339d930049ced4c57afa5882603f2540bf355ccd817c85e1d75559"
+    },
+    {
+      "chunk": 2,
+      "id": "4a68d1398eddea8ddec90e7070a8157b354c212e428fc8c88e98901d87a981ba",
+      "length": 991,
+      "pos": 21,
+      "repo": "CybOXProject__mixbox",
+      "row": 605,
+      "shard": 11,
+      "task": "CybOXProject__mixbox-35",
+      "unit": "2a8a60bf4572a54d95a3719a23b42ad04c39bddbc23176579ee7d399b7418b9b"
+    },
+    {
+      "chunk": 2,
+      "id": "386ffbaae97bb710f80fc0fdb24e63698e7a5cba4a27edb49a5c8bbeb704bb2b",
+      "length": 664,
+      "pos": 53,
+      "repo": "Textualize__textual",
+      "row": 732,
+      "shard": 11,
+      "task": "Textualize__textual-2038",
+      "unit": "692b55c392248229afd298b0d12d408886f4368865ff2f36ae7fb968fb3103d7"
+    },
+    {
+      "chunk": 2,
+      "id": "0b635617a3755cf9bc8d6302226da662c657b321f77b0df3c91d98cb65c0a0aa",
+      "length": 1079,
+      "pos": 5,
+      "repo": "Textualize__textual",
+      "row": 757,
+      "shard": 11,
+      "task": "Textualize__textual-2038",
+      "unit": "258dc6f0043ca1fa73532090b621bab27ad8cd5649cdbb5eba390ce68b4ccf47"
+    },
+    {
+      "chunk": 2,
+      "id": "5cd66a284fc4f65eb58850fbd94a27fb7d456bb0630cd80b891d040444afc559",
+      "length": 1059,
+      "pos": 43,
+      "repo": "NREL__hescore-hpxml",
+      "row": 709,
+      "shard": 11,
+      "task": "NREL__hescore-hpxml-169",
+      "unit": "e6751401c2bc1c474bf699b1bf75060876b14004e22c2919a9f33ad1958cae6b"
+    }
+  ],
+  "chunk": 2,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2512,
+        "arrivals": 5107,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 68,
+        "dual_changed": 23,
+        "outside_prefix": 68
+      },
+      "repositories": [
+        "Bachmann1234__diff_cover",
+        "CybOXProject__mixbox",
+        "MycroftAI__lingua-franca",
+        "Textualize__textual"
+      ],
+      "tasks": [
+        "Bachmann1234__diff_cover-210",
+        "CybOXProject__mixbox-35",
+        "MycroftAI__lingua-franca-90",
+        "Textualize__textual-2038"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2512,
+        "arrivals": 5107,
+        "at_least_1024_rows": 50,
+        "distinct_origins": 417,
+        "dual_changed": 97,
+        "outside_prefix": 253
+      },
+      "repositories": [
+        "Bachmann1234__diff_cover",
+        "CybOXProject__mixbox",
+        "DarkEnergySurvey__mkauthlist",
+        "MycroftAI__lingua-franca",
+        "NREL__hescore-hpxml",
+        "Textualize__textual"
+      ],
+      "tasks": [
+        "Bachmann1234__diff_cover-210",
+        "CybOXProject__mixbox-35",
+        "DarkEnergySurvey__mkauthlist-29",
+        "MycroftAI__lingua-franca-90",
+        "NREL__hescore-hpxml-169",
+        "Textualize__textual-2038"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2512,
+        "arrivals": 5107,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 8,
+        "dual_changed": 2,
+        "outside_prefix": 8
+      },
+      "repositories": [
+        "CybOXProject__mixbox",
+        "MycroftAI__lingua-franca"
+      ],
+      "tasks": [
+        "CybOXProject__mixbox-35",
+        "MycroftAI__lingua-franca-90"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2512,
+        "arrivals": 5107,
+        "at_least_1024_rows": 87,
+        "distinct_origins": 434,
+        "dual_changed": 127,
+        "outside_prefix": 318
+      },
+      "repositories": [
+        "Bachmann1234__diff_cover",
+        "CybOXProject__mixbox",
+        "MycroftAI__lingua-franca",
+        "NREL__hescore-hpxml",
+        "Textualize__textual"
+      ],
+      "tasks": [
+        "Bachmann1234__diff_cover-210",
+        "CybOXProject__mixbox-35",
+        "MycroftAI__lingua-franca-90",
+        "NREL__hescore-hpxml-169",
+        "Textualize__textual-2038"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2512,
+        "arrivals": 5107,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 52,
+        "dual_changed": 9,
+        "outside_prefix": 40
+      },
+      "repositories": [
+        "Bachmann1234__diff_cover",
+        "MycroftAI__lingua-franca",
+        "Textualize__textual"
+      ],
+      "tasks": [
+        "Bachmann1234__diff_cover-210",
+        "MycroftAI__lingua-franca-90",
+        "Textualize__textual-2038"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2512,
+        "arrivals": 5107,
+        "at_least_1024_rows": 36,
+        "distinct_origins": 399,
+        "dual_changed": 89,
+        "outside_prefix": 254
+      },
+      "repositories": [
+        "Bachmann1234__diff_cover",
+        "CybOXProject__mixbox",
+        "DarkEnergySurvey__mkauthlist",
+        "MycroftAI__lingua-franca",
+        "NREL__hescore-hpxml",
+        "Textualize__textual"
+      ],
+      "tasks": [
+        "Bachmann1234__diff_cover-210",
+        "CybOXProject__mixbox-35",
+        "DarkEnergySurvey__mkauthlist-29",
+        "MycroftAI__lingua-franca-90",
+        "NREL__hescore-hpxml-169",
+        "Textualize__textual-2038"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "c1d13a73e789961968224c6655e388e1f5d13adf38fd2da57e89d9a05b157573",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

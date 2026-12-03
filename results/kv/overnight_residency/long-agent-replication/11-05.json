@@ -1,0 +1,244 @@
+{
+  "candidates": [
+    {
+      "chunk": 5,
+      "id": "08751a301b2592321c2ddf7515a6a67ee95bf25a4c5c31d380372e9cb1b3fc18",
+      "length": 504,
+      "pos": 77,
+      "repo": "florimondmanca__fountain-lang",
+      "row": 1416,
+      "shard": 11,
+      "task": "florimondmanca__fountain-lang-7",
+      "unit": "798be24e49274816fff1555b0b55fea0c72d7b6036d0560aee1cfb80f17829de"
+    },
+    {
+      "chunk": 5,
+      "id": "179f2c15a9b9a98c3f230f1d6fc058a917f7976dff1dd886fb790281a4b48612",
+      "length": 535,
+      "pos": 15,
+      "repo": "fniessink__next-action",
+      "row": 1461,
+      "shard": 11,
+      "task": "fniessink__next-action-146",
+      "unit": "14176605d1f6c3a5bc2a62f086f80d37b9363176a3dc089f4e3788b165238256"
+    },
+    {
+      "chunk": 5,
+      "id": "0447c0bfece7cb5771422eafb19c80836d7101acb76fd7848801709ae0d6b5c3",
+      "length": 1449,
+      "pos": 25,
+      "repo": "fniessink__next-action",
+      "row": 1489,
+      "shard": 11,
+      "task": "fniessink__next-action-146",
+      "unit": "4c075fd7e7e51992d6150d4c894307e1b09b038f01b782c1fa9aff302742ec37"
+    },
+    {
+      "chunk": 5,
+      "id": "01fa4f32087239b48fcadcc736c68b9b3e7e9597b4463be613b89202bc33caa6",
+      "length": 564,
+      "pos": 19,
+      "repo": "dr-prodigy__python-holidays",
+      "row": 1287,
+      "shard": 11,
+      "task": "dr-prodigy__python-holidays-555",
+      "unit": "2d060ae6665cbfbd0748801e0c788726d06831287d1e84d8290cfa1eaf026ead"
+    },
+    {
+      "chunk": 5,
+      "id": "07982baac587933af8d16d9616d65d921c64daa41ef515193bbe7c6e522d6ba3",
+      "length": 1399,
+      "pos": 35,
+      "repo": "dr-prodigy__python-holidays",
+      "row": 1315,
+      "shard": 11,
+      "task": "dr-prodigy__python-holidays-555",
+      "unit": "e074a62c4daff5e88c73f65b633a3be68177bdb167aa0cbed9075c49d695a758"
+    },
+    {
+      "chunk": 5,
+      "id": "12ae50d1734db9659d43e9b85bc36d4fa82c6de65e808e55a529979a411fff96",
+      "length": 1038,
+      "pos": 47,
+      "repo": "hgrecco__pint",
+      "row": 1522,
+      "shard": 11,
+      "task": "hgrecco__pint-877",
+      "unit": "9373b3a28c1500468806677f21d5e7cb473bcc9a438027ba9dae08eed09068a8"
+    },
+    {
+      "chunk": 5,
+      "id": "e3c3d05b0d8d12642586aa86c72d00304e71d2b822606336210e2f8b264e7e1c",
+      "length": 1348,
+      "pos": 29,
+      "repo": "florimondmanca__fountain-lang",
+      "row": 1380,
+      "shard": 11,
+      "task": "florimondmanca__fountain-lang-7",
+      "unit": "8d74c18541c284e985fd71aaa31085e9c38463bbd739659289e0aacfa99a5868"
+    },
+    {
+      "chunk": 5,
+      "id": "4056ef5b2e484d262cd4ecd05616cdb8bc516340d6ca89ef151d6c4e81a0be56",
+      "length": 499,
+      "pos": 29,
+      "repo": "elastic__elasticsearch-py",
+      "row": 1359,
+      "shard": 11,
+      "task": "elastic__elasticsearch-py-628",
+      "unit": "0171e607e5ebd178c9fe0cfde6a6052c12f7487972f18ed0f281805c404a4223"
+    },
+    {
+      "chunk": 5,
+      "id": "680d9d2189f95e9a1707bbd526c9a215d7f8955c7a6b4b2394df2f5872397808",
+      "length": 677,
+      "pos": 29,
+      "repo": "hgrecco__pint",
+      "row": 1527,
+      "shard": 11,
+      "task": "hgrecco__pint-877",
+      "unit": "75324e40681a77b908209030b6a7c7a8171269203301a417b53696bdb72dbea4"
+    }
+  ],
+  "chunk": 5,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3557,
+        "arrivals": 6985,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 156,
+        "dual_changed": 93,
+        "outside_prefix": 151
+      },
+      "repositories": [
+        "dr-prodigy__python-holidays",
+        "elastic__elasticsearch-py",
+        "florimondmanca__fountain-lang",
+        "fniessink__next-action"
+      ],
+      "tasks": [
+        "dr-prodigy__python-holidays-555",
+        "elastic__elasticsearch-py-628",
+        "florimondmanca__fountain-lang-7",
+        "fniessink__next-action-146"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3557,
+        "arrivals": 6985,
+        "at_least_1024_rows": 68,
+        "distinct_origins": 1439,
+        "dual_changed": 315,
+        "outside_prefix": 596
+      },
+      "repositories": [
+        "dr-prodigy__python-holidays",
+        "elastic__elasticsearch-py",
+        "florimondmanca__fountain-lang",
+        "fniessink__next-action",
+        "hgrecco__pint"
+      ],
+      "tasks": [
+        "dr-prodigy__python-holidays-555",
+        "elastic__elasticsearch-py-628",
+        "florimondmanca__fountain-lang-7",
+        "fniessink__next-action-146",
+        "hgrecco__pint-877"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3557,
+        "arrivals": 6985,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 45,
+        "dual_changed": 28,
+        "outside_prefix": 45
+      },
+      "repositories": [
+        "florimondmanca__fountain-lang",
+        "fniessink__next-action"
+      ],
+      "tasks": [
+        "florimondmanca__fountain-lang-7",
+        "fniessink__next-action-146"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3557,
+        "arrivals": 6985,
+        "at_least_1024_rows": 90,
+        "distinct_origins": 1225,
+        "dual_changed": 310,
+        "outside_prefix": 618
+      },
+      "repositories": [
+        "dr-prodigy__python-holidays",
+        "elastic__elasticsearch-py",
+        "florimondmanca__fountain-lang",
+        "fniessink__next-action",
+        "hgrecco__pint"
+      ],
+      "tasks": [
+        "dr-prodigy__python-holidays-555",
+        "elastic__elasticsearch-py-628",
+        "florimondmanca__fountain-lang-7",
+        "fniessink__next-action-146",
+        "hgrecco__pint-877"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3557,
+        "arrivals": 6985,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 214,
+        "dual_changed": 126,
+        "outside_prefix": 202
+      },
+      "repositories": [
+        "dr-prodigy__python-holidays",
+        "florimondmanca__fountain-lang",
+        "fniessink__next-action"
+      ],
+      "tasks": [
+        "dr-prodigy__python-holidays-555",
+        "florimondmanca__fountain-lang-7",
+        "fniessink__next-action-146"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3557,
+        "arrivals": 6985,
+        "at_least_1024_rows": 69,
+        "distinct_origins": 1159,
+        "dual_changed": 241,
+        "outside_prefix": 476
+      },
+      "repositories": [
+        "dr-prodigy__python-holidays",
+        "elastic__elasticsearch-py",
+        "florimondmanca__fountain-lang",
+        "fniessink__next-action",
+        "hgrecco__pint"
+      ],
+      "tasks": [
+        "dr-prodigy__python-holidays-555",
+        "elastic__elasticsearch-py-628",
+        "florimondmanca__fountain-lang-7",
+        "fniessink__next-action-146",
+        "hgrecco__pint-877"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "1a98dcfbd628910e74d634376666f309ddbc59feee5718c29b893d41a8852dbb",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

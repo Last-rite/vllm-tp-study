@@ -1,0 +1,249 @@
+{
+  "candidates": [
+    {
+      "chunk": 4,
+      "id": "277371b19ec03365651a68789e4dbd1ab7bdd35f2514fb08c61babdd5f89cf10",
+      "length": 439,
+      "pos": 49,
+      "repo": "joblib__joblib",
+      "row": 1253,
+      "shard": 2,
+      "task": "joblib__joblib-1165",
+      "unit": "3f2730deccc6899f248688f2d2b28d4a9b7a4e7bab3589a996d1a535ab3dbfb3"
+    },
+    {
+      "chunk": 4,
+      "id": "1dc3c3abbb7cb6aca085410fcb1e5542646346c3f478dc89913050c3a19896ee",
+      "length": 1211,
+      "pos": 25,
+      "repo": "joblib__joblib",
+      "row": 1266,
+      "shard": 2,
+      "task": "joblib__joblib-1165",
+      "unit": "1e5b2a4d49d2ea4c1ba9b486100e86c9951bef98f9ed87c2f87f1999f4f5d1d8"
+    },
+    {
+      "chunk": 4,
+      "id": "00c5c85660025608ce8cac8b4aab2a63fcb3c8b936cd03be42b931918e295033",
+      "length": 498,
+      "pos": 65,
+      "repo": "iterative__dvc",
+      "row": 1176,
+      "shard": 2,
+      "task": "iterative__dvc-7729",
+      "unit": "226558b2ab7a02936b7d214f5cc576a20913294c6d6b510f31a1a8e4fd734e08"
+    },
+    {
+      "chunk": 4,
+      "id": "08cf9f2fbd28c5fbc33783ee796e3a84b51bd2e98b955a41071b7b59f4467a38",
+      "length": 422,
+      "pos": 101,
+      "repo": "iterative__dvc",
+      "row": 1130,
+      "shard": 2,
+      "task": "iterative__dvc-4747",
+      "unit": "1be71cc78cb288155623a344a29ef3ccfb1c1092ed0d4221e3639aca85557d9f"
+    },
+    {
+      "chunk": 4,
+      "id": "0324baae9b53ba94ecbe69c4b86ce1b76fc3f6f9ad1d8e9f40d74844674ac415",
+      "length": 885,
+      "pos": 43,
+      "repo": "iterative__dvc",
+      "row": 1060,
+      "shard": 2,
+      "task": "iterative__dvc-4086",
+      "unit": "3d213d6281951b9369c5ad45ab4839d6ec19a9a241fcce64cf0186180392013b"
+    },
+    {
+      "chunk": 4,
+      "id": "2e4c301083d34b4aa3fd01fa03b17f68d80d8f0d6411738ac8fffd6dfd694f10",
+      "length": 643,
+      "pos": 77,
+      "repo": "iterative__dvc",
+      "row": 1187,
+      "shard": 2,
+      "task": "iterative__dvc-7791",
+      "unit": "f762dfe5280244661602ee576301a8c80d72165bc0bb1792f8d2625e9d4bd4b4"
+    },
+    {
+      "chunk": 4,
+      "id": "01133b26742472858442fb9415a408b330f782075f805ff883076086b01d4fa8",
+      "length": 394,
+      "pos": 187,
+      "repo": "iterative__dvc",
+      "row": 1093,
+      "shard": 2,
+      "task": "iterative__dvc-4125",
+      "unit": "d52780cce68c4a00596e1d61726b5d065436691eb2d1c0782659ab713088c3c0"
+    },
+    {
+      "chunk": 4,
+      "id": "0e2d15124eca1a6c7b808c3a2398bcac34ae02a7d8e1cf284ad85e5901ca454e",
+      "length": 682,
+      "pos": 29,
+      "repo": "iterative__dvc",
+      "row": 1044,
+      "shard": 2,
+      "task": "iterative__dvc-4001",
+      "unit": "f38797ac78081cf9003c51cc05ff0f6633ef6d7089d2203d460ef1e3524d2695"
+    },
+    {
+      "chunk": 4,
+      "id": "64cf59838c312b3d4124503e2026fed47ffab300bf8be2906e1fafa8b95666e9",
+      "length": 1115,
+      "pos": 45,
+      "repo": "iterative__dvc",
+      "row": 1084,
+      "shard": 2,
+      "task": "iterative__dvc-4125",
+      "unit": "335d5473afe2563cd6918ea6eea643edfaca574e9f4e7d2871fc249519620d01"
+    },
+    {
+      "chunk": 4,
+      "id": "155dddf9bc34d64fa09efba67eadc641970bf060e7977ff1cf560321453db6cd",
+      "length": 1053,
+      "pos": 79,
+      "repo": "iterative__dvc",
+      "row": 1082,
+      "shard": 2,
+      "task": "iterative__dvc-4114",
+      "unit": "40c7ddfe6519ac5a0aedb66de7a3dcb619d386096536d12cc3145830cac61d09"
+    }
+  ],
+  "chunk": 4,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3407,
+        "arrivals": 9096,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 39,
+        "dual_changed": 4,
+        "outside_prefix": 30
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joblib__joblib"
+      ],
+      "tasks": [
+        "iterative__dvc-7729",
+        "joblib__joblib-1165"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3407,
+        "arrivals": 9096,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 746,
+        "dual_changed": 162,
+        "outside_prefix": 326
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joblib__joblib"
+      ],
+      "tasks": [
+        "iterative__dvc-4001",
+        "iterative__dvc-4086",
+        "iterative__dvc-4114",
+        "iterative__dvc-4125",
+        "iterative__dvc-4538",
+        "iterative__dvc-4747",
+        "iterative__dvc-7729",
+        "iterative__dvc-7791",
+        "joblib__joblib-1165"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3407,
+        "arrivals": 9096,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 14,
+        "dual_changed": 4,
+        "outside_prefix": 8
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joblib__joblib"
+      ],
+      "tasks": [
+        "iterative__dvc-7729",
+        "joblib__joblib-1165"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3407,
+        "arrivals": 9096,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 604,
+        "dual_changed": 136,
+        "outside_prefix": 331
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joblib__joblib"
+      ],
+      "tasks": [
+        "iterative__dvc-4001",
+        "iterative__dvc-4086",
+        "iterative__dvc-4114",
+        "iterative__dvc-4125",
+        "iterative__dvc-4747",
+        "iterative__dvc-7729",
+        "iterative__dvc-7791",
+        "joblib__joblib-1165"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3407,
+        "arrivals": 9096,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 31,
+        "dual_changed": 5,
+        "outside_prefix": 16
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joblib__joblib"
+      ],
+      "tasks": [
+        "iterative__dvc-7729",
+        "joblib__joblib-1165"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3407,
+        "arrivals": 9096,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 669,
+        "dual_changed": 129,
+        "outside_prefix": 287
+      },
+      "repositories": [
+        "iterative__dvc",
+        "joblib__joblib"
+      ],
+      "tasks": [
+        "iterative__dvc-4001",
+        "iterative__dvc-4114",
+        "iterative__dvc-4125",
+        "iterative__dvc-4747",
+        "iterative__dvc-7729",
+        "iterative__dvc-7791",
+        "joblib__joblib-1165"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "49fb88b3b5664387d9e608e7a753c7acc4b609b1fa0ed66234741f03d7b69556",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

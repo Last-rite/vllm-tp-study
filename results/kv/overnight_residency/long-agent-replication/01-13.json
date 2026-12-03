@@ -1,0 +1,239 @@
+{
+  "candidates": [
+    {
+      "chunk": 13,
+      "id": "004a9885e53903db664878d39d61844d517f870e66d7efa5178afd0c950e00fc",
+      "length": 918,
+      "pos": 5,
+      "repo": "dapr__python-sdk",
+      "row": 3393,
+      "shard": 1,
+      "task": "dapr__python-sdk-272",
+      "unit": "db5179ecfc463abf0da663a142789b04249a71bfde45eff608028de16b3ec3ca"
+    },
+    {
+      "chunk": 13,
+      "id": "18929c5941e8d4fa1edb00f3bd921d2a8955c49aeff9a79a1f1087fd97789516",
+      "length": 563,
+      "pos": 89,
+      "repo": "iterative__dvc",
+      "row": 3575,
+      "shard": 1,
+      "task": "iterative__dvc-2460",
+      "unit": "116f5456467414a0db7d325c6f6fa5b6c641a6036129e7f8ecfd06be07ed7cf9"
+    },
+    {
+      "chunk": 13,
+      "id": "07fe8c743f9e6399981f771fa62383fc549737dbdaa746799b8cc2880894622a",
+      "length": 987,
+      "pos": 55,
+      "repo": "feature-engine__feature_engine",
+      "row": 3525,
+      "shard": 1,
+      "task": "feature-engine__feature_engine-614",
+      "unit": "a4dec283e71f45c0c819e4753318a6c6b3d3471801561c09e75b968881d18f25"
+    },
+    {
+      "chunk": 13,
+      "id": "0a0e8679ad014b9b77164c91483e0c8e3ec57f4b6410a15247f9feb94c2b5faf",
+      "length": 1037,
+      "pos": 23,
+      "repo": "feature-engine__feature_engine",
+      "row": 3518,
+      "shard": 1,
+      "task": "feature-engine__feature_engine-614",
+      "unit": "9321200308db8eff32f08738d91dea438e6aae9c6179ac0d899f53003ad03135"
+    },
+    {
+      "chunk": 13,
+      "id": "074a2183d2f1b694cda4e5482d9ba6dfdf21402fe668b814d9f79de75e3df148",
+      "length": 258,
+      "pos": 121,
+      "repo": "cunla__fakeredis-py",
+      "row": 3349,
+      "shard": 1,
+      "task": "cunla__fakeredis-py-214",
+      "unit": "feffa02c976415ae6eabe6419ba50fec0ad5cdbf75bb174284195669c5ad2011"
+    },
+    {
+      "chunk": 13,
+      "id": "24529a9c2c995c793ad2356f2253c206678c951dbe8b7a194b0736d5eae98388",
+      "length": 398,
+      "pos": 71,
+      "repo": "googleapis__google-resumable-media-python",
+      "row": 3545,
+      "shard": 1,
+      "task": "googleapis__google-resumable-media-python-343",
+      "unit": "c0ca0cc52f892990cf075a9f1e23aa5e346a7f7e5aa9d9e9b64499c1c84bcacd"
+    },
+    {
+      "chunk": 13,
+      "id": "013da088106304ca8717efa2aaf856a170e5ad2def67a24bcc3f8260d348d49e",
+      "length": 531,
+      "pos": 55,
+      "repo": "enowars__enochecker",
+      "row": 3471,
+      "shard": 1,
+      "task": "enowars__enochecker-82",
+      "unit": "e2fff7cc3aa1299abaf16696efe551433a897a16b557b2ffef2544fd89442b39"
+    },
+    {
+      "chunk": 13,
+      "id": "3b7a36ef5517aeeebd1d7cb10de7539bb986c00e72bfe29a3ff48c1108513726",
+      "length": 1388,
+      "pos": 45,
+      "repo": "iterative__dvc",
+      "row": 3578,
+      "shard": 1,
+      "task": "iterative__dvc-2460",
+      "unit": "3205cb5bc3a339479a3456772a5fc45d2485c63a366600431a555979a4f85b9a"
+    }
+  ],
+  "chunk": 13,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3628,
+        "arrivals": 9012,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 118,
+        "dual_changed": 62,
+        "outside_prefix": 104
+      },
+      "repositories": [
+        "dapr__python-sdk",
+        "feature-engine__feature_engine",
+        "iris-hep__qastle"
+      ],
+      "tasks": [
+        "dapr__python-sdk-272",
+        "feature-engine__feature_engine-614",
+        "iris-hep__qastle-52"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3628,
+        "arrivals": 9012,
+        "at_least_1024_rows": 22,
+        "distinct_origins": 1178,
+        "dual_changed": 231,
+        "outside_prefix": 449
+      },
+      "repositories": [
+        "dapr__python-sdk",
+        "elcaminoreal__elcaminoreal",
+        "feature-engine__feature_engine",
+        "googleapis__google-resumable-media-python",
+        "iris-hep__qastle",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "dapr__python-sdk-272",
+        "elcaminoreal__elcaminoreal-10",
+        "feature-engine__feature_engine-614",
+        "googleapis__google-resumable-media-python-343",
+        "iris-hep__qastle-52",
+        "iterative__dvc-2460",
+        "iterative__dvc-3876"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3628,
+        "arrivals": 9012,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 22,
+        "dual_changed": 17,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "dapr__python-sdk",
+        "feature-engine__feature_engine"
+      ],
+      "tasks": [
+        "dapr__python-sdk-272",
+        "feature-engine__feature_engine-614"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3628,
+        "arrivals": 9012,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 1088,
+        "dual_changed": 240,
+        "outside_prefix": 458
+      },
+      "repositories": [
+        "cunla__fakeredis-py",
+        "dapr__python-sdk",
+        "enowars__enochecker",
+        "feature-engine__feature_engine",
+        "googleapis__google-resumable-media-python",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "cunla__fakeredis-py-214",
+        "dapr__python-sdk-272",
+        "enowars__enochecker-82",
+        "feature-engine__feature_engine-614",
+        "googleapis__google-resumable-media-python-343",
+        "iterative__dvc-2460"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3628,
+        "arrivals": 9012,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 78,
+        "dual_changed": 44,
+        "outside_prefix": 73
+      },
+      "repositories": [
+        "dapr__python-sdk",
+        "elcaminoreal__elcaminoreal",
+        "feature-engine__feature_engine",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "dapr__python-sdk-272",
+        "elcaminoreal__elcaminoreal-10",
+        "feature-engine__feature_engine-614",
+        "iterative__dvc-2460"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3628,
+        "arrivals": 9012,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 1036,
+        "dual_changed": 212,
+        "outside_prefix": 426
+      },
+      "repositories": [
+        "cunla__fakeredis-py",
+        "dapr__python-sdk",
+        "elcaminoreal__elcaminoreal",
+        "feature-engine__feature_engine",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "cunla__fakeredis-py-214",
+        "dapr__python-sdk-272",
+        "elcaminoreal__elcaminoreal-10",
+        "feature-engine__feature_engine-614",
+        "iterative__dvc-2460",
+        "iterative__dvc-3876"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "f1c66234a881b8dd344d307f724eff525006c55b69fc4df9a2132fb5aabfdde7",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 1,
+  "source": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

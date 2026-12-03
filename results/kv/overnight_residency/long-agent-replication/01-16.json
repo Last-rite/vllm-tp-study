@@ -1,0 +1,205 @@
+{
+  "candidates": [
+    {
+      "chunk": 16,
+      "id": "00924e8dcfa0cdccad5934ca82990954b6814cba7a863a548e360ad858b37565",
+      "length": 1503,
+      "pos": 11,
+      "repo": "stfc__PSyclone",
+      "row": 4124,
+      "shard": 1,
+      "task": "stfc__PSyclone-1674",
+      "unit": "13dae310027bd3d86ee471b27409cda9bfb245a6f7ba7ec2827c02ed6a80ee78"
+    },
+    {
+      "chunk": 16,
+      "id": "01cf13236e31a48934dbdad2e1be8670a924e5283186c127b9a37dc03a2e6509",
+      "length": 263,
+      "pos": 55,
+      "repo": "3YOURMIND__django-migration-linter",
+      "row": 4290,
+      "shard": 1,
+      "task": "3YOURMIND__django-migration-linter-258",
+      "unit": "32261c4f29f44d855c2e0eb350a59038c05ca05fbabadaa62eb65ed604d0dc2d"
+    },
+    {
+      "chunk": 16,
+      "id": "42ad8f5e125496bfe2c8aedb9d1a021b08b3706ad92fb348ced269b3ad2f59b0",
+      "length": 1402,
+      "pos": 19,
+      "repo": "svenevs__ci_exec",
+      "row": 4198,
+      "shard": 1,
+      "task": "svenevs__ci_exec-29",
+      "unit": "52aaaad95294a8eb136f98212735bebbef250404319a0e140f9803aa67c115c7"
+    },
+    {
+      "chunk": 16,
+      "id": "7e3f01a754bc1036841a1c5b07facd5d0f22081955a67fcc36c7299ec499e40c",
+      "length": 1360,
+      "pos": 35,
+      "repo": "3YOURMIND__django-migration-linter",
+      "row": 4335,
+      "shard": 1,
+      "task": "3YOURMIND__django-migration-linter-258",
+      "unit": "39a19ff36f0bc653527422c7cb2ed2665195c92fec6d2612d02c1735206aed82"
+    },
+    {
+      "chunk": 16,
+      "id": "0528547e47e77ddd17a25d8200c3cea38500f285bf3aefd0f0344281c79b4968",
+      "length": 297,
+      "pos": 73,
+      "repo": "stfc__PSyclone",
+      "row": 4110,
+      "shard": 1,
+      "task": "stfc__PSyclone-1674",
+      "unit": "b7e9421823daf6520fa5f672e182433715f686e77834adeb4e9349f3a5e07f4c"
+    },
+    {
+      "chunk": 16,
+      "id": "9ec38df8ccaea97f831a7c0b0cf943a0e1cccee72b92d0d27d8f994f45dece0f",
+      "length": 1125,
+      "pos": 77,
+      "repo": "streamlink__streamlink",
+      "row": 4169,
+      "shard": 1,
+      "task": "streamlink__streamlink-2134",
+      "unit": "33af4041be30fbff423f61b06c8aceb62004cca2726ef5be0557d113e75766e2"
+    }
+  ],
+  "chunk": 16,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2792,
+        "arrivals": 7746,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 64,
+        "dual_changed": 19,
+        "outside_prefix": 64
+      },
+      "repositories": [
+        "3YOURMIND__django-migration-linter",
+        "stfc__PSyclone",
+        "svenevs__ci_exec"
+      ],
+      "tasks": [
+        "3YOURMIND__django-migration-linter-258",
+        "stfc__PSyclone-1674",
+        "svenevs__ci_exec-29"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2792,
+        "arrivals": 7746,
+        "at_least_1024_rows": 44,
+        "distinct_origins": 703,
+        "dual_changed": 135,
+        "outside_prefix": 293
+      },
+      "repositories": [
+        "3YOURMIND__django-migration-linter",
+        "stfc__PSyclone",
+        "svenevs__ci_exec",
+        "tonioo__sievelib",
+        "typesafehub__conductr-cli"
+      ],
+      "tasks": [
+        "3YOURMIND__django-migration-linter-258",
+        "stfc__PSyclone-1674",
+        "svenevs__ci_exec-29",
+        "tonioo__sievelib-79",
+        "typesafehub__conductr-cli-446"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2792,
+        "arrivals": 7746,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 20,
+        "dual_changed": 16,
+        "outside_prefix": 20
+      },
+      "repositories": [
+        "stfc__PSyclone",
+        "svenevs__ci_exec"
+      ],
+      "tasks": [
+        "stfc__PSyclone-1674",
+        "svenevs__ci_exec-29"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2792,
+        "arrivals": 7746,
+        "at_least_1024_rows": 58,
+        "distinct_origins": 685,
+        "dual_changed": 158,
+        "outside_prefix": 356
+      },
+      "repositories": [
+        "3YOURMIND__django-migration-linter",
+        "stfc__PSyclone",
+        "streamlink__streamlink",
+        "svenevs__ci_exec"
+      ],
+      "tasks": [
+        "3YOURMIND__django-migration-linter-258",
+        "stfc__PSyclone-1674",
+        "streamlink__streamlink-2134",
+        "svenevs__ci_exec-29"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2792,
+        "arrivals": 7746,
+        "at_least_1024_rows": 13,
+        "distinct_origins": 99,
+        "dual_changed": 37,
+        "outside_prefix": 81
+      },
+      "repositories": [
+        "3YOURMIND__django-migration-linter",
+        "stfc__PSyclone",
+        "svenevs__ci_exec"
+      ],
+      "tasks": [
+        "3YOURMIND__django-migration-linter-258",
+        "stfc__PSyclone-1674",
+        "svenevs__ci_exec-29"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2792,
+        "arrivals": 7746,
+        "at_least_1024_rows": 32,
+        "distinct_origins": 645,
+        "dual_changed": 116,
+        "outside_prefix": 274
+      },
+      "repositories": [
+        "3YOURMIND__django-migration-linter",
+        "stfc__PSyclone",
+        "streamlink__streamlink",
+        "svenevs__ci_exec"
+      ],
+      "tasks": [
+        "3YOURMIND__django-migration-linter-258",
+        "stfc__PSyclone-1674",
+        "streamlink__streamlink-2134",
+        "svenevs__ci_exec-29"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "cd4d454bb909e2cdfb35be2cd34e1b0f1eb0ad8a3310ce52839e597c061c0b04",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 1,
+  "source": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}
