@@ -12,6 +12,11 @@ from analysis.kv_openhands_natural_measure import (
 from analysis.kv_openhands_natural import GATE
 from analysis.kv_overnight_screen import PRIVATE, atomic_json, private_rows
 from analysis.kv_recurrence_inputs import token_hash
+from analysis.kv_openhands_replication import (
+    STAGES as CONFIRM,
+    LOCK as CONFIRM_LOCK,
+    checked,
+)
 
 
 def main():
@@ -88,6 +93,30 @@ def main():
     assert read(MOCK["focal"][1])["parent"] == digest(LOCK) and read(REAL["focal"][1])[
         "selection"
     ] == digest(REAL_LOCK)
+    confirm_rows = read(CONFIRM_LOCK)["rows"]
+    early_targets = {r["target"] for r in confirm_rows}
+    assert len(confirm_rows) == 26 and not {r["tag"] for r in confirm_rows} & {
+        r["tag"] for r in read(REAL_LOCK)["rows"]
+    }
+    for key, (stage, seal, _) in CONFIRM.items():
+        plan = read(seal)
+        if not plan["rows"]:
+            continue
+        returned = checked(key)
+        rec = read(OUT / (stage + "-accounting.json"))
+        assert rec["state"] == "COMPLETED" and rec["exit"] == "0:0"
+        if key == "prior":
+            assert not early_targets & {
+                r[k] for r in plan["rows"] for k in ("origin", "target")
+            }
+        else:
+            assert plan["choices"] == digest(CONFIRM_LOCK)
+        seconds += rec["gpu_seconds"]
+        routes += len(returned)
+        proofs[stage] = dict(
+            job=rec["job"], elapsed=rec["gpu_seconds"], pairs=len(returned)
+        )
+    assert len({v["job"] for v in proofs.values()}) == len(proofs)
     atomic_json(
         OUT / "audit.json",
         dict(
@@ -97,6 +126,7 @@ def main():
             prior_and_focal_donor_pairs=routes,
             controlled_choice=digest(LOCK),
             recorded_choice=digest(REAL_LOCK),
+            issue_replication_choice=digest(CONFIRM_LOCK),
         ),
     )
 
