@@ -370,3 +370,8 @@ Both donors had identical F1 on 15 of 16 articles. For the remaining article the
 ## 07:46 · Collecting the original end-to-end pilot closes the systems question for the three staged schedules
 
 The raw file and elapsed time for Slurm 513894 are now local. All 384 requests returned. Article order, donor identities and cache masks agreed with the frozen inputs. At 70% nominal load, history increased p95 on all three count-queue schedules while saving 0.18–0.43 ms of mean worker service. The 24-composition H100 trial also concluded: at the primary threshold history costs 6.33 additional repair rows against signed metadata and 5.92 against row metadata. At the secondary threshold it saves one row against signed metadata. [End-to-end pilot](../results/kv/overnight_residency/live-pilot-0-summary.json) · [Unwrapped two-passage outcomes](../results/kv/overnight_residency/multi-passage-measured.json)
+
+<!-- question-detail-3 -->
+## 07:47 · Question change on controlled article 3
+
+On changing A's question to B's, newly failed rows on workers A/B numbered 2/1, and newly reusable rows numbered 1/6. The net changes were +1/-5. This gives +3.0 rows for matching the historical question against choosing its opposite. Across 3 complete articles, the cheaper donor strictly reversed between questions on 0. Choosing the donor from hypothetical common question C saved +0.00 rows versus signed metadata on the A/B pair. [Row changes](../results/kv/overnight_residency/question-effects.json) · [Offline common calibration](../results/kv/overnight_residency/common-question-results.json)

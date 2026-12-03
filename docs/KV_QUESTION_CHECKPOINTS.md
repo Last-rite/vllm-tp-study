@@ -30,3 +30,20 @@ This is a fixed ordered subset of the frozen roster. The target prefix, target p
 | fixed | +0.500 | [+0.000, +1.000] | 0 |
 
 [Score summary](../results/kv/overnight_residency/cpu-question/summary.json)
+
+<!-- families-3 -->
+## 07:47 · 3 of 48 article families complete
+
+This is a fixed ordered subset of the frozen roster. The target prefix, target positions and eligible V were fixed in each matched A/B question comparison.
+
+| Threshold | Rows saved by sending the repeated question to its matching donor | Article-bootstrap 95% interval | Families where both matches win strictly |
+|---|---:|---:|---:|
+| development_median | +3.000 | [+3.000, +3.000] | 0 |
+| fixed | -0.500 | [-2.500, +1.000] | 0 |
+
+[Score summary](../results/kv/overnight_residency/cpu-question/summary.json)
+
+<!-- window-end -->
+## 08:00 · Measurement window closed
+
+3 complete families were available by the cutoff. Unfinished histories have no target evidence and are excluded.

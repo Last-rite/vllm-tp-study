@@ -1,5 +1,5 @@
 {
-  "families": 2,
+  "families": 3,
   "rows": [
     {
       "id": "0029ee68dd529e54427c7fba0041cedf949c393801d3a2b2ba8c371e02d9320d",
@@ -82,6 +82,48 @@
             0
           ],
           "same_direction_changes": 0
+        }
+      }
+    },
+    {
+      "id": "2798d0cf87e319bd5b30c5d0ddc346f2ef937e2a79bd50f3e2ffa5f81cf7b6b9",
+      "source": "110c2fd014b6629d2c2fb3b1585675e679436cffb6d562b11c9051b81a43b377",
+      "thresholds": {
+        "development_median": {
+          "became_failed": [
+            2,
+            1
+          ],
+          "became_reusable": [
+            1,
+            6
+          ],
+          "changed_rows_any_worker": 8,
+          "eligible": 321,
+          "matching_donor_advantage": 3.0,
+          "net_repair_change": [
+            1,
+            -5
+          ],
+          "same_direction_changes": 2
+        },
+        "fixed": {
+          "became_failed": [
+            3,
+            8
+          ],
+          "became_reusable": [
+            1,
+            1
+          ],
+          "changed_rows_any_worker": 11,
+          "eligible": 321,
+          "matching_donor_advantage": -2.5,
+          "net_repair_change": [
+            2,
+            7
+          ],
+          "same_direction_changes": 2
         }
       }
     }

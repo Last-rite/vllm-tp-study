@@ -1,0 +1,352 @@
+{
+  "collected_at": "2026-12-03T08:00:31+08:00",
+  "completed_short_tasks": {
+    "A": 16,
+    "B": 12
+  },
+  "cutoff": "2026-12-03T08:00:31+08:00",
+  "first_long_prompt_cpu_h100": {
+    "development_median": {
+      "HA": {
+        "cpu_count": 255,
+        "flag_disagreements": 2,
+        "h100_count": 255,
+        "rows": 304,
+        "score_mae": 1.8385318298896891e-06
+      },
+      "HB": {
+        "cpu_count": 248,
+        "flag_disagreements": 0,
+        "h100_count": 248,
+        "rows": 304,
+        "score_mae": 1.529239284536743e-06
+      },
+      "ZA": {
+        "cpu_count": 82,
+        "flag_disagreements": 1,
+        "h100_count": 83,
+        "rows": 304,
+        "score_mae": 6.662069722551678e-07
+      },
+      "ZB": {
+        "cpu_count": 76,
+        "flag_disagreements": 2,
+        "h100_count": 74,
+        "rows": 304,
+        "score_mae": 5.218727210376528e-07
+      }
+    },
+    "fixed": {
+      "HA": {
+        "cpu_count": 5,
+        "flag_disagreements": 1,
+        "h100_count": 4,
+        "rows": 304,
+        "score_mae": 1.8385318298896891e-06
+      },
+      "HB": {
+        "cpu_count": 5,
+        "flag_disagreements": 0,
+        "h100_count": 5,
+        "rows": 304,
+        "score_mae": 1.529239284536743e-06
+      },
+      "ZA": {
+        "cpu_count": 3,
+        "flag_disagreements": 0,
+        "h100_count": 3,
+        "rows": 304,
+        "score_mae": 6.662069722551678e-07
+      },
+      "ZB": {
+        "cpu_count": 2,
+        "flag_disagreements": 0,
+        "h100_count": 2,
+        "rows": 304,
+        "score_mae": 5.218727210376528e-07
+      }
+    }
+  },
+  "published_files": {
+    "cpu-question/case-000/current.npz": "1f7101dde2bf7eaa80565106e631e18c3fa4d4887e793c8edb19e0f9e0d0c659",
+    "cpu-question/case-000/decision.json": "146f74951f96b4738cc13f9442f99d72b0cbba89133668526cbe522e88b59466",
+    "cpu-question/case-000/past.npz": "79b95fcbc59349b389ad62bfceb90138d503f75e64f82b5b457904e2a4a836f0",
+    "cpu-question/case-000/result.json": "a3ea2d4dd2edf91e95384c9ee319d74891706217620e882dee59035e87a288a9",
+    "cpu-question/case-001/current.npz": "f86f20f3784c5a778db3a4bf01c5e1d9bb16e86db3b79bc660cb48d6683da8ef",
+    "cpu-question/case-001/decision.json": "f45476ebe06641194ec0639c3eebe4a106a8e38c75223ef3132b4c542d5ecb00",
+    "cpu-question/case-001/past.npz": "aa7b38712c711200875d5ce46e57f901995fe65f4202d192ed78705f31d2ca7a",
+    "cpu-question/case-001/result.json": "ebab065fb03cd615b98210687c4dea5cd6433ff5faf3dfbb2b850c8afdd6b27c",
+    "cpu-question/case-002/current.npz": "40e234d38aeaeeaf4649a3216e52c8bdd0f142ec6156b147d5ba5a9f385113be",
+    "cpu-question/case-002/decision.json": "c8ff1153687265f1b8fa95ff653b197a5b9a533978154a8f26df9f9f988b75a3",
+    "cpu-question/case-002/past.npz": "e71193bfcfadd170716294f0350a9462bec118b2908d0eb873681bcf7378219b",
+    "cpu-question/case-002/result.json": "110c2fd014b6629d2c2fb3b1585675e679436cffb6d562b11c9051b81a43b377",
+    "cpu-question/original-h100-control.json": "ad3ffb2c2d586af3108ced96bc1896d055d8ba76909a133df65e9eb3a8942290",
+    "scores/A/batch-000.lock.json": "6968faab45b7a22c54ba46614367fc89c2dd1dd822f42c6578cd918f27307a38",
+    "scores/A/batch-000.result.json": "67124cf9dc16ffc9792f95b9a0082da483afe6a05504cd900b4669916e1b26f0",
+    "scores/A/batch-001.lock.json": "8c2f339c1949dd230135f237371d7ed8de9409faf31696c0fed2895186bef2b2",
+    "scores/A/batch-001.result.json": "edf69d70edf9e8fd213131cacea7e8067c58a7bb5ad795ca814f79e0b2fc6aa0",
+    "scores/A/batch-002.lock.json": "fff54a90bc62e3d9d3822bcb0fccda6c5320016e6119866b2723fdd314349f4a",
+    "scores/A/batch-002.result.json": "d1a490f91daa6d0a5ae6e5641e40465e1ce52583265a6499402eb4e644a91822",
+    "scores/A/batch-003.lock.json": "5ab44b7ac9d6de90719392500cb3f6e8bbfea535fa45a66a167a93db17e32218",
+    "scores/A/batch-003.result.json": "fc52ca4b6e45ae8cd35c5b4da8385f28d0e3c5d46c8260af10caea4d544cf3b7",
+    "scores/B/batch-000.lock.json": "1df810a49418b0e1014b78e1ead0471c3eb6cfc5f174dd1cd3688ed6eef4a56c",
+    "scores/B/batch-000.result.json": "a59d8ea5eda1258af1118f1cb87dd6eefac74f7f14772ba1982fa52ccf971382",
+    "scores/B/batch-001.lock.json": "efb315f9139352e2bac17dca948dd304ea7f2100f0876b13e33926dab43f5e66",
+    "scores/B/batch-001.result.json": "fe565ede420a25c61baea060f38ac81bc69e8762275fc87d58c53ea676023df7",
+    "scores/B/batch-002.lock.json": "da34d49420e61a47529b66650b50842d2a42e4911a5c63b32cb62a864ece1be7",
+    "scores/B/batch-002.result.json": "4a4b187c70ac5f1520db983b2c3a6fc95b961d1f12ee584dfd889621f04a202d"
+  },
+  "question_families": 3,
+  "question_result": {
+    "development_median": {
+      "both_matched_strictly_better": 0,
+      "matched_vs_other_rows": {
+        "family_bootstrap_95": [
+          3.0,
+          3.0
+        ],
+        "mean": 3.0
+      },
+      "mse_over": {
+        "follow_question": {
+          "fresh": {
+            "family_bootstrap_95": [
+              0.0,
+              7.0
+            ],
+            "mean": 3.0
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              -5.5,
+              0.5
+            ],
+            "mean": -1.6666666666666667
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              -7.0,
+              -1.5
+            ],
+            "mean": -4.666666666666667
+          }
+        },
+        "l1": {
+          "fresh": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "row_metadata": {
+          "fresh": {
+            "family_bootstrap_95": [
+              -7.0,
+              7.0
+            ],
+            "mean": 0.0
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              -8.0,
+              0.0
+            ],
+            "mean": -2.6666666666666665
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              -7.0,
+              0.0
+            ],
+            "mean": -2.6666666666666665
+          }
+        },
+        "signed_metadata": {
+          "fresh": {
+            "family_bootstrap_95": [
+              -7.0,
+              0.0
+            ],
+            "mean": -2.3333333333333335
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              -8.0,
+              0.0
+            ],
+            "mean": -3.1666666666666665
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              -1.5,
+              0.0
+            ],
+            "mean": -0.8333333333333334
+          }
+        }
+      },
+      "n": 3,
+      "tie_in_either_repeat": 0
+    },
+    "fixed": {
+      "both_matched_strictly_better": 0,
+      "matched_vs_other_rows": {
+        "family_bootstrap_95": [
+          -2.5,
+          1.0
+        ],
+        "mean": -0.5
+      },
+      "mse_over": {
+        "follow_question": {
+          "fresh": {
+            "family_bootstrap_95": [
+              0.0,
+              4.0
+            ],
+            "mean": 1.6666666666666667
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              -1.5,
+              2.5
+            ],
+            "mean": 0.5
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              -1.5,
+              -0.5
+            ],
+            "mean": -1.1666666666666667
+          }
+        },
+        "l1": {
+          "fresh": {
+            "family_bootstrap_95": [
+              -3.0,
+              0.0
+            ],
+            "mean": -1.0
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              -2.0,
+              0.0
+            ],
+            "mean": -0.6666666666666666
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "mean": 0.3333333333333333
+          }
+        },
+        "row_metadata": {
+          "fresh": {
+            "family_bootstrap_95": [
+              -3.0,
+              0.0
+            ],
+            "mean": -1.0
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              -2.0,
+              0.5
+            ],
+            "mean": -0.5
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "mean": 0.5
+          }
+        },
+        "signed_metadata": {
+          "fresh": {
+            "family_bootstrap_95": [
+              -3.0,
+              0.0
+            ],
+            "mean": -1.0
+          },
+          "matched": {
+            "family_bootstrap_95": [
+              -2.0,
+              0.0
+            ],
+            "mean": -0.6666666666666666
+          },
+          "within_family_difference": {
+            "family_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "mean": 0.3333333333333333
+          }
+        }
+      },
+      "n": 3,
+      "tie_in_either_repeat": 1
+    }
+  },
+  "question_unrevealed_locks": [],
+  "short_cpu_vs_h100": {
+    "choices": {
+      "carry": {
+        "different_choices": 0,
+        "extra_ms_cpu_policy_on_h100_rows": 0.0,
+        "same_choices": 28
+      },
+      "history": {
+        "different_choices": 1,
+        "extra_ms_cpu_policy_on_h100_rows": 0.00846067857142861,
+        "same_choices": 27
+      },
+      "metadata": {
+        "different_choices": 0,
+        "extra_ms_cpu_policy_on_h100_rows": 0.0,
+        "same_choices": 28
+      }
+    },
+    "current_counts": {
+      "comparisons": 56,
+      "exact": 16,
+      "mae": 1.1428571428571428,
+      "max_abs": 4
+    },
+    "prior_counts": {
+      "comparisons": 42,
+      "exact": 14,
+      "mae": 1,
+      "max_abs": 3
+    },
+    "tasks": 28
+  },
+  "start": "2026-12-03T03:00:31+08:00",
+  "unrevealed_short_locks": {
+    "A": [],
+    "B": []
+  }
+}
