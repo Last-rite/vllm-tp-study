@@ -24,3 +24,60 @@ class LowOverlapTests(unittest.TestCase):
         self.assertEqual(
             [distance(x, [2, 4]) for x in (0, 2, 3, 4, 6)], [2, 0, 0, 0, 2]
         )
+
+
+class OpportunityReportTests(unittest.TestCase):
+    def test_missing_history_and_missing_timings_do_not_contribute_a_zero(self):
+        from analysis.kv_low_overlap_report import summarize
+
+        counts = {"eligible": 10, "low": 5, "certified": 4}
+        unknown = summarize([{"changed": None}], 100, counts, {})
+        self.assertIsNone(unknown["gate_over_history_us_per_all_arrivals"])
+        self.assertEqual(unknown["unknown"], 1)
+        row = dict(
+            id="request",
+            changed=True,
+            target="z",
+            tag="segment",
+            ordinal=6,
+            repo="test",
+            gap=1.0,
+            actions={"history": 1, "metadata": 2, "gate": 2, "fresh": 2},
+            ds=[{"origin": "o"}, None],
+        )
+        unpriced = summarize([row], 100, counts, {})
+        self.assertIsNone(unpriced["gate_over_history_us_per_all_arrivals"])
+        self.assertEqual(unpriced["worker_changes"], 1)
+        unchanged = summarize([{"changed": False}], 100, counts, {})
+        self.assertEqual(unchanged["gate_over_history_us_per_all_arrivals"], 0.0)
+
+    def test_paired_differences_include_both_wait_and_service(self):
+        from analysis.kv_low_overlap_report import summarize
+        from analysis.kv_overnight_screen import fingerprint
+
+        counts = {"eligible": 10, "low": 5, "certified": 4}
+        row = dict(
+            id="request",
+            changed=True,
+            target="z",
+            tag="segment",
+            ordinal=6,
+            repo="test",
+            gap=3.0,
+            size=1032,
+            actions={"history": 2, "metadata": 1, "gate": 1, "fresh": 0},
+            ds=[{"origin": "o"}, None],
+        )
+        backend = dict(
+            N=4096,
+            n=1000,
+            timing={"dense": [120] * 8, "anchor": [110] * 8},
+            failed={"anchor": 250},
+            quality={"anchor": {"same_top": True}},
+        )
+        s = summarize([row], 100, counts, {fingerprint("o", "z"): backend})
+        self.assertEqual(
+            s["changed_stratum_priced_sum_ms"],
+            {"history": 13.0, "fresh": 10.0, "metadata": 0.0},
+        )
+        self.assertEqual(s["gate_over_history_us_per_all_arrivals"], 130.0)

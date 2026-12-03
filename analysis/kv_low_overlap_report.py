@@ -58,7 +58,37 @@ def price(row, bank):
 
 def interval_summary(rows):
     distances = [r["distance_rows"] for r in rows if "distance_rows" in r]
+    directions = Counter()
+    evidence = []
+    for r in rows:
+        if "distance_rows" not in r:
+            continue
+        n = r["size"] - 32
+        low, high = r["different_counts"]
+        d = next(d for d in r["ds"] if d)
+        if low == 0 and high == n:
+            directions["any_count"] += 1
+        else:
+            directions["at_or_above" if low else "at_or_below"] += 1
+            threshold = low if low else high
+            evidence.append(
+                (100 * d["past"] / n, 100 * threshold / n, 100 * r["distance_rows"] / n)
+            )
     return dict(
+        direction=dict(directions),
+        median_percent_of_candidate_span=dict(
+            zip(
+                (
+                    "observed_accepted",
+                    "disagreement_threshold",
+                    "distance_to_disagreement",
+                ),
+                np.median(evidence, axis=0).tolist(),
+                strict=True,
+            )
+        )
+        if evidence
+        else None,
         single_donor=sum("different_counts" in r for r in rows),
         measured=len(distances),
         within_32=sum(d <= 32 for d in distances),
@@ -119,6 +149,13 @@ def summarize(rs, n, counts, bank):
         boundary=interval_summary(rs),
         details=details,
     )
+
+
+def load_membership(rows):
+    groups = defaultdict(set)
+    for r in rows:
+        groups[(r["tag"], r["ordinal"])].add(r["load"])
+    return dict(Counter(",".join(str(q) for q in sorted(v)) for v in groups.values()))
 
 
 def main():
@@ -214,7 +251,9 @@ def main():
             locked=digest(DECISIONS),
             jobs=jobs,
             loads=report,
-            independent_segments=len(f["segments"]),
+            source_segments=len(f["segments"]),
+            potential_load_membership=load_membership(rows),
+            changed_load_membership=load_membership([r for r in rows if r["changed"]]),
             unique_potential_arrivals=len({(r["tag"], r["ordinal"]) for r in rows}),
             unique_changed_arrivals=len(
                 {(r["tag"], r["ordinal"]) for r in rows if r["changed"]}
