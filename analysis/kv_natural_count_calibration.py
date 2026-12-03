@@ -17,10 +17,15 @@ PROTO=OUT/'natural-count-calibration-protocol.md';FIT=OUT/'natural-count-fit.jso
 
 
 def features(e,obs):
+    rates=[float(np.mean(obs[e['id']+'/'+w][:,0]>TAU)) for w in 'AB']
+    return donor_features(e,rates)
+
+
+def donor_features(e,rates):
     geo=meta(e);ratio=np.log(ratios(e));v=e['views']
     prefixes={w:tuple(z['tokens'][:z['start']]) for w,z in v.items()};z=v['Z'];out=[]
     for j,w in enumerate('AB'):
-        o=v[w];p=v[w+'2'];past=float(np.mean(obs[e['id']+'/'+w][:,0]>TAU))
+        o=v[w];p=v[w+'2'];past=rates[j]
         oc=context(prefixes['Z'],prefixes[w]);pc=context(prefixes['Z'],prefixes[w+'2'])
         a=np.r_[geo[j],ratio[j],oc,pc,np.log1p([e['length'],len(z['tokens']),z['start'],len(o['tokens']),o['start'],len(p['tokens']),p['start']])]
         out.append(dict(metadata=a,history=np.r_[a,past,past*pc[0]],carry=past))
