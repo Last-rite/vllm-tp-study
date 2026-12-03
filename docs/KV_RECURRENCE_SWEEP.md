@@ -46,6 +46,8 @@ A single Nano5 H100 measured all 136 distinct historical origin/previous-request
 
 ## Research decision
 
+The joint worker and execution comparison is complete. At the original modeled waits history changed zero of 2,364 eligible decisions. The wait-gap intervention identified one repeatable individual win and one repeatable individual loss. [Follow-up experiment](KV_JOINT_FINISH.md)
+
 A fresh two-GPU run would send these eligible natural requests down identical execution paths under both fitted rules when worker assignments and histories are held fixed. The next informative comparison is a *joint worker and execution choice*. Select real requests where each of two workers has a viable but different cached donor, or where one worker's cache advantage could offset its longer wait. On held-out inputs, first pair optimized fresh and verified service measurements with the pre-dispatch wait gap. Test whether history changes which worker is predicted to finish first and whether the measured completion order agrees. Keep always-fresh and ordinary-prefix routing as comparators, and account for acquiring history. Require a repeatable advantage across several repositories before a two-GPU latency trial. This would directly test the proposed routing contribution under an input regime in which it can affect the destination.
 
 ## Reproduction

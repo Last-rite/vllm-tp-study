@@ -1,0 +1,6438 @@
+{
+  "accounting": {
+    "joint-finish-prior": {
+      "exit": "0:0",
+      "files": {
+        "inputs.sha256": "0b815b9160b881dd36d3127a2d533f5233bc5d1e7715789364bf10706d053e14",
+        "raw.json": "df3ddda5a3cdf482ba779c0c0f98c727b497b5d5efe6316595c6e882ac910bdc"
+      },
+      "gpu_seconds": 12,
+      "job": "514631",
+      "state": "COMPLETED",
+      "tres": "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+    },
+    "joint-finish-service": {
+      "exit": "0:0",
+      "files": {
+        "inputs.sha256": "cd48ad4a7c35e2d0dd46787c0f48b07270d493ba43020552eba714c78d8aa246",
+        "raw.json": "b449d63de3c77df57b393121e3beb72249c4a49d61990ab57f5b0df927771e1e"
+      },
+      "gpu_seconds": 92,
+      "job": "514638",
+      "state": "COMPLETED",
+      "tres": "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+    }
+  },
+  "calibration": "3bd05a2d12d843fc203f9ba6ed1f0f26193083335c4c8b0decb146125ed51c41",
+  "decisions": "1290e5bfe3ad735a9d154296a1ea5ebf611b18413f68e2f3f435c7e378163762",
+  "design": "5796df6ed9df1f878102db60ffd3e4aa6592850b5f92ec6be6e989f1195596e7",
+  "panels": {
+    "controlled": {
+      "grid": {
+        "-1": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.8643698125000014,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            1.1524930833333353
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.43900547812500873,
+            1.3149805078124992
+          ],
+          "metadata_vs_fresh_ms": -0.8643698125000014,
+          "oracle_vs_fresh_ms": 0.0,
+          "oracle_vs_history_ms": 0.0
+        },
+        "-15": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.6804778750000011,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.9073038333333349
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.43660012500000533,
+            0.9612341249999972
+          ],
+          "metadata_vs_fresh_ms": -0.6804778750000011,
+          "oracle_vs_fresh_ms": 0.0,
+          "oracle_vs_history_ms": 0.0
+        },
+        "-2": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.6804778750000011,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.9073038333333349
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.43660012500000533,
+            0.9612341249999972
+          ],
+          "metadata_vs_fresh_ms": -0.6804778750000011,
+          "oracle_vs_fresh_ms": 0.0,
+          "oracle_vs_history_ms": 0.0
+        },
+        "-4": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.6804778750000011,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.9073038333333349
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.43660012500000533,
+            0.9612341249999972
+          ],
+          "metadata_vs_fresh_ms": -0.6804778750000011,
+          "oracle_vs_fresh_ms": 0.0,
+          "oracle_vs_history_ms": 0.0
+        },
+        "-8": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.6804778750000011,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.9073038333333349
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.43660012500000533,
+            0.9612341249999972
+          ],
+          "metadata_vs_fresh_ms": -0.6804778750000011,
+          "oracle_vs_fresh_ms": 0.0,
+          "oracle_vs_history_ms": 0.0
+        },
+        "0": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.36436981250000144,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.4858264166666686
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            -0.06099452187499126,
+            0.8149805078124991
+          ],
+          "metadata_vs_fresh_ms": -0.36436981250000144,
+          "oracle_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_history_ms": 0.3161080624999997
+        },
+        "1": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.6143698125000014,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.819159750000002
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.18900547812500873,
+            1.0649805078124992
+          ],
+          "metadata_vs_fresh_ms": -0.6143698125000014,
+          "oracle_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_history_ms": 0.3161080624999997
+        },
+        "15": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": -0.3161080624999997,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            -0.4214774166666662,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            -0.7008542499999955,
+            0.07636737500000379
+          ],
+          "metadata_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_history_ms": 0.3161080624999997
+        },
+        "2": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": 0.8643698125000014,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            1.1524930833333353
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.43900547812500873,
+            1.3149805078124992
+          ],
+          "metadata_vs_fresh_ms": -0.8643698125000014,
+          "oracle_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_history_ms": 0.3161080624999997
+        },
+        "4": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": -0.3161080624999997,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            -0.4214774166666662,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            -0.7008542499999955,
+            0.07636737500000379
+          ],
+          "metadata_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_history_ms": 0.3161080624999997
+        },
+        "8": {
+          "history_vs_fresh_ms": 0.0,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": -0.3161080624999997,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            -0.4214774166666662,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            -0.7008542499999955,
+            0.07636737500000379
+          ],
+          "metadata_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_fresh_ms": 0.3161080624999997,
+          "oracle_vs_history_ms": 0.3161080624999997
+        }
+      },
+      "primary": {
+        "history_vs_fresh_ms": 0.0,
+        "history_vs_fresh_ms_leave_one_repo_range": [
+          0.0,
+          0.0
+        ],
+        "history_vs_fresh_ms_within_input_95": [
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": 0.36436981250000144,
+        "history_vs_metadata_ms_leave_one_repo_range": [
+          0.0,
+          0.4858264166666686
+        ],
+        "history_vs_metadata_ms_within_input_95": [
+          -0.06099452187499126,
+          0.8149805078124991
+        ],
+        "metadata_vs_fresh_ms": -0.36436981250000144,
+        "oracle_vs_fresh_ms": 0.3161080624999997,
+        "oracle_vs_history_ms": 0.3161080624999997
+      },
+      "repositories": 2,
+      "requests": 4
+    },
+    "natural": {
+      "grid": {
+        "-1": {
+          "history_vs_fresh_ms": 3.9547955624999993,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            1.238956250000001,
+            5.273060749999999
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            3.558388581249999,
+            4.160252375000001
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 3.9547955624999993,
+          "oracle_vs_fresh_ms": 3.9547955624999993,
+          "oracle_vs_history_ms": 0.0
+        },
+        "-15": {
+          "history_vs_fresh_ms": 3.0255783749999985,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            4.034104499999998
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            2.704794999999997,
+            3.2308507499999983
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 3.0255783749999985,
+          "oracle_vs_fresh_ms": 3.0255783749999985,
+          "oracle_vs_history_ms": 0.0
+        },
+        "-2": {
+          "history_vs_fresh_ms": 3.7047955624999993,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.9056229166666677,
+            4.939727416666666
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            3.308388581249999,
+            3.9102523750000007
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 3.7047955624999993,
+          "oracle_vs_fresh_ms": 3.7047955624999993,
+          "oracle_vs_history_ms": 0.0
+        },
+        "-4": {
+          "history_vs_fresh_ms": 3.0255783749999985,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            4.034104499999998
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            2.704794999999997,
+            3.2308507499999983
+          ],
+          "history_vs_metadata_ms": -0.17921718750000082,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            -0.2389562500000011,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            -0.26151899999999983,
+            0.10974587499999444
+          ],
+          "metadata_vs_fresh_ms": 3.2047955624999993,
+          "oracle_vs_fresh_ms": 3.2047955624999993,
+          "oracle_vs_history_ms": 0.17921718750000082
+        },
+        "-8": {
+          "history_vs_fresh_ms": 3.0255783749999985,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            4.034104499999998
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            2.704794999999997,
+            3.2308507499999983
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 3.0255783749999985,
+          "oracle_vs_fresh_ms": 3.0255783749999985,
+          "oracle_vs_history_ms": 0.0
+        },
+        "0": {
+          "history_vs_fresh_ms": 4.204795562499999,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            1.5722895833333344,
+            5.606394083333332
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            3.808388581249999,
+            4.410252375000001
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 4.204795562499999,
+          "oracle_vs_fresh_ms": 4.204795562499999,
+          "oracle_vs_history_ms": 0.0
+        },
+        "1": {
+          "history_vs_fresh_ms": 3.9547955624999993,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            1.5722895833333344,
+            5.273060749999999
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            3.558388581249999,
+            4.160252374999999
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 3.9547955624999993,
+          "oracle_vs_fresh_ms": 3.9547955624999993,
+          "oracle_vs_history_ms": 0.0
+        },
+        "15": {
+          "history_vs_fresh_ms": 1.1792171875000008,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            1.5722895833333344
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.8902541250000056,
+            1.2615189999999998
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 1.1792171875000008,
+          "oracle_vs_fresh_ms": 1.1792171875000008,
+          "oracle_vs_history_ms": 0.0
+        },
+        "2": {
+          "history_vs_fresh_ms": 3.7047955624999993,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            1.5722895833333344,
+            4.939727416666666
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            3.308388581249999,
+            3.910252374999999
+          ],
+          "history_vs_metadata_ms": 0.0,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": 3.7047955624999993,
+          "oracle_vs_fresh_ms": 3.7047955624999993,
+          "oracle_vs_history_ms": 0.0
+        },
+        "4": {
+          "history_vs_fresh_ms": 1.1792171875000008,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            1.5722895833333344
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.8902541250000056,
+            1.2615189999999998
+          ],
+          "history_vs_metadata_ms": -2.0255783749999985,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            -2.7007711666666645,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            -2.2308507499999948,
+            -1.7047949999999972
+          ],
+          "metadata_vs_fresh_ms": 3.2047955624999993,
+          "oracle_vs_fresh_ms": 3.2047955624999993,
+          "oracle_vs_history_ms": 2.0255783749999985
+        },
+        "8": {
+          "history_vs_fresh_ms": 1.1792171875000008,
+          "history_vs_fresh_ms_leave_one_repo_range": [
+            0.0,
+            1.5722895833333344
+          ],
+          "history_vs_fresh_ms_within_input_95": [
+            0.8902541250000056,
+            1.2615189999999998
+          ],
+          "history_vs_metadata_ms": -1.0255783749999985,
+          "history_vs_metadata_ms_leave_one_repo_range": [
+            -1.3674378333333312,
+            0.0
+          ],
+          "history_vs_metadata_ms_within_input_95": [
+            -1.2308507499999948,
+            -0.7047949999999972
+          ],
+          "metadata_vs_fresh_ms": 2.2047955624999993,
+          "oracle_vs_fresh_ms": 2.2047955624999993,
+          "oracle_vs_history_ms": 1.0255783749999985
+        }
+      },
+      "primary": {
+        "history_vs_fresh_ms": 3.0255783749999985,
+        "history_vs_fresh_ms_leave_one_repo_range": [
+          0.0,
+          4.034104499999998
+        ],
+        "history_vs_fresh_ms_within_input_95": [
+          2.704794999999997,
+          3.2308507499999983
+        ],
+        "history_vs_metadata_ms": 0.0,
+        "history_vs_metadata_ms_leave_one_repo_range": [
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms_within_input_95": [
+          0.0,
+          0.0
+        ],
+        "metadata_vs_fresh_ms": 3.0255783749999985,
+        "oracle_vs_fresh_ms": 3.0255783749999985,
+        "oracle_vs_history_ms": 0.0
+      },
+      "repositories": 4,
+      "requests": 4
+    }
+  },
+  "protocol": "f8ac1594e16e8cd3654643615ae3fa97b0f4918f795cb550afc87a4e8626fd6f",
+  "quality": {
+    "anchor_top1_agrees": 13,
+    "donor_pairs": 13,
+    "flag_changes": 242,
+    "flags_compared": 21561,
+    "forced_fresh_top1_agrees": 13
+  },
+  "raw": "b449d63de3c77df57b393121e3beb72249c4a49d61990ab57f5b0df927771e1e",
+  "rows": [
+    {
+      "actual_accepted": [
+        null,
+        1199
+      ],
+      "dense_median_ms": 140.5814265,
+      "forecast_saving_ms": {
+        "history": [
+          null,
+          2.6678879695289446
+        ],
+        "metadata": [
+          null,
+          8.431653424658297
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            3,
+            3,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            3,
+            3,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            3,
+            3,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            3,
+            3,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-8": {
+          "actions": [
+            3,
+            3,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            3,
+            3,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            11.801273999999992,
+            12.923402999999993,
+            11.917192,
+            12.295112000000017,
+            9.90970200000001,
+            13.758293000000009,
+            10.819179999999989,
+            12.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "actions": [
+            3,
+            3,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            10.801274000000006,
+            11.923402999999979,
+            10.917192,
+            11.295112000000017,
+            8.90970200000001,
+            12.758293000000009,
+            9.819179999999989,
+            11.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            10.801274000000006,
+            11.923402999999979,
+            10.917192,
+            11.295112000000017,
+            8.90970200000001,
+            12.758293000000009,
+            9.819179999999989,
+            11.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            10.801274000000006,
+            11.923402999999979,
+            10.917192,
+            11.295112000000017,
+            8.90970200000001,
+            12.758293000000009,
+            9.819179999999989,
+            11.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "15": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "actions": [
+            3,
+            3,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            9.801274000000006,
+            10.923402999999979,
+            9.917192,
+            10.295112000000017,
+            7.90970200000001,
+            11.758293000000009,
+            8.819179999999989,
+            10.287434999999988
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            9.801274000000006,
+            10.923402999999979,
+            9.917192,
+            10.295112000000017,
+            7.90970200000001,
+            11.758293000000009,
+            8.819179999999989,
+            10.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            9.801274000000006,
+            10.923402999999979,
+            9.917192,
+            10.295112000000017,
+            7.90970200000001,
+            11.758293000000009,
+            8.819179999999989,
+            10.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "4": {
+          "actions": [
+            3,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -7.8012740000000065,
+            -8.923402999999979,
+            -7.917192,
+            -8.295112000000017,
+            -5.90970200000001,
+            -9.758293000000009,
+            -6.819179999999989,
+            -8.287434999999988
+          ],
+          "metadata_vs_fresh_ms": [
+            7.8012740000000065,
+            8.923402999999979,
+            7.917192,
+            8.295112000000017,
+            5.90970200000001,
+            9.758293000000009,
+            6.819179999999989,
+            8.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            7.8012740000000065,
+            8.923402999999979,
+            7.917192,
+            8.295112000000017,
+            5.90970200000001,
+            9.758293000000009,
+            6.819179999999989,
+            8.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            7.8012740000000065,
+            8.923402999999979,
+            7.917192,
+            8.295112000000017,
+            5.90970200000001,
+            9.758293000000009,
+            6.819179999999989,
+            8.287434999999988
+          ]
+        },
+        "8": {
+          "actions": [
+            3,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -3.8012740000000065,
+            -4.923402999999979,
+            -3.917192,
+            -4.295112000000017,
+            -1.90970200000001,
+            -5.758293000000009,
+            -2.8191799999999887,
+            -4.287434999999988
+          ],
+          "metadata_vs_fresh_ms": [
+            3.8012740000000065,
+            4.923402999999979,
+            3.917192,
+            4.295112000000017,
+            1.90970200000001,
+            5.758293000000009,
+            2.8191799999999887,
+            4.287434999999988
+          ],
+          "oracle": 3,
+          "oracle_vs_fresh_ms": [
+            3.8012740000000065,
+            4.923402999999979,
+            3.917192,
+            4.295112000000017,
+            1.90970200000001,
+            5.758293000000009,
+            2.8191799999999887,
+            4.287434999999988
+          ],
+          "oracle_vs_history_ms": [
+            3.8012740000000065,
+            4.923402999999979,
+            3.917192,
+            4.295112000000017,
+            1.90970200000001,
+            5.758293000000009,
+            2.8191799999999887,
+            4.287434999999988
+          ]
+        }
+      },
+      "id": "4b60aa399e9c09c8588b74e1c4827ce180fb292d0ce55385a9d02b29a7d866d0",
+      "measured_donor_savings_ms": [
+        null,
+        12.102313499999994
+      ],
+      "modeled_waits_ms": [
+        109.63167439610697,
+        0.0
+      ],
+      "ordinal": 5399,
+      "panel": "natural",
+      "primary": {
+        "actions": [
+          3,
+          3,
+          2
+        ],
+        "history_vs_fresh_ms": [
+          11.801273999999992,
+          12.923402999999993,
+          11.917192,
+          12.295112000000017,
+          9.90970200000001,
+          13.758293000000009,
+          10.819179999999989,
+          12.287434999999988
+        ],
+        "history_vs_metadata_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "metadata_vs_fresh_ms": [
+          11.801273999999992,
+          12.923402999999993,
+          11.917192,
+          12.295112000000017,
+          9.90970200000001,
+          13.758293000000009,
+          10.819179999999989,
+          12.287434999999988
+        ],
+        "oracle": 3,
+        "oracle_vs_fresh_ms": [
+          11.801273999999992,
+          12.923402999999993,
+          11.917192,
+          12.295112000000017,
+          9.90970200000001,
+          13.758293000000009,
+          10.819179999999989,
+          12.287434999999988
+        ],
+        "oracle_vs_history_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repo": "Benardi__touvlo",
+      "selection": "positive-control",
+      "topology": "single"
+    },
+    {
+      "actual_accepted": [
+        985,
+        622
+      ],
+      "dense_median_ms": 141.04695275,
+      "forecast_saving_ms": {
+        "history": [
+          3.5789445819349694,
+          -8.043647057259493
+        ],
+        "metadata": [
+          5.8600025365177935,
+          -10.379537148989163
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            1,
+            1,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            4.385711000000015,
+            3.7949470000000076,
+            2.5610165000000222,
+            3.638790499999999,
+            4.035590500000012,
+            0.6911484999999971,
+            3.1354254999999966,
+            4.046075999999999
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            4.385711000000015,
+            3.7949470000000076,
+            2.5610165000000222,
+            3.638790499999999,
+            4.035590500000012,
+            0.6911484999999971,
+            3.1354254999999966,
+            4.046075999999999
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            4.385711000000015,
+            3.7949470000000076,
+            2.5610165000000222,
+            3.638790499999999,
+            4.035590500000012,
+            0.6911484999999971,
+            3.1354254999999966,
+            4.046075999999999
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            1,
+            1,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            3.385711000000015,
+            2.7949470000000076,
+            1.5610165000000222,
+            2.638790499999999,
+            3.035590500000012,
+            -0.30885150000000294,
+            2.1354254999999966,
+            3.0460759999999993
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            3.385711000000015,
+            2.7949470000000076,
+            1.5610165000000222,
+            2.638790499999999,
+            3.035590500000012,
+            -0.30885150000000294,
+            2.1354254999999966,
+            3.0460759999999993
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            3.385711000000015,
+            2.7949470000000076,
+            1.5610165000000222,
+            2.638790499999999,
+            3.035590500000012,
+            -0.30885150000000294,
+            2.1354254999999966,
+            3.0460759999999993
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            1,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.3857110000000148,
+            -0.7949470000000076,
+            0.43898349999997777,
+            -0.6387904999999989,
+            -1.035590500000012,
+            2.308851500000003,
+            -0.13542549999999665,
+            -1.0460759999999993
+          ],
+          "metadata_vs_fresh_ms": [
+            1.3857110000000148,
+            0.7949470000000076,
+            -0.43898349999997777,
+            0.6387904999999989,
+            1.035590500000012,
+            -2.308851500000003,
+            0.13542549999999665,
+            1.0460759999999993
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            1.3857110000000148,
+            0.7949470000000076,
+            -0.43898349999997777,
+            0.6387904999999989,
+            1.035590500000012,
+            -2.308851500000003,
+            0.13542549999999665,
+            1.0460759999999993
+          ],
+          "oracle_vs_history_ms": [
+            1.3857110000000148,
+            0.7949470000000076,
+            -0.43898349999997777,
+            0.6387904999999989,
+            1.035590500000012,
+            -2.308851500000003,
+            0.13542549999999665,
+            1.0460759999999993
+          ]
+        },
+        "-8": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            1,
+            1,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "actions": [
+            1,
+            1,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "15": {
+          "actions": [
+            1,
+            1,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "actions": [
+            1,
+            1,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "4": {
+          "actions": [
+            1,
+            1,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "8": {
+          "actions": [
+            1,
+            1,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            5.385711000000015,
+            4.794947000000008,
+            3.5610165000000222,
+            4.638790499999999,
+            5.035590500000012,
+            1.691148499999997,
+            4.135425499999997,
+            5.046075999999999
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "73f0c9a65381260491584dcfbdea3a5397fe77ee8dde2b9380543c11f25f7dbe",
+      "measured_donor_savings_ms": [
+        4.716868750000003,
+        -5.49650874999999
+      ],
+      "modeled_waits_ms": [
+        146.29617485706694,
+        138.37707729556132
+      ],
+      "ordinal": 5877,
+      "panel": "natural",
+      "primary": {
+        "actions": [
+          2,
+          2,
+          2
+        ],
+        "history_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "metadata_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle": 2,
+        "oracle_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle_vs_history_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repo": "Textualize__textual",
+      "selection": "positive-control",
+      "topology": "distinct"
+    },
+    {
+      "actual_accepted": [
+        null,
+        803
+      ],
+      "dense_median_ms": 140.8414445,
+      "forecast_saving_ms": {
+        "history": [
+          null,
+          -3.511775816008413
+        ],
+        "metadata": [
+          null,
+          -3.317278057295802
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-8": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "15": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "4": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "8": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "456ed0e8450c8ac194327c084ba89b7c55a321cd01672b07520001cfd75cb118",
+      "measured_donor_savings_ms": [
+        null,
+        -1.233949999999993
+      ],
+      "modeled_waits_ms": [
+        61.325721854751464,
+        117.97767757663678
+      ],
+      "ordinal": 1034,
+      "panel": "natural",
+      "primary": {
+        "actions": [
+          0,
+          0,
+          0
+        ],
+        "history_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "metadata_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle": 0,
+        "oracle_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle_vs_history_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repo": "weaveworks__grafanalib",
+      "selection": "positive-control",
+      "topology": "single"
+    },
+    {
+      "actual_accepted": [
+        817,
+        null
+      ],
+      "dense_median_ms": 140.85411299999998,
+      "forecast_saving_ms": {
+        "history": [
+          -3.4743417053712413,
+          null
+        ],
+        "metadata": [
+          -4.75262298524672,
+          null
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-8": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "15": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "4": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "8": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "d31d05d48f8692c9de2834d3bf9939120ad54962caec64dda95a8145818198d6",
+      "measured_donor_savings_ms": [
+        -0.5658804999999916,
+        null
+      ],
+      "modeled_waits_ms": [
+        126.85580518800998,
+        171.5427256511466
+      ],
+      "ordinal": 1730,
+      "panel": "natural",
+      "primary": {
+        "actions": [
+          0,
+          0,
+          0
+        ],
+        "history_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "metadata_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle": 0,
+        "oracle_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle_vs_history_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repo": "pydantic__pydantic",
+      "selection": "positive-control",
+      "topology": "single"
+    },
+    {
+      "actual_accepted": [
+        836,
+        670
+      ],
+      "dense_median_ms": 141.63375724999997,
+      "forecast_saving_ms": {
+        "history": [
+          -3.5140740872997256,
+          -3.5140740872997256
+        ],
+        "metadata": [
+          1.5653337454318716,
+          -5.051163645575986
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            1,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.6754229999999666,
+            -1.5068134999999927,
+            -0.2695005000000208,
+            -0.034588500000012345,
+            -0.293144500000011,
+            2.446720499999998,
+            -0.500128999999987,
+            1.392315999999994
+          ],
+          "metadata_vs_fresh_ms": [
+            1.6754229999999666,
+            1.5068134999999927,
+            0.2695005000000208,
+            0.034588500000012345,
+            0.293144500000011,
+            -2.446720499999998,
+            0.500128999999987,
+            -1.392315999999994
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-8": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            1,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -2.6754229999999666,
+            -2.5068134999999927,
+            -1.2695005000000208,
+            -1.0345885000000123,
+            -1.293144500000011,
+            1.4467204999999979,
+            -1.500128999999987,
+            0.3923159999999939
+          ],
+          "metadata_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle_vs_history_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ]
+        },
+        "1": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -2.6754229999999666,
+            -2.5068134999999927,
+            -1.2695005000000208,
+            -1.0345885000000123,
+            -1.293144500000011,
+            1.4467204999999979,
+            -1.500128999999987,
+            0.3923159999999939
+          ],
+          "metadata_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle_vs_history_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ]
+        },
+        "15": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -2.6754229999999666,
+            -2.5068134999999927,
+            -1.2695005000000208,
+            -1.0345885000000123,
+            -1.293144500000011,
+            1.4467204999999979,
+            -1.500128999999987,
+            0.3923159999999939
+          ],
+          "metadata_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle_vs_history_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ]
+        },
+        "2": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -2.6754229999999666,
+            -2.5068134999999927,
+            -1.2695005000000208,
+            -1.0345885000000123,
+            -1.293144500000011,
+            1.4467204999999979,
+            -1.500128999999987,
+            0.3923159999999939
+          ],
+          "metadata_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle_vs_history_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ]
+        },
+        "4": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -2.6754229999999666,
+            -2.5068134999999927,
+            -1.2695005000000208,
+            -1.0345885000000123,
+            -1.293144500000011,
+            1.4467204999999979,
+            -1.500128999999987,
+            0.3923159999999939
+          ],
+          "metadata_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle_vs_history_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ]
+        },
+        "8": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -2.6754229999999666,
+            -2.5068134999999927,
+            -1.2695005000000208,
+            -1.0345885000000123,
+            -1.293144500000011,
+            1.4467204999999979,
+            -1.500128999999987,
+            0.3923159999999939
+          ],
+          "metadata_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ],
+          "oracle_vs_history_ms": [
+            2.6754229999999666,
+            2.5068134999999927,
+            1.2695005000000208,
+            1.0345885000000123,
+            1.293144500000011,
+            -1.4467204999999979,
+            1.500128999999987,
+            -0.3923159999999939
+          ]
+        }
+      },
+      "id": "9ad06263706fbf321df2b736a33081ad201d11a762ac68b29e9418a24624af9f",
+      "measured_donor_savings_ms": [
+        1.281322500000016,
+        -4.397605999999996
+      ],
+      "modeled_waits_ms": [
+        0.0,
+        0.0
+      ],
+      "ordinal": 5,
+      "panel": "controlled",
+      "primary": {
+        "actions": [
+          1,
+          2,
+          2
+        ],
+        "history_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": [
+          -2.6754229999999666,
+          -2.5068134999999927,
+          -1.2695005000000208,
+          -1.0345885000000123,
+          -1.293144500000011,
+          1.4467204999999979,
+          -1.500128999999987,
+          0.3923159999999939
+        ],
+        "metadata_vs_fresh_ms": [
+          2.6754229999999666,
+          2.5068134999999927,
+          1.2695005000000208,
+          1.0345885000000123,
+          1.293144500000011,
+          -1.4467204999999979,
+          1.500128999999987,
+          -0.3923159999999939
+        ],
+        "oracle": 1,
+        "oracle_vs_fresh_ms": [
+          2.6754229999999666,
+          2.5068134999999927,
+          1.2695005000000208,
+          1.0345885000000123,
+          1.293144500000011,
+          -1.4467204999999979,
+          1.500128999999987,
+          -0.3923159999999939
+        ],
+        "oracle_vs_history_ms": [
+          2.6754229999999666,
+          2.5068134999999927,
+          1.2695005000000208,
+          1.0345885000000123,
+          1.293144500000011,
+          -1.4467204999999979,
+          1.500128999999987,
+          -0.3923159999999939
+        ]
+      },
+      "repo": "devsnd__tinytag",
+      "selection": "worker",
+      "topology": "distinct"
+    },
+    {
+      "actual_accepted": [
+        840,
+        652
+      ],
+      "dense_median_ms": 141.25363899999996,
+      "forecast_saving_ms": {
+        "history": [
+          -3.5140740872997256,
+          -3.5140740872997256
+        ],
+        "metadata": [
+          1.5082398738504246,
+          -5.051163645575986
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            1,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -0.4356764999999996,
+            0.8357850000000155,
+            -3.915166499999998,
+            1.0432585000000074,
+            1.3281015000000025,
+            2.916176000000007,
+            1.7414620000000127,
+            0.990522000000027
+          ],
+          "metadata_vs_fresh_ms": [
+            0.4356764999999996,
+            -0.8357850000000155,
+            3.915166499999998,
+            -1.0432585000000074,
+            -1.3281015000000025,
+            -2.916176000000007,
+            -1.7414620000000127,
+            -0.990522000000027
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-8": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.4356764999999996,
+            -0.16421499999998446,
+            -4.915166499999998,
+            0.043258500000007416,
+            0.3281015000000025,
+            1.9161760000000072,
+            0.7414620000000127,
+            -0.009477999999973008
+          ],
+          "metadata_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle_vs_history_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ]
+        },
+        "1": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.4356764999999996,
+            -0.16421499999998446,
+            -4.915166499999998,
+            0.043258500000007416,
+            0.3281015000000025,
+            1.9161760000000072,
+            0.7414620000000127,
+            -0.009477999999973008
+          ],
+          "metadata_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle_vs_history_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ]
+        },
+        "15": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.4356764999999996,
+            -0.16421499999998446,
+            -4.915166499999998,
+            0.043258500000007416,
+            0.3281015000000025,
+            1.9161760000000072,
+            0.7414620000000127,
+            -0.009477999999973008
+          ],
+          "metadata_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle_vs_history_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ]
+        },
+        "2": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.4356764999999996,
+            -0.16421499999998446,
+            -4.915166499999998,
+            0.043258500000007416,
+            0.3281015000000025,
+            1.9161760000000072,
+            0.7414620000000127,
+            -0.009477999999973008
+          ],
+          "metadata_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle_vs_history_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ]
+        },
+        "4": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.4356764999999996,
+            -0.16421499999998446,
+            -4.915166499999998,
+            0.043258500000007416,
+            0.3281015000000025,
+            1.9161760000000072,
+            0.7414620000000127,
+            -0.009477999999973008
+          ],
+          "metadata_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle_vs_history_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ]
+        },
+        "8": {
+          "actions": [
+            1,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            -1.4356764999999996,
+            -0.16421499999998446,
+            -4.915166499999998,
+            0.043258500000007416,
+            0.3281015000000025,
+            1.9161760000000072,
+            0.7414620000000127,
+            -0.009477999999973008
+          ],
+          "metadata_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle": 1,
+          "oracle_vs_fresh_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ],
+          "oracle_vs_history_ms": [
+            1.4356764999999996,
+            0.16421499999998446,
+            4.915166499999998,
+            -0.043258500000007416,
+            -0.3281015000000025,
+            -1.9161760000000072,
+            -0.7414620000000127,
+            0.009477999999973008
+          ]
+        }
+      },
+      "id": "2e1d1648f3bd6d3ce0252ecd5572119ab8d71e411ab42ce0fce9d8241311d64a",
+      "measured_donor_savings_ms": [
+        -0.016890250000017204,
+        -4.8333997500000265
+      ],
+      "modeled_waits_ms": [
+        0.0,
+        0.0
+      ],
+      "ordinal": 4,
+      "panel": "controlled",
+      "primary": {
+        "actions": [
+          1,
+          0,
+          0
+        ],
+        "history_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": [
+          -1.4356764999999996,
+          -0.16421499999998446,
+          -4.915166499999998,
+          0.043258500000007416,
+          0.3281015000000025,
+          1.9161760000000072,
+          0.7414620000000127,
+          -0.009477999999973008
+        ],
+        "metadata_vs_fresh_ms": [
+          1.4356764999999996,
+          0.16421499999998446,
+          4.915166499999998,
+          -0.043258500000007416,
+          -0.3281015000000025,
+          -1.9161760000000072,
+          -0.7414620000000127,
+          0.009477999999973008
+        ],
+        "oracle": 1,
+        "oracle_vs_fresh_ms": [
+          1.4356764999999996,
+          0.16421499999998446,
+          4.915166499999998,
+          -0.043258500000007416,
+          -0.3281015000000025,
+          -1.9161760000000072,
+          -0.7414620000000127,
+          0.009477999999973008
+        ],
+        "oracle_vs_history_ms": [
+          1.4356764999999996,
+          0.16421499999998446,
+          4.915166499999998,
+          -0.043258500000007416,
+          -0.3281015000000025,
+          -1.9161760000000072,
+          -0.7414620000000127,
+          0.009477999999973008
+        ]
+      },
+      "repo": "devsnd__tinytag",
+      "selection": "worker",
+      "topology": "distinct"
+    },
+    {
+      "actual_accepted": [
+        715,
+        730
+      ],
+      "dense_median_ms": 142.097475,
+      "forecast_saving_ms": {
+        "history": [
+          -3.8623204584818858,
+          -3.487372937487031
+        ],
+        "metadata": [
+          -5.051163645575986,
+          2.119842975346362
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            3,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            2.734104000000002,
+            -0.6842545000000086,
+            2.709719000000007,
+            1.7464005000000213,
+            3.356936499999989,
+            2.6296749999999918,
+            4.220488500000016,
+            3.8449364999999887
+          ],
+          "metadata_vs_fresh_ms": [
+            -2.734104000000002,
+            0.6842545000000086,
+            -2.709719000000007,
+            -1.7464005000000213,
+            -3.356936499999989,
+            -2.6296749999999918,
+            -4.220488500000016,
+            -3.8449364999999887
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            3,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            2.734104000000002,
+            -0.6842545000000086,
+            2.709719000000007,
+            1.7464005000000213,
+            3.356936499999989,
+            2.6296749999999918,
+            4.220488500000016,
+            3.8449364999999887
+          ],
+          "metadata_vs_fresh_ms": [
+            -2.734104000000002,
+            0.6842545000000086,
+            -2.709719000000007,
+            -1.7464005000000213,
+            -3.356936499999989,
+            -2.6296749999999918,
+            -4.220488500000016,
+            -3.8449364999999887
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            3,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            2.734104000000002,
+            -0.6842545000000086,
+            2.709719000000007,
+            1.7464005000000213,
+            3.356936499999989,
+            2.6296749999999918,
+            4.220488500000016,
+            3.8449364999999887
+          ],
+          "metadata_vs_fresh_ms": [
+            -2.734104000000002,
+            0.6842545000000086,
+            -2.709719000000007,
+            -1.7464005000000213,
+            -3.356936499999989,
+            -2.6296749999999918,
+            -4.220488500000016,
+            -3.8449364999999887
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            3,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            2.734104000000002,
+            -0.6842545000000086,
+            2.709719000000007,
+            1.7464005000000213,
+            3.356936499999989,
+            2.6296749999999918,
+            4.220488500000016,
+            3.8449364999999887
+          ],
+          "metadata_vs_fresh_ms": [
+            -2.734104000000002,
+            0.6842545000000086,
+            -2.709719000000007,
+            -1.7464005000000213,
+            -3.356936499999989,
+            -2.6296749999999918,
+            -4.220488500000016,
+            -3.8449364999999887
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-8": {
+          "actions": [
+            3,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            2.734104000000002,
+            -0.6842545000000086,
+            2.709719000000007,
+            1.7464005000000213,
+            3.356936499999989,
+            2.6296749999999918,
+            4.220488500000016,
+            3.8449364999999887
+          ],
+          "metadata_vs_fresh_ms": [
+            -2.734104000000002,
+            0.6842545000000086,
+            -2.709719000000007,
+            -1.7464005000000213,
+            -3.356936499999989,
+            -2.6296749999999918,
+            -4.220488500000016,
+            -3.8449364999999887
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            3,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            2.734104000000002,
+            -0.6842545000000086,
+            2.709719000000007,
+            1.7464005000000213,
+            3.356936499999989,
+            2.6296749999999918,
+            4.220488500000016,
+            3.8449364999999887
+          ],
+          "metadata_vs_fresh_ms": [
+            -2.734104000000002,
+            0.6842545000000086,
+            -2.709719000000007,
+            -1.7464005000000213,
+            -3.356936499999989,
+            -2.6296749999999918,
+            -4.220488500000016,
+            -3.8449364999999887
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "actions": [
+            3,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            3.734104000000002,
+            0.31574549999999135,
+            3.709719000000007,
+            2.7464005000000213,
+            4.356936499999989,
+            3.6296749999999918,
+            5.220488500000016,
+            4.844936499999989
+          ],
+          "metadata_vs_fresh_ms": [
+            -3.734104000000002,
+            -0.31574549999999135,
+            -3.709719000000007,
+            -2.7464005000000213,
+            -4.356936499999989,
+            -3.6296749999999918,
+            -5.220488500000016,
+            -4.844936499999989
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "15": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "actions": [
+            3,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            4.734104000000002,
+            1.3157454999999914,
+            4.709719000000007,
+            3.7464005000000213,
+            5.356936499999989,
+            4.629674999999992,
+            6.220488500000016,
+            5.844936499999989
+          ],
+          "metadata_vs_fresh_ms": [
+            -4.734104000000002,
+            -1.3157454999999914,
+            -4.709719000000007,
+            -3.7464005000000213,
+            -5.356936499999989,
+            -4.629674999999992,
+            -6.220488500000016,
+            -5.844936499999989
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "4": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "8": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "a03a16c041e1c195ddfb4af8d38a072e34f723384d0cb3569566a4886e7b3968",
+      "measured_donor_savings_ms": [
+        -3.6014182499999947,
+        -2.7219115000000045
+      ],
+      "modeled_waits_ms": [
+        0.0,
+        0.0
+      ],
+      "ordinal": 6,
+      "panel": "controlled",
+      "primary": {
+        "actions": [
+          3,
+          0,
+          0
+        ],
+        "history_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": [
+          2.734104000000002,
+          -0.6842545000000086,
+          2.709719000000007,
+          1.7464005000000213,
+          3.356936499999989,
+          2.6296749999999918,
+          4.220488500000016,
+          3.8449364999999887
+        ],
+        "metadata_vs_fresh_ms": [
+          -2.734104000000002,
+          0.6842545000000086,
+          -2.709719000000007,
+          -1.7464005000000213,
+          -3.356936499999989,
+          -2.6296749999999918,
+          -4.220488500000016,
+          -3.8449364999999887
+        ],
+        "oracle": 0,
+        "oracle_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle_vs_history_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repo": "devsnd__tinytag",
+      "selection": "worker",
+      "topology": "distinct"
+    },
+    {
+      "actual_accepted": [
+        504,
+        502
+      ],
+      "dense_median_ms": 141.16382725,
+      "forecast_saving_ms": {
+        "history": [
+          -3.5140740872997256,
+          -4.817306071264685
+        ],
+        "metadata": [
+          -5.051163645575986,
+          -5.051163645575986
+        ]
+      },
+      "grid": {
+        "-1": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-15": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-2": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-4": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "-8": {
+          "actions": [
+            2,
+            2,
+            2
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 2,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "15": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "4": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "8": {
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "history_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "history_vs_metadata_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metadata_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle": 0,
+          "oracle_vs_fresh_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "oracle_vs_history_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "ded153ccc46776b715b5e9799ea33d0bd2c564965030cb2e6e2971ef42add2f1",
+      "measured_donor_savings_ms": [
+        -10.800049999999999,
+        -10.741491499999995
+      ],
+      "modeled_waits_ms": [
+        0.0,
+        0.0
+      ],
+      "ordinal": 6,
+      "panel": "controlled",
+      "primary": {
+        "actions": [
+          0,
+          0,
+          0
+        ],
+        "history_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history_vs_metadata_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "metadata_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle": 0,
+        "oracle_vs_fresh_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oracle_vs_history_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repo": "oxan__djangorestframework-dataclasses",
+      "selection": "positive-control",
+      "topology": "distinct"
+    }
+  ]
+}
