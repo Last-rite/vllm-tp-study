@@ -44,9 +44,13 @@ def scp(args):
 PATH_LAYOUTS=tuple(f'path-{panel}{index}' for panel in ('main','light') for index in (1,2,3))
 
 
+CHUNK_LAYOUTS=('chunk-confirm','downstream-long0','downstream-long1')
+
+
 def label(layout):
+    if layout in CHUNK_LAYOUTS:return layout+'-device'
     if layout in PATH_LAYOUTS:return layout+'-device'
-    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device','row-history':'row-history-device','volatility':'volatility-device','capacity-transfer':'capacity-transfer-device','multi-passage':'multi-passage-device','multi-qa':'multi-qa-device','topic':'topic-device','question':'question-device','online-context':'online-context-device','order':'order-device','census':'census-device','long-agent':'long-agent-device','asym':'asym-device','path-eval':'path-eval-device','downstream':'downstream-device'}[layout]
+    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device','row-history':'row-history-device','volatility':'volatility-device','capacity-transfer':'capacity-transfer-device','multi-passage':'multi-passage-device','multi-qa':'multi-qa-device','topic':'topic-device','question':'question-device','online-context':'online-context-device','order':'order-device','census':'census-device','long-agent':'long-agent-device','long-agent-external':'long-agent-external-device','asym':'asym-device','path-eval':'path-eval-device','downstream':'downstream-device'}[layout]
 
 
 def stage_dir(stage,layout='swe'):
@@ -62,12 +66,13 @@ def prepare(stage):
 
 def prepare_inputs(stage,cases,layout,seal=None):
     source=stage_dir(stage,layout);source.mkdir(exist_ok=True)
-    data=dict(stage=stage,cases=cases,layout='rag' if layout in PATH_LAYOUTS else {'transport':'rag','volatility':'swe','capacity-transfer':'row-history','multi-passage':'row-history','multi-qa':'row-history','topic':'row-history','question':'question','online-context':'row-history','order':'rag','census':'row-history','long-agent':'row-history','asym':'rag','path-eval':'rag','downstream':'rag'}.get(layout,layout))
+    data=dict(stage=stage,cases=cases,layout='rag' if layout in PATH_LAYOUTS else {'transport':'rag','volatility':'swe','capacity-transfer':'row-history','multi-passage':'row-history','multi-qa':'row-history','topic':'row-history','question':'question','online-context':'row-history','order':'rag','census':'row-history','long-agent':'row-history','long-agent-external':'row-history','asym':'rag','path-eval':'rag','downstream':'whole-component'}.get(layout,layout))
     if stage=='reveal':
         assert seal and len(seal)==64
         data['decision_sha256']=seal
     probe=source/'probe.json.gz';atomic_json(probe,data)
     runner='kv_overnight_factors.py' if layout=='factor' else 'kv_overnight_labels.py'
+    if layout in CHUNK_LAYOUTS:runner='kv_long_context_labels.py'
     files={'kv_causal_tool_probe.py':Path('harness')/runner,
            'causal_tool_probe.sbatch':Path('scripts/nano5/causal_tool_probe.sbatch'),
            'kv_executor.py':Path('../kv-sparse-timing-work/kv_executor.py'),
@@ -76,6 +81,9 @@ def prepare_inputs(stage,cases,layout,seal=None):
     model=[l for l in ref if l.endswith(('  model/config.json','  model/model-00001-of-00005.safetensors'))]
     assert len(model)==2
     for name,p in files.items():copyfile(p,source/name)
+    if layout in CHUNK_LAYOUTS:
+        batch=source/'causal_tool_probe.sbatch'
+        batch.write_text(batch.read_text().replace('timeout 210 ', 'timeout 525 '))
     paths=[probe,*[source/name for name in files]]
     checks=''.join(f'{digest(p)}  {p.name}\n' for p in paths)+'\n'.join(model)+'\n'
     (source/'checksums').write_text(checks)
@@ -93,8 +101,9 @@ def submit(stage,layout='swe'):
     paths=[source/n for n in ('probe.json.gz','kv_causal_tool_probe.py','causal_tool_probe.sbatch','kv_executor.py','kv_packed_prefill.py','checksums')]
     scp([*paths,'nano5:'+remote+'/'])
     # Save the job marker on Nano5 as well in case the connection drops after submission.
-    wall=' --time=00:03:00' if layout in ('rag','factor','transport','row-history','capacity-transfer','multi-passage','multi-qa','topic','question','online-context','order','census','long-agent','asym','path-eval','downstream',*PATH_LAYOUTS) else ''
-    if layout in {'asym','long-agent'}:wall=' --time=00:05:00'
+    wall=' --time=00:03:00' if layout in ('rag','factor','transport','row-history','capacity-transfer','multi-passage','multi-qa','topic','question','online-context','order','census','long-agent','long-agent-external','asym','path-eval','downstream',*PATH_LAYOUTS) else ''
+    if layout in {'asym','long-agent','long-agent-external'}:wall=' --time=00:05:00'
+    if layout in CHUNK_LAYOUTS:wall=' --time=00:09:00'
     command='cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable'+wall+' causal_tool_probe.sbatch > submitted-id && cat submitted-id'
     (source/'submit-attempt').write_text(remote+'\n')
     job=ssh(command,timeout=115)
@@ -170,7 +179,7 @@ def report():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('prepare','submit','collect','freeze','report'));p.add_argument('stage',nargs='?',choices=('history','reveal'))
-    p.add_argument('--layout',choices=('swe','rag','factor','transport','row-history','volatility','capacity-transfer','multi-passage','multi-qa','topic','question','online-context','order','census','long-agent','asym','path-eval','downstream',*PATH_LAYOUTS),default='swe');a=p.parse_args()
+    p.add_argument('--layout',choices=('swe','rag','factor','transport','row-history','volatility','capacity-transfer','multi-passage','multi-qa','topic','question','online-context','order','census','long-agent','long-agent-external','asym','path-eval','downstream',*CHUNK_LAYOUTS,*PATH_LAYOUTS),default='swe');a=p.parse_args()
     if a.action=='freeze':
         data=decisions();target=OUT/'device-lock.json'
         if target.exists():assert read(target)==data

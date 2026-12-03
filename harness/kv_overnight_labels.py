@@ -29,7 +29,7 @@ def main():
     model.load_state_dict(data,strict=True,assign=True);model.eval().to('cuda')
     with gzip.open('probe.json.gz','rt') as f:spec=json.load(f)
     stage=spec['stage'];assert stage in ('history','reveal')
-    layout=spec.get('layout','swe');assert layout in ('swe','rag','row-history','question')
+    layout=spec.get('layout','swe');assert layout in ('swe','rag','row-history','question','whole-component')
     assert (stage=='reveal')==(len(spec.get('decision_sha256',''))==64)
     assert not Path('scores.npz').exists()
     stored={}
@@ -45,7 +45,8 @@ def main():
                 if layout=='swe':
                     assert length==1024 and view['start']+n==992
                 else:
-                    assert 32<length<=6144 and 0<=view['start'] and view['start']+n<=length-32
+                    last=length if layout=='whole-component' else length-32
+                    assert 32<length<=6144 and 0<=view['start'] and view['start']+n<=last
                 ref.H.capture_layer=FIRST_UPPER-1;ref.H.anchors=list(range(length-32,length))
                 model(input_ids=torch.tensor([view['tokens']],device='cuda'),use_cache=True)
                 cap=ref.H.captured;ref.H.captured={}

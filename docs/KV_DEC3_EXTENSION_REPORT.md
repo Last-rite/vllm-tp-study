@@ -34,3 +34,25 @@ For a worker pair, let the two donor count prediction errors be eA and eB. Their
 ~~~
 
 Removing a shared 20-row bias can substantially improve per-donor accuracy while leaving the selected worker unchanged. The per-request cost of a wrong placement equals the actual gap between workers. It is zero at a tie, even when a model's numerical predictions differ substantially. An end-to-end claim additionally depends on how often a consequential choice occurs and how it changes subsequent queues and cache contents.
+
+## When a small override changes downstream cache contents
+
+At 25% modeled load, both 34,987-arrival paths were fully reconstructed. The first worker disagreement occurred at ordinal 13,071. Over the full trace 4,604 worker assignments and 8,944 resident source/history records differed. History gained 15,584 ordinary prefix tokens while losing 36,193 total candidate rows. Only one of the 110 shared eligible requests with identical sources had a different placement, saving eight repair rows on it. Most effects occurred on subsequent requests whose cache state had changed. The modeled service schedule is fixed by request weight and observed arrival time. These findings establish a cache-state effect. Accepted rows and actual latency have separate endpoints. [Complete protected paths and target measurements](../results/kv/overnight_residency/on-policy-results.json)
+
+When the two caches exposed *different* passages, 25 close-coverage cases at medium load provided a direct test of the common-error explanation. History reduced per-worker accepted-count MAE from 97.48 to 94.95, and signed worker-gap MAE rose from 44.22 to 45.42. All placements matched the full-context scheduler. Both beat raw available-row count by 12.24 accepted rows per opportunity. [Results for all imbalance groups](../results/kv/overnight_residency/asymmetric-cache-results.json)
+
+## Real long software-agent tools on heldout repositories
+
+A 12,288-trajectory screen produced 313,560 arrival events. For 4,096-token recent contexts, broad tool-output admission and 64K tokens per replica, prior feedback on two distinct eligible donors existed at 5,204 round-robin arrivals (1.66%) and 1,154 prefix-affinity arrivals (0.37%). The model comparison uses one representative per independent repository and tool-output hash, so it estimates the mean across eligible repositories. It does not weight repositories by production traffic.
+
+| Strict router | Mean repair rows on 146 heldout repositories |
+|---|---:|
+| Best of both workers, in hindsight | 669.26 |
+| Full-context metadata | 670.12 |
+| Full-context metadata plus latest failed fraction | 674.88 |
+| Signed geometry | 676.01 |
+| Per-row L1 | 678.96 |
+| Per-row MSE | 680.02 |
+| Carry forward the last failed fraction | 681.36 |
+
+Training used 79 separate repositories. The history augmentation cost 4.75 additional rows on average (95% repository interval 0.64–9.85). Even with at least 1,024 eligible rows, it cost 6.12 more than full-context metadata while saving 6.70 against signed geometry. The full-context comparator leaves little room for an accuracy-only router on these inputs. [Screen and analysis definitions](../results/kv/overnight_residency/long-agent-protocol.md) · [Hardware outcomes and subgroup comparisons](../results/kv/overnight_residency/long-agent-results.json)
