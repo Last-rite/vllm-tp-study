@@ -1,42 +1,40 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We measured tensor-parallel inference in \vllm on one H100 pair under four communication
-paths and explained the results with a communication-aware analytical model.
-Four findings stand out.
-(1) Even over NVLink, TP=2 speeds up decode by only 1.38--1.49$\times$ at every batch size,
-and it slows down small prefills, because decode all-reduces are latency bound: 72 of them
-add 1.2--1.5\,ms to every step, of which the all-reduce kernels themselves account for
-35--45\%.
-(2) The path decides whether TP pays off at all: with the GPUs unchanged, the decode
-speedup falls to 1.03--1.08$\times$ over host memory and to at most 1 over the network, where
-two independent replicas deliver 1.3--2.2$\times$ more throughput.
-Over NVLink, by contrast, TP=2 beats two replicas by 1.33--1.41$\times$.
-(3) CUDA graphs are a precondition: without them TP=2 is slower than one GPU on our
-CPU-constrained nodes, and \vllm's custom all-reduce saves a further 7--9\% over NCCL.
-(4) A model calibrated on one GPU predicts TP=2 decode within 2.6\% over NVLink with an
-eager all-reduce microbenchmark, but misses by 24--45\% on the slower paths, because host
-overhead hides the differences between paths.
-Timing all-reduces inside a CUDA graph and fitting one in-situ overhead term brings the
-error to 2.5--7.1\% on three paths; the network path, at 26\%, remains open.
+On one H100 pair, the first decision is how to use the two GPUs.
+TP=2 does not halve decode even over NVLink, because 72 small all-reduces per step are latency
+bound, and over host memory or the network it barely helps; but over NVLink it beats two replicas
+by 1.33--1.41$\times$ in throughput and pools a 2.3$\times$ larger KV cache, and replicas only catch
+up near 1.7B parameters.
+A step model predicts TP decode within 2.5--7.1\% on three paths once all-reduces are timed inside
+a CUDA graph.
+
+For replicas, position-independent KV reuse works and can pay: a packed sparse executor with the
+verifier inside the clock is exact against a full-shape reference, saves 2.2--5.7\% on 640-token
+SQuAD prompts and 24--77\% on 512--4{,}096-token reusable passages.
+Choosing \emph{which} replica's copy to reuse, however, is worth at most 0.03--0.08\,ms per request
+beyond a metadata router, the gap follows the donor rather than the device, and verifier history
+does not recover it in nine row-level studies and four timed cohorts.
+Implementation details (a per-row synchronization, a mis-bound timing stream, GEMM shape steps, the
+executor itself) moved results by 1--10\,ms and deserve more attention than the router.
+Where reuse matters, in agent sessions whose history is rewritten to fit a context window, a
+calibrated simulation suggests it widens TP=2's lead rather than favoring replicas, and that
+session affinity is the only routing replicas need.
 
 \paragraph{Limitations.}
-The H100 cluster allows at most two GPUs per job, so we could not test scaling beyond
-$p=2$.
-The host-memory and network paths emulate slower interconnects on H100 GPUs; a real
-PCIe machine also has slower GPUs, which changes the balance between computation and
-communication.
-A planned comparison on an RTX~4090 server was not possible because the server was out of
-service during the project.
-Storage and time limits restricted us to one 8B model.
-We used one engine version and offline batches; online serving with request arrivals,
-and multi-node setups, are not covered.
-To make communication measurable we disabled \vllm's FlashInfer all-reduce and its fusion
-with RMSNorm, so our absolute TP=2 times may be slightly worse than the engine's default.
-The cluster's Nsight Systems version is older than our CUDA runtime and lost many kernel
-names in the TP=2 trace, so we report only the all-reduce kernels from the profile.
+All measurements use one H100 pair with NVLink, one engine version and offline batches; the
+host-memory and network paths emulate slower links on fast GPUs, and the cluster allowed at most two
+GPUs per six-minute job.
+The KV-reuse executor is a batch-1 Hugging Face implementation, not part of \vllm, and its
+all-fresh baseline is the same code rather than an optimized engine or exact prefix caching; the
+serving results for reuse are simulated.
+Quality was checked on single-passage QA and on a small multi-hop sample only, and the threshold
+follows a calibration rule rather than a quality target.
+Routing studies use SQuAD, HotpotQA and SWE-agent workloads with two copies; other workloads may
+offer more headroom.
+To make communication measurable we disabled \vllm's fused FlashInfer all-reduce, so absolute TP=2
+times may be slightly worse than the engine's default.
 
-\paragraph{Future work.}
-Natural extensions are pipeline and expert parallelism for larger or mixture-of-experts
-models, multi-node runs, and using the model to choose TP degree and batch size
-automatically.
+\paragraph{Artifact.}
+Scripts, raw measurements and frozen routing decisions are versioned with the paper; every executor
+summary is rebuilt from raw runs by one script without a GPU.

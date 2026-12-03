@@ -91,7 +91,7 @@
 
 \begin{document}
 
-\title[When Does Tensor Parallelism Pay Off?]{When Does Tensor Parallelism Pay Off? A Communication-Aware Study of vLLM Inference across GPU Interconnect Paths}
+\title[Tensor Parallelism, Replicas, and KV Reuse on Two GPUs]{Two GPUs, One Model: Tensor Parallelism versus Replicas, and Reusing KV Caches Across Replicas}
 
 %% ---------------- 作者資訊 ----------------
 %% 投稿版中 anonymous 選項會自動隱藏作者，但仍請填寫正確資訊，
@@ -115,6 +115,15 @@
 }
 \email{second.author@example.edu}
 
+\author{Third Author}
+\affiliation{%
+  \institution{University Name}
+  \department{Department of Computer Science}
+  \city{City}
+  \country{Taiwan}
+}
+\email{third.author@example.edu}
+
 %% ---------------- 摘要（100–400 字） ----------------
 \begin{abstract}
 \input{sections/abstract}
@@ -133,14 +142,14 @@
 \end{CCSXML}
 \ccsdesc[500]{Computing methodologies~Parallel computing methodologies}
 
-\keywords{LLM inference, tensor parallelism, performance modeling, collective communication, GPU interconnect}
+\keywords{LLM inference, tensor parallelism, performance modeling, KV cache reuse, request routing}
 
 \maketitle
 
 \input{sections/introduction}
 \input{sections/background}
-\input{sections/design}
-\input{sections/evaluation}
+\input{sections/tp}
+\input{sections/kvreuse}
 \input{sections/related}
 \input{sections/conclusion}
 

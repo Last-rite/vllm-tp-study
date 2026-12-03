@@ -1,78 +1,73 @@
 \section{Introduction}
 \label{sec:intro}
 
-% 第一段：問題與重要性。
 Serving large language models (LLMs) is now one of the largest consumers of GPU time.
-Each request runs in two phases with different bottlenecks.
-The \emph{prefill} phase processes the whole prompt at once and is compute bound.
-The \emph{decode} phase then produces one token per step; each step reads all model
-weights and the key--value (KV) cache, so it is bound by memory bandwidth.
+Each request runs a compute-bound \emph{prefill} over the whole prompt and then a
+memory-bound \emph{decode}, one token per step, that reads all weights and the key--value (KV)
+cache.
 Engines such as \vllm~\cite{kwon2023pagedattention} keep GPUs busy with continuous
-batching~\cite{yu2022orca} and paged KV-cache management, and they split a model across
-GPUs with Megatron-style tensor parallelism (TP)~\cite{shoeybi2019megatron}.
+batching~\cite{yu2022orca} and paged KV memory, and they split a model across GPUs with
+Megatron-style tensor parallelism (TP)~\cite{shoeybi2019megatron}.
+An operator with two GPUs therefore faces a basic choice: run one TP=2 instance, or run two
+independent replicas.
 
-% 第二段：現有方法的不足。
-TP divides every layer's matrix multiplications across $p$ GPUs, so each GPU reads only
-$1/p$ of the weights.
-For memory-bound decode this promises close to a $p$-fold reduction in step time.
-The price is two all-reduce operations per Transformer layer, on the critical path of
-every step.
-On datacenter GPUs, NVLink makes this cost small.
-Commodity GPUs, however, communicate over PCIe and often without direct peer-to-peer
-access, and clusters may connect GPUs only through host memory or the network, so the
-all-reduce can erase the gain.
-Prior analytical work on TP inference targets TPU pods~\cite{pope2023efficiently}, and
-serving-system papers usually report results on a single interconnect.
-A practitioner therefore cannot easily tell whether TP will help on a given machine, or by
+TP halves the weights each GPU reads, which promises close to a 2$\times$ faster decode, but it
+adds two all-reduces per layer to the critical path of every step.
+Whether that trade pays depends on the path the all-reduces take, and practitioners rarely know
 how much.
+Replicas never communicate, but each keeps its own KV cache.
+With prefix caching~\cite{kwon2023pagedattention,zheng2024sglang} a replica reuses KV only for an
+exact prefix, yet the same retrieved passage or tool output often reappears after
+\emph{different} preceding text.
+Position-independent reuse with selective recomputation, as in
+CacheBlend~\cite{yao2025cacheblend} and KVShare~\cite{yang2025kvshare}, can serve such text: it
+runs the first layers fresh, scores how much each cached row deviates, and recomputes only the
+rows above a threshold.
+If both replicas hold a copy of the passage, made after different contexts, the copies need
+different amounts of repair, and a router could send each request to the cheaper one.
 
-% 第三段：本文方法概述。
-In this paper we answer two questions:
-\textbf{(Q1)} How does TP in \vllm scale, and how does its benefit depend on the path that
-all-reduces take between the GPUs?
-\textbf{(Q2)} Can a simple model, calibrated on one GPU plus an all-reduce
-microbenchmark, predict multi-GPU performance on each path?
-To isolate the interconnect, we keep the GPUs fixed: on one pair of H100 GPUs we route
-NCCL over NVLink, over host shared memory, and over the node's InfiniBand network, and we
-also run \vllm's default custom all-reduce over NVLink.
-We sweep the batch size, separate prefill from decode, and fix the communication path so
-that every all-reduce is a separate, measurable operation.
+This paper reports a two-part study on one H100 pair in which the second question grew out of the
+first.
+\textbf{Part I (\S\ref{sec:tp})} asks how TP in \vllm scales and how its benefit depends on the
+communication path, and whether a simple model can predict it.
+We keep the GPUs fixed and route the all-reduces over NVLink, host memory and the network.
+TP=2 speeds up decode by only 1.38--1.49$\times$ even over NVLink, because a decode step's 72
+all-reduces are small and latency bound; over the slower paths the gain disappears.
+Over NVLink TP=2 still beats two replicas by 1.33--1.41$\times$ in throughput and pools a
+2.3$\times$ larger KV cache, and replicas only catch up near 1.7B parameters.
+\textbf{Part II (\S\ref{sec:kv})} then takes the replica side seriously and asks:
+(Q1) can a GPU executor turn rows skipped by selective reuse into measured time,
+(Q2) how much does the choice between two cached copies matter, and can a dispatcher predict the
+better copy from metadata or from the copies' verifier history, and
+(Q3) where does non-prefix reuse pay at all?
+We built a packed sparse executor with the verifier inside the timed path, evaluated routers with
+decisions sealed before outcomes, and timed both copies of every request with paired, alternating
+runs and identical-copy controls.
 
-% 第四段：主要發現。
-The results overturn a common intuition.
-Because decode is memory bound, one might expect TP=2 to nearly halve the time per output
-token.
-Even over NVLink it does not: the speedup is 1.38--1.49$\times$ at every batch size, and a
-single short prompt is prefilled \emph{more slowly} on two GPUs than on one.
-Decode all-reduces are small (8--512\,KB), so their cost is set by latency rather than by
-bandwidth, and 72 of them per step add a nearly constant 1.2--1.5\,ms.
-The same mechanism decides the slower paths: over host memory TP=2 barely helps
-(1.03--1.08$\times$), and over the network it is up to 2$\times$ slower than one GPU.
-Over NVLink, TP still pays off for throughput, beating two independent replicas by
-1.33--1.41$\times$ at the same total batch, because a decode step costs almost the same for
-8 or 64 requests.
-Finally, the usual way to measure all-reduce cost, a loop of collective calls from Python,
-reports about 20\,$\mu$s on every path and so cannot tell them apart, although inside
-\vllm's CUDA graphs the per-call cost ranges from 17\,$\mu$s to over 160\,$\mu$s.
-Timing all-reduces inside a CUDA graph fixes the ranking, and with one extra in-situ point
-our model predicts decode on three of the four paths within about 7\%.
+The answers are mostly sobering for routing and encouraging for reuse.
+The executor is exact against a full-shape reference and saves 0.56--1.56\,ms (2.2--5.7\%) on
+640-token SQuAD prompts; on 512--4{,}096-token reusable passages it saves 24--77\%, and reuse
+left all 55 answers of a long-passage QA test unchanged.
+But the best possible choice between two copies is worth only 0.03--0.08\,ms per request beyond a
+metadata router, and verifier history does not capture even that, in nine row-level studies and
+four timed cohorts.
+Engineering details matter far more: a per-row host synchronization, a timing stream bound to the
+wrong GPU, GEMM shape steps and the choice of executor each moved results by 1--10\,ms.
 
-% 貢獻列表（PPoPP 要求明確寫出 key contributions）
 This paper makes the following contributions:
 \begin{itemize}
-  \item A controlled measurement of TP strong and weak scaling in \vllm, separated into
-        prefill and decode and compared with independent data-parallel replicas, on one
-        GPU pair under four communication paths (\S\ref{sec:eval}).
-  \item A decomposition of the extra time of a TP decode step, and an ablation of
-        \vllm's custom all-reduce and CUDA graphs, which shows that without CUDA graphs
-        TP=2 is slower than one GPU (\S\ref{sec:eval}).
-  \item A communication-aware analytical model that predicts TP step time from
-        single-GPU runs and an all-reduce microbenchmark, and the finding that the
-        microbenchmark must replay all-reduces in a CUDA graph, as the engine does, to
-        predict decode on slow paths (\S\ref{sec:design}, \S\ref{sec:eval}).
-  \item An open benchmark harness that runs within strict shared-cluster limits
-        (6-minute jobs, 2 GPUs, 4 CPU cores, 100\,GB storage) and regenerates every figure
-        in this paper with one command.
+  \item A controlled measurement of TP in \vllm on one GPU pair under four communication paths,
+        with prefill/decode separation, a comparison with replicas, an ablation of CUDA graphs, and
+        a latency--bandwidth model that must time all-reduces inside a CUDA graph to rank the paths
+        (\S\ref{sec:tp}).
+  \item A packed sparse executor for selective KV reuse that times verifier, assembly, sparse layers
+        and feedback separately, with correctness checks against a full-shape reference and a
+        documented set of pitfalls that each exceeded the effect being measured (\S\ref{sec:kvexec},
+        \S\ref{sec:lessons}).
+  \item A sealed, paired evaluation of copy routing in rows and in measured time, including a
+        physical donor swap across the two GPUs, which bounds the routing opportunity and finds no
+        gain from verifier history (\S\ref{sec:route}).
+  \item Evidence on where non-prefix reuse pays: long reusable spans, which context-window
+        rewriting in agent sessions produces naturally, and a calibrated simulation of TP versus
+        replicas with reuse (\S\ref{sec:where}).
 \end{itemize}
-
-% 雙盲提醒：引用自己的舊作請用第三人稱。

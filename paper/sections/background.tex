@@ -1,48 +1,49 @@
-\section{Background and Motivation}
+\section{Background}
 \label{sec:background}
 
-\subsection{LLM Inference in vLLM}
-A decoder-only Transformer with $L$ layers and hidden size $h$ generates text
-autoregressively.
-For a batch of $B$ requests with prompt length $I$, the prefill step processes $B\cdot I$
-tokens in one forward pass.
-Each following decode step processes $B$ tokens, one per request, and appends their keys
-and values to the KV cache.
-\vllm~\cite{kwon2023pagedattention} stores the KV cache in fixed-size blocks
-(PagedAttention), which lets it pack many requests into GPU memory.
-Its scheduler forms a new batch at every iteration (continuous
-batching~\cite{yu2022orca}), and it can split long prefills into chunks that share a step
-with decodes~\cite{agrawal2024sarathi}.
-To reduce CPU launch overhead, \vllm captures the decode step as a CUDA graph and replays
-it.
-We use \vllm's offline engine so that all requests in a batch start together; this
-isolates the GPU-side behavior from request arrival patterns.
+\paragraph{Inference and tensor parallelism.}
+A decoder-only Transformer with $L$ layers and hidden size $h$ processes a prompt of $I$ tokens in
+one prefill pass and then generates tokens one decode step at a time.
+Every step reads all weights and the KV cache of each request, so for the batch sizes of online
+serving decode is bound by memory bandwidth, while prefill is bound by compute.
+Megatron-style TP~\cite{shoeybi2019megatron} splits the attention heads and the MLP columns of
+every layer across $p$ GPUs.
+Each GPU then reads $1/p$ of the weights, and the partial outputs of the attention and MLP blocks
+are summed with two all-reduces per layer, $2L$ per step.
+A decode all-reduce carries $B\cdot h$ elements, only 8--512\,KB for Qwen3-8B, so its cost is set by
+latency and launch overhead rather than by bandwidth.
+Replicas avoid all communication but halve the batch, the memory and the KV cache per instance.
 
-\subsection{Tensor Parallelism}
-Megatron-style TP~\cite{shoeybi2019megatron,narayanan2021efficient} partitions each layer
-across $p$ GPUs.
-In attention, each GPU holds $1/p$ of the heads.
-In the MLP, the first projection is split by columns and the second by rows.
-Each GPU then holds a partial sum of the layer output, and one all-reduce of a $B\times h$
-activation (per decode step) restores the full result.
-This happens once after attention and once after the MLP, so a step performs $2L$
-all-reduces.
-Every all-reduce is also a synchronization point: the slowest GPU sets the pace.
-\vllm uses NCCL for collectives, and for small messages on GPUs with peer-to-peer access it
-switches to its own one-shot or two-shot custom all-reduce kernel.
-Recent versions can also use FlashInfer all-reduce kernels and fuse an all-reduce with the
-following RMSNorm; we disable both (\S\ref{sec:design}).
+\paragraph{Prefix and non-prefix KV reuse.}
+Prefix caching~\cite{kwon2023pagedattention,zheng2024sglang,gim2024promptcache} reuses the KV
+entries of a cached prompt up to the first token that differs.
+A passage that reappears after different preceding text, as in retrieval-augmented generation or
+in agent sessions whose history is rewritten, misses the prefix cache although its text is
+unchanged.
+Its cached keys and values were computed with the wrong preceding context, so reusing them
+verbatim changes the attention of later tokens.
+CacheBlend~\cite{yao2025cacheblend} and KVShare~\cite{yang2025kvshare} repair this selectively: the
+first layers run fresh on all rows, a score measures how far each cached row deviates from its fresh
+value, and later layers recompute only rows above a threshold, attending over the fresh and reused
+keys together.
+Reused keys must be re-rotated by the position difference under RoPE.
 
-\subsection{Why the Interconnect Matters}
-Decode messages are small: for an 8B model with $h=4096$ in BF16, one all-reduce of a
-decode step carries $2Bh$ bytes, from 8\,KB at $B=1$ to 512\,KB at $B=64$.
-In this range, all-reduce time is dominated by latency rather than bandwidth, so the
-fixed cost per call, multiplied by $2L$ calls per step, can be a large fraction of a
-decode step that takes only a few milliseconds.
-That fixed cost depends on how the data travel.
-With direct peer-to-peer access (NVLink, or PCIe on GPUs that allow it), each GPU reads its
-peer's buffer.
-Without it, NCCL stages data through pinned host memory or sends it through a network
-adapter, adding copies and synchronization to every call.
-Many consumer GPUs disable peer-to-peer access, so their all-reduces take the host-memory
-path even inside one machine.
+\paragraph{The verifier score.}
+We use the attention-weighted value deviation of KVShare at block~4 (the fifth layer):
+\begin{equation}
+  s_i = \frac{1}{H}\sum_{k=1}^{H} a_{ik}\,\bigl\lVert V^{\mathrm{fresh}}_{i,g(k)} - V^{\mathrm{cached}}_{i,g(k)}\bigr\rVert_1 ,
+  \label{eq:score}
+\end{equation}
+where $a_{ik}$ is the attention that query head $k$ of the request's question tokens (the
+\emph{anchors}) pays to row $i$, averaged over anchors, and $g(k)$ maps the 32 query heads to the
+8 KV heads.
+Row $i$ reuses the cached KV in blocks 5--35 if $s_i\le\tau$, and is recomputed otherwise.
+Following our protocol, $\tau$ is the median positive score of a workload's training split;
+it is a calibration rule, not a tuned parameter, and it yields different values per workload.
+
+\paragraph{Routing among copies.}
+With two replicas, a passage may be resident on both GPUs, cached after different contexts.
+A router that sees only dispatch-time information can use \emph{metadata} (how much preceding text
+the request shares with each copy's origin, position shift, length, age) or the copies'
+\emph{history}: the verifier outcomes of earlier requests that reused each copy.
+Before any predictor matters, two usable copies must exist and their repair costs must differ.

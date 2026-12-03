@@ -1,30 +1,31 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{LLM serving systems.}
-Orca~\cite{yu2022orca} introduced iteration-level scheduling, and
-\vllm~\cite{kwon2023pagedattention} added paged KV-cache management; together they define
-the continuous-batching design we study.
-Sarathi-Serve~\cite{agrawal2024sarathi} splits prefills into chunks to protect decode
-latency, and DistServe~\cite{zhong2024distserve} places prefill and decode on different
-GPUs.
-FlashAttention~\cite{dao2022flashattention,dao2024flashattention2} reduces the memory
-traffic of attention kernels.
-These systems improve scheduling and kernels; we instead measure and model how one of
-them scales with the GPU interconnect.
-
-\paragraph{Model parallelism.}
-Megatron-LM~\cite{shoeybi2019megatron} introduced the TP partitioning used by \vllm, and
-Narayanan et al.~\cite{narayanan2021efficient} combined tensor, pipeline and data
-parallelism for training at scale.
-Their evaluation targets training on NVLink and InfiniBand clusters, where messages are
-large; inference decode exchanges much smaller messages.
+\paragraph{Serving systems and parallelism.}
+Orca~\cite{yu2022orca} introduced iteration-level scheduling and \vllm~\cite{kwon2023pagedattention}
+paged KV management; Sarathi-Serve~\cite{agrawal2024sarathi} chunks prefills and
+DistServe~\cite{zhong2024distserve} separates prefill and decode GPUs.
+FlashAttention~\cite{dao2022flashattention,dao2024flashattention2} reduces attention memory traffic.
+Megatron-LM~\cite{shoeybi2019megatron} introduced the TP partitioning \vllm uses, and
+Narayanan et al.~\cite{narayanan2021efficient} combined tensor, pipeline and data parallelism for
+training, where messages are large.
+We measure how a serving engine's TP depends on the interconnect, and compare it with replicas.
 
 \paragraph{Performance modeling.}
-The roofline model~\cite{williams2009roofline} bounds performance by compute and memory
-bandwidth, and latency--bandwidth models of collectives~\cite{hockney1994communication,
-thakur2005optimization} estimate the cost of all-reduce.
-Pope et al.~\cite{pope2023efficiently} combine both ideas to choose partitioning layouts
-for Transformer inference on TPU~v4.
-Our model is simpler and is calibrated and validated on GPUs, against an open-source
-serving engine, on two very different interconnects.
+The roofline model~\cite{williams2009roofline} and latency--bandwidth models of
+collectives~\cite{hockney1994communication,thakur2005optimization} underlie our step model.
+Pope et al.~\cite{pope2023efficiently} combine both to choose partitioning layouts for Transformer
+inference on TPU~v4; our model is calibrated on GPUs against an open-source engine, and shows that
+the all-reduce cost must be measured as the engine issues it.
+
+\paragraph{KV reuse.}
+Prefix caching reuses exact prefixes, through paged blocks in \vllm, a radix tree in
+SGLang~\cite{zheng2024sglang}, or schema-defined modules in Prompt Cache~\cite{gim2024promptcache}.
+CacheBlend~\cite{yao2025cacheblend} reuses KV of retrieved chunks at any position and recomputes the
+tokens with the largest deviation; KVShare~\cite{yang2025kvshare} applies a similar
+attention-weighted deviation score to multi-tenant reuse, and LMCache~\cite{liu2025lmcache} provides
+a KV caching layer with a blending implementation.
+These works decide \emph{which tokens} to recompute for one cached copy; we ask whether choosing
+\emph{which copy} to reuse, across replicas, is worth a predictor, and how much the executor itself
+costs.
+RAGPulse~\cite{wang2025ragpulse} releases a RAG serving trace, which we replay for copy residency.
