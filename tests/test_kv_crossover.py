@@ -55,3 +55,21 @@ class CrossoverTests(unittest.TestCase):
         self.assertEqual(s["base"], ["0", "1", "2", "3"])
         views["3"]["tokens"][:16] = views["1"]["tokens"][:16]
         self.assertIsNone(construction("s", "r", "u", t, views))
+
+    def test_slurm_receipts_follow_the_experiment_manifest(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from analysis import kv_low_overlap_screen as runner
+
+        with TemporaryDirectory() as d:
+            seal = Path(d) / "probe.json"
+            seal.write_text('{"rows":[{}]}')
+            with (
+                patch.object(runner, "submit") as submit,
+                patch.object(runner, "collect") as collect,
+            ):
+                runner.collect_or_submit("example", seal, "result.json", "submit")
+                runner.collect_or_submit("example", seal, "result.json", "collect")
+            self.assertEqual(submit.call_args.kwargs["publication"], seal.parent)
+            self.assertEqual(collect.call_args.kwargs["publication"], seal.parent)

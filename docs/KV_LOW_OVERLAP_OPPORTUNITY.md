@@ -48,6 +48,8 @@ The next target is a workload where the available donors plausibly fall on *oppo
 
 Nano5 jobs 514913 and 514936 consumed **21 + 109 = 130 allocated single-H100 seconds**. The physical audit used eight interleaved repetitions of four receiver implementations per case. All three two-worker queue/load comparisons ran locally. An independent CPU rerun reproduced eight artifacts byte-for-byte, including the frame, decisions, results and prior input checksum. [Prior allocation](../results/kv/low_overlap_opportunity/low-overlap-opportunity-prior-accounting.json) · [Physical audit allocation](../results/kv/low_overlap_opportunity/low-overlap-fresh-audit-accounting.json) · [Engineering journal](KV_LOW_OVERLAP_OPPORTUNITY_JOURNAL.md)
 
+The follow-up completed the two-donor natural placement census and physically timed both candidates on frozen natural and matched controlled requests. [Two-donor experiment](KV_TWO_DONOR_CROSSOVER.md)
+
 ## Reproduce the results
 
 From the project checkout, the commands below use the saved measurements. The private input packets are needed to rebuild chronology and decision boundaries from source.
