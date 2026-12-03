@@ -96,10 +96,17 @@ def main():
     for items in grouped.values():
         items.sort(key=lambda x: fingerprint("natural-issue-order", x[1]["tag"]))
     repos = sorted(grouped, key=lambda r: fingerprint("natural-repo-order", r))
-    cases = [v for a in zip_longest(*(grouped[t] for t in repos)) for v in a if v][:8]
+    cases = [v for a in zip_longest(*(grouped[t] for t in repos)) for v in a if v]
     for _, r, vs in cases:
         atomic_json(VIEWS / (r["tag"] + ".json.gz"), dict(views=vs))
-    roster = [r for _, r, _ in cases]
+    keep(
+        OUT / "natural-ordered-frame.json",
+        dict(
+            protocol=digest(OUT / "replication-protocol.md"),
+            rows=[r for _, r, _ in cases],
+        ),
+    )
+    roster = [r for _, r, _ in cases[:8]]
     assert {r["target"] for r in roster}.isdisjoint(
         d[k] for r in roster for d in r["ds"] for k in ("origin", "last")
     )

@@ -71,9 +71,7 @@ def evidence(k):
     return out
 
 
-def lock():
-    past = {k: 2048 - y["failed"]["anchor"] for k, y in evidence("prior").items()}
-    rows = read(GATE)["rows"]
+def make_choices(rows, past, offset=0):
     model, cal, fit, th = (
         read(FIT)["models"],
         read(CAL)["fits"],
@@ -81,7 +79,7 @@ def lock():
         read(SIM)["threshold"],
     )
     pairs = []
-    for i, r in enumerate(rows):
+    for i, r in enumerate(rows, offset):
         vs = private_rows(VIEWS / (r["tag"] + ".json.gz"))["views"]
         z = vs[r["target"]]
         e = predict_donors(r, vs, past, model, cal, fit, th)
@@ -106,6 +104,13 @@ def lock():
             )
             for d in r["ds"]
         )
+    return pairs
+
+
+def lock():
+    past = {k: 2048 - y["failed"]["anchor"] for k, y in evidence("prior").items()}
+    rows = read(GATE)["rows"]
+    pairs = make_choices(rows, past)
     keep(
         LOCK,
         dict(
