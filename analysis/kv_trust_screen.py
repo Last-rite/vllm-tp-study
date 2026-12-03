@@ -223,7 +223,7 @@ def read_measurements(seal, stage):
     spec = read(seal)
     if not spec["rows"]:
         return {}
-    raw = read(OUT / (stage + "-raw.json"))
+    raw = read(seal.parent / (stage + "-raw.json"))
     assert raw["design"] == digest(seal)
     result = {}
     for x, y in zip(spec["rows"], raw["rows"], strict=True):
