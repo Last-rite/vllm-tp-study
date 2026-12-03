@@ -84,12 +84,12 @@ def prepare_history():
     print('new geometry',sum(s['arrivals'] for s in segments.values()),'eligible occurrences',sum(len(s['rows']) for s in segments.values()),'history pairs',len(kept),'out of',len(hist),flush=True)
 
 
-def save_packet(stage,seal,rows,past):
+def save_packet(stage,seal,rows,past,*,stream=STREAM,publication=OUT):
     if not rows:return
     root=PRIVATE/stage;root.mkdir(exist_ok=True)
     inputs={}
     for t in sorted({r['tag'] for r in rows}):
-        v=private_rows(STREAM/(t+'.json.gz'))['views']
+        v=private_rows(stream/(t+'.json.gz'))['views']
         for r in rows:
             if r['tag']!=t:continue
             key=r['prior'] if past else r['id']
@@ -109,7 +109,7 @@ def save_packet(stage,seal,rows,past):
     lines=[f'{digest(root/n)}  {n}' for n in ['probe.json.gz','submit.sbatch',*files]]
     lines.extend(l for l in (TIMED/'checksums').read_text().splitlines() if '  model/' in l)
     (root/'checksums').write_text('\n'.join(lines)+'\n')
-    copyfile(root/'checksums',OUT/(stage+'-inputs.sha256'))
+    copyfile(root/'checksums',publication/(stage+'-inputs.sha256'))
 
 
 def trial_paths(stage):

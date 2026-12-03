@@ -30,8 +30,8 @@ def select_segments():
     return choices
 
 
-def parse(shard,chunk,path):
-    key=f'{shard:02}-{chunk:02}';data=ROOT/(key+'.json.gz');info=OUT/('natural-tool-segment-'+key+'.json')
+def parse(shard,chunk,path,*,storage=ROOT,reports=OUT):
+    key=f'{shard:02}-{chunk:02}';data=storage/(key+'.json.gz');info=reports/('natural-tool-segment-'+key+'.json')
     if data.exists() and info.exists():
         old=read(info);assert old['private']==digest(data) and old['source']==digest(path) and old['protocol']==digest(PROTO)
         return old

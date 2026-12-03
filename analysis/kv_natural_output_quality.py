@@ -67,7 +67,7 @@ def prepare():
     print('fidelity sampling',groups,dict(reasons))
 
 
-def submit(root=ROOT,stage=STAGE,minutes=7):
+def submit(root=ROOT,stage=STAGE,minutes=7,*,publication=OUT):
     assert not (root/'attempt').exists()
     base=Path('../kv-history-reliability-work/remote_trial.txt').read_text().strip()
     model=Path('../kv-sparse-timing-work/run-dir.txt').read_text().strip()+'/model'
@@ -77,22 +77,22 @@ def submit(root=ROOT,stage=STAGE,minutes=7):
     (root/'attempt').write_text(remote+'\n')
     job=ssh('cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --time='+str(minutes)+' --parsable submit.sbatch > submitted-id && cat submitted-id',timeout=115)
     assert job.isdigit();(root/'job').write_text(job+'\n')
-    atomic_json(OUT/(stage+'-submission.json'),dict(job=job,request_gpus=1,maximum_wall_seconds=minutes*60,checksums=digest(root/'checksums')))
+    atomic_json(publication/(stage+'-submission.json'),dict(job=job,request_gpus=1,maximum_wall_seconds=minutes*60,checksums=digest(root/'checksums')))
     print('natural quality',job)
 
 
-def collect(root=ROOT,stage=STAGE,design=SEAL,output="quality.json"):
+def collect(root=ROOT,stage=STAGE,design=SEAL,output="quality.json",*,publication=OUT):
     remote=(root/'remote').read_text().strip();job=(root/'job').read_text().strip()
     line=ssh('sacct -n -X -j '+job+' --format=JobID,State,ExitCode,ElapsedRaw,AllocTRES -P');print(line)
     g=line.split('|')
     if len(g)<5 or g[1] in ('RUNNING','PENDING','COMPLETING'):return
     assert g[:3]==[job,'COMPLETED','0:0']
-    dst=OUT/(stage+'-raw.json');sha=ssh('cd '+shlex.quote(remote)+' && sha256sum '+shlex.quote(output)).split()[0]
+    dst=publication/(stage+'-raw.json');sha=ssh('cd '+shlex.quote(remote)+' && sha256sum '+shlex.quote(output)).split()[0]
     scp(['nano5:'+remote+'/'+output,dst]);assert digest(dst)==sha
-    scp(['nano5:'+remote+'/slurm-'+job+'.log',OUT/(stage+'-'+job+'.txt')])
+    scp(['nano5:'+remote+'/slurm-'+job+'.log',publication/(stage+'-'+job+'.txt')])
     r=read(dst);assert r['job']==job and r['design']==digest(design) and len(r['rows'])==len(read(design)['rows'])
     receipts={'raw.json':sha,'inputs.sha256':digest(root/'checksums')}
-    atomic_json(OUT/(stage+'-accounting.json'),dict(job=job,state=g[1],exit=g[2],gpu_seconds=int(g[3]),tres=g[4],files=receipts))
+    atomic_json(publication/(stage+'-accounting.json'),dict(job=job,state=g[1],exit=g[2],gpu_seconds=int(g[3]),tres=g[4],files=receipts))
 
 
 def report():
