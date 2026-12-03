@@ -1,0 +1,183 @@
+{
+  "all_arrivals": 34987,
+  "all_pass_per_arrival": -1.0344699459799354,
+  "bounded_sample": "522feeaea6f311e751242ccdce522200abfc75e104c7c9ce17f6a3849ba08398",
+  "chunk_agreement": "4ce980d6e3f1a54fd83d7a2a34741f41e48960f4411ca67062de54030b747c02",
+  "chunk_size_sensitivity": {
+    "e15f47cf8059fe94b93d0737ea16c39d60a3a0db731bbb0fffc184ad69bf3133": {
+      "rows": 364,
+      "score_mae": 8.394255957000496e-08,
+      "strict_flips": 0
+    },
+    "e6377b9d3bdb8ff576cfb554b39b7c91c977ba398f81ea222d6ebddb68eb8d29": {
+      "rows": 327,
+      "score_mae": 2.4070786253105325e-07,
+      "strict_flips": 2
+    }
+  },
+  "deterministic_all_unmeasured_bounds_per_arrival": [
+    -149.82527796038528,
+    148.7579672449767
+  ],
+  "estimates": {
+    "direct": {
+      "estimated_total": -262725.82607129624,
+      "normal_95_per_arrival": [
+        -16.20895471061616,
+        1.19047207013277
+      ],
+      "per_arrival": -7.5092413202416965,
+      "se_per_arrival": 4.438629280803299
+    },
+    "model_assisted": {
+      "estimated_total": -69588.27383643729,
+      "normal_95_per_arrival": [
+        -6.43273965345592,
+        2.454789338399626
+      ],
+      "per_arrival": -1.9889751575281474,
+      "se_per_arrival": 2.267226783636619
+    }
+  },
+  "exact_prefix": 15584,
+  "exact_previous_verifier_pairs": 988,
+  "frozen_estimator": "9ab1a3e436c1540712231e43aba9fd1ef074a5ce44f1096644abafd2835576ca",
+  "long_sample": "e4d1099b583baaf99abb383741cf443b0a75482d0c402be3f96890b37b2d9143",
+  "new_distinct_sampled_pairs": 378,
+  "scores": {
+    "downstream": "ed0d9caa0b548847d24a079c5cda4ca94ea401cf7d952fd5534578bd4dedd550",
+    "downstream-long0": "d31da74ec78c3febc1780f13067df9faf255180d50c2c0b83f88c30f66870853",
+    "downstream-long1": "4d12a042cd2d72a7fc73b6d4966f1c0f5cd460ce5c558f0e7392fa8da7d4bbf0"
+  },
+  "strata": {
+    "bounded/negative": {
+      "direct": {
+        "draws": 96,
+        "population": 10727,
+        "se": 98687.41022009193,
+        "total": -1482734.4840321445,
+        "unique": 95
+      },
+      "model_assisted": {
+        "draws": 96,
+        "population": 10727,
+        "se": 50794.64076141494,
+        "total": -1374018.5810918948,
+        "unique": 95
+      }
+    },
+    "bounded/positive": {
+      "direct": {
+        "draws": 96,
+        "population": 10287,
+        "se": 94166.70452895742,
+        "total": 1243278.0925343134,
+        "unique": 96
+      },
+      "model_assisted": {
+        "draws": 96,
+        "population": 10287,
+        "se": 49457.22354713636,
+        "total": 1224574.2615661465,
+        "unique": 96
+      }
+    },
+    "long/0/negative": {
+      "direct": {
+        "draws": 32,
+        "population": 2110,
+        "se": 33910.8944674423,
+        "total": -497225.1014855113,
+        "unique": 32
+      },
+      "model_assisted": {
+        "draws": 32,
+        "population": 2110,
+        "se": 15947.132382764785,
+        "total": -461392.9844358104,
+        "unique": 32
+      }
+    },
+    "long/0/positive": {
+      "direct": {
+        "draws": 32,
+        "population": 1866,
+        "se": 36028.77547244619,
+        "total": 404145.2810194433,
+        "unique": 32
+      },
+      "model_assisted": {
+        "draws": 32,
+        "population": 1866,
+        "se": 20668.80958158604,
+        "total": 389544.683696591,
+        "unique": 32
+      }
+    },
+    "long/1/negative": {
+      "direct": {
+        "draws": 32,
+        "population": 1829,
+        "se": 36140.255761463224,
+        "total": -432236.3114579661,
+        "unique": 32
+      },
+      "model_assisted": {
+        "draws": 32,
+        "population": 1829,
+        "se": 10888.352896836217,
+        "total": -446074.2762621451,
+        "unique": 32
+      }
+    },
+    "long/1/positive": {
+      "direct": {
+        "draws": 32,
+        "population": 2057,
+        "se": 37796.06880136956,
+        "total": 472333.9028906612,
+        "unique": 31
+      },
+      "model_assisted": {
+        "draws": 32,
+        "population": 2057,
+        "se": 20388.219784480953,
+        "total": 529225.5565047666,
+        "unique": 31
+      }
+    },
+    "long/2/negative": {
+      "direct": {
+        "draws": 32,
+        "population": 680,
+        "se": 1999.7489127441845,
+        "total": -222963.2190317353,
+        "unique": 29
+      },
+      "model_assisted": {
+        "draws": 32,
+        "population": 680,
+        "se": 2996.976063413959,
+        "total": -215964.69927329718,
+        "unique": 29
+      }
+    },
+    "long/2/positive": {
+      "direct": {
+        "draws": 32,
+        "population": 916,
+        "se": 17974.207745001975,
+        "total": 228618.013491643,
+        "unique": 31
+      },
+      "model_assisted": {
+        "draws": 32,
+        "population": 916,
+        "se": 6432.032818813883,
+        "total": 260459.76545920616,
+        "unique": 31
+      }
+    }
+  },
+  "whole_trace_paths": "ce5fe0222a9734fec94e738afc514e5e2dbb040677abbe00c62a463972bcecc8"
+}
