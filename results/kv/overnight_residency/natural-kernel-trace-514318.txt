@@ -1,0 +1,23 @@
+-----------------
+loading CUDA 12.6
+-----------------
+
+probe.json.gz: OK
+kv_natural_hybrid_executor.py: OK
+kv_packed_prefill.py: OK
+kv_executor.py: OK
+kv_sdpa_upper.py: OK
+submit.sbatch: OK
+model/config.json: OK
+model/model-00001-of-00005.safetensors: OK
+NVIDIA H100 80GB HBM3, 550.127.08, 345 MHz
+NVIDIA Nsight Systems version 2024.5.1.113-245134619542v0
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10103.83it/s]
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-ec09.qdstrm'
+[1/1] [0%                          ] router-backends.nsys-repProcessing events...
+[1/1] [0%                          ] router-backends.nsys-rep[1/1] [0%                          ] router-backends.nsys-rep[1/1] [8%                          ] router-backends.nsys-rep[1/1] [5%                          ] router-backends.nsys-rep[1/1] [===22%                      ] router-backends.nsys-rep[1/1] [========40%                 ] router-backends.nsys-rep[1/1] [=============58%            ] router-backends.nsys-rep[1/1] [==================76%       ] router-backends.nsys-rep[1/1] [========================100%] router-backends.nsys-rep[1/1] [========================100%] router-backends.nsys-rep
+checked 1 14c8f11c5e6e
+Generated:
+    /home/b14902123/kv-history-pilot-dVxmexEl/natural-tool-quality-2cCdJ5dT/router-backends.nsys-rep

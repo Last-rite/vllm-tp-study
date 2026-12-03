@@ -683,10 +683,143 @@
         "natural-persistence-h100-metrics.json",
         "natural-persistence-h100-scores.npz"
       ]
+    },
+    "514280": {
+      "elapsed_s": 107,
+      "gpu_seconds": 107,
+      "gpus": 1,
+      "receipt_sha256": "d78b6e464b65b46e2fcee7d98a18e2428573d2b49c5e41078baa011a70133c1e",
+      "stage": "natural-output-quality",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-output-quality-inputs.sha256",
+        "natural-output-quality-raw.json"
+      ]
+    },
+    "514283": {
+      "elapsed_s": 314,
+      "gpu_seconds": 314,
+      "gpus": 1,
+      "receipt_sha256": "19019db5a22f0b086826a0bbc180e98a08aa3905b3c25a207266eae7eb25bf9f",
+      "stage": "natural-executor-calibration",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-executor-calibration-inputs.sha256",
+        "natural-executor-calibration-raw.json"
+      ]
+    },
+    "514298": {
+      "elapsed_s": 115,
+      "gpu_seconds": 115,
+      "gpus": 1,
+      "receipt_sha256": "74d482b515bee66f2ea05b799578dc1c502cc4f41125674534ad722cb38ec3c0",
+      "stage": "natural-hybrid-executor",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-hybrid-executor-inputs.sha256",
+        "natural-hybrid-executor-raw.json"
+      ]
+    },
+    "514318": {
+      "elapsed_s": 23,
+      "gpu_seconds": 23,
+      "gpus": 1,
+      "receipt_sha256": "7baabf09fd293f821dafae2e027da6308c18ac4735aa891a13b2c8e1c8ba1aa1",
+      "stage": "natural-kernel-trace",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-kernel-trace-inputs.sha256",
+        "natural-kernel-trace-profile.json",
+        "natural-kernel-trace-raw.json"
+      ]
+    },
+    "514319": {
+      "elapsed_s": 110,
+      "gpu_seconds": 110,
+      "gpus": 1,
+      "receipt_sha256": "cc1fc6d2dafb5ebae9620ae23839376c101ce88e82dd0f6e7c5bbc19cb21579c",
+      "stage": "natural-high-reuse",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-high-reuse-inputs.sha256",
+        "natural-high-reuse-raw.json"
+      ]
+    },
+    "514323": {
+      "elapsed_s": 62,
+      "gpu_seconds": 62,
+      "gpus": 1,
+      "receipt_sha256": "e7681a4e7e486b2997ec8391e523fa9b577c650a6b3835dd283dcd354469d5ed",
+      "stage": "natural-anchor-service",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-anchor-service-inputs.sha256",
+        "natural-anchor-service-raw.json"
+      ]
+    },
+    "514334": {
+      "elapsed_s": 13,
+      "gpu_seconds": 13,
+      "gpus": 1,
+      "receipt_sha256": "c5ca20a21bc3f7d57535d43c54a2ab5db215cbe5a9d8d3d30d80866fb7d13ccc",
+      "stage": "natural-fresh-mode-history",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-fresh-mode-history-inputs.sha256",
+        "natural-fresh-mode-history-raw.json"
+      ]
+    },
+    "514337": {
+      "elapsed_s": 193,
+      "gpu_seconds": 193,
+      "gpus": 1,
+      "receipt_sha256": "ce23754b6eb676f817bd4ab3746a63f17e8bfeee21205f6d1318dd3df3cafc27",
+      "stage": "natural-anchor-quality",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-anchor-quality-inputs.sha256",
+        "natural-anchor-quality-raw.json"
+      ]
+    },
+    "514338": {
+      "elapsed_s": 20,
+      "gpu_seconds": 20,
+      "gpus": 1,
+      "receipt_sha256": "e80b5c1b855e494e725aaff93260b1142dc4618282aebff7ab59a9d073245c81",
+      "stage": "natural-recurring-mode-history",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-recurring-mode-history-inputs.sha256",
+        "natural-recurring-mode-history-raw.json"
+      ]
+    },
+    "514342": {
+      "elapsed_s": 50,
+      "gpu_seconds": 50,
+      "gpus": 1,
+      "receipt_sha256": "df522bb36b029ffedb51d6cb4f532b78319960b93d97241ed3dbc3071b641047",
+      "stage": "natural-recurring-mode-target",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-recurring-mode-target-inputs.sha256",
+        "natural-recurring-mode-target-raw.json"
+      ]
+    },
+    "514343": {
+      "elapsed_s": 50,
+      "gpu_seconds": 50,
+      "gpus": 1,
+      "receipt_sha256": "00d3a82c65deea33f28edfa7d9c603f79691fbd6d9e2b4de3c09aaf098a5955b",
+      "stage": "natural-calibrated-mode",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-calibrated-mode-inputs.sha256",
+        "natural-calibrated-mode-raw.json"
+      ]
     }
   },
-  "completed_gpu_seconds": 4376,
-  "completed_jobs": 56,
+  "completed_gpu_seconds": 5433,
+  "completed_jobs": 67,
   "failed_without_outputs": {
     "514228": {
       "gpu_seconds": 16,
@@ -695,11 +828,11 @@
       "state": "FAILED"
     }
   },
-  "gpu_hours": 1.2908333333333333,
+  "gpu_hours": 1.5844444444444445,
   "pending_collection": {},
   "recovered_outputs_from_uncompleted_jobs": [
     "514223"
   ],
-  "total_verified_allocation_gpu_seconds": 4647,
-  "upper_bound_including_uncollected_gpu_seconds": 4647
+  "total_verified_allocation_gpu_seconds": 5704,
+  "upper_bound_including_uncollected_gpu_seconds": 5704
 }

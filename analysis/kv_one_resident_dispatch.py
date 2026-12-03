@@ -46,7 +46,12 @@ class SingleResident(Model):
         assert self.gamma or choose==w
         self.receipts.append((e.span,origin[0],e.prompt,n,resident,cost,accepted,choices,choose,w))
         if self.capture and max(prefix)==0:
-            self.examples.append(dict(unit=e.span,origin=origin[0],target=e.prompt,repo=e.task.rsplit('-',1)[0],length=n))
+            example=dict(unit=e.span,origin=origin[0],target=e.prompt,repo=e.task.rsplit('-',1)[0],length=n)
+            if self.capture == 'forecasts':
+                example.update(last=origin[1],prior_complete=o[2],time=t,N=e.length,
+                               metadata=accepted[0]/e.length,history=accepted[1]/e.length,
+                               carry=(n-o[4])/e.length,bound=n/e.length)
+            self.examples.append(example)
         return choose,64+e.length-prefix[choose],origins[choose][0] if origins[choose] else None
 
 
@@ -99,7 +104,8 @@ def run(tag,external,capture=False):
                                    additional_overrides=sum(entry[-1]!=entry[-2] for entry in m.receipts))
                 if capture:
                     assert trace==read(dest)['results']['metadata']['trace']
-                    atomic_json(PRIVATE/f'one-resident-service-{tag}.json',dict(tag=tag,path=digest(dest),rows=m.examples))
+                    kind = 'forecasts' if capture == 'forecasts' else 'service'
+                    atomic_json(PRIVATE/f'one-resident-{kind}-{tag}.json',dict(tag=tag,path=digest(dest),rows=m.examples))
                     return
                 if mode=='metadata':
                     acc=Counter()

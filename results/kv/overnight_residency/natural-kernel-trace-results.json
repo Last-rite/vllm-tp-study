@@ -1,0 +1,107 @@
+{
+  "arms": {
+    "dense_sdpa": {
+      "mean_kernel_calls": 2039.0,
+      "mean_kernel_ms": 135.90703899999983,
+      "phase_mean_ms": {
+        "lower": 18.580455999999995,
+        "other": 0.7507615000000001,
+        "upper": 116.57582150000005
+      },
+      "top_kernel_mean_ms": {
+        "cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_cga1x1x1_kernel0_0": 9.275864500000003,
+        "nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT": 71.34274000000005,
+        "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)2>, unsigned int, (int)4, (int)64, (int)64>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)": 5.5789849999999985,
+        "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 6.6779945000000005,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 10.36942499999999,
+        "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, (int)4, (int)4>>(T3)": 4.376565500000002,
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": 6.353459499999996,
+        "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)": 5.367876999999998
+      }
+    },
+    "eager_selective": {
+      "mean_kernel_calls": 3014.0,
+      "mean_kernel_ms": 411.4686269999995,
+      "phase_mean_ms": {
+        "kv_phase/rotary": 1.2803054999999977,
+        "lower": 57.19610900000003,
+        "other": 0.6847295,
+        "upper": 352.3074830000009
+      },
+      "top_kernel_mean_ms": {
+        "nvjet_tst_128x256_64x4_1x2_h_bz_coopA_NNN": 14.219482000000001,
+        "nvjet_tst_128x256_64x4_2x1_v_bz_coopA_TNN": 29.205478999999983,
+        "nvjet_tst_256x152_64x4_2x1_v_bz_coopA_TNT": 44.776696500000014,
+        "void at::native::<unnamed>::cunn_SoftMaxForwardReg<float, float, float, at::native::<unnamed>::SoftMaxForwardEpilogue, long, (int)4>(T3 *, const T1 *, T5)": 72.207919,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 57.917349000000016,
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": 65.89063600000004,
+        "void at::native::vectorized_elementwise_kernel<(int)8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)": 25.25986049999999,
+        "void at::native::vectorized_elementwise_kernel<(int)8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)": 41.09238800000004
+      }
+    },
+    "sdpa_fresh": {
+      "mean_kernel_calls": 2595.0,
+      "mean_kernel_ms": 196.09413550000016,
+      "phase_mean_ms": {
+        "kv_phase/rotary": 1.2832504999999985,
+        "lower": 57.302593500000036,
+        "other": 0.6021869999999999,
+        "upper": 136.90610450000062
+      },
+      "top_kernel_mean_ms": {
+        "cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_cga1x1x1_kernel0_0": 26.400512500000005,
+        "nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT": 73.23008450000006,
+        "void at::native::<unnamed>::cunn_SoftMaxForwardReg<float, float, float, at::native::<unnamed>::SoftMaxForwardEpilogue, long, (int)4>(T3 *, const T1 *, T5)": 10.261493499999998,
+        "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 6.907774500000005,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 10.275205,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 10.380450499999998,
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": 14.870943999999987,
+        "void at::native::vectorized_elementwise_kernel<(int)8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)": 9.178056999999999
+      }
+    },
+    "sdpa_maximum": {
+      "mean_kernel_calls": 2787.0,
+      "mean_kernel_ms": 180.8711305,
+      "phase_mean_ms": {
+        "kv_phase/rotary": 1.2825454999999968,
+        "lower": 57.55485950000001,
+        "other": 0.6591295000000001,
+        "upper": 121.374596
+      },
+      "top_kernel_mean_ms": {
+        "cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_cga1x1x1_kernel0_0": 22.639451,
+        "nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT": 12.004216499999998,
+        "nvjet_tst_256x152_64x4_1x2_h_bz_coopA_TNT": 50.972970999999994,
+        "void at::native::<unnamed>::cunn_SoftMaxForwardReg<float, float, float, at::native::<unnamed>::SoftMaxForwardEpilogue, long, (int)4>(T3 *, const T1 *, T5)": 10.380995500000001,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 9.135862000000008,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 10.129877999999994,
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": 14.204471000000003,
+        "void at::native::vectorized_elementwise_kernel<(int)8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)": 8.713409000000002
+      }
+    },
+    "sdpa_selective": {
+      "mean_kernel_calls": 2797.0,
+      "mean_kernel_ms": 197.02573399999977,
+      "phase_mean_ms": {
+        "kv_phase/rotary": 1.2447900000000023,
+        "lower": 56.75660599999997,
+        "other": 0.681914,
+        "upper": 138.34242399999988
+      },
+      "top_kernel_mean_ms": {
+        "cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_cga1x1x1_kernel0_0": 26.164912999999995,
+        "nvjet_tst_128x256_64x4_2x1_v_bz_coopA_TNN": 29.50248700000002,
+        "nvjet_tst_256x128_64x4_1x2_h_bz_coopA_TNT": 11.921626500000002,
+        "nvjet_tst_256x152_64x4_2x1_v_bz_coopA_TNT": 31.741541500000007,
+        "void at::native::<unnamed>::cunn_SoftMaxForwardReg<float, float, float, at::native::<unnamed>::SoftMaxForwardEpilogue, long, (int)4>(T3 *, const T1 *, T5)": 10.012504499999997,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 10.186997499999993,
+        "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)": 10.281749500000002,
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": 14.78647000000001
+      }
+    }
+  },
+  "export_sha": "4533adc9c6d52cd2183fc58388530bb35ddc5cd801fa2e026fd644d5dbf2f6d1",
+  "protocol": "0826a397c89082ad54d4860bb3fe4fafac1bcba16e5a544267fdb79af17cfb09",
+  "report_sha": "ba70960c4512c9ad5994b6cf283b6f599cfe836cec93bb0cdedf6140b68480ac",
+  "unassigned": 0
+}

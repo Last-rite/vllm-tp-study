@@ -1,4 +1,4 @@
-"""Recreate the two principal figures from the sealed path and hardware measurements."""
+"""Recreate the principal figures from the sealed path and hardware measurements."""
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -48,4 +48,38 @@ def render():
     fig.savefig(FIGURES/'kv-dec3-natural-donor-regret.png',dpi=165);plt.close(fig)
 
 
-if __name__=='__main__':render()
+def service_figure():
+    data=read(OUT/'natural-anchor-service-results.json')['rows']
+    profile=read(OUT/'natural-kernel-trace-results.json')['arms']
+    fig,(left,right)=plt.subplots(1,2,figsize=(11.4,4.8),gridspec_kw={'width_ratios':[1,1.45]},layout='constrained')
+    fig.suptitle('A selective prefill can win when enough rows survive verification',fontsize=15,ha='left',x=.025)
+    labels=['Fresh dense','Upper SDPA','Eager selective']
+    keys=['dense_sdpa','sdpa_selective','eager_selective']
+    stems=['lower','upper','other','kv_phase/rotary']
+    bases=np.zeros(3)
+    for key,color,name in zip(stems,[GREEN,COLOR,'#aba58a','#d88360'],['Lower 5 blocks','Upper 31 blocks','Other','Key realignment']):
+        values=np.array([profile[a]['phase_mean_ms'].get(key,0) for a in keys])
+        left.barh(labels,values,left=bases,color=color,label=name)
+        bases+=values
+    left.invert_yaxis();left.set_xlabel('Summed GPU kernel time (ms)')
+    left.set_title('One profiled 4,096-token request',fontsize=11)
+    left.legend(frameon=False,fontsize=8,loc='upper right')
+    right.axhline(0,lw=1,color=GREY)
+    for panel,marker,name in [('ordinary','o','Hash-selected subset'),('high','s','Selected for high reuse')]:
+        rows=[r for r in data if r['panel']==panel]
+        for method,col,lab in [('upper',RED,'Upper SDPA'),('anchor',GREEN,'Anchor-only SDPA')]:
+            x=[100*r['accepted']/r['N'] for r in rows]
+            y=[r['medians']['dense']-r['medians'][method] for r in rows]
+            right.scatter(x,y,marker=marker,s=43,color=col,edgecolor='white',linewidth=.35,label=lab+' · '+name.lower())
+    right.set_title('Eight paired H100 inputs, eight repetitions per arm',fontsize=11)
+    right.set_xlabel('Accepted rows as % of the full prompt (eager verifier)')
+    right.set_ylabel('Wall time saved vs fresh dense (ms)')
+    right.set_ylim(-76,23);right.grid(axis='y',alpha=.18);right.set_axisbelow(True)
+    right.legend(frameon=False,fontsize=7.5,loc='lower right')
+    fig.savefig(FIGURES/'kv-dec3-real-prefill-crossover.png',dpi=170)
+    plt.close(fig)
+
+
+if __name__=='__main__':
+    render()
+    service_figure()

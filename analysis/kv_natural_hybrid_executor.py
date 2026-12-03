@@ -29,8 +29,8 @@ def prepare():
     (ROOT/'checksums').write_text('\n'.join(sums)+'\n');copyfile(ROOT/'checksums',OUT/(STAGE+'-inputs.sha256'))
 
 
-def report():
-    raw=OUT/(STAGE+'-raw.json');r=read(raw);s=read(SEAL);assert r['design']==digest(SEAL)
+def report(stage=STAGE,seal=SEAL):
+    raw=OUT/(stage+'-raw.json');r=read(raw);s=read(seal);assert r['design']==digest(seal)
     rows=[]
     for x,e in zip(r['rows'],s['rows'],strict=True):
         assert x['id']==e['id'] and all(v==e['failed_sha'] for v in x['flags'].values()) and len(x['flags'])==2
@@ -41,10 +41,10 @@ def report():
     for a,b in [('dense_sdpa','eager_selective'),('eager_selective','sdpa_selective'),('dense_sdpa','sdpa_selective'),('dense_sdpa','sdpa_maximum'),('dense_sdpa','sdpa_fresh')]:
         diff=[v['median_ms'][a][0]-v['median_ms'][b][0] for v in rows]
         pairs[b+'_over_'+a]=dict(ms=paired(diff),wins=sum(x>0 for x in diff),percent=paired([100*v/rs['median_ms'][a][0] for v,rs in zip(diff,rows)]))
-    val=dict(design=digest(SEAL),raw=digest(raw),rows=rows,means_ms={a:np.mean([x['median_ms'][a][0] for x in rows]) for a in r['arms']},paired=pairs,
+    val=dict(design=digest(seal),raw=digest(raw),rows=rows,means_ms={a:np.mean([x['median_ms'][a][0] for x in rows]) for a in r['arms']},paired=pairs,
              top1_agreement={a:sum(x['quality'][a]['same_top'] for x in rows) for a in ('selective','fresh','vs_dense')},
              mean_kl={a:np.mean([x['quality'][a]['kl'] for x in rows]) for a in ('selective','fresh','vs_dense')},mask_flags=sum(r['n'] for r in rows)*2)
-    keep(OUT/(STAGE+'-results.json'),val);print(val['means_ms'],val['top1_agreement'],val['paired']['sdpa_selective_over_dense_sdpa'])
+    keep(OUT/(stage+'-results.json'),val);print(val['means_ms'],val['top1_agreement'],val['paired']['sdpa_selective_over_dense_sdpa'])
 
 
 if __name__=='__main__':
