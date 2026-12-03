@@ -6,28 +6,34 @@ TP=2 does not halve decode even over NVLink, because 72 small all-reduces per st
 bound, and over host memory or the network it barely helps; but over NVLink it beats two replicas
 by 1.33--1.41$\times$ in throughput and pools a 2.3$\times$ larger KV cache, and replicas only catch
 up near 1.7B parameters.
+With prefix caching the pooled cache keeps TP=2 ahead at 8B, while affinity-routed replicas win at
+1.7B once the shared documents exceed the cache.
 A step model predicts TP decode within 2.5--7.1\% on three paths once all-reduces are timed inside
 a CUDA graph.
 
 For replicas, position-independent KV reuse works and can pay: a packed sparse executor with the
 verifier inside the clock is exact against a full-shape reference, saves 2.2--5.7\% on 640-token
-SQuAD prompts and 24--77\% on 512--4{,}096-token reusable passages.
+SQuAD prompts and 24--77\% on 512--4{,}096-token reusable passages; it also runs split over the two
+GPUs, where at batch 1 it gains little from the second one because the reuse path is latency
+bound.
 Choosing \emph{which} replica's copy to reuse, however, is worth at most 0.03--0.08\,ms per request
 beyond a metadata router, the gap follows the donor rather than the device, and verifier history
 does not recover it in nine row-level studies and four timed cohorts.
 Implementation details (a per-row synchronization, a mis-bound timing stream, GEMM shape steps, the
 executor itself) moved results by 1--10\,ms and deserve more attention than the router.
 Where reuse matters, in agent sessions whose history is rewritten to fit a context window, a
-calibrated simulation suggests it widens TP=2's lead rather than favoring replicas, and that
-session affinity is the only routing replicas need.
+calibrated simulation suggests that it raises the sustainable session rate by up to 72\%, that it
+widens TP=2's lead rather than favoring replicas, and that session affinity is the only routing
+replicas need.
 
 \paragraph{Limitations.}
-All measurements use one H100 pair with NVLink, one engine version and offline batches; the
+All measurements use one H100 pair with NVLink, one engine version, and offline batches or Poisson arrivals from one client; the
 host-memory and network paths emulate slower links on fast GPUs, and the cluster allowed at most two
 GPUs per six-minute job.
 The KV-reuse executor is a batch-1 Hugging Face implementation, not part of \vllm, and its
 all-fresh baseline is the same code rather than an optimized engine or exact prefix caching; the
-serving results for reuse are simulated.
+serving results for reuse are simulated, and whether a batched implementation recovers the TP
+speedup on the reuse path is open.
 Quality was checked on single-passage QA and on a small multi-hop sample only, and the threshold
 follows a calibration rule rather than a quality target.
 Routing studies use SQuAD, HotpotQA and SWE-agent workloads with two copies; other workloads may

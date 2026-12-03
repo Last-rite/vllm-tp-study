@@ -57,17 +57,18 @@ wrong GPU, GEMM shape steps and the choice of executor each moved results by 1--
 This paper makes the following contributions:
 \begin{itemize}
   \item A controlled measurement of TP in \vllm on one GPU pair under four communication paths,
-        with prefill/decode separation, a comparison with replicas, an ablation of CUDA graphs, and
-        a latency--bandwidth model that must time all-reduces inside a CUDA graph to rank the paths
+        with prefill/decode separation, a comparison with replicas with and without prefix caching
+        under Poisson arrivals, an ablation of CUDA graphs, and a latency--bandwidth model that must time all-reduces inside a CUDA graph to rank the paths
         (\S\ref{sec:tp}).
   \item A packed sparse executor for selective KV reuse that times verifier, assembly, sparse layers
-        and feedback separately, with correctness checks against a full-shape reference and a
-        documented set of pitfalls that each exceeded the effect being measured (\S\ref{sec:kvexec},
+        and feedback separately, with correctness checks against a full-shape reference, a
+        tensor-parallel variant, and a documented set of pitfalls that each exceeded the effect being measured (\S\ref{sec:kvexec},
         \S\ref{sec:lessons}).
   \item A sealed, paired evaluation of copy routing in rows and in measured time, including a
         physical donor swap across the two GPUs, which bounds the routing opportunity and finds no
         gain from verifier history (\S\ref{sec:route}).
   \item Evidence on where non-prefix reuse pays: long reusable spans, which context-window
-        rewriting in agent sessions produces naturally, and a calibrated simulation of TP versus
-        replicas with reuse (\S\ref{sec:where}).
+        rewriting in agent sessions produces naturally (a quarter of all prompt tokens under a
+        sliding window), and a calibrated simulation of TP versus replicas with reuse, in which reuse
+        raises the sustainable session rate by up to 72\% (\S\ref{sec:where}).
 \end{itemize}

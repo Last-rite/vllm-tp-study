@@ -85,10 +85,54 @@ Longer contexts favor TP: at $B=32$ the decode speedup grows from 1.40$\times$ (
 1.58$\times$ (2K) and 1.70$\times$ (8K), and at 16K one GPU cannot hold the batch's KV cache at all.
 Across model sizes, two replicas reach 71--75\% of TP=2's throughput at 8B, 80--84\% at 4B and
 95--102\% at 1.7B, so the crossover is near 1.7B.
-With prefix caching on a document-sharing workload, TP=2's single cache keeps the highest hit rate
-for 8B (1.2--1.4$\times$ shorter runs, 3--26\% lower median TTFT under Poisson arrivals); for 1.7B,
-two replicas with cache-affinity routing win once the documents exceed the cache (up to
-1.29$\times$), and cache-blind random routing never wins.
+
+\begin{table}[t]
+  \caption{Prefix caching under Poisson arrivals: share of prompt tokens served from the cache
+    (hit) and median time to first token in ms, including queueing (TTFT). 768 requests, each one
+    of $D$ shared 1{,}024-token documents (Zipf 1.0) plus a unique suffix; 8B at 70 and 1.7B at
+    140 requests/s; caches capped at 75.7\,k tokens (TP=2) and 32.8\,k per replica.}
+  \label{tab:p1}
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{llrrrrrr}
+    \toprule
+          &     & \multicolumn{2}{c}{TP=2} & \multicolumn{2}{c}{Affinity} & \multicolumn{2}{c}{Random} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+    Model & $D$ & hit & TTFT & hit & TTFT & hit & TTFT \\
+    \midrule
+    8B   & 32  & 0.90 & \textbf{15.7} & 0.90 & 20.8 & 0.82 & 21.4 \\
+    8B   & 128 & 0.74 & \textbf{17.8} & 0.72 & 22.9 & 0.58 & 35.8 \\
+    8B   & 512 & 0.54 & \textbf{38.3} & 0.52 & 39.6 & 0.40 & 48.4 \\
+    \addlinespace
+    1.7B & 32  & 0.90 & \textbf{13.4} & 0.90 & 14.0 & 0.82 & 14.4 \\
+    1.7B & 128 & 0.72 & 17.5 & 0.72 & \textbf{15.3} & 0.58 & 17.5 \\
+    1.7B & 512 & 0.52 & 26.4 & 0.52 & \textbf{18.1} & 0.40 & 19.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Prefix caching: one pooled cache or two routed ones.}
+Replicas also split the KV cache, so we repeated the comparison with \vllm's prefix caching on.
+Each request is one of $D$ shared documents of 1{,}024 tokens, drawn with Zipf(1.0) popularity
+and followed by a unique 64-token suffix, and generates 16 tokens.
+Requests arrive as a Poisson process at a fixed system-wide rate, with the same seeded schedule for
+every deployment, and TTFT is measured at the client, so it includes queueing.
+To create cache pressure within a job, the caches are capped at 75.7\,k tokens for TP=2 and 32.8\,k
+per replica, which keeps the measured 2.31:1 capacity ratio.
+Replicas either route by document (affinity: document id modulo 2), so that each caches half of the
+documents, or at random.
+For 8B, TP=2 keeps the highest hit rate and the lowest median TTFT in every setting
+(Table~\ref{tab:p1}; 3--26\% below affinity-routed replicas): one pooled cache holds at least as much
+as two disjoint ones, and each prefill is faster.
+In closed batches of the same requests TP=2 finishes up to 1.4$\times$ sooner, with a tie at 512
+documents.
+For 1.7B, where TP=2 barely shortens a step, affinity-routed replicas win once the documents exceed
+the cache: up to 1.46$\times$ lower median TTFT under Poisson arrivals and 1.29$\times$ shorter batch
+runs.
+Random routing caches popular documents on both replicas and loses 8--14 points of hit rate against
+affinity, and under Poisson arrivals it is never the best of the three.
+Affinity has its own cost: a popular document always lands on the same replica, which then receives
+up to 20\% more requests than the average, and in closed batches at 1.7B this imbalance sometimes
+lets random routing finish first.
 
 \paragraph{CUDA graphs are a precondition.}
 Replacing the custom all-reduce by NCCL slows TP=2 decode by 7--9\%.

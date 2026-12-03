@@ -80,6 +80,21 @@ An independent packed implementation written for the routing study matched its f
 with zero error on all 64 donor executions of a SWE cohort.
 A CPU self-test checks that the in-path verifier selects the same rows as the reference gate.
 
+\paragraph{A tensor-parallel variant.}
+To test whether the method composes with TP, we split the same executor over the two GPUs in the
+Megatron layout: each GPU holds 16 query heads, 4 KV heads and half of the MLP of every layer, and
+the outputs of the attention and MLP blocks are summed by an NCCL all-reduce, 72 per pass as in
+\vllm.
+Each GPU stores only its four KV heads of the copy's K/V.
+The verifier needs one extra collective: each GPU scores the matched rows over its own heads, and an
+all-reduce of the per-row partial sums gives both GPUs the same $s_i$, so both select the same
+active rows, which the split MLP requires.
+The active and reused index sets are built on the GPU from the keep mask, without host reads.
+On the same requests both GPUs chose identical rows in every call; the last-row logits match the
+single-GPU path within $3\times10^{-5}$ in FP32, and in BF16 they differ by summation order only
+(same top token in 97\% of checks).
+The single-GPU path reproduces the original executor exactly.
+
 \begin{figure*}[t]
   \centering
   \maybefig[\textwidth]{kv_e3}
@@ -153,9 +168,15 @@ packed path, whose own gap is BF16 summation order.
 \paragraph{Longer reusable spans.}
 Savings grow quickly with the reusable span (Table~\ref{tab:length}): 24\% at a 512-token passage and
 77\% at 4{,}096 tokens on one GPU, because the time per skipped row grows with prompt length while the
-verifier costs only 0.7--1.2\,ms.
+verifier costs only 0.6--0.7\,ms.
 Below about 300 tokens reuse does not pay, since skipping rows of a short prompt saves almost
 nothing on an under-used GPU.
+On TP=2 the same passages save less.
+The all-fresh prefill is 1.12--1.54$\times$ faster on two GPUs, but after reuse the sparse blocks
+process only 160--210 active rows per request, too little work to split: they take 21--23\,ms on
+TP=2 against 16--19\,ms on one GPU, about 100\,$\mu$s per eager NCCL all-reduce.
+Reuse on TP=2 therefore pays only from 1{,}024 tokens (17--68\%), and at batch 1 the reuse path is
+bound by latency rather than by compute.
 On a chat-format long-passage QA test, reusing the whole passage left the answer equal to dense in
 all 55 decoded episodes (95\% upper bound on the change rate about 5\%), and the verifier, a
 length-normalized threshold and a CacheBlend-style 15\% recompute budget could not be told apart on
@@ -267,25 +288,118 @@ Our first executor, which assembled K/V per block, was 0.9\,ms \emph{slower} tha
 \subsection{Q3: Where Does Non-Prefix Reuse Pay?}
 \label{sec:where}
 
-Reuse needs long spans that miss the prefix cache.
-A replay of 1{,}500 SWE-agent trajectories finds them where context limits force the history to be
-rewritten: with an 8K or 16K sliding window, or with old tool outputs elided, 25--27\% of all prompt
-tokens are reusable only by non-prefix reuse, 81--86\% of what prefix caching still recomputes;
-compaction into a summary leaves 2.6\%, and WildChat~\cite{zhao2024wildchat} conversations almost
-none.
+Reuse needs long spans that miss the prefix cache, and its value depends on how a deployment
+serves them.
+We first measure where such spans arise and then place them in a serving model calibrated on
+Part~I.
 
-We combined these sessions with Part~I's calibrated step model (prefill and decode fits, measured
-\vllm KV capacities) in an iteration-level simulation of the two H100s.
-Non-prefix reuse raises the sustainable session rate at a mean step latency of 2\,s by 72\% for
-TP=2 at 8B (0.60 to 1.03 sessions/s) and 56\% at 4B, more than any deployment or routing choice,
-because without reuse recomputation causes queueing, queueing evicts cached sessions, and eviction
-causes more recomputation.
-Reuse widens TP=2's lead over two replicas at 8B (1.03 against 0.84) and 4B, and the two tie at
-1.7B.
-For replicas, session affinity is the routing decision that matters: random routing loses 30\% of
-the sustainable rate, while load-aware switching with a metadata or a history forecast performs the
-same (0.79) and slightly below affinity.
+\begin{figure*}[t]
+  \centering
+  \maybefig[\textwidth]{kv_where}
+  \caption{(a) Context-window replay: share of prompt tokens served by the exact prefix cache,
+    reusable only by non-prefix reuse, or new, for SWE-agent sessions under four context policies and
+    for WildChat conversations. (b) Simulated mean step latency of SWE-agent sessions (8K window) on
+    two H100s serving Qwen3-8B; dotted line: the 2\,s target. (c) Sustained session rate at a 2\,s
+    mean step latency, relative to TP=2 with prefix caching only; hatched: without reuse, or with
+    reused rows charged at the single-GPU rate.}
+  \Description{(a) Horizontal stacked bars: SWE-agent with an 8K or 16K window or elided outputs has
+    about one quarter of its prompt tokens reusable only by non-prefix reuse; with no limit or with
+    compaction almost none; WildChat almost none. (b) Latency rises steeply with the session rate;
+    TP=2 with reuse stays lowest up to one session per second. (c) Grouped bars per model size; TP=2
+    with reuse reaches 1.27, 1.56 and 1.71 times the baseline at 1.7B, 4B and 8B.}
+  \label{fig:where}
+\end{figure*}
+
+\paragraph{Context-window replay.}
+We replay 1{,}500 SWE-agent trajectories (39{,}725 generation steps) and 59{,}857 WildChat
+conversations~\cite{zhao2024wildchat} (172{,}418 assistant turns).
+Each step's prompt is the session's earlier messages, rewritten by a context policy: a sliding
+window that keeps the system prompt and the task and as many recent messages as fit in $W$ tokens;
+compaction, which replaces the oldest messages by a 500-token summary once the prompt exceeds $W$,
+until it fits in $W/2$; or elision of all tool outputs older than the newest five, a history
+processor that SWE-agent provides.
+Every earlier step of the session is assumed to be cached.
+Tokens up to the first differing message, in 16-token blocks, are served by prefix caching; later
+messages whose exact text is cached are reusable only by non-prefix reuse; the rest is new.
+With an 8K or 16K window or with elision, 25--27\% of all prompt tokens are reusable only by
+non-prefix reuse, 81--86\% of what prefix caching still computes, and 21--71\% of steps contain at
+least 512 such tokens, the length from which reuse pays (Fig.~\ref{fig:where}a).
+The spans are long: on rewritten steps a median of 3.8K tokens with an 8K window and 2.0K with
+elision.
+Compaction, which changes the prompt only once per summary, leaves 2.6\%.
+Agents also repeat themselves: even without a limit, 8\% of steps contain at least 512 tokens of a
+tool output identical to an earlier one.
+Human chat rarely reaches a limit: 2\% of WildChat conversations exceed 4K tokens, and over all
+turns non-prefix reuse could serve only 0.1--4.6\% of prompt tokens.
+Non-prefix reuse is therefore a tool for machine-assembled context, not for ordinary chat.
+
+\paragraph{Serving simulation.}
+We simulate the two H100s serving these SWE-agent sessions at iteration level, as \vllm schedules
+them: continuous batching with chunked prefill, at most 8{,}192 tokens and 256 sequences per
+iteration.
+An iteration costs $T_0$ plus the larger of its compute time and its memory time, plus 72 in-graph
+all-reduces on TP=2, using the refit of \S\ref{sec:tpresults}; prefill compute is fitted on our
+256--16K-token runs (for 8B, 22.6\,$\mu$s per token on one GPU and 14.1\,$\mu$s on TP=2, plus an
+attention term), and memory time covers the weights and the decode batch's KV at 2.78\,TB/s.
+Each deployment has its measured \vllm KV capacity (393\,k tokens per 8B replica, 908\,k for TP=2,
+and the corresponding values for 1.7B and 4B), and a finished step stays cached until running
+requests need the memory (LRU).
+At admission, the session's cached sequence on that GPU yields the exact prefix and, with reuse, the
+reusable later messages.
+A reused row costs the five probe layers plus a 15\% recompute in the remaining layers and the
+re-rotation of its key; each reusing request adds 1\,ms.
+Sessions arrive as a Poisson process for 900\,s; after each step the agent runs its tool for an
+exponentially distributed time with a mean of 2\,s, and each step generates the logged reply (median
+77 tokens).
+Replicas route each step by session (affinity), at random, or to the replica with the earlier
+estimated finish time, using a row forecast with the error of the metadata (19.8 rows) or the
+history (5.6 rows) predictor of \S\ref{sec:route}.
+We report the \emph{sustained rate}, the highest session rate at which the mean step latency stays
+at or below 2\,s.
+
+\begin{table}[t]
+  \caption{Sustained session rate (sessions/s at a mean step latency of 2\,s) of SWE-agent sessions
+    with an 8K window on two H100s, from the calibrated serving simulation.}
+  \label{tab:sim}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrr}
+    \toprule
+    Deployment                                      & 1.7B  & 4B    & 8B    \\
+    \midrule
+    TP=2, prefix caching                            & 1.70  & 0.83  & 0.60  \\
+    TP=2 + reuse                                    & \textbf{2.16} & \textbf{1.29} & \textbf{1.03} \\
+    TP=2 + reuse, reused rows at TP=1 rate          & 2.12  & 1.26  & 0.91  \\
+    Replicas, affinity, prefix caching              & 1.74  & 0.86  & 0.54  \\
+    Replicas, affinity + reuse                      & \textbf{2.16} & 1.14  & 0.84  \\
+    Replicas, random + reuse                        & 1.73  & 0.89  & 0.59  \\
+    Replicas, load-aware + reuse (metadata)         & 2.07  & 1.09  & 0.79  \\
+    Replicas, load-aware + reuse (history)          & 2.07  & 1.08  & 0.79  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Reuse matters more than deployment or routing.}
+Non-prefix reuse raises the sustained rate by 72\% for TP=2 at 8B (0.60 to 1.03 sessions/s), 56\% at
+4B and 27\% at 1.7B (Table~\ref{tab:sim}, Fig.~\ref{fig:where}b--c), more than any deployment or
+routing choice.
+The mechanism is a feedback loop: without reuse, recomputation causes queueing, the KV of queued
+requests evicts cached sessions, and eviction causes more recomputation.
+At 8B and one session per second, TP=2 without reuse serves only 37\% of prompt tokens from the
+cache and a step takes 13.8\,s; with reuse it serves 94\% and a step takes 1.65\,s.
+Reuse widens TP=2's lead over replicas at 8B and 4B, and the two tie at 1.7B, the crossover of
+Part~I: TP=2's pooled cache keeps every session regardless of routing, so it gains most when cached
+KV becomes more valuable.
+For replicas, session affinity is the routing decision that matters.
+Random routing loses 30\% of the sustained rate at 8B, and load-aware switching, which discards a
+session's cache whenever it moves the session, falls slightly below affinity with either forecast,
+so a more accurate row forecast does not help here either.
+Past saturation, replicas drain a backlog faster at every size, because two independent GPUs have
+more total prefill throughput than one TP=2 group.
+
+\paragraph{Sensitivity.}
 The simulation assumes reuse inside a batched engine, which does not exist yet.
-Measured at batch 1, reused work gains little from TP=2 (Table~\ref{tab:length}): only about 140
-active rows remain, and eager NCCL all-reduces (about 100\,$\mu$s each) dominate; charging reused
-work at the TP=1 rate still leaves TP=2 with reuse at 0.91 sessions/s, ahead of replicas.
+At batch 1, reused work gained little from TP=2 (\S\ref{sec:kvtime}); charging reused rows at the
+single-GPU rate still leaves TP=2 with reuse ahead of replicas at 8B (0.91 against 0.84) and 4B.
+With a pessimistic reuse cost (30\% recompute and 5\,ms per request), TP=2 at 8B still completes a
+step in 3.2\,s instead of 13.8\,s at one session per second, and a longer tool time (8\,s) saturates
+every system earlier without changing their order.
