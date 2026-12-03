@@ -1,0 +1,1774 @@
+{
+  "arms": {
+    "development_median": {
+      "comparisons": {
+        "carry": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -3.5652173913043477,
+              7.521739130434782
+            ],
+            "mean": 1.7391304347826086
+          },
+          "losses": 6,
+          "mean_repair": 468.0,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              2.5217391304347827,
+              11.08695652173913
+            ],
+            "mean": 6.304347826086956
+          },
+          "wins": 7
+        },
+        "context": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -4.043478260869565,
+              0.0
+            ],
+            "mean": -1.3478260869565217
+          },
+          "losses": 1,
+          "mean_repair": 464.9130434782609,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              1.1728260869565228,
+              5.6521739130434785
+            ],
+            "mean": 3.217391304347826
+          },
+          "wins": 0
+        },
+        "context_history": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "losses": 0,
+          "mean_repair": 466.2608695652174,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              1.6956521739130435,
+              8.043478260869565
+            ],
+            "mean": 4.565217391304348
+          },
+          "wins": 0
+        },
+        "l1": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -3.8260869565217392,
+              4.826086956521739
+            ],
+            "mean": 0.6521739130434783
+          },
+          "losses": 6,
+          "mean_repair": 466.9130434782609,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              2.5652173913043477,
+              8.130434782608695
+            ],
+            "mean": 5.217391304347826
+          },
+          "wins": 7
+        },
+        "largest_mse": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -3.6956521739130435,
+              6.086956521739131
+            ],
+            "mean": 1.1304347826086956
+          },
+          "losses": 5,
+          "mean_repair": 467.39130434782606,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              2.3043478260869565,
+              9.782608695652174
+            ],
+            "mean": 5.695652173913044
+          },
+          "wins": 5
+        },
+        "largest_signed_metadata": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -2.739130434782609,
+              5.826086956521739
+            ],
+            "mean": 0.9130434782608695
+          },
+          "losses": 2,
+          "mean_repair": 467.17391304347825,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              1.5217391304347827,
+              10.435869565217375
+            ],
+            "mean": 5.478260869565218
+          },
+          "wins": 1
+        },
+        "mse": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -3.8260869565217392,
+              4.826086956521739
+            ],
+            "mean": 0.6521739130434783
+          },
+          "losses": 6,
+          "mean_repair": 466.9130434782609,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              2.5652173913043477,
+              8.130434782608695
+            ],
+            "mean": 5.217391304347826
+          },
+          "wins": 7
+        },
+        "row_metadata": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -1.8695652173913044,
+              6.218478260869549
+            ],
+            "mean": 1.6956521739130435
+          },
+          "losses": 3,
+          "mean_repair": 467.95652173913044,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              2.5652173913043477,
+              10.869565217391305
+            ],
+            "mean": 6.260869565217392
+          },
+          "wins": 3
+        },
+        "signed_metadata": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -3.0,
+              4.913043478260869
+            ],
+            "mean": 0.34782608695652173
+          },
+          "losses": 2,
+          "mean_repair": 466.60869565217394,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              1.391304347826087,
+              9.565217391304348
+            ],
+            "mean": 4.913043478260869
+          },
+          "wins": 1
+        }
+      },
+      "mse_over": {
+        "l1": {
+          "losses": 0,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "ties": 23,
+          "wins": 0
+        },
+        "largest_mse": {
+          "losses": 5,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -2.9565217391304346,
+              4.782608695652174
+            ],
+            "mean": 0.4782608695652174
+          },
+          "ties": 14,
+          "wins": 4
+        },
+        "largest_signed_metadata": {
+          "losses": 8,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -5.3478260869565215,
+              6.653260869565202
+            ],
+            "mean": 0.2608695652173913
+          },
+          "ties": 9,
+          "wins": 6
+        },
+        "row_metadata": {
+          "losses": 7,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -4.086956521739131,
+              6.869565217391305
+            ],
+            "mean": 1.0434782608695652
+          },
+          "ties": 10,
+          "wins": 6
+        },
+        "signed_metadata": {
+          "losses": 9,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -5.6521739130434785,
+              5.783695652173897
+            ],
+            "mean": -0.30434782608695654
+          },
+          "ties": 7,
+          "wins": 7
+        }
+      },
+      "rows": [
+        {
+          "distinct_row_totals": [
+            574,
+            575
+          ],
+          "id": "80d35e56f9c5ba5f17f2586e483fcf3ed459246cf8ac436bd383808797b6180e",
+          "per_span": [
+            [
+              362,
+              365
+            ],
+            [
+              212,
+              210
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 575,
+            "context": 575,
+            "context_history": 575,
+            "l1": 574,
+            "largest_mse": 575,
+            "largest_signed_metadata": 575,
+            "mse": 574,
+            "row_metadata": 574,
+            "signed_metadata": 575
+          }
+        },
+        {
+          "distinct_row_totals": [
+            515,
+            532
+          ],
+          "id": "4bb7857e0c9c4154e67f64d1a3758fff66d1f35617f0d0aec3ee4e0efea6903f",
+          "per_span": [
+            [
+              213,
+              229
+            ],
+            [
+              302,
+              303
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 532,
+            "context": 515,
+            "context_history": 515,
+            "l1": 532,
+            "largest_mse": 515,
+            "largest_signed_metadata": 515,
+            "mse": 532,
+            "row_metadata": 515,
+            "signed_metadata": 515
+          }
+        },
+        {
+          "distinct_row_totals": [
+            566,
+            559
+          ],
+          "id": "d282600c21ff6b054b9922fcadd6e2771387f19c54d15e6ece3480a608db5a8e",
+          "per_span": [
+            [
+              287,
+              280
+            ],
+            [
+              279,
+              279
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 566,
+            "context": 559,
+            "context_history": 559,
+            "l1": 566,
+            "largest_mse": 566,
+            "largest_signed_metadata": 559,
+            "mse": 566,
+            "row_metadata": 566,
+            "signed_metadata": 559
+          }
+        },
+        {
+          "distinct_row_totals": [
+            220,
+            238
+          ],
+          "id": "5790863739ba4b9f9c3093ce82ca43d2ed64e6c9337936f9029ba83aeb39a2e4",
+          "per_span": [
+            [
+              207,
+              198
+            ],
+            [
+              13,
+              40
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 238,
+            "context": 220,
+            "context_history": 220,
+            "l1": 238,
+            "largest_mse": 238,
+            "largest_signed_metadata": 220,
+            "mse": 238,
+            "row_metadata": 220,
+            "signed_metadata": 220
+          }
+        },
+        {
+          "distinct_row_totals": [
+            445,
+            438
+          ],
+          "id": "e472ade4fc005569cb4e03c49044bce7b2cfe72fb9cacfe0b6ba70978655ea61",
+          "per_span": [
+            [
+              291,
+              291
+            ],
+            [
+              154,
+              147
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 445,
+            "context": 438,
+            "context_history": 438,
+            "l1": 445,
+            "largest_mse": 445,
+            "largest_signed_metadata": 438,
+            "mse": 445,
+            "row_metadata": 438,
+            "signed_metadata": 438
+          }
+        },
+        {
+          "distinct_row_totals": [
+            645,
+            654
+          ],
+          "id": "64c99905d212df040f4474ff5f5c3af460794425c710856bec6b4fb491a38403",
+          "per_span": [
+            [
+              337,
+              337
+            ],
+            [
+              308,
+              317
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 654,
+            "context": 654,
+            "context_history": 654,
+            "l1": 654,
+            "largest_mse": 645,
+            "largest_signed_metadata": 654,
+            "mse": 654,
+            "row_metadata": 654,
+            "signed_metadata": 645
+          }
+        },
+        {
+          "distinct_row_totals": [
+            211,
+            360
+          ],
+          "id": "0ffccd98baefde3fe591f8aa88451961a6fdb03458c7f2208997baf7295f1e4f",
+          "per_span": [
+            [
+              84,
+              91
+            ],
+            [
+              127,
+              269
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 211,
+            "context": 211,
+            "context_history": 211,
+            "l1": 211,
+            "largest_mse": 211,
+            "largest_signed_metadata": 211,
+            "mse": 211,
+            "row_metadata": 211,
+            "signed_metadata": 211
+          }
+        },
+        {
+          "distinct_row_totals": [
+            438,
+            407
+          ],
+          "id": "f3aefde79fdb264695544cd22e4c13049b03980673558df542394f8fbe77b55f",
+          "per_span": [
+            [
+              239,
+              234
+            ],
+            [
+              199,
+              173
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 407,
+            "context": 407,
+            "context_history": 438,
+            "l1": 407,
+            "largest_mse": 407,
+            "largest_signed_metadata": 438,
+            "mse": 407,
+            "row_metadata": 438,
+            "signed_metadata": 438
+          }
+        },
+        {
+          "distinct_row_totals": [
+            535,
+            498
+          ],
+          "id": "e77df3fc49280adb321f9b91846b13540f4705234efc56a0ebf9303d8be594c2",
+          "per_span": [
+            [
+              306,
+              309
+            ],
+            [
+              229,
+              189
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 498,
+            "context": 498,
+            "context_history": 498,
+            "l1": 498,
+            "largest_mse": 535,
+            "largest_signed_metadata": 498,
+            "mse": 498,
+            "row_metadata": 498,
+            "signed_metadata": 498
+          }
+        },
+        {
+          "distinct_row_totals": [
+            614,
+            628
+          ],
+          "id": "79c38a9d866742290dd175cb86135bea043b7cd45813213db215c91f9cfade2d",
+          "per_span": [
+            [
+              352,
+              341
+            ],
+            [
+              262,
+              287
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 614,
+            "context": 628,
+            "context_history": 628,
+            "l1": 614,
+            "largest_mse": 628,
+            "largest_signed_metadata": 628,
+            "mse": 614,
+            "row_metadata": 628,
+            "signed_metadata": 628
+          }
+        },
+        {
+          "distinct_row_totals": [
+            548,
+            559
+          ],
+          "id": "9be1268df06e599dae3ee3bc73873b074fe09e2ea83c8855d150468acad42e49",
+          "per_span": [
+            [
+              337,
+              337
+            ],
+            [
+              211,
+              222
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 559,
+            "context": 548,
+            "context_history": 548,
+            "l1": 559,
+            "largest_mse": 548,
+            "largest_signed_metadata": 548,
+            "mse": 559,
+            "row_metadata": 548,
+            "signed_metadata": 548
+          }
+        },
+        {
+          "distinct_row_totals": [
+            584,
+            623
+          ],
+          "id": "457e3306b8f42261d4662eb2938bbcca5a8a67eed2199d79bc6915212620e6eb",
+          "per_span": [
+            [
+              287,
+              345
+            ],
+            [
+              297,
+              278
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 584,
+            "context": 584,
+            "context_history": 584,
+            "l1": 584,
+            "largest_mse": 584,
+            "largest_signed_metadata": 584,
+            "mse": 584,
+            "row_metadata": 584,
+            "signed_metadata": 584
+          }
+        },
+        {
+          "distinct_row_totals": [
+            414,
+            418
+          ],
+          "id": "c998d7c33bd9f4fd4f780c8752fc83a3f96f61ace5e961f6c8cfc1971b6a6dcb",
+          "per_span": [
+            [
+              202,
+              203
+            ],
+            [
+              212,
+              215
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 414,
+            "context": 418,
+            "context_history": 418,
+            "l1": 414,
+            "largest_mse": 418,
+            "largest_signed_metadata": 414,
+            "mse": 414,
+            "row_metadata": 418,
+            "signed_metadata": 418
+          }
+        },
+        {
+          "distinct_row_totals": [
+            637,
+            638
+          ],
+          "id": "3489cba8d616fbd77ca436786aec40515d17cfa4f9dfa22f12fbe8b236c250c9",
+          "per_span": [
+            [
+              261,
+              269
+            ],
+            [
+              376,
+              369
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 638,
+            "context": 638,
+            "context_history": 638,
+            "l1": 638,
+            "largest_mse": 637,
+            "largest_signed_metadata": 638,
+            "mse": 638,
+            "row_metadata": 637,
+            "signed_metadata": 638
+          }
+        },
+        {
+          "distinct_row_totals": [
+            323,
+            277
+          ],
+          "id": "7f651e5ad85dd7f225256fd3658d23ca2123a989260db817f5eef9fdca2c98c9",
+          "per_span": [
+            [
+              206,
+              172
+            ],
+            [
+              117,
+              105
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 277,
+            "context": 277,
+            "context_history": 277,
+            "l1": 277,
+            "largest_mse": 277,
+            "largest_signed_metadata": 277,
+            "mse": 277,
+            "row_metadata": 277,
+            "signed_metadata": 277
+          }
+        },
+        {
+          "distinct_row_totals": [
+            663,
+            656
+          ],
+          "id": "11ce8833192e7d80d0f85fc574c0b5da2e36f9e3882f102165c0cb12bdaa2586",
+          "per_span": [
+            [
+              272,
+              285
+            ],
+            [
+              391,
+              371
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 663,
+            "context": 656,
+            "context_history": 656,
+            "l1": 663,
+            "largest_mse": 656,
+            "largest_signed_metadata": 656,
+            "mse": 663,
+            "row_metadata": 656,
+            "signed_metadata": 656
+          }
+        },
+        {
+          "distinct_row_totals": [
+            633,
+            621
+          ],
+          "id": "f29430a3b0e6a67d363675cfe9a2a8624f09a148fe6e7b4fca2035462af9a375",
+          "per_span": [
+            [
+              320,
+              303
+            ],
+            [
+              313,
+              318
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 621,
+            "context": 633,
+            "context_history": 633,
+            "l1": 621,
+            "largest_mse": 621,
+            "largest_signed_metadata": 633,
+            "mse": 621,
+            "row_metadata": 633,
+            "signed_metadata": 633
+          }
+        },
+        {
+          "distinct_row_totals": [
+            488,
+            481
+          ],
+          "id": "080ce7056216a415b96859cf824688d2e75887512f4c1f6a8082cf8f825aa509",
+          "per_span": [
+            [
+              271,
+              275
+            ],
+            [
+              217,
+              206
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 481,
+            "context": 488,
+            "context_history": 488,
+            "l1": 481,
+            "largest_mse": 481,
+            "largest_signed_metadata": 488,
+            "mse": 481,
+            "row_metadata": 488,
+            "signed_metadata": 488
+          }
+        },
+        {
+          "distinct_row_totals": [
+            250,
+            233
+          ],
+          "id": "196dba79c45cd67b9f9081318df624c15bb536a56bd3fc9919b88853db40e85f",
+          "per_span": [
+            [
+              109,
+              103
+            ],
+            [
+              141,
+              130
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 233,
+            "context": 233,
+            "context_history": 233,
+            "l1": 250,
+            "largest_mse": 250,
+            "largest_signed_metadata": 233,
+            "mse": 250,
+            "row_metadata": 250,
+            "signed_metadata": 233
+          }
+        },
+        {
+          "distinct_row_totals": [
+            593,
+            631
+          ],
+          "id": "fd312949b88b4d2d78d4e68abb51c2fc5ea540050cefeac5f3df753ab9bdbe68",
+          "per_span": [
+            [
+              260,
+              299
+            ],
+            [
+              333,
+              332
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 593,
+            "context": 593,
+            "context_history": 593,
+            "l1": 593,
+            "largest_mse": 593,
+            "largest_signed_metadata": 593,
+            "mse": 593,
+            "row_metadata": 631,
+            "signed_metadata": 631
+          }
+        },
+        {
+          "distinct_row_totals": [
+            115,
+            110
+          ],
+          "id": "4d1e5338d55d7070c486ccb3711a0adc300b01fbe82c64a285e4f426490920be",
+          "per_span": [
+            [
+              76,
+              77
+            ],
+            [
+              39,
+              33
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 110,
+            "context": 115,
+            "context_history": 115,
+            "l1": 115,
+            "largest_mse": 115,
+            "largest_signed_metadata": 115,
+            "mse": 115,
+            "row_metadata": 115,
+            "signed_metadata": 115
+          }
+        },
+        {
+          "distinct_row_totals": [
+            527,
+            481
+          ],
+          "id": "32a6503ee14a383dc8629b30d6536fb6dbbb87e81a8ffcc5437871018857517f",
+          "per_span": [
+            [
+              353,
+              349
+            ],
+            [
+              174,
+              132
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 527,
+            "context": 481,
+            "context_history": 481,
+            "l1": 481,
+            "largest_mse": 481,
+            "largest_signed_metadata": 527,
+            "mse": 481,
+            "row_metadata": 481,
+            "signed_metadata": 481
+          }
+        },
+        {
+          "distinct_row_totals": [
+            303,
+            324
+          ],
+          "id": "6ab126c193df0d3d045e8e4e84246eecb387b61919e2bdc8fc2bb487e96a6d97",
+          "per_span": [
+            [
+              89,
+              96
+            ],
+            [
+              214,
+              228
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 324,
+            "context": 324,
+            "context_history": 324,
+            "l1": 324,
+            "largest_mse": 324,
+            "largest_signed_metadata": 303,
+            "mse": 324,
+            "row_metadata": 303,
+            "signed_metadata": 303
+          }
+        }
+      ]
+    },
+    "fixed": {
+      "comparisons": {
+        "carry": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              0.0,
+              1.434782608695652
+            ],
+            "mean": 0.6086956521739131
+          },
+          "losses": 1,
+          "mean_repair": 15.73913043478261,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.9130434782608695,
+              2.739130434782609
+            ],
+            "mean": 1.7826086956521738
+          },
+          "wins": 5
+        },
+        "context": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              0.043478260869565216,
+              0.782608695652174
+            ],
+            "mean": 0.34782608695652173
+          },
+          "losses": 0,
+          "mean_repair": 15.478260869565217,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.8260869565217391,
+              2.3043478260869565
+            ],
+            "mean": 1.5217391304347827
+          },
+          "wins": 4
+        },
+        "context_history": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "losses": 0,
+          "mean_repair": 15.130434782608695,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.4782608695652174,
+              2.0
+            ],
+            "mean": 1.173913043478261
+          },
+          "wins": 0
+        },
+        "l1": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -0.43478260869565216,
+              0.43478260869565216
+            ],
+            "mean": 0.0
+          },
+          "losses": 3,
+          "mean_repair": 15.130434782608695,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.4782608695652174,
+              2.0
+            ],
+            "mean": 1.173913043478261
+          },
+          "wins": 3
+        },
+        "largest_mse": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -0.9130434782608695,
+              1.0
+            ],
+            "mean": 0.043478260869565216
+          },
+          "losses": 4,
+          "mean_repair": 15.173913043478262,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.5217391304347826,
+              2.0434782608695654
+            ],
+            "mean": 1.2173913043478262
+          },
+          "wins": 5
+        },
+        "largest_signed_metadata": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -0.9565217391304348,
+              1.1304347826086956
+            ],
+            "mean": 0.08695652173913043
+          },
+          "losses": 4,
+          "mean_repair": 15.217391304347826,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.6086956521739131,
+              2.0434782608695654
+            ],
+            "mean": 1.2608695652173914
+          },
+          "wins": 6
+        },
+        "mse": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -0.43478260869565216,
+              0.43478260869565216
+            ],
+            "mean": 0.0
+          },
+          "losses": 3,
+          "mean_repair": 15.130434782608695,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.4782608695652174,
+              2.0
+            ],
+            "mean": 1.173913043478261
+          },
+          "wins": 3
+        },
+        "row_metadata": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -1.434782608695652,
+              0.4782608695652174
+            ],
+            "mean": -0.43478260869565216
+          },
+          "losses": 5,
+          "mean_repair": 14.695652173913043,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.34782608695652173,
+              1.173913043478261
+            ],
+            "mean": 0.7391304347826086
+          },
+          "wins": 6
+        },
+        "signed_metadata": {
+          "advantage_of_history_context": {
+            "family_bootstrap_95": [
+              -1.3043478260869565,
+              0.43478260869565216
+            ],
+            "mean": -0.391304347826087
+          },
+          "losses": 6,
+          "mean_repair": 14.73913043478261,
+          "oracle_headroom": {
+            "family_bootstrap_95": [
+              0.30434782608695654,
+              1.3043478260869565
+            ],
+            "mean": 0.782608695652174
+          },
+          "wins": 5
+        }
+      },
+      "mse_over": {
+        "l1": {
+          "losses": 0,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "ties": 23,
+          "wins": 0
+        },
+        "largest_mse": {
+          "losses": 2,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -0.8260869565217391,
+              0.9565217391304348
+            ],
+            "mean": 0.043478260869565216
+          },
+          "ties": 18,
+          "wins": 3
+        },
+        "largest_signed_metadata": {
+          "losses": 5,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -1.0434782608695652,
+              1.2173913043478262
+            ],
+            "mean": 0.08695652173913043
+          },
+          "ties": 11,
+          "wins": 7
+        },
+        "row_metadata": {
+          "losses": 6,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -1.434782608695652,
+              0.4782608695652174
+            ],
+            "mean": -0.43478260869565216
+          },
+          "ties": 10,
+          "wins": 7
+        },
+        "signed_metadata": {
+          "losses": 6,
+          "paired_rows_saved": {
+            "family_bootstrap_95": [
+              -1.3478260869565217,
+              0.4782608695652174
+            ],
+            "mean": -0.391304347826087
+          },
+          "ties": 12,
+          "wins": 5
+        }
+      },
+      "rows": [
+        {
+          "distinct_row_totals": [
+            19,
+            21
+          ],
+          "id": "80d35e56f9c5ba5f17f2586e483fcf3ed459246cf8ac436bd383808797b6180e",
+          "per_span": [
+            [
+              15,
+              16
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 21,
+            "context": 21,
+            "context_history": 21,
+            "l1": 21,
+            "largest_mse": 21,
+            "largest_signed_metadata": 21,
+            "mse": 21,
+            "row_metadata": 19,
+            "signed_metadata": 21
+          }
+        },
+        {
+          "distinct_row_totals": [
+            13,
+            9
+          ],
+          "id": "4bb7857e0c9c4154e67f64d1a3758fff66d1f35617f0d0aec3ee4e0efea6903f",
+          "per_span": [
+            [
+              5,
+              4
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 9,
+            "context": 13,
+            "context_history": 9,
+            "l1": 9,
+            "largest_mse": 9,
+            "largest_signed_metadata": 13,
+            "mse": 9,
+            "row_metadata": 13,
+            "signed_metadata": 13
+          }
+        },
+        {
+          "distinct_row_totals": [
+            8,
+            12
+          ],
+          "id": "d282600c21ff6b054b9922fcadd6e2771387f19c54d15e6ece3480a608db5a8e",
+          "per_span": [
+            [
+              2,
+              2
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 12,
+            "context": 12,
+            "context_history": 12,
+            "l1": 12,
+            "largest_mse": 12,
+            "largest_signed_metadata": 12,
+            "mse": 12,
+            "row_metadata": 8,
+            "signed_metadata": 12
+          }
+        },
+        {
+          "distinct_row_totals": [
+            4,
+            7
+          ],
+          "id": "5790863739ba4b9f9c3093ce82ca43d2ed64e6c9337936f9029ba83aeb39a2e4",
+          "per_span": [
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 7,
+            "context": 4,
+            "context_history": 4,
+            "l1": 7,
+            "largest_mse": 7,
+            "largest_signed_metadata": 4,
+            "mse": 7,
+            "row_metadata": 4,
+            "signed_metadata": 4
+          }
+        },
+        {
+          "distinct_row_totals": [
+            9,
+            10
+          ],
+          "id": "e472ade4fc005569cb4e03c49044bce7b2cfe72fb9cacfe0b6ba70978655ea61",
+          "per_span": [
+            [
+              8,
+              9
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 9,
+            "context": 10,
+            "context_history": 9,
+            "l1": 9,
+            "largest_mse": 9,
+            "largest_signed_metadata": 10,
+            "mse": 9,
+            "row_metadata": 10,
+            "signed_metadata": 10
+          }
+        },
+        {
+          "distinct_row_totals": [
+            25,
+            28
+          ],
+          "id": "64c99905d212df040f4474ff5f5c3af460794425c710856bec6b4fb491a38403",
+          "per_span": [
+            [
+              13,
+              16
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 28,
+            "context": 28,
+            "context_history": 28,
+            "l1": 25,
+            "largest_mse": 25,
+            "largest_signed_metadata": 28,
+            "mse": 25,
+            "row_metadata": 25,
+            "signed_metadata": 25
+          }
+        },
+        {
+          "distinct_row_totals": [
+            6,
+            7
+          ],
+          "id": "0ffccd98baefde3fe591f8aa88451961a6fdb03458c7f2208997baf7295f1e4f",
+          "per_span": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 6,
+            "context": 6,
+            "context_history": 6,
+            "l1": 6,
+            "largest_mse": 6,
+            "largest_signed_metadata": 6,
+            "mse": 6,
+            "row_metadata": 6,
+            "signed_metadata": 6
+          }
+        },
+        {
+          "distinct_row_totals": [
+            12,
+            13
+          ],
+          "id": "f3aefde79fdb264695544cd22e4c13049b03980673558df542394f8fbe77b55f",
+          "per_span": [
+            [
+              7,
+              7
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 13,
+            "context": 13,
+            "context_history": 13,
+            "l1": 13,
+            "largest_mse": 13,
+            "largest_signed_metadata": 12,
+            "mse": 13,
+            "row_metadata": 13,
+            "signed_metadata": 12
+          }
+        },
+        {
+          "distinct_row_totals": [
+            9,
+            8
+          ],
+          "id": "e77df3fc49280adb321f9b91846b13540f4705234efc56a0ebf9303d8be594c2",
+          "per_span": [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 9,
+            "context": 8,
+            "context_history": 8,
+            "l1": 9,
+            "largest_mse": 9,
+            "largest_signed_metadata": 8,
+            "mse": 9,
+            "row_metadata": 8,
+            "signed_metadata": 8
+          }
+        },
+        {
+          "distinct_row_totals": [
+            17,
+            18
+          ],
+          "id": "79c38a9d866742290dd175cb86135bea043b7cd45813213db215c91f9cfade2d",
+          "per_span": [
+            [
+              9,
+              10
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 17,
+            "context": 18,
+            "context_history": 17,
+            "l1": 17,
+            "largest_mse": 18,
+            "largest_signed_metadata": 18,
+            "mse": 17,
+            "row_metadata": 18,
+            "signed_metadata": 18
+          }
+        },
+        {
+          "distinct_row_totals": [
+            43,
+            43
+          ],
+          "id": "9be1268df06e599dae3ee3bc73873b074fe09e2ea83c8855d150468acad42e49",
+          "per_span": [
+            [
+              39,
+              39
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 43,
+            "context": 43,
+            "context_history": 43,
+            "l1": 43,
+            "largest_mse": 43,
+            "largest_signed_metadata": 43,
+            "mse": 43,
+            "row_metadata": 43,
+            "signed_metadata": 43
+          }
+        },
+        {
+          "distinct_row_totals": [
+            10,
+            11
+          ],
+          "id": "457e3306b8f42261d4662eb2938bbcca5a8a67eed2199d79bc6915212620e6eb",
+          "per_span": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 11,
+            "context": 11,
+            "context_history": 11,
+            "l1": 10,
+            "largest_mse": 10,
+            "largest_signed_metadata": 10,
+            "mse": 10,
+            "row_metadata": 11,
+            "signed_metadata": 10
+          }
+        },
+        {
+          "distinct_row_totals": [
+            10,
+            12
+          ],
+          "id": "c998d7c33bd9f4fd4f780c8752fc83a3f96f61ace5e961f6c8cfc1971b6a6dcb",
+          "per_span": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 10,
+            "context": 12,
+            "context_history": 12,
+            "l1": 10,
+            "largest_mse": 10,
+            "largest_signed_metadata": 12,
+            "mse": 10,
+            "row_metadata": 12,
+            "signed_metadata": 12
+          }
+        },
+        {
+          "distinct_row_totals": [
+            14,
+            12
+          ],
+          "id": "3489cba8d616fbd77ca436786aec40515d17cfa4f9dfa22f12fbe8b236c250c9",
+          "per_span": [
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 12,
+            "context": 12,
+            "context_history": 12,
+            "l1": 12,
+            "largest_mse": 14,
+            "largest_signed_metadata": 12,
+            "mse": 12,
+            "row_metadata": 14,
+            "signed_metadata": 14
+          }
+        },
+        {
+          "distinct_row_totals": [
+            10,
+            9
+          ],
+          "id": "7f651e5ad85dd7f225256fd3658d23ca2123a989260db817f5eef9fdca2c98c9",
+          "per_span": [
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 10,
+            "context": 9,
+            "context_history": 9,
+            "l1": 9,
+            "largest_mse": 9,
+            "largest_signed_metadata": 10,
+            "mse": 9,
+            "row_metadata": 10,
+            "signed_metadata": 9
+          }
+        },
+        {
+          "distinct_row_totals": [
+            34,
+            27
+          ],
+          "id": "11ce8833192e7d80d0f85fc574c0b5da2e36f9e3882f102165c0cb12bdaa2586",
+          "per_span": [
+            [
+              6,
+              6
+            ],
+            [
+              28,
+              21
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 34,
+            "context": 34,
+            "context_history": 34,
+            "l1": 34,
+            "largest_mse": 27,
+            "largest_signed_metadata": 27,
+            "mse": 34,
+            "row_metadata": 27,
+            "signed_metadata": 27
+          }
+        },
+        {
+          "distinct_row_totals": [
+            25,
+            30
+          ],
+          "id": "f29430a3b0e6a67d363675cfe9a2a8624f09a148fe6e7b4fca2035462af9a375",
+          "per_span": [
+            [
+              7,
+              7
+            ],
+            [
+              18,
+              23
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 30,
+            "context": 30,
+            "context_history": 30,
+            "l1": 30,
+            "largest_mse": 30,
+            "largest_signed_metadata": 25,
+            "mse": 30,
+            "row_metadata": 25,
+            "signed_metadata": 25
+          }
+        },
+        {
+          "distinct_row_totals": [
+            8,
+            6
+          ],
+          "id": "080ce7056216a415b96859cf824688d2e75887512f4c1f6a8082cf8f825aa509",
+          "per_span": [
+            [
+              5,
+              4
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 6,
+            "context": 8,
+            "context_history": 6,
+            "l1": 8,
+            "largest_mse": 6,
+            "largest_signed_metadata": 8,
+            "mse": 8,
+            "row_metadata": 8,
+            "signed_metadata": 8
+          }
+        },
+        {
+          "distinct_row_totals": [
+            7,
+            7
+          ],
+          "id": "196dba79c45cd67b9f9081318df624c15bb536a56bd3fc9919b88853db40e85f",
+          "per_span": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 7,
+            "context": 7,
+            "context_history": 7,
+            "l1": 7,
+            "largest_mse": 7,
+            "largest_signed_metadata": 7,
+            "mse": 7,
+            "row_metadata": 7,
+            "signed_metadata": 7
+          }
+        },
+        {
+          "distinct_row_totals": [
+            39,
+            32
+          ],
+          "id": "fd312949b88b4d2d78d4e68abb51c2fc5ea540050cefeac5f3df753ab9bdbe68",
+          "per_span": [
+            [
+              5,
+              9
+            ],
+            [
+              34,
+              23
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 39,
+            "context": 32,
+            "context_history": 32,
+            "l1": 32,
+            "largest_mse": 39,
+            "largest_signed_metadata": 39,
+            "mse": 32,
+            "row_metadata": 32,
+            "signed_metadata": 32
+          }
+        },
+        {
+          "distinct_row_totals": [
+            4,
+            4
+          ],
+          "id": "4d1e5338d55d7070c486ccb3711a0adc300b01fbe82c64a285e4f426490920be",
+          "per_span": [
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 4,
+            "context": 4,
+            "context_history": 4,
+            "l1": 4,
+            "largest_mse": 4,
+            "largest_signed_metadata": 4,
+            "mse": 4,
+            "row_metadata": 4,
+            "signed_metadata": 4
+          }
+        },
+        {
+          "distinct_row_totals": [
+            20,
+            16
+          ],
+          "id": "32a6503ee14a383dc8629b30d6536fb6dbbb87e81a8ffcc5437871018857517f",
+          "per_span": [
+            [
+              15,
+              11
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 20,
+            "context": 16,
+            "context_history": 16,
+            "l1": 16,
+            "largest_mse": 16,
+            "largest_signed_metadata": 16,
+            "mse": 16,
+            "row_metadata": 16,
+            "signed_metadata": 16
+          }
+        },
+        {
+          "distinct_row_totals": [
+            3,
+            5
+          ],
+          "id": "6ab126c193df0d3d045e8e4e84246eecb387b61919e2bdc8fc2bb487e96a6d97",
+          "per_span": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "selected_repairs": {
+            "carry": 5,
+            "context": 5,
+            "context_history": 5,
+            "l1": 5,
+            "largest_mse": 5,
+            "largest_signed_metadata": 5,
+            "mse": 5,
+            "row_metadata": 5,
+            "signed_metadata": 3
+          }
+        }
+      ]
+    }
+  },
+  "cohort": "947f74816894680232ccaf5aa342e08a18a44e5001cae8cc258f8e766580ab01",
+  "current": "2206e4a0f96d640ca379d7177a9edf053faf11a4ebd384cfeb820603cd26d16c",
+  "lock": "cdb9d607f5b436a5cd6d3bf8121046a852b1c00548479a55192341da8bdd0630",
+  "physical_timing_eligible": false
+}

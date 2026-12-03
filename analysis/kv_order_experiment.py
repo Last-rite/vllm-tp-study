@@ -1,5 +1,6 @@
 """Two-stage hardware labels and blind chronological policy comparison across 20 heldout families."""
 import argparse
+from pathlib import Path
 from statistics import mean
 import numpy as np
 from analysis.kv_cache_residency import digest,read
@@ -55,14 +56,14 @@ def fit():
                         yy.append(np.mean(d>tau))
             thresholds[t]=dict(tau=tau,model=fit_model(xx,yy,True))
     ids=read(COHORT)['heldout'];plans={f:patterns(f) for f in ids}
-    bundle=dict(cohort=digest(COHORT),history=digest(history),protocol=digest(PROTO),router=digest('analysis/kv_order_stream.py'),
+    bundle=dict(cohort=digest(COHORT),history=digest(history),protocol=digest(PROTO),router=digest(Path('analysis/kv_order_stream.py')),
                 groups=thresholds,plans=plans)
     if SEAL.exists():assert read(SEAL)==bundle
     else:atomic_json(SEAL,bundle)
 
 
 def report():
-    seal=read(SEAL);assert seal['cohort']==digest(COHORT) and seal['router']==digest('analysis/kv_order_stream.py')
+    seal=read(SEAL);assert seal['cohort']==digest(COHORT) and seal['router']==digest(Path('analysis/kv_order_stream.py'))
     path=checked('reveal');arms=('geometry','bag','context','residual','carry')
     with np.load(path) as raw:
         blocks=[]
