@@ -4,7 +4,6 @@ import json
 from bisect import bisect_left
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
 from tokenizers import Tokenizer

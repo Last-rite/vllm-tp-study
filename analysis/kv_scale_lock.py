@@ -1,7 +1,6 @@
 """Lock all four actions before any focal GPU timing or output generation."""
 
 import numpy as np
-from collections import Counter
 from analysis.kv_scale_frame import PUB, WORK, PILOT
 from analysis.kv_overnight_screen import private_rows, atomic_json
 from analysis.kv_cache_residency import digest, read

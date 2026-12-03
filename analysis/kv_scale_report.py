@@ -1,6 +1,5 @@
 """Verify paired mappings, preserve unchanged issues, and audit full tool outputs separately."""
 
-from collections import Counter, defaultdict
 from statistics import median, mean
 import math
 import numpy as np

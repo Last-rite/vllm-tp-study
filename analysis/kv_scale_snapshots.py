@@ -4,12 +4,11 @@ import asyncio
 from collections import Counter
 import heapq
 import json
-from pathlib import Path
 import numpy as np
 from analysis.kv_cache_residency import PrefixCache, Event, read, digest
 from analysis.kv_openhands_replay import blocks, Sidecar, key
 from analysis.kv_four_arm_dynamo import choose
-from analysis.kv_scale_frame import PUB, WORK, PILOT
+from analysis.kv_scale_frame import PUB, WORK
 from analysis.kv_long_agent_external import keep
 from analysis.kv_overnight_screen import private_rows, atomic_json, fingerprint
 from analysis.kv_recurrence_inputs import token_hash
@@ -33,6 +32,8 @@ async def main():
     want = {(r["source_row"], r["turn"]): r for r in frame["rows"]}
     rowdata = []
     prior = {}
+    seal = PUB / "snapshots.json"
+    draws = {r["id"]: r for r in read(seal)["rows"]} if seal.exists() else {}
     public = []
     skipped = []
     ct = Counter()
@@ -129,13 +130,18 @@ async def main():
                 t = ids.tolist()
                 dest = await choose(t, pre)
                 assert dest["observed"] == pre and pre[dest["worker"]] == max(pre)
+                worker = dest["worker"]
+                if pre[0] == pre[1] and e["issue"] in draws:
+                    prior_draw = draws[e["issue"]]
+                    assert prior_draw["tie"] and prior_draw["target"] == token_hash(t)
+                    worker = prior_draw["native"]
                 row = dict(
                     id=e["issue"],
                     tokens=t,
                     start=lo,
                     length=2048,
                     workers=workers,
-                    native=dest["worker"],
+                    native=worker,
                 )
                 rowdata.append(row)
                 public.append(
@@ -148,7 +154,7 @@ async def main():
                         gold=m["gold"],
                         tool=want[k]["tool"],
                         start=lo,
-                        native=dest["worker"],
+                        native=worker,
                         tie=pre[0] == pre[1],
                         prefixes=pre,
                         origins=[
@@ -175,7 +181,6 @@ async def main():
     )
     target_ids = {r["target"] for r in public}
     assert all(token_hash(p["tokens"]) not in target_ids for p in prior.values())
-    seal = PUB / "snapshots.json"
     keep(
         seal,
         dict(
