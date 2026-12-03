@@ -81,3 +81,46 @@ class OpportunityReportTests(unittest.TestCase):
             {"history": 13.0, "fresh": 10.0, "metadata": 0.0},
         )
         self.assertEqual(s["gate_over_history_us_per_all_arrivals"], 130.0)
+
+
+class GapDiagnosticTests(unittest.TestCase):
+    def test_idle_donor_and_equal_waits_do_not_help_an_unprofitable_route(self):
+        from analysis.kv_low_overlap_gaps import examine
+        from analysis.kv_trust_choices import choices
+
+        d = dict(hist=-1, meta=-12, trust=False)
+        r = dict(
+            id="i",
+            load=70,
+            repo="x",
+            target="z",
+            ordinal=1,
+            tag="s",
+            ds=[d, None],
+            gap=-45.0,
+        )
+        r["actions"] = choices(r["ds"], r["gap"], 1)
+        a = examine(r)
+        self.assertFalse(a["any_open_interval_change"])
+        self.assertFalse(a["either_predicts_benefit"])
+
+    def test_nonempty_interval_can_matter_even_when_current_gap_gives_agreement(self):
+        from analysis.kv_low_overlap_gaps import examine
+        from analysis.kv_trust_choices import choices
+
+        d = dict(hist=10, meta=4, trust=False)
+        r = dict(
+            id="i",
+            load=70,
+            repo="x",
+            target="z",
+            ordinal=1,
+            tag="s",
+            ds=[None, d],
+            gap=18.0,
+        )
+        r["actions"] = choices(r["ds"], r["gap"], 1)
+        a = examine(r)
+        self.assertTrue(a["any_worker_interval"])
+        self.assertEqual(a["worker_breakpoints_ms"], [10, 4])
+        self.assertEqual(a["distance_from_gap_to_worker_interval_ms"], 8)

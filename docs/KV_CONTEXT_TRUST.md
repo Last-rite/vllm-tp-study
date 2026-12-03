@@ -55,3 +55,5 @@ py=../kv-e1-inputs/.pilot-env/bin/python
 ```
 
 The audit and development cross-check can also be run locally with the private source packets. The journal records when each selection was frozen and which results prompted the residual check. [Engineering journal](KV_CONTEXT_TRUST_JOURNAL.md)
+
+A subsequent study repeated the comparison on 48 new trace segments at three offered loads. It also measured the shared fresh decision directly on a prospective H100 panel. [Low-overlap routing and physical audit](KV_LOW_OVERLAP_OPPORTUNITY.md)

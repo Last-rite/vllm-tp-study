@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 import numpy as np
 from analysis.kv_cache_residency import read, digest
+from analysis.kv_joint_finish import FIT_MS
 from analysis.kv_overnight_screen import fingerprint, atomic_json, private_rows
 from analysis.kv_low_overlap_sources import OUT, STREAM
 from analysis.kv_low_overlap_screen import DECISIONS, collect_or_submit, save_packet
@@ -87,6 +88,7 @@ def report():
     assert receipt["files"]["raw.json"] == digest(
         OUT / (STAGE + "-raw.json")
     ) and receipt["files"]["inputs.sha256"] == digest(OUT / (STAGE + "-inputs.sha256"))
+    fit = read(FIT_MS)
     output = []
     for x, y in zip(spec["rows"], raw["rows"], strict=True):
         assert x["id"] == y["id"] and x["length"] == y["n"] and y["N"] == 4096
@@ -102,6 +104,8 @@ def report():
         assert all(len(y["hash"][k]) == 64 for k in ("anchor", "upper"))
         delta = np.array(y["timing"]["dense"]) - y["timing"]["anchor"]
         s = float(np.median(delta))
+        accepted = y["n"] - y["failed"]["anchor"]
+        oracle_count_ms = fit["offset"] + fit["slope"] * accepted / y["N"]
         output.append(
             dict(
                 x,
@@ -110,7 +114,8 @@ def report():
                 median_dense_ms=float(np.median(y["timing"]["dense"])),
                 median_verified_ms=float(np.median(y["timing"]["anchor"])),
                 completion_saving_ms=s - x["extra_donor_wait_ms"],
-                actual_accepted=y["n"] - y["failed"]["anchor"],
+                actual_accepted=accepted,
+                calibrated_saving_at_actual_count_ms=oracle_count_ms,
                 gate_error_ms=x["forecast_ms"]["gate"] - s,
                 history_error_ms=x["forecast_ms"]["history"] - s,
                 next_token_equal=y["quality"]["anchor"]["same_top"],
@@ -137,6 +142,21 @@ def report():
             p: float(np.mean([abs(r[p + "_error_ms"]) for r in output]))
             for p in ("gate", "history")
         },
+        break_even_rows_full_prompt=-4096 * fit["offset"] / fit["slope"],
+        positive_forecast_with_actual_count=sum(
+            r["calibrated_saving_at_actual_count_ms"] > 0 for r in output
+        ),
+        actual_count_to_time_mae_ms=float(
+            np.mean(
+                [
+                    abs(
+                        r["calibrated_saving_at_actual_count_ms"]
+                        - r["service_saving_ms"]
+                    )
+                    for r in output
+                ]
+            )
+        ),
         flag_disagreements=sum(r["row_flag_disagreements"] for r in output),
         candidate_rows=sum(r["length"] for r in output),
     )
@@ -144,6 +164,7 @@ def report():
         OUT / "fresh-audit-results.json",
         dict(
             selection=digest(SEAL),
+            service_fit=digest(FIT_MS),
             gpu=raw["device"],
             receipt=receipt,
             totals=totals,
