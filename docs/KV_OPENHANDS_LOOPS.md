@@ -1,5 +1,7 @@
 # When repeated coding-agent input creates a routing decision
 
+**Coding loops supplied abundant prefix reuse. On 26 held-out eligible issues, selective history saved 13.13 ms per request over fresh and 0.53 ms over full-context metadata. The interval for the latter spans a small loss to a small gain.** The clearest repeated mechanism was recognizing when both reusable donors were expensive enough to warrant fresh execution.
+
 ## The trace and the cache
 
 The SWE-Gym project published OpenHands transcripts with tool calls, their responses, and multiple attempts at the same software issue. The pinned release contains **6,055 trajectories, 2,438 issues, 11 repositories and 114,461 recorded assistant calls**. We replayed the full release locally. The first 128 issues were chosen by hash for the initial protocol. They supplied 6,888 calls. The other 2,310 issues supplied 107,573 calls and formed a disjoint extension. All issue outcomes were eligible, and exact transcript deduplication removed zero attempts. The dataset supplies text and order within a trajectory. It supplies neither live arrival times nor the original model providers' cache keys. [Author's data release](https://huggingface.co/datasets/SWE-Gym/OpenHands-Sampled-Trajectories/tree/baf3a4e4bff514d48ddc08a93a2ade5c126212c7) · [Authors' OpenHands harness](https://github.com/SWE-Gym/SWE-Gym/blob/main/docs/OpenHands.md) · [Full source manifest](../results/kv/openhands_loops/full-source.json)
@@ -44,7 +46,7 @@ The optimized receiver accepted **78–706 of 2,048** candidate rows on the foca
 
 ## H100 discovery on actual recorded 4K requests
 
-In the disjoint replay extension, 124 cropped requests had dual completed histories. After requiring zero ordinary prefix on both workers and 4,096-token origin, prior and focal views, **118 arrivals from 34 issues and eight repositories** remained. We selected one issue per repository and one arrival per issue by a fixed hash. Service was physically measured on one H100. Waits were taken from the frozen simulation. These are genuine recorded message fragments in a modeled 4K context window. The results do not measure the end-to-end latency of an OpenHands deployment. [Selection funnel](../results/kv/openhands_loops/natural-eligibility.json) · [Choices sealed before timing](../results/kv/openhands_loops/natural-choices.json)
+In the disjoint replay extension, 124 cropped requests had dual completed histories. After requiring zero ordinary prefix on both workers and 4,096-token origin, prior and focal views, **118 arrivals from 34 issues and eight repositories** remained. We selected one issue per repository and one arrival per issue by a fixed hash. Service was physically measured on one H100. Waits were taken from the frozen simulation. The timer covers prefill with a warm model and the donor KVs already available. Creating the old donor, acquiring prior observations, network transport and subsequent decoding are outside this service timer. These are genuine recorded message fragments in a modeled 4K context window. The results do not measure the end-to-end latency of an OpenHands deployment. [Selection funnel](../results/kv/openhands_loops/natural-eligibility.json) · [Choices sealed before timing](../results/kv/openhands_loops/natural-choices.json)
 
 | Policy on eight recorded issues | Mean ms saved over shortest-wait fresh |
 |---|---:|
@@ -59,6 +61,30 @@ Selective history gained **2.68 ms per eligible request over full-context metada
 ![Full-corpus opportunity counts and physical service time differences for the eight recorded discovery cases](figures/kv-openhands-loops.png)
 
 The right panel compares physically measured service with interleaved dense fresh timing, before the modeled queue wait. A point to the right of zero means that worker's donor beats fresh on service. The left panel counts modeled arrivals on the full source. The two panels have intentionally different denominators.
+
+## Confirmation on every remaining eligible issue
+
+The eight-issue discovery result led to an issue-held-out test on the other **26 issues** in the 34-issue eligible frame. They came from 6 repositories and each contributed one hash-selected arrival. The policy, thresholds, signal availability and text-only comparator were frozen. A faster prior-only measurement path reproduced all four archived reference masks exactly. We timed the 34 distinct donor routes needed by the competing policies across both wait settings. Comparisons assigned fresh by both policies remain in the average. [Protocol](../results/kv/openhands_loops/replication-protocol.md) · [Prospective choices](../results/kv/openhands_loops/replication-choices.json)
+
+| Per-issue saving for selective history | Mean at simulated replay waits (95% issue interval) | Mean at equal waits (95% issue interval) |
+|---|---:|---:|
+| Over full-context metadata | +0.53 ms (−0.28 to +1.89) | +0.57 ms (−0.27 to +1.98) |
+| Over shortest-wait fresh | +13.13 ms (+8.36 to +17.76) | +15.13 ms (+10.19 to +19.87) |
+
+History took a different action on **4/26** requests at replay waits, winning on **2** and losing on **2**. The other 22 had exactly zero incremental difference. Leaving out one repository at a time produced means ranging from −0.15 to +0.86 ms against full-context metadata. The selective and metadata policies had 0 and 0 next-token disagreements with dense fresh respectively. Agreement at one token cannot establish whole-answer quality.
+
+| Issue | Full-context metadata | Selective history | ms saved by history |
+|---|---|---|---:|
+| iterative__dvc-9395 | verify on worker 0 | fresh on worker 1 | +16.28 |
+| python__mypy-10430 | verify on worker 0 | verify on worker 1 | −0.23 |
+| dask__dask-8597 | verify on worker 1 | verify on worker 0 | −2.51 |
+| iterative__dvc-3576 | verify on worker 0 | verify on worker 1 | +0.30 |
+
+The predeclared live-test criterion was **unmet**. The study separates the effect on a conditional eligible issue from its frequency in the original workload. A paper- or issue-weighted gain from cropped inputs cannot be applied to all cumulative agent turns. [Confirmation results](../results/kv/openhands_loops/replication-results.json)
+
+Slurm recorded 879 H100-seconds across 8 single-device jobs. These include historical observations, controls, timing calibration and focal service. The full cumulative replay and eligibility screening ran locally. [Device and input audit](../results/kv/openhands_loops/audit.json)
+
+The largest replication gain was a DVC file view. History skipped a verification and finished **16.28 ms** sooner. This reproduces the defensive mechanism seen in the discovery Hydra issue on a different project and operation. The three held-out donor-to-donor changes had a combined effect of **−2.44 ms**. The next experiment should equip the H100 harness with a real ordinary-prefix prefill comparator, first verifying it against dense outputs. Then time the 46 cumulative opportunities where prefix lengths and modeled waits are relatively close, with the complete 295-arrival frame retained for weighting. Measure attainable savings and multi-token quality before a two-GPU client-latency run.
 
 ## Reusable local inputs
 
