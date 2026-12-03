@@ -1,6 +1,6 @@
 # Separating request-context history from verifier feedback
 
-Verifier feedback reduced the mean absolute error in predicting failed rows by **13.76 rows per donor** on 146 repository-held-out tasks. Remembering the previous request's text and geometry alone increased mean error by **0.91 rows**. On the separate 26 coding-agent issues, each addition changed the route twice at replay waits. Two missing donor timings prevent a full-cohort latency estimate. This was a local analysis of saved H100 measurements and used **0 SU**.
+Verifier feedback reduced the mean absolute error in predicting failed rows by **13.76 rows per donor** on 146 repository-held-out tasks. On 26 separate coding-agent issues with recorded replay waits, the deployed selective policy saved **0.55 ms per request** against its matched text-only control (95% issue interval −0.28 to +1.93 ms). One DVC veto accounted for the positive mean. Remembering the last request's text and geometry alone cost **1.08 ms per request** against the origin-only router. The CPU analysis used zero SU. The follow-up H100 allocation used **0.40 SU**. [Completed timing results](../results/kv/openhands_loops/openhands-ablation-replay-results.json)
 
 ## What changed across the three routers
 
@@ -24,7 +24,7 @@ The repository-held-out long-agent panel has two measured donors for each task. 
 
 The relative error reduction from B to C is 24.6%. This supports the narrower claim that a donor's earlier verifier result helps predict its next failure count on this panel. The interval for adding only the previous request's context includes zero. [Models and calibration](../results/kv/openhands_loops/history-ablation-fit.json)
 
-## Routing on the 26 archived OpenHands issues
+## Original archive on the 26 OpenHands issues
 
 The original roster contains one eligible 4K cropped request per issue. Service came from one H100 and waits came from replay. An unchanged action contributes exactly zero to the paired comparison. Where a new policy picks a donor with no recorded timing, its paired saving is unknown. Every route with a next-token check agreed with dense execution. At replay waits the check covers all 26 choices for A and deployed selective history, and 25 choices apiece for B, C, and the matched selective control.
 
@@ -38,9 +38,23 @@ The missing DVC measurement answers two different questions. Both original repla
 
 With all waits set to zero, B versus A changed once, C versus B four times and deployed selective feedback eight times. The available timings still leave at least one changed route unmeasured in each comparison. These retrospective policies were evaluated on issues whose earlier aggregate results were known. Ordinary prefix caching on cumulative prompts and live two-worker client latency remain separate experiments. [Per-issue measurements, missing route IDs and sensitivity](../results/kv/openhands_loops/history-ablation-results.json)
 
-## Smallest follow-up measurement
+## Follow-up measurement design
 
 For the three replay-wait comparisons, only two additional verified routes are required. Measure worker 1's donor on `iterative__dvc-9395` and worker 0's donor on `conan-io__conan-12397`. Keep the original origin and target token hashes, dense control, warmup, eight interleaved timing repetitions and next-token check. The first route alone resolves B versus A and the deployed on/off comparison. Adding worker 1 on `conan-io__conan-12397` and worker 1 on `iterative__dvc-4066` also resolves the equal-wait sensitivity. These are measurements that complete this retrospective cohort. An independent prefix-aware evaluation still needs new issues and ordinary prefix execution.
+
+## Completed H100 comparison
+
+Job 515449 ran for 29 seconds on one H100. Across eight interleaved timing rounds, verifying DVC worker 1 cost **16.68 ms** relative to fresh (paired range 14.30–19.88 ms). The receiver accepted 295 of 2,048 candidate rows. Verifying Conan worker 0 cost **3.56 ms** (range 2.10–5.88 ms) and accepted 687 rows. Both routes agreed with dense on the next token. The upper-attention reference and optimized receiver differed on 10 and 31 thresholded row decisions respectively. The timing comparison uses the optimized receiver on every route. [Raw timing, masks and logits diagnostics](../results/kv/openhands_loops/openhands-ablation-replay-raw.json) · [Slurm receipt](../results/kv/openhands_loops/openhands-ablation-replay-accounting.json)
+
+| Change at recorded waits | Mean ms saved per eligible request | 95% issue-bootstrap interval | Actions changed |
+|---|---:|---:|---:|
+| B adds last-request text and geometry to A | −1.08 | −2.80 to 0.00 | 2/26 |
+| C adds verifier feedback to B on every decision | +0.50 | −0.41 to +1.92 | 2/26 |
+| Deployed selective feedback versus its matched text-only control | +0.55 | −0.28 to +1.93 | 4/26 |
+
+B turned fresh into verification twice and lost on both. C avoided B's DVC loss but introduced the smaller Conan loss. As a descriptive comparison, C cost **0.58 ms per request** relative to A, with slower routes on two Conan issues. The deployed selective policy saved 16.68 ms on DVC and lost 2.44 ms in total across the three donor switches. Excluding DVC, its mean was **−0.10 ms** over the other 25 issues. All five policies had zero next-token disagreements over 26 recorded-wait choices. Whole-output quality and live client latency require other measurements.
+
+With equal waits, selective feedback saved **0.59 ms** per issue (−0.27 to +2.02 ms) and B cost **0.64 ms** versus A (−1.92 to 0.00 ms in savings). C versus B still lacks the two equal-wait-only routes. For the next independent study, keep ordinary prefix caching available and measure how often the veto finds expensive verification on cumulative prompts. Report donor selection separately so a rare successful veto cannot mask its cost. [All completed comparisons](../results/kv/openhands_loops/openhands-ablation-replay-results.json)
 
 ## Reproduction
 
@@ -52,6 +66,8 @@ py=../kv-e1-inputs/.pilot-env/bin/python
 "$py" -m analysis.kv_openhands_history_ablation fit
 "$py" -m analysis.kv_openhands_history_ablation lock
 "$py" -m analysis.kv_openhands_history_ablation report
+"$py" -m analysis.kv_openhands_missing_routes prepare
+"$py" -m analysis.kv_openhands_missing_routes report
 "$py" -m unittest discover -s tests -q
 ```
 
@@ -63,3 +79,4 @@ py=../kv-e1-inputs/.pilot-env/bin/python
 4. After sealing, I joined the archive and checked the changed actions by donor and issue. The missing DVC timing is for the opposite donor from the one in our previous positive result. A search across saved KV raw JSON receipts found none of the four missing route IDs for the combined replay and equal-wait panels. The row-error result is fully measured on the separate long-agent panel. The selective switches can be priced individually. We can resolve the remaining primary mean differences with the two listed replay routes. [Pricing and prediction results](../results/kv/openhands_loops/history-ablation-results.json)
 5. A second run reproduced the sealed fit, choices and report. A separate calculation from the raw route times reproduced all 156 paired differences or missing flags. All 161 repository tests passed, including checks for prior-input leakage, queue-aware ties and unavailable timings.
 6. For the H100 follow-up I selected exactly the two donor IDs absent at recorded waits. Their existing choices were frozen in commit `6bfa3ce`. Both routes fit in one allocation with a two-minute ceiling. I kept the previous receiver, model manifest, warmup, balanced timing order and dense next-token control so the added measurements can be compared with the archived routes. [Follow-up protocol](../results/kv/openhands_loops/openhands-ablation-replay-protocol.md)
+7. Both verified routes lost to fresh in each of eight rounds. Joining them completed all recorded-wait comparisons without changing a previously priced action. A separate calculation reproduced all 156 per-issue differences or missing flags across both wait settings. Under equal waits two optional routes remain unpriced. All 161 tests passed, and regeneration of the earlier archive report preserved its sealed values.

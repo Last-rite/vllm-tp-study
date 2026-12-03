@@ -1,0 +1,1798 @@
+{
+  "choices": "bf10a02e63dba514688dbc7b843e48f25063528a0a151cb21b1d3f6db49de27e",
+  "device": "NVIDIA H100 80GB HBM3",
+  "estimated_su": 0.4027777777777778,
+  "gpu_seconds": 29,
+  "job": "515449",
+  "next_token": {
+    "equal": {
+      "context_only": {
+        "covered": 26,
+        "mismatches": 0
+      },
+      "feedback": {
+        "covered": 24,
+        "mismatches": 0
+      },
+      "origin": {
+        "covered": 26,
+        "mismatches": 0
+      },
+      "previous": {
+        "covered": 26,
+        "mismatches": 0
+      },
+      "selective_history": {
+        "covered": 26,
+        "mismatches": 0
+      }
+    },
+    "replay": {
+      "context_only": {
+        "covered": 26,
+        "mismatches": 0
+      },
+      "feedback": {
+        "covered": 26,
+        "mismatches": 0
+      },
+      "origin": {
+        "covered": 26,
+        "mismatches": 0
+      },
+      "previous": {
+        "covered": 26,
+        "mismatches": 0
+      },
+      "selective_history": {
+        "covered": 26,
+        "mismatches": 0
+      }
+    }
+  },
+  "original": "0706557dda7a09fa2b99296363870d8c456fa62eb1fe868dd7f3606b6588a88e",
+  "per_issue": {
+    "equal": {
+      "feedback_over_previous": [
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "pydantic__pydantic-8567",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5767",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "python__mypy-16869",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7656",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            3
+          ],
+          "issue": "conan-io__conan-12397",
+          "kind": "fresh_to_verify",
+          "missing_routes": [
+            "e6182f0853237190e2b280e1239bf67343398b46dfe795dc7971cef0fc50737a"
+          ],
+          "saved_ms": null
+        },
+        {
+          "actions": [
+            3,
+            2
+          ],
+          "issue": "iterative__dvc-9395",
+          "kind": "verify_to_fresh",
+          "missing_routes": [],
+          "saved_ms": 16.682609999999983
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "pydantic__pydantic-9214",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5124",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "python__mypy-12417",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9212",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            3
+          ],
+          "issue": "conan-io__conan-13788",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": -0.5978269999999952
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5839",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5699",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-10430",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-7894",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5822",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "getmoto__moto-5737",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-6626",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            3
+          ],
+          "issue": "iterative__dvc-4066",
+          "kind": "fresh_to_verify",
+          "missing_routes": [
+            "ff727f4a5ba0a330768c31381a320d095065458042435379284c2f62bdb72c8c"
+          ],
+          "saved_ms": null
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7138",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-2231",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-8597",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-3576",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-9378",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-4778",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-3620",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        }
+      ],
+      "previous_over_origin": [
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "pydantic__pydantic-8567",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5767",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "python__mypy-16869",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7656",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "conan-io__conan-12397",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            2,
+            3
+          ],
+          "issue": "iterative__dvc-9395",
+          "kind": "fresh_to_verify",
+          "missing_routes": [],
+          "saved_ms": -16.682609999999983
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "pydantic__pydantic-9214",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5124",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "python__mypy-12417",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9212",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "conan-io__conan-13788",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5839",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5699",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-10430",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-7894",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5822",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "getmoto__moto-5737",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-6626",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "iterative__dvc-4066",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7138",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-2231",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-8597",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-3576",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-9378",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-4778",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-3620",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        }
+      ],
+      "selective_history_over_context_only": [
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "pydantic__pydantic-8567",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5767",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "python__mypy-16869",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7656",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "conan-io__conan-12397",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            2
+          ],
+          "issue": "iterative__dvc-9395",
+          "kind": "verify_to_fresh",
+          "missing_routes": [],
+          "saved_ms": 16.682609999999983
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "pydantic__pydantic-9214",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5124",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            1
+          ],
+          "issue": "python__mypy-12417",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": -0.22636200000000173
+        },
+        {
+          "actions": [
+            3,
+            1
+          ],
+          "issue": "dask__dask-9212",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": 1.1759065000000177
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "conan-io__conan-13788",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5839",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5699",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            3
+          ],
+          "issue": "python__mypy-10430",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": -0.22982899999999518
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-7894",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5822",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "getmoto__moto-5737",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-6626",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "iterative__dvc-4066",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7138",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-2231",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            1
+          ],
+          "issue": "dask__dask-8597",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": -2.510030499999978
+        },
+        {
+          "actions": [
+            1,
+            3
+          ],
+          "issue": "iterative__dvc-3576",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": 0.30326250000000243
+        },
+        {
+          "actions": [
+            1,
+            3
+          ],
+          "issue": "dask__dask-9378",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": 1.478391000000002
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-4778",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            1
+          ],
+          "issue": "iterative__dvc-3620",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": -1.3802880000000002
+        }
+      ]
+    },
+    "replay": {
+      "feedback_over_previous": [
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "pydantic__pydantic-8567",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5767",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-16869",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7656",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            1
+          ],
+          "issue": "conan-io__conan-12397",
+          "kind": "fresh_to_verify",
+          "missing_routes": [],
+          "saved_ms": -3.5628830000000136
+        },
+        {
+          "actions": [
+            3,
+            2
+          ],
+          "issue": "iterative__dvc-9395",
+          "kind": "verify_to_fresh",
+          "missing_routes": [],
+          "saved_ms": 16.682609999999983
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "pydantic__pydantic-9214",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5124",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-12417",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9212",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "conan-io__conan-13788",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-5839",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5699",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-10430",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7894",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5822",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            2,
+            2
+          ],
+          "issue": "getmoto__moto-5737",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-6626",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "iterative__dvc-4066",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7138",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-2231",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-8597",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-3576",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9378",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-4778",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-3620",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        }
+      ],
+      "previous_over_origin": [
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "pydantic__pydantic-8567",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5767",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-16869",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7656",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "conan-io__conan-12397",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            2,
+            3
+          ],
+          "issue": "iterative__dvc-9395",
+          "kind": "fresh_to_verify",
+          "missing_routes": [],
+          "saved_ms": -16.682609999999983
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "pydantic__pydantic-9214",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5124",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-12417",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9212",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            2,
+            3
+          ],
+          "issue": "conan-io__conan-13788",
+          "kind": "fresh_to_verify",
+          "missing_routes": [],
+          "saved_ms": -11.421002999999999
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-5839",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5699",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-10430",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7894",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5822",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            2,
+            2
+          ],
+          "issue": "getmoto__moto-5737",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-6626",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "iterative__dvc-4066",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7138",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-2231",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-8597",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-3576",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9378",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-4778",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-3620",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        }
+      ],
+      "selective_history_over_context_only": [
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "pydantic__pydantic-8567",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "getmoto__moto-5767",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-16869",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7656",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "conan-io__conan-12397",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            2
+          ],
+          "issue": "iterative__dvc-9395",
+          "kind": "verify_to_fresh",
+          "missing_routes": [],
+          "saved_ms": 16.682609999999983
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "pydantic__pydantic-9214",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5124",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "python__mypy-12417",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9212",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "conan-io__conan-13788",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-5839",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "getmoto__moto-5699",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            3
+          ],
+          "issue": "python__mypy-10430",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": -0.22982899999999518
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7894",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-5822",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            2,
+            2
+          ],
+          "issue": "getmoto__moto-5737",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-6626",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            0,
+            0
+          ],
+          "issue": "iterative__dvc-4066",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "dask__dask-7138",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            1,
+            1
+          ],
+          "issue": "iterative__dvc-2231",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            1
+          ],
+          "issue": "dask__dask-8597",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": -2.510030499999978
+        },
+        {
+          "actions": [
+            1,
+            3
+          ],
+          "issue": "iterative__dvc-3576",
+          "kind": "donor_switch",
+          "missing_routes": [],
+          "saved_ms": 0.30326250000000243
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "dask__dask-9378",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-4778",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        },
+        {
+          "actions": [
+            3,
+            3
+          ],
+          "issue": "iterative__dvc-3620",
+          "kind": "same",
+          "missing_routes": [],
+          "saved_ms": 0.0
+        }
+      ]
+    }
+  },
+  "receipt": "9c24e2946645a1bc17862871864bfc029030108600431f3c86ee107dd414548c",
+  "routes": [
+    {
+      "accepted_rows": 295,
+      "dense_median_ms": 140.3477855,
+      "different_reference_mask_rows": 10,
+      "id": "71d11037612d307ab8a6121597dc481eae223f95cb0c92014d26c967718b09e5",
+      "issue": "iterative__dvc-9395",
+      "paired_repeat_range_ms": [
+        -19.883522999999997,
+        -14.297118000000012
+      ],
+      "paired_saving_ms": -16.682609999999983,
+      "same_top_as_dense": true,
+      "verify_median_ms": 157.26277449999998,
+      "worker": 1
+    },
+    {
+      "accepted_rows": 687,
+      "dense_median_ms": 141.108698,
+      "different_reference_mask_rows": 31,
+      "id": "820cfd9c2a97075106818717f0c27cf487856c2da1d4e6b3039fdef9979bb463",
+      "issue": "conan-io__conan-12397",
+      "paired_repeat_range_ms": [
+        -5.876390000000015,
+        -2.095575999999994
+      ],
+      "paired_saving_ms": -3.5628830000000136,
+      "same_top_as_dense": true,
+      "verify_median_ms": 144.757037,
+      "worker": 0
+    }
+  ],
+  "seal": "8ccb4bd07ad85df865133dd449c40f85fa8d20cd7e29af6ae9cc6b650912882e",
+  "summary": {
+    "equal": {
+      "feedback_over_previous": {
+        "action_counts": {
+          "donor_switch": 1,
+          "fresh_to_verify": 2,
+          "same": 22,
+          "verify_to_fresh": 1
+        },
+        "all_issue_saving_ms": null,
+        "issues": 26,
+        "known_mean_ms": 0.6701992916666661,
+        "known_sum_ms": 16.084782999999987,
+        "losses": 1,
+        "missing": [
+          "conan-io__conan-12397",
+          "iterative__dvc-4066"
+        ],
+        "missing_mean_needed_to_break_even_ms": -8.042391499999994,
+        "wins": 1
+      },
+      "previous_over_origin": {
+        "action_counts": {
+          "fresh_to_verify": 1,
+          "same": 25
+        },
+        "all_issue_saving_ms": {
+          "interval95": [
+            -1.9249165384615365,
+            0.0
+          ],
+          "mean": -0.6416388461538455
+        },
+        "issues": 26,
+        "known_mean_ms": -0.6416388461538455,
+        "known_sum_ms": -16.682609999999983,
+        "losses": 1,
+        "missing": [],
+        "missing_mean_needed_to_break_even_ms": null,
+        "wins": 0
+      },
+      "selective_history_over_context_only": {
+        "action_counts": {
+          "donor_switch": 7,
+          "same": 18,
+          "verify_to_fresh": 1
+        },
+        "all_issue_saving_ms": {
+          "interval95": [
+            -0.26923490865384386,
+            2.022078025961537
+          ],
+          "mean": 0.5882177115384627
+        },
+        "issues": 26,
+        "known_mean_ms": 0.5882177115384627,
+        "known_sum_ms": 15.29366050000003,
+        "losses": 4,
+        "missing": [],
+        "missing_mean_needed_to_break_even_ms": null,
+        "wins": 4
+      }
+    },
+    "replay": {
+      "feedback_over_previous": {
+        "action_counts": {
+          "fresh_to_verify": 1,
+          "same": 24,
+          "verify_to_fresh": 1
+        },
+        "all_issue_saving_ms": {
+          "interval95": [
+            -0.41110188461538616,
+            1.9249165384615365
+          ],
+          "mean": 0.5046048846153834
+        },
+        "issues": 26,
+        "known_mean_ms": 0.5046048846153834,
+        "known_sum_ms": 13.119726999999969,
+        "losses": 1,
+        "missing": [],
+        "missing_mean_needed_to_break_even_ms": null,
+        "wins": 1
+      },
+      "previous_over_origin": {
+        "action_counts": {
+          "fresh_to_verify": 2,
+          "same": 24
+        },
+        "all_issue_saving_ms": {
+          "interval95": [
+            -2.8034552307692286,
+            0.0
+          ],
+          "mean": -1.0809081923076915
+        },
+        "issues": 26,
+        "known_mean_ms": -1.0809081923076915,
+        "known_sum_ms": -28.10361299999998,
+        "losses": 2,
+        "missing": [],
+        "missing_mean_needed_to_break_even_ms": null,
+        "wins": 0
+      },
+      "selective_history_over_context_only": {
+        "action_counts": {
+          "donor_switch": 3,
+          "same": 22,
+          "verify_to_fresh": 1
+        },
+        "all_issue_saving_ms": {
+          "interval95": [
+            -0.28397017307691996,
+            1.9334694057692283
+          ],
+          "mean": 0.5479235769230774
+        },
+        "issues": 26,
+        "known_mean_ms": 0.5479235769230774,
+        "known_sum_ms": 14.246013000000012,
+        "losses": 2,
+        "missing": [],
+        "missing_mean_needed_to_break_even_ms": null,
+        "wins": 2
+      }
+    }
+  }
+}

@@ -80,6 +80,10 @@ def prepare():
 
 def checked(name):
     stage, seal, _ = STAGES[name]
+    return checked_packet(stage, seal, with_timings=name != "prior")
+
+
+def checked_packet(stage, seal, *, with_timings):
     x = read(OUT / (stage + "-raw.json"))
     d = read(seal)
     receipt = read(OUT / (stage + "-accounting.json"))
@@ -93,6 +97,7 @@ def checked(name):
     )
     rows = {}
     packet = private_rows(PRIVATE / stage / "probe.json.gz")
+    assert packet["design"] == x["design"] and receipt["job"] == x["job"]
     for s, r, v in zip(d["rows"], x["rows"], packet["cases"], strict=True):
         assert (
             s["id"] == r["id"] == v["id"]
@@ -102,7 +107,7 @@ def checked(name):
         assert s["origin"] == token_hash(v["origin"]["tokens"]) and s[
             "target"
         ] == token_hash(v["target"]["tokens"])
-        if name != "prior":
+        if with_timings:
             assert all(
                 len(t) == 8 and np.isfinite(t).all() and min(t) > 0
                 for t in r["timing"].values()

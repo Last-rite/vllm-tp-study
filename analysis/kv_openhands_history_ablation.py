@@ -278,14 +278,16 @@ def transition(before, after):
     return left + "_to_" + right
 
 
-def report():
-    choices = read(CHOICES)
-    assert choices["fit"] == digest(FITTED) and choices["original"] == digest(ORIGINAL)
+def archived_bank():
     bank = {}
     for stage in ("focal0", "focal1"):
         rows = checked(stage)
         assert rows.keys().isdisjoint(bank)
         bank.update(rows)
+    return bank
+
+
+def price(choices, bank):
     summary, details, quality = {}, {}, {}
     for mode in ("replay", "equal"):
         quality[mode] = {}
@@ -330,13 +332,17 @@ def report():
             quality[mode][a] = dict(
                 covered=sum(v is not None for v in flags), mismatches=flags.count(False)
             )
+    return dict(summary=summary, per_issue=details, next_token=quality)
+
+
+def report():
+    choices = read(CHOICES)
+    assert choices["fit"] == digest(FITTED) and choices["original"] == digest(ORIGINAL)
     keep(
         RESULTS,
         dict(
             choices=digest(CHOICES),
-            summary=summary,
-            per_issue=details,
-            next_token=quality,
+            **price(choices, archived_bank()),
             prediction=prediction_report(),
             focal={
                 s: digest(OUT / f"openhands-confirm-{s}-raw.json")
