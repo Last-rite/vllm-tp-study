@@ -37,19 +37,8 @@ def prior_id(r):
     return fingerprint(r["origin"], r["previous"], r["size"] - 32)
 
 
-def prepare():
-    rows = frame()
-    pairs = {}
-    for r in rows:
-        k = prior_id(r)
-        pairs[k] = dict(
-            prior=k,
-            tag=r["tag"],
-            origin=r["origin"],
-            last=r["previous"],
-            length=r["size"] - 32,
-        )
-    assert len(pairs) == 136
+def archived_failed(pairs):
+    """Match complete origin/previous hashes and candidate length against verified H100 archives."""
     measured = {}
     proofs = {}
 
@@ -101,6 +90,23 @@ def prepare():
                         k,
                         n - int(np.unpackbits(bits, bitorder="little", count=n).sum()),
                     )
+    return measured, proofs
+
+
+def prepare():
+    rows = frame()
+    pairs = {}
+    for r in rows:
+        k = prior_id(r)
+        pairs[k] = dict(
+            prior=k,
+            tag=r["tag"],
+            origin=r["origin"],
+            last=r["previous"],
+            length=r["size"] - 32,
+        )
+    assert len(pairs) == 136
+    measured, proofs = archived_failed(pairs)
     missing = sorted(
         (v for k, v in pairs.items() if k not in measured), key=lambda r: r["prior"]
     )
