@@ -52,6 +52,10 @@ case "${1:-list}" in
   K4)  $S 1 6 kv e3 --splits test --offset "${KV_OFFSET:-0}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 ;;  # ~6
   # T13 physical donor swap on a matched H100 pair: A/B swap GPUs between repeat pairs (time budget -> shard with KV_OFFSET)
   K5)  $S 2 6 kv e3 --devices cuda:0,cuda:1 --splits test --offset "${KV_OFFSET:-0}" --n "${KV_N:-120}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 ;;  # ~12
+  # K6: rows-to-ms curve of this executor on SQuAD-shaped prompts (shape steps, router time table)
+  K6)  $S 1 6 kv curve --splits test --k "${KV_K:-4}" --repeats 3 ;;                     # ~6
+  # K7: E3 with shape-aware padding variants A_pad/B_pad (active count rounded up to a multiple)
+  K7)  $S 1 6 kv e3 --splits test --offset "${KV_OFFSET:-0}" --n "${KV_N:-120}" --tau "${KV_TAU:?set KV_TAU}" --repeats 4 --pad-multiple "${KV_PAD:-8}" ;;  # ~6
   list) grep -E '^\s+[NK][0-9]+b?\)' "$0" ;;
   *) echo "unknown step $1"; exit 1;;
 esac

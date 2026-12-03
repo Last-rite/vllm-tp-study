@@ -81,3 +81,22 @@
 - In-path vs HF-eager gate masks: identical in 49% of runs, median 1 row and at most 4 rows differ (rows at the tau
   boundary; SDPA probe blocks vs HF eager in BF16). The in-path mask is the one the timing uses.
 - First-token agreement with HF dense: 0.988 all-fresh, 0.942 / 0.958 with reuse (A / B).
+
+## 2026-12-03 K4 after the assembly fix (job 514570, git 95cfd99, test split, 240 episodes, 4 repeats)
+- Summary: results/kv/e3/summary_test_514570.json. All 3840 rows ok. This is the E3 number to quote.
+- Verifier, feedback and assembly inside the clock: A 26.31 / B 26.07 ms vs packed all-fresh 27.64 ms; median saving
+  1.56 ms (5.7%), faster in 90% of donor runs; family-weighted mean in the JSON. Components (A): probe 3.93, gate 0.52,
+  feedback 0.05, assembly 0.18, upper 21.10, head 0.48 ms. About 21 us per removed row.
+- Null median +0.009 ms (MAD 0.034); |A-B| 0.40 ms distinct vs 0.026 ms identical donors; choose-then-evaluate gain
+  0.26 ms (CI 0.22-0.31); per-episode A-B vs 513554 r = 0.956.
+- Shape effects: upper_ms is not linear in active rows. Counts 513-520 cost about 1.8 ms more than 512 and drop again
+  at 521; 449-456 are about 1.2 ms high; around 640 odd counts cost about 0.8 ms more than even ones. Same kind of
+  step as Ian's 831->832 (docs/KV_CAUSAL_TOOL_TIMING.md on kv/ian-fresh-time-routing). K6 measures the curve.
+
+## 2026-12-03 K5 two-GPU swap (job 514589): GPU 1 timings invalid
+- CUDA events were recorded with a bare Event.record(), i.e. on the current device's stream (cuda:0). Work on cuda:1
+  was therefore timed by cuda:0's idle stream: host enqueue time plus syncs, not GPU time. Signs: GPU 1 "faster" by
+  7 ms, head 0.14 vs 0.46 ms, gate 1.5 ms (the nonzero() sync waits for cuda:1), sparse never faster than all-fresh.
+- GPU 0 rows are valid: within-GPU-0 saving 1.72 ms (92% faster); within-GPU-0 A-B vs K4 single GPU r = 0.979.
+- Fixed in the next commit (events recorded on torch.cuda.current_stream(model device)); summary now compares A-B
+  within each GPU. Rerun K5 before T13 is reported. Summary kept as results/kv/e3/summary_swap_514589.json.

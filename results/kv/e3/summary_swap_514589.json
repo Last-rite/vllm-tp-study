@@ -1,0 +1,137 @@
+{
+ "source": "results/kv/executor/runs_e3swap-test-o0_20261203-144950_514589.csv",
+ "episodes": 120,
+ "rows": 2400,
+ "status": {
+  "ok": 2400
+ },
+ "components_ms": {
+  "A": {
+   "sparse_ms": 23.541,
+   "probe_ms": 3.3697,
+   "gate_ms": 0.816,
+   "feedback_ms": 0.0512,
+   "assembly_ms": 0.1702,
+   "upper_ms": 18.357,
+   "head_ms": 0.3022
+  },
+  "A_null": {
+   "sparse_ms": 23.6126,
+   "probe_ms": 3.3901,
+   "gate_ms": 0.7991,
+   "feedback_ms": 0.0507,
+   "assembly_ms": 0.1683,
+   "upper_ms": 18.3845,
+   "head_ms": 0.3051
+  },
+  "B": {
+   "sparse_ms": 23.5289,
+   "probe_ms": 3.4195,
+   "gate_ms": 0.8289,
+   "feedback_ms": 0.051,
+   "assembly_ms": 0.1681,
+   "upper_ms": 18.3857,
+   "head_ms": 0.3084
+  },
+  "B_null": {
+   "sparse_ms": 23.5228,
+   "probe_ms": 3.3864,
+   "gate_ms": 0.8125,
+   "feedback_ms": 0.0506,
+   "assembly_ms": 0.1666,
+   "upper_ms": 18.2878,
+   "head_ms": 0.3041
+  },
+  "dense_packed": {
+   "sparse_ms": 22.5929,
+   "probe_ms": 3.4183,
+   "gate_ms": 0.0072,
+   "feedback_ms": 0.0053,
+   "assembly_ms": 0.2438,
+   "upper_ms": 18.3167,
+   "head_ms": 0.3062
+  }
+ },
+ "first_token_agreement": {
+  "A": 0.9417,
+  "A_null": 0.9417,
+  "B": 0.9667,
+  "B_null": 0.9667,
+  "dense_packed": 0.9917
+ },
+ "inpath_vs_hf_gate_mask": {
+  "runs": 1440,
+  "identical": 0.4625,
+  "median_rows": 1.0,
+  "max_rows": 4
+ },
+ "null_ms": {
+  "median": -0.0213,
+  "iqr": [
+   -0.0837,
+   0.0519
+  ],
+  "mad": 0.0675
+ },
+ "abs_A_minus_B_ms": {
+  "distinct_median": 0.3069,
+  "distinct_p90": 0.7432,
+  "identical_median": 0.0627,
+  "identical_n": 15
+ },
+ "gap_vs_active_row_gap": {
+  "r": 0.639,
+  "us_per_row": 11.95
+ },
+ "saving_vs_packed_all_fresh": {
+  "median_ms": 0.0627,
+  "median_relative": 0.0026,
+  "frac_faster": 0.5333,
+  "us_per_removed_row": 10.58,
+  "fixed_ms": -1.388,
+  "r": 0.901,
+  "family_weighted_mean_ms": 0.0916
+ },
+ "choose_then_evaluate_gain_vs_random_ms": {
+  "mean": 0.1423,
+  "median": 0.1075,
+  "family_bootstrap_95": [
+   0.1102,
+   0.1755
+  ],
+  "families": 12
+ },
+ "device_swap": {
+  "episodes": 120,
+  "r_within_device_gap_gpu0_vs_gpu1": 0.192,
+  "sign_agreement": 0.5083,
+  "abs_gap_median_ms": {
+   "gpu0": 0.3092,
+   "gpu1": 0.1392
+  },
+  "baseline_gpu1_minus_gpu0_ms": {
+   "median": -6.9931,
+   "iqr": [
+    -8.1206,
+    -6.0581
+   ]
+  },
+  "saving_vs_same_device_all_fresh_ms": {
+   "0": {
+    "median": 1.724,
+    "frac_faster": 0.9167
+   },
+   "1": {
+    "median": -1.8147,
+    "frac_faster": 0.0
+   }
+  },
+  "note": "A-B is compared within each GPU (each donor ran on both GPUs across placements), so a device offset cancels; a donor effect keeps its sign on both GPUs"
+ },
+ "replication": {
+  "source": "results/kv/executor/runs_e3-test-o0_20261203-143316_514570.csv",
+  "episodes": 120,
+  "r": 0.944,
+  "note": "per-episode A-B in another job (repeat 0 dropped there)"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "source": "results/kv/executor/runs_e3-test-o0_20261203-143316_514570.csv",
+ "episodes": 240,
+ "rows": 3840,
+ "status": {
+  "ok": 3840
+ },
+ "components_ms": {
+  "A": {
+   "sparse_ms": 26.3063,
+   "probe_ms": 3.9292,
+   "gate_ms": 0.5189,
+   "feedback_ms": 0.0476,
+   "assembly_ms": 0.1804,
+   "upper_ms": 21.0964,
+   "head_ms": 0.4754
+  },
+  "A_null": {
+   "sparse_ms": 26.3084,
+   "probe_ms": 3.9569,
+   "gate_ms": 0.5181,
+   "feedback_ms": 0.0477,
+   "assembly_ms": 0.1797,
+   "upper_ms": 21.0861,
+   "head_ms": 0.4753
+  },
+  "B": {
+   "sparse_ms": 26.0688,
+   "probe_ms": 3.9459,
+   "gate_ms": 0.5182,
+   "feedback_ms": 0.0476,
+   "assembly_ms": 0.1797,
+   "upper_ms": 20.8921,
+   "head_ms": 0.4754
+  },
+  "B_null": {
+   "sparse_ms": 26.0418,
+   "probe_ms": 3.9598,
+   "gate_ms": 0.5174,
+   "feedback_ms": 0.0476,
+   "assembly_ms": 0.1796,
+   "upper_ms": 20.8764,
+   "head_ms": 0.4755
+  },
+  "dense_packed": {
+   "sparse_ms": 27.6371,
+   "probe_ms": 3.9555,
+   "gate_ms": 0.003,
+   "feedback_ms": 0.003,
+   "assembly_ms": 0.0893,
+   "upper_ms": 23.1183,
+   "head_ms": 0.4762
+  }
+ },
+ "first_token_agreement": {
+  "A": 0.9417,
+  "A_null": 0.9417,
+  "B": 0.9583,
+  "B_null": 0.9583,
+  "dense_packed": 0.9875
+ },
+ "inpath_vs_hf_gate_mask": {
+  "runs": 2880,
+  "identical": 0.4938,
+  "median_rows": 1.0,
+  "max_rows": 4
+ },
+ "null_ms": {
+  "median": 0.0093,
+  "iqr": [
+   -0.0267,
+   0.0407
+  ],
+  "mad": 0.0342
+ },
+ "abs_A_minus_B_ms": {
+  "distinct_median": 0.3985,
+  "distinct_p90": 1.4182,
+  "identical_median": 0.0261,
+  "identical_n": 32
+ },
+ "gap_vs_active_row_gap": {
+  "r": 0.625,
+  "us_per_row": 20.9
+ },
+ "saving_vs_packed_all_fresh": {
+  "median_ms": 1.5628,
+  "median_relative": 0.0568,
+  "frac_faster": 0.9,
+  "us_per_removed_row": 21.04,
+  "fixed_ms": -1.032,
+  "r": 0.904,
+  "family_weighted_mean_ms": 1.6917
+ },
+ "choose_then_evaluate_gain_vs_random_ms": {
+  "mean": 0.2626,
+  "median": 0.1444,
+  "family_bootstrap_95": [
+   0.2183,
+   0.308
+  ],
+  "families": 24
+ },
+ "replication": {
+  "source": "results/kv/executor/runs_e3-test-o0_20261202-235342_513554.csv",
+  "episodes": 240,
+  "r": 0.956,
+  "note": "per-episode A-B in another job (repeat 0 dropped there)"
+ }
+}

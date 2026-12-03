@@ -367,6 +367,9 @@ class Reference:
             if N - 1 not in active:
                 raise ValueError("the final prompt row must stay active")
         ev = [torch.cuda.Event(enable_timing=True) for _ in range(7)] if (dev.type == "cuda" and timing) else None
+        # Record on this model's device stream. A bare Event.record() uses the *current* device's stream,
+        # which is cuda:0 in a two-GPU process, so cuda:1 work would be timed by cuda:0's (idle) stream.
+        cs = torch.cuda.current_stream(dev) if ev else None
         feedback = None
         rows_in = {}
 
@@ -386,7 +389,7 @@ class Reference:
 
         with torch.inference_mode():
             if ev:
-                ev[0].record()
+                ev[0].record(cs)
             x = m.model.embed_tokens(torch.tensor([case["tokens"]], device=dev))
             cos, sin = m.model.rotary_emb(x, torch.arange(N, device=dev)[None])
             layers = m.model.layers
@@ -398,7 +401,7 @@ class Reference:
                 o = F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=at.scaling, enable_gqa=True)
                 x = finish(layers[l], at, x, o)
             if ev:
-                ev[1].record()
+                ev[1].record(cs)
             if gate is not None:                                                 # verifier on the GPU
                 at, q, k, v = probe_qkv
                 anc = torch.tensor(case["anchors"], device=dev)
@@ -414,17 +417,23 @@ class Reference:
                 e_gpu = (d_ * d_).mean(-1).mean(0)
                 keep = torch.ones(N, dtype=torch.bool, device=dev)
                 keep[mrows] = s_gpu > gate["tau"]                                # failing rows stay active
+                if gate.get("pad"):                                              # shape-aware padding
+                    need = (-int(keep.sum())) % gate["pad"]
+                    reused = (~keep[mrows]).nonzero().flatten()
+                    need = min(need, reused.numel())
+                    if need:                                                     # recompute the rows closest to tau
+                        keep[mrows[reused[s_gpu[reused].topk(need).indices]]] = True
                 act = keep.nonzero().flatten()
                 if ev:
-                    ev[2].record()
+                    ev[2].record(cs)
                 feedback = torch.stack([s_gpu, e_gpu]).cpu()                     # compact per-row (s, e) to host
                 if ev:
-                    ev[3].record()
+                    ev[3].record(cs)
                 has_swap = kv is not None and act.numel() < N                    # shape known after nonzero
             else:
                 if ev:
-                    ev[2].record()
-                    ev[3].record()
+                    ev[2].record(cs)
+                    ev[3].record(cs)
                 act = torch.tensor(active, device=dev)                           # assembly
                 has_swap = bool(swap)
             h = x[:, act]
@@ -440,7 +449,7 @@ class Reference:
                 Kbuf[:, :, mr] = KS.to(x.dtype)
                 Vbuf[:, :, mr] = VS.to(x.dtype)
             if ev:
-                ev[4].record()
+                ev[4].record(cs)
             for i, l in enumerate(range(self.first, self.L)):                    # upper blocks: active rows
                 rows_in[l] = h.shape[1]
                 at, q, k, v = qkv(layers[l], h, ca, sa)
@@ -453,10 +462,10 @@ class Reference:
                 o = F.scaled_dot_product_attention(q, K, V, attn_mask=mask, scale=at.scaling, enable_gqa=True)
                 h = finish(layers[l], at, h, o)
             if ev:
-                ev[5].record()
+                ev[5].record(cs)
             logits = m.lm_head(m.model.norm(h[:, -1:]))[0, -1].float()
             if ev:
-                ev[6].record()
+                ev[6].record(cs)
                 ev[6].synchronize()
         t = dict(probe_ms=ev[0].elapsed_time(ev[1]), gate_ms=ev[1].elapsed_time(ev[2]),
                  feedback_ms=ev[2].elapsed_time(ev[3]), assembly_ms=ev[3].elapsed_time(ev[4]),
@@ -686,6 +695,13 @@ def cmd_selftest(a):
         gp = ref.sparse(case, None, kv, timing=False, gate=dict(vp=vp, tau=tau))
         check(f"{w}: in-path gate mask equals HF gate mask", gp["active"] == want, (gp["active"], want))
         check(f"{w}: feedback has (s, e) per matched row", tuple(gp["feedback"].shape) == (2, len(case["matched"])))
+        pp = ref.sparse(case, None, kv, timing=False, gate=dict(vp=vp, tau=tau, pad=4))
+        extra = sorted(set(pp["active"]) - set(want))
+        reused = [t for t in case["matched"] if t not in set(want)]
+        near = sorted(reused, key=lambda t: -s_hf[case["matched"].index(t)])[:len(extra)]
+        check(f"{w}: padding rounds up with the reused rows nearest tau",
+              set(want) <= set(pp["active"]) and (len(pp["active"]) % 4 == 0 or not set(reused) - set(pp["active"]))
+              and sorted(near) == extra, (pp["active"], want))
     # no matched rows at all: the executor must fall back to computing every row
     nomatch = dict(case, matched=[], unmatched=[t for t in range(8) if t not in case["mandatory"]])
     kvA, _ = ref.donor_kv(case, "A")
@@ -861,7 +877,7 @@ def cmd_e3(a):
     meta = run_meta(dict(model=a.model, devices=[str(d) for d in devs], gpus=names, episodes=a.episodes,
                          splits=a.splits, offset=a.offset, requested=len(eps), tau=a.tau, repeats=a.repeats,
                          dtype=a.dtype, first_swap_layer=a.first_swap_layer, time_budget_s=a.time_budget,
-                         inpath_gate=a.inpath_gate,
+                         inpath_gate=a.inpath_gate, pad_multiple=a.pad_multiple,
                          executor="packed sparse (blocks < first: all rows; later: active rows only)"))
     log(f"E3: {len(eps)} episodes ({a.splits}, offset {a.offset}), tau {a.tau}, {a.repeats} repeats, {names}")
     for d in devs:
@@ -892,18 +908,20 @@ def cmd_e3(a):
             hf_mask[w] = sorted(set(case["unmatched"]) | set(case["mandatory"]) | set(fail))
             passed[w] = len(case["matched"]) - len(fail)
 
-        def run(i, w, timing=True):
+        def run(i, w, timing=True, pad=0):
             ref = refs[i]
             if w is None:
                 return ref.sparse(case, range(N), None, timing=timing)
             kv, vp = donor[i][w]
             return ref.sparse(case, hf_mask[w], kv, timing=timing,
-                              gate=dict(vp=vp, tau=a.tau) if a.inpath_gate else None)
+                              gate=dict(vp=vp, tau=a.tau, pad=pad) if a.inpath_gate else None)
 
         for _ in range(a.warmup):                     # untimed: new sequence lengths select new kernels
             for i in range(len(devs)):
                 for w in (None, "A", "B"):
                     run(i, w, timing=False)
+                    if w and a.pad_multiple:
+                        run(i, w, timing=False, pad=a.pad_multiple)
         base = dict(run_id=run_id, request=case["request"], family=case["family"], split=case["split"],
                     episode=case["episode"], identical_donors=case["identical"], n_tokens=N,
                     matched=len(case["matched"]), dense_first_token=dense_ft)
@@ -912,6 +930,8 @@ def cmd_e3(a):
             # the null re-runs A on even repeats and B on odd ones
             nd = "A" if rep % 2 == 0 else "B"
             seq = [("dense_packed", None), ("A", "A"), ("B", "B"), (f"{nd}_null", nd)]
+            if a.pad_multiple:                        # same donors, active count rounded up (rows nearest tau)
+                seq += [("A_pad", "A"), ("B_pad", "B")]
             k = rep % len(seq)
             seq = seq[k:] + seq[:k]
             swap = (rep // 2) % 2 if len(devs) > 1 else 0
@@ -919,7 +939,7 @@ def cmd_e3(a):
             o = 0
             for label, w in seq:
                 for i in (range(len(devs)) if w is None else [place[w]]):
-                    r = run(i, w)
+                    r = run(i, w, pad=a.pad_multiple if label.endswith("_pad") else 0)
                     t = {c: round(r[c], 4) for c in comps}
                     if w is not None:
                         t["mask_rows_differing_from_hf_gate"] = len(set(r["active"]) ^ set(hf_mask[w]))
@@ -949,6 +969,74 @@ def cmd_e3(a):
     tag = "e3swap" if len(devs) > 1 else "e3"
     write_outputs(f"{tag}-{a.splits.replace(',', '+')}-o{a.offset}", rows, report, meta)
     return 0 if done else 1
+
+
+def cmd_curve(a):
+    """Service-time curve of this executor: for a few fixed prompts and donor A, force every active-row
+    count from the mandatory rows up to N (reused rows drawn in one fixed random order) and time the
+    packed path with CUDA events, counts shuffled per repeat after one untimed pass. The router's
+    rows-to-ms table for SQuAD-shaped requests; also locates shape steps such as Ian's 831->832."""
+    import random
+    import torch
+    patch_qwen3()
+    dev = torch.device(a.device or "cuda")
+    m, _ = load_hf(a.model, dev, a.dtype)
+    ref = Reference(m, a.first_swap_layer)
+    eps = [e for e in read_episodes(a.episodes) if e["split"] in a.splits.split(",")]
+    cases = []
+    for e in eps:
+        try:
+            cases.append(episode_case(e))
+        except ValueError:
+            pass
+    if a.requests:
+        want = a.requests.split(",")
+        cases = [c for c in cases if c["request"] in want]
+    else:
+        cases.sort(key=lambda c: (-len(c["matched"]), -len(c["tokens"])))
+        picked, seen = [], set()
+        for c in cases:                               # distinct prompt lengths widen the covered range
+            if len(c["tokens"]) // 32 not in seen:
+                picked.append(c)
+                seen.add(len(c["tokens"]) // 32)
+            if len(picked) == a.k:
+                break
+        cases = picked
+    meta = run_meta(dict(model=a.model, device=str(dev), episodes=a.episodes, requests=[c["request"] for c in cases],
+                         step=a.step, repeats=a.repeats, seed=a.seed, dtype=a.dtype,
+                         first_swap_layer=a.first_swap_layer, time_budget_s=a.time_budget))
+    rows, run_id = [], f"{meta['job_id']}-{meta['created']}"
+    comps = ("probe_ms", "assembly_ms", "upper_ms", "head_ms", "sparse_ms")
+    rng = random.Random(a.seed)
+    stop = False
+    for case in cases:
+        N = len(case["tokens"])
+        kv, _ = ref.donor_kv(case, "A")
+        base = sorted(set(case["unmatched"]) | set(case["mandatory"]))
+        free = [t for t in case["matched"] if t not in set(base)]
+        rng.shuffle(free)
+        counts = list(range(len(base), N + 1, a.step))
+        log(f"curve {case['request']}: N {N}, active {len(base)}..{N} ({len(counts)} counts)")
+        for c in counts:                              # untimed pass
+            ref.sparse(case, base + free[:c - len(base)], kv, timing=False)
+        for rep in range(a.repeats):
+            order = counts[:]
+            rng.shuffle(order)
+            for o, c in enumerate(order):
+                if time.perf_counter() - T0 > a.time_budget:
+                    stop = True
+                    break
+                r = ref.sparse(case, base + free[:c - len(base)], kv)
+                rows.append(dict(run_id=run_id, request=case["request"], n_tokens=N, matched=len(case["matched"]),
+                                 mandatory=len(base), active_rows=len(r["active"]), repeat=rep, order=o,
+                                 **{k: round(r[k], 4) for k in comps}, status="ok"))
+            if stop:
+                break
+        if stop:
+            log("time budget reached")
+            break
+    write_outputs("curve", rows, dict(cases=len(cases), rows=len(rows)), meta)
+    return 0 if rows else 1
 
 
 def parse_active(s):
@@ -999,6 +1087,21 @@ def main():
     e.add_argument("--dtype", default="bfloat16")
     e.add_argument("--device", default=None)
     e.add_argument("--devices", default=None, help="T13 swap: two devices, e.g. cuda:0,cuda:1")
+    e.add_argument("--pad-multiple", type=int, default=0,
+                   help="also run A_pad/B_pad: recompute the reused rows nearest tau until the active count is a multiple")
+    c = sub.add_parser("curve")
+    c.add_argument("--model", required=True)
+    c.add_argument("--episodes", default=str(ROOT / "results/kv/h100_n42/full/episodes.jsonl.gz"))
+    c.add_argument("--splits", default="test")
+    c.add_argument("--requests", default="", help="comma-separated request ids (default: --k with the most matched rows)")
+    c.add_argument("--k", type=int, default=4)
+    c.add_argument("--step", type=int, default=1)
+    c.add_argument("--repeats", type=int, default=3)
+    c.add_argument("--seed", type=int, default=0)
+    c.add_argument("--time-budget", type=float, default=270.0)
+    c.add_argument("--first-swap-layer", type=int, default=5)
+    c.add_argument("--dtype", default="bfloat16")
+    c.add_argument("--device", default=None)
     s = sub.add_parser("smoke")
     s.add_argument("--model", required=True)
     s.add_argument("--sep", default=" # # ")
@@ -1012,7 +1115,7 @@ def main():
         a.gate = True
     if a.cmd == "ref" and a.gate and a.tau is None and a.case == "real":
         raise SystemExit("--case real --gate needs --tau (freeze it from the workload owner's validation labels)")
-    sys.exit({"selftest": cmd_selftest, "ref": cmd_ref, "smoke": cmd_smoke, "e3": cmd_e3}[a.cmd](a))
+    sys.exit({"selftest": cmd_selftest, "ref": cmd_ref, "smoke": cmd_smoke, "e3": cmd_e3, "curve": cmd_curve}[a.cmd](a))
 
 
 if __name__ == "__main__":
