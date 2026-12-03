@@ -19,7 +19,7 @@ from kv_scale_receiver import verified, cached_prefix, save, math_decode
 @torch.inference_mode()
 def measure(rank, mode):
     assert torch.cuda.device_count() == 1 and "H100" in torch.cuda.get_device_name()
-    model, _ = load_hf("model", "cuda", "bfloat16")
+    model, tokenizer = load_hf("model", "cuda", "bfloat16")
     with gzip.open("packet.json.gz", "rt") as f:
         packet = json.load(f)
     views = packet["views"]
@@ -36,7 +36,7 @@ def measure(rank, mode):
 
     results = []
     for j, t in enumerate(packet["tasks"]):
-        if mode == "past" and j % 2 != rank:
+        if mode in ("past", "answer") and j % 2 != rank:
             continue
         i, n = t["i"], t["n"]
         v = view(i)
@@ -83,6 +83,31 @@ def measure(rank, mode):
                     return verified(model, e, o, ds, z, packet["tau"])
                 return (*forward(model, e["tokens"][t["pre"][w] :], z), None)
 
+            if mode == "answer":
+                from torch.nn.attention import sdpa_kernel, SDPBackend
+
+                stop = {
+                    tokenizer.eos_token_id,
+                    tokenizer.convert_tokens_to_ids("<|im_end|>"),
+                }
+                out = {}
+                for a in acts:
+                    lg, cache, _ = execute(a)
+                    tokens = []
+                    ended = False
+                    with sdpa_kernel(SDPBackend.MATH):
+                        for ix in range(64):
+                            token = int(lg.argmax())
+                            if token in stop:
+                                ended = True
+                                break
+                            tokens.append(token)
+                            if ix < 63:
+                                lg, cache = forward(model, [token], cache)
+                    out[a] = dict(ids=tokens, ended=ended)
+                    del lg, cache
+                results.append(dict(i=i, n=n, outputs=out))
+                continue
             quality = {}
             for w, (z, _, _) in states.items():
                 if 2 * w + 1 in acts:

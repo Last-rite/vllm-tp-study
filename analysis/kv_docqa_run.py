@@ -45,8 +45,15 @@ def submit(mode):
     d = WORK / mode
     d.mkdir(exist_ok=True)
     assert not (d / "attempt").exists() and not (PUB / (mode + "-job.json")).exists()
-    used = 0 if mode == "past" else read(PUB / "past-cost.json")["su"]
-    seconds = 360 if mode == "past" else 60 * min(10, int((20 - used) * 36 // 60))
+    used = sum(
+        read(PUB / (m + "-cost.json"))["su"]
+        for m in {"past": [], "service": ["past"], "answer": ["past", "service"]}[mode]
+    )
+    if mode == "answer":
+        seconds = read(PUB / "answers-panel.json")["seconds"]
+        assert seconds in (120, 180)
+    else:
+        seconds = 360 if mode == "past" else 60 * min(10, int((20 - used) * 36 // 60))
     assert seconds > 30 and used + seconds / 36 <= 20
     base = WORK.parent / "pilot"
     lines = []
@@ -137,7 +144,14 @@ def collect(mode):
         scp(["nano5:" + s["remote"] + "/" + name, d / name])
     assert digest(d / "checksums") == s["inputs"]
     raw = read(d / "result.json")["cards"]
-    seal = digest(PUB / ("frame.json" if mode == "past" else "execution.json"))
+    seal = digest(
+        PUB
+        / {
+            "past": "frame.json",
+            "service": "execution.json",
+            "answer": "answers-panel.json",
+        }[mode]
+    )
     assert {c["rank"] for c in raw} == {0, 1} and len({c["uuid"] for c in raw}) == 2
     assert all(
         c["job"] == j
@@ -146,7 +160,8 @@ def collect(mode):
         and "H100" in c["device"]
         for c in raw
     )
-    shutil.copyfile(d / "result.json", PUB / (mode + "-raw.json"))
+    if mode != "answer":
+        shutil.copyfile(d / "result.json", PUB / (mode + "-raw.json"))
     keep(
         PUB / (mode + "-cost.json"),
         dict(accounting=acct, su=int(acct[3]) / 36, raw=digest(d / "result.json")),

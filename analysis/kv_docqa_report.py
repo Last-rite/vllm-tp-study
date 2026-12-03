@@ -144,6 +144,63 @@ def main():
                         for j in (0, 1)
                     ],
                 )
+            # All history disagreements were timed, so their exact matched differences
+            # and the structural zeros recover the full frame, including its clusters.
+            index = {x["i"]: x for x in sampled}
+            clusters = defaultdict(list)
+            switched = []
+            for r in rows:
+                delta = 0.0
+                if r["choices"]["B"] != r["choices"]["C"]:
+                    x = index[r["i"]]
+                    delta = x["ms"]["B"] - x["ms"]["C"]
+                    switched.append(
+                        (
+                            r["i"],
+                            delta,
+                            x["same_c"][0]["B"],
+                            r["choices"]["B"] // 2 == r["choices"]["C"] // 2,
+                        )
+                    )
+                clusters[frame[r["i"]]["doc"]].append(delta)
+            g = np.array([(len(v), sum(v)) for v in clusters.values()])
+            if switched:
+                draws = np.random.default_rng(909).integers(len(g), size=(5000, len(g)))
+                intervals = np.quantile(
+                    g[draws, 1].sum(1) / g[draws, 0].sum(1), [0.025, 0.975]
+                ).tolist()
+            else:
+                intervals = [0.0, 0.0]
+            pair["C_vs_B"].update(
+                guide_bootstrap_ci_ms=intervals,
+                changed_guides=len({frame[i]["doc"] for i, _, _, _ in switched}),
+                changed_sessions=len({frame[i]["session"] for i, _, _, _ in switched}),
+                mean_on_changed_ms=mean(x[1] for x in switched) if switched else None,
+                faster_on_changed=sum(x[1] > 0 for x in switched),
+                slower_on_changed=sum(x[1] < 0 for x in switched),
+                same_next_token_on_changed=sum(x[2] for x in switched),
+                same_worker_on_changed=sum(x[3] for x in switched),
+            )
+            assert (
+                abs(
+                    sum(sum(v) for v in clusters.values()) / N
+                    - pair["C_vs_B"]["saved_ms"]
+                )
+                < 1.0e-8
+            )
+            changed = {i: d for i, d, *_ in switched}
+            bands = {}
+            for lo, hi in [(0, 512), (512, 1024), (1024, 2048), (2048, 12289)]:
+                ids = [r["i"] for r in rows if lo <= frame[r["i"]]["length"] < hi]
+                b = [changed[i] for i in ids if i in changed]
+                if ids:
+                    bands[f"{lo}-{hi - 1}"] = dict(
+                        requests=len(ids),
+                        changed=len(b),
+                        mean_saved_ms=sum(b) / len(ids),
+                        mean_on_changed_ms=mean(b) if b else None,
+                    )
+            pair["C_vs_B"]["length_bands"] = bands
             summary[f"{src}/{n}"] = dict(
                 requests=N,
                 sampled=len(sampled),
