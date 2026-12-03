@@ -1,0 +1,41 @@
+{
+ "created": "2026-12-03T15:25:21",
+ "host": "hgpn02",
+ "job_id": "514813",
+ "step": 1,
+ "git": "f4fbf06",
+ "venv": "/home/b14902075/vtp-store/venv",
+ "python": "3.11.18",
+ "argv": [
+  "curve",
+  "--model",
+  "/home/b14902075/vtp-store/hf/models/Qwen3-8B",
+  "--splits",
+  "test",
+  "--k",
+  "4",
+  "--repeats",
+  "3"
+ ],
+ "versions": {
+  "torch": "2.13.0+cu129",
+  "transformers": "5.19.0",
+  "vllm": "0.32.0+cu129",
+  "lmcache": null,
+  "lmcache_inprocess": null
+ },
+ "model": "/home/b14902075/vtp-store/hf/models/Qwen3-8B",
+ "device": "cuda",
+ "episodes": "/home/b14902075/vllm-tp-study/results/kv/h100_n42/full/episodes.jsonl.gz",
+ "requests": [
+  "572829532ca10214002d9fa6",
+  "57263b1638643c19005ad333",
+  "56de179dcffd8e1900b4b5da",
+  "5728ebcb3acd2414000e01dd"
+ ],
+ "repeats": 3,
+ "seed": 0,
+ "dtype": "bfloat16",
+ "first_swap_layer": 5,
+ "time_budget_s": 270.0
+}

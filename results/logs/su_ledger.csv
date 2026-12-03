@@ -73,3 +73,6 @@ submitted_at,user,ngpus,minutes_limit,max_gpu_min,args,step
 2026-12-03T01:24:59+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0010917953914031386 --repeats 4",K4
 2026-12-03T14:27:29+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --tau 0.0010917953914031386 --repeats 4",K4
 2026-12-03T14:34:45+08:00,b14902075,2,6,12,"kv e3 --devices cuda:0,cuda:1 --splits test --offset 0 --n 120 --tau 0.0010917953914031386 --repeats 4",K5
+2026-12-03T15:24:55+08:00,b14902075,1,6,6,"kv curve --splits test --k 4 --repeats 3",K6
+2026-12-03T15:29:19+08:00,b14902075,1,6,6,"kv e3 --splits test --offset 0 --n 120 --tau 0.0010917953914031386 --repeats 4 --pad-multiple 8",K7
+2026-12-03T15:34:11+08:00,b14902075,2,6,12,"kv e3 --devices cuda:0,cuda:1 --splits test --offset 0 --n 120 --tau 0.0010917953914031386 --repeats 4",K5

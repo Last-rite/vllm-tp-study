@@ -1,0 +1,27 @@
+== step K6  experiment kv-curve  git f4fbf06
+== job 514813 on hgpn02 at Thu Dec  3 15:25:11 CST 2026  args: kv curve --splits test --k 4 --repeats 3
+== platform h100  NCCL env: 
+== venv /home/b14902075/vtp-store/venv
+index, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA H100 80GB HBM3, 550.127.08, 1 MiB, 81559 MiB, 0 %
+== node state at start:
+19.63 20.56 21.18 20/2379 4134455
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 345 MHz, 2619 MHz, 72.59 W, 27, 0x0000000000000001
+	[4mGPU0	NIC0	NIC1	NIC2	NIC3	NIC4	NIC5	NIC6	NIC7	NIC8	NIC9	NIC10	NIC11	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	SYS	SYS	SYS	SYS	SYS	SYS	PXB	PXB	NODE	NODE	NODE	NODE	56-59	1		N/A
+NIC0	SYS	 X 	PXB	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+NIC1	SYS	PXB	 X 	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	SYS	SYS				
+python /home/b14902075/vtp-store/venv/bin/python
+torch 2.13.0+cu129 vllm 0.32.0+cu129
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10558.33it/s]
+[kvexec    10.1s] curve 572829532ca10214002d9fa6: N 787, active 531..787 (257 counts)
+[kvexec    53.3s] curve 57263b1638643c19005ad333: N 764, active 508..764 (257 counts)
+[kvexec    94.8s] curve 56de179dcffd8e1900b4b5da: N 733, active 477..733 (257 counts)
+[kvexec   135.5s] curve 5728ebcb3acd2414000e01dd: N 702, active 446..702 (257 counts)
+[kvexec   175.1s] wrote /home/b14902075/vllm-tp-study/results/kv/executor/runs_curve_20261203-152806_514813.csv, runs_curve_20261203-152806_514813.meta.json and curve_20261203-152806_514813.json
+== node state at end:
+20.43 20.58 21.07 22/2454 4144310
+index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active
+0, 1980 MHz, 2619 MHz, 220.91 W, 41, 0x0000000000000000
+== exit code 0 at Thu Dec  3 15:28:07 CST 2026
