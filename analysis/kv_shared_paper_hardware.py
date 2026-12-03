@@ -25,7 +25,7 @@ def stage_for(panel):
 
 def actions(gap, parity, estimates, margin):
     acts = {
-        arm: choose(gap, [d[arm] for d in estimates], parity)
+        arm: choose(gap, [d[arm] if d else None for d in estimates], parity)
         for arm in ("metadata", "history", "gate", "carry")
     }
     fresh = choose(gap, [None, None], parity)
@@ -41,6 +41,38 @@ def actions(gap, parity, estimates, margin):
     return acts
 
 
+def predict_donors(r, views, history, models, cal, fit, threshold):
+    estimates = []
+    for d in r["ds"]:
+        if d is None:
+            estimates.append(None)
+            continue
+        n = d["length"]
+        past = history[d["prior"]]
+        vals = predictions(
+            {"size": n + 32},
+            d["origin"],
+            d["last"],
+            r["target"],
+            past,
+            views,
+            models,
+            cal,
+        )
+        est = {
+            a: float(fit["offset"] + fit["slope"] * np.clip(v, 0, n / 4096))
+            for a, v in vals.items()
+        }
+        sim = similarity(views[d["last"]], views[r["target"]])
+        est.update(
+            gate=est["history" if sim >= threshold else "metadata"],
+            similarity=sim,
+            past=past,
+        )
+        estimates.append(est)
+    return estimates
+
+
 def lock():
     assert read(DESIGN)["frame"] == digest(FRAME) and read(FRAME)["protocol"] == digest(
         PROTOCOL
@@ -51,31 +83,7 @@ def lock():
     rows = read(FRAME)["rows"]
     for r in rows:
         views = private_rows(WORK / "views" / (r["tag"] + ".json.gz"))["views"]
-        estimates = []
-        for d in r["ds"]:
-            n = d["length"]
-            past = history[d["prior"]]
-            vals = predictions(
-                {"size": n + 32},
-                d["origin"],
-                d["last"],
-                r["target"],
-                past,
-                views,
-                models,
-                cal,
-            )
-            est = {
-                a: float(fit["offset"] + fit["slope"] * np.clip(v, 0, n / 4096))
-                for a, v in vals.items()
-            }
-            sim = similarity(views[d["last"]], views[r["target"]])
-            est.update(
-                gate=est["history" if sim >= threshold else "metadata"],
-                similarity=sim,
-                past=past,
-            )
-            estimates.append(est)
+        estimates = predict_donors(r, views, history, models, cal, fit, threshold)
         r["estimates"] = estimates
         r["choices"] = {
             str(g): actions(g, r["ordinal"] % 2, estimates, fit["loo_mae_ms"])
