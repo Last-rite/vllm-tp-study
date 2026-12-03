@@ -14,6 +14,8 @@ build summary_test_513554.json analysis/kv_e3_summary.py "$(r e3-test-o0_2026120
 build summary_test_513672.json analysis/kv_e3_summary.py "$(r e3-test-o0_20261203-012909_513672)" --replicate "$(r e3-test-o0_20261202-235342_513554)"
 build summary_test_514570.json analysis/kv_e3_summary.py "$(r e3-test-o0_20261203-143316_514570)" --replicate "$(r e3-test-o0_20261202-235342_513554)" \
       --decisions $E/n42_lock_test_decisions.json --baseline-policy metadata
+build summary_test_514937.json analysis/kv_e3_summary.py "$(r e3-test-o0_20261203-165941_514937)" --replicate "$(r e3-test-o0_20261203-143316_514570)" \
+      --decisions $E/n42_lock_test_decisions.json --baseline-policy metadata
 build summary_swap_514589.json analysis/kv_e3_summary.py "$(r e3swap-test-o0_20261203-144950_514589)" --replicate "$(r e3-test-o0_20261203-143316_514570)"
 build summary_swap_514831.json analysis/kv_e3_summary.py "$(r e3swap-test-o0_20261203-155013_514831)" --replicate "$(r e3-test-o0_20261203-143316_514570)"
 build summary_pad8_514826.json analysis/kv_e3_summary.py "$(r e3-test-o0_20261203-153216_514826)" --replicate "$(r e3-test-o0_20261203-143316_514570)"

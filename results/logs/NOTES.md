@@ -141,3 +141,19 @@
   matched rows pass at 1.09e-3. For E3 on N42 to follow the rule, rerun K4 (6 GPU-minutes) with
   KV_TAU=0.0005352537555154413 and report 1.09e-3 as a sensitivity point.
 - Service curve table: results/kv/e3/curve_514813.json (analysis/kv_curve_summary.py).
+
+## 2026-12-03 K4 at the N42 tau (job 514937, hgpn03, git 1f7a232, test split, 240 episodes, 4 repeats)
+- Summary: results/kv/e3/summary_test_514937.json. All 3840 rows ok. Primary E3 setting from here on; 514570
+  (tau 1.09e-3) stays as the sensitivity point.
+- tau 5.3525e-4: 48% of matched rows reused (75% at 1.09e-3), active rows 87.5% of the prompt, 80 rows removed (median).
+  A 27.31 / B 27.25 ms vs packed all-fresh 27.92 ms; median saving 0.56 ms (2.2%), faster in 71% of donor runs;
+  family-weighted mean 0.82 ms. About 20 us per removed row and the same 0.5 ms gate as before. The README estimate
+  of 0.2-0.3 ms was low: it assumed half of the passing rows, but 48% of all matched rows pass.
+- Null median -0.014 ms (MAD 0.055); |A-B| 0.51 ms distinct vs 0.027 ms identical donors; A-B tracks the active-row
+  gap (r = 0.86); choose-then-evaluate gain 0.32 ms over random (CI 0.27-0.37).
+- Policies with choices and times under the same tau: history vs metadata +0.007 ms (family CI -0.001 to +0.018,
+  33 changed choices); split-half oracle +0.034 ms over metadata (0.013 to 0.058).
+- First-token agreement with dense: 0.954 / 0.946 (A / B), 0.988 all-fresh.
+- Per-episode A-B vs 514570: r = 0.41, as expected when tau changes the masks.
+- su_ledger.csv has two K4 submissions at this tau (16:46, 16:53) and one log (514937). The 16:46 submission never
+  ran: nano5 logged the session out while it waited in the queue. Count 6 GPU-minutes for this K4, not 12.
