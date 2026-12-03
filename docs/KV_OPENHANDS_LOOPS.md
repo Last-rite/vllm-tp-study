@@ -88,6 +88,8 @@ The largest replication gain was a DVC file view. History skipped a verification
 
 ## Reusable local inputs
 
+The follow-up matched ablation refits three nested policies using the same decision rules and separately checks the deployed history veto against its own text-only control. It records two missing donor timings for the recorded-wait comparison and evaluates row prediction on a fully measured separate panel. [Request history and verifier feedback](KV_OPENHANDS_HISTORY_ABLATION.md)
+
 The local harness examples are self-contained JSON files. Each contains the current prompt, the two candidate workers' originating prompts, the previous queries, their actual completed receiver counts, and the modeled wait difference. Prompts are expressed as Qwen token IDs. The `start` field in each view locates the 2,048 reusable tokens. Focal verifier outcomes and timings are excluded. The recorded and constructed examples are deliberately labeled. Run from the checkout with the prepared private view banks.
 
 ```bash
