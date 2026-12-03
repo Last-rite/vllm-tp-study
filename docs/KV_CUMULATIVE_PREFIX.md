@@ -1,0 +1,8 @@
+# Reusing an exact prefix and a repeated tool response in the same prompt
+
+## Engineering journal
+
+1. The prior 26-request study deliberately excluded any worker with ordinary prefix coverage. A GPU timing from that panel cannot establish a benefit on the original cumulative conversation. I checked the published replay frame: 46 of 295 dual-donor arrivals met the existing close-prefix, close-wait screen. Removing issues used by the earlier cropped and constructed hardware panels left 30 arrivals from 22 issues, before the pilot's length bound. I froze the selection, timing arms and quality controls before looking at H100 outputs. [Pilot protocol](../results/kv/openhands_loops/cumulative-prefix-protocol.md)
+
+2. I added cached-prefix continuation to the packed executor. The suffix queries use absolute rotary positions and can attend to every earlier key in the resident prefix. A seeded tiny Qwen3 test compared the cached and uncached implementations at three prefix lengths, including a prefix ending exactly where a repeated tool response begins. All per-layer KV tensors, verifier scores and four continuation positions passed. The original resident prefix stayed byte-identical across branches.
+3. The donor length bound removed three of the 30 remaining arrivals. The frozen sample draws four distinct issues and repositories from 27 arrivals in 20 issues. The targets range from 3,977 to 8,799 tokens. Across the eligible worker alternatives, the median 2,048-row candidate covers 35.1% of the suffix after a prefix hit. This is the maximum removable fraction of upper-layer query rows if every candidate row passes. GPU time and verifier acceptance require separate measurements.

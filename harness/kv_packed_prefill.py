@@ -18,8 +18,8 @@ def prepare_reference():
 
 class DonorCache:
     """Supply fresh or substituted K/V to attention and keep a normal cache for decode."""
-    def __init__(self, model, length, donor):
-        self.cache = DynamicCache(config=model.config)
+    def __init__(self, model, length, donor, cache=None):
+        self.cache = DynamicCache(config=model.config) if cache is None else cache
         self.length = length
         self.donor = donor
         self.kept = None
@@ -42,7 +42,7 @@ class DonorCache:
 
 
 @torch.inference_mode()
-def packed_prefill(model, case, donor, threshold, forced=None, inspect=False, events=None):
+def packed_prefill(model, case, donor, threshold, forced=None, inspect=False, events=None, prefix_cache=None):
     """Run one target through the probe and upper blocks, returning next logits and decode cache."""
     if events:
         events["start"].record()
@@ -52,13 +52,16 @@ def packed_prefill(model, case, donor, threshold, forced=None, inspect=False, ev
     n = token_ids.shape[1]
     positions = torch.arange(n, device=device)
     matched = torch.tensor(case["matched"], dtype=torch.long, device=device)
-    fresh_positions = positions
-    h = model.model.embed_tokens(token_ids)
-    rope = model.model.rotary_emb(h, positions[None])
-    mask = h.new_zeros(n, n)
-    mask.masked_fill_(positions[None, :] > positions[:, None], torch.finfo(h.dtype).min)
+    prefix = 0 if prefix_cache is None else prefix_cache.get_seq_length()
+    if prefix:
+        assert prefix <= min(case["matched"]) and prefix <= min(case["anchors"]) and prefix < n
+    fresh_positions = positions[prefix:]
+    h = model.model.embed_tokens(token_ids[:, prefix:])
+    rope = model.model.rotary_emb(h, fresh_positions[None])
+    mask = h.new_zeros(n - prefix, n)
+    mask.masked_fill_(positions[None, :] > fresh_positions[:, None], torch.finfo(h.dtype).min)
     mask = mask[None, None]
-    cache = DonorCache(model, n, kv)
+    cache = DonorCache(model, n - prefix, kv, prefix_cache)
     observed = {}
     handles = []
     if inspect:
@@ -71,7 +74,7 @@ def packed_prefill(model, case, donor, threshold, forced=None, inspect=False, ev
                 handles.append(module.register_forward_pre_hook(record(f"{i}/{name}")))
     try:
         reference.H.capture_layer = FIRST_UPPER-1 if forced is None else None
-        reference.H.anchors = case["anchors"]
+        reference.H.anchors = [a - prefix for a in case["anchors"]]
         reference.H.record = None
         scores = None
         for i, layer in enumerate(model.model.layers):
@@ -93,12 +96,13 @@ def packed_prefill(model, case, donor, threshold, forced=None, inspect=False, ev
                 reused = matched[donor_indices]
                 keep_mask = torch.ones(n, device=device, dtype=torch.bool)
                 keep_mask[reused] = False
-                fresh_positions = positions[keep_mask]
+                fresh_positions = positions[prefix:][keep_mask[prefix:]]
                 if reused.numel():
-                    h = h.index_select(1, fresh_positions)
-                    rope = tuple(z.index_select(1, fresh_positions) for z in rope)
-                    mask = mask.index_select(2, fresh_positions)
-                    cache.select(fresh_positions, reused, donor_indices)
+                    suffix_rows = fresh_positions - prefix if prefix else fresh_positions
+                    h = h.index_select(1, suffix_rows)
+                    rope = tuple(z.index_select(1, suffix_rows) for z in rope)
+                    mask = mask.index_select(2, suffix_rows)
+                    cache.select(suffix_rows, reused - prefix if prefix else reused, donor_indices)
                 reference.H.capture_layer = None
                 if inspect:
                     sample = list(range(len(fresh_positions))) if n <= 8 else sorted({0, len(fresh_positions)//2, len(fresh_positions)-1})

@@ -24,11 +24,10 @@ def anchor_attention(model):
     assert key not in registry and original == 'eager'
 
     def forward(module, query, keys, values, attention_mask, dropout=0.0, scaling=None, **kw):
-        # Only used in one unpadded prefill with no previous cache or sliding window.
+        # The supplied mask uses absolute key positions and suffix-relative query rows.
         assert not kw.get('sliding_window') and dropout == 0 and query.shape[0] == 1
         assert attention_mask.shape[-2:] == (query.shape[2], keys.shape[2])
         if reference.H.capture_layer == module.layer_idx:
-            assert query.shape[2] == keys.shape[2]
             anchors = torch.as_tensor(reference.H.anchors, dtype=torch.long, device=query.device)
             att = verifier_anchor_weights(module, query, keys, attention_mask, anchors, scaling)
             reference.H.captured = dict(v=values[0].float(), att=att[0].float().mean(1))
