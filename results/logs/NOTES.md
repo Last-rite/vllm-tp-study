@@ -122,5 +122,8 @@
   saving vs same-GPU all-fresh 1.85 ms (GPU 0) and 1.77 ms (GPU 1), about 92% faster on each.
 - Within-GPU A-B on GPU 0 vs GPU 1: r = 0.990 (sign agreement 0.76; disagreements are near-zero gaps). Per-episode
   A-B vs single-GPU K4 514570: r = 0.995. The donor timing difference follows the donor, not the device. T13 closed.
-- su_ledger.csv has two K5 submissions (15:34, 15:36) and one log (514831); the earlier entry needs a note if it
-  was cancelled before starting.
+- su_ledger.csv has two K5 submissions (15:34, 15:36) and one log (514831). The 15:34 submission was cancelled
+  before it started: it used no GPU time and produced no output. Count 12 GPU-minutes for K5, not 24.
+
+## 2026-12-03 T14: no submissions needed
+- Teammate 2 confirmed there are no quality or calibration jobs for the executor owner to submit. No SU used.
