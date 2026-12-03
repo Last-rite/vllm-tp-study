@@ -83,7 +83,7 @@ def sources():
     ]
 
 
-def prepare():
+def prepare(document_first=False):
     loc = WORK.parent / "tokenizer"
     tok = AutoTokenizer.from_pretrained(loc, local_files_only=True)
     enc = Tokenizer.from_file(str(loc / "tokenizer.json"))
@@ -94,6 +94,8 @@ def prepare():
         index, placed = {}, [0, 0]
         for session, doc, turn, conversation, text in data:
             body = conversation + "\n\nReference document\n" + text
+            if document_first:
+                body = "Reference document\n" + text + "\n\n" + conversation
             quoted = tok.apply_chat_template(
                 [dict(role="system", content=QA), dict(role="user", content=body)],
                 tokenize=False,
@@ -101,6 +103,8 @@ def prepare():
                 enable_thinking=False,
             )
             lo = quoted.index(body) + len(body) - len(text)
+            if document_first:
+                lo = quoted.index(body) + len("Reference document\n")
             item = enc.encode(quoted, add_special_tokens=False)
             ids = item.ids
             assert len(ids) <= 12288
@@ -168,6 +172,33 @@ def prepare():
             rows.append(row)
             neutral.append(ids)
         counts[name] = len(data)
+    if document_first:
+        original = read(PUB / "frame.json")["rows"]
+        assert all(
+            (r["doc"], r["session"], r["turn"], r["placement"])
+            == (o["doc"], o["session"], o["turn"], o["placement"])
+            for r, o in zip(rows, original, strict=True)
+        )
+        out = {}
+        for label, records in [("document_first", rows), ("question_first", original)]:
+            out[label] = {}
+            for name, _ in counts.items():
+                for n in SIZES:
+                    subset = [
+                        r
+                        for r in records
+                        if r["source"] == name and r["sizes"][str(n)]["eligible"]
+                    ]
+                    out[label][f"{name}/{n}"] = dict(
+                        eligible=len(subset),
+                        covered=sum(max(r["pre"]) >= r["start"] + n for r in subset),
+                        available=sum(
+                            any(o is not None for o, _ in r["sizes"][str(n)]["workers"])
+                            for r in subset
+                        ),
+                    )
+        keep(PUB / "layout.json", out)
+        return
     atomic_json(WORK / "tokens.json.gz", neutral)
     keep(
         PUB / "frame.json",
@@ -226,4 +257,6 @@ def upstream():
 
 
 if __name__ == "__main__":
-    {"prepare": prepare, "dynamo": upstream}[sys.argv[1]]()
+    {"prepare": prepare, "dynamo": upstream, "layout": lambda: prepare(True)}[
+        sys.argv[1]
+    ]()

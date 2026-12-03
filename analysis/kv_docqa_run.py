@@ -46,7 +46,7 @@ def submit(mode):
     d.mkdir(exist_ok=True)
     assert not (d / "attempt").exists() and not (PUB / (mode + "-job.json")).exists()
     used = 0 if mode == "past" else read(PUB / "past-cost.json")["su"]
-    seconds = 330 if mode == "past" else min(600, int((20 - used) * 36) - 3)
+    seconds = 360 if mode == "past" else 60 * min(10, int((20 - used) * 36 // 60))
     assert seconds > 30 and used + seconds / 36 <= 20
     base = WORK.parent / "pilot"
     lines = []

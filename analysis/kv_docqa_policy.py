@@ -129,8 +129,25 @@ def prepare():
             grp = "".join(
                 str(int(choices[x] != choices[y])) for x, y in zip(ARMS, ARMS[1:])
             )
+            nets = [
+                v["metadata"] - max(g, 0.0) if v else None
+                for v, g in zip(ds, [-gap, gap])
+            ]
+            net = nets[choices["B"] // 2] if choices["B"] % 2 else None
+            tied = (
+                all(v is not None and v > 0 for v in nets)
+                and abs(nets[0] - nets[1]) <= 1e-9
+            )
             result.append(
-                dict(i=i, n=n, choices=choices, group=grp, source=r["source"])
+                dict(
+                    i=i,
+                    n=n,
+                    choices=choices,
+                    group=grp,
+                    source=r["source"],
+                    marginal=net is not None and 0 < net <= base["margin_ms"],
+                    positive_tie=tied,
+                )
             )
             # No own or future measurement was available to dispatch above.
             if wi[w][0] is not None:

@@ -102,19 +102,31 @@ def measure(rank, mode):
                         maxlogit=float((base - approx).abs().max()),
                     )
                     del cache
-            times = {a: [] for a in acts}
+            timed = sorted(set(acts) | {2 * (a // 2) for a in acts})
+            tops = {}
+            times = {a: [] for a in timed}
             for rep in range(-1, 2):
-                for a in acts if (rep + rank + j) % 2 else acts[::-1]:
+                for a in timed if (rep + rank + j) % 2 else timed[::-1]:
                     torch.cuda.synchronize()
                     start = time.perf_counter_ns()
                     lg, cache, _ = execute(a)
                     torch.cuda.synchronize()
                     elapsed = (time.perf_counter_ns() - start) / 1e6
                     assert cache.get_seq_length() == len(e["tokens"])
+                    if rep == -1:
+                        tops[a] = int(lg.argmax())
                     if rep >= 0:
                         times[a].append(elapsed)
                     del lg, cache
-            row.update(ms=times, quality=quality)
+            row.update(
+                ms={a: times[a] for a in acts},
+                ordinary_ms={w: times[2 * w] for w in states},
+                same_C={
+                    name: tops[a] == tops[t["choices"]["C"]]
+                    for name, a in t["choices"].items()
+                },
+                quality=quality,
+            )
         results.append(row)
         if len(results) % 100 == 0:
             print(mode, rank, len(results), flush=True)
