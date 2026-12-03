@@ -1,0 +1,14 @@
+probe.json.gz: OK
+submit.sbatch: OK
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_anchor_attention.py: OK
+kv_cumulative_prefix.py: OK
+kv_full_prefix_precision.py: OK
+model/config.json: OK
+model/model-00001-of-00005.safetensors: OK
+NVIDIA H100 80GB HBM3, 81559 MiB
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 86/399 [00:00<00:00, 821.22it/s]Loading weights:  42%|████▏     | 169/399 [00:00<00:00, 727.60it/s]Loading weights:  61%|██████    | 243/399 [00:00<00:00, 680.28it/s]Loading weights:  78%|███████▊  | 312/399 [00:00<00:00, 679.27it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 823.21it/s]
+bfloat16 {'dense_vs_repeat': 0.0, 'dense_vs_prefix': 0.71875, 'prefix_vs_packed': 0.0, 'dense_vs_packed': 0.71875}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:52,  2.31it/s]Loading weights:   1%|          | 2/399 [00:00<01:41,  3.93it/s]Loading weights:  20%|██        | 81/399 [00:00<00:01, 196.70it/s]Loading weights:  29%|██▉       | 116/399 [00:00<00:01, 198.67it/s]Loading weights:  37%|███▋      | 146/399 [00:00<00:01, 208.64it/s]Loading weights:  43%|████▎     | 173/399 [00:01<00:01, 214.24it/s]Loading weights:  50%|████▉     | 199/399 [00:01<00:00, 224.32it/s]Loading weights:  56%|█████▋    | 225/399 [00:01<00:00, 199.88it/s]Loading weights:  64%|██████▍   | 257/399 [00:01<00:00, 216.37it/s]Loading weights:  70%|███████   | 281/399 [00:01<00:00, 207.78it/s]Loading weights:  78%|███████▊  | 312/399 [00:01<00:00, 229.42it/s]Loading weights:  84%|████████▍ | 337/399 [00:01<00:00, 220.79it/s]Loading weights:  92%|█████████▏| 367/399 [00:01<00:00, 219.99it/s]Loading weights:  99%|█████████▉| 397/399 [00:02<00:00, 239.60it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 192.22it/s]
+float32 {'dense_vs_repeat': 0.0, 'dense_vs_prefix': 0.00029587745666503906, 'prefix_vs_packed': 0.0, 'dense_vs_packed': 0.00029587745666503906}

@@ -1,0 +1,149 @@
+{
+  "dense_repeats_identical": true,
+  "design": "5d4931155033c1e5cefbd242a5cee3c4a160995bc1f690320f798793c815638d",
+  "estimated_su": 0.5555555555555556,
+  "gpu_seconds": 40,
+  "job": "515872",
+  "raw": "2e1e8cc96af183ace37eaf6f8b8a92a4978cadeb467973afef4525a6b780a44e",
+  "stats": {
+    "bfloat16": {
+      "cache_max": {
+        "prefix_keys": 0.0,
+        "prefix_values": 0.0,
+        "suffix_keys": 0.0,
+        "suffix_values": 0.0
+      },
+      "comparisons": {
+        "dense_vs_packed": {
+          "by_position": [
+            0.71875,
+            0.6875,
+            0.515625,
+            0.5
+          ],
+          "first_differing_block": 2,
+          "max_kl": 0.0012279471807449581,
+          "max_logit": 0.71875,
+          "residual_max": 4.0,
+          "top_matches": 4
+        },
+        "dense_vs_prefix": {
+          "by_position": [
+            0.71875,
+            0.6875,
+            0.515625,
+            0.5
+          ],
+          "first_differing_block": 2,
+          "max_kl": 0.0012279471807449581,
+          "max_logit": 0.71875,
+          "residual_max": 4.0,
+          "top_matches": 4
+        },
+        "dense_vs_repeat": {
+          "by_position": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_differing_block": null,
+          "max_kl": 0.0,
+          "max_logit": 0.0,
+          "residual_max": 0.0,
+          "top_matches": 4
+        },
+        "prefix_vs_packed": {
+          "by_position": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_differing_block": null,
+          "max_kl": 0.0,
+          "max_logit": 0.0,
+          "residual_max": 0.0,
+          "top_matches": 4
+        }
+      },
+      "dense_margins": [
+        4.25,
+        6.0,
+        7.5,
+        21.25
+      ],
+      "peak_gib": 19.602466583251953
+    },
+    "float32": {
+      "cache_max": {
+        "prefix_keys": 0.0,
+        "prefix_values": 0.0,
+        "suffix_keys": 0.0,
+        "suffix_values": 0.0
+      },
+      "comparisons": {
+        "dense_vs_packed": {
+          "by_position": [
+            0.00029587745666503906,
+            0.00013446807861328125,
+            9.1552734375e-05,
+            0.0001227855682373047
+          ],
+          "first_differing_block": 1,
+          "max_kl": 1.9064720642274467e-10,
+          "max_logit": 0.00029587745666503906,
+          "residual_max": 0.004150390625,
+          "top_matches": 4
+        },
+        "dense_vs_prefix": {
+          "by_position": [
+            0.00029587745666503906,
+            0.00013446807861328125,
+            9.1552734375e-05,
+            0.0001227855682373047
+          ],
+          "first_differing_block": 1,
+          "max_kl": 1.9064720642274467e-10,
+          "max_logit": 0.00029587745666503906,
+          "residual_max": 0.004150390625,
+          "top_matches": 4
+        },
+        "dense_vs_repeat": {
+          "by_position": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_differing_block": null,
+          "max_kl": 0.0,
+          "max_logit": 0.0,
+          "residual_max": 0.0,
+          "top_matches": 4
+        },
+        "prefix_vs_packed": {
+          "by_position": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_differing_block": null,
+          "max_kl": 0.0,
+          "max_logit": 0.0,
+          "residual_max": 0.0,
+          "top_matches": 4
+        }
+      },
+      "dense_margins": [
+        4.460310935974121,
+        5.984813690185547,
+        7.577350616455078,
+        21.21587562561035
+      ],
+      "peak_gib": 48.965070724487305
+    }
+  },
+  "stock_precision_pattern": true
+}
