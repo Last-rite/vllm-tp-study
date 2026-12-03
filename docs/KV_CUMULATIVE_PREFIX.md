@@ -55,3 +55,9 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false
 ```
 
 Slurm recorded 19 seconds on one H100 for job 515852, approximately 0.264 SU at the project accounting rate. The four-request timing panel has zero completed worker timings. [Slurm receipt](../results/kv/openhands_loops/openhands-cumulative-prefix-stopped-accounting.json)
+
+## Full-model diagnostic journal
+
+1. For the follow-up I locked the original failed request and its recorded prefix. Two independent comparisons matter here. Changing the split in stock Transformers measures what ordinary caching alone can change. Changing only the implementation with the exact same cached keys and values measures the additional difference from our packed path. All paths will use the stock decoder and common continuation tokens. I froze these comparisons before running hardware. [Diagnostic protocol](../results/kv/openhands_loops/full-prefix-precision-protocol.md)
+
+2. The local test exercised the four execution paths on seven Qwen3 blocks. Under FP32 all four predictions agreed, and the direct packed-versus-stock whole-cache error was below 0.00001. The test also passed a distinct three-token continuation to verify that the diagnostic can hold later inputs fixed. I staged only the original worker's prompt and split.
