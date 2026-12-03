@@ -14,7 +14,13 @@ def verify(cutoff=None):
         if job in receipts:
             raise ValueError('duplicate accounting receipt for '+job)
         match = re.search(r'(?:^|,)gres/gpu=(\d+)(?:,|$)', record['tres'])
-        assert match and record['state']=='COMPLETED' and record.get('exit','0:0')=='0:0'
+        recovered=record.get('preserved_complete',False)
+        assert match and record.get('exit','0:0')=='0:0'
+        if recovered:
+            assert stage=='path-eval-device-reveal' and record['state']=='TIMEOUT'
+            assert digest(OUT/f'path-eval-timeout-{job}.txt')==record['log']
+        else:
+            assert record['state']=='COMPLETED'
         gpus = int(match[1]); seconds = record['gpu_seconds']
         assert seconds >= 0 and seconds % gpus == 0
         if 'files' in record:
@@ -34,7 +40,7 @@ def verify(cutoff=None):
             if digest(OUT/name)!=expected:
                 raise ValueError('SHA-256 mismatch in '+name)
         receipts[job]=dict(stage=stage, gpus=gpus, elapsed_s=seconds//gpus, gpu_seconds=seconds,
-                           receipt_sha256=digest(path), verified=sorted(outputs))
+                           receipt_sha256=digest(path), verified=sorted(outputs), state=record['state'])
     known = sum(r['gpu_seconds'] for r in receipts.values())
     pending = {}
     for path in sorted(OUT.glob('*-submission.json')):
@@ -44,7 +50,10 @@ def verify(cutoff=None):
             pending[job['job']]=dict(stage=path.name.removesuffix('-submission.json'), receipt_sha256=digest(path),
                      maximum_gpu_seconds=job['request_gpus']*job['maximum_wall_seconds'])
     assert receipts
-    return dict(completed_jobs=len(receipts), completed_gpu_seconds=known, gpu_hours=known/3600,
+    recovered=[j for j,r in receipts.items() if r['state']!='COMPLETED']
+    return dict(completed_jobs=len(receipts)-len(recovered), recovered_outputs_from_uncompleted_jobs=recovered,
+                completed_gpu_seconds=sum(r['gpu_seconds'] for r in receipts.values() if r['state']=='COMPLETED'),
+                total_verified_allocation_gpu_seconds=known, gpu_hours=known/3600,
                 upper_bound_including_uncollected_gpu_seconds=known+sum(j['maximum_gpu_seconds'] for j in pending.values()),
                 completed=receipts, pending_collection=pending)
 

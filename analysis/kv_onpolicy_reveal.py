@@ -56,6 +56,24 @@ def known_current():
                 for w in 'AB':
                     src=e['sources'];label=key(e['component'],src[w],src['Z']);n=int(np.count_nonzero(f[e['uid']+'/'+w]>TAU))
                     assert counts.setdefault(label,n)==n
+    # Decisions are sealed. Older certified pair measurements on the same rendered documents
+    # also identify a current alternative, regardless of which earlier study measured it.
+    from analysis.kv_onpolicy import past_facts
+    earlier,_=past_facts()
+    for k,v in earlier.items():assert counts.setdefault(k,v)==v
+    rc=OUT/'asym-device-reveal-accounting.json'
+    if rc.exists():
+        from analysis.kv_asym_policy import pair
+        c=read(OUT/'asymmetric-cache-cohort.json');file=OUT/'asym-device-reveal-scores.npz';assert digest(file)==read(rc)['scores_sha256']
+        with np.load(file) as f:
+            for g in c['groups'].values():
+                for sampled in g['samples'].values():
+                    for e in sampled['rows']:
+                        for slot in e['slots']:
+                            src=c['views'][slot['origin']];tgt=c['views'][slot['target']]
+                            k=key(slot['k'],src['h'],tgt['h'])
+                            v=int(np.count_nonzero(f[pair(slot['origin'],slot['target'])+'/A']>TAU))
+                            assert counts.setdefault(k,v)==v
     return counts
 
 

@@ -1,0 +1,36 @@
+# What verifier feedback changes in two-worker KV routing
+
+Research extension, December 3, 08:00–11:00 Taipei. The timestamped [engineering journal](KV_DEC3_EXTENSION_JOURNAL.md) records when decisions were frozen and when outcomes became available. The earlier five-hour window has its own [sealed handoff](KV_OVERNIGHT_HANDOFF.md).
+
+## What the finished two-H100 run establishes
+
+The live pilot executed 384 full-model forwards on two H100s with different device UUIDs. On each of three paired arrival schedules, a count-based scheduler gave its tie to either signed metadata or the historical row-score model. History saved 0.29, 0.43 and 0.18 ms of mean service, respectively. Client p95 **increased** by 57.54, 107.69 and 39.97 ms. Different requests contributed to each arm’s tail. A FIFO replay using the actual chosen routes and the same independent per-family service time on both workers still reproduced penalties of 44.00, 107.56 and 38.03 ms. Request-size variation and placement order can dominate a few tenths of a millisecond of local compute. These are three schedules on 17 fixed articles. [Measured results](../results/kv/overnight_residency/live-pilot-0-summary.json) · [Timing decomposition](../results/kv/overnight_residency/live-tail-attribution.json)
+
+## Which input differences actually reverse the preferred worker?
+
+| Intervention | Measured effect at the strict threshold | What a router could exploit |
+|---|---|---|
+| Switch the subject *before* a shared passage, with 128 identical intervening tokens | The cheaper donor reversed in 23/24 families. History saved 21.29 rows against geometry when the topic continued and cost 25.42 when it switched. | Full-prefix lexical similarity matched the oracle on both conditions. Topic continuity can make history look strong against a baseline with limited input information. [Topic results](../results/kv/overnight_residency/topic-continuity-results.json) |
+| Change only the final question in a single-passage request | On 45 independently measured articles the historical policy switched 18 times. The cheaper worker actually reversed five times, with no reversal of at least five rows on both sides. | Even a perfect question-aware chooser recovered only 0.089 rows per request over the best fixed worker for that article. Values on the reused rows were exactly invariant. [Question experiment](../results/kv/overnight_residency/question-hardware-results.json) |
+| Ask about the other passage in a two-passage request | Across 24 pairs the queried passage needed 4.49 more repairs on average across the two workers. The cheaper worker reversed twice. | Absolute work responds to the question. The two workers often shift together. The oracle gain from changing the worker per question was 0.063 rows. [Two-passage attribution](../results/kv/overnight_residency/multi-qa-routing-adaptation.json) |
+| Reorder a fixed bag of retrieval blocks with fresh excerpts over a 12-request stream | On 20 heldout families a learner using only feedback from its own previous choices saved 0.17 rows/request against order-aware metadata on persistent streams. The article interval was −0.34 to +0.72. | Historical correction changed 70/200 scored choices in that condition. Frequent changes alone did not identify the cheaper donor. [Order and feedback experiment](../results/kv/overnight_residency/retrieval-order-results.json) |
+
+## Accuracy, placement and exposure use different denominators
+
+On 48 real two-passage questions, strict historical routing produced mean token F1 of 0.6606, versus 0.6613 for dense inference, and reproduced 42 complete dense answer sequences. Its one-sided article-bootstrap lower difference was −0.986 percentage points, narrowly within the prespecified −1-point margin. It still incurred **8.42 additional repair rows per question** versus signed geometry. At the looser threshold history saved 0.46 rows but its lower bound was −5.15 F1 points. Two questions are clustered within each of 24 independent article pairs. [Quality and complete H100 receipts](../results/kv/overnight_residency/multi-qa-h100-results.json)
+
+On 23 two-passage requests actually reachable in the 25%-load cache/queue simulation, context-only metadata averaged 464.91 repair rows and context plus prior failure averaged 466.26. One consequential override cost 31 rows. These were new sessions and 46 new support article titles. Forty-three of the 46 component IDs had appeared in earlier trace studies. The test estimates new text and combinations under known trace components. [Roster](../results/kv/overnight_residency/online-context-cohort.json) · [Results](../results/kv/overnight_residency/online-context-results.json)
+
+At 70% load the fixed reference path contained **32 qualifying single-passage opportunities out of 34,987 arrivals**. All were physically labeled. History and full-context metadata made identical strict-threshold choices. A chooser with complete foreknowledge could save 56 more rows than full-context metadata over the entire original path, or **0.00160 rows per arrival** under this guard. At 25% load, 128 of 285 opportunities were hash sampled. One override saved 13 rows, an estimated 0.00083 rows per arrival. At 95% load there were four opportunities. These are counterfactual repair counts using public text substitutions in the released request geometries. [Coverage and sampling](../results/kv/overnight_residency/trace-census-cohort.json) · [Numerical comparison](../results/kv/overnight_residency/trace-census-results.json)
+
+The two medium- and high-load policy replays each began with empty caches, published only completed observations and followed their own routes. Across every arrival, adding history produced the *same physical worker, resident origin and subsequent feedback* as full-context metadata in both regimes. Their paths differed from the original geometry reference, exposing 31 and five eligible requests, respectively. This establishes equality for these deterministic policies and two modeled load settings. [Complete path records](../results/kv/overnight_residency/path-main2-replay.json)
+
+## How to interpret a better count prediction
+
+For a worker pair, let the two donor count prediction errors be eA and eB. Their shared error is (eA+eB)/2, and the signed decision-gap error is eA−eB. An exact identity gives
+
+~~~text
+(|eA| + |eB|) / 2 = max( |(eA + eB)/2|, |eA − eB|/2 )
+~~~
+
+Removing a shared 20-row bias can substantially improve per-donor accuracy while leaving the selected worker unchanged. The per-request cost of a wrong placement equals the actual gap between workers. It is zero at a tie, even when a model's numerical predictions differ substantially. An end-to-end claim additionally depends on how often a consequential choice occurs and how it changes subsequent queues and cache contents.
