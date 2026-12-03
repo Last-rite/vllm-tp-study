@@ -35,6 +35,10 @@ def open_inputs():
 
 def fit():
     cohort,_=open_inputs()
+    return fit_cohort(cohort,COHORT)
+
+
+def fit_cohort(cohort,manifest):
     train=[e for e in cases()+independent() if e['id'] in cohort['train_ids']]
     assert [e['id'] for e in train]==cohort['train_ids']
     test_passages={s['passage'] for r in cohort['rows'] for s in r['spans']}
@@ -63,7 +67,7 @@ def fit():
         models={m:logit_fit(np.concatenate(features[m]),np.concatenate(labels),np.concatenate(weights)) for m in MODELS}
         models['signed_metadata']=fit_model([signed_input(e)[0] for e in train],gaps,False)
         programs[t]=dict(models=models,tau=tau)
-    return dict(cohort=digest(COHORT),train_ids=cohort['train_ids'],sources=sources,scales=scales,operating_points=programs)
+    return dict(cohort=digest(manifest),train_ids=cohort['train_ids'],sources=sources,scales=scales,operating_points=programs)
 
 
 def choose(measurements):

@@ -66,13 +66,20 @@ def build():
     assert len(roster)==24
     lengths=source_lengths(read(OUT/'rag-residency.json'))
     raw,by_id=recover(roster,lengths)
+    return materialize(roster,lengths,raw,by_id,extra_forbidden=set(),root=PRIVATE/'multi-passage',
+                       namespace=None,protocol=PROTOCOL,source=OUT/'multi-passage-pair-results.json')
+
+
+def materialize(roster,lengths,raw,by_id,*,extra_forbidden,root,namespace,protocol,source):
+    source_file=source
     old_targets,old_inputs=source_ids_of_old_inputs()
     old=[e for stem in ('rag-transfer','transport','row-history','capacity-transfer')
          for e in read(OUT/(stem+'-cohort.json'))['rows']]
-    forbidden={r['article_sha256'] for r in old};used=set()
+    forbidden={r['article_sha256'] for r in old}|extra_forbidden;used=set()
     known={r['passage'] for r in old};assert len(known)==177
     focal=[k for r in roster for k in r['focal']]
-    assert len(focal)==len(set(focal))==48 and set(focal)<=known
+    assert len(focal)==len(set(focal))==2*len(roster)
+    if namespace is None:assert set(focal)<=known
     tok=Tokenizer.from_file(str(ENC))
     public=read(CORPUS)['data'];para=[(a['title'],p) for a in public for p in a['paragraphs']]
     @lru_cache(maxsize=8192)
@@ -84,13 +91,20 @@ def build():
             result.extend(encode(j));result.extend(filler_sep);j=(j+1)%len(para)
         return result[:n]
     overrides={};article={};qt={}
-    for k in focal:
-        base=int(fingerprint('multipassage-support-v1',k),16)%len(para)
+    def new_support(j,n):
+        seq=list(encode(j))
+        while len(seq)<n and j+1<len(para) and para[j+1][0]==para[j][0]:
+            j+=1;seq.extend(filler_sep);seq.extend(encode(j))
+        return seq[:n]
+    order=sorted(focal,key=lambda k:(-lengths[k],k)) if namespace else focal
+    for k in order:
+        base=int(fingerprint(namespace or 'multipassage-support-v1',k),16)%len(para)
         for step in range(len(para)):
             j=(base+step)%len(para);title=fingerprint(para[j][0])
             if title in forbidden or title in used:continue
-            if len(encode(j))<lengths[k]:continue
-            overrides[k]=encode(j)[:lengths[k]];article[k]=title;used.add(title);break
+            passage=new_support(j,lengths[k]) if namespace else encode(j)[:lengths[k]]
+            if len(passage)<lengths[k]:continue
+            overrides[k]=passage;article[k]=title;used.add(title);break
         else:raise ValueError('not enough distinct full support passages')
     for x in read_records(PRIVATE/'rag'/(FILES['user_input']+'.jsonl')):
         field=next(k for k in x if k!='token_length');qt[x[field]]=True
@@ -118,7 +132,7 @@ def build():
                 assert s+n<=len(ts)-32 and len(ts)<=6144 and ts[s:s+n]==overrides[k]
             contexts=[tuple(views[w]['tokens'][:views[w]['start']]) for w in 'ABZ']
             if len(set(contexts))!=3:valid=False
-            spans.append(dict(id=fingerprint('two-span-v1',entry['ordinal'],k),passage=k,length=n,views=views))
+            spans.append(dict(id=fingerprint((namespace+'-span') if namespace else 'two-span-v1',entry['ordinal'],k),passage=k,length=n,views=views))
             visible.append(dict(passage=k,length=n,article_sha256=article[k],sources=source,
                                 rendered_views={w:fingerprint(v) for w,v in views.items()}))
         if not valid:
@@ -126,7 +140,7 @@ def build():
         assert spans[0]['views']['Z']['tokens']==spans[1]['views']['Z']['tokens']
         ordered=sorted((s['views']['Z']['start'],s['length']) for s in spans)
         assert ordered[0][0]+ordered[0][1]<=ordered[1][0]
-        ident=fingerprint('two-span-request-v1',entry['session'],entry['ordinal'],entry['focal'])
+        ident=fingerprint((namespace+'-req') if namespace else 'two-span-request-v1',entry['session'],entry['ordinal'],entry['focal'])
         target=visible[0]['sources']['Z'];assert target not in used_targets;used_targets.add(target)
         for span in visible:
             assert span['sources']['Z']==target
@@ -143,10 +157,10 @@ def build():
             base=dict(id=s['id'],length=s['length'])
             history.append(dict(base,views={w:s['views'][w] for w in ('A','A2','B','B2')}))
             reveal.append(dict(base,views={w:s['views'][w] for w in 'ABZ'}))
-    p=PRIVATE/'multi-passage';p.mkdir(exist_ok=True);files={}
+    p=root;p.mkdir(exist_ok=True);files={}
     for name,content in [('tasks',tasks),('history',history),('reveal',reveal)]:
         path=p/(name+'.json.gz');atomic_json(path,content);files[name]=digest(path)
-    return dict(protocol=digest(PROTOCOL),roster_source=digest(OUT/'multi-passage-pair-results.json'),
+    return dict(protocol=digest(protocol),roster_source=digest(source_file),
                 released_trace=digest(SOURCE),tokenizer=digest(ENC),corpus=digest(CORPUS),private=files,
                 initially_selected=len(roster),aliases_removed=aliases,retained=len(tasks),
                 new_support_articles=len({s['article_sha256'] for r in manifest for s in r['spans']}),

@@ -42,7 +42,7 @@ def scp(args):
 
 
 def label(layout):
-    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device','row-history':'row-history-device','volatility':'volatility-device','capacity-transfer':'capacity-transfer-device','multi-passage':'multi-passage-device','multi-qa':'multi-qa-device','topic':'topic-device','question':'question-device'}[layout]
+    return {'swe':'device','rag':'rag-device','factor':'factor-device','transport':'transport-device','row-history':'row-history-device','volatility':'volatility-device','capacity-transfer':'capacity-transfer-device','multi-passage':'multi-passage-device','multi-qa':'multi-qa-device','topic':'topic-device','question':'question-device','online-context':'online-context-device'}[layout]
 
 
 def stage_dir(stage,layout='swe'):
@@ -58,7 +58,7 @@ def prepare(stage):
 
 def prepare_inputs(stage,cases,layout,seal=None):
     source=stage_dir(stage,layout);source.mkdir(exist_ok=True)
-    data=dict(stage=stage,cases=cases,layout={'transport':'rag','volatility':'swe','capacity-transfer':'row-history','multi-passage':'row-history','multi-qa':'row-history','topic':'row-history','question':'question'}.get(layout,layout))
+    data=dict(stage=stage,cases=cases,layout={'transport':'rag','volatility':'swe','capacity-transfer':'row-history','multi-passage':'row-history','multi-qa':'row-history','topic':'row-history','question':'question','online-context':'row-history'}.get(layout,layout))
     if stage=='reveal':
         assert seal and len(seal)==64
         data['decision_sha256']=seal
@@ -89,7 +89,7 @@ def submit(stage,layout='swe'):
     paths=[source/n for n in ('probe.json.gz','kv_causal_tool_probe.py','causal_tool_probe.sbatch','kv_executor.py','kv_packed_prefill.py','checksums')]
     scp([*paths,'nano5:'+remote+'/'])
     # Save the job marker on Nano5 as well in case the connection drops after submission.
-    wall=' --time=00:03:00' if layout in ('rag','factor','transport','row-history','capacity-transfer','multi-passage','multi-qa','topic','question') else ''
+    wall=' --time=00:03:00' if layout in ('rag','factor','transport','row-history','capacity-transfer','multi-passage','multi-qa','topic','question','online-context') else ''
     command='cd '+shlex.quote(remote)+' && ln -s '+shlex.quote(model)+' model && sbatch --parsable'+wall+' causal_tool_probe.sbatch > submitted-id && cat submitted-id'
     (source/'submit-attempt').write_text(remote+'\n')
     job=ssh(command,timeout=115)
@@ -165,7 +165,7 @@ def report():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('prepare','submit','collect','freeze','report'));p.add_argument('stage',nargs='?',choices=('history','reveal'))
-    p.add_argument('--layout',choices=('swe','rag','factor','transport','row-history','volatility','capacity-transfer','multi-passage','multi-qa','topic','question'),default='swe');a=p.parse_args()
+    p.add_argument('--layout',choices=('swe','rag','factor','transport','row-history','volatility','capacity-transfer','multi-passage','multi-qa','topic','question','online-context'),default='swe');a=p.parse_args()
     if a.action=='freeze':
         data=decisions();target=OUT/'device-lock.json'
         if target.exists():assert read(target)==data
