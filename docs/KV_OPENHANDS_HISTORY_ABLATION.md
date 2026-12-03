@@ -56,6 +56,14 @@ B turned fresh into verification twice and lost on both. C avoided B's DVC loss 
 
 With equal waits, selective feedback saved **0.59 ms** per issue (−0.27 to +2.02 ms) and B cost **0.64 ms** versus A (−1.92 to 0.00 ms in savings). C versus B still lacks the two equal-wait-only routes. For the next independent study, keep ordinary prefix caching available and measure how often the veto finds expensive verification on cumulative prompts. Report donor selection separately so a rare successful veto cannot mask its cost. [All completed comparisons](../results/kv/openhands_loops/openhands-ablation-replay-results.json)
 
+## Which part of the design beats fresh execution?
+
+On the same 26 cropped eligible requests, the origin-only router saved **13.63 ms/request** over shortest-wait fresh (95% issue interval 9.12–18.03). It chose verified execution 18 times. Full-context metadata saved **12.56 ms** (7.27–17.51) with 20 verifications. Selective history saved **13.13 ms** (8.36–17.76) with 19 verifications. These are directly measured paired contrasts, each against fresh. Medians of paired route differences can differ from differences of separately aggregated medians.
+
+As a retrospective diagnostic, apply the selective router's already sealed equal-wait choices to the actual modeled replay waits, holding donor availability fixed. It chooses the longer queue nine times. Giving the router the modeled waits changes those nine actions and saves 28.10 ms/request over that queue-blind variant (10.79–46.83). The informed router always picks a worker tied for shortest wait on this sample. This identifies the cost of ignoring waits on the frozen trace. Whether a learned worker choice improves on always taking a shortest queue still requires a matched test. The always-verify policy on the shortest queue, with the original parity for ties, lacks timings on six of 26 requests.
+
+The proposed design forecasts accepted rows for each resident interior span, translates that forecast to expected verifier savings on the target hardware, and compares worker and execution mode before dispatch. History is an optional input. Published work provides precedents for hit-rate scheduling with selective recomputation, for context-conditioned chunk reuse, and for prefix-aware load balancing. Our candidate contribution is how a per-donor forecast enters the worker and mode decision. An external comparison should give all reuse-capable routers the same executor and compare against ordinary prefix execution on cumulative prompts. [KVShare](https://arxiv.org/html/2503.16525v2) · [Cache-Craft](https://arxiv.org/abs/2502.15734) · [Preble](https://arxiv.org/abs/2407.00023)
+
 ## Reproduction
 
 From the study checkout with the existing private trace inputs and original measurement receipts available locally:
@@ -68,6 +76,7 @@ py=../kv-e1-inputs/.pilot-env/bin/python
 "$py" -m analysis.kv_openhands_history_ablation report
 "$py" -m analysis.kv_openhands_missing_routes prepare
 "$py" -m analysis.kv_openhands_missing_routes report
+"$py" -m analysis.kv_openhands_fresh_comparators
 "$py" -m unittest discover -s tests -q
 ```
 
