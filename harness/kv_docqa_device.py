@@ -1,0 +1,158 @@
+"""Replay sealed short-QA work on two H100s. Inputs and output traces are offline."""
+
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from functools import lru_cache
+
+import torch
+from kv_cumulative_prefix import forward, donor_state
+from kv_executor import load_hf
+from kv_matched_prefix_service import qualify
+from kv_scale_receiver import verified, cached_prefix, save, math_decode
+
+
+@torch.inference_mode()
+def measure(rank, mode):
+    assert torch.cuda.device_count() == 1 and "H100" in torch.cuda.get_device_name()
+    model, _ = load_hf("model", "cuda", "bfloat16")
+    with gzip.open("packet.json.gz", "rt") as f:
+        packet = json.load(f)
+    views = packet["views"]
+
+    def view(ix):
+        return views[str(ix)]
+
+    @lru_cache(maxsize=6)
+    def origin(ix, n):
+        old = view(ix)
+        cut = old["start"] + n
+        data = dict(tokens=old["tokens"][:cut], start=old["start"])
+        return data, donor_state(model, data, n)
+
+    results = []
+    for j, t in enumerate(packet["tasks"]):
+        if mode == "past" and j % 2 != rank:
+            continue
+        i, n = t["i"], t["n"]
+        v = view(i)
+        e = dict(tokens=v["tokens"], start=v["start"], length=n)
+        row = dict(i=i, n=n)
+
+        def setup(w, verify):
+            p = t["pre"][w]
+            z = cached_prefix(model, e["tokens"], p)
+            if verify:
+                k = t["orig"][w]
+                assert k < i and p <= e["start"]
+                o, ds = origin(k, n)
+                assert (
+                    o["tokens"][o["start"] :]
+                    == e["tokens"][e["start"] : e["start"] + n]
+                )
+                return z, o, ds
+            return z, None, None
+
+        if mode == "past":
+            w = t["w"]
+            z, o, ds = setup(w, True)
+            if j % 32 in (0, 1):
+                assert t["pre"][w] > 0
+                chk, _, _, _ = qualify(
+                    model, e, dict(prefix=t["pre"][w]), decode=math_decode
+                )
+                row["control"] = chk["passed"]
+            _, cache, scores = verified(model, e, o, ds, z, packet["tau"])
+            assert len(scores) == n and cache.get_seq_length() == len(e["tokens"])
+            row.update(failed=int((scores > packet["tau"]).sum()), w=w)
+            del cache
+        else:
+            acts = sorted(set(t["choices"].values()))
+            states = {
+                w: setup(w, 2 * w + 1 in acts) for w in sorted({a // 2 for a in acts})
+            }
+
+            def execute(a):
+                w = a // 2
+                z, o, ds = states[w]
+                if a % 2:
+                    return verified(model, e, o, ds, z, packet["tau"])
+                return (*forward(model, e["tokens"][t["pre"][w] :], z), None)
+
+            quality = {}
+            for w, (z, _, _) in states.items():
+                if 2 * w + 1 in acts:
+                    p = t["pre"][w]
+                    base, _ = forward(model, e["tokens"][p:], z)
+                    ctrl = None
+                    if rank == 0 and p > 0:
+                        chk, _, _, _ = qualify(
+                            model, e, dict(prefix=p), decode=math_decode
+                        )
+                        ctrl = chk["passed"]
+                    approx, cache, _ = execute(2 * w + 1)
+                    assert cache.get_seq_length() == len(e["tokens"])
+                    quality[w] = dict(
+                        forced_fresh=ctrl,
+                        same=int(base.argmax()) == int(approx.argmax()),
+                        maxlogit=float((base - approx).abs().max()),
+                    )
+                    del cache
+            times = {a: [] for a in acts}
+            for rep in range(-1, 2):
+                for a in acts if (rep + rank + j) % 2 else acts[::-1]:
+                    torch.cuda.synchronize()
+                    start = time.perf_counter_ns()
+                    lg, cache, _ = execute(a)
+                    torch.cuda.synchronize()
+                    elapsed = (time.perf_counter_ns() - start) / 1e6
+                    assert cache.get_seq_length() == len(e["tokens"])
+                    if rep >= 0:
+                        times[a].append(elapsed)
+                    del lg, cache
+            row.update(ms=times, quality=quality)
+        results.append(row)
+        if len(results) % 100 == 0:
+            print(mode, rank, len(results), flush=True)
+    out = dict(
+        rank=rank,
+        uuid=str(torch.cuda.get_device_properties(0).uuid),
+        device=torch.cuda.get_device_name(),
+        job=os.environ["SLURM_JOB_ID"],
+        mode=mode,
+        seal=packet["seal"],
+        rows=results,
+    )
+    save(Path(f"card-{rank}.json"), out)
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1]
+    if len(sys.argv) > 2:
+        measure(int(sys.argv[2]), mode)
+    else:
+        ids = os.environ["CUDA_VISIBLE_DEVICES"].split(",")
+        assert len(ids) == 2 and torch.cuda.device_count() == 2
+        procs = []
+        try:
+            for i, d in enumerate(ids):
+                procs.append(
+                    subprocess.Popen(
+                        [sys.executable, __file__, mode, str(i)],
+                        env=dict(os.environ, CUDA_VISIBLE_DEVICES=d),
+                    )
+                )
+            if any(p.wait() != 0 for p in procs):
+                raise RuntimeError("receiver failed")
+        finally:
+            for p in procs:
+                if p.poll() is None:
+                    p.terminate()
+                    p.wait()
+        cards = [json.loads(Path(f"card-{i}.json").read_text()) for i in range(2)]
+        assert len({x["uuid"] for x in cards}) == 2
+        save(Path("result.json"), dict(cards=cards))
