@@ -247,9 +247,9 @@ def collect_or_submit(stage, seal, output, action):
         print("No GPU measurements required for", stage)
         return
     if action == "submit":
-        submit(PRIVATE / stage, stage, 5, publication=OUT)
+        submit(PRIVATE / stage, stage, 5, publication=seal.parent)
     else:
-        collect(PRIVATE / stage, stage, seal, output, publication=OUT)
+        collect(PRIVATE / stage, stage, seal, output, publication=seal.parent)
 
 
 if __name__ == "__main__":

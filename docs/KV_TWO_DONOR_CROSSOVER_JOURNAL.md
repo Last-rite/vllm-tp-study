@@ -15,3 +15,7 @@ The five earlier complete two-donor measurements included one natural service cr
 The combined prior-only roster contains 24 distinct pairs for 15 incoming cases, including the supplementary natural arrival. Every staged token hash and shared candidate span matched its manifest. The focal prompt hashes and the origin/prior packet are disjoint. The CPU experiments and archive reanalysis have finished. The prospective GPU stage awaits a new authenticated Nano5 session. [Research handoff](KV_TWO_DONOR_CROSSOVER.md)
 
 I reran the entire local screen from the prepared trace packets and reproduced seven selection, input, audit and results artifacts byte-for-byte. All 151 repository tests passed. Two isolated test fixtures also exercised subsequent decision locking and service roster generation at the extreme prior counts; neither fixture contributed data to the experiment.
+
+## Start the prospective H100 run
+
+Job 515239 was submitted with the checksum-verified, 24-pair prior-only packet. I found that the shared submission helper wrote its local receipt into the previous experiment's results directory. I matched the receipt to the job ID and the input digest, moved it alongside this experiment's manifest, and changed the helper to derive the destination from the manifest. The existing allocation supplies the measurements. Before opening the outcomes I also recorded an explanatory direct carry-forward comparator and a hindsight count-to-service diagnostic. [Diagnostic design](../results/kv/two_donor_crossover/hardware-diagnostics.md)
