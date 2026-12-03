@@ -40,7 +40,7 @@ def blocks(data, index):
     return tuple(out)
 
 
-def make_turns(issue, m, ids, layout, index):
+def make_turns(issue, m, ids, layout, index, *, specs=SPECS):
     blob = ids.tobytes()
     full = blocks(blob, index) if layout == "append" else None
     turns = []
@@ -62,7 +62,7 @@ def make_turns(issue, m, ids, layout, index):
             )
 
         units = []
-        for n, pos in SPECS:
+        for n, pos in specs:
             start = lo if pos == "first" else hi - 32 - n
             if lo < 0 or hi - lo < n + 32 or start < a or start + n > end - 32:
                 units.append(None)
@@ -151,7 +151,7 @@ class Sidecar:
             bank.move_to_end(u)
 
 
-def simulate(group, fan, ignore_prefix=False, observe=None):
+def simulate(group, fan, ignore_prefix=False, observe=None, *, specs=SPECS, placement=None):
     ready = []
     done = []
     serial = 0
@@ -164,7 +164,7 @@ def simulate(group, fan, ignore_prefix=False, observe=None):
                 serial += 1
     free = [0, 0]
     cache = [PrefixCache(32768), PrefixCache(32768)]
-    arms = [Sidecar(n) for n, pos in SPECS]
+    arms = [Sidecar(n) for n, pos in specs]
     counts = Counter()
     fractions = []
     ix = 0
@@ -178,14 +178,17 @@ def simulate(group, fan, ignore_prefix=False, observe=None):
         run, t = stream[k]
         e = t.e
         pre = [BLOCK * c.match(e) for c in cache]
-        rank = min(
-            range(2),
-            key=lambda w: (
-                max(0, free[w] - now) - 140 * pre[w] / e.length,
-                -pre[w],
-                w != ix % 2,
-            ),
-        )
+        if placement is None:
+            rank = min(
+                range(2),
+                key=lambda w: (
+                    max(0, free[w] - now) - 140 * pre[w] / e.length,
+                    -pre[w],
+                    w != ix % 2,
+                ),
+            )
+        else:
+            rank = placement(free, now)
         p = pre[rank]
         counts.update(
             arrivals=1,

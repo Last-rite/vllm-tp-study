@@ -1,0 +1,321 @@
+{
+  "choices": "136828ab6adba824f56d1d5d4fb3fdd4c56a86c140d68b58c4776c95909ef54d",
+  "feedback_over": {
+    "fixed_verify": {
+      "changes": 0,
+      "complete_mean": 0.0,
+      "leave_one_repo_out": {
+        "Project-MONAI__MONAI": 0.0,
+        "iterative__dvc": 0.0,
+        "pandas-dev__pandas": 0.0,
+        "pydantic__pydantic": 0.0
+      },
+      "resolved": 14,
+      "resolved_stats": {
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "unresolved": []
+    },
+    "oracle": {
+      "changes": 0,
+      "complete_mean": 0.0,
+      "leave_one_repo_out": {
+        "Project-MONAI__MONAI": 0.0,
+        "iterative__dvc": 0.0,
+        "pandas-dev__pandas": 0.0,
+        "pydantic__pydantic": 0.0
+      },
+      "resolved": 14,
+      "resolved_stats": {
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "unresolved": []
+    },
+    "prefix": {
+      "changes": 14,
+      "complete_mean": 58.39852221428571,
+      "leave_one_repo_out": {
+        "Project-MONAI__MONAI": 53.72839414285714,
+        "iterative__dvc": 57.15184940909091,
+        "pandas-dev__pandas": 56.871464499999995,
+        "pydantic__pydantic": 64.42179927272728
+      },
+      "resolved": 14,
+      "resolved_stats": {
+        "interval95": [
+          46.12578882232144,
+          69.77729976964285
+        ],
+        "mean": 58.39852221428571
+      },
+      "unresolved": []
+    },
+    "text": {
+      "changes": 0,
+      "complete_mean": 0.0,
+      "leave_one_repo_out": {
+        "Project-MONAI__MONAI": 0.0,
+        "iterative__dvc": 0.0,
+        "pandas-dev__pandas": 0.0,
+        "pydantic__pydantic": 0.0
+      },
+      "resolved": 14,
+      "resolved_stats": {
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "unresolved": []
+    }
+  },
+  "forecast_mae_ms": {
+    "feedback": 9.940680130346367,
+    "text": 10.796655934969204
+  },
+  "headroom_over_fixed_verify_ms": 0.0,
+  "prefix_wins": 0,
+  "quality": {
+    "feedback": {
+      "different_top": 4,
+      "positions": 56
+    },
+    "fixed_verify": {
+      "different_top": 4,
+      "positions": 56
+    },
+    "prefix": {
+      "different_top": 0,
+      "positions": 56
+    },
+    "text": {
+      "different_top": 4,
+      "positions": 56
+    }
+  },
+  "rows": [
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 56.64294921952022,
+      "gain_ms": 50.2197935,
+      "issue": "iterative__dvc-4785",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "iterative__dvc",
+      "text": true,
+      "text_ms": 57.85758849562378,
+      "tool": "execute_bash"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 71.65627189203919,
+      "gain_ms": 67.59562399999999,
+      "issue": "Project-MONAI__MONAI-2061",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "Project-MONAI__MONAI",
+      "text": true,
+      "text_ms": 71.96219281516795,
+      "tool": "execute_bash"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 49.96917621944217,
+      "gain_ms": 51.8151255,
+      "issue": "pydantic__pydantic-6043",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "pydantic__pydantic",
+      "text": true,
+      "text_ms": 52.15307317418318,
+      "tool": "execute_bash"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 87.7163612507548,
+      "gain_ms": 75.57070149999998,
+      "issue": "Project-MONAI__MONAI-3326",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "Project-MONAI__MONAI",
+      "text": true,
+      "text_ms": 87.57322252417791,
+      "tool": "execute_bash"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 84.24667555427854,
+      "gain_ms": 68.5115825,
+      "issue": "Project-MONAI__MONAI-3205",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "Project-MONAI__MONAI",
+      "text": true,
+      "text_ms": 85.15910509813972,
+      "tool": "execute_bash"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 57.86879033970461,
+      "gain_ms": 54.6807405,
+      "issue": "Project-MONAI__MONAI-1121",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "Project-MONAI__MONAI",
+      "text": true,
+      "text_ms": 61.47860991627502,
+      "tool": "execute_bash"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 79.02891650261063,
+      "gain_ms": 95.521984,
+      "issue": "Project-MONAI__MONAI-3566",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "Project-MONAI__MONAI",
+      "text": true,
+      "text_ms": 79.05498959569347,
+      "tool": "execute_bash"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 82.54537662997522,
+      "gain_ms": 78.25027250000002,
+      "issue": "pandas-dev__pandas-48106",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "pandas-dev__pandas",
+      "text": true,
+      "text_ms": 80.73947152807705,
+      "tool": "editor.view"
+    },
+    {
+      "different_verified_top": 1,
+      "feedback": true,
+      "feedback_ms": 81.13790457754602,
+      "gain_ms": 82.033092,
+      "issue": "iterative__dvc-1877",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "iterative__dvc",
+      "text": true,
+      "text_ms": 81.04917995262959,
+      "tool": "editor.view"
+    },
+    {
+      "different_verified_top": 1,
+      "feedback": true,
+      "feedback_ms": 68.83954660603756,
+      "gain_ms": 69.82798650000002,
+      "issue": "Project-MONAI__MONAI-3547",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "Project-MONAI__MONAI",
+      "text": true,
+      "text_ms": 69.77147732928593,
+      "tool": "editor.view"
+    },
+    {
+      "different_verified_top": 1,
+      "feedback": true,
+      "feedback_ms": 49.216623121452635,
+      "gain_ms": 27.941221,
+      "issue": "pydantic__pydantic-8316",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "pydantic__pydantic",
+      "text": true,
+      "text_ms": 50.97244138279481,
+      "tool": "editor.view"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 58.190029223741895,
+      "gain_ms": 56.65608199999999,
+      "issue": "iterative__dvc-4124",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "iterative__dvc",
+      "text": true,
+      "text_ms": 57.37566286313732,
+      "tool": "editor.view"
+    },
+    {
+      "different_verified_top": 0,
+      "feedback": true,
+      "feedback_ms": 48.694898965520714,
+      "gain_ms": 9.77193299999999,
+      "issue": "Project-MONAI__MONAI-907",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "Project-MONAI__MONAI",
+      "text": true,
+      "text_ms": 53.96140273942957,
+      "tool": "editor.view"
+    },
+    {
+      "different_verified_top": 1,
+      "feedback": true,
+      "feedback_ms": 40.55002453349765,
+      "gain_ms": 29.183172500000005,
+      "issue": "pydantic__pydantic-6283",
+      "no_usable_history": false,
+      "positions": 4,
+      "qualified": true,
+      "repo": "pydantic__pydantic",
+      "text": true,
+      "text_ms": 44.6092454301715,
+      "tool": "editor.view"
+    }
+  ],
+  "test": "7f3c3805c9321b2e898075ab57c550265ea91a7ff6ce475b47ab4e1199eb714b",
+  "verified_saving_by_tool": {
+    "editor.view": {
+      "interval95": [
+        30.832249285714283,
+        69.236608
+      ],
+      "mean": 50.52339421428571
+    },
+    "execute_bash": {
+      "interval95": [
+        56.20899535714286,
+        78.22109928571429
+      ],
+      "mean": 66.27365021428571
+    }
+  },
+  "verify_wins": 14
+}

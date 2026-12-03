@@ -1,0 +1,6151 @@
+{
+  "counts": {
+    "editor.create": {
+      "calls": 4722
+    },
+    "editor.insert": {
+      "calls": 2356
+    },
+    "editor.other": {
+      "calls": 17
+    },
+    "editor.str_replace": {
+      "calls": 18598
+    },
+    "editor.undo_edit": {
+      "any_ready": 383,
+      "calls": 1355,
+      "chosen_ready": 299
+    },
+    "editor.view": {
+      "any_ready": 569,
+      "calls": 46684,
+      "chosen_ready": 364,
+      "eligible_new_arrivals": 99,
+      "fits_receiver": 225
+    },
+    "execute_bash": {
+      "any_ready": 152,
+      "calls": 24397,
+      "chosen_ready": 114,
+      "eligible_new_arrivals": 26,
+      "fits_receiver": 28
+    },
+    "no-tool": {
+      "calls": 16332
+    }
+  },
+  "eligible": [
+    {
+      "arrival": 18536,
+      "both_prefixes": [
+        2000,
+        1696
+      ],
+      "gap_ms": -21,
+      "issue": "getmoto__moto-6308",
+      "length": 7828,
+      "origin": {
+        "completed": 9525,
+        "prefix": 1872,
+        "record": 782,
+        "start": 1911,
+        "tokens": 7697,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "prefix": 2000,
+      "previous": {
+        "completed": 11625,
+        "prefix": 1872,
+        "record": 621,
+        "start": 1911,
+        "tokens": 7697,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1114,
+      "start": 2042,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 23121,
+      "both_prefixes": [
+        1680,
+        2000
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-6308",
+      "length": 7831,
+      "origin": {
+        "completed": 9525,
+        "prefix": 1872,
+        "record": 782,
+        "start": 1911,
+        "tokens": 7697,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "prefix": 1680,
+      "previous": {
+        "completed": 18765,
+        "prefix": 2000,
+        "record": 1114,
+        "start": 2042,
+        "tokens": 7828,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1517,
+      "start": 2045,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 12694,
+      "both_prefixes": [
+        2272,
+        2112
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-10401",
+      "length": 5568,
+      "origin": {
+        "completed": 1680,
+        "prefix": 2272,
+        "record": 411,
+        "start": 2311,
+        "tokens": 5568,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "prefix": 2272,
+      "previous": {
+        "completed": 10080,
+        "prefix": 2272,
+        "record": 831,
+        "start": 2307,
+        "tokens": 5564,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1024,
+      "start": 2311,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "e27b5c238269f4d497d40f834f743351"
+    },
+    {
+      "arrival": 18423,
+      "both_prefixes": [
+        2096,
+        2272
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-10401",
+      "length": 5570,
+      "origin": {
+        "completed": 1680,
+        "prefix": 2272,
+        "record": 411,
+        "start": 2311,
+        "tokens": 5568,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "prefix": 2096,
+      "previous": {
+        "completed": 12834,
+        "prefix": 2272,
+        "record": 1024,
+        "start": 2311,
+        "tokens": 5568,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1591,
+      "start": 2313,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "e27b5c238269f4d497d40f834f743351"
+    },
+    {
+      "arrival": 22474,
+      "both_prefixes": [
+        2096,
+        2272
+      ],
+      "gap_ms": -41,
+      "issue": "python__mypy-10401",
+      "length": 5568,
+      "origin": {
+        "completed": 6440,
+        "prefix": 2272,
+        "record": 679,
+        "start": 2307,
+        "tokens": 5564,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 1
+      },
+      "prefix": 2272,
+      "previous": {
+        "completed": 13233,
+        "prefix": 2272,
+        "record": 1328,
+        "start": 2323,
+        "tokens": 5580,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 4329,
+      "start": 2311,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "e27b5c238269f4d497d40f834f743351"
+    },
+    {
+      "arrival": 23730,
+      "both_prefixes": [
+        2272,
+        2096
+      ],
+      "gap_ms": 18,
+      "issue": "python__mypy-10401",
+      "length": 5564,
+      "origin": {
+        "completed": 1680,
+        "prefix": 2272,
+        "record": 411,
+        "start": 2311,
+        "tokens": 5568,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "prefix": 2272,
+      "previous": {
+        "completed": 18563,
+        "prefix": 2096,
+        "record": 1591,
+        "start": 2313,
+        "tokens": 5570,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 2613,
+      "start": 2307,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "e27b5c238269f4d497d40f834f743351"
+    },
+    {
+      "arrival": 23550,
+      "both_prefixes": [
+        2448,
+        944
+      ],
+      "gap_ms": -105,
+      "issue": "getmoto__moto-7273",
+      "length": 8236,
+      "origin": {
+        "completed": 2669,
+        "prefix": 2464,
+        "record": 167,
+        "start": 2507,
+        "tokens": 8249,
+        "turn": 4,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "prefix": 2448,
+      "previous": {
+        "completed": 14289,
+        "prefix": 2320,
+        "record": 632,
+        "start": 2360,
+        "tokens": 8102,
+        "turn": 3,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1022,
+      "start": 2494,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "91e2df0e94787c4ef60ff1a1776c0e24"
+    },
+    {
+      "arrival": 29862,
+      "both_prefixes": [
+        2320,
+        2176
+      ],
+      "gap_ms": -70,
+      "issue": "getmoto__moto-7273",
+      "length": 8106,
+      "origin": {
+        "completed": 2669,
+        "prefix": 2464,
+        "record": 167,
+        "start": 2507,
+        "tokens": 8249,
+        "turn": 4,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "prefix": 2320,
+      "previous": {
+        "completed": 23809,
+        "prefix": 2448,
+        "record": 1022,
+        "start": 2494,
+        "tokens": 8236,
+        "turn": 4,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1530,
+      "start": 2364,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "91e2df0e94787c4ef60ff1a1776c0e24"
+    },
+    {
+      "arrival": 16970,
+      "both_prefixes": [
+        2688,
+        1792
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-5899",
+      "length": 8516,
+      "origin": {
+        "completed": 2526,
+        "prefix": 1984,
+        "record": 353,
+        "start": 2299,
+        "tokens": 8086,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "prefix": 2688,
+      "previous": {
+        "completed": 9666,
+        "prefix": 2112,
+        "record": 629,
+        "start": 2307,
+        "tokens": 8094,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3759,
+      "start": 2729,
+      "tool": "editor.view",
+      "turn": 6,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 10219,
+      "both_prefixes": [
+        5984,
+        6512
+      ],
+      "gap_ms": -149,
+      "issue": "iterative__dvc-9391",
+      "length": 10936,
+      "origin": {
+        "completed": 2951,
+        "prefix": 1872,
+        "record": 384,
+        "start": 6424,
+        "tokens": 10804,
+        "turn": 6,
+        "unit": "cff23238c36a2b214365ec71ab212f6e",
+        "worker": 1
+      },
+      "prefix": 6512,
+      "previous": {
+        "completed": 8470,
+        "prefix": 1392,
+        "record": 657,
+        "start": 6135,
+        "tokens": 10515,
+        "turn": 4,
+        "unit": "cff23238c36a2b214365ec71ab212f6e",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1342,
+      "start": 6556,
+      "tool": "editor.view",
+      "turn": 6,
+      "unit": "cff23238c36a2b214365ec71ab212f6e"
+    },
+    {
+      "arrival": 15910,
+      "both_prefixes": [
+        2416,
+        944
+      ],
+      "gap_ms": -136,
+      "issue": "Project-MONAI__MONAI-3566",
+      "length": 8753,
+      "origin": {
+        "completed": 5475,
+        "prefix": 2864,
+        "record": 1369,
+        "start": 2913,
+        "tokens": 9197,
+        "turn": 4,
+        "unit": "6a77231139f23718ed55893d1f66e547",
+        "worker": 1
+      },
+      "prefix": 944,
+      "previous": {
+        "completed": 7435,
+        "prefix": 3536,
+        "record": 1112,
+        "start": 3574,
+        "tokens": 9858,
+        "turn": 8,
+        "unit": "6a77231139f23718ed55893d1f66e547",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1822,
+      "start": 2469,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "6a77231139f23718ed55893d1f66e547"
+    },
+    {
+      "arrival": 16722,
+      "both_prefixes": [
+        1904,
+        2208
+      ],
+      "gap_ms": -138,
+      "issue": "getmoto__moto-5478",
+      "length": 8034,
+      "origin": {
+        "completed": 1556,
+        "prefix": 2208,
+        "record": 376,
+        "start": 2251,
+        "tokens": 8026,
+        "turn": 3,
+        "unit": "023d7c6165a0eb9a313437e13a26ce64",
+        "worker": 1
+      },
+      "prefix": 2208,
+      "previous": {
+        "completed": 5476,
+        "prefix": 2224,
+        "record": 1058,
+        "start": 2269,
+        "tokens": 8044,
+        "turn": 3,
+        "unit": "023d7c6165a0eb9a313437e13a26ce64",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3391,
+      "start": 2259,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "023d7c6165a0eb9a313437e13a26ce64"
+    },
+    {
+      "arrival": 9587,
+      "both_prefixes": [
+        1664,
+        1824
+      ],
+      "gap_ms": -74,
+      "issue": "pydantic__pydantic-6104",
+      "length": 3961,
+      "origin": {
+        "completed": 1264,
+        "prefix": 1984,
+        "record": 137,
+        "start": 2017,
+        "tokens": 4104,
+        "turn": 3,
+        "unit": "830d989ea4a6bd7ba18dd662bdb5cf36",
+        "worker": 1
+      },
+      "prefix": 1824,
+      "previous": {
+        "completed": 6024,
+        "prefix": 1648,
+        "record": 900,
+        "start": 1878,
+        "tokens": 3965,
+        "turn": 2,
+        "unit": "830d989ea4a6bd7ba18dd662bdb5cf36",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 682,
+      "start": 1874,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "830d989ea4a6bd7ba18dd662bdb5cf36"
+    },
+    {
+      "arrival": 16294,
+      "both_prefixes": [
+        3376,
+        1600
+      ],
+      "gap_ms": 48,
+      "issue": "pydantic__pydantic-6104",
+      "length": 8833,
+      "origin": {
+        "completed": 1821,
+        "prefix": 4960,
+        "record": 446,
+        "start": 4999,
+        "tokens": 10413,
+        "turn": 4,
+        "unit": "f913d3e2728a11705927f674cdf4dd2e",
+        "worker": 0
+      },
+      "prefix": 3376,
+      "previous": {
+        "completed": 10221,
+        "prefix": 4960,
+        "record": 682,
+        "start": 5003,
+        "tokens": 10417,
+        "turn": 4,
+        "unit": "f913d3e2728a11705927f674cdf4dd2e",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 4571,
+      "start": 3419,
+      "tool": "editor.view",
+      "turn": 7,
+      "unit": "f913d3e2728a11705927f674cdf4dd2e"
+    },
+    {
+      "arrival": 25017,
+      "both_prefixes": [
+        1600,
+        3056
+      ],
+      "gap_ms": -184,
+      "issue": "getmoto__moto-5701",
+      "length": 8879,
+      "origin": {
+        "completed": 1962,
+        "prefix": 944,
+        "record": 420,
+        "start": 2021,
+        "tokens": 7793,
+        "turn": 3,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "prefix": 3056,
+      "previous": {
+        "completed": 6022,
+        "prefix": 1840,
+        "record": 888,
+        "start": 2017,
+        "tokens": 7789,
+        "turn": 3,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 4071,
+      "start": 3107,
+      "tool": "editor.view",
+      "turn": 7,
+      "unit": "6946e2840426aefbd0320359882c6cc8"
+    },
+    {
+      "arrival": 8742,
+      "both_prefixes": [
+        2592,
+        2272
+      ],
+      "gap_ms": -23,
+      "issue": "python__mypy-11352",
+      "length": 5960,
+      "origin": {
+        "completed": 1820,
+        "prefix": 2736,
+        "record": 359,
+        "start": 2777,
+        "tokens": 6105,
+        "turn": 4,
+        "unit": "4df5efb56d1ab99ed8d9638cf506c994",
+        "worker": 0
+      },
+      "prefix": 2592,
+      "previous": {
+        "completed": 3640,
+        "prefix": 2304,
+        "record": 1054,
+        "start": 2490,
+        "tokens": 5818,
+        "turn": 2,
+        "unit": "4df5efb56d1ab99ed8d9638cf506c994",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 834,
+      "start": 2632,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "4df5efb56d1ab99ed8d9638cf506c994"
+    },
+    {
+      "arrival": 22251,
+      "both_prefixes": [
+        2768,
+        3120
+      ],
+      "gap_ms": -104,
+      "issue": "getmoto__moto-5417",
+      "length": 8933,
+      "origin": {
+        "completed": 2386,
+        "prefix": 3264,
+        "record": 138,
+        "start": 3307,
+        "tokens": 9085,
+        "turn": 4,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 1
+      },
+      "prefix": 3120,
+      "previous": {
+        "completed": 4066,
+        "prefix": 2976,
+        "record": 787,
+        "start": 3167,
+        "tokens": 8945,
+        "turn": 3,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1509,
+      "start": 3155,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "881d09dc2088e65d3fa763d3807ec7d0"
+    },
+    {
+      "arrival": 22998,
+      "both_prefixes": [
+        2800,
+        2992
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-5417",
+      "length": 8819,
+      "origin": {
+        "completed": 12324,
+        "prefix": 3120,
+        "record": 1343,
+        "start": 3169,
+        "tokens": 8947,
+        "turn": 3,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 0
+      },
+      "prefix": 2800,
+      "previous": {
+        "completed": 19239,
+        "prefix": 3120,
+        "record": 920,
+        "start": 3173,
+        "tokens": 8951,
+        "turn": 3,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3844,
+      "start": 3041,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "881d09dc2088e65d3fa763d3807ec7d0"
+    },
+    {
+      "arrival": 24743,
+      "both_prefixes": [
+        2816,
+        3120
+      ],
+      "gap_ms": -52,
+      "issue": "getmoto__moto-5417",
+      "length": 8945,
+      "origin": {
+        "completed": 2386,
+        "prefix": 3264,
+        "record": 138,
+        "start": 3307,
+        "tokens": 9085,
+        "turn": 4,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 1
+      },
+      "prefix": 3120,
+      "previous": {
+        "completed": 22391,
+        "prefix": 3120,
+        "record": 1509,
+        "start": 3155,
+        "tokens": 8933,
+        "turn": 3,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3353,
+      "start": 3167,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "881d09dc2088e65d3fa763d3807ec7d0"
+    },
+    {
+      "arrival": 11386,
+      "both_prefixes": [
+        1664,
+        1824
+      ],
+      "gap_ms": -138,
+      "issue": "getmoto__moto-5835",
+      "length": 7647,
+      "origin": {
+        "completed": 1545,
+        "prefix": 1808,
+        "record": 109,
+        "start": 1856,
+        "tokens": 7643,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "prefix": 1824,
+      "previous": {
+        "completed": 8965,
+        "prefix": 1824,
+        "record": 602,
+        "start": 1860,
+        "tokens": 7647,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1335,
+      "start": 1860,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 10866,
+      "both_prefixes": [
+        944,
+        4416
+      ],
+      "gap_ms": -134,
+      "issue": "iterative__dvc-1877",
+      "length": 10827,
+      "origin": {
+        "completed": 3366,
+        "prefix": 1328,
+        "record": 175,
+        "start": 4116,
+        "tokens": 10490,
+        "turn": 6,
+        "unit": "61fa48b839c28ea320632040f3632059",
+        "worker": 1
+      },
+      "prefix": 4416,
+      "previous": {
+        "completed": 10366,
+        "prefix": 944,
+        "record": 1141,
+        "start": 4037,
+        "tokens": 10411,
+        "turn": 3,
+        "unit": "61fa48b839c28ea320632040f3632059",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 915,
+      "start": 4453,
+      "tool": "editor.view",
+      "turn": 5,
+      "unit": "61fa48b839c28ea320632040f3632059"
+    },
+    {
+      "arrival": 17826,
+      "both_prefixes": [
+        1264,
+        3312
+      ],
+      "gap_ms": -55,
+      "issue": "iterative__dvc-1877",
+      "length": 9736,
+      "origin": {
+        "completed": 3366,
+        "prefix": 1328,
+        "record": 175,
+        "start": 4116,
+        "tokens": 10490,
+        "turn": 6,
+        "unit": "61fa48b839c28ea320632040f3632059",
+        "worker": 1
+      },
+      "prefix": 3312,
+      "previous": {
+        "completed": 11066,
+        "prefix": 4416,
+        "record": 915,
+        "start": 4453,
+        "tokens": 10827,
+        "turn": 5,
+        "unit": "61fa48b839c28ea320632040f3632059",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1661,
+      "start": 3362,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "61fa48b839c28ea320632040f3632059"
+    },
+    {
+      "arrival": 17905,
+      "both_prefixes": [
+        1488,
+        1264
+      ],
+      "gap_ms": 61,
+      "issue": "iterative__dvc-1877",
+      "length": 3752,
+      "origin": {
+        "completed": 1400,
+        "prefix": 1312,
+        "record": 458,
+        "start": 1536,
+        "tokens": 3750,
+        "turn": 2,
+        "unit": "318006bbdb5e2c56b27e989fa86fa167",
+        "worker": 0
+      },
+      "prefix": 1488,
+      "previous": {
+        "completed": 10080,
+        "prefix": 1488,
+        "record": 1141,
+        "start": 1534,
+        "tokens": 3748,
+        "turn": 2,
+        "unit": "318006bbdb5e2c56b27e989fa86fa167",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 3582,
+      "start": 1538,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "318006bbdb5e2c56b27e989fa86fa167"
+    },
+    {
+      "arrival": 17885,
+      "both_prefixes": [
+        1616,
+        1936
+      ],
+      "gap_ms": -85,
+      "issue": "conan-io__conan-11594",
+      "length": 4716,
+      "origin": {
+        "completed": 8729,
+        "prefix": 2096,
+        "record": 819,
+        "start": 2141,
+        "tokens": 4880,
+        "turn": 4,
+        "unit": "29e2351439fbb5189f7ee326d2f471c0",
+        "worker": 1
+      },
+      "prefix": 1936,
+      "previous": {
+        "completed": 14325,
+        "prefix": 1936,
+        "record": 1325,
+        "start": 1973,
+        "tokens": 4712,
+        "turn": 3,
+        "unit": "29e2351439fbb5189f7ee326d2f471c0",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 1600,
+      "start": 1977,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "29e2351439fbb5189f7ee326d2f471c0"
+    },
+    {
+      "arrival": 27121,
+      "both_prefixes": [
+        1616,
+        2096
+      ],
+      "gap_ms": -98,
+      "issue": "conan-io__conan-11594",
+      "length": 4870,
+      "origin": {
+        "completed": 8729,
+        "prefix": 2096,
+        "record": 819,
+        "start": 2141,
+        "tokens": 4880,
+        "turn": 4,
+        "unit": "29e2351439fbb5189f7ee326d2f471c0",
+        "worker": 1
+      },
+      "prefix": 2096,
+      "previous": {
+        "completed": 18025,
+        "prefix": 1936,
+        "record": 1600,
+        "start": 1977,
+        "tokens": 4716,
+        "turn": 3,
+        "unit": "29e2351439fbb5189f7ee326d2f471c0",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 4163,
+      "start": 2131,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "29e2351439fbb5189f7ee326d2f471c0"
+    },
+    {
+      "arrival": 20846,
+      "both_prefixes": [
+        2304,
+        1840
+      ],
+      "gap_ms": 4,
+      "issue": "getmoto__moto-6185",
+      "length": 8129,
+      "origin": {
+        "completed": 2243,
+        "prefix": 2016,
+        "record": 186,
+        "start": 2201,
+        "tokens": 7987,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "prefix": 2304,
+      "previous": {
+        "completed": 5743,
+        "prefix": 1840,
+        "record": 1268,
+        "start": 2352,
+        "tokens": 8138,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3120,
+      "start": 2343,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 28903,
+      "both_prefixes": [
+        2512,
+        944
+      ],
+      "gap_ms": 5,
+      "issue": "getmoto__moto-6470",
+      "length": 8346,
+      "origin": {
+        "completed": 20725,
+        "prefix": 944,
+        "record": 1031,
+        "start": 2411,
+        "tokens": 8199,
+        "turn": 3,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 0
+      },
+      "prefix": 2512,
+      "previous": {
+        "completed": 22825,
+        "prefix": 2512,
+        "record": 1332,
+        "start": 2562,
+        "tokens": 8350,
+        "turn": 4,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1536,
+      "start": 2558,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "525e6604b59eba85c270f6ae6a831684"
+    },
+    {
+      "arrival": 17259,
+      "both_prefixes": [
+        2016,
+        1264
+      ],
+      "gap_ms": 61,
+      "issue": "Project-MONAI__MONAI-1121",
+      "length": 5398,
+      "origin": {
+        "completed": 1830,
+        "prefix": 1696,
+        "record": 203,
+        "start": 1934,
+        "tokens": 5275,
+        "turn": 4,
+        "unit": "81dfca12d6d591f9d7337b54d93c9bc9",
+        "worker": 0
+      },
+      "prefix": 2016,
+      "previous": {
+        "completed": 13170,
+        "prefix": 1264,
+        "record": 1762,
+        "start": 1405,
+        "tokens": 4746,
+        "turn": 1,
+        "unit": "81dfca12d6d591f9d7337b54d93c9bc9",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 3240,
+      "start": 2057,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "81dfca12d6d591f9d7337b54d93c9bc9"
+    },
+    {
+      "arrival": 14742,
+      "both_prefixes": [
+        2256,
+        944
+      ],
+      "gap_ms": 2,
+      "issue": "getmoto__moto-7111",
+      "length": 8048,
+      "origin": {
+        "completed": 1557,
+        "prefix": 1984,
+        "record": 418,
+        "start": 2305,
+        "tokens": 8058,
+        "turn": 3,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "prefix": 2256,
+      "previous": {
+        "completed": 2117,
+        "prefix": 2112,
+        "record": 110,
+        "start": 2299,
+        "tokens": 8052,
+        "turn": 3,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 598,
+      "start": 2295,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "aee6385c5f3695a3356d24cc0aa265f3"
+    },
+    {
+      "arrival": 15912,
+      "both_prefixes": [
+        2240,
+        944
+      ],
+      "gap_ms": 2,
+      "issue": "getmoto__moto-7111",
+      "length": 8044,
+      "origin": {
+        "completed": 1557,
+        "prefix": 1984,
+        "record": 418,
+        "start": 2305,
+        "tokens": 8058,
+        "turn": 3,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "prefix": 2240,
+      "previous": {
+        "completed": 15137,
+        "prefix": 2256,
+        "record": 598,
+        "start": 2295,
+        "tokens": 8048,
+        "turn": 3,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1337,
+      "start": 2291,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "aee6385c5f3695a3356d24cc0aa265f3"
+    },
+    {
+      "arrival": 19417,
+      "both_prefixes": [
+        1456,
+        1568
+      ],
+      "gap_ms": -138,
+      "issue": "python__mypy-15876",
+      "length": 10038,
+      "origin": {
+        "completed": 2679,
+        "prefix": 1824,
+        "record": 417,
+        "start": 2199,
+        "tokens": 10632,
+        "turn": 5,
+        "unit": "040c4c2b70b7471be333338d9807e615",
+        "worker": 1
+      },
+      "prefix": 1568,
+      "previous": {
+        "completed": 9399,
+        "prefix": 944,
+        "record": 1330,
+        "start": 2038,
+        "tokens": 10471,
+        "turn": 4,
+        "unit": "040c4c2b70b7471be333338d9807e615",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1655,
+      "start": 1605,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "040c4c2b70b7471be333338d9807e615"
+    },
+    {
+      "arrival": 12220,
+      "both_prefixes": [
+        2000,
+        1472
+      ],
+      "gap_ms": 21,
+      "issue": "Project-MONAI__MONAI-3326",
+      "length": 8136,
+      "origin": {
+        "completed": 4345,
+        "prefix": 2160,
+        "record": 631,
+        "start": 2205,
+        "tokens": 8290,
+        "turn": 5,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "prefix": 2000,
+      "previous": {
+        "completed": 9245,
+        "prefix": 992,
+        "record": 1067,
+        "start": 2334,
+        "tokens": 8419,
+        "turn": 6,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1365,
+      "start": 2051,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "68a10656ba5b5108cd08c169efd642d9"
+    },
+    {
+      "arrival": 13331,
+      "both_prefixes": [
+        2160,
+        944
+      ],
+      "gap_ms": -86,
+      "issue": "Project-MONAI__MONAI-3326",
+      "length": 8279,
+      "origin": {
+        "completed": 4345,
+        "prefix": 2160,
+        "record": 631,
+        "start": 2205,
+        "tokens": 8290,
+        "turn": 5,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "prefix": 2160,
+      "previous": {
+        "completed": 12465,
+        "prefix": 2000,
+        "record": 1365,
+        "start": 2051,
+        "tokens": 8136,
+        "turn": 4,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1545,
+      "start": 2194,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "68a10656ba5b5108cd08c169efd642d9"
+    },
+    {
+      "arrival": 14921,
+      "both_prefixes": [
+        1552,
+        944
+      ],
+      "gap_ms": -33,
+      "issue": "Project-MONAI__MONAI-3326",
+      "length": 7679,
+      "origin": {
+        "completed": 4345,
+        "prefix": 2160,
+        "record": 631,
+        "start": 2205,
+        "tokens": 8290,
+        "turn": 5,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "prefix": 1552,
+      "previous": {
+        "completed": 13585,
+        "prefix": 2160,
+        "record": 1545,
+        "start": 2194,
+        "tokens": 8279,
+        "turn": 5,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1674,
+      "start": 1594,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "68a10656ba5b5108cd08c169efd642d9"
+    },
+    {
+      "arrival": 24802,
+      "both_prefixes": [
+        5040,
+        1328
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-10382",
+      "length": 10707,
+      "origin": {
+        "completed": 11480,
+        "prefix": 5616,
+        "record": 1059,
+        "start": 5656,
+        "tokens": 11286,
+        "turn": 7,
+        "unit": "f25171e7d6cf92a01d5ee3586fa37a17",
+        "worker": 0
+      },
+      "prefix": 5040,
+      "previous": {
+        "completed": 17064,
+        "prefix": 1360,
+        "record": 2611,
+        "start": 5091,
+        "tokens": 10721,
+        "turn": 4,
+        "unit": "f25171e7d6cf92a01d5ee3586fa37a17",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 4013,
+      "start": 5077,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "f25171e7d6cf92a01d5ee3586fa37a17"
+    },
+    {
+      "arrival": 15022,
+      "both_prefixes": [
+        2960,
+        944
+      ],
+      "gap_ms": -136,
+      "issue": "getmoto__moto-6212",
+      "length": 8794,
+      "origin": {
+        "completed": 1547,
+        "prefix": 2816,
+        "record": 170,
+        "start": 3020,
+        "tokens": 8806,
+        "turn": 3,
+        "unit": "d1a45620716da3babde9e4c35dfaa747",
+        "worker": 1
+      },
+      "prefix": 944,
+      "previous": {
+        "completed": 11627,
+        "prefix": 2688,
+        "record": 1009,
+        "start": 3014,
+        "tokens": 8800,
+        "turn": 3,
+        "unit": "d1a45620716da3babde9e4c35dfaa747",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1320,
+      "start": 3008,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "d1a45620716da3babde9e4c35dfaa747"
+    },
+    {
+      "arrival": 17945,
+      "both_prefixes": [
+        2960,
+        2816
+      ],
+      "gap_ms": -100,
+      "issue": "getmoto__moto-6212",
+      "length": 8798,
+      "origin": {
+        "completed": 1963,
+        "prefix": 2816,
+        "record": 382,
+        "start": 3010,
+        "tokens": 8796,
+        "turn": 3,
+        "unit": "d1a45620716da3babde9e4c35dfaa747",
+        "worker": 0
+      },
+      "prefix": 2960,
+      "previous": {
+        "completed": 8683,
+        "prefix": 2672,
+        "record": 790,
+        "start": 3012,
+        "tokens": 8798,
+        "turn": 3,
+        "unit": "d1a45620716da3babde9e4c35dfaa747",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1547,
+      "start": 3012,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "d1a45620716da3babde9e4c35dfaa747"
+    },
+    {
+      "arrival": 24879,
+      "both_prefixes": [
+        944,
+        2960
+      ],
+      "gap_ms": -67,
+      "issue": "getmoto__moto-6212",
+      "length": 8794,
+      "origin": {
+        "completed": 1547,
+        "prefix": 2816,
+        "record": 170,
+        "start": 3020,
+        "tokens": 8806,
+        "turn": 3,
+        "unit": "d1a45620716da3babde9e4c35dfaa747",
+        "worker": 1
+      },
+      "prefix": 2960,
+      "previous": {
+        "completed": 15267,
+        "prefix": 944,
+        "record": 1320,
+        "start": 3008,
+        "tokens": 8794,
+        "turn": 3,
+        "unit": "d1a45620716da3babde9e4c35dfaa747",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3991,
+      "start": 3008,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "d1a45620716da3babde9e4c35dfaa747"
+    },
+    {
+      "arrival": 12534,
+      "both_prefixes": [
+        2928,
+        2032
+      ],
+      "gap_ms": 0,
+      "issue": "iterative__dvc-6954",
+      "length": 6733,
+      "origin": {
+        "completed": 8961,
+        "prefix": 1808,
+        "record": 1053,
+        "start": 2292,
+        "tokens": 6058,
+        "turn": 4,
+        "unit": "2b0a5e6ab5097919426fc5b35507e443",
+        "worker": 0
+      },
+      "prefix": 2928,
+      "previous": {
+        "completed": 11961,
+        "prefix": 2096,
+        "record": 3568,
+        "start": 2139,
+        "tokens": 5905,
+        "turn": 3,
+        "unit": "2b0a5e6ab5097919426fc5b35507e443",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1799,
+      "start": 2967,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "2b0a5e6ab5097919426fc5b35507e443"
+    },
+    {
+      "arrival": 33508,
+      "both_prefixes": [
+        2112,
+        2288
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-16905",
+      "length": 10837,
+      "origin": {
+        "completed": 4627,
+        "prefix": 2144,
+        "record": 886,
+        "start": 2188,
+        "tokens": 10690,
+        "turn": 4,
+        "unit": "6576d7baa17167988271e2b761264df1",
+        "worker": 0
+      },
+      "prefix": 2112,
+      "previous": {
+        "completed": 23041,
+        "prefix": 1696,
+        "record": 1618,
+        "start": 1747,
+        "tokens": 10249,
+        "turn": 1,
+        "unit": "6576d7baa17167988271e2b761264df1",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 3452,
+      "start": 2335,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "6576d7baa17167988271e2b761264df1"
+    },
+    {
+      "arrival": 15174,
+      "both_prefixes": [
+        1968,
+        1504
+      ],
+      "gap_ms": -139,
+      "issue": "getmoto__moto-6355",
+      "length": 7807,
+      "origin": {
+        "completed": 1963,
+        "prefix": 1488,
+        "record": 184,
+        "start": 1862,
+        "tokens": 7648,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "prefix": 1504,
+      "previous": {
+        "completed": 14143,
+        "prefix": 1968,
+        "record": 798,
+        "start": 2011,
+        "tokens": 7797,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1115,
+      "start": 2021,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 9117,
+      "both_prefixes": [
+        1328,
+        4624
+      ],
+      "gap_ms": -139,
+      "issue": "dask__dask-8820",
+      "length": 11442,
+      "origin": {
+        "completed": 2102,
+        "prefix": 5264,
+        "record": 114,
+        "start": 5308,
+        "tokens": 12071,
+        "turn": 5,
+        "unit": "1cf6298fc1e5e4e209a49f331af37da7",
+        "worker": 1
+      },
+      "prefix": 4624,
+      "previous": {
+        "completed": 8061,
+        "prefix": 1360,
+        "record": 655,
+        "start": 5438,
+        "tokens": 12201,
+        "turn": 6,
+        "unit": "1cf6298fc1e5e4e209a49f331af37da7",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 1810,
+      "start": 4679,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "1cf6298fc1e5e4e209a49f331af37da7"
+    },
+    {
+      "arrival": 20329,
+      "both_prefixes": [
+        1840,
+        1360
+      ],
+      "gap_ms": 0,
+      "issue": "dask__dask-8820",
+      "length": 4942,
+      "origin": {
+        "completed": 4200,
+        "prefix": 1392,
+        "record": 1313,
+        "start": 1585,
+        "tokens": 4643,
+        "turn": 2,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "prefix": 1840,
+      "previous": {
+        "completed": 14051,
+        "prefix": 1840,
+        "record": 1056,
+        "start": 1882,
+        "tokens": 4940,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 4516,
+      "start": 1884,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "95c42ac732567145747eee44ec0cfc90"
+    },
+    {
+      "arrival": 20518,
+      "both_prefixes": [
+        5104,
+        1360
+      ],
+      "gap_ms": 0,
+      "issue": "dask__dask-8820",
+      "length": 11906,
+      "origin": {
+        "completed": 4620,
+        "prefix": 4704,
+        "record": 1313,
+        "start": 4749,
+        "tokens": 11512,
+        "turn": 3,
+        "unit": "1cf6298fc1e5e4e209a49f331af37da7",
+        "worker": 0
+      },
+      "prefix": 5104,
+      "previous": {
+        "completed": 14247,
+        "prefix": 5008,
+        "record": 1056,
+        "start": 5046,
+        "tokens": 11809,
+        "turn": 5,
+        "unit": "1cf6298fc1e5e4e209a49f331af37da7",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 4516,
+      "start": 5143,
+      "tool": "editor.view",
+      "turn": 5,
+      "unit": "1cf6298fc1e5e4e209a49f331af37da7"
+    },
+    {
+      "arrival": 14848,
+      "both_prefixes": [
+        1712,
+        1872
+      ],
+      "gap_ms": -35,
+      "issue": "python__mypy-11707",
+      "length": 5247,
+      "origin": {
+        "completed": 1411,
+        "prefix": 944,
+        "record": 383,
+        "start": 1917,
+        "tokens": 5245,
+        "turn": 2,
+        "unit": "4df5efb56d1ab99ed8d9638cf506c994",
+        "worker": 1
+      },
+      "prefix": 1872,
+      "previous": {
+        "completed": 11726,
+        "prefix": 2176,
+        "record": 1198,
+        "start": 2212,
+        "tokens": 5540,
+        "turn": 4,
+        "unit": "4df5efb56d1ab99ed8d9638cf506c994",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1573,
+      "start": 1919,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "4df5efb56d1ab99ed8d9638cf506c994"
+    },
+    {
+      "arrival": 13436,
+      "both_prefixes": [
+        2112,
+        1648
+      ],
+      "gap_ms": 0,
+      "issue": "iterative__dvc-5188",
+      "length": 5946,
+      "origin": {
+        "completed": 3221,
+        "prefix": 1824,
+        "record": 841,
+        "start": 2156,
+        "tokens": 5941,
+        "turn": 4,
+        "unit": "247e41f024e7170e4016349c2d415d8d",
+        "worker": 0
+      },
+      "prefix": 2112,
+      "previous": {
+        "completed": 10501,
+        "prefix": 2608,
+        "record": 1001,
+        "start": 2782,
+        "tokens": 6567,
+        "turn": 6,
+        "unit": "247e41f024e7170e4016349c2d415d8d",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 2823,
+      "start": 2161,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "247e41f024e7170e4016349c2d415d8d"
+    },
+    {
+      "arrival": 13622,
+      "both_prefixes": [
+        6240,
+        1648
+      ],
+      "gap_ms": 0,
+      "issue": "iterative__dvc-5188",
+      "length": 8559,
+      "origin": {
+        "completed": 3641,
+        "prefix": 6304,
+        "record": 841,
+        "start": 6346,
+        "tokens": 8620,
+        "turn": 5,
+        "unit": "0183bcbb681ced3d9bad415038474974",
+        "worker": 0
+      },
+      "prefix": 6240,
+      "previous": {
+        "completed": 10781,
+        "prefix": 6928,
+        "record": 1001,
+        "start": 6977,
+        "tokens": 9251,
+        "turn": 7,
+        "unit": "0183bcbb681ced3d9bad415038474974",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 2823,
+      "start": 6285,
+      "tool": "editor.view",
+      "turn": 5,
+      "unit": "0183bcbb681ced3d9bad415038474974"
+    },
+    {
+      "arrival": 8286,
+      "both_prefixes": [
+        1440,
+        1616
+      ],
+      "gap_ms": -122,
+      "issue": "getmoto__moto-5885",
+      "length": 7452,
+      "origin": {
+        "completed": 1687,
+        "prefix": 1760,
+        "record": 387,
+        "start": 1803,
+        "tokens": 7590,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "prefix": 1616,
+      "previous": {
+        "completed": 1967,
+        "prefix": 1472,
+        "record": 216,
+        "start": 1933,
+        "tokens": 7720,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 808,
+      "start": 1665,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 15543,
+      "both_prefixes": [
+        4128,
+        3744
+      ],
+      "gap_ms": 7,
+      "issue": "getmoto__moto-7348",
+      "length": 9909,
+      "origin": {
+        "completed": 3225,
+        "prefix": 2096,
+        "record": 848,
+        "start": 2418,
+        "tokens": 8160,
+        "turn": 3,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "prefix": 4128,
+      "previous": {
+        "completed": 9461,
+        "prefix": 2528,
+        "record": 611,
+        "start": 2571,
+        "tokens": 8313,
+        "turn": 4,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1013,
+      "start": 4168,
+      "tool": "editor.view",
+      "turn": 7,
+      "unit": "91e2df0e94787c4ef60ff1a1776c0e24"
+    },
+    {
+      "arrival": 24800,
+      "both_prefixes": [
+        2240,
+        2032
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-7348",
+      "length": 8030,
+      "origin": {
+        "completed": 3225,
+        "prefix": 2096,
+        "record": 848,
+        "start": 2418,
+        "tokens": 8160,
+        "turn": 3,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "prefix": 2240,
+      "previous": {
+        "completed": 15683,
+        "prefix": 4128,
+        "record": 1013,
+        "start": 4168,
+        "tokens": 9909,
+        "turn": 7,
+        "unit": "91e2df0e94787c4ef60ff1a1776c0e24",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3950,
+      "start": 2288,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "91e2df0e94787c4ef60ff1a1776c0e24"
+    },
+    {
+      "arrival": 20350,
+      "both_prefixes": [
+        2736,
+        2432
+      ],
+      "gap_ms": -117,
+      "issue": "getmoto__moto-5960",
+      "length": 8562,
+      "origin": {
+        "completed": 1966,
+        "prefix": 2592,
+        "record": 407,
+        "start": 2790,
+        "tokens": 8576,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "prefix": 2432,
+      "previous": {
+        "completed": 13166,
+        "prefix": 2736,
+        "record": 867,
+        "start": 2778,
+        "tokens": 8564,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1333,
+      "start": 2776,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 10971,
+      "both_prefixes": [
+        1808,
+        1520
+      ],
+      "gap_ms": 5,
+      "issue": "getmoto__moto-5865",
+      "length": 7635,
+      "origin": {
+        "completed": 1401,
+        "prefix": 1344,
+        "record": 378,
+        "start": 1565,
+        "tokens": 7352,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "prefix": 1808,
+      "previous": {
+        "completed": 2801,
+        "prefix": 1808,
+        "record": 135,
+        "start": 1848,
+        "tokens": 7635,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 959,
+      "start": 1848,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 21555,
+      "both_prefixes": [
+        4176,
+        1360
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-5865",
+      "length": 10001,
+      "origin": {
+        "completed": 1401,
+        "prefix": 1344,
+        "record": 378,
+        "start": 1565,
+        "tokens": 7352,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "prefix": 4176,
+      "previous": {
+        "completed": 11201,
+        "prefix": 1808,
+        "record": 959,
+        "start": 1848,
+        "tokens": 7635,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3994,
+      "start": 4214,
+      "tool": "editor.view",
+      "turn": 10,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 12645,
+      "both_prefixes": [
+        3088,
+        2640
+      ],
+      "gap_ms": -115,
+      "issue": "getmoto__moto-4799",
+      "length": 8876,
+      "origin": {
+        "completed": 3241,
+        "prefix": 2832,
+        "record": 624,
+        "start": 3155,
+        "tokens": 8895,
+        "turn": 4,
+        "unit": "cf44e3e5da772d5dad5de5c23f206125",
+        "worker": 1
+      },
+      "prefix": 2640,
+      "previous": {
+        "completed": 12253,
+        "prefix": 3120,
+        "record": 1044,
+        "start": 3164,
+        "tokens": 8904,
+        "turn": 4,
+        "unit": "cf44e3e5da772d5dad5de5c23f206125",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1285,
+      "start": 3136,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "cf44e3e5da772d5dad5de5c23f206125"
+    },
+    {
+      "arrival": 25003,
+      "both_prefixes": [
+        3088,
+        2672
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-4799",
+      "length": 8872,
+      "origin": {
+        "completed": 3800,
+        "prefix": 3088,
+        "record": 840,
+        "start": 3134,
+        "tokens": 8874,
+        "turn": 4,
+        "unit": "cf44e3e5da772d5dad5de5c23f206125",
+        "worker": 0
+      },
+      "prefix": 3088,
+      "previous": {
+        "completed": 18105,
+        "prefix": 2960,
+        "record": 1590,
+        "start": 3004,
+        "tokens": 8744,
+        "turn": 3,
+        "unit": "cf44e3e5da772d5dad5de5c23f206125",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3180,
+      "start": 3132,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "cf44e3e5da772d5dad5de5c23f206125"
+    },
+    {
+      "arrival": 27619,
+      "both_prefixes": [
+        8736,
+        5168
+      ],
+      "gap_ms": 0,
+      "issue": "iterative__dvc-4719",
+      "length": 11319,
+      "origin": {
+        "completed": 4760,
+        "prefix": 9232,
+        "record": 176,
+        "start": 9270,
+        "tokens": 11813,
+        "turn": 8,
+        "unit": "9e27e5fd0999baec095ac4fc5f1d5634",
+        "worker": 0
+      },
+      "prefix": 8736,
+      "previous": {
+        "completed": 23800,
+        "prefix": 5392,
+        "record": 1002,
+        "start": 9047,
+        "tokens": 11590,
+        "turn": 9,
+        "unit": "9e27e5fd0999baec095ac4fc5f1d5634",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1560,
+      "start": 8776,
+      "tool": "editor.view",
+      "turn": 7,
+      "unit": "9e27e5fd0999baec095ac4fc5f1d5634"
+    },
+    {
+      "arrival": 10954,
+      "both_prefixes": [
+        944,
+        5776
+      ],
+      "gap_ms": 2,
+      "issue": "Project-MONAI__MONAI-907",
+      "length": 8659,
+      "origin": {
+        "completed": 3921,
+        "prefix": 2464,
+        "record": 211,
+        "start": 6253,
+        "tokens": 9103,
+        "turn": 8,
+        "unit": "f31433a753ace12057591ccc398bbb8a",
+        "worker": 0
+      },
+      "prefix": 944,
+      "previous": {
+        "completed": 4341,
+        "prefix": 1424,
+        "record": 767,
+        "start": 5433,
+        "tokens": 8283,
+        "turn": 5,
+        "unit": "f31433a753ace12057591ccc398bbb8a",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1819,
+      "start": 5809,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "f31433a753ace12057591ccc398bbb8a"
+    },
+    {
+      "arrival": 15779,
+      "both_prefixes": [
+        5584,
+        4000
+      ],
+      "gap_ms": 0,
+      "issue": "Project-MONAI__MONAI-907",
+      "length": 8475,
+      "origin": {
+        "completed": 3921,
+        "prefix": 2464,
+        "record": 211,
+        "start": 6253,
+        "tokens": 9103,
+        "turn": 8,
+        "unit": "f31433a753ace12057591ccc398bbb8a",
+        "worker": 0
+      },
+      "prefix": 5584,
+      "previous": {
+        "completed": 11201,
+        "prefix": 944,
+        "record": 1819,
+        "start": 5809,
+        "tokens": 8659,
+        "turn": 2,
+        "unit": "f31433a753ace12057591ccc398bbb8a",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1134,
+      "start": 5625,
+      "tool": "editor.view",
+      "turn": 5,
+      "unit": "f31433a753ace12057591ccc398bbb8a"
+    },
+    {
+      "arrival": 13132,
+      "both_prefixes": [
+        2784,
+        5376
+      ],
+      "gap_ms": -131,
+      "issue": "iterative__dvc-1712",
+      "length": 11540,
+      "origin": {
+        "completed": 1831,
+        "prefix": 5072,
+        "record": 140,
+        "start": 5119,
+        "tokens": 11243,
+        "turn": 3,
+        "unit": "97758fee7bfc236eb8045198b19d4fb3",
+        "worker": 1
+      },
+      "prefix": 5376,
+      "previous": {
+        "completed": 10292,
+        "prefix": 5360,
+        "record": 993,
+        "start": 5412,
+        "tokens": 11536,
+        "turn": 5,
+        "unit": "97758fee7bfc236eb8045198b19d4fb3",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1533,
+      "start": 5416,
+      "tool": "editor.view",
+      "turn": 5,
+      "unit": "97758fee7bfc236eb8045198b19d4fb3"
+    },
+    {
+      "arrival": 13933,
+      "both_prefixes": [
+        1840,
+        944
+      ],
+      "gap_ms": -139,
+      "issue": "getmoto__moto-5545",
+      "length": 7664,
+      "origin": {
+        "completed": 8542,
+        "prefix": 1696,
+        "record": 1080,
+        "start": 1887,
+        "tokens": 7662,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "prefix": 944,
+      "previous": {
+        "completed": 11202,
+        "prefix": 1840,
+        "record": 791,
+        "start": 1891,
+        "tokens": 7666,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1519,
+      "start": 1889,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "6946e2840426aefbd0320359882c6cc8"
+    },
+    {
+      "arrival": 15448,
+      "both_prefixes": [
+        1840,
+        992
+      ],
+      "gap_ms": 1,
+      "issue": "getmoto__moto-5545",
+      "length": 7662,
+      "origin": {
+        "completed": 1121,
+        "prefix": 1664,
+        "record": 297,
+        "start": 1887,
+        "tokens": 7662,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 0
+      },
+      "prefix": 1840,
+      "previous": {
+        "completed": 2661,
+        "prefix": 1840,
+        "record": 600,
+        "start": 1887,
+        "tokens": 7662,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1329,
+      "start": 1887,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "6946e2840426aefbd0320359882c6cc8"
+    },
+    {
+      "arrival": 16936,
+      "both_prefixes": [
+        1664,
+        1840
+      ],
+      "gap_ms": -122,
+      "issue": "getmoto__moto-5545",
+      "length": 7664,
+      "origin": {
+        "completed": 8542,
+        "prefix": 1696,
+        "record": 1080,
+        "start": 1887,
+        "tokens": 7662,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "prefix": 1840,
+      "previous": {
+        "completed": 14142,
+        "prefix": 944,
+        "record": 1519,
+        "start": 1889,
+        "tokens": 7664,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3498,
+      "start": 1889,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "6946e2840426aefbd0320359882c6cc8"
+    },
+    {
+      "arrival": 20133,
+      "both_prefixes": [
+        1856,
+        1664
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-5545",
+      "length": 7666,
+      "origin": {
+        "completed": 1121,
+        "prefix": 1664,
+        "record": 297,
+        "start": 1887,
+        "tokens": 7662,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 0
+      },
+      "prefix": 1856,
+      "previous": {
+        "completed": 15681,
+        "prefix": 1840,
+        "record": 1329,
+        "start": 1887,
+        "tokens": 7662,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3747,
+      "start": 1891,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "6946e2840426aefbd0320359882c6cc8"
+    },
+    {
+      "arrival": 11241,
+      "both_prefixes": [
+        2208,
+        2496
+      ],
+      "gap_ms": 12,
+      "issue": "getmoto__moto-5134",
+      "length": 8325,
+      "origin": {
+        "completed": 2100,
+        "prefix": 2496,
+        "record": 414,
+        "start": 2546,
+        "tokens": 8329,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 0
+      },
+      "prefix": 2208,
+      "previous": {
+        "completed": 11200,
+        "prefix": 2512,
+        "record": 851,
+        "start": 2546,
+        "tokens": 8329,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1065,
+      "start": 2542,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "6bb4e3593df8780c33f466f72900b7ff"
+    },
+    {
+      "arrival": 17972,
+      "both_prefixes": [
+        2496,
+        2192
+      ],
+      "gap_ms": 12,
+      "issue": "getmoto__moto-5134",
+      "length": 8327,
+      "origin": {
+        "completed": 2100,
+        "prefix": 2496,
+        "record": 414,
+        "start": 2546,
+        "tokens": 8329,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 0
+      },
+      "prefix": 2496,
+      "previous": {
+        "completed": 11480,
+        "prefix": 2208,
+        "record": 1065,
+        "start": 2542,
+        "tokens": 8325,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1390,
+      "start": 2544,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "6bb4e3593df8780c33f466f72900b7ff"
+    },
+    {
+      "arrival": 31161,
+      "both_prefixes": [
+        2160,
+        2512
+      ],
+      "gap_ms": 42,
+      "issue": "getmoto__moto-5134",
+      "length": 8333,
+      "origin": {
+        "completed": 2100,
+        "prefix": 2496,
+        "record": 414,
+        "start": 2546,
+        "tokens": 8329,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 0
+      },
+      "prefix": 2160,
+      "previous": {
+        "completed": 18200,
+        "prefix": 2496,
+        "record": 1390,
+        "start": 2544,
+        "tokens": 8327,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3188,
+      "start": 2550,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "6bb4e3593df8780c33f466f72900b7ff"
+    },
+    {
+      "arrival": 36454,
+      "both_prefixes": [
+        2176,
+        2496
+      ],
+      "gap_ms": -57,
+      "issue": "getmoto__moto-5134",
+      "length": 8320,
+      "origin": {
+        "completed": 2252,
+        "prefix": 2496,
+        "record": 136,
+        "start": 2540,
+        "tokens": 8323,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 1
+      },
+      "prefix": 2496,
+      "previous": {
+        "completed": 19612,
+        "prefix": 2496,
+        "record": 1170,
+        "start": 2540,
+        "tokens": 8323,
+        "turn": 3,
+        "unit": "6bb4e3593df8780c33f466f72900b7ff",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3824,
+      "start": 2537,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "6bb4e3593df8780c33f466f72900b7ff"
+    },
+    {
+      "arrival": 11453,
+      "both_prefixes": [
+        2496,
+        2752
+      ],
+      "gap_ms": -172,
+      "issue": "Project-MONAI__MONAI-2454",
+      "length": 8781,
+      "origin": {
+        "completed": 2438,
+        "prefix": 1344,
+        "record": 143,
+        "start": 7396,
+        "tokens": 13386,
+        "turn": 5,
+        "unit": "bc4d3dcb46bbb52ee832fc1cd79b924e",
+        "worker": 1
+      },
+      "prefix": 2752,
+      "previous": {
+        "completed": 4352,
+        "prefix": 5984,
+        "record": 838,
+        "start": 6022,
+        "tokens": 12012,
+        "turn": 6,
+        "unit": "bc4d3dcb46bbb52ee832fc1cd79b924e",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 5513,
+      "start": 2791,
+      "tool": "editor.view",
+      "turn": 8,
+      "unit": "bc4d3dcb46bbb52ee832fc1cd79b924e"
+    },
+    {
+      "arrival": 18714,
+      "both_prefixes": [
+        1904,
+        1408
+      ],
+      "gap_ms": 0,
+      "issue": "pydantic__pydantic-6043",
+      "length": 4335,
+      "origin": {
+        "completed": 2662,
+        "prefix": 1952,
+        "record": 220,
+        "start": 1990,
+        "tokens": 4379,
+        "turn": 4,
+        "unit": "c06de5f4479a65e6a4284092eec74478",
+        "worker": 0
+      },
+      "prefix": 1904,
+      "previous": {
+        "completed": 12968,
+        "prefix": 2144,
+        "record": 1109,
+        "start": 2183,
+        "tokens": 4572,
+        "turn": 5,
+        "unit": "c06de5f4479a65e6a4284092eec74478",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 4694,
+      "start": 1946,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "c06de5f4479a65e6a4284092eec74478"
+    },
+    {
+      "arrival": 18892,
+      "both_prefixes": [
+        4624,
+        1408
+      ],
+      "gap_ms": 0,
+      "issue": "pydantic__pydantic-6043",
+      "length": 10024,
+      "origin": {
+        "completed": 3082,
+        "prefix": 4656,
+        "record": 220,
+        "start": 4698,
+        "tokens": 10061,
+        "turn": 5,
+        "unit": "8752a2d8453c4ef56cf9612409bf7982",
+        "worker": 0
+      },
+      "prefix": 4624,
+      "previous": {
+        "completed": 13144,
+        "prefix": 4800,
+        "record": 1109,
+        "start": 4842,
+        "tokens": 10205,
+        "turn": 6,
+        "unit": "8752a2d8453c4ef56cf9612409bf7982",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 4694,
+      "start": 4661,
+      "tool": "editor.view",
+      "turn": 5,
+      "unit": "8752a2d8453c4ef56cf9612409bf7982"
+    },
+    {
+      "arrival": 21455,
+      "both_prefixes": [
+        1824,
+        2176
+      ],
+      "gap_ms": -93,
+      "issue": "dask__dask-6801",
+      "length": 4604,
+      "origin": {
+        "completed": 1550,
+        "prefix": 1904,
+        "record": 444,
+        "start": 2091,
+        "tokens": 4472,
+        "turn": 2,
+        "unit": "5cb77a500fd8e046d6e8e35ad37c45d5",
+        "worker": 1
+      },
+      "prefix": 2176,
+      "previous": {
+        "completed": 15830,
+        "prefix": 2624,
+        "record": 1004,
+        "start": 2659,
+        "tokens": 5040,
+        "turn": 6,
+        "unit": "5cb77a500fd8e046d6e8e35ad37c45d5",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 1472,
+      "start": 2223,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "5cb77a500fd8e046d6e8e35ad37c45d5"
+    },
+    {
+      "arrival": 12392,
+      "both_prefixes": [
+        1968,
+        1424
+      ],
+      "gap_ms": 7,
+      "issue": "facebookresearch__hydra-1551",
+      "length": 9325,
+      "origin": {
+        "completed": 4349,
+        "prefix": 2160,
+        "record": 796,
+        "start": 2210,
+        "tokens": 9532,
+        "turn": 5,
+        "unit": "2b36f31fc3793603c2a7bf94e478a6b1",
+        "worker": 0
+      },
+      "prefix": 1968,
+      "previous": {
+        "completed": 12049,
+        "prefix": 1536,
+        "record": 1788,
+        "start": 1581,
+        "tokens": 8903,
+        "turn": 1,
+        "unit": "2b36f31fc3793603c2a7bf94e478a6b1",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 672,
+      "start": 2003,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "2b36f31fc3793603c2a7bf94e478a6b1"
+    },
+    {
+      "arrival": 18102,
+      "both_prefixes": [
+        1968,
+        944
+      ],
+      "gap_ms": 7,
+      "issue": "facebookresearch__hydra-1551",
+      "length": 9336,
+      "origin": {
+        "completed": 4349,
+        "prefix": 2160,
+        "record": 796,
+        "start": 2210,
+        "tokens": 9532,
+        "turn": 5,
+        "unit": "2b36f31fc3793603c2a7bf94e478a6b1",
+        "worker": 0
+      },
+      "prefix": 1968,
+      "previous": {
+        "completed": 12749,
+        "prefix": 1968,
+        "record": 672,
+        "start": 2003,
+        "tokens": 9325,
+        "turn": 4,
+        "unit": "2b36f31fc3793603c2a7bf94e478a6b1",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 1122,
+      "start": 2014,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "2b36f31fc3793603c2a7bf94e478a6b1"
+    },
+    {
+      "arrival": 29134,
+      "both_prefixes": [
+        5648,
+        1392
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-10424",
+      "length": 8944,
+      "origin": {
+        "completed": 1269,
+        "prefix": 1424,
+        "record": 430,
+        "start": 1618,
+        "tokens": 4875,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "prefix": 5648,
+      "previous": {
+        "completed": 2249,
+        "prefix": 1584,
+        "record": 185,
+        "start": 1903,
+        "tokens": 5160,
+        "turn": 4,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 4092,
+      "start": 5687,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "e27b5c238269f4d497d40f834f743351"
+    },
+    {
+      "arrival": 18140,
+      "both_prefixes": [
+        1280,
+        1408
+      ],
+      "gap_ms": 28,
+      "issue": "Project-MONAI__MONAI-3205",
+      "length": 7436,
+      "origin": {
+        "completed": 2102,
+        "prefix": 1712,
+        "record": 221,
+        "start": 1749,
+        "tokens": 7738,
+        "turn": 3,
+        "unit": "b60228c83e9926654e912ce1b6e9721d",
+        "worker": 0
+      },
+      "prefix": 1280,
+      "previous": {
+        "completed": 17362,
+        "prefix": 1888,
+        "record": 1073,
+        "start": 1935,
+        "tokens": 7924,
+        "turn": 4,
+        "unit": "b60228c83e9926654e912ce1b6e9721d",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1817,
+      "start": 1447,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "b60228c83e9926654e912ce1b6e9721d"
+    },
+    {
+      "arrival": 26891,
+      "both_prefixes": [
+        2016,
+        1328
+      ],
+      "gap_ms": 0,
+      "issue": "Project-MONAI__MONAI-3205",
+      "length": 8042,
+      "origin": {
+        "completed": 2102,
+        "prefix": 1712,
+        "record": 221,
+        "start": 1749,
+        "tokens": 7738,
+        "turn": 3,
+        "unit": "b60228c83e9926654e912ce1b6e9721d",
+        "worker": 0
+      },
+      "prefix": 2016,
+      "previous": {
+        "completed": 18342,
+        "prefix": 1280,
+        "record": 1817,
+        "start": 1447,
+        "tokens": 7436,
+        "turn": 1,
+        "unit": "b60228c83e9926654e912ce1b6e9721d",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 3228,
+      "start": 2053,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "b60228c83e9926654e912ce1b6e9721d"
+    },
+    {
+      "arrival": 20111,
+      "both_prefixes": [
+        1744,
+        2208
+      ],
+      "gap_ms": -55,
+      "issue": "getmoto__moto-6387",
+      "length": 8031,
+      "origin": {
+        "completed": 9958,
+        "prefix": 1920,
+        "record": 1019,
+        "start": 1962,
+        "tokens": 7748,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "prefix": 2208,
+      "previous": {
+        "completed": 12898,
+        "prefix": 1920,
+        "record": 810,
+        "start": 1956,
+        "tokens": 7742,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1281,
+      "start": 2245,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 35053,
+      "both_prefixes": [
+        2192,
+        1744
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-6387",
+      "length": 8025,
+      "origin": {
+        "completed": 2385,
+        "prefix": 2048,
+        "record": 346,
+        "start": 2239,
+        "tokens": 8025,
+        "turn": 4,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "prefix": 2192,
+      "previous": {
+        "completed": 16254,
+        "prefix": 1920,
+        "record": 3184,
+        "start": 1958,
+        "tokens": 7744,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3848,
+      "start": 2239,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 5256,
+      "both_prefixes": [
+        1456,
+        1632
+      ],
+      "gap_ms": 0,
+      "issue": "Project-MONAI__MONAI-3547",
+      "length": 6717,
+      "origin": {
+        "completed": 2241,
+        "prefix": 1776,
+        "record": 150,
+        "start": 2140,
+        "tokens": 7188,
+        "turn": 4,
+        "unit": "01806fcb958587c4d41eab002ee2a2a6",
+        "worker": 0
+      },
+      "prefix": 1456,
+      "previous": {
+        "completed": 5181,
+        "prefix": 1440,
+        "record": 667,
+        "start": 1661,
+        "tokens": 6709,
+        "turn": 2,
+        "unit": "01806fcb958587c4d41eab002ee2a2a6",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 839,
+      "start": 1669,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "01806fcb958587c4d41eab002ee2a2a6"
+    },
+    {
+      "arrival": 9138,
+      "both_prefixes": [
+        1616,
+        1440
+      ],
+      "gap_ms": 13,
+      "issue": "Project-MONAI__MONAI-3547",
+      "length": 6711,
+      "origin": {
+        "completed": 2241,
+        "prefix": 1776,
+        "record": 150,
+        "start": 2140,
+        "tokens": 7188,
+        "turn": 4,
+        "unit": "01806fcb958587c4d41eab002ee2a2a6",
+        "worker": 0
+      },
+      "prefix": 1616,
+      "previous": {
+        "completed": 5461,
+        "prefix": 1456,
+        "record": 839,
+        "start": 1669,
+        "tokens": 6717,
+        "turn": 2,
+        "unit": "01806fcb958587c4d41eab002ee2a2a6",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1603,
+      "start": 1663,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "01806fcb958587c4d41eab002ee2a2a6"
+    },
+    {
+      "arrival": 27259,
+      "both_prefixes": [
+        944,
+        2352
+      ],
+      "gap_ms": -183,
+      "issue": "pydantic__pydantic-8316",
+      "length": 4578,
+      "origin": {
+        "completed": 8131,
+        "prefix": 944,
+        "record": 887,
+        "start": 2111,
+        "tokens": 4286,
+        "turn": 2,
+        "unit": "cf0a592cd9355dda57b7a7a26847f12c",
+        "worker": 1
+      },
+      "prefix": 2352,
+      "previous": {
+        "completed": 9391,
+        "prefix": 944,
+        "record": 1575,
+        "start": 2107,
+        "tokens": 4282,
+        "turn": 2,
+        "unit": "cf0a592cd9355dda57b7a7a26847f12c",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 4748,
+      "start": 2403,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "cf0a592cd9355dda57b7a7a26847f12c"
+    },
+    {
+      "arrival": 6911,
+      "both_prefixes": [
+        1792,
+        1344
+      ],
+      "gap_ms": 23,
+      "issue": "iterative__dvc-4124",
+      "length": 4837,
+      "origin": {
+        "completed": 2241,
+        "prefix": 1360,
+        "record": 435,
+        "start": 1844,
+        "tokens": 4845,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "prefix": 1792,
+      "previous": {
+        "completed": 6441,
+        "prefix": 1808,
+        "record": 664,
+        "start": 1848,
+        "tokens": 4849,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1297,
+      "start": 1836,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "7d26d9d5b9382e4f5a3254989b99ca0c"
+    },
+    {
+      "arrival": 15263,
+      "both_prefixes": [
+        1808,
+        1344
+      ],
+      "gap_ms": 73,
+      "issue": "iterative__dvc-4124",
+      "length": 4848,
+      "origin": {
+        "completed": 2241,
+        "prefix": 1360,
+        "record": 435,
+        "start": 1844,
+        "tokens": 4845,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "prefix": 1808,
+      "previous": {
+        "completed": 7141,
+        "prefix": 1792,
+        "record": 1297,
+        "start": 1836,
+        "tokens": 4837,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 2561,
+      "start": 1847,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "7d26d9d5b9382e4f5a3254989b99ca0c"
+    },
+    {
+      "arrival": 15758,
+      "both_prefixes": [
+        1648,
+        1360
+      ],
+      "gap_ms": 2,
+      "issue": "iterative__dvc-4124",
+      "length": 4690,
+      "origin": {
+        "completed": 2241,
+        "prefix": 1360,
+        "record": 435,
+        "start": 1844,
+        "tokens": 4845,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "prefix": 1648,
+      "previous": {
+        "completed": 15403,
+        "prefix": 1808,
+        "record": 2561,
+        "start": 1847,
+        "tokens": 4848,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 4634,
+      "start": 1689,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "7d26d9d5b9382e4f5a3254989b99ca0c"
+    },
+    {
+      "arrival": 15955,
+      "both_prefixes": [
+        4752,
+        1360
+      ],
+      "gap_ms": -139,
+      "issue": "iterative__dvc-4124",
+      "length": 7969,
+      "origin": {
+        "completed": 3222,
+        "prefix": 5600,
+        "record": 435,
+        "start": 5645,
+        "tokens": 8819,
+        "turn": 7,
+        "unit": "4328fba1ec00e5931759d624c0b21949",
+        "worker": 1
+      },
+      "prefix": 1360,
+      "previous": {
+        "completed": 7213,
+        "prefix": 7056,
+        "record": 664,
+        "start": 7101,
+        "tokens": 10275,
+        "turn": 8,
+        "unit": "4328fba1ec00e5931759d624c0b21949",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 4634,
+      "start": 4795,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "4328fba1ec00e5931759d624c0b21949"
+    },
+    {
+      "arrival": 7138,
+      "both_prefixes": [
+        1888,
+        1728
+      ],
+      "gap_ms": 0,
+      "issue": "iterative__dvc-4785",
+      "length": 5392,
+      "origin": {
+        "completed": 2520,
+        "prefix": 1600,
+        "record": 123,
+        "start": 1923,
+        "tokens": 5382,
+        "turn": 4,
+        "unit": "fc322cd58453c67789601c32385a49ea",
+        "worker": 0
+      },
+      "prefix": 1888,
+      "previous": {
+        "completed": 3500,
+        "prefix": 1424,
+        "record": 797,
+        "start": 1927,
+        "tokens": 5386,
+        "turn": 4,
+        "unit": "fc322cd58453c67789601c32385a49ea",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1280,
+      "start": 1933,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "fc322cd58453c67789601c32385a49ea"
+    },
+    {
+      "arrival": 11251,
+      "both_prefixes": [
+        1600,
+        1424
+      ],
+      "gap_ms": 111,
+      "issue": "iterative__dvc-4785",
+      "length": 5099,
+      "origin": {
+        "completed": 2520,
+        "prefix": 1600,
+        "record": 123,
+        "start": 1923,
+        "tokens": 5382,
+        "turn": 4,
+        "unit": "fc322cd58453c67789601c32385a49ea",
+        "worker": 0
+      },
+      "prefix": 1600,
+      "previous": {
+        "completed": 7278,
+        "prefix": 1888,
+        "record": 1280,
+        "start": 1933,
+        "tokens": 5392,
+        "turn": 4,
+        "unit": "fc322cd58453c67789601c32385a49ea",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 4593,
+      "start": 1640,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "fc322cd58453c67789601c32385a49ea"
+    },
+    {
+      "arrival": 11850,
+      "both_prefixes": [
+        1904,
+        2080
+      ],
+      "gap_ms": -133,
+      "issue": "iterative__dvc-4785",
+      "length": 5042,
+      "origin": {
+        "completed": 6024,
+        "prefix": 1936,
+        "record": 666,
+        "start": 1985,
+        "tokens": 4897,
+        "turn": 4,
+        "unit": "699e5bb77837ac686c02a71ab89ac6c6",
+        "worker": 1
+      },
+      "prefix": 2080,
+      "previous": {
+        "completed": 8832,
+        "prefix": 2080,
+        "record": 997,
+        "start": 2128,
+        "tokens": 5040,
+        "turn": 5,
+        "unit": "699e5bb77837ac686c02a71ab89ac6c6",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1587,
+      "start": 2130,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "699e5bb77837ac686c02a71ab89ac6c6"
+    },
+    {
+      "arrival": 11537,
+      "both_prefixes": [
+        2848,
+        2528
+      ],
+      "gap_ms": -84,
+      "issue": "pandas-dev__pandas-48106",
+      "length": 8178,
+      "origin": {
+        "completed": 1264,
+        "prefix": 2560,
+        "record": 224,
+        "start": 2748,
+        "tokens": 8038,
+        "turn": 2,
+        "unit": "9adb73a56ff2f2313cf545ac454d4867",
+        "worker": 1
+      },
+      "prefix": 2528,
+      "previous": {
+        "completed": 2944,
+        "prefix": 2688,
+        "record": 1146,
+        "start": 2880,
+        "tokens": 8170,
+        "turn": 3,
+        "unit": "9adb73a56ff2f2313cf545ac454d4867",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "pandas-dev__pandas",
+      "source_row": 5719,
+      "start": 2888,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "9adb73a56ff2f2313cf545ac454d4867"
+    },
+    {
+      "arrival": 18696,
+      "both_prefixes": [
+        1376,
+        944
+      ],
+      "gap_ms": -136,
+      "issue": "conan-io__conan-13610",
+      "length": 9598,
+      "origin": {
+        "completed": 2107,
+        "prefix": 1664,
+        "record": 172,
+        "start": 1874,
+        "tokens": 10048,
+        "turn": 4,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "prefix": 944,
+      "previous": {
+        "completed": 15967,
+        "prefix": 1856,
+        "record": 1034,
+        "start": 1890,
+        "tokens": 10064,
+        "turn": 4,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 1805,
+      "start": 1424,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "62b6d91ae2a365d53adac911c040f0fe"
+    },
+    {
+      "arrival": 23268,
+      "both_prefixes": [
+        944,
+        1856
+      ],
+      "gap_ms": -115,
+      "issue": "conan-io__conan-13610",
+      "length": 10064,
+      "origin": {
+        "completed": 2107,
+        "prefix": 1664,
+        "record": 172,
+        "start": 1874,
+        "tokens": 10048,
+        "turn": 4,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "prefix": 1856,
+      "previous": {
+        "completed": 18907,
+        "prefix": 944,
+        "record": 1805,
+        "start": 1424,
+        "tokens": 9598,
+        "turn": 1,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 4438,
+      "start": 1890,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "62b6d91ae2a365d53adac911c040f0fe"
+    },
+    {
+      "arrival": 27057,
+      "both_prefixes": [
+        944,
+        1968
+      ],
+      "gap_ms": -45,
+      "issue": "conan-io__conan-13610",
+      "length": 10189,
+      "origin": {
+        "completed": 2107,
+        "prefix": 1664,
+        "record": 172,
+        "start": 1874,
+        "tokens": 10048,
+        "turn": 4,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "prefix": 1968,
+      "previous": {
+        "completed": 23408,
+        "prefix": 1856,
+        "record": 4438,
+        "start": 1890,
+        "tokens": 10064,
+        "turn": 4,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 3484,
+      "start": 2015,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "62b6d91ae2a365d53adac911c040f0fe"
+    },
+    {
+      "arrival": 14191,
+      "both_prefixes": [
+        1936,
+        2096
+      ],
+      "gap_ms": 0,
+      "issue": "pydantic__pydantic-6283",
+      "length": 4251,
+      "origin": {
+        "completed": 1262,
+        "prefix": 1792,
+        "record": 438,
+        "start": 1840,
+        "tokens": 3950,
+        "turn": 2,
+        "unit": "0465e261d02b31a5786ac81093d15181",
+        "worker": 0
+      },
+      "prefix": 1936,
+      "previous": {
+        "completed": 12979,
+        "prefix": 1808,
+        "record": 1376,
+        "start": 1858,
+        "tokens": 3968,
+        "turn": 2,
+        "unit": "0465e261d02b31a5786ac81093d15181",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 1579,
+      "start": 2141,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "0465e261d02b31a5786ac81093d15181"
+    },
+    {
+      "arrival": 14901,
+      "both_prefixes": [
+        4704,
+        4352
+      ],
+      "gap_ms": 1,
+      "issue": "dask__dask-8801",
+      "length": 7797,
+      "origin": {
+        "completed": 2382,
+        "prefix": 4832,
+        "record": 352,
+        "start": 4882,
+        "tokens": 7940,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "prefix": 4704,
+      "previous": {
+        "completed": 7562,
+        "prefix": 944,
+        "record": 641,
+        "start": 4884,
+        "tokens": 7942,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 1000,
+      "start": 4739,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "95c42ac732567145747eee44ec0cfc90"
+    },
+    {
+      "arrival": 21722,
+      "both_prefixes": [
+        4560,
+        4352
+      ],
+      "gap_ms": 1,
+      "issue": "dask__dask-8801",
+      "length": 7664,
+      "origin": {
+        "completed": 2382,
+        "prefix": 4832,
+        "record": 352,
+        "start": 4882,
+        "tokens": 7940,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "prefix": 4560,
+      "previous": {
+        "completed": 15262,
+        "prefix": 4704,
+        "record": 1000,
+        "start": 4739,
+        "tokens": 7797,
+        "turn": 3,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 1582,
+      "start": 4606,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "95c42ac732567145747eee44ec0cfc90"
+    },
+    {
+      "arrival": 26238,
+      "both_prefixes": [
+        4832,
+        4352
+      ],
+      "gap_ms": 1,
+      "issue": "dask__dask-8801",
+      "length": 7939,
+      "origin": {
+        "completed": 2382,
+        "prefix": 4832,
+        "record": 352,
+        "start": 4882,
+        "tokens": 7940,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "prefix": 4832,
+      "previous": {
+        "completed": 21982,
+        "prefix": 4560,
+        "record": 1582,
+        "start": 4606,
+        "tokens": 7664,
+        "turn": 2,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 4368,
+      "start": 4881,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "95c42ac732567145747eee44ec0cfc90"
+    },
+    {
+      "arrival": 27907,
+      "both_prefixes": [
+        4704,
+        4848
+      ],
+      "gap_ms": 1,
+      "issue": "dask__dask-8801",
+      "length": 7944,
+      "origin": {
+        "completed": 2382,
+        "prefix": 4832,
+        "record": 352,
+        "start": 4882,
+        "tokens": 7940,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "prefix": 4704,
+      "previous": {
+        "completed": 26462,
+        "prefix": 4832,
+        "record": 4368,
+        "start": 4881,
+        "tokens": 7939,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 3427,
+      "start": 4886,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "95c42ac732567145747eee44ec0cfc90"
+    },
+    {
+      "arrival": 13216,
+      "both_prefixes": [
+        1536,
+        5344
+      ],
+      "gap_ms": 1,
+      "issue": "python__mypy-11567",
+      "length": 10664,
+      "origin": {
+        "completed": 1400,
+        "prefix": 944,
+        "record": 259,
+        "start": 1760,
+        "tokens": 7044,
+        "turn": 2,
+        "unit": "350a38f4a96519142babd50eeb6604bb",
+        "worker": 0
+      },
+      "prefix": 1536,
+      "previous": {
+        "completed": 10360,
+        "prefix": 1536,
+        "record": 604,
+        "start": 1760,
+        "tokens": 7044,
+        "turn": 2,
+        "unit": "350a38f4a96519142babd50eeb6604bb",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1298,
+      "start": 5380,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "350a38f4a96519142babd50eeb6604bb"
+    },
+    {
+      "arrival": 21345,
+      "both_prefixes": [
+        1712,
+        1536
+      ],
+      "gap_ms": 13,
+      "issue": "python__mypy-11567",
+      "length": 5089,
+      "origin": {
+        "completed": 1540,
+        "prefix": 944,
+        "record": 129,
+        "start": 1753,
+        "tokens": 5081,
+        "turn": 2,
+        "unit": "4df5efb56d1ab99ed8d9638cf506c994",
+        "worker": 0
+      },
+      "prefix": 1712,
+      "previous": {
+        "completed": 20591,
+        "prefix": 1712,
+        "record": 4370,
+        "start": 1761,
+        "tokens": 5089,
+        "turn": 2,
+        "unit": "4df5efb56d1ab99ed8d9638cf506c994",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1514,
+      "start": 1761,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "4df5efb56d1ab99ed8d9638cf506c994"
+    },
+    {
+      "arrival": 25496,
+      "both_prefixes": [
+        1536,
+        1728
+      ],
+      "gap_ms": -30,
+      "issue": "python__mypy-11567",
+      "length": 7052,
+      "origin": {
+        "completed": 5041,
+        "prefix": 5152,
+        "record": 809,
+        "start": 5197,
+        "tokens": 10481,
+        "turn": 3,
+        "unit": "350a38f4a96519142babd50eeb6604bb",
+        "worker": 1
+      },
+      "prefix": 1728,
+      "previous": {
+        "completed": 20769,
+        "prefix": 1536,
+        "record": 4370,
+        "start": 5199,
+        "tokens": 10483,
+        "turn": 3,
+        "unit": "350a38f4a96519142babd50eeb6604bb",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 3616,
+      "start": 1768,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "350a38f4a96519142babd50eeb6604bb"
+    },
+    {
+      "arrival": 16299,
+      "both_prefixes": [
+        4160,
+        2352
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-5406",
+      "length": 9973,
+      "origin": {
+        "completed": 7894,
+        "prefix": 2128,
+        "record": 615,
+        "start": 2169,
+        "tokens": 7947,
+        "turn": 4,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 0
+      },
+      "prefix": 4160,
+      "previous": {
+        "completed": 11874,
+        "prefix": 1856,
+        "record": 1532,
+        "start": 1894,
+        "tokens": 7672,
+        "turn": 2,
+        "unit": "881d09dc2088e65d3fa763d3807ec7d0",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3947,
+      "start": 4195,
+      "tool": "editor.view",
+      "turn": 10,
+      "unit": "881d09dc2088e65d3fa763d3807ec7d0"
+    },
+    {
+      "arrival": 7781,
+      "both_prefixes": [
+        1808,
+        944
+      ],
+      "gap_ms": -139,
+      "issue": "iterative__dvc-3315",
+      "length": 4591,
+      "origin": {
+        "completed": 2112,
+        "prefix": 1808,
+        "record": 362,
+        "start": 1858,
+        "tokens": 4597,
+        "turn": 4,
+        "unit": "a7861650e77f5e4a78f34612314c4b55",
+        "worker": 1
+      },
+      "prefix": 944,
+      "previous": {
+        "completed": 4072,
+        "prefix": 1824,
+        "record": 506,
+        "start": 1860,
+        "tokens": 4599,
+        "turn": 4,
+        "unit": "a7861650e77f5e4a78f34612314c4b55",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 826,
+      "start": 1852,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "a7861650e77f5e4a78f34612314c4b55"
+    },
+    {
+      "arrival": 9306,
+      "both_prefixes": [
+        2464,
+        2304
+      ],
+      "gap_ms": -77,
+      "issue": "getmoto__moto-6157",
+      "length": 8285,
+      "origin": {
+        "completed": 1267,
+        "prefix": 2320,
+        "record": 194,
+        "start": 2371,
+        "tokens": 8157,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "prefix": 2304,
+      "previous": {
+        "completed": 3647,
+        "prefix": 2320,
+        "record": 778,
+        "start": 2519,
+        "tokens": 8305,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 486,
+      "start": 2499,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 15544,
+      "both_prefixes": [
+        2144,
+        6096
+      ],
+      "gap_ms": -132,
+      "issue": "getmoto__moto-6157",
+      "length": 11929,
+      "origin": {
+        "completed": 1267,
+        "prefix": 2320,
+        "record": 194,
+        "start": 2371,
+        "tokens": 8157,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "prefix": 6096,
+      "previous": {
+        "completed": 9446,
+        "prefix": 2304,
+        "record": 486,
+        "start": 2499,
+        "tokens": 8285,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 4004,
+      "start": 6143,
+      "tool": "editor.view",
+      "turn": 17,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 15011,
+      "both_prefixes": [
+        1680,
+        1568
+      ],
+      "gap_ms": 0,
+      "issue": "conan-io__conan-15422",
+      "length": 9855,
+      "origin": {
+        "completed": 3641,
+        "prefix": 2624,
+        "record": 162,
+        "start": 2670,
+        "tokens": 10804,
+        "turn": 7,
+        "unit": "b548bdd301e8f58375af0feaaa77de0f",
+        "worker": 0
+      },
+      "prefix": 1680,
+      "previous": {
+        "completed": 10957,
+        "prefix": 2080,
+        "record": 1319,
+        "start": 2295,
+        "tokens": 10429,
+        "turn": 5,
+        "unit": "b548bdd301e8f58375af0feaaa77de0f",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 1780,
+      "start": 1721,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "b548bdd301e8f58375af0feaaa77de0f"
+    },
+    {
+      "arrival": 12395,
+      "both_prefixes": [
+        1360,
+        1696
+      ],
+      "gap_ms": -135,
+      "issue": "facebookresearch__hydra-2290",
+      "length": 9162,
+      "origin": {
+        "completed": 2806,
+        "prefix": 1856,
+        "record": 149,
+        "start": 2088,
+        "tokens": 9508,
+        "turn": 5,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "prefix": 1696,
+      "previous": {
+        "completed": 9526,
+        "prefix": 1872,
+        "record": 675,
+        "start": 1911,
+        "tokens": 9331,
+        "turn": 4,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 1061,
+      "start": 1742,
+      "tool": "execute_bash",
+      "turn": 3,
+      "unit": "743fc80f143f2925cdf5f084a5637fed"
+    },
+    {
+      "arrival": 15346,
+      "both_prefixes": [
+        944,
+        1872
+      ],
+      "gap_ms": -135,
+      "issue": "facebookresearch__hydra-2290",
+      "length": 9334,
+      "origin": {
+        "completed": 2806,
+        "prefix": 1856,
+        "record": 149,
+        "start": 2088,
+        "tokens": 9508,
+        "turn": 5,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "prefix": 1872,
+      "previous": {
+        "completed": 12606,
+        "prefix": 1696,
+        "record": 1061,
+        "start": 1742,
+        "tokens": 9162,
+        "turn": 3,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 1355,
+      "start": 1914,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "743fc80f143f2925cdf5f084a5637fed"
+    },
+    {
+      "arrival": 17648,
+      "both_prefixes": [
+        1440,
+        1328
+      ],
+      "gap_ms": -112,
+      "issue": "facebookresearch__hydra-2290",
+      "length": 8904,
+      "origin": {
+        "completed": 2806,
+        "prefix": 1856,
+        "record": 149,
+        "start": 2088,
+        "tokens": 9508,
+        "turn": 5,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "prefix": 1328,
+      "previous": {
+        "completed": 15546,
+        "prefix": 1872,
+        "record": 1355,
+        "start": 1914,
+        "tokens": 9334,
+        "turn": 4,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 1793,
+      "start": 1484,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "743fc80f143f2925cdf5f084a5637fed"
+    },
+    {
+      "arrival": 19557,
+      "both_prefixes": [
+        1360,
+        2016
+      ],
+      "gap_ms": -93,
+      "issue": "facebookresearch__hydra-2290",
+      "length": 9484,
+      "origin": {
+        "completed": 2806,
+        "prefix": 1856,
+        "record": 149,
+        "start": 2088,
+        "tokens": 9508,
+        "turn": 5,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "prefix": 2016,
+      "previous": {
+        "completed": 17788,
+        "prefix": 1328,
+        "record": 1793,
+        "start": 1484,
+        "tokens": 8904,
+        "turn": 1,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 2700,
+      "start": 2064,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "743fc80f143f2925cdf5f084a5637fed"
+    },
+    {
+      "arrival": 19940,
+      "both_prefixes": [
+        2752,
+        2304
+      ],
+      "gap_ms": -87,
+      "issue": "facebookresearch__hydra-1915",
+      "length": 10153,
+      "origin": {
+        "completed": 5331,
+        "prefix": 944,
+        "record": 1358,
+        "start": 2237,
+        "tokens": 9594,
+        "turn": 5,
+        "unit": "4f64e79882224fedf93d5736ac8e28cf",
+        "worker": 1
+      },
+      "prefix": 2304,
+      "previous": {
+        "completed": 11911,
+        "prefix": 1616,
+        "record": 1765,
+        "start": 1651,
+        "tokens": 9008,
+        "turn": 1,
+        "unit": "4f64e79882224fedf93d5736ac8e28cf",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 5248,
+      "start": 2796,
+      "tool": "execute_bash",
+      "turn": 7,
+      "unit": "4f64e79882224fedf93d5736ac8e28cf"
+    },
+    {
+      "arrival": 17393,
+      "both_prefixes": [
+        3472,
+        3168
+      ],
+      "gap_ms": -123,
+      "issue": "getmoto__moto-6508",
+      "length": 9296,
+      "origin": {
+        "completed": 2107,
+        "prefix": 3488,
+        "record": 115,
+        "start": 3658,
+        "tokens": 9446,
+        "turn": 4,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "prefix": 3168,
+      "previous": {
+        "completed": 10647,
+        "prefix": 3472,
+        "record": 822,
+        "start": 3518,
+        "tokens": 9306,
+        "turn": 3,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1321,
+      "start": 3508,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "525e6604b59eba85c270f6ae6a831684"
+    },
+    {
+      "arrival": 17795,
+      "both_prefixes": [
+        3312,
+        3456
+      ],
+      "gap_ms": -126,
+      "issue": "getmoto__moto-6508",
+      "length": 9294,
+      "origin": {
+        "completed": 2107,
+        "prefix": 3488,
+        "record": 115,
+        "start": 3658,
+        "tokens": 9446,
+        "turn": 4,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "prefix": 3456,
+      "previous": {
+        "completed": 17533,
+        "prefix": 3168,
+        "record": 1321,
+        "start": 3508,
+        "tokens": 9296,
+        "turn": 3,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1539,
+      "start": 3506,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "525e6604b59eba85c270f6ae6a831684"
+    },
+    {
+      "arrival": 27415,
+      "both_prefixes": [
+        3472,
+        3120
+      ],
+      "gap_ms": -122,
+      "issue": "getmoto__moto-6508",
+      "length": 9306,
+      "origin": {
+        "completed": 2107,
+        "prefix": 3488,
+        "record": 115,
+        "start": 3658,
+        "tokens": 9446,
+        "turn": 4,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "prefix": 3120,
+      "previous": {
+        "completed": 17935,
+        "prefix": 3456,
+        "record": 1539,
+        "start": 3506,
+        "tokens": 9294,
+        "turn": 3,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3478,
+      "start": 3518,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "525e6604b59eba85c270f6ae6a831684"
+    },
+    {
+      "arrival": 29199,
+      "both_prefixes": [
+        3152,
+        3552
+      ],
+      "gap_ms": -119,
+      "issue": "getmoto__moto-6508",
+      "length": 9387,
+      "origin": {
+        "completed": 2107,
+        "prefix": 3488,
+        "record": 115,
+        "start": 3658,
+        "tokens": 9446,
+        "turn": 4,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "prefix": 3552,
+      "previous": {
+        "completed": 27555,
+        "prefix": 3120,
+        "record": 3478,
+        "start": 3518,
+        "tokens": 9306,
+        "turn": 3,
+        "unit": "525e6604b59eba85c270f6ae6a831684",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 3775,
+      "start": 3599,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "525e6604b59eba85c270f6ae6a831684"
+    },
+    {
+      "arrival": 10973,
+      "both_prefixes": [
+        2000,
+        1632
+      ],
+      "gap_ms": 52,
+      "issue": "Project-MONAI__MONAI-2061",
+      "length": 6730,
+      "origin": {
+        "completed": 2380,
+        "prefix": 1888,
+        "record": 204,
+        "start": 1936,
+        "tokens": 6626,
+        "turn": 4,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 0
+      },
+      "prefix": 2000,
+      "previous": {
+        "completed": 3080,
+        "prefix": 2000,
+        "record": 351,
+        "start": 2032,
+        "tokens": 6722,
+        "turn": 5,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1602,
+      "start": 2040,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "d5935b1c89f2fbd3da77353fbebfd597"
+    },
+    {
+      "arrival": 13213,
+      "both_prefixes": [
+        1312,
+        2000
+      ],
+      "gap_ms": -92,
+      "issue": "Project-MONAI__MONAI-2061",
+      "length": 6736,
+      "origin": {
+        "completed": 6729,
+        "prefix": 1856,
+        "record": 665,
+        "start": 1897,
+        "tokens": 6587,
+        "turn": 4,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 1
+      },
+      "prefix": 2000,
+      "previous": {
+        "completed": 10243,
+        "prefix": 1696,
+        "record": 853,
+        "start": 1733,
+        "tokens": 6423,
+        "turn": 3,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1370,
+      "start": 2046,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "d5935b1c89f2fbd3da77353fbebfd597"
+    },
+    {
+      "arrival": 14662,
+      "both_prefixes": [
+        1264,
+        1376
+      ],
+      "gap_ms": -68,
+      "issue": "Project-MONAI__MONAI-2061",
+      "length": 6116,
+      "origin": {
+        "completed": 6729,
+        "prefix": 1856,
+        "record": 665,
+        "start": 1897,
+        "tokens": 6587,
+        "turn": 4,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 1
+      },
+      "prefix": 1376,
+      "previous": {
+        "completed": 13353,
+        "prefix": 2000,
+        "record": 1370,
+        "start": 2046,
+        "tokens": 6736,
+        "turn": 5,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1794,
+      "start": 1426,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "d5935b1c89f2fbd3da77353fbebfd597"
+    },
+    {
+      "arrival": 14767,
+      "both_prefixes": [
+        2000,
+        1312
+      ],
+      "gap_ms": 35,
+      "issue": "Project-MONAI__MONAI-2061",
+      "length": 6730,
+      "origin": {
+        "completed": 2380,
+        "prefix": 1888,
+        "record": 204,
+        "start": 1936,
+        "tokens": 6626,
+        "turn": 4,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 0
+      },
+      "prefix": 2000,
+      "previous": {
+        "completed": 11200,
+        "prefix": 2000,
+        "record": 1602,
+        "start": 2040,
+        "tokens": 6730,
+        "turn": 5,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 2911,
+      "start": 2040,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "d5935b1c89f2fbd3da77353fbebfd597"
+    },
+    {
+      "arrival": 16760,
+      "both_prefixes": [
+        1936,
+        1632
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-5620",
+      "length": 7759,
+      "origin": {
+        "completed": 4347,
+        "prefix": 1936,
+        "record": 616,
+        "start": 1982,
+        "tokens": 7757,
+        "turn": 3,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 0
+      },
+      "prefix": 1936,
+      "previous": {
+        "completed": 5327,
+        "prefix": 1936,
+        "record": 1263,
+        "start": 2137,
+        "tokens": 7912,
+        "turn": 4,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 4309,
+      "start": 1984,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "6946e2840426aefbd0320359882c6cc8"
+    },
+    {
+      "arrival": 6620,
+      "both_prefixes": [
+        2368,
+        2688
+      ],
+      "gap_ms": 1,
+      "issue": "getmoto__moto-7105",
+      "length": 8488,
+      "origin": {
+        "completed": 1262,
+        "prefix": 2384,
+        "record": 215,
+        "start": 2603,
+        "tokens": 8356,
+        "turn": 2,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "prefix": 2368,
+      "previous": {
+        "completed": 5742,
+        "prefix": 2560,
+        "record": 903,
+        "start": 2597,
+        "tokens": 8350,
+        "turn": 2,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 607,
+      "start": 2735,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "aee6385c5f3695a3356d24cc0aa265f3"
+    },
+    {
+      "arrival": 16855,
+      "both_prefixes": [
+        2336,
+        2560
+      ],
+      "gap_ms": 1,
+      "issue": "getmoto__moto-7105",
+      "length": 8350,
+      "origin": {
+        "completed": 1262,
+        "prefix": 2384,
+        "record": 215,
+        "start": 2603,
+        "tokens": 8356,
+        "turn": 2,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "prefix": 2336,
+      "previous": {
+        "completed": 7002,
+        "prefix": 2368,
+        "record": 607,
+        "start": 2735,
+        "tokens": 8488,
+        "turn": 3,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 2574,
+      "start": 2597,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "aee6385c5f3695a3356d24cc0aa265f3"
+    },
+    {
+      "arrival": 21611,
+      "both_prefixes": [
+        2560,
+        2384
+      ],
+      "gap_ms": 0,
+      "issue": "getmoto__moto-7105",
+      "length": 8356,
+      "origin": {
+        "completed": 1262,
+        "prefix": 2384,
+        "record": 215,
+        "start": 2603,
+        "tokens": 8356,
+        "turn": 2,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "prefix": 2560,
+      "previous": {
+        "completed": 17222,
+        "prefix": 2336,
+        "record": 2574,
+        "start": 2597,
+        "tokens": 8350,
+        "turn": 2,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 4114,
+      "start": 2603,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "aee6385c5f3695a3356d24cc0aa265f3"
+    },
+    {
+      "arrival": 20007,
+      "both_prefixes": [
+        2224,
+        1744
+      ],
+      "gap_ms": 37,
+      "issue": "iterative__dvc-3527",
+      "length": 5026,
+      "origin": {
+        "completed": 1544,
+        "prefix": 1760,
+        "record": 432,
+        "start": 1966,
+        "tokens": 4725,
+        "turn": 2,
+        "unit": "05623049a60c62543840768e30bcbd4b",
+        "worker": 0
+      },
+      "prefix": 2224,
+      "previous": {
+        "completed": 11484,
+        "prefix": 944,
+        "record": 636,
+        "start": 2265,
+        "tokens": 5024,
+        "turn": 4,
+        "unit": "05623049a60c62543840768e30bcbd4b",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1534,
+      "start": 2267,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "05623049a60c62543840768e30bcbd4b"
+    },
+    {
+      "arrival": 30508,
+      "both_prefixes": [
+        2224,
+        1744
+      ],
+      "gap_ms": 0,
+      "issue": "iterative__dvc-3527",
+      "length": 5032,
+      "origin": {
+        "completed": 1544,
+        "prefix": 1760,
+        "record": 432,
+        "start": 1966,
+        "tokens": 4725,
+        "turn": 2,
+        "unit": "05623049a60c62543840768e30bcbd4b",
+        "worker": 0
+      },
+      "prefix": 2224,
+      "previous": {
+        "completed": 20147,
+        "prefix": 2224,
+        "record": 1534,
+        "start": 2267,
+        "tokens": 5026,
+        "turn": 4,
+        "unit": "05623049a60c62543840768e30bcbd4b",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 4235,
+      "start": 2273,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "05623049a60c62543840768e30bcbd4b"
+    },
+    {
+      "arrival": 22152,
+      "both_prefixes": [
+        5360,
+        1504
+      ],
+      "gap_ms": -90,
+      "issue": "iterative__dvc-9212",
+      "length": 8020,
+      "origin": {
+        "completed": 1827,
+        "prefix": 5488,
+        "record": 403,
+        "start": 5532,
+        "tokens": 8157,
+        "turn": 3,
+        "unit": "9c582a60b807ff69fe93de741ebec75a",
+        "worker": 0
+      },
+      "prefix": 5360,
+      "previous": {
+        "completed": 15267,
+        "prefix": 2096,
+        "record": 832,
+        "start": 6132,
+        "tokens": 8757,
+        "turn": 6,
+        "unit": "9c582a60b807ff69fe93de741ebec75a",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1677,
+      "start": 5395,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "9c582a60b807ff69fe93de741ebec75a"
+    }
+  ],
+  "eligible_new_issues": 66,
+  "eligible_repositories": [
+    "conan-io__conan",
+    "pandas-dev__pandas",
+    "python__mypy",
+    "iterative__dvc",
+    "facebookresearch__hydra",
+    "Project-MONAI__MONAI",
+    "getmoto__moto",
+    "pydantic__pydantic",
+    "dask__dask"
+  ],
+  "excluded_panels": {
+    "natural-ordered-frame.json": "3373f34a500db592cb68b8f347c07b87420cd1befca5c31a67ec27f39bccab9e",
+    "openhands-cumulative-prefix-design.json": "ab5ff6a6d5d2fc306546c78beab4b6411f9a6a13bd439eebbe9372bdf8730237",
+    "openhands-full-prefix-precision-design.json": "5d4931155033c1e5cefbd242a5cee3c4a160995bc1f690320f798793c815638d",
+    "openhands-matched-prefix-service-design.json": "c4384ad3ca27b146cef1f930aa0088a1613a94a4d2e5c55db38a3548fc245d6d",
+    "openhands-stock-decode-repeat-design.json": "1d5e21582f1099617d7c96eb605822a9a4aec03e8951559c12ecb541e31053e1",
+    "rereads.json": "8966dcc1d46b6192a27eac1a3c52ea46baabdeb5f6c7fcc8d77af4f957bb54ab"
+  },
+  "parent": "d7fb8b6d1fe5e57ca684e19f62a3a72e6b54b897d56f87095e20111fe2dea026",
+  "protocol": "04e45e6e782971e7508f7c2d474aa4f72cde7ae068a43a0282917a0c30d14642",
+  "repository_split": {
+    "Project-MONAI__MONAI": "confirmation",
+    "conan-io__conan": "development",
+    "dask__dask": "development",
+    "facebookresearch__hydra": "development",
+    "getmoto__moto": "development",
+    "iterative__dvc": "confirmation",
+    "pandas-dev__pandas": "confirmation",
+    "pydantic__pydantic": "confirmation",
+    "python__mypy": "development"
+  },
+  "selected": [
+    {
+      "arrival": 27057,
+      "both_prefixes": [
+        944,
+        1968
+      ],
+      "gap_ms": -45,
+      "issue": "conan-io__conan-13610",
+      "length": 10189,
+      "origin": {
+        "completed": 2107,
+        "prefix": 1664,
+        "record": 172,
+        "start": 1874,
+        "tokens": 10048,
+        "turn": 4,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 1968,
+      "previous": {
+        "completed": 23408,
+        "prefix": 1856,
+        "record": 4438,
+        "start": 1890,
+        "tokens": 10064,
+        "turn": 4,
+        "unit": "62b6d91ae2a365d53adac911c040f0fe",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 3484,
+      "start": 2015,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "62b6d91ae2a365d53adac911c040f0fe"
+    },
+    {
+      "arrival": 19417,
+      "both_prefixes": [
+        1456,
+        1568
+      ],
+      "gap_ms": -138,
+      "issue": "python__mypy-15876",
+      "length": 10038,
+      "origin": {
+        "completed": 2679,
+        "prefix": 1824,
+        "record": 417,
+        "start": 2199,
+        "tokens": 10632,
+        "turn": 5,
+        "unit": "040c4c2b70b7471be333338d9807e615",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 1568,
+      "previous": {
+        "completed": 9399,
+        "prefix": 944,
+        "record": 1330,
+        "start": 2038,
+        "tokens": 10471,
+        "turn": 4,
+        "unit": "040c4c2b70b7471be333338d9807e615",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1655,
+      "start": 1605,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "040c4c2b70b7471be333338d9807e615"
+    },
+    {
+      "arrival": 11850,
+      "both_prefixes": [
+        1904,
+        2080
+      ],
+      "gap_ms": -133,
+      "issue": "iterative__dvc-4785",
+      "length": 5042,
+      "origin": {
+        "completed": 6024,
+        "prefix": 1936,
+        "record": 666,
+        "start": 1985,
+        "tokens": 4897,
+        "turn": 4,
+        "unit": "699e5bb77837ac686c02a71ab89ac6c6",
+        "worker": 1
+      },
+      "panel": "confirmation",
+      "prefix": 2080,
+      "previous": {
+        "completed": 8832,
+        "prefix": 2080,
+        "record": 997,
+        "start": 2128,
+        "tokens": 5040,
+        "turn": 5,
+        "unit": "699e5bb77837ac686c02a71ab89ac6c6",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1587,
+      "start": 2130,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "699e5bb77837ac686c02a71ab89ac6c6"
+    },
+    {
+      "arrival": 17648,
+      "both_prefixes": [
+        1440,
+        1328
+      ],
+      "gap_ms": -112,
+      "issue": "facebookresearch__hydra-2290",
+      "length": 8904,
+      "origin": {
+        "completed": 2806,
+        "prefix": 1856,
+        "record": 149,
+        "start": 2088,
+        "tokens": 9508,
+        "turn": 5,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 1328,
+      "previous": {
+        "completed": 15546,
+        "prefix": 1872,
+        "record": 1355,
+        "start": 1914,
+        "tokens": 9334,
+        "turn": 4,
+        "unit": "743fc80f143f2925cdf5f084a5637fed",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 1793,
+      "start": 1484,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "743fc80f143f2925cdf5f084a5637fed"
+    },
+    {
+      "arrival": 13213,
+      "both_prefixes": [
+        1312,
+        2000
+      ],
+      "gap_ms": -92,
+      "issue": "Project-MONAI__MONAI-2061",
+      "length": 6736,
+      "origin": {
+        "completed": 6729,
+        "prefix": 1856,
+        "record": 665,
+        "start": 1897,
+        "tokens": 6587,
+        "turn": 4,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 1
+      },
+      "panel": "confirmation",
+      "prefix": 2000,
+      "previous": {
+        "completed": 10243,
+        "prefix": 1696,
+        "record": 853,
+        "start": 1733,
+        "tokens": 6423,
+        "turn": 3,
+        "unit": "d5935b1c89f2fbd3da77353fbebfd597",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1370,
+      "start": 2046,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "d5935b1c89f2fbd3da77353fbebfd597"
+    },
+    {
+      "arrival": 18714,
+      "both_prefixes": [
+        1904,
+        1408
+      ],
+      "gap_ms": 0,
+      "issue": "pydantic__pydantic-6043",
+      "length": 4335,
+      "origin": {
+        "completed": 2662,
+        "prefix": 1952,
+        "record": 220,
+        "start": 1990,
+        "tokens": 4379,
+        "turn": 4,
+        "unit": "c06de5f4479a65e6a4284092eec74478",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 1904,
+      "previous": {
+        "completed": 12968,
+        "prefix": 2144,
+        "record": 1109,
+        "start": 2183,
+        "tokens": 4572,
+        "turn": 5,
+        "unit": "c06de5f4479a65e6a4284092eec74478",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 4694,
+      "start": 1946,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "c06de5f4479a65e6a4284092eec74478"
+    },
+    {
+      "arrival": 33508,
+      "both_prefixes": [
+        2112,
+        2288
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-16905",
+      "length": 10837,
+      "origin": {
+        "completed": 4627,
+        "prefix": 2144,
+        "record": 886,
+        "start": 2188,
+        "tokens": 10690,
+        "turn": 4,
+        "unit": "6576d7baa17167988271e2b761264df1",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 2112,
+      "previous": {
+        "completed": 23041,
+        "prefix": 1696,
+        "record": 1618,
+        "start": 1747,
+        "tokens": 10249,
+        "turn": 1,
+        "unit": "6576d7baa17167988271e2b761264df1",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 3452,
+      "start": 2335,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "6576d7baa17167988271e2b761264df1"
+    },
+    {
+      "arrival": 18102,
+      "both_prefixes": [
+        1968,
+        944
+      ],
+      "gap_ms": 7,
+      "issue": "facebookresearch__hydra-1551",
+      "length": 9336,
+      "origin": {
+        "completed": 4349,
+        "prefix": 2160,
+        "record": 796,
+        "start": 2210,
+        "tokens": 9532,
+        "turn": 5,
+        "unit": "2b36f31fc3793603c2a7bf94e478a6b1",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 1968,
+      "previous": {
+        "completed": 12749,
+        "prefix": 1968,
+        "record": 672,
+        "start": 2003,
+        "tokens": 9325,
+        "turn": 4,
+        "unit": "2b36f31fc3793603c2a7bf94e478a6b1",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 1122,
+      "start": 2014,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "2b36f31fc3793603c2a7bf94e478a6b1"
+    },
+    {
+      "arrival": 12220,
+      "both_prefixes": [
+        2000,
+        1472
+      ],
+      "gap_ms": 21,
+      "issue": "Project-MONAI__MONAI-3326",
+      "length": 8136,
+      "origin": {
+        "completed": 4345,
+        "prefix": 2160,
+        "record": 631,
+        "start": 2205,
+        "tokens": 8290,
+        "turn": 5,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 2000,
+      "previous": {
+        "completed": 9245,
+        "prefix": 992,
+        "record": 1067,
+        "start": 2334,
+        "tokens": 8419,
+        "turn": 6,
+        "unit": "68a10656ba5b5108cd08c169efd642d9",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1365,
+      "start": 2051,
+      "tool": "execute_bash",
+      "turn": 4,
+      "unit": "68a10656ba5b5108cd08c169efd642d9"
+    },
+    {
+      "arrival": 15011,
+      "both_prefixes": [
+        1680,
+        1568
+      ],
+      "gap_ms": 0,
+      "issue": "conan-io__conan-15422",
+      "length": 9855,
+      "origin": {
+        "completed": 3641,
+        "prefix": 2624,
+        "record": 162,
+        "start": 2670,
+        "tokens": 10804,
+        "turn": 7,
+        "unit": "b548bdd301e8f58375af0feaaa77de0f",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 1680,
+      "previous": {
+        "completed": 10957,
+        "prefix": 2080,
+        "record": 1319,
+        "start": 2295,
+        "tokens": 10429,
+        "turn": 5,
+        "unit": "b548bdd301e8f58375af0feaaa77de0f",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 1780,
+      "start": 1721,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "b548bdd301e8f58375af0feaaa77de0f"
+    },
+    {
+      "arrival": 19940,
+      "both_prefixes": [
+        2752,
+        2304
+      ],
+      "gap_ms": -87,
+      "issue": "facebookresearch__hydra-1915",
+      "length": 10153,
+      "origin": {
+        "completed": 5331,
+        "prefix": 944,
+        "record": 1358,
+        "start": 2237,
+        "tokens": 9594,
+        "turn": 5,
+        "unit": "4f64e79882224fedf93d5736ac8e28cf",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 2304,
+      "previous": {
+        "completed": 11911,
+        "prefix": 1616,
+        "record": 1765,
+        "start": 1651,
+        "tokens": 9008,
+        "turn": 1,
+        "unit": "4f64e79882224fedf93d5736ac8e28cf",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "facebookresearch__hydra",
+      "source_row": 5248,
+      "start": 2796,
+      "tool": "execute_bash",
+      "turn": 7,
+      "unit": "4f64e79882224fedf93d5736ac8e28cf"
+    },
+    {
+      "arrival": 26891,
+      "both_prefixes": [
+        2016,
+        1328
+      ],
+      "gap_ms": 0,
+      "issue": "Project-MONAI__MONAI-3205",
+      "length": 8042,
+      "origin": {
+        "completed": 2102,
+        "prefix": 1712,
+        "record": 221,
+        "start": 1749,
+        "tokens": 7738,
+        "turn": 3,
+        "unit": "b60228c83e9926654e912ce1b6e9721d",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 2016,
+      "previous": {
+        "completed": 18342,
+        "prefix": 1280,
+        "record": 1817,
+        "start": 1447,
+        "tokens": 7436,
+        "turn": 1,
+        "unit": "b60228c83e9926654e912ce1b6e9721d",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 3228,
+      "start": 2053,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "b60228c83e9926654e912ce1b6e9721d"
+    },
+    {
+      "arrival": 17259,
+      "both_prefixes": [
+        2016,
+        1264
+      ],
+      "gap_ms": 61,
+      "issue": "Project-MONAI__MONAI-1121",
+      "length": 5398,
+      "origin": {
+        "completed": 1830,
+        "prefix": 1696,
+        "record": 203,
+        "start": 1934,
+        "tokens": 5275,
+        "turn": 4,
+        "unit": "81dfca12d6d591f9d7337b54d93c9bc9",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 2016,
+      "previous": {
+        "completed": 13170,
+        "prefix": 1264,
+        "record": 1762,
+        "start": 1405,
+        "tokens": 4746,
+        "turn": 1,
+        "unit": "81dfca12d6d591f9d7337b54d93c9bc9",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 3240,
+      "start": 2057,
+      "tool": "execute_bash",
+      "turn": 5,
+      "unit": "81dfca12d6d591f9d7337b54d93c9bc9"
+    },
+    {
+      "arrival": 15910,
+      "both_prefixes": [
+        2416,
+        944
+      ],
+      "gap_ms": -136,
+      "issue": "Project-MONAI__MONAI-3566",
+      "length": 8753,
+      "origin": {
+        "completed": 5475,
+        "prefix": 2864,
+        "record": 1369,
+        "start": 2913,
+        "tokens": 9197,
+        "turn": 4,
+        "unit": "6a77231139f23718ed55893d1f66e547",
+        "worker": 1
+      },
+      "panel": "confirmation",
+      "prefix": 944,
+      "previous": {
+        "completed": 7435,
+        "prefix": 3536,
+        "record": 1112,
+        "start": 3574,
+        "tokens": 9858,
+        "turn": 8,
+        "unit": "6a77231139f23718ed55893d1f66e547",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1822,
+      "start": 2469,
+      "tool": "execute_bash",
+      "turn": 1,
+      "unit": "6a77231139f23718ed55893d1f66e547"
+    },
+    {
+      "arrival": 27121,
+      "both_prefixes": [
+        1616,
+        2096
+      ],
+      "gap_ms": -98,
+      "issue": "conan-io__conan-11594",
+      "length": 4870,
+      "origin": {
+        "completed": 8729,
+        "prefix": 2096,
+        "record": 819,
+        "start": 2141,
+        "tokens": 4880,
+        "turn": 4,
+        "unit": "29e2351439fbb5189f7ee326d2f471c0",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 2096,
+      "previous": {
+        "completed": 18025,
+        "prefix": 1936,
+        "record": 1600,
+        "start": 1977,
+        "tokens": 4716,
+        "turn": 3,
+        "unit": "29e2351439fbb5189f7ee326d2f471c0",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "conan-io__conan",
+      "source_row": 4163,
+      "start": 2131,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "29e2351439fbb5189f7ee326d2f471c0"
+    },
+    {
+      "arrival": 11537,
+      "both_prefixes": [
+        2848,
+        2528
+      ],
+      "gap_ms": -84,
+      "issue": "pandas-dev__pandas-48106",
+      "length": 8178,
+      "origin": {
+        "completed": 1264,
+        "prefix": 2560,
+        "record": 224,
+        "start": 2748,
+        "tokens": 8038,
+        "turn": 2,
+        "unit": "9adb73a56ff2f2313cf545ac454d4867",
+        "worker": 1
+      },
+      "panel": "confirmation",
+      "prefix": 2528,
+      "previous": {
+        "completed": 2944,
+        "prefix": 2688,
+        "record": 1146,
+        "start": 2880,
+        "tokens": 8170,
+        "turn": 3,
+        "unit": "9adb73a56ff2f2313cf545ac454d4867",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "pandas-dev__pandas",
+      "source_row": 5719,
+      "start": 2888,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "9adb73a56ff2f2313cf545ac454d4867"
+    },
+    {
+      "arrival": 29134,
+      "both_prefixes": [
+        5648,
+        1392
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-10424",
+      "length": 8944,
+      "origin": {
+        "completed": 1269,
+        "prefix": 1424,
+        "record": 430,
+        "start": 1618,
+        "tokens": 4875,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 5648,
+      "previous": {
+        "completed": 2249,
+        "prefix": 1584,
+        "record": 185,
+        "start": 1903,
+        "tokens": 5160,
+        "turn": 4,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 4092,
+      "start": 5687,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "e27b5c238269f4d497d40f834f743351"
+    },
+    {
+      "arrival": 17826,
+      "both_prefixes": [
+        1264,
+        3312
+      ],
+      "gap_ms": -55,
+      "issue": "iterative__dvc-1877",
+      "length": 9736,
+      "origin": {
+        "completed": 3366,
+        "prefix": 1328,
+        "record": 175,
+        "start": 4116,
+        "tokens": 10490,
+        "turn": 6,
+        "unit": "61fa48b839c28ea320632040f3632059",
+        "worker": 1
+      },
+      "panel": "confirmation",
+      "prefix": 3312,
+      "previous": {
+        "completed": 11066,
+        "prefix": 4416,
+        "record": 915,
+        "start": 4453,
+        "tokens": 10827,
+        "turn": 5,
+        "unit": "61fa48b839c28ea320632040f3632059",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 1661,
+      "start": 3362,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "61fa48b839c28ea320632040f3632059"
+    },
+    {
+      "arrival": 9138,
+      "both_prefixes": [
+        1616,
+        1440
+      ],
+      "gap_ms": 13,
+      "issue": "Project-MONAI__MONAI-3547",
+      "length": 6711,
+      "origin": {
+        "completed": 2241,
+        "prefix": 1776,
+        "record": 150,
+        "start": 2140,
+        "tokens": 7188,
+        "turn": 4,
+        "unit": "01806fcb958587c4d41eab002ee2a2a6",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 1616,
+      "previous": {
+        "completed": 5461,
+        "prefix": 1456,
+        "record": 839,
+        "start": 1669,
+        "tokens": 6717,
+        "turn": 2,
+        "unit": "01806fcb958587c4d41eab002ee2a2a6",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1603,
+      "start": 1663,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "01806fcb958587c4d41eab002ee2a2a6"
+    },
+    {
+      "arrival": 13933,
+      "both_prefixes": [
+        1840,
+        944
+      ],
+      "gap_ms": -139,
+      "issue": "getmoto__moto-5545",
+      "length": 7664,
+      "origin": {
+        "completed": 8542,
+        "prefix": 1696,
+        "record": 1080,
+        "start": 1887,
+        "tokens": 7662,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 944,
+      "previous": {
+        "completed": 11202,
+        "prefix": 1840,
+        "record": 791,
+        "start": 1891,
+        "tokens": 7666,
+        "turn": 2,
+        "unit": "6946e2840426aefbd0320359882c6cc8",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 1519,
+      "start": 1889,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "6946e2840426aefbd0320359882c6cc8"
+    },
+    {
+      "arrival": 27259,
+      "both_prefixes": [
+        944,
+        2352
+      ],
+      "gap_ms": -183,
+      "issue": "pydantic__pydantic-8316",
+      "length": 4578,
+      "origin": {
+        "completed": 8131,
+        "prefix": 944,
+        "record": 887,
+        "start": 2111,
+        "tokens": 4286,
+        "turn": 2,
+        "unit": "cf0a592cd9355dda57b7a7a26847f12c",
+        "worker": 1
+      },
+      "panel": "confirmation",
+      "prefix": 2352,
+      "previous": {
+        "completed": 9391,
+        "prefix": 944,
+        "record": 1575,
+        "start": 2107,
+        "tokens": 4282,
+        "turn": 2,
+        "unit": "cf0a592cd9355dda57b7a7a26847f12c",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 4748,
+      "start": 2403,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "cf0a592cd9355dda57b7a7a26847f12c"
+    },
+    {
+      "arrival": 21722,
+      "both_prefixes": [
+        4560,
+        4352
+      ],
+      "gap_ms": 1,
+      "issue": "dask__dask-8801",
+      "length": 7664,
+      "origin": {
+        "completed": 2382,
+        "prefix": 4832,
+        "record": 352,
+        "start": 4882,
+        "tokens": 7940,
+        "turn": 4,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 4560,
+      "previous": {
+        "completed": 15262,
+        "prefix": 4704,
+        "record": 1000,
+        "start": 4739,
+        "tokens": 7797,
+        "turn": 3,
+        "unit": "95c42ac732567145747eee44ec0cfc90",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 1582,
+      "start": 4606,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "95c42ac732567145747eee44ec0cfc90"
+    },
+    {
+      "arrival": 18423,
+      "both_prefixes": [
+        2096,
+        2272
+      ],
+      "gap_ms": 0,
+      "issue": "python__mypy-10401",
+      "length": 5570,
+      "origin": {
+        "completed": 1680,
+        "prefix": 2272,
+        "record": 411,
+        "start": 2311,
+        "tokens": 5568,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 2096,
+      "previous": {
+        "completed": 12834,
+        "prefix": 2272,
+        "record": 1024,
+        "start": 2311,
+        "tokens": 5568,
+        "turn": 2,
+        "unit": "e27b5c238269f4d497d40f834f743351",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1591,
+      "start": 2313,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "e27b5c238269f4d497d40f834f743351"
+    },
+    {
+      "arrival": 15263,
+      "both_prefixes": [
+        1808,
+        1344
+      ],
+      "gap_ms": 73,
+      "issue": "iterative__dvc-4124",
+      "length": 4848,
+      "origin": {
+        "completed": 2241,
+        "prefix": 1360,
+        "record": 435,
+        "start": 1844,
+        "tokens": 4845,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 1808,
+      "previous": {
+        "completed": 7141,
+        "prefix": 1792,
+        "record": 1297,
+        "start": 1836,
+        "tokens": 4837,
+        "turn": 4,
+        "unit": "7d26d9d5b9382e4f5a3254989b99ca0c",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "iterative__dvc",
+      "source_row": 2561,
+      "start": 1847,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "7d26d9d5b9382e4f5a3254989b99ca0c"
+    },
+    {
+      "arrival": 10954,
+      "both_prefixes": [
+        944,
+        5776
+      ],
+      "gap_ms": 2,
+      "issue": "Project-MONAI__MONAI-907",
+      "length": 8659,
+      "origin": {
+        "completed": 3921,
+        "prefix": 2464,
+        "record": 211,
+        "start": 6253,
+        "tokens": 9103,
+        "turn": 8,
+        "unit": "f31433a753ace12057591ccc398bbb8a",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 944,
+      "previous": {
+        "completed": 4341,
+        "prefix": 1424,
+        "record": 767,
+        "start": 5433,
+        "tokens": 8283,
+        "turn": 5,
+        "unit": "f31433a753ace12057591ccc398bbb8a",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "Project-MONAI__MONAI",
+      "source_row": 1819,
+      "start": 5809,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "f31433a753ace12057591ccc398bbb8a"
+    },
+    {
+      "arrival": 15544,
+      "both_prefixes": [
+        2144,
+        6096
+      ],
+      "gap_ms": -132,
+      "issue": "getmoto__moto-6157",
+      "length": 11929,
+      "origin": {
+        "completed": 1267,
+        "prefix": 2320,
+        "record": 194,
+        "start": 2371,
+        "tokens": 8157,
+        "turn": 2,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 6096,
+      "previous": {
+        "completed": 9446,
+        "prefix": 2304,
+        "record": 486,
+        "start": 2499,
+        "tokens": 8285,
+        "turn": 3,
+        "unit": "771799fc5edb4b1f7fe096864dc32f32",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 4004,
+      "start": 6143,
+      "tool": "editor.view",
+      "turn": 17,
+      "unit": "771799fc5edb4b1f7fe096864dc32f32"
+    },
+    {
+      "arrival": 14191,
+      "both_prefixes": [
+        1936,
+        2096
+      ],
+      "gap_ms": 0,
+      "issue": "pydantic__pydantic-6283",
+      "length": 4251,
+      "origin": {
+        "completed": 1262,
+        "prefix": 1792,
+        "record": 438,
+        "start": 1840,
+        "tokens": 3950,
+        "turn": 2,
+        "unit": "0465e261d02b31a5786ac81093d15181",
+        "worker": 0
+      },
+      "panel": "confirmation",
+      "prefix": 1936,
+      "previous": {
+        "completed": 12979,
+        "prefix": 1808,
+        "record": 1376,
+        "start": 1858,
+        "tokens": 3968,
+        "turn": 2,
+        "unit": "0465e261d02b31a5786ac81093d15181",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "pydantic__pydantic",
+      "source_row": 1579,
+      "start": 2141,
+      "tool": "editor.view",
+      "turn": 4,
+      "unit": "0465e261d02b31a5786ac81093d15181"
+    },
+    {
+      "arrival": 9117,
+      "both_prefixes": [
+        1328,
+        4624
+      ],
+      "gap_ms": -139,
+      "issue": "dask__dask-8820",
+      "length": 11442,
+      "origin": {
+        "completed": 2102,
+        "prefix": 5264,
+        "record": 114,
+        "start": 5308,
+        "tokens": 12071,
+        "turn": 5,
+        "unit": "1cf6298fc1e5e4e209a49f331af37da7",
+        "worker": 1
+      },
+      "panel": "development",
+      "prefix": 4624,
+      "previous": {
+        "completed": 8061,
+        "prefix": 1360,
+        "record": 655,
+        "start": 5438,
+        "tokens": 12201,
+        "turn": 6,
+        "unit": "1cf6298fc1e5e4e209a49f331af37da7",
+        "worker": 1
+      },
+      "rank": 1,
+      "receiver_eligible": true,
+      "repo": "dask__dask",
+      "source_row": 1810,
+      "start": 4679,
+      "tool": "editor.view",
+      "turn": 2,
+      "unit": "1cf6298fc1e5e4e209a49f331af37da7"
+    },
+    {
+      "arrival": 13216,
+      "both_prefixes": [
+        1536,
+        5344
+      ],
+      "gap_ms": 1,
+      "issue": "python__mypy-11567",
+      "length": 10664,
+      "origin": {
+        "completed": 1400,
+        "prefix": 944,
+        "record": 259,
+        "start": 1760,
+        "tokens": 7044,
+        "turn": 2,
+        "unit": "350a38f4a96519142babd50eeb6604bb",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 1536,
+      "previous": {
+        "completed": 10360,
+        "prefix": 1536,
+        "record": 604,
+        "start": 1760,
+        "tokens": 7044,
+        "turn": 2,
+        "unit": "350a38f4a96519142babd50eeb6604bb",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "python__mypy",
+      "source_row": 1298,
+      "start": 5380,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "350a38f4a96519142babd50eeb6604bb"
+    },
+    {
+      "arrival": 14742,
+      "both_prefixes": [
+        2256,
+        944
+      ],
+      "gap_ms": 2,
+      "issue": "getmoto__moto-7111",
+      "length": 8048,
+      "origin": {
+        "completed": 1557,
+        "prefix": 1984,
+        "record": 418,
+        "start": 2305,
+        "tokens": 8058,
+        "turn": 3,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "panel": "development",
+      "prefix": 2256,
+      "previous": {
+        "completed": 2117,
+        "prefix": 2112,
+        "record": 110,
+        "start": 2299,
+        "tokens": 8052,
+        "turn": 3,
+        "unit": "aee6385c5f3695a3356d24cc0aa265f3",
+        "worker": 0
+      },
+      "rank": 0,
+      "receiver_eligible": true,
+      "repo": "getmoto__moto",
+      "source_row": 598,
+      "start": 2295,
+      "tool": "editor.view",
+      "turn": 3,
+      "unit": "aee6385c5f3695a3356d24cc0aa265f3"
+    }
+  ],
+  "source": "87d3d2b8a83aea69633a3b50358305b6b3ecca68486cdeaccefd3f99b18eb693"
+}
