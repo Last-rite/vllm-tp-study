@@ -87,6 +87,8 @@ def main():
     rows_timed = {r["paper"] for r in read(OUT / "replay-results.json")["physical"]}
     action_counts = defaultdict(int)
     priced = []
+    verifier_drift = []
+    receiver_error = {k: [] for k in names}
     windows = []
     for r in rows:
         obs = [
@@ -125,12 +127,20 @@ def main():
         action_counts["carry_vs_ridge"] += acts["carry"] != acts["metadata_ridge"]
         if r["tag"] in rows_timed:
             gs = []
-            for d in r["ds"]:
+            paper_errors = {k: [] for k in names}
+            for w, d in enumerate(r["ds"]):
                 if d is None:
                     gs.append(None)
                     continue
-                v = bank[fingerprint(d["origin"], r["target"])]["timing"]
+                device = bank[fingerprint(d["origin"], r["target"])]
+                receiver_count = device["n"] - device["failed"]["anchor"]
+                verifier_drift.append(receiver_count - obs[w]["count"])
+                for name in names:
+                    paper_errors[name].append(abs(obs[w][name] - receiver_count))
+                v = device["timing"]
                 gs.append(np.subtract(v["dense"], v["anchor"]))
+            for name in names:
+                receiver_error[name].append(np.mean(paper_errors[name]))
             d = float(
                 np.median(
                     cost_difference(acts["metadata_ridge"], acts["carry"], r["gap"], gs)
@@ -161,6 +171,10 @@ def main():
             ),
             changes=action_counts,
             physical=priced,
+            receiver_count_minus_probe=verifier_drift,
+            receiver_count_mae_on_timed_papers={
+                k: bootstrap(v) for k, v in receiver_error.items()
+            },
             disagreement_windows=windows,
             carry_over_ridge_ms=bootstrap([r["saving_ms"] for r in priced]),
         ),
