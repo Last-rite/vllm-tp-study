@@ -1,0 +1,141 @@
+{
+  "actual_labeled_pairs": 15065,
+  "all_targets": 8563,
+  "arrivals": 34987,
+  "estimate": {
+    "direct": {
+      "accepted_rows_per_arrival": -2.7691407003675583,
+      "normal_95": [
+        -4.469498059125482,
+        -1.0687833416096344
+      ],
+      "se": 0.8675292646724102,
+      "strata": {
+        "long/both": {
+          "contribution": -12946.59872611465,
+          "population": 328,
+          "sampled": 157,
+          "se": 11948.585487381417
+        },
+        "long/negative": {
+          "contribution": -10412.0,
+          "population": 24,
+          "sampled": 12,
+          "se": 979.5149077709102
+        },
+        "long/positive": {
+          "contribution": 12302.142857142857,
+          "population": 30,
+          "sampled": 14,
+          "se": 1927.5202507655943
+        },
+        "middle/both": {
+          "contribution": -49714.48246546228,
+          "population": 1968,
+          "sampled": 941,
+          "se": 20156.551357415447
+        },
+        "middle/negative": {
+          "contribution": -98718.3,
+          "population": 251,
+          "sampled": 120,
+          "se": 5673.145873688219
+        },
+        "middle/positive": {
+          "contribution": 87685.09923664121,
+          "population": 273,
+          "sampled": 131,
+          "se": 6199.184657968205
+        },
+        "short/both": {
+          "contribution": -43210.65862068966,
+          "population": 3638,
+          "sampled": 1740,
+          "se": 14499.012807949874
+        },
+        "short/negative": {
+          "contribution": -164550.2128514056,
+          "population": 1042,
+          "sampled": 498,
+          "se": 6476.362049453402
+        },
+        "short/positive": {
+          "contribution": 167097.08488612837,
+          "population": 1009,
+          "sampled": 483,
+          "se": 6689.52215233236
+        }
+      },
+      "total": -96883.92568375976
+    },
+    "model_assisted": {
+      "accepted_rows_per_arrival": -1.1367302128289194,
+      "normal_95": [
+        -1.5182766790675446,
+        -0.7551837465902942
+      ],
+      "se": 0.19466656440746188,
+      "strata": {
+        "long/both": {
+          "contribution": 12767.239015824947,
+          "population": 328,
+          "sampled": 157,
+          "se": 1253.25885464092
+        },
+        "long/negative": {
+          "contribution": -13942.736783373653,
+          "population": 24,
+          "sampled": 12,
+          "se": 63.556536955410905
+        },
+        "long/positive": {
+          "contribution": 12200.498986447572,
+          "population": 30,
+          "sampled": 14,
+          "se": 321.8944192792409
+        },
+        "middle/both": {
+          "contribution": -11912.706005103626,
+          "population": 1968,
+          "sampled": 941,
+          "se": 3989.971131582413
+        },
+        "middle/negative": {
+          "contribution": -98719.9896822551,
+          "population": 251,
+          "sampled": 120,
+          "se": 1611.665870940923
+        },
+        "middle/positive": {
+          "contribution": 92728.90656572295,
+          "population": 273,
+          "sampled": 131,
+          "se": 1465.006026318935
+        },
+        "short/both": {
+          "contribution": -43964.682573075464,
+          "population": 3638,
+          "sampled": 1740,
+          "se": 4027.581681471348
+        },
+        "short/negative": {
+          "contribution": -166866.5416344286,
+          "population": 1042,
+          "sampled": 498,
+          "se": 1981.7504932278478
+        },
+        "short/positive": {
+          "contribution": 162355.23215399557,
+          "population": 1009,
+          "sampled": 483,
+          "se": 1973.9155596168378
+        }
+      },
+      "total": -39770.7799562454
+    }
+  },
+  "full_census": false,
+  "implemented_rules": "dense<=6144; chunk512 thereafter",
+  "selection": "e9271a8eba1b6e08dcfe4af624df22764dbd31588055a38236a3528a9ef5e7b3",
+  "targets_in_estimate": 4096
+}
