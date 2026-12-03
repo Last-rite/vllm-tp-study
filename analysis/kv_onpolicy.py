@@ -1,6 +1,7 @@
 """Reconstruct causal policy-specific queue and cache paths, requesting only genuinely completed missing verifications."""
 import argparse
 from functools import lru_cache
+from itertools import product
 from pathlib import Path
 from collections import Counter
 import numpy as np
@@ -64,12 +65,29 @@ def past_facts():
         with np.load(counts) as f:
             assert set(f.files)=={r['id']+'/A' for r in roster['rows']}
             for r in roster['rows']:register(r['id'],np.count_nonzero(f[r['id']+'/A']>TAU))
+    # This independent study uses the identical source rendering and physically measured *past* pairs.
+    other=OUT/'asym-device-history-accounting.json'
+    if other.exists():
+        c=read(OUT/'asymmetric-cache-cohort.json');scores=OUT/'asym-device-history-scores.npz'
+        assert digest(scores)==read(other)['scores_sha256']
+        from analysis.kv_asym_policy import pair
+        with np.load(scores) as f:
+            for g in c['groups'].values():
+                for sample in g['samples'].values():
+                    for e in sample['rows']:
+                        for slot in e['slots']:
+                            if slot['prior'] is None:continue
+                            o=c['views'][slot['origin']];q=c['views'][slot['prior']]
+                            vals=f[pair(slot['origin'],slot['prior'])+'/A']
+                            assert o['k']==q['k']==slot['k'] and vals.shape==(slot['n'],)
+                            register(key(slot['k'],o['h'],q['h']),np.count_nonzero(vals>TAU))
+        files[scores.name]=digest(scores)
     return observed,files
 
 
 class Flow(Census):
-    def __init__(self,*args,arm,facts,views,model,ordinal_of,**kwargs):
-        super().__init__(*args,**kwargs);self.arm=arm;self.facts=facts;self.views=views;self.model=model;self.ordinal_of=ordinal_of
+    def __init__(self,*args,arm,facts,views,model,ordinal_of,certify=False,**kwargs):
+        super().__init__(*args,**kwargs);self.arm=arm;self.facts=facts;self.views=views;self.model=model;self.ordinal_of=ordinal_of;self.certify=certify
         self.missing={};self.events_used=[];self.proof_count=0;self.rows=[];self.route=[];self.work=[];self.path_evidence=[]
     def complete(self,r,action):
         self.completed_ordinal=self.ordinal_of[id(r)]
@@ -86,23 +104,34 @@ class Flow(Census):
             uid=fingerprint('census-view-v1',k,s)
             v={role:dict(tokens=full(h),start=lookup[h][2][k]) for role,h in s.items()}
             assert all(view['tokens'][view['start']:view['start']+n]==component(k) for view in v.values())
-            e=dict(id=uid,length=n,views=v);frac=[];unknown=[];proofs=[]
+            e=dict(id=uid,length=n,views=v);frac=[];unknown=[];proofs=[];unknown_workers=[]
             for worker,role in enumerate('AB'):
                 rec=self.origins[worker][k];op,actual_worker,actual_k,source,old=rec[4]
                 assert op<i and (actual_worker,actual_k)==(worker,k) and source.hex()==s[role] and old.hex()==s[role+'2'] and old!=r.full.prompt
                 proofs.append(op)
                 identifier=key(k,s[role],s[role+'2'])
                 if self.arm=='history' and identifier not in self.facts:
-                    unknown.append(identifier);self.missing[identifier]=dict(id=identifier,component=k,origin=s[role],prior=s[role+'2'])
+                    unknown.append(identifier);unknown_workers.append(worker);self.missing[identifier]=dict(id=identifier,component=k,origin=s[role],prior=s[role+'2'])
                 frac.append(self.facts.get(identifier,0)/n if self.arm=='history' else 0.)
             self.proof_count+=2
             m=self.model(k,d['session'],title(k));input_=fraction_features(e,frac);_,fallback=signed_input(e)
             use_history=self.arm=='history' and not unknown;which='context_history' if use_history else 'context'
             w=select(float(pred(m[int(use_history)],input_[which])),fallback)
+            corner_gaps=[]
+            certified=False
+            if self.certify and unknown:
+                for endpoints in product((0.,1.),repeat=len(unknown_workers)):
+                    values=frac.copy()
+                    for j,vv in zip(unknown_workers,endpoints):values[j]=vv
+                    z=fraction_features(e,values)['context_history']
+                    corner_gaps.append(float(pred(m[1],z)))
+                admissible={select(value,fallback) for value in corner_gaps}
+                if len(admissible)==1:
+                    w=admissible.pop();certified=True
             hit=self.prefix_blocks[w]>0 and self.prefix_blocks[w]==r.full.usable
             observed={c:self.origins[w][c] for c in r.passages if c in self.origins[w]}
             self.rows.append(dict(ordinal=i,uid=uid,session=d['session'],component=k,worker=w,reference_worker=d['ref'],sources=s,
-                                  prior_ordinals=proofs,missing=unknown,n=n))
+                                  prior_ordinals=proofs,missing=unknown,n=n,**(dict(certified=certified,corner_gaps=corner_gaps) if self.certify else {})))
         pref=self.prefix_blocks[w]*BLOCK;pieces=[]
         if observed and not hit:
             for k in observed:
@@ -117,7 +146,7 @@ class Flow(Census):
         return dw,w,hit,observed
 
 
-def simulate(panel,index):
+def simulate(panel,index,certify=False):
     facts,receipts=past_facts();records=read_records(SOURCE);lengths=source_lengths(read(OUT/'rag-residency.json'))
     weights_=weights(records,lengths)['clipped_length'];ts=[int(r['timestamp']) for r in records];span=ts[-1]-ts[0]
     events=[];lookup={};hexed={}
@@ -128,7 +157,7 @@ def simulate(panel,index):
     refs=read(COHORT)['groups'];source=read(OUT/'trace-census-lock.json')['arms']
     for p in ((70,95) if panel=='main' else (25,)):
         rates={};names=('reference','context','history')
-        states=[Flow(65536,'remaining','clipped_length',p,100*sum(weights_),2*p*span,lookup=lookup,arm=name,facts=facts,views=(title,component,full,hexed),model=model,ordinal_of=ids) for name in names]
+        states=[Flow(65536,'remaining','clipped_length',p,100*sum(weights_),2*p*span,lookup=lookup,arm=name,facts=facts,views=(title,component,full,hexed),model=model,ordinal_of=ids,certify=certify) for name in names]
         for i,r in enumerate(events):
             for state in states:state.arrive(r,i,ts[i]-ts[0],weights_[i])
         for s in states:
@@ -143,9 +172,20 @@ def simulate(panel,index):
             differing_requests_with_raw_coverage_change=sum(a[1]!=b[1] for a,b in zip(ctx.work,hist.work)))
     code=digest(Path(__file__));tag=f'path-{panel}{index}'
     result=dict(protocol=digest(PROTO),program=code,fact_sources=receipts,rates=out,missing=len(missing),closed=not missing)
+    if certify:
+        result['exact_policy_until']={k:min((r['ordinal'] for r in v['arms']['history']['rows'] if r['missing'] and not r['certified']),default=34987) for k,v in out.items()}
+        result['decision_certificates']={k:sum(r['certified'] for r in v['arms']['history']['rows']) for k,v in out.items()}
+        atomic_json(OUT/(tag+'-identified.json'),result);print('identified',result['exact_policy_until'],result['decision_certificates']);return
     if missing:
         rows=sorted(missing.values(),key=lambda r:r['id']);already=sum(len(read(f)['rows']) for f in OUT.glob('path-*-needs.json') if f.name!=tag+'-needs.json')
-        assert already+len(rows)<=800,('prior-reconstruction budget',already,len(rows))
+        rc=list(OUT.glob('path-*-device-history-accounting.json'))
+        if len(rc)>=3 or already+len(rows)>800 or index>3:
+            result['capped_missing']=rows
+            result['history_batch_capacity_reached']=True
+            atomic_json(OUT/(tag+'-replay.json'),result)
+            print(panel,index,'history cap reached; missing',len(rows),'verified prefix',
+                  {k:min((d['ordinal'] for d in x['arms']['history']['rows'] if d['missing']),default=34987) for k,x in out.items()})
+            return
         cases_=[]
         for r in rows:
             k=r['component'];n=lengths[k];v={}
@@ -159,5 +199,5 @@ def simulate(panel,index):
 
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('panel',choices=('main','light'));ap.add_argument('round',type=int,choices=range(1,5));a=ap.parse_args()
-    simulate(a.panel,a.round)
+    ap=argparse.ArgumentParser();ap.add_argument('panel',choices=('main','light'));ap.add_argument('round',type=int,choices=range(1,5));ap.add_argument('--certify',action='store_true');a=ap.parse_args()
+    simulate(a.panel,a.round,a.certify)
