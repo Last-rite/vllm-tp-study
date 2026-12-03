@@ -11,3 +11,11 @@ The 48 new segments contributed 302,838 arrivals. At nominal load 70%, 2,330 arr
 ## Reveal the historical observations and lock all choices
 
 Nano5 job 514913 measured the 104 previous verifier outcomes in 21 allocated H100-seconds. With those counts, gate and always-history selected the same action for all 133 potentially different appearances across the three replay loads. Every comparison was resolved. There are zero differing targets on the frozen service roster. We can compute the incremental completion difference exactly on this reference path and examine how far each one-donor observation lay from the count that would change its decision. [Locked decisions](../results/kv/low_overlap_opportunity/decisions.json.gz) · [Hardware receipt](../results/kv/low_overlap_opportunity/low-overlap-opportunity-prior-accounting.json)
+
+## Follow-up diagnostic prompted by the zero changes
+
+Holding the 133 measured donor states fixed, I will vary only the hypothetical signed wait gap. With two workers, each policy's preferred worker changes at the difference between the two workers' predicted service savings. Comparing the two breakpoints identifies every open interval of waits where placement could differ. I will also check equal waits and each worker's preferred local mode. This is an exploratory diagnosis of the selected 75 arrivals. The screen did not measure every donor whose action was already fixed at the original wait. These new wait interventions cannot estimate a traffic-wide rate or a live latency benefit.
+
+## Freeze a separate physical check of the shared fresh choice
+
+Every measured donor had nonpositive predicted service savings under both rules. The queue-gap intervention therefore left the choices identical even when either worker could be arbitrarily favored. This raised a different question: could both policies be missing a physically faster verified prefill? At the primary load there are 24 single-donor candidates from 14 new evaluation families. Before target measurements I chose one request per family, deliberately taking the most favorable forecast for verification. Each pair gets eight interleaved receiver measurements. This tests the shared service prediction directly. [Physical audit protocol](../results/kv/low_overlap_opportunity/fresh-audit-protocol.md)
