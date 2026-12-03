@@ -4,8 +4,8 @@ import argparse
 from collections import defaultdict
 from itertools import product
 import numpy as np
-from analysis.kv_crossover_sources import OUT, PROTO
-from analysis.kv_crossover_screen import PRIOR, PAST, LOCK, FRAME, SELECTED, settings
+from analysis.kv_crossover_sources import OUT, PROTO, STREAM, ROOT
+from analysis.kv_crossover_screen import PRIOR, LOCK, FRAME, SELECTED, settings
 from analysis.kv_crossover_outcomes import cost_panel, summarize
 from analysis.kv_cache_residency import digest, read
 from analysis.kv_joint_finish import choose
@@ -18,7 +18,10 @@ from analysis.kv_recurrence_score import predictions
 from analysis.kv_trust_choices import choices, pair_key
 from analysis.kv_trust_screen import read_measurements
 
-STAGES = {"prior": (PAST, PRIOR, "prior.json")}
+PROBE = OUT / "combined-prior-design.json"
+VIEWS = ROOT / "combined-views"
+PAST = "crossover-complete-prior"
+STAGES = {"prior": (PAST, PROBE, "prior.json")}
 for panel in ("natural", "controlled"):
     STAGES[panel] = (
         "crossover-" + panel,
@@ -89,14 +92,105 @@ def bounds():
     print(scope)
 
 
-def lock():
+def placement_possible(r):
+    x = bound_row(r)
+    return any(
+        a // 2 != x["metadata_actions"][0] // 2
+        for a in x["conservative_history_actions_at_gap_and_zero"][0]
+    )
+
+
+def extend():
     spec = read(PRIOR)
+    frame = private_rows(FRAME)
     assert spec["frame"] == digest(FRAME)
-    counts = read_measurements(PRIOR, PAST)
+    candidates = [r for r in frame["natural"] if placement_possible(r)]
+    ids = {r["id"] for r in spec["cases"]}
+    extra = [dict(r, panel="placement-audit") for r in candidates if r["id"] not in ids]
+    cases = spec["cases"] + extra
+    pairs = {r["prior"]: r for r in spec["rows"]}
+    for r in extra:
+        packet = private_rows(STREAM / (r["tag"] + ".json.gz"))
+        order = packet["orders"]["8"]
+        for d in r["ds"]:
+            for ix, h in [
+                (d["origin_ix"], d["origin"]),
+                (d["prior_ix"], d["last"]),
+                (r["ordinal"], r["target"]),
+            ]:
+                rec = packet["records"][order[ix]]
+                assert (
+                    rec[3] == h
+                    and rec[4] == r["unit"]
+                    and rec[0].rsplit("-", 1)[0] == r["repo"]
+                )
+            assert d["origin_ix"] < d["prior_ix"] < r["ordinal"]
+            pairs[d["prior"]] = dict(
+                prior=d["prior"],
+                origin=d["origin"],
+                last=d["last"],
+                tag=r["tag"],
+                length=r["size"] - 32,
+            )
+    assert not {r["target"] for r in cases} & {
+        h for p in pairs.values() for h in (p["origin"], p["last"])
+    }
+    for tag in sorted({r["tag"] for r in cases}):
+        path = SELECTED / (tag + ".json.gz")
+        v = private_rows(path)["views"] if path.exists() else {}
+        need = {
+            h
+            for r in extra
+            if r["tag"] == tag
+            for d in r["ds"]
+            for h in (r["target"], d["origin"], d["last"])
+        }
+        if need:
+            full = private_rows(STREAM / (tag + ".json.gz"))["views"]
+            for h in need:
+                assert token_hash(full[h]["tokens"]) == h
+                v[h] = full[h]
+        atomic_json(
+            VIEWS / (tag + ".json.gz"), dict(views={h: v[h] for h in sorted(v)})
+        )
+    keep(
+        PROBE,
+        dict(
+            primary=digest(PRIOR),
+            addendum=digest(OUT / "placement-addendum.md"),
+            frame=digest(FRAME),
+            worker_candidates=[r["id"] for r in candidates],
+            cases=cases,
+            rows=[pairs[k] for k in sorted(pairs)],
+        ),
+    )
+    save_packet(PAST, PROBE, read(PROBE)["rows"], True, stream=VIEWS, publication=OUT)
+    audit_inputs("prior")
+    print(
+        "Sealed",
+        len(pairs),
+        "distinct priors with",
+        len(extra),
+        "supplementary natural arrival.",
+    )
+
+
+def time_case(r):
+    return (
+        r["panel"] != "placement-audit"
+        or r["observed"]["history"] // 2 != r["observed"]["metadata"] // 2
+    )
+
+
+def lock():
+    spec = read(PROBE)
+    assert spec["primary"] == digest(PRIOR)
+    assert spec["frame"] == digest(FRAME)
+    counts = read_measurements(PROBE, PAST)
     _, _, _, models, cal, fit, _ = settings()
     cases = spec["cases"]
     for tag in sorted({r["tag"] for r in cases}):
-        views = private_rows(SELECTED / (tag + ".json.gz"))["views"]
+        views = private_rows(VIEWS / (tag + ".json.gz"))["views"]
         for r in (x for x in cases if x["tag"] == tag):
             for d in r["ds"]:
                 d["past"] = counts[d["prior"]]
@@ -127,12 +221,23 @@ def lock():
                 assert None not in r[key].values()
     keep(
         LOCK,
-        dict(priors=digest(PRIOR), raw=digest(OUT / (PAST + "-raw.json")), rows=cases),
+        dict(
+            priors=digest(PROBE),
+            worker_changes_on_full_frame=sum(
+                r["observed"]["history"] // 2 != r["observed"]["metadata"] // 2
+                for r in cases
+                if r["id"] in spec["worker_candidates"]
+            ),
+            raw=digest(OUT / (PAST + "-raw.json")),
+            rows=cases,
+        ),
     )
     for name in ("natural", "controlled"):
         jobs = {}
         for r in cases:
-            if (r["panel"] == "natural") != (name == "natural"):
+            if not time_case(r) or (r["panel"] in ("natural", "placement-audit")) != (
+                name == "natural"
+            ):
                 continue
             ds = sorted(
                 r["ds"],
@@ -150,7 +255,7 @@ def lock():
         stage, seal, _ = STAGES[name]
         rows = list(jobs.values())
         keep(seal, dict(choices=digest(LOCK), rows=rows))
-        save_packet(stage, seal, rows, False, stream=SELECTED, publication=OUT)
+        save_packet(stage, seal, rows, False, stream=VIEWS, publication=OUT)
     print("locked", len(cases), "actions at both queue settings")
 
 
@@ -181,7 +286,7 @@ def audit_inputs(name):
 
 def report():
     locked = read(LOCK)
-    assert locked["priors"] == digest(PRIOR)
+    assert locked["priors"] == digest(PROBE)
     bank = {}
     receipts = {}
     for name, (stage, seal, _) in STAGES.items():
@@ -221,6 +326,8 @@ def report():
             bank[v["id"]] = v
     by = defaultdict(list)
     for r in locked["rows"]:
+        if not time_case(r):
+            continue
         for arm, gap in (("observed", r["wait"][1] - r["wait"][0]), ("equal", 0.0)):
             v = dict(
                 repo=r["repo"],
@@ -260,12 +367,15 @@ def report():
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument(
-        "action", choices=("bounds", "lock", "report", "audit", "submit", "collect")
+        "action",
+        choices=("bounds", "extend", "lock", "report", "audit", "submit", "collect"),
     )
     p.add_argument("panel", nargs="?", choices=tuple(STAGES))
     args = p.parse_args()
-    if args.action in ("bounds", "lock", "report"):
-        {"bounds": bounds, "lock": lock, "report": report}[args.action]()
+    if args.action in ("bounds", "extend", "lock", "report"):
+        {"bounds": bounds, "extend": extend, "lock": lock, "report": report}[
+            args.action
+        ]()
     else:
         if not args.panel:
             p.error("select prior, natural or controlled")
