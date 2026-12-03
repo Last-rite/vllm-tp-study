@@ -1,8 +1,57 @@
 # Reusing an exact prefix and a repeated tool response in the same prompt
 
+On the first recorded file view, the ordinary prefix and the verifier's all-fresh control both chose the same next token as dense prefill at four consecutive positions. Both exceeded the prespecified maximum absolute logit error at three positions. The pilot stopped before any timing, so the incremental service gain over ordinary prefix caching is unknown. [Partial H100 output](../results/kv/openhands_loops/openhands-cumulative-prefix-partial.json)
+
+## What ran on the H100
+
+The input was a 7,464-token conversation from `getmoto__moto-6913`. Worker 0 had an exact 1,488-token prefix resident. The 2,048-token file excerpt started at token offset 1,700. Ordinary caching could skip the first 1,488 tokens and still had 5,976 tokens to process. The combined path used **both** caches. It processed the uncached suffix through the first five blocks, then accepted 2,024 of the file excerpt's 2,048 rows for KV reuse in the upper blocks. Verifying, moving and assembling those rows costs time. An acceptance count alone cannot price it. The alternative worker and the three remaining issues have no GPU outcomes. [Frozen cases](../results/kv/openhands_loops/openhands-cumulative-prefix-design.json)
+
+Each column below reports the largest difference over vocabulary logits on one prediction. Position 0 is the first prediction following the prompt. At positions 1–3 every path consumed the same preceding token chosen by dense execution. All three alternatives agreed with dense on all four top tokens.
+
+| Execution compared with dense | Position 0 | Position 1 | Position 2 | Position 3 |
+|---|---:|---:|---:|---:|
+| Ordinary exact prefix | 0.71875 | 0.68750 | 0.515625 | 0.480469 |
+| Exact prefix and all interior rows computed fresh | 0.71875 | 0.68750 | 0.515625 | 0.500000 |
+| Exact prefix and verified interior | 1.18750 | 0.62500 | 0.562500 | 0.734375 |
+
+The 0.5 maximum and top-token gate applied to the first two rows. The data contain each alternative's distance to dense. Equal distances in two rows cannot establish that those two logit vectors were identical. The first-prediction KL divergence from dense was 0.001228 nats for ordinary prefix and 0.001391 for verified interior. The four top-token agreements measure a short continuation from one prompt. [Quality results](../results/kv/openhands_loops/openhands-cumulative-prefix-stopped-results.json)
+
+The original 13.13 ms saving applied to selected, cropped prompts with zero prefix coverage and used dense fresh execution as the comparator. This pilot asks how much verified reuse adds once an exact prefix is already cached. A two-GPU routing claim additionally needs measured policy decisions across requests. [Earlier OpenHands results](KV_OPENHANDS_LOOPS.md)
+
 ## Engineering journal
 
-1. The prior 26-request study deliberately excluded any worker with ordinary prefix coverage. A GPU timing from that panel cannot establish a benefit on the original cumulative conversation. I checked the published replay frame: 46 of 295 dual-donor arrivals met the existing close-prefix, close-wait screen. Removing issues used by the earlier cropped and constructed hardware panels left 30 arrivals from 22 issues, before the pilot's length bound. I froze the selection, timing arms and quality controls before looking at H100 outputs. [Pilot protocol](../results/kv/openhands_loops/cumulative-prefix-protocol.md)
+1. The prior 26-request study deliberately excluded any worker with ordinary prefix coverage. A GPU timing from that panel cannot establish a benefit on the original cumulative conversation. In the published replay frame, 46 of 295 dual-donor arrivals met the existing close-prefix, close-wait screen. Removing issues used by the earlier cropped and constructed hardware panels left 30 arrivals from 22 issues, before the pilot's length bound. I froze the selection, timing arms and quality controls before looking at H100 outputs. [Pilot protocol](../results/kv/openhands_loops/cumulative-prefix-protocol.md)
 
 2. I added cached-prefix continuation to the packed executor. The suffix queries use absolute rotary positions and can attend to every earlier key in the resident prefix. A seeded tiny Qwen3 test compared the cached and uncached implementations at three prefix lengths, including a prefix ending exactly where a repeated tool response begins. All per-layer KV tensors, verifier scores and four continuation positions passed. The original resident prefix stayed byte-identical across branches.
 3. The donor length bound removed three of the 30 remaining arrivals. The frozen sample draws four distinct issues and repositories from 27 arrivals in 20 issues. The targets range from 3,977 to 8,799 tokens. Across the eligible worker alternatives, the median 2,048-row candidate covers 35.1% of the suffix after a prefix hit. This is the maximum removable fraction of upper-layer query rows if every candidate row passes. GPU time and verifier acceptance require separate measurements.
+
+4. Job 515852 stopped on the first worker of the first issue before recording service times. At the prompt boundary, ordinary prefix continuation and forced all-fresh packing each differed from the dense logits by 0.71875. This exceeds the 0.5 limit even when every interior row is computed fresh. Their next token agreed at all four positions. I kept the gate fixed and preserved the partial output. To check the split independently, I selected two short slices around this request's real split and the five locally available trained blocks. I will compare a full call, a repeated full call, a correct native cached continuation and a deliberately wrong rotary-position reset in FP32 and BF16. This diagnostic uses the stock Transformers model on CPU and measures hidden-state differences.
+
+5. I independently checked the prefix inputs against the recorded requests. For each of the 27 eligible arrivals, I replayed the original four-issue schedule, checked both workers' prefix lengths and waits, and looked for an already-completed request on that worker with the same token IDs from position zero. All 54 worker alternatives had such a record. For 28 the matching records came only from the current rollout, for 24 only from other rollouts, and for two from both. On the tested worker the 1,488-token exact prefix occurred on another rollout. The additional 2,048-token interior began 212 tokens beyond the end of that prefix. This directly checks the two opportunities for reuse. Residency and completion times come from the replay. [Prefix witnesses](../results/kv/openhands_loops/openhands-cumulative-prefix-witnesses.json)
+
+6. Native Transformers split-prefill produced measurable BF16 differences on CPU with no packed executor or interior reuse. Both dense repeats were bit-identical in each precision. On the two slices, the last-token hidden-state differences at trained block five were as follows. Each slice preserves the real split location in the conversation. The truncated model works on a short local window and has no language-model output head. These numbers have different units from the full-model H100 logits. The precision effect is consistent with accumulation and kernel-order differences. Its magnitude on Nano5 remains unconfirmed. [Native precision diagnostic](../results/kv/openhands_loops/openhands-cumulative-prefix-cpu-native-precision.json)
+
+| Slice and split point | Correct split, FP32 maximum | Correct split, BF16 maximum | Reset suffix position to zero, FP32 maximum |
+|---|---:|---:|---:|
+| 128 tokens, split at 48 | 0.000000954 | 0.03125 | 0.1583 |
+| 256 tokens, split at 96 | 0.000000834 | 0.12500 | 0.2944 |
+
+## What the next hardware check should distinguish
+
+Run the same 7,464-token request on one H100 as a correctness-only diagnostic. Use the installed, unpatched Transformers forward for one-shot dense and exact-prefix continuation at the recorded split, in BF16 and FP32 with TF32 disabled. Compare the packed all-fresh result directly to ordinary continuation at the same split as well as to unsplit dense. Record max absolute logit error, KL, top-two margin and per-block last-token differences. A difference that persists in FP32 points toward positions, masking or cache construction. A small FP32 difference and a reproducible BF16 difference in the stock path would calibrate the effect of changing computation shape. Any revised equivalence criterion needs a separate calibration group and a frozen threshold before evaluating new issues. Keep this stopped pilot in the record.
+
+## Reproduction
+
+Use the project pilot environment, the archived OpenHands token bank and the pinned model's first weight shard. The reference executor is available in team commit `96b5b5e4a776be8375f019131fad234dcf2f8231`. The following local commands replay selection, check the recorded timing stop and reproduce the two CPU diagnostics.
+
+```bash
+py=../kv-e1-inputs/.pilot-env/bin/python
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false
+"$py" -m analysis.kv_openhands_cumulative_prefix prepare
+"$py" -m analysis.kv_openhands_cumulative_prefix stopped-report
+"$py" -m analysis.kv_openhands_prefix_witnesses
+"$py" -m analysis.kv_openhands_prefix_precision
+"$py" -m unittest discover -s tests -q
+```
+
+Slurm recorded 19 seconds on one H100 for job 515852, approximately 0.264 SU at the project accounting rate. The four-request timing panel has zero completed worker timings. [Slurm receipt](../results/kv/openhands_loops/openhands-cumulative-prefix-stopped-accounting.json)

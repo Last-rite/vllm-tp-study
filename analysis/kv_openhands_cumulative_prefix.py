@@ -1,6 +1,7 @@
 """Select and measure the marginal value of verified interior reuse after an exact prefix hit."""
 
 import argparse
+import shlex
 from pathlib import Path
 from shutil import copyfile
 from statistics import mean, median
@@ -10,6 +11,7 @@ from analysis.kv_long_agent_external import keep
 from analysis.kv_natural_output_quality import collect, submit
 from analysis.kv_openhands_inputs import OUT, load
 from analysis.kv_openhands_replay import key
+from analysis.kv_overnight_device import ssh, scp
 from analysis.kv_overnight_screen import PRIVATE, atomic_json, fingerprint, private_rows
 from analysis.kv_recurrence_inputs import token_hash
 from analysis.kv_selective_work import TAU
@@ -168,6 +170,108 @@ def prepare():
     (OUT / (STAGE + "-inputs.sha256")).write_text(manifest)
 
 
+def collect_stop():
+    """Preserve a stopped numerical-control pilot, including the unmeasured alternatives."""
+    job = (ROOT / "job").read_text().strip()
+    remote = shlex.quote((ROOT / "remote").read_text().strip())
+    sub = read(OUT / (STAGE + "-submission.json"))
+    assert job.isdigit() and job == sub["job"]
+    fields = ssh(
+        "sacct -n -X -j "
+        + job
+        + " --format=JobID,State,ExitCode,ElapsedRaw,AllocTRES -P"
+    ).split("|")
+    assert fields[:3] == [job, "FAILED", "1:0"] and "gres/gpu=1" in fields[4].split(",")
+    filenames = ["prefix.json", "slurm-" + job + ".log"]
+    shas = ssh("cd " + remote + " && sha256sum " + " ".join(filenames)).splitlines()
+    local = [OUT / (STAGE + "-partial.json"), OUT / (STAGE + "-" + job + ".txt")]
+    for source, line, dest in zip(filenames, shas, local, strict=True):
+        expected, name = line.split()
+        assert name == source
+        scp(["nano5:" + (ROOT / "remote").read_text().strip() + "/" + source, dest])
+        assert digest(dest) == expected
+    raw = read(local[0])
+    assert (
+        raw["job"] == job and raw["design"] == digest(SEAL) and "H100" in raw["device"]
+    )
+    assert "Prefix/dense correctness control failed" in local[1].read_text()
+    assert sub["checksums"] == digest(OUT / (STAGE + "-inputs.sha256"))
+    keep(
+        OUT / (STAGE + "-stopped-accounting.json"),
+        dict(
+            job=job,
+            state=fields[1],
+            exit=fields[2],
+            gpu_seconds=int(fields[3]),
+            estimated_su=int(fields[3]) / 72,
+            tres=fields[4],
+            files={p.name: digest(p) for p in local},
+            inputs=sub["checksums"],
+        ),
+    )
+
+
+def stopped_report():
+    seal = read(SEAL)
+    data = read(OUT / (STAGE + "-partial.json"))
+    receipt = read(OUT / (STAGE + "-stopped-accounting.json"))
+    assert receipt["job"] == data["job"] and receipt["files"][
+        STAGE + "-partial.json"
+    ] == digest(OUT / (STAGE + "-partial.json"))
+    assert data["design"] == digest(SEAL) and seal["protocol"] == digest(PROTOCOL)
+    summary = []
+    failed = 0
+    for i, r in enumerate(data["rows"]):
+        case = seal["rows"][i]
+        assert r["id"] == case["id"]
+        for j, w in enumerate(r["workers"]):
+            assert w["worker"] == j and w["prefix"] == case["workers"][j]["prefix"]
+            q = w["quality"]
+            assert set(q) == {"dense", "prefix", "forced_fresh", "combined"} and all(
+                len(v) == 4 for v in q.values()
+            )
+            assert all(v["max_abs"] == 0 and v["same_top"] for v in q["dense"])
+            failures = {
+                name: [
+                    pos
+                    for pos, v in enumerate(q[name])
+                    if not (v["same_top"] and v["max_abs"] <= 0.5)
+                ]
+                for name in ("prefix", "forced_fresh")
+            }
+            assert w["control_passed"] == bool(not any(failures.values()))
+            if not w["control_passed"]:
+                failed += 1
+                assert (i, j) == (
+                    len(data["rows"]) - 1,
+                    len(r["workers"]) - 1,
+                ) and "timing" not in w
+            summary.append(
+                dict(
+                    issue=case["issue"],
+                    worker=j,
+                    prefix=w["prefix"],
+                    n=case["target_length"],
+                    accepted=w["accepted"],
+                    failing_positions=failures,
+                    timed="timing" in w,
+                    quality=q,
+                )
+            )
+    assert failed == 1
+    keep(
+        OUT / (STAGE + "-stopped-results.json"),
+        dict(
+            design=data["design"],
+            job=data["job"],
+            worker_alternatives_planned=len(seal["rows"]) * 2,
+            timed=sum(r["timed"] for r in summary),
+            observations=summary,
+            estimated_su=receipt["estimated_su"],
+        ),
+    )
+
+
 def report():
     seal = read(SEAL)
     rawfile = OUT / (STAGE + "-raw.json")
@@ -257,7 +361,17 @@ def report():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("prepare", "submit", "collect", "report"))
+    p.add_argument(
+        "action",
+        choices=(
+            "prepare",
+            "submit",
+            "collect",
+            "report",
+            "collect-stop",
+            "stopped-report",
+        ),
+    )
     action = p.parse_args().action
     if action == "prepare":
         prepare()
@@ -268,5 +382,9 @@ if __name__ == "__main__":
         submit(ROOT, STAGE, 5, publication=OUT)
     elif action == "collect":
         collect(ROOT, STAGE, SEAL, "prefix.json", publication=OUT)
+    elif action == "collect-stop":
+        collect_stop()
+    elif action == "stopped-report":
+        stopped_report()
     else:
         report()

@@ -123,3 +123,5 @@ python -m analysis.kv_openhands_figure
 ```
 
 [Complete CPU census](../results/kv/openhands_loops/full-census.json) · [Recorded H100 cohort](../results/kv/openhands_loops/natural-eligibility.json) · [Engineering journal](KV_OPENHANDS_LOOPS_JOURNAL.md)
+
+The cumulative-prefix pilot ran an exact-prefix continuation and a verified-interior continuation on the same recorded file view. Its dense-equivalence gate stopped the H100 test before timing. [Cumulative-prefix results and journal](KV_CUMULATIVE_PREFIX.md)

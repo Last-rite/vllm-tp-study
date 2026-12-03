@@ -1,0 +1,20 @@
+probe.json.gz: OK
+submit.sbatch: OK
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_anchor_attention.py: OK
+kv_cumulative_prefix.py: OK
+model/config.json: OK
+model/model-00001-of-00005.safetensors: OK
+NVIDIA H100 80GB HBM3, 81559 MiB
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  20%|██        | 80/399 [00:00<00:00, 780.04it/s]Loading weights:  40%|███▉      | 159/399 [00:00<00:00, 710.33it/s]Loading weights:  58%|█████▊    | 231/399 [00:00<00:00, 697.93it/s]Loading weights:  75%|███████▌  | 301/399 [00:00<00:00, 627.04it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 799.36it/s]
+9041c804e1f1 [(1488, 2024, False)]
+Traceback (most recent call last):
+  File "/home/b14902123/kv-history-pilot-dVxmexEl/natural-tool-quality-4j9Lrj53/kv_cumulative_prefix.py", line 209, in <module>
+    main()
+  File "/home/b14902123/kv-history-pilot-dVxmexEl/reference-env/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/b14902123/kv-history-pilot-dVxmexEl/natural-tool-quality-4j9Lrj53/kv_cumulative_prefix.py", line 203, in main
+    raise RuntimeError(
+RuntimeError: Prefix/dense correctness control failed; diagnostic saved

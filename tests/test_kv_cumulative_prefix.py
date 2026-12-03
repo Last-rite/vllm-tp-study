@@ -1,29 +1,39 @@
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
 import torch
 from transformers import Qwen3Config, Qwen3ForCausalLM
+from transformers.models.qwen3 import modeling_qwen3 as qwen
 
 
 class PrefixContinuation(unittest.TestCase):
     def test_cached_prefix_and_noncontiguous_interior_against_full_prefill(self):
-        # The original project executor lives in the pinned local reference packet.
+        # Reproduce the reference from the team's Git object, also on fresh checkouts.
         root = Path(__file__).resolve().parents[1]
-        with patch.object(
-            sys,
-            "path",
-            [
-                str(root / "harness"),
-                str(
-                    root.parent
-                    / "kv-overnight-residency-work"
-                    / "openhands-confirm-focal1"
+        source = "96b5b5e4a776be8375f019131fad234dcf2f8231:harness/kv_executor.py"
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(sys, "path", [str(root / "harness"), tmp, *sys.path]),
+            patch.object(qwen.Qwen3Attention, "forward", qwen.Qwen3Attention.forward),
+            patch.object(qwen.Qwen3Attention, "_kvexec_patched", False, create=True),
+            patch.object(
+                qwen.ALL_ATTENTION_FUNCTIONS,
+                "get_interface",
+                getattr(
+                    qwen.ALL_ATTENTION_FUNCTIONS,
+                    "get_interface",
+                    qwen.ALL_ATTENTION_FUNCTIONS.get,
                 ),
-                *sys.path,
-            ],
+                create=True,
+            ),
         ):
+            (Path(tmp) / "kv_executor.py").write_bytes(
+                subprocess.check_output(["git", "show", source], cwd=root)
+            )
             import kv_cumulative_prefix as runner
 
             with torch.random.fork_rng(devices=[]), torch.inference_mode():
