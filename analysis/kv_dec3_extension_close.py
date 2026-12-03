@@ -15,7 +15,7 @@ IMPORTANT=('live-pilot-0-summary','natural-close-confirmation-results','natural-
     'natural-kernel-trace-results','natural-high-reuse-population','natural-high-reuse-results','natural-high-reuse-forecast-results',
     'natural-anchor-service-results','natural-anchor-quality-results','natural-decode-survival-results','natural-mode-policy-results',
     'natural-fresh-mode-results','natural-recurring-mode-results','natural-calibrated-mode-results','natural-mode-choice-attribution',
-    'backend-concordance','verified-job-ledger')
+    'natural-mode-repeat-sensitivity','backend-concordance','verified-job-ledger')
 def main():
     now=datetime.now(START.tzinfo)
     if now<END:raise SystemExit('The research window is still open')
