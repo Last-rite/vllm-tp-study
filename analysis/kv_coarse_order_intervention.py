@@ -145,13 +145,14 @@ def report():
         for r in rr:
             counts=[int(np.sum(obs[r['id']+'/'+w]>tau)) for w in 'AB']
             metrics={a:counts[d] for a,d in r['choices'].items()};metrics['oracle']=min(counts)
+            metrics['balanced_tie']=(counts[0]+counts[1])/2
             metrics['gap']=abs(counts[0]-counts[1]);metrics['positive']=int(counts[0]<counts[1]);metrics['negative']=int(counts[0]>counts[1])
             regime='stable' if r['current']==r['prior'] else 'switch'
             by[(r['bridge'],regime)][r['article']].append(metrics)
         for (b,n),families in by.items():
             assert len(families)==40 and all(len(z)==2 for z in families.values())
             arms={}
-            for a in ('full_context','carry','position','window32','bigram','oracle'):
+            for a in ('full_context','balanced_tie','carry','position','window32','bigram','oracle'):
                 gains=[mean(z[a]-z['carry'] for z in ls) for ls in families.values()]
                 regret=[mean(z[a]-z['oracle'] for z in ls) for ls in families.values()]
                 arms[a]=dict(history_over=paired(gains),oracle_regret=paired(regret))

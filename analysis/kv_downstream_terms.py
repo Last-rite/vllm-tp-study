@@ -36,7 +36,7 @@ class Meter(Flow):
         return action
 
 
-def make():
+def make(trajectory_only=False):
     frozen=read(OUT/'on-policy-final-paths.json');locked=frozen['arms']['25'];assert all(r['verified_arrivals']==34987 for r in locked.values())
     facts,_=past_facts();raw=read_records(SOURCE);lengths=source_lengths(read(OUT/'rag-residency.json'));ww=weights(raw,lengths)['clipped_length']
     ts=[int(r['timestamp']) for r in raw];span=ts[-1]-ts[0];lookup={};hx={};events=[]
@@ -45,12 +45,30 @@ def make():
         lookup[r.full.prompt]=v;hx[r.full.prompt.hex()]=v
     title,comp,full=renderer(hx,lengths);model=training();ids={id(r):i for i,r in enumerate(events)};states=[]
     for arm in ('context','history'):
-        states.append(Meter(65536,'remaining','clipped_length',25,100*sum(ww),50*span,lookup=lookup,arm=arm,facts=facts,views=(title,comp,full,hx),model=model,ordinal_of=ids))
+        simulator=Flow if trajectory_only else Meter
+        states.append(simulator(65536,'remaining','clipped_length',25,100*sum(ww),50*span,lookup=lookup,arm=arm,facts=facts,views=(title,comp,full,hx),model=model,ordinal_of=ids))
     for i,r in enumerate(events):
         for s in states:s.arrive(r,i,ts[i]-ts[0],ww[i])
     for s in states:
         res=s.result(span,len(raw));assert res['event_sha256']==locked[s.arm]['path'] and fingerprint(s.route)==locked[s.arm]['routes'] and not s.missing
-    ctx,hist=states;delta=np.sum(hist.work,axis=0)-np.sum(ctx.work,axis=0);ordinary=int(delta[0]);exact=hist.exact-ctx.exact;weights_={};pairs={}
+    ctx,hist=states
+    if trajectory_only:
+        baseline=read(OUT/'on-policy-results.json')['groups']['25']
+        work=np.array(hist.work)-np.array(ctx.work)
+        changed=np.array(ctx.route)!=hist.route
+        sources=np.array(hist.path_evidence)!=ctx.path_evidence
+        assert int(changed.sum())==baseline['different_worker'] and int(sources.sum())==baseline['different_cache_sources']
+        assert (-work.sum(axis=0)).tolist()==baseline['context_minus_history_coverage']
+        assert int(np.flatnonzero(changed)[0])==baseline['first_different']
+        assert np.count_nonzero(work[:,1])==baseline['different_reusable_coverage']
+        blocks=[]
+        for i in range(0,len(raw),128):
+            ex=min(i+128,len(raw))
+            blocks.append(dict(start=i,end_exclusive=ex,route_changes=int(changed[i:ex].sum()),source_changes=int(sources[i:ex].sum()),
+                exact_prefix_delta=int(work[i:ex,0].sum()),raw_candidate_delta=int(work[i:ex,1].sum()),
+                changed_coverage=int(np.count_nonzero(work[i:ex,1]))))
+        return dict(paths=digest(OUT/'on-policy-final-paths.json'),first_ordinal=baseline['first_different'],arrivals=len(raw),blocks=blocks)
+    delta=np.sum(hist.work,axis=0)-np.sum(ctx.work,axis=0);ordinary=int(delta[0]);exact=hist.exact-ctx.exact;weights_={};pairs={}
     ids=set(ctx.multiplicity)|set(hist.multiplicity)
     for uid in sorted(ids):
         v=hist.multiplicity.get(uid,0)-ctx.multiplicity.get(uid,0)

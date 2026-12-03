@@ -1,0 +1,964 @@
+{
+  "break_even_stability_against_original": {
+    "development_median/128": 0.4514051522248243,
+    "development_median/512": 0.4498121309715513,
+    "fixed/128": 0.4452252997106243,
+    "fixed/512": 0.43986820428336076
+  },
+  "groups": {
+    "development_median/128/stable": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              29.54375,
+              34.48125
+            ],
+            "mean": 32.025
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              29.54375,
+              34.48125
+            ],
+            "mean": 32.025
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              32.4496875,
+              37.8
+            ],
+            "mean": 35.1375
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              32.4496875,
+              37.8
+            ],
+            "mean": 35.1375
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 64.05,
+      "targets": 80
+    },
+    "development_median/128/switch": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -34.48125,
+              -29.54375
+            ],
+            "mean": -32.025
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              29.54375,
+              34.48125
+            ],
+            "mean": 32.025
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -68.9625,
+              -59.0875
+            ],
+            "mean": -64.05
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              59.0875,
+              68.9625
+            ],
+            "mean": 64.05
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -31.475,
+              -26.325
+            ],
+            "mean": -28.9125
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              32.4496875,
+              37.8
+            ],
+            "mean": 35.1375
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -68.9625,
+              -59.0875
+            ],
+            "mean": -64.05
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -68.9625,
+              -59.0875
+            ],
+            "mean": -64.05
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -68.9625,
+              -59.0875
+            ],
+            "mean": -64.05
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 64.05,
+      "targets": 80
+    },
+    "development_median/512/stable": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              32.38734375,
+              37.4875
+            ],
+            "mean": 34.93125
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              32.38734375,
+              37.4875
+            ],
+            "mean": 34.93125
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              35.675,
+              41.15
+            ],
+            "mean": 38.4375
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              35.675,
+              41.15
+            ],
+            "mean": 38.4375
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 69.8625,
+      "targets": 80
+    },
+    "development_median/512/switch": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -37.4875,
+              -32.38734375000001
+            ],
+            "mean": -34.93125
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              32.38734375,
+              37.4875
+            ],
+            "mean": 34.93125
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -74.975,
+              -64.77468750000001
+            ],
+            "mean": -69.8625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              64.7746875,
+              74.975
+            ],
+            "mean": 69.8625
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -34.2125,
+              -28.674687500000005
+            ],
+            "mean": -31.425
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              35.675,
+              41.15
+            ],
+            "mean": 38.4375
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -74.975,
+              -64.77468750000001
+            ],
+            "mean": -69.8625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -74.975,
+              -64.77468750000001
+            ],
+            "mean": -69.8625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -74.975,
+              -64.77468750000001
+            ],
+            "mean": -69.8625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 69.8625,
+      "targets": 80
+    },
+    "fixed/128/stable": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              13.6625,
+              16.568906249999998
+            ],
+            "mean": 15.11875
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              13.6625,
+              16.568906249999998
+            ],
+            "mean": 15.11875
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              15.1875,
+              18.35
+            ],
+            "mean": 16.775
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              15.1875,
+              18.35
+            ],
+            "mean": 16.775
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 30.2375,
+      "targets": 80
+    },
+    "fixed/128/switch": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -16.56890625,
+              -13.6625
+            ],
+            "mean": -15.11875
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              13.6625,
+              16.568906249999998
+            ],
+            "mean": 15.11875
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -33.1378125,
+              -27.325
+            ],
+            "mean": -30.2375
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              27.325,
+              33.137812499999995
+            ],
+            "mean": 30.2375
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -14.9,
+              -12.0375
+            ],
+            "mean": -13.4625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              15.1875,
+              18.35
+            ],
+            "mean": 16.775
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -33.1378125,
+              -27.325
+            ],
+            "mean": -30.2375
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -33.1378125,
+              -27.325
+            ],
+            "mean": -30.2375
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -33.1378125,
+              -27.325
+            ],
+            "mean": -30.2375
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 30.2375,
+      "targets": 80
+    },
+    "fixed/512/stable": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              10.1875,
+              12.562656249999998
+            ],
+            "mean": 11.38125
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              10.1875,
+              12.562656249999998
+            ],
+            "mean": 11.38125
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              11.4375,
+              14.05
+            ],
+            "mean": 12.75
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              11.4375,
+              14.05
+            ],
+            "mean": 12.75
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 22.7625,
+      "targets": 80
+    },
+    "fixed/512/switch": {
+      "articles": 40,
+      "comparators": {
+        "balanced_tie": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -12.56265625,
+              -10.1875
+            ],
+            "mean": -11.38125
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              10.1875,
+              12.562656249999998
+            ],
+            "mean": 11.38125
+          }
+        },
+        "bigram": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -25.1253125,
+              -20.375
+            ],
+            "mean": -22.7625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "carry": {
+          "history_over": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              20.375,
+              25.125312499999996
+            ],
+            "mean": 22.7625
+          }
+        },
+        "full_context": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -11.175,
+              -8.85
+            ],
+            "mean": -10.0125
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              11.4375,
+              14.05
+            ],
+            "mean": 12.75
+          }
+        },
+        "oracle": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -25.1253125,
+              -20.375
+            ],
+            "mean": -22.7625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "position": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -25.1253125,
+              -20.375
+            ],
+            "mean": -22.7625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        },
+        "window32": {
+          "history_over": {
+            "family_bootstrap_95": [
+              -25.1253125,
+              -20.375
+            ],
+            "mean": -22.7625
+          },
+          "oracle_regret": {
+            "family_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          }
+        }
+      },
+      "mean_actual_gap": 22.7625,
+      "targets": 80
+    }
+  },
+  "lock": "8b638130e95e4951df554c379e7c8c9377559e629edbbd36e4b7111d38c86142",
+  "scores": "034ca91531fda1c4a3c80c11b94d0a12deb0e2eb34eb4c48bb58ba70bfd27ada"
+}
