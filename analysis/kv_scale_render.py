@@ -34,8 +34,9 @@ def normalize(row):
     return msgs, schemas
 
 
-def one_file(job):
+def one_file(job, views=None):
     path, base, wanted, targets = job
+    views = WORK / "views" if views is None else views
     tok = AutoTokenizer.from_pretrained(
         WORK.parent / "tokenizer", local_files_only=True
     )
@@ -45,8 +46,8 @@ def one_file(job):
         size = table.metadata.row_group(g).num_rows
         selected = [
             i
-            for i in wanted
-            if base <= i < base + size and not (WORK / "views" / f"{i}.npz").exists()
+            for i in (range(base, base + size) if wanted is None else wanted)
+            if base <= i < base + size and not (views / f"{i}.npz").exists()
         ]
         if selected:
             chunk = table.read_row_group(
@@ -59,7 +60,7 @@ def one_file(job):
                 arrays = {}
                 meta = {}
                 certificate = None
-                for turn in sorted(wanted[ix]):
+                for turn in range(len(steps)) if wanted is None else sorted(wanted[ix]):
                     stop = steps[turn]
                     past = msgs[:stop]
                     text = tok.apply_chat_template(
@@ -104,7 +105,7 @@ def one_file(job):
                         assert ids == tok.encode(text, add_special_tokens=False)
                     item.update(oversize=False, start=pos)
                     arrays[str(turn)] = np.asarray(ids, dtype="<u4")
-                dest = WORK / "views" / f"{ix}.npz"
+                dest = views / f"{ix}.npz"
                 tmp = dest.with_suffix(".tmp")
                 with tmp.open("wb") as f:
                     np.savez_compressed(f, meta=np.asarray(json.dumps(meta)), **arrays)

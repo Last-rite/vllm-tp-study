@@ -15,16 +15,66 @@ from analysis.kv_recurrence_inputs import token_hash
 from analysis.kv_selective_work import TAU
 
 
-def render_group(clock):
+def render_group(clock, views=None):
+    views = WORK / "views" if views is None else views
     loaded = {}
     for rec in {e["record"] for e in clock}:
-        with np.load(WORK / "views" / f"{rec}.npz", allow_pickle=False) as z:
+        with np.load(views / f"{rec}.npz", allow_pickle=False) as z:
             meta = json.loads(str(z["meta"]))
             loaded[rec] = {
                 int(t): (m, z[t] if not m["oversize"] else None)
                 for t, m in meta.items()
             }
     return loaded
+
+
+def snapshot_workers(bank, span, pre, lo, ids, past, ix, now, prior):
+    workers = []
+    for j in (0, 1):
+        held = bank.workers[j].get(span[0]) if span else None
+        worker = dict(prefix=pre[j], origin=None, prior=None, history_key=None)
+        if held and held[0] != span[1] and pre[j] <= lo:
+            orig_idx = held[2]
+            orig = past[orig_idx]
+            assert orig["done"] <= now and orig["worker"] == j
+            orig_tokens = orig["tokens"][: orig["start"] + 2048]
+            assert orig_tokens[orig["start"] :] == ids[lo : lo + 2048].tolist()
+            worker["origin"] = dict(tokens=orig_tokens, start=orig["start"])
+            if held[3] is not None and len({span[1], held[0], held[1]}) == 3:
+                p = past[held[3]]
+                assert (
+                    orig_idx < held[3] < ix
+                    and orig["done"] <= p["done"] <= now
+                    and p["worker"] == j
+                    and p["prefix"] <= p["start"]
+                )
+                assert (
+                    p["tokens"][p["start"] : p["start"] + 2048]
+                    == orig_tokens[orig["start"] :]
+                )
+                worker["prior"] = dict(
+                    tokens=p["tokens"], start=p["start"], prefix=p["prefix"]
+                )
+                h = fingerprint(
+                    token_hash(orig_tokens),
+                    orig["start"],
+                    token_hash(p["tokens"]),
+                    p["start"],
+                    p["prefix"],
+                )
+                rec = dict(
+                    id=h,
+                    tokens=p["tokens"],
+                    start=p["start"],
+                    prefix=p["prefix"],
+                    origin=worker["origin"],
+                    length=2048,
+                )
+                assert h not in prior or prior[h] == rec
+                prior[h] = rec
+                worker["history_key"] = h
+        workers.append(worker)
+    return workers
 
 
 async def main():
@@ -75,58 +125,9 @@ async def main():
                 )
             )
             if k in want:
-                workers = []
-                for j in (0, 1):
-                    held = bank.workers[j].get(span[0]) if span else None
-                    worker = dict(
-                        prefix=pre[j], origin=None, prior=None, history_key=None
-                    )
-                    if held and held[0] != span[1] and pre[j] <= lo:
-                        orig_idx = held[2]
-                        orig = past[orig_idx]
-                        assert orig["done"] <= now and orig["worker"] == j
-                        orig_tokens = orig["tokens"][: orig["start"] + 2048]
-                        assert (
-                            orig_tokens[orig["start"] :] == ids[lo : lo + 2048].tolist()
-                        )
-                        worker["origin"] = dict(tokens=orig_tokens, start=orig["start"])
-                        if (
-                            held[3] is not None
-                            and len({span[1], held[0], held[1]}) == 3
-                        ):
-                            p = past[held[3]]
-                            assert (
-                                orig_idx < held[3] < ix
-                                and orig["done"] <= p["done"] <= now
-                                and p["worker"] == j
-                                and p["prefix"] <= p["start"]
-                            )
-                            assert (
-                                p["tokens"][p["start"] : p["start"] + 2048]
-                                == orig_tokens[orig["start"] :]
-                            )
-                            worker["prior"] = dict(
-                                tokens=p["tokens"], start=p["start"], prefix=p["prefix"]
-                            )
-                            h = fingerprint(
-                                token_hash(orig_tokens),
-                                orig["start"],
-                                token_hash(p["tokens"]),
-                                p["start"],
-                                p["prefix"],
-                            )
-                            rec = dict(
-                                id=h,
-                                tokens=p["tokens"],
-                                start=p["start"],
-                                prefix=p["prefix"],
-                                origin=worker["origin"],
-                                length=2048,
-                            )
-                            assert h not in prior or prior[h] == rec
-                            prior[h] = rec
-                            worker["history_key"] = h
-                    workers.append(worker)
+                workers = snapshot_workers(
+                    bank, span, pre, lo, ids, past, ix, now, prior
+                )
                 t = ids.tolist()
                 dest = await choose(t, pre)
                 assert dest["observed"] == pre and pre[dest["worker"]] == max(pre)

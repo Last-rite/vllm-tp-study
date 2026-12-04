@@ -13,6 +13,70 @@ from analysis.kv_trust_inputs import similarity, GATE
 from analysis.kv_long_agent_external import keep
 
 
+def score_snapshot(e, obs, old, models, margin, thresh):
+    target = dict(tokens=e["tokens"], start=e["start"])
+    n = len(e["tokens"])
+    native = e["native"]
+    estimates = []
+    costs = []
+    similarities = []
+    for w in e["workers"]:
+        costs.append(
+            float(np.dot(old["ordinary_beta"], ordinary_features(n, w["prefix"])))
+        )
+        o, p = w["origin"], w["prior"]
+        if o is None:
+            estimates.append(None)
+            similarities.append(0.0)
+            continue
+        hist = obs.get(w["history_key"])
+        qualified = hist is not None and hist["passed"]
+        # For a first encounter with a donor, the origin is its only past context.
+        last = p if p is not None else dict(**o, prefix=0)
+        failed = hist["failed"] / 2048 if qualified else 0.0
+        vec = inputs(2048, o, last, target, failed)["previous"]
+        x = np.r_[
+            vec,
+            w["prefix"],
+            n - w["prefix"],
+            last["prefix"],
+            len(last["tokens"]) - last["prefix"],
+        ]
+        text = predict(models["text"], x)
+        feedback = predict(models["feedback"], np.r_[x, failed]) if qualified else text
+        assert np.isfinite([text, feedback]).all()
+        estimates.append(
+            dict(
+                metadata=text,
+                history=feedback,
+                gate=text,
+                carry=text,
+                past=1 - failed if qualified else 0.0,
+                similarity=similarity(last, target) if qualified else -1.0,
+                measured_prior=qualified,
+            )
+        )
+        similarities.append(similarity(o, target))
+    gap = costs[1] - costs[0]
+    picks = actions(gap, native, estimates, margin)
+    select = ranking(picks, estimates, similarities, gap, thresh)
+    selected = estimates[native]
+    choices = dict(
+        A_star=2 * native + int(selected is not None),
+        A_plus=2 * native + int(selected is not None and selected["metadata"] > 0),
+        B=select["context_only"],
+        C=select["selective_history"],
+    )
+    return dict(
+        id=e["id"],
+        native=native,
+        actions=choices,
+        estimates=estimates,
+        ordinary_difference_ms=gap,
+        prefixes=[w["prefix"] for w in e["workers"]],
+    )
+
+
 def main():
     snap = read(PUB / "snapshots.json")
     archive = read(PUB / "prior-raw.json")
@@ -28,71 +92,9 @@ def main():
     assert packet["design"] == digest(PUB / "snapshots.json")
     rows = []
     for e in packet["cases"]:
-        target = dict(tokens=e["tokens"], start=e["start"])
-        n = len(e["tokens"])
-        native = e["native"]
-        estimates = []
-        costs = []
-        similarities = []
-        for w in e["workers"]:
-            costs.append(
-                float(np.dot(old["ordinary_beta"], ordinary_features(n, w["prefix"])))
-            )
-            o, p = w["origin"], w["prior"]
-            if o is None:
-                estimates.append(None)
-                similarities.append(0.0)
-                continue
-            hist = obs.get(w["history_key"])
-            qualified = hist is not None and hist["passed"]
-            # For a first encounter with a donor, the origin is its only past context.
-            last = p if p is not None else dict(**o, prefix=0)
-            failed = hist["failed"] / 2048 if qualified else 0.0
-            vec = inputs(2048, o, last, target, failed)["previous"]
-            x = np.r_[
-                vec,
-                w["prefix"],
-                n - w["prefix"],
-                last["prefix"],
-                len(last["tokens"]) - last["prefix"],
-            ]
-            text = predict(models["text"], x)
-            feedback = (
-                predict(models["feedback"], np.r_[x, failed]) if qualified else text
-            )
-            assert np.isfinite([text, feedback]).all()
-            estimates.append(
-                dict(
-                    metadata=text,
-                    history=feedback,
-                    gate=text,
-                    carry=text,
-                    past=1 - failed if qualified else 0.0,
-                    similarity=similarity(last, target) if qualified else -1.0,
-                    measured_prior=qualified,
-                )
-            )
-            similarities.append(similarity(o, target))
-        gap = costs[1] - costs[0]
-        picks = actions(gap, native, estimates, margin)
-        select = ranking(picks, estimates, similarities, gap, thresh)
-        selected = estimates[native]
-        choices = dict(
-            A_star=2 * native + int(selected is not None),
-            A_plus=2 * native + int(selected is not None and selected["metadata"] > 0),
-            B=select["context_only"],
-            C=select["selective_history"],
-        )
-        rows.append(
-            dict(
-                id=e["id"],
-                native=native,
-                actions=choices,
-                estimates=estimates,
-                ordinary_difference_ms=gap,
-                prefixes=[w["prefix"] for w in e["workers"]],
-            )
-        )
+        decision = score_snapshot(e, obs, old, models, margin, thresh)
+        rows.append(decision)
+        choices = decision["actions"]
         e["actions"] = choices
         for w in e["workers"]:
             del w["prior"], w["history_key"]
