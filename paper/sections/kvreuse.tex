@@ -148,7 +148,7 @@ $3\times10^{-5}$ in FP32 (same top token in 97\% of BF16 checks).
   \maybefig[\textwidth]{kv_e3}
   \caption{(a) Time saved by the packed sparse executor against its all-fresh baseline, per
     episode and donor (240 N42 test episodes, medians over 4 repeats, verifier inside the clock), at
-    the two thresholds. (b) Upper-block time on four prompts minus each prompt's linear fit, at every
+    the two thresholds. (b) Upper-block time on four prompts of 702--787 tokens minus each prompt's linear fit, at every
     active-row count: the same counts are slow on every prompt.}
   \Description{Left: scatter of time saved (ms) versus rows removed (0 to 250); points rise linearly
     from about minus 1 ms to plus 4 ms; the looser threshold removes more rows. Right: four residual

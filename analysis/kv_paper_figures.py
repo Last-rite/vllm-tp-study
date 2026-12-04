@@ -42,15 +42,17 @@ def e3_points(path):
 
 def curve_resid(path):
     by = collections.defaultdict(lambda: collections.defaultdict(list))
+    ntok = {}
     for r in csv.DictReader(open(path)):
         by[r["request"]][int(r["active_rows"])].append(float(r["upper_ms"]))
+        ntok[r["request"]] = int(r["n_tokens"])
     out = []
     for q, d in sorted(by.items(), key=lambda kv: min(kv[1])):
         xs = sorted(d)
         m = [st.median(d[x]) for x in xs]
         mx, my = st.mean(xs), st.mean(m)
         sl = sum((x - mx) * (y - my) for x, y in zip(xs, m)) / sum((x - mx) ** 2 for x in xs)
-        out.append((xs, [y - (my + sl * (x - mx)) for x, y in zip(xs, m)]))
+        out.append((ntok[q], xs, [y - (my + sl * (x - mx)) for x, y in zip(xs, m)]))
     return out
 
 
@@ -69,21 +71,24 @@ def main():
     a.set_title("(a) E3 on one H100, verifier in the clock", fontsize=8, color=INK)
     a.legend(frameon=False, loc="upper left", handletextpad=0.2, markerscale=1.5)
     a.grid(alpha=0.25, lw=0.5)
-    for (xs, rs), color in zip(curve_resid(next(X.glob("runs_curve_*_514813.csv"))), (BLUE, ORANGE, AQUA, YELLOW)):
-        b.plot(xs, rs, color=color, lw=0.9)
+    for (n, xs, rs), color in zip(curve_resid(next(X.glob("runs_curve_*_514813.csv"))), (BLUE, ORANGE, AQUA, YELLOW)):
+        b.plot(xs, rs, color=color, lw=0.9, label=f"{n}-token prompt")
     b.axhline(0, color=MUTED, lw=0.8)
     for x, lab in ((516, "513-520"), (576, "576"), (704, "704")):
         b.annotate(lab, xy=(x, 1.85 if x != 704 else 1.15), ha="center", fontsize=8, color=INK)
     b.set_xlabel("active rows in blocks 5-35")
     b.set_ylabel("upper-block time minus\nlinear fit (ms)")
     b.set_title("(b) service curve, four prompts", fontsize=8, color=INK)
-    b.set_ylim(-1.0, 2.3)
+    b.set_ylim(-2.45, 2.3)
+    b.set_yticks([-1, 0, 1, 2])
+    leg = b.legend(frameon=False, loc="lower center", ncol=2, handlelength=1.4, columnspacing=1.0, borderaxespad=0.1)
+    for h in leg.get_lines():
+        h.set_linewidth(2.0)
     b.grid(alpha=0.25, lw=0.5)
     for ax in (a, b):
         ax.spines[["top", "right"]].set_visible(False)
     out = ROOT / "paper/figures/kv_e3.pdf"
     fig.savefig(out, bbox_inches="tight")
-    fig.savefig(out.with_suffix(".png"), bbox_inches="tight", dpi=110)
     print("wrote", out)
 
 

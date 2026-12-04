@@ -11,6 +11,7 @@ Megatron-style tensor parallelism (TP)~\cite{shoeybi2019megatron}.
 An operator with two GPUs therefore faces a basic choice: run one TP=2 instance, or run two
 independent replicas.
 
+\begin{sloppypar}
 TP halves the weights each GPU reads but adds two all-reduces per layer to every step, and whether
 that pays depends on the path the all-reduces take.
 Replicas never communicate, but each keeps its own KV cache, and prefix
@@ -19,6 +20,7 @@ retrieved passages and tool outputs often reappear after \emph{different} preced
 Position-independent reuse with selective recomputation, as in CacheBlend~\cite{yao2025cacheblend}
 and KVShare~\cite{yang2025kvshare}, can serve such text, and if both replicas hold a copy made after
 different contexts, a router could send each request to the copy that needs less repair.
+\end{sloppypar}
 
 This paper studies both sides on one H100 pair, in two parts.
 \textbf{Part I (\S\ref{sec:tp})} characterizes the serving environment.
