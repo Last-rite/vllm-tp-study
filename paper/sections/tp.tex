@@ -14,5 +14,7 @@ token from 48.4 to 39.6\,ms relative to random placement. TP=2 reached 38.3\,ms 
 same arrivals. With 1.7B at 140 requests/s, the corresponding affinity and TP times
 were 18.1 and 26.4\,ms. These measurements explain why we preserve exact-prefix
 affinity as an alternative whenever the other replica holds an interior match.
-The experiments below hold the deployment fixed at two independent replicas and vary
-what the dispatcher knows about each.
+TP=2 favored the 8B workload in these deployment tests. The scheduler results below
+apply when the deployment already uses independent replicas. They establish the
+incremental value of routing within that layout. A comparison against pooled TP with
+reuse requires a separate serving experiment.

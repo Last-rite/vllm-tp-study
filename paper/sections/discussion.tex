@@ -6,17 +6,17 @@ Forcing every row fresh isolates the correctness of cache assembly from the appr
 by verified reuse. The comparisons passed 422/422 forced-fresh checks on ContractNLI,
 73/73 on QuALITY and 118/118 on OpenHands. Both cards agreed on accepted-row counts.
 
-For ContractNLI we scored a fixed three-choice next-token readout. Joint changed 28 predictions
-relative to Local across 1,037 requests. Ten became correct, twelve became wrong and six changed
-between wrong options. The paired change was $-0.19$ percentage points [$-1.16,+0.87$].
-Absolute estimates were 29.00\% and 29.19\%, respectively, below the 50.05\% majority-label
-rate. QuALITY used its four original answer options and yielded a weighted difference of
-$+2.11$ points [$-0.35,+6.39$]. These readouts establish how the measured paths change
-predictions. Downstream legal accuracy remains an open question.
+The contract three-choice readout is too weak to support a legal-accuracy claim.
+Of 28 predictions that changed between Local and Joint, ten became correct, twelve became
+wrong and six moved between wrong options. Both absolute estimates were below uniform
+three-way guessing and the majority-label rate. The forced-fresh checks test the
+implementation independently. QuALITY's four-choice readout yielded a weighted
+difference of $+2.11$ points [$-0.35,+6.39$].
 
 On the 29 OpenHands disagreements with Fallback, greedy decoding produced 25 complete,
 schema-valid tool calls under Joint, 26 under Fallback, and 25 under ordinary prefill on
-Dynamo's worker within a common 256-token limit. Joint and Fallback chose the same tool names
+Dynamo's worker within a common 256-token limit. Joint and ordinary prefill produced identical full calls on 24 of the 25 turns
+where both completed. Joint and Fallback chose the same tool names
 on all 25 requests where both completed and identical arguments on 20. Each matched the
 recorded historical action exactly twice. We evaluated the generated calls without executing
 them. An interactive run would be needed to measure agent task completion.
@@ -27,10 +27,12 @@ Client time to first token also includes routing, queueing and dispatch, and a l
 changes future cache contents. An earlier count-based history tie-break on 17 fixed articles
 improved mean GPU service by 0.18--0.43\,ms but raised client p95 by 39.97--107.69\,ms
 across three schedules. That policy and workload differ from the joint scheduler measured
-here. A final-policy crossover at equal offered loads with each policy building its own
-queues and caches would establish the client effect.
+here. A companion live ContractNLI comparison reported by our team near capacity at 16 requests/s found no
+identifiable policy effect. Run order and warm-up dominated the observed differences.
+The matched service results therefore give no client-latency or throughput guarantee.
 
-The quantitative results pertain to batch-one Qwen3-8B on two H100s with fixed budgets and
-a frozen threshold. OpenHands rarely exposes a useful alternate donor, and the token-count
-guard was derived on this cohort. The planned independent comparison will test how much
-the learned ranking adds to that guard.
+\paragraph{Deployment alternatives.}
+Routing by contract ID could colocate all 17 requests and change future cache contents. Copying a donor over NVLink could preserve the native prefix while incurring
+transfer, synchronization and assembly costs. TP=2 pools the cache and changes the unit
+of dispatch (\S\ref{sec:background}). None shares the fixed-state, two-independent-replica
+placement comparison. Independent agent traces and longer contexts would test the cohort-derived guard.

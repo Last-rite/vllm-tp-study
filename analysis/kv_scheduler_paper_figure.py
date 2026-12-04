@@ -34,6 +34,10 @@ def contract_pairs(root):
             local, joint = (str(task["choices"][arm]) for arm in ("A_plus", "B"))
             saving = mean(median(card["ms"][local]) - median(card["ms"][joint])
                           for card in (left, right))
+            if task["group"] == "010-0to1":
+                worker = str(int(joint) // 2)
+                saving = mean(median(card["ordinary_ms"][worker]) - median(card["ms"][joint])
+                              for card in (left, right))
             groups[task["group"]].append(saving)
     return list(groups.values())
 
@@ -51,12 +55,12 @@ def transitions(root, output):
     groups = contracts + agents
     assert [len(v) for v in groups] == [53, 181, 23, 6, 24]
     wins = [sum(t > 0 for t in values) for values in groups]
-    assert wins == [53, 119, 22, 2, 23]
+    assert wins == [51, 119, 22, 2, 23]
     fig = plt.figure(figsize=(7, 2.38))
     ax = fig.add_axes([.47, .22, .22, .64])
     labels = ["Unlock sole donor", "Switch donors", "Keep native prefix",
               "Switch donors", "Unlock sole donor"]
-    baselines = ["Local", "Local", "Fallback", "Fallback", "Local"]
+    baselines = ["Donor ordinary", "Local", "Fallback", "Fallback", "Local"]
     ys = [4.6, 3.6, 2.15, 1.15, .15]
     ax.set(ylim=(-.44, 5.2), xlim=(-18, 124), yticks=[], xticks=[0, 50, 100])
     ax.spines[["top", "right", "left"]].set_visible(False)

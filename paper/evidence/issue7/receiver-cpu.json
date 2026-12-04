@@ -1,0 +1,131 @@
+{
+  "device": "CPU shape check, six layers with random weights",
+  "torch": "2.8.0",
+  "transformers": "4.57.3",
+  "task": 256,
+  "packet_seal": "989c3877494aa82f67613393ac5622c385cd85a9efe101db88cf532588195381",
+  "prompt_length": 2850,
+  "observations": [
+    {
+      "mode": "ordinary",
+      "prefix": 0,
+      "sdpa": [
+        {
+          "q": 2850,
+          "k": 2850,
+          "explicit_mask": false,
+          "causal": true,
+          "layers": 6
+        }
+      ],
+      "aten_operators": {
+        "aten::scaled_dot_product_attention": 6,
+        "aten::_scaled_dot_product_attention_math": 6
+      }
+    },
+    {
+      "mode": "verified",
+      "prefix": 0,
+      "sdpa": [
+        {
+          "q": 2850,
+          "k": 2850,
+          "explicit_mask": false,
+          "causal": true,
+          "layers": 6
+        }
+      ],
+      "aten_operators": {
+        "aten::scaled_dot_product_attention": 6,
+        "aten::_scaled_dot_product_attention_math": 6
+      },
+      "accepted": 0
+    },
+    {
+      "mode": "verified-all-accepted-control",
+      "prefix": 0,
+      "sdpa": [
+        {
+          "q": 2850,
+          "k": 2850,
+          "explicit_mask": false,
+          "causal": true,
+          "layers": 5
+        },
+        {
+          "q": 802,
+          "k": 2850,
+          "explicit_mask": true,
+          "causal": false,
+          "layers": 1
+        }
+      ],
+      "aten_operators": {
+        "aten::scaled_dot_product_attention": 6,
+        "aten::_scaled_dot_product_attention_math": 5,
+        "aten::_scaled_dot_product_flash_attention_for_cpu": 1
+      },
+      "accepted": 2048
+    },
+    {
+      "mode": "ordinary",
+      "prefix": 16,
+      "sdpa": [
+        {
+          "q": 2834,
+          "k": 2850,
+          "explicit_mask": true,
+          "causal": false,
+          "layers": 6
+        }
+      ],
+      "aten_operators": {
+        "aten::scaled_dot_product_attention": 6,
+        "aten::_scaled_dot_product_flash_attention_for_cpu": 6
+      }
+    },
+    {
+      "mode": "verified",
+      "prefix": 16,
+      "sdpa": [
+        {
+          "q": 2834,
+          "k": 2850,
+          "explicit_mask": true,
+          "causal": false,
+          "layers": 6
+        }
+      ],
+      "aten_operators": {
+        "aten::scaled_dot_product_attention": 6,
+        "aten::_scaled_dot_product_flash_attention_for_cpu": 6
+      },
+      "accepted": 0
+    },
+    {
+      "mode": "verified-all-accepted-control",
+      "prefix": 16,
+      "sdpa": [
+        {
+          "q": 2834,
+          "k": 2850,
+          "explicit_mask": true,
+          "causal": false,
+          "layers": 5
+        },
+        {
+          "q": 786,
+          "k": 2850,
+          "explicit_mask": true,
+          "causal": false,
+          "layers": 1
+        }
+      ],
+      "aten_operators": {
+        "aten::scaled_dot_product_attention": 6,
+        "aten::_scaled_dot_product_flash_attention_for_cpu": 6
+      },
+      "accepted": 2048
+    }
+  ]
+}

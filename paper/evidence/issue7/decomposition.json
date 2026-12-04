@@ -1,0 +1,52 @@
+{
+  "contracts": {
+    "arrivals": 1037,
+    "tie_counts": {
+      "1": 131,
+      "0": 154
+    },
+    "snapshot_writer_differences": 152,
+    "unlock_same_worker": 23.464888820754716,
+    "unlock_same_worker_wins": 51,
+    "unlock_gap": 23.76386401886792,
+    "raw_unlock": 47.228752839622636,
+    "ranked_equal_prefix": 88,
+    "rank_equal_prefix_ms": 0.5868194431818162,
+    "rank_equal_per_arrival": 0.0497975998071358,
+    "rank_unequal_per_arrival": 0.1568574173095469,
+    "gap_per_arrival": 1.214546569913211,
+    "reuse_per_arrival": 1.1992662560270009,
+    "rank_per_arrival": 0.2066550171166827,
+    "raw": 2.6204678430568946,
+    "standardized": 1.4059212731436836,
+    "contract95": [
+      0.9107149407907424,
+      1.9594160498011086
+    ]
+  },
+  "agents": {
+    "changed": 147,
+    "weighted_changed_service_ms": {
+      "A_plus": 315.0006642514881,
+      "B": 246.83849005059525
+    },
+    "guard_disagreements": 9,
+    "guard_to_joint_us_per_arrival": 1.2599051715757748,
+    "protected": 20,
+    "shared_moves": 141,
+    "changed_only_saving": 68.16217420089285,
+    "unchanged": 41001
+  },
+  "quality_guard": {
+    "vetoes": 92,
+    "vetoes_timed": 13,
+    "original": -0.9272704257087897,
+    "guarded": 0.05086386554840156
+  },
+  "contract_guard": {
+    "vetoes": 11,
+    "vetoes_timed": 11,
+    "original": 2.6204678430568946,
+    "guarded": 1.9383338543876567
+  }
+}

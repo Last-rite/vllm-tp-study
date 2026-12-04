@@ -8,9 +8,7 @@
 \section{Scheduler Evaluation}
 \label{sec:eval}
 
-We first compare Joint against the same local mode selector on Dynamo's worker. We then
-isolate donor discovery, ranking and numerical feedback, and use kernel traces to explain
-how a placement changes GPU work.
+We compare placement with the local execution choices held fixed, then isolate donor discovery, ranking and feedback.
 
 \subsection{Policies, workloads and measurement}
 \label{sec:evalsetup}
@@ -18,7 +16,11 @@ how a placement changes GPU work.
 \paragraph{A controlled baseline.}
 We invoke the native NVIDIA Dynamo 1.6.0 CPU selection service, populate its KV-event index
 using 16-token blocks, and record its worker choice on each idle two-worker snapshot.
-The same draw breaks native ties in all arms. A prefix-hit audit reproduced the replayed
+Upstream Dynamo samples uniformly among equal minimum-cost workers at its default zero temperature. All arms reuse the recorded native choice. Exact-prefix lengths tied on 285 of 1,037
+contract arrivals (27.5\%). Dynamo selected workers 0 and 1 on 154 and 131 ties,
+respectively, and selected the longer prefix on all 752 unequal pairs. The selector
+observes the template prefix and load. The interior document directory is supplied by
+our router. Load is equal in these idle snapshots. A prefix-hit audit reproduced the replayed
 lengths on both workers. A controlled worker reservation reversed the selector's locality
 preference on the integration fixture. The native decision thus comes from upstream software,
 while our common backend makes an ordinary and a verified path available for comparison.
@@ -41,6 +43,7 @@ Ordinary (D0) & Native worker, ordinary prefill.\\
 Fixed (A*) & Native worker, verify if eligible.\\
 Local (A+) & Native worker, verify if $g_w>0$.\\
 Fallback (F) & Move only if the other worker has the sole donor. Verify whenever eligible on the chosen worker.\\
+Guard & Fallback, but keep the native prefix when moving to the sole donor would give up at least its span length in prefix tokens.\\
 Joint (B) & Compare both workers and modes by Eq.~\ref{eq:route}.\\
 Feedback (C) & Joint with the historical veto and donor tie rule.\\
 \bottomrule
@@ -49,7 +52,11 @@ Feedback (C) & Joint with the historical veto and donor tie rule.\\
 
 \paragraph{Workload construction.}
 For ContractNLI~\cite{koreeda2021contractnli} each request pairs one of 17 hypotheses with a
-released contract. The 61 validation contracts give 1,037 requests in release order. No exact
+released contract. Our controlled prompt places the hypothesis first. Each of 61 validation contracts
+contributes 17 consecutive arrivals, giving 1,037 requests in 61 contiguous runs.
+The neutral replay begins cold and acquires state under a longest-prefix writer with
+a deterministic tie-break. Its choice differs from the recorded native decision on
+152 tied arrivals. All measured policies see that common state. No exact
 contract body or ID overlaps discovery. For QuALITY~\cite{pang2022quality} we use all 2,086
 validation questions on 115 articles. The article texts, IDs and questions are disjoint from
 discovery. The policy, span length and executor stay frozen across the two domains.
@@ -58,12 +65,15 @@ For software agents we reconstruct the native prompt and tool definitions preced
 assistant call from released OpenHands trajectories~\cite{swegymdata}. We retain all prior
 turns within a request and withhold the target reply. From 92,114 turns on held-out issues,
 41,148 prompts from 2,309 issues fit the 12,288-token limit in full. These issues span 11
-repositories that were represented in earlier experiments. A common replay builds the cache
+repositories that were represented in earlier experiments. This limit admits 44.7\%
+of turns and excludes longer histories that may have a different file-reread rate. A common replay builds the cache
 snapshots in chronological order and exposes a previous outcome only after its modeled
 completion. There are 310 admitted arrivals with a usable interior donor. Counting all arrivals
 captures both the fraction on which placement matters and the benefit on such a request.
 
 \paragraph{Paired hardware timings.}
+The routing timings use a Hugging Face Transformers receiver with PyTorch scaled
+dot-product attention (SDPA). The deployment comparison in \S\ref{sec:background} uses \vllm.
 We use two H100 80\,GB GPUs with Qwen3-8B in BF16, one replica per card. Each logical worker
 has a 32,768-token exact-prefix cache and a separate 32,768-token interior budget, equivalent
 to 16 entries at the primary span of 2,048 tokens. All arms see the same resident state at each
@@ -87,7 +97,8 @@ independent requests.
 \begin{table}[t]
 \caption{Coverage of the 2,048-token placement comparison. Changes count every
 Joint--Local disagreement. Timed counts distinct arrivals with hardware measurements
-and can include sampled agreements or comparisons with Fallback.}
+and include agreements or comparisons with Fallback. On contracts, 20 timed agreements
+represent 803 when estimating absolute times. Paired differences on agreements are zero.}
 \label{tab:primary}
 \centering
 \begin{tabular}{@{}lrrr@{}}
@@ -104,75 +115,91 @@ QuALITY & 2,086 & 960 & 52 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{scheduler_workloads}
-\caption{Placement effect across all admitted arrivals. Each point estimates Local
-minus Joint GPU service. Whiskers show 95\% intervals from resampling contracts or
+\caption{Placement effect across all admitted arrivals. The raw points estimate Local minus Joint GPU service. The additional
+contract point removes the measured ordinary-worker gap on newly accessible donors. Whiskers show 95\% intervals from resampling contracts or
 articles. The OpenHands interval captures switch sampling conditional on its frozen
 stream. The dashed line marks equal service.}
-\Description{Milliseconds saved per arrival are 2.62 on ContractNLI, 0.244 on OpenHands
-and minus 0.93 on QuALITY. The intervals are 1.70 to 3.66, 0.212 to 0.275, and
-minus 1.68 to minus 0.25 respectively.}
+\Description{Milliseconds saved per arrival are 2.62 raw and 1.41 gap-removed on contracts,
+0.244 on OpenHands, and minus 0.93 on QuALITY.}
 \label{fig:workloads}
 \end{figure}
 
 \subsection{What changes when both workers are visible?}
 \label{sec:contract}
 
-\paragraph{Contract review.}
-Joint reduced mean prefill from 79.56 to 76.94\,ms against Local, a 3.29\% reduction
-(Fig.~\ref{fig:workloads}). Table~\ref{tab:primary} gives the denominator for each workload.
-We timed all 234 changes and sampled 20 of the 803 agreements to
-estimate absolute costs. Joint improved aggregate service on every one of the 32 contracts
-where it changed a route. Dropping any one contract leaves a saving of 2.38--2.66\,ms
-per request. Reversing physical worker assignments gives 2.65 and 2.59\,ms per request.
-The workload advantage survives both document and device sensitivity checks.
+\paragraph{Contract review as a donor-visibility test.}
+The contract begins at token 12--32 (median 18) of a median 2,169-token prompt.
+The longest exact prefix is 0, 16 or 32 tokens on 285, 721 and 31 arrivals, respectively.
+Across 234 changed placements, Joint gives up at most 32 prefix tokens. The stress test
+isolates access to an interior donor. An application free to place the contract first
+could instead exploit ordinary prefix caching, as the QASPER ordering control illustrates
+(\S\ref{sec:background}).
 
-Two transitions explain the result (Fig.~\ref{fig:transitions}). In 53 requests, Dynamo's worker
-could only perform ordinary prefill while the alternative held a usable donor. Joint won on
-all 53, saving 47.23\,ms per switch. On 181 requests both workers could verify. Joint selected
-the other donor, won 119 times and saved 1.18\,ms per switch on average. Fallback reproduces the
-first group and keeps the native donor in the second. It earns 2.41\,ms per arrival
-[1.54, 3.43], or 92.1\% of Joint's gain. Comparing Joint directly with Fallback isolates
-a further 0.21\,ms [0.13, 0.29]. We introduced Fallback after an initial partial panel and
-froze it before measuring the remaining 172 changed placements. Against Ordinary, the complete
-Joint system saves 18.44\,ms [10.80, 27.08] per arrival. Providing the same local mode selector
-to each side isolates the 2.62\,ms specifically attributable to placement.
+Figure~\ref{fig:workloads} distinguishes the raw receiver result, 2.62\,ms saved per arrival,
+from a sensitivity that holds the ordinary worker fixed for the 53 newly accessible donors.
+For an ordinary-to-verified move from $i$ to $j$, the measured saving is
+$(O_i-O_j)+(O_j-V_j)$, where $O$ and $V$ here denote measured service on the same
+prompt and physical card. The first term averaged 23.76\,ms, despite the native worker
+having at most a 32-token prefix advantage. The second averaged 23.46\,ms and was
+positive on 51 of 53 requests (Fig.~\ref{fig:transitions}). The raw mean of 47.23\,ms
+contains both terms. A 16-token exact match could make ordinary prefill slower than
+an empty cache on this receiver.
+
+Across all 1,037 arrivals, the ordinary-worker gap contributed 1.215\,ms, same-worker
+reuse contributed 1.199\,ms, and the 181 donor changes contributed 0.207\,ms.
+Removing only the first term gives 1.406\,ms [0.911, 1.959], resampling 61 contracts.
+This sensitivity retains the measured verified paths. It does not predict the latency
+of a different attention backend. On donor changes, Joint won 119 of 181 and saved
+1.18\,ms per change on average. Of the ranking contribution, 0.050\,ms per arrival came from 88 comparisons at
+identical zero prefixes. The remaining 0.157\,ms came from 93 comparisons with a
+16-token prefix on one side, so their backend sensitivity remains unresolved. A CPU shape trace through the receiver on the same prompt showed
+ordinary SDPA changed from a mask-free causal call at zero prefix to an explicit mask at 16
+tokens. Early verified layers showed the same change. The CPU trace cannot identify the
+kernel selected on the H100. Fallback captures the sole-donor moves,
+or about 85\% of the gap-removed estimate. We introduced it after an initial partial
+panel and froze it before timing the remaining 172 changed placements.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{scheduler_transitions}
-\caption{Which decisions paid on two H100s? Each row compares Joint with the policy
-named in the second column. The point and signed number give mean milliseconds saved per
+\caption{Which decisions paid on two H100s? The contract unlock row compares verified and ordinary execution on the donor
+replica, removing the ordinary-worker gap. Other rows compare Joint with the named policy. The point and signed number give mean milliseconds saved per
 timed request in that row. The final column counts strictly faster requests. All changed
 contract routes and all Joint--Fallback disagreements on agents were timed. The 24 agent
 moves against Local are a prespecified sample of 141 shared moves.}
-\Description{Unlocking a sole donor saved 47.23 ms on contracts and 71.27 ms on sampled
+\Description{Unlocking a sole donor saved 23.46 ms on contracts at the same worker and 71.27 ms on sampled
 agent moves. Keeping the native prefix saved 116.19 ms on agent stays. Switching between
 two donors saved 1.18 ms on contracts and cost 4.78 ms on agents.}
 \label{fig:transitions}
 \end{figure*}
 
 \paragraph{Software-agent turns.}
-On OpenHands, Joint saved an estimated 0.244\,ms per admitted arrival against Local. The trace
-contains 147 changed placements across 137 issues. For 141 of those placements Joint and
+On OpenHands, Joint saved an estimated 0.244\,ms per admitted arrival against Local. Only 310 arrivals (0.75\%) had an eligible donor, and 147 (0.36\%) changed
+placement across 137 issues. Both compared actions had nonempty prefixes on all 53 timed
+turns. Weighting the sample by switch stratum gives 315.00\,ms for Local and 246.84\,ms
+for Joint on the 147 changed placements. The 41,001 unchanged placements have no representative absolute-time sample. We timed 23 of them because Fallback disagreed. A full-stream percentage is therefore unidentified. For 141 of those placements Joint and
 Fallback moved to the same sole donor. A prespecified hash sample of 24 of these moves yielded
 23 wins, averaging 71.27\,ms per move. We timed the other six changes of donor exhaustively.
-Those six alone cost Joint 4.78\,ms per switch relative to keeping the native donor.
+Those six cost Joint 4.78\,ms per switch relative to keeping the native donor.
+The shared moves contribute $+0.2442$\,ms per admitted arrival and donor changes
+$-0.0007$\,ms. Local also stays whenever Joint protects the native prefix.
 
 The comparison with Fallback reveals a second contribution that a census of switches away from
 Dynamo would miss: deciding to \emph{stay}. On 23 requests Fallback moved to the only donor and
-Joint kept the native prefix. Joint won 22, saving 116.19\,ms per stay. On 20 of these requests,
-moving sacrificed at least as many prefix tokens as the donor contained. Staying won on all 20.
+Joint kept the native prefix. Joint won 22, saving 116.19\,ms per stay. On 20 of these requests, moving sacrificed at least as many prefix tokens as the
+donor contained. Staying won on all 20. Fallback has no check for this cost.
 Together with the six donor changes, these are all 29 Joint--Fallback disagreements on 28 issues.
 Joint won 24 and reduced mean prefill on those turns from 297.53 to 206.37\,ms,
 a 30.6\% reduction. The corresponding saving over the full stream is 0.0642\,ms per arrival
-[0.0338, 0.0978] by whole-issue resampling. These two denominators answer a scheduler
-designer's distinct questions: how costly is a bad move, and how often does one occur?
+[0.0338, 0.0978] by whole-issue resampling. The first denominator captures the cost of a bad move and the second its frequency.
 
 \paragraph{A simple competitor for the learned score.}
 As a retrospective check, we added one guard to Fallback: keep the native ordinary route if
 moving to its sole alternative donor would give up at least the entire donor length in exact
 prefix tokens. Only nine decisions then differed from Joint. Joint won four and saved a net
-1.26\,$\mu$s per admitted arrival. This result identifies a cheap approximation for software
+1.26\,$\mu$s per admitted arrival. None of the 141 shared moves crossed the
+prefix-loss threshold. In a separate output check, Joint matched ordinary prefill's full
+tool call on 24 of 25 mutually completed turns (\S\ref{sec:limits}). The guard supplies a cheap approximation for software
 traffic and a stronger comparison for independent traces. The 0.244\,ms saving over Local
 measures the complete joint decision, including the many moves both rules can discover.
 
@@ -185,7 +212,12 @@ accepted more rows on QuALITY (median 1,705 versus 1,563), yet those rows covere
 of the typical prompt versus 50\% on contracts. A median 4,840 tokens followed the QuALITY
 span, versus 894 on contracts. The contrast identifies \emph{coverage of the remaining prompt}
 as an important check on the predicted gain. The frozen scorer overvalued verification on
-these long suffixes.
+these long suffixes. In a retrospective replay, we reverted ordinary-to-verified moves
+when the suffix following the span exceeded the span length. The rule vetoed 92 of
+118 such moves (13 of 16 timed). Applying the original stratum weights to their measured
+ordinary alternatives changed the QuALITY point estimate from $-0.927$ to $+0.051$\,ms
+per arrival. On contracts the same rule vetoed 11 moves and reduced the raw saving
+from 2.62 to 1.94\,ms. This sensitivity motivates independent evaluation of the rule.
 
 \subsection{What do mode selection and verifier feedback add?}
 \label{sec:ablation}
@@ -238,5 +270,3 @@ i5-13420H, Joint took a median 15.42\,$\mu$s per admitted arrival, Local 6.29\,$
 and Fallback 0.04\,$\mu$s after common cache lookup and upstream selection. The ordinary
 fast path was available on 40,838 of 41,148 arrivals. We report router CPU cost separately
 from device service because these measurements used different hosts.
-
-\input{sections/evaluation_extensions}

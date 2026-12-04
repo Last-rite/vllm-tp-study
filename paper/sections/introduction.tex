@@ -50,14 +50,14 @@ the same donor's last completed verification. We freeze both variants before pri
 requests on GPUs.
 
 \paragraph{Contributions.}
-We make three scheduler contributions. First, we formulate a joint replica and mode
-decision and implement it above a worker-local verifier. Its break-even condition prices
-the exact prefix forfeited to reach each donor (\S\ref{sec:score}). Second, we use only
-completed verifications to reconsider marginal predictions, and isolate the predictive
-value of the numerical history from the value of its mere availability
-(\S\ref{sec:history}, \S\ref{sec:ablation}). Third, we separate the service gains of
-discovering a donor, ranking two donors, and declining an expensive move. The paired
-experiments preserve ordinary prefill, verifier implementation and resident state across
-policies. We use native NVIDIA Dynamo placement~\cite{dynamo160}, measure every changed
-placement on held-out contracts, estimate the effect over 41,148 admitted agent turns,
-and report the transfer boundary on long reading-comprehension prompts (\S\ref{sec:eval}).
+First, we expose eligible interior donors to a prefix-aware dispatcher and give it a
+common ordinary and verified execution path on each replica (\S\ref{sec:kv}).
+Second, a controlled comparison with native NVIDIA Dynamo~\cite{dynamo160} isolates
+three decisions: discovering a sole donor, protecting the native prefix, and ranking
+multiple donors. On real agent turns, discovery accounts for the aggregate gain and a
+one-line prefix-loss guard nearly reproduces the learned policy. The learned score
+provides a common reference for testing the guard and for cases with two eligible donors
+(\S\ref{sec:eval}). Third, our paired timings identify a transfer boundary on long
+reading-comprehension prompts and separate the predictive value of completed verifier
+feedback from its effect on actual decisions. At a 2,048-token span, every feedback
+decision agrees with the base policy in the three primary workloads.

@@ -13,7 +13,7 @@ sections/                 各章節內容（主要在這裡寫）
   background.tex
   kvreuse.tex               排程器、成本模型與驗證式 prefill
   scheduler_evaluation.tex  實驗設計、消融與實測結果
-  evaluation_extensions.tex 隊友實驗預留位置（優先順序 1–3）
+  evaluation_extensions.tex 隊友實驗備稿（未納入編譯）
   tp.tex                    背景中的 TP 與雙副本部署實測摘要
   discussion.tex            輸出品質與限制
   related.tex
@@ -49,6 +49,34 @@ pilot. The dispatch diagram and decision boundary follow the score in Section 3.
 figures read the donor forecast diagnostic, the three workload estimates, the paired
 request timings, and the Nsight Systems kernel summary. The plotted figures under
 `paper/figures/` are sufficient to compile the manuscript on their own.
+
+## Reproducing the review of the scheduler measurements
+
+From the paper checkout, with the evidence worktree above, run:
+
+```bash
+python analysis/kv_paper_review_sensitivity.py ../kv-paper-evidence/results/kv
+```
+
+The printed values are archived in [the review decomposition](evidence/issue7/decomposition.json).
+The contract sensitivity replaces the baseline for newly accessible donors with ordinary execution
+on that same worker. All donor-to-donor measurements remain as recorded. The OpenHands absolute
+means use the population of 147 changed placements. The QuALITY suffix rule is a post-hoc check
+using the original sampling strata.
+
+The [receiver trace](evidence/issue7/receiver-cpu.json) uses the sealed contract-validation
+service packet, local PyTorch 2.8.0, Transformers 4.57.3 and a six-layer random-weight model
+to inspect SDPA call shapes. The all-accepted control exercises packed upper layers. For
+a receiver prepared from research commit `844c5ae`, the corresponding commands are:
+
+```bash
+python analysis/kv_paper_receiver_probe.py /path/to/contract-validation/service --cpu-shape-check
+# Inside a one-H100 allocation with the original receiver environment and local model
+python analysis/kv_paper_receiver_probe.py /path/to/contract-validation/service --model /path/to/Qwen3-8B
+```
+
+The H100 mode reports the unprofiled median of four counterbalanced observations and
+separately records the selected ATen SDPA operators. H100 backend traces are pending.
 
 ## 投稿版與最終版
 

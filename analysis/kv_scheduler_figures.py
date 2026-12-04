@@ -8,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
+from kv_paper_review_sensitivity import contracts
 from kv_scheduler_paper_figure import read, transitions
 
 INK = "#1e3039"
@@ -129,21 +130,23 @@ def workload(root, path):
     oh = read(root / "openhands_final/timing.json")
     qa = read(root / "quality_validation/validation-inference.json")
     q = qa["by_span"]["2048"]["effects"]["A_plus_to_B"]["saved_ms"]
+    audit = contracts(root)
     rows = [(contract["mean"], contract["contract95"]),
+            (audit["standardized"], audit["contract95"]),
             (oh["all_arrival_saved_ms"]["A_plus"], oh["secondary_sampling95_ms"]),
             (q["mean"], q["article95"])]
-    fig = plt.figure(figsize=(3.34, 1.74))
-    ax = fig.add_axes([.275, .34, .695, .61])
+    fig = plt.figure(figsize=(3.34, 2.00))
+    ax = fig.add_axes([.375, .25, .60, .73])
     ax.axvline(0, color=GREY, lw=.9, ls="--")
     for i, (effect, (lo, hi)) in enumerate(rows):
         col = TEAL if effect > 0 else RUST
         ax.errorbar(effect, i, xerr=[[effect-lo], [hi-effect]], marker="o" if effect>0 else "D",
                     ms=4.5, capsize=3.5, color=col, lw=1.3)
-        ax.annotate(f"{effect:+.3f}" if i==1 else f"{effect:+.2f}", (effect,i),
+        ax.annotate(f"{effect:+.3f}" if i==2 else f"{effect:+.2f}", (effect,i),
                     xytext=(0,7), textcoords="offset points", ha="center", color=col,
                     fontsize=8.5, weight="bold")
-    ax.set(xlim=(-2,4), ylim=(2.46,-.63), yticks=[0,1,2],
-           yticklabels=["ContractNLI","OpenHands","QuALITY"], xticks=[-2,0,2,4],
+    ax.set(xlim=(-2,4), ylim=(3.46,-.68), yticks=[0,1,2,3],
+           yticklabels=["Contracts: raw","Gap removed","OpenHands","QuALITY"], xticks=[-2,0,2,4],
            xlabel="GPU prefill saved per arrival (ms)")
     ax.spines[["top","right","left"]].set_visible(False)
     ax.tick_params(axis="y",length=0)
