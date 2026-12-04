@@ -6,20 +6,6 @@ verified prefill instruction. Both replicas hold the complete model. Only the ch
 runs the prompt, and it uses KV already in its own memory. Figure~\ref{fig:dispatch} shows the
 information available on each side of dispatch.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{scheduler_dispatch}
-\caption{One dispatch on a two-replica snapshot. The CPU scores ordinary prefill on
-both GPUs. A verified action (*) exists only for a locally eligible donor.
-$d_w$ is the cost of reaching replica $w$ relative to the best ordinary action and $g_w$
-is the predicted saving from verifying on that replica. Both are in milliseconds.
-The dashed path supplies earlier observations to the feedback variant.}
-\Description{The CPU reads both workers' exact prefixes and eligible donors, compares a
-two-by-two set of worker and mode choices, and dispatches one request. Completed verifier
-outcomes can inform later requests.}
-\label{fig:dispatch}
-\end{figure*}
-
 \subsection{What a worker advertises}
 \label{sec:directory}
 
@@ -77,7 +63,8 @@ sacrifices too much exact-prefix work.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{scheduler_threshold}
-\caption{When an eligible donor beats the best ordinary route. Above the diagonal,
+\caption{\textbf{Moving pays only when the donor's saving exceeds the prefix it costs.}
+When an eligible donor beats the best ordinary route. Above the diagonal,
 local verifier savings cover the prefix cost of reaching that donor. Below it,
 ordinary prefill is faster in the model. When two donors clear the line, Joint chooses
 the larger vertical surplus. The point is the frozen prediction for the Pydantic turn.}
@@ -119,7 +106,8 @@ or break a profitable donor tie.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{scheduler_history}
-\caption{Why feedback is selective. On 146 held-out software tasks with two donors,
+\caption{\textbf{A better forecast is not a better choice between close donors.}
+On 146 held-out software tasks with two donors,
 adding the last failed fraction to context features improves the count forecast (left).
 Choosing the donor with the lower forecast nevertheless incurs more placement regret
 (right), the extra rows repaired relative to the better donor on the same request.

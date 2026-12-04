@@ -33,10 +33,17 @@ latexmkrc, Makefile       編譯設定
 
 ## Scheduler figures
 
-The seven vector figures use the frozen research commit
-`844c5ae` on the `kv/ian-fresh-time-routing` branch. From the repository root,
-the following commands create a detached evidence checkout, regenerate the illustrations
-and plots with Python and Matplotlib, and build the paper.
+The five plots and the decision table (`scheduler_transitions.tex`) use the frozen research commit
+`844c5ae` on the `kv/ian-fresh-time-routing` branch. The dispatch diagram (Fig. 2) is TikZ in
+`sections/background.tex`. From the repository root,
+the following commands create a detached evidence checkout, regenerate the plots and the
+table with Python and Matplotlib, and build the paper.
+
+The plots share one style: Linux Biolinum at caption size (the template's sans font), drawn at
+the exact column width so LaTeX does not rescale them. The script registers the Libertine
+fonts from `/usr/share/fonts/opentype/linux-libertine` or TeX Live and falls back to DejaVu if
+neither is installed. When Ghostscript is available it re-embeds the fonts as CFF subsets,
+because Matplotlib's Type 42 embedding of these OpenType fonts trips font-type checks.
 
 ```bash
 git worktree add --detach ../kv-paper-evidence 844c5ae33628b6382c6fbb68e1f3e013f1e0e045
@@ -45,7 +52,7 @@ python analysis/kv_scheduler_figures.py ../kv-paper-evidence/results/kv
 ```
 
 The two-agent-turn illustration reads the OpenHands timing panel and four-arm integration
-pilot. The dispatch diagram and decision boundary follow the score in Section 3. The other
+pilot. The decision boundary follows the score in Section 3. The other
 figures read the donor forecast diagnostic, the three workload estimates, the paired
 request timings, and the Nsight Systems kernel summary. The plotted figures under
 `paper/figures/` are sufficient to compile the manuscript on their own.

@@ -26,7 +26,8 @@ opportunities in the opposite order.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{scheduler_examples}
-\caption{Stay or move on two recorded agent turns. Each pair compares ordinary prefill
+\caption{\textbf{Reused rows alone do not decide where to run.} Stay or move on two
+recorded agent turns. Each pair compares ordinary prefill
 on Dynamo's worker with verified prefill on the donor replica. In both cases the donor came
 from a sibling attempt whose source turn had already completed in the replay. Staying won
 on DVC (held-out stream) and moving won on Pydantic (integration pilot). Labels give

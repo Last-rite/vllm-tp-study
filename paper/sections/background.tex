@@ -9,6 +9,71 @@ Paged caches and radix trees make this primitive practical across requests
 ~\cite{kwon2023pagedattention,zheng2024sglang}. With two full replicas, each GPU's resident
 prefix is a separate opportunity to skip work.
 
+% Placed here so the full-width float lands on the page where Section 3 starts.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,>={Stealth[length=2.2mm]},
+  seg/.style={draw=kvgrey,line width=.4pt,minimum height=.42cm,inner sep=0pt,anchor=west},
+  pre/.style={seg,fill=kvlight}, don/.style={seg,fill=kvpale,draw=kvrust},
+  new/.style={seg,fill=white},
+  panel/.style={draw=kvgrey!70,line width=.5pt,rounded corners=2pt,fill=white},
+  head/.style={font=\sffamily\footnotesize\bfseries,anchor=west,text=kvink},
+  lab/.style={font=\sffamily\scriptsize,text=kvink},
+  flow/.style={->,line width=.8pt,draw=kvink}]
+% --- arriving request
+\node[head] at (0,1.62) {Arriving prompt ($n$ tokens)};
+\node[pre,minimum width=2.15cm] (rp) at (0,1.05) {};
+\node[don,minimum width=1.35cm] (rd) at (2.15,1.05) {};
+\node[new,minimum width=.75cm] (rs) at (3.5,1.05) {};
+\node[lab] at (rp.center) {conversation};
+\node[lab,text=kvrust] at (rd.center) {file span};
+\node[lab] at (rs.center) {new};
+\node[lab,align=left,anchor=north west,text=kvgrey] at (0,.7)
+  {Exact prefix is matched from token 0;\\the file span recurs inside the prompt.};
+% --- router
+\node[panel,minimum width=5.6cm,minimum height=2.9cm,anchor=north west] (router) at (5.0,1.92) {};
+\node[head] at (5.12,1.66) {Router (CPU): score up to four actions};
+\node[lab,anchor=west,text=kvgrey] at (5.12,1.25) {Inputs: prefix lengths $p_0,p_1$ (Dynamo index)};
+\node[lab,anchor=west,text=kvgrey] at (5.12,.95) {\phantom{Inputs: }eligible donors (interior directory)};
+\node[lab,anchor=west,font=\sffamily\scriptsize\bfseries] at (5.12,.52) {Replica};
+\node[lab,font=\sffamily\scriptsize\bfseries] at (7.55,.52) {Ordinary};
+\node[lab,font=\sffamily\scriptsize\bfseries] at (9.55,.52) {Verify\,*};
+\draw[kvgrey!60,line width=.3pt] (5.12,.36) -- (10.45,.36);
+\node[lab,anchor=west] at (5.12,.16) {GPU 0}; \node[lab] at (7.55,.16) {$d_0$}; \node[lab] at (9.55,.16) {$d_0-g_0$};
+\node[lab,anchor=west] at (5.12,-.18) {GPU 1}; \node[lab] at (7.55,-.18) {$d_1$}; \node[lab] at (9.55,-.18) {$d_1-g_1$};
+\node[lab,anchor=west,text=kvteal,font=\sffamily\scriptsize\bfseries] at (5.12,-.62) {Dispatch the minimum; a donor wins only if $g_w>d_w$.};
+% --- replicas
+\node[panel,minimum width=5.35cm,minimum height=1.08cm,anchor=north west] (g0) at (12.35,1.92) {};
+\node[head] at (12.45,1.66) {GPU 0 \textmd{(long exact prefix $p_0$)}};
+\node[pre,minimum width=3.55cm] at (12.5,1.08) {};
+\node[lab] at (14.27,1.08) {this conversation's KV};
+\node[new,minimum width=1.5cm] at (16.05,1.08) {};
+\node[panel,minimum width=5.35cm,minimum height=1.08cm,anchor=north west] (g1) at (12.35,.6) {};
+\node[head] at (12.45,.34) {GPU 1 \textmd{(short prefix $p_1$, holds the donor)}};
+\node[pre,minimum width=.95cm] at (12.5,-.24) {};
+\node[don,minimum width=2.5cm] at (13.45,-.24) {};
+\node[lab,text=kvrust] at (14.7,-.24) {file KV, other context};
+\node[new,minimum width=1.6cm] at (15.95,-.24) {};
+% --- flows
+\draw[flow] (4.35,1.05) -- (5.0,1.05);
+\draw[flow] (10.6,1.3) -- node[above,lab,pos=.5]{stay: ordinary} (12.35,1.3);
+\draw[flow] (10.6,0) -- node[above,lab,pos=.5]{move: verify} (12.35,0);
+\draw[->,dashed,line width=.6pt,draw=kvteal] (15.0,-.48) -- (15.0,-1.22) -- (7.8,-1.22)
+  node[pos=.5,below,lab,text=kvteal]{a completed verification updates this donor's history (feedback variant)}
+  -- (7.8,-.98);
+\end{tikzpicture}
+\caption{\textbf{The router weighs the prefix a move gives up against the reuse it gains.}
+One dispatch on a two-replica snapshot. The CPU scores ordinary prefill on
+both GPUs. A verified action (*) exists only for a locally eligible donor.
+$d_w$ is the cost of reaching replica $w$ relative to the best ordinary action and $g_w$
+is the predicted saving from verifying on that replica. Both are in milliseconds.
+The dashed path supplies earlier observations to the feedback variant.}
+\Description{The CPU reads both workers' exact prefixes and eligible donors, compares a
+two-by-two set of worker and mode choices, and dispatches one request. Completed verifier
+outcomes can inform later requests.}
+\label{fig:dispatch}
+\end{figure*}
+
 An \emph{interior donor} is cached KV for a token span that reappears after a different prefix.
 The text matches exactly. Its values can nevertheless differ because each hidden state depends
 on earlier tokens. A verifier compares the incoming context with the context that created the
