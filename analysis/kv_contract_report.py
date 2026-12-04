@@ -30,6 +30,7 @@ def report():
     assert len(raw) == 2 and raw[0]["uuid"] != raw[1]["uuid"]
     observed = defaultdict(list)
     slices = {}
+    ordinary_control = {}
     for t, card0, card1 in zip(
         panel["tasks"], raw[0]["rows"], raw[1]["rows"], strict=True
     ):
@@ -47,6 +48,12 @@ def report():
             {a: median(cards[(v // 2) ^ swap]["ms"][str(v)]) for a, v in acts.items()}
             for swap in (0, 1)
         ]
+        assert cards[0]["quality"].keys() == cards[1]["quality"].keys()
+        accepted = [
+            (cards[0]["quality"][w]["accepted"], cards[1]["quality"][w]["accepted"])
+            for w in cards[0]["quality"]
+        ]
+        assert all(0 <= v <= t["n"] for pair in accepted for v in pair)
         quality = [v for c in cards for v in c["quality"].values()]
         ctrls = [v["forced_fresh"] for v in quality if v["forced_fresh"] is not None]
         ordinary = {
@@ -59,6 +66,7 @@ def report():
             ms=ms,
             physical=physical,
             ctrl=ctrls,
+            accepted=accepted,
             greedy=[v["same"] for v in quality],
             agree=[c["same_C"] for c in cards],
             ordinary=ordinary,
@@ -142,12 +150,26 @@ def report():
                     conditional_saved_ms=eff * len(arr) / count,
                     conditional_sampling95_ms=[v * len(arr) / count for v in interval],
                 )
+        native_ordinary = estimate(groups, lambda r: r["ordinary"]["A_plus"])[0]
+        vs_c, interval = estimate(
+            groups, lambda r: r["ordinary"]["A_plus"] - r["ms"]["C"]
+        )
+        ordinary_control[str(n)] = dict(
+            ordinary_on_dynamo_ms=native_ordinary,
+            C_ms=arms["C"],
+            saved_ms=vs_c,
+            saved_percent=vs_c / native_ordinary * 100,
+            sampling95_ms=interval,
+        )
         slices[str(n)] = dict(
             requests=len(arr),
             sampled=len(sampled),
             sampled_documents=len({frame[t["i"]]["doc"] for t in sampled}),
             strata=dict(strata),
             arms=arms,
+            verifier_selections={
+                a: sum(r["choices"][a] % 2 for r in arr) for a in ARMS
+            },
             effects=effects,
             mechanism=details,
             history_switch_modes={str(k): v for k, v in splits.items()},
@@ -156,6 +178,9 @@ def report():
                 r["ms"]["B"] > r["ms"]["C"] for r in history_sample
             ),
             first_token_agreement_with_C=quality,
+            cross_card_accepted_count_mismatches=sum(
+                x != y for r in sampled for x, y in r["accepted"]
+            ),
             forced_fresh_passed=sum(ctrl),
             forced_fresh_total=len(ctrl),
             same_worker_top_equal=sum(greedy),
@@ -172,6 +197,7 @@ def report():
         raw=digest(PUB / "service-raw.json"),
     )
     keep(PUB / "results.json", result)
+    keep(PUB / "ordinary-control.json", ordinary_control)
     import json
 
     print(json.dumps(result, indent=2))

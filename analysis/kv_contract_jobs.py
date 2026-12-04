@@ -11,7 +11,7 @@ from analysis.kv_long_agent_external import keep
 from analysis.kv_overnight_device import scp, ssh
 from pathlib import Path
 
-MINUTES = {"past": 3, "service": 9}
+MINUTES = {"past": 3, "service": 9, "control": 2}
 
 
 def submit(mode):
@@ -22,19 +22,24 @@ def submit(mode):
     panel = read(seal)
     limit = MINUTES[mode] * 60
     used = 0 if mode == "past" else read(PUB / "past-cost.json")["su"]
-    assert used + limit * 2 / 72 <= 20 and len(panel["tasks"]) > 0
+    gpus = 1 if mode == "control" else 2
+    if mode == "control":
+        used += read(PUB / "service-cost.json")["su"]
+    assert used + limit * gpus / 72 <= 20 and len(panel["tasks"]) > 0
     script = (
         (BASE / "submit.sbatch")
         .read_text()
         .replace("--time=00:01:00", f"--time=00:{MINUTES[mode]:02}:00")
-        .replace("gpus-per-node=1", "gpus-per-node=2")
-        .replace("cpus-per-task=4", "cpus-per-task=8")
+        .replace("gpus-per-node=1", f"gpus-per-node={gpus}")
+        .replace("cpus-per-task=4", f"cpus-per-task={4 * gpus}")
         .replace("kv-docqa-replicate", f"kv-contract-{mode}")
         .replace("kv_docqa_device.py replicate", f"kv_docqa_device.py {mode}")
     )
+    if mode == "control":
+        script = script.replace("kv_docqa_device.py control", "kv_contract_control.py")
     assert (
         "--partition=dev" in script
-        and "--gpus-per-node=2" in script
+        and f"--gpus-per-node={gpus}" in script
         and f"--time=00:{MINUTES[mode]:02}:00" in script
     )
     (dst / "submit.sbatch").write_text(script)
@@ -54,6 +59,10 @@ def submit(mode):
                 src = Path("harness") / k
             shutil.copyfile(src, dst / k)
             files.append(digest(dst / k) + "  " + k)
+    if mode == "control":
+        name = "kv_contract_control.py"
+        shutil.copyfile(Path("harness") / name, dst / name)
+        files.append(digest(dst / name) + "  " + name)
     shutil.copyfile(WORK / (mode + ".json.gz"), dst / "packet.json.gz")
     for k in ("submit.sbatch", "packet.json.gz"):
         files.append(digest(dst / k) + "  " + k)
@@ -81,7 +90,7 @@ def submit(mode):
             remote=remote,
             inputs=digest(dst / "checksums"),
             seal=digest(seal),
-            gpus=2,
+            gpus=gpus,
             seconds=limit,
         ),
     )
@@ -103,10 +112,11 @@ def collect(mode):
         "COMPLETING",
     ):
         raise SystemExit(3)
-    assert receipt[0] == j and "gres/gpu=2" in receipt[4].split(",")
+    gpus = spec["gpus"]
+    assert receipt[0] == j and f"gres/gpu={gpus}" in receipt[4].split(",")
     keep(
         PUB / (mode + "-cost.json"),
-        dict(accounting=receipt, su=int(receipt[3]) * 2 / 72),
+        dict(accounting=receipt, su=int(receipt[3]) * gpus / 72),
     )
     d = WORK / mode
     remote = spec["remote"]
@@ -117,7 +127,7 @@ def collect(mode):
     assert digest(d / "checksums") == spec["inputs"]
     raw = read(d / "result.json")
     cards = sorted(raw["cards"], key=lambda c: c["rank"])
-    assert len(cards) == len({c["uuid"] for c in cards}) == 2
+    assert len(cards) == len({c["uuid"] for c in cards}) == gpus
     tasks = read(PUB / (mode + "-panel.json"))["tasks"]
     for rank, c in enumerate(cards):
         assert (c["rank"], c["job"], c["seal"], c["mode"]) == (
