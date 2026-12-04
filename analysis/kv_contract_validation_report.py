@@ -168,7 +168,6 @@ def report():
             sampled_predictions=[
                 dict(
                     i=r["i"],
-                    gold=LABELS[r["gold"]],
                     card0=r["labels"][0],
                     card1=r["labels"][1],
                 )
