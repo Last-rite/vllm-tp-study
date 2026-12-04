@@ -20,7 +20,9 @@ from analysis.kv_shared_paper_hardware import actions
 from analysis.kv_trust_inputs import GATE, similarity
 
 
-def screen_session(rows, session, model, base, threshold, sticky, switches):
+def screen_session(
+    rows, session, model, base, threshold, sticky, switches, record_512=None
+):
     sim, block_ids, views, splits = Replay(sticky), {}, {}, {}
     counts = defaultdict(Counter)
     for r in rows:
@@ -32,8 +34,10 @@ def screen_session(rows, session, model, base, threshold, sticky, switches):
             session, "ide", len(tokens), blocks(raw, block_ids), seq, None, 0, True
         )
         splits[seq] = [16 * c.match(event) for c in sim.cache]
+        selected_512 = None
 
         def inspect(n, pre, placement, records):
+            nonlocal selected_512
             default = int(pre[1] > pre[0]) if pre[0] != pre[1] else placement
             c = counts[n]
             c["donor_opportunities"] += 1
@@ -91,6 +95,8 @@ def screen_session(rows, session, model, base, threshold, sticky, switches):
             local = 2 * default + int(
                 donors[default] is not None and donors[default]["metadata"] > 0
             )
+            if n == 512 and record_512 is not None:
+                selected_512 = (local, joint, records)
             c["joint_changes_local"] += joint != local
             if joint != local:
                 switches.append(
@@ -129,6 +135,7 @@ def screen_session(rows, session, model, base, threshold, sticky, switches):
                         and all(rec[1] is not None for rec in records)
                     )
 
+        before = sim.placed[1]
         sim.record(
             event,
             r["file_key"],
@@ -138,6 +145,12 @@ def screen_session(rows, session, model, base, threshold, sticky, switches):
             tie,
             inspect,
         )
+        if record_512 is not None:
+            placed = int(sim.placed[1] != before)
+            if selected_512 is None:
+                assert sticky
+                selected_512 = (2 * placed, 2 * placed, [None, None])
+            record_512(seq, splits[seq], *selected_512)
         views[seq] = view
     return counts
 
