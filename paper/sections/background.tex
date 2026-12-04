@@ -4,12 +4,11 @@
 \paragraph{Inference and tensor parallelism.}
 A decoder-only Transformer with $L$ layers and hidden size $h$ processes a prompt of $I$ tokens in
 one prefill pass and then generates tokens one decode step at a time.
-Every step reads all weights and the KV cache of each request, so for the batch sizes of online
-serving decode is bound by memory bandwidth, while prefill is bound by compute.
-Megatron-style TP~\cite{shoeybi2019megatron} splits the attention heads and the MLP columns of
-every layer across $p$ GPUs.
-Each GPU then reads $1/p$ of the weights, and the partial outputs of the attention and MLP blocks
-are summed with two all-reduces per layer, $2L$ per step.
+Decode reads all weights and the KV cache every step and is bound by memory bandwidth; prefill is
+bound by compute.
+Megatron-style TP~\cite{shoeybi2019megatron} splits the attention heads and MLP columns of every
+layer across $p$ GPUs, each reading $1/p$ of the weights, and sums the partial outputs with two
+all-reduces per layer, $2L$ per step.
 A decode all-reduce carries $B\cdot h$ elements, only 8--512\,KB for Qwen3-8B, so its cost is set by
 latency and launch overhead rather than by bandwidth.
 Replicas avoid all communication but halve the batch, the memory and the KV cache per instance.
@@ -42,8 +41,6 @@ Following our protocol, $\tau$ is the median positive score of a workload's trai
 it is a calibration rule, not a tuned parameter, and it yields different values per workload.
 
 \paragraph{Routing among copies.}
-With two replicas, a passage may be resident on both GPUs, cached after different contexts.
-A router that sees only dispatch-time information can use \emph{metadata} (how much preceding text
-the request shares with each copy's origin, position shift, length, age) or the copies'
-\emph{history}: the verifier outcomes of earlier requests that reused each copy.
-Before any predictor matters, two usable copies must exist and their repair costs must differ.
+With two replicas, a passage may be resident on both GPUs, cached after different contexts, and
+the copies may need different amounts of repair; a router can predict which from dispatch-time
+\emph{metadata} or from the copies' \emph{history} of verifier outcomes (\S\ref{sec:route}).

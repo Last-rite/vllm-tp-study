@@ -1,10 +1,67 @@
-\section{Part II: Reusing KV Caches Across Replicas}
+\section{Part II: Reusing KV Caches Across Replicas, and Routing by History}
 \label{sec:kv}
 
-Part~I favors TP=2 for 8B models on NVLink, but replicas remain the natural deployment for smaller
-models, for slower links and for scaling beyond one node.
-Part~II asks what replicas can gain from position-independent KV reuse, and whether choosing
-\emph{which} replica's copy to reuse matters.
+Part~II pursues two techniques: position-independent KV reuse, which serves cached text that
+reappears after different context, and \emph{history-based routing}, which sends each request to the
+cached copy that should need the least repair, judged by the verifier outcomes of earlier requests.
+We first establish where such reuse arises (\S\ref{sec:where}), then build and measure the reuse
+mechanism (\S\ref{sec:kvexec}, \S\ref{sec:kvtime}), evaluate routing by metadata and by history
+(\S\ref{sec:route}), identify what history does provide (\S\ref{sec:history}), and return to
+Part~I's deployment question with reuse in place (\S\ref{sec:sim}).
+
+\subsection{Where Non-Prefix Reuse Arises}
+\label{sec:where}
+
+Reuse needs spans that miss the prefix cache and are long enough to pay for their repair.
+\begin{figure*}[t]
+  \centering
+  \maybefig[\textwidth]{kv_where}
+  \caption{(a) Context-window replay: share of prompt tokens served by the exact prefix cache,
+    reusable only by non-prefix reuse, or new, for SWE-agent sessions under four context policies and
+    for WildChat conversations. (b) Simulated mean step latency of SWE-agent sessions (8K window) on
+    two H100s serving Qwen3-8B; dotted line: the 2\,s target. (c) Sustained session rate at a 2\,s
+    mean step latency, relative to TP=2 with prefix caching only; hatched: without reuse, or with
+    reused rows charged at the single-GPU rate.}
+  \Description{(a) Horizontal stacked bars: SWE-agent with an 8K or 16K window or elided outputs has
+    about one quarter of its prompt tokens reusable only by non-prefix reuse; with no limit or with
+    compaction almost none; WildChat almost none. (b) Latency rises steeply with the session rate;
+    TP=2 with reuse stays lowest up to one session per second. (c) Grouped bars per model size; TP=2
+    with reuse reaches 1.27, 1.56 and 1.71 times the baseline at 1.7B, 4B and 8B.}
+  \label{fig:where}
+\end{figure*}
+
+\paragraph{Recurrence in public workloads.}
+We measured, in five public datasets, how often a text unit (a retrieved chunk, a code
+snippet, a tool output or a chat message) reappears in a later prompt and what precedes it.
+Retrieval and agent workloads repeat often, almost always after different text: with BM25
+retrieval of six chunks per query, 82\% of chunk occurrences in MultiHop-RAG~\cite{tang2024multihoprag}
+and 75\% in QuALITY~\cite{pang2022quality} repeat an earlier chunk (89\% and 87\% of them after
+different text), and 52\% of SWE-agent tool outputs recur (99.9\%).
+RepoBench~\cite{liu2024repobench} code completion repeats less (29\%, mostly with an identical
+prefix), and in WildChat only 2.9\% of messages recur.
+The recurring units are short (265 tokens for chunks, 560 for tool outputs on average); long spans
+arise when a whole history moves, which the following replay measures.
+
+\paragraph{Context-window replay.}
+We replay 1{,}499 SWE-agent trajectories (39{,}725 generation steps) and 59{,}363 WildChat
+conversations~\cite{zhao2024wildchat} (172{,}418 assistant turns).
+Each step's prompt is the session's earlier messages, rewritten by a context policy: a sliding
+window that keeps the system prompt and the task and as many recent messages as fit in $W$ tokens;
+compaction, which replaces the oldest messages by a 500-token summary once the prompt exceeds $W$,
+until it fits in $W/2$; or elision of all tool outputs older than the newest five, a history
+processor that SWE-agent provides.
+With every earlier step cached, tokens up to the first differing message (in 16-token blocks) are
+served by prefix caching, later messages whose exact text is cached are reusable only by non-prefix
+reuse, and the rest is new.
+With an 8K or 16K window or with elision, 25--27\% of all prompt tokens are reusable only by
+non-prefix reuse, 81--86\% of what prefix caching still computes, and 21--71\% of steps contain at
+least 512 such tokens, the length from which reuse pays (Fig.~\ref{fig:where}a).
+The spans are long: on rewritten steps a median of 3.8K tokens with an 8K window and 2.0K with
+elision.
+Compaction, which changes the prompt only once per summary, leaves 2.6\%, and even without a limit
+8\% of steps repeat at least 512 tokens of an earlier tool output.
+Human chat rarely reaches a limit (2\% of WildChat conversations exceed 4K tokens; 0.1--4.6\% of
+all prompt tokens), so non-prefix reuse is a tool for machine-assembled context.
 
 \subsection{Workloads and Evaluation Protocol}
 \label{sec:kvsetup}
@@ -43,7 +100,7 @@ The \emph{split-half oracle} chooses the faster donor on repeats \{0,2\} and is 
 vice versa, so it measures reproducible rather than noise-driven headroom.
 Uncertainty uses a bootstrap over article or task families.
 
-\subsection{A Packed Sparse Executor}
+\subsection{The Reuse Mechanism: A Packed Sparse Executor}
 \label{sec:kvexec}
 
 We first tried stock LMCache~\cite{liu2025lmcache} blending, the open implementation of
@@ -58,21 +115,18 @@ and built our own executor on the Hugging Face Qwen3 modules.
         deviation against the copy give $s_i$ on the GPU; rows with $s_i>\tau$, all non-matched rows and
         the final row form the active set. The per-row $(s_i, e_i)$ feedback for the router is copied to
         the host once.
-  \item \emph{Assembly.} Hidden states of the active rows are gathered once, and one K/V buffer per
-        upper block is filled with the copy's re-rotated K/V for all matched rows.
-  \item \emph{Sparse blocks.} Blocks 5--35 run Q/K/V projections, the MLP and attention for the active
-        rows only; their fresh K/V overwrite the buffer, and each active query attends over all $N$ keys
-        with a causal mask on original positions.
+  \item \emph{Assembly.} Active hidden states are gathered once, and one K/V buffer per upper block
+        is filled with the copy's re-rotated K/V.
+  \item \emph{Sparse blocks.} Blocks 5--35 compute only the active rows, write their K/V into the
+        buffer, and attend over all $N$ keys with a causal mask on original positions.
   \item \emph{Head.} The language-model head runs on the last row.
 \end{enumerate}
 CUDA events on the model's own stream time probe, verifier, feedback, assembly, sparse blocks and
 head; the all-fresh baseline is the same code with every row active.
 
 \paragraph{Correctness.}
-With forced masks (active rows \{2,7\} for donor A and \{1,2,5,7\} for B), recorded query counts and
-visible keys match the specification in every upper block, row 2 attends only to keys 0--2, and
-two dense-origin donors with different prefixes are used.
-Dense runs repeat bit for bit in BF16.
+With forced masks, recorded query counts and visible keys match the specification in every upper
+block, and dense runs repeat bit for bit in BF16.
 Against a full-shape reference that computes every row and substitutes the reused K/V, the packed
 path differs by at most $4\times10^{-5}$ in FP32; in BF16 the difference stays within twice the
 noise floor of the packed all-fresh path, and a real prompt yields the dense answer.
@@ -81,19 +135,13 @@ with zero error on all 64 donor executions of a SWE cohort.
 A CPU self-test checks that the in-path verifier selects the same rows as the reference gate.
 
 \paragraph{A tensor-parallel variant.}
-To test whether the method composes with TP, we split the same executor over the two GPUs in the
-Megatron layout: each GPU holds 16 query heads, 4 KV heads and half of the MLP of every layer, and
-the outputs of the attention and MLP blocks are summed by an NCCL all-reduce, 72 per pass as in
-\vllm.
-Each GPU stores only its four KV heads of the copy's K/V.
+We also split the executor over both GPUs in the Megatron layout (16 query heads, 4 KV heads and half
+of the MLP per GPU, 72 NCCL all-reduces per pass); each GPU stores only its KV heads of the copy.
 The verifier needs one extra collective: each GPU scores the matched rows over its own heads, and an
 all-reduce of the per-row partial sums gives both GPUs the same $s_i$, so both select the same
 active rows, which the split MLP requires.
-The active and reused index sets are built on the GPU from the keep mask, without host reads.
-On the same requests both GPUs chose identical rows in every call; the last-row logits match the
-single-GPU path within $3\times10^{-5}$ in FP32, and in BF16 they differ by summation order only
-(same top token in 97\% of checks).
-The single-GPU path reproduces the original executor exactly.
+Both GPUs chose identical rows in every call, and the logits match the single-GPU path within
+$3\times10^{-5}$ in FP32 (same top token in 97\% of BF16 checks).
 
 \begin{figure*}[t]
   \centering
@@ -133,10 +181,10 @@ The single-GPU path reproduces the original executor exactly.
   \end{tabular}
 \end{table}
 
-\subsection{Q1: Measured Service Time}
+\subsection{Measured Service Time}
 \label{sec:kvtime}
 
-Table~\ref{tab:e3} and Fig.~\ref{fig:kv}a answer Q1 for 640-token prompts.
+Table~\ref{tab:e3} and Fig.~\ref{fig:kv}a give the measured service time for 640-token prompts.
 At the N42 threshold, reuse removes a median of 80 of 643 rows from the upper blocks and saves
 0.56\,ms (2.2\%), faster in 71\% of donor runs; at the looser threshold it removes 121 rows and saves
 1.56\,ms (5.7\%), faster in 90\%.
@@ -189,8 +237,21 @@ With a fixed $\tau$ the score passes 87--100\% of rows on passages of 512 tokens
 attention per row shrinks as prompts grow, so $\tau$ should be normalized by length before such
 savings are claimed for multi-passage prompts.
 
-\subsection{Q2: Does the Choice of Copy Matter?}
+\subsection{Routing Among Copies: Metadata versus History}
 \label{sec:route}
+
+\paragraph{Routers.}
+When both replicas hold a copy of the reusable span, made after different preceding text, the router
+must pick one at dispatch, before the verifier runs.
+The \emph{metadata} router predicts each copy's failed fraction from dispatch-time features: how
+much preceding text the request shares with the copy's origin and with its last verified prompt,
+the longest common suffix before the span, the position shift and the reusable share; it is a
+simple model fitted on training families.
+The \emph{history} router adds each copy's verifier record: the failed fraction (optionally
+attention-weighted) observed the last time a request reused that copy, carried forward, which no
+dispatch-time feature can see.
+Both pick the copy with the fewer predicted active rows.
+We also report the split-half oracle, which bounds what any router can gain.
 
 \begin{table*}[t]
   \caption{Routing between two cached copies. History: saving per request from adding verifier history
@@ -231,7 +292,7 @@ a random choice, but only 0.034\,ms over the frozen metadata router, 0.1\% of se
 preceding text a request shares with each copy's origin explains most of the row gap.
 The SWE cohorts, with 1{,}024-token prompts, leave 0.073\,ms.
 
-\paragraph{History does not find the remaining headroom.}
+\paragraph{History does not improve placement.}
 Across studies whose placements were sealed before outcomes, adding the copies' verifier history to
 metadata changed the active-row count by less than about one row per request, with one exception
 (+5.69 rows on 16 SQuAD articles) that fell to +0.69 rows with an interval including zero on 32 new
@@ -239,10 +300,9 @@ articles.
 In measured time the four cohorts give $-0.017$ to $+0.059$\,ms, all intervals including or touching
 zero, and the preregistered SWE comparison failed its promotion criterion with five wins and five
 losses among ten changed placements.
-History does improve the forecast of each copy's \emph{absolute} row count (mean error 19.8 to 5.6
-rows on SWE tasks), but placement depends on the sign of the A$-$B difference, which it predicts no
-better (gap error 13.4 against 10.3 rows).
-The opportunity also rarely exists: in a RAGPulse~\cite{wang2025ragpulse} cache replay the same
+
+\paragraph{The opportunity is also rare and grows slowly.}
+Two usable copies rarely coexist: in a RAGPulse~\cite{wang2025ragpulse} cache replay the same
 observed passage was resident on both workers for only 5.81\% (16K tokens per worker) to 38.69\%
 (64K) of arrivals, and a cache-aware router leaves almost no request with usable history on both.
 An $N$-GPU simulation on HotpotQA traces (Fig.~\ref{fig:ngpu}) shows the best-of-$N$ saving growing only logarithmically,
@@ -261,77 +321,30 @@ from 44--48\,$\mu$s per passage at $N=2$ to 120--142\,$\mu$s at $N=16$; a metada
   \label{fig:ngpu}
 \end{figure}
 
-\subsection{Lessons: Implementation Effects Exceed Routing}
-\label{sec:lessons}
+\subsection{What History Provides}
+\label{sec:history}
 
-Four effects, each found by the paired protocol, were 20--300 times larger than the routing
-headroom.
-\emph{A per-row synchronization.} Building the list of reused rows with one Boolean read per row
-forced a GPU-to-host synchronization per matched row (11.3\,$\mu$s each): 2.0\,ms of assembly at 640
-tokens and 45\,ms at 4{,}096, enough to make reuse 0.48\,ms slower than all-fresh.
-Filling the buffer for all matched rows and letting active rows overwrite it removed every
-synchronization (assembly 0.18\,ms).
-\emph{A timing stream on the wrong GPU.} In the two-GPU run, CUDA events recorded without a stream
-used the current device's stream, so work on GPU~1 was timed by GPU~0's idle stream and GPU~1 looked
-7\,ms faster; recording on the model device's stream fixed it.
-\emph{Shape steps.} Upper-block time is not linear in active rows (Fig.~\ref{fig:kv}b): counts
-513--520 cost about 2\,ms more than 512, and 544, 576, 672 and 704 are single slow counts, on all
-four prompts; on 1{,}024-token prompts 832 rows cost 4.5\,ms more than 831.
-These steps are as large as the whole donor gap, so a router should use a measured rows-to-time
-table rather than a row count; padding the active set to a multiple of 8 rows made things worse
-(+0.14\,ms), because some slow counts are multiples of 8.
-\emph{The executor.} A second packed implementation, with eager attention and per-layer assembly,
-was about 10\,ms slower per request on the same requests and disagreed on the faster copy in 6 of 24
-(partly because it used a different $\tau$).
-Our first executor, which assembled K/V per block, was 0.9\,ms \emph{slower} than all-fresh.
+Although history does not change which copy is chosen, it does improve the forecast of each copy's
+\emph{absolute} row count (mean error 19.8 to 5.6 rows on SWE tasks); placement depends on the sign
+of the A$-$B difference, which it predicts no better (gap error 13.4 against 10.3 rows).
+The two results are consistent: repair cost behaves as a stable property of a cached copy rather than
+of the request.
+Carrying a copy's last failure fraction forward predicts its next active-row count within 5.0 rows,
+and the swap shows the timing gap following the copy across devices.
+Metadata already explains why two copies differ; history captures each copy's own level.
+That level makes repair cost \emph{predictable} rather than cheaper: with history, sealed 80\%
+prediction intervals for a copy's active rows are 3.4$\times$ narrower (16.9 against 56.7 rows)
+at the same coverage (38 against 37 of 48 copies).
+This helps wherever cost must be known before execution (latency targets, admission, capacity
+planning), but the 14-row gain is worth only 0.3--0.5\,ms per request, and a load-aware router
+gained nothing from it in our serving simulation (\S\ref{sec:sim}).
+Three further uses follow from a stable per-copy cost and remain untested here: valuing cached
+copies for eviction and replication (a copy that mostly fails verification occupies KV memory
+without saving work), detecting stale copies from a sudden rise in their failure fraction, and
+skipping the verifier for copies whose history shows that it passes almost every row.
 
-\subsection{Q3: Where Does Non-Prefix Reuse Pay?}
-\label{sec:where}
-
-Reuse needs long spans that miss the prefix cache, and its value depends on how a deployment
-serves them.
-We first measure where such spans arise and then place them in a serving model calibrated on
-Part~I.
-
-\begin{figure*}[t]
-  \centering
-  \maybefig[\textwidth]{kv_where}
-  \caption{(a) Context-window replay: share of prompt tokens served by the exact prefix cache,
-    reusable only by non-prefix reuse, or new, for SWE-agent sessions under four context policies and
-    for WildChat conversations. (b) Simulated mean step latency of SWE-agent sessions (8K window) on
-    two H100s serving Qwen3-8B; dotted line: the 2\,s target. (c) Sustained session rate at a 2\,s
-    mean step latency, relative to TP=2 with prefix caching only; hatched: without reuse, or with
-    reused rows charged at the single-GPU rate.}
-  \Description{(a) Horizontal stacked bars: SWE-agent with an 8K or 16K window or elided outputs has
-    about one quarter of its prompt tokens reusable only by non-prefix reuse; with no limit or with
-    compaction almost none; WildChat almost none. (b) Latency rises steeply with the session rate;
-    TP=2 with reuse stays lowest up to one session per second. (c) Grouped bars per model size; TP=2
-    with reuse reaches 1.27, 1.56 and 1.71 times the baseline at 1.7B, 4B and 8B.}
-  \label{fig:where}
-\end{figure*}
-
-\paragraph{Context-window replay.}
-We replay 1{,}499 SWE-agent trajectories (39{,}725 generation steps) and 59{,}363 WildChat
-conversations~\cite{zhao2024wildchat} (172{,}418 assistant turns).
-Each step's prompt is the session's earlier messages, rewritten by a context policy: a sliding
-window that keeps the system prompt and the task and as many recent messages as fit in $W$ tokens;
-compaction, which replaces the oldest messages by a 500-token summary once the prompt exceeds $W$,
-until it fits in $W/2$; or elision of all tool outputs older than the newest five, a history
-processor that SWE-agent provides.
-Every earlier step of the session is assumed to be cached.
-Tokens up to the first differing message, in 16-token blocks, are served by prefix caching; later
-messages whose exact text is cached are reusable only by non-prefix reuse; the rest is new.
-With an 8K or 16K window or with elision, 25--27\% of all prompt tokens are reusable only by
-non-prefix reuse, 81--86\% of what prefix caching still computes, and 21--71\% of steps contain at
-least 512 such tokens, the length from which reuse pays (Fig.~\ref{fig:where}a).
-The spans are long: on rewritten steps a median of 3.8K tokens with an 8K window and 2.0K with
-elision.
-Compaction, which changes the prompt only once per summary, leaves 2.6\%.
-Agents also repeat themselves: even without a limit, 8\% of steps contain at least 512 tokens of a
-tool output identical to an earlier one.
-Human chat rarely reaches a limit: 2\% of WildChat conversations exceed 4K tokens, and over all
-turns non-prefix reuse could serve only 0.1--4.6\% of prompt tokens.
-Non-prefix reuse is therefore a tool for machine-assembled context, not for ordinary chat.
+\subsection{Reuse and the Deployment Choice}
+\label{sec:sim}
 
 \paragraph{Serving simulation.}
 We simulate the two H100s serving these SWE-agent sessions at iteration level, as \vllm schedules
@@ -344,8 +357,6 @@ attention term), and memory time covers the weights and the decode batch's KV at
 Each deployment has its measured \vllm KV capacity (393\,k tokens per 8B replica, 908\,k for TP=2,
 and the corresponding values for 1.7B and 4B), and a finished step stays cached until running
 requests need the memory (LRU).
-At admission, the session's cached sequence on that GPU yields the exact prefix and, with reuse, the
-reusable later messages.
 A reused row costs the five probe layers plus a 15\% recompute in the remaining layers and the
 re-rotation of its key; each reusing request adds 1\,ms.
 Sessions arrive as a Poisson process for 900\,s; after each step the agent runs its tool for an
@@ -353,7 +364,7 @@ exponentially distributed time with a mean of 2\,s, and each step generates the 
 77 tokens).
 Replicas route each step by session (affinity), at random, or to the replica with the earlier
 estimated finish time, using a row forecast with the error of the metadata (19.8 rows) or the
-history (5.6 rows) predictor of \S\ref{sec:route}.
+history (5.6 rows) predictor of \S\ref{sec:history}.
 We report the \emph{sustained rate}, the highest session rate at which the mean step latency stays
 at or below 2\,s.
 
@@ -382,10 +393,9 @@ at or below 2\,s.
 Non-prefix reuse raises the sustained rate by 72\% for TP=2 at 8B (0.60 to 1.03 sessions/s), 56\% at
 4B and 27\% at 1.7B (Table~\ref{tab:sim}, Fig.~\ref{fig:where}b--c), more than any deployment or
 routing choice.
-The mechanism is a feedback loop: without reuse, recomputation causes queueing, the KV of queued
-requests evicts cached sessions, and eviction causes more recomputation.
-At 8B and one session per second, TP=2 without reuse serves only 37\% of prompt tokens from the
-cache and a step takes 13.8\,s; with reuse it serves 94\% and a step takes 1.65\,s.
+Without reuse, recomputation causes queueing, the KV of queued requests evicts cached sessions, and
+eviction causes more recomputation: at 8B and one session per second TP=2 serves only 37\% of
+prompt tokens from the cache (13.8\,s per step), against 94\% (1.65\,s) with reuse.
 Reuse widens TP=2's lead over replicas at 8B and 4B, and the two tie at 1.7B, the crossover of
 Part~I: TP=2's pooled cache keeps every session regardless of routing, so it gains most when cached
 KV becomes more valuable.
@@ -393,13 +403,47 @@ For replicas, session affinity is the routing decision that matters.
 Random routing loses 30\% of the sustained rate at 8B, and load-aware switching, which discards a
 session's cache whenever it moves the session, falls slightly below affinity with either forecast,
 so a more accurate row forecast does not help here either.
-Past saturation, replicas drain a backlog faster at every size, because two independent GPUs have
-more total prefill throughput than one TP=2 group.
 
 \paragraph{Sensitivity.}
-The simulation assumes reuse inside a batched engine, which does not exist yet.
-At batch 1, reused work gained little from TP=2 (\S\ref{sec:kvtime}); charging reused rows at the
-single-GPU rate still leaves TP=2 with reuse ahead of replicas at 8B (0.91 against 0.84) and 4B.
+The simulation assumes reuse inside a batched engine, which does not exist yet; charging reused rows
+at the single-GPU rate, as measured at batch 1 (\S\ref{sec:kvtime}), still leaves TP=2 with reuse
+ahead of replicas at 8B (0.91 against 0.84) and 4B.
 With a pessimistic reuse cost (30\% recompute and 5\,ms per request), TP=2 at 8B still completes a
 step in 3.2\,s instead of 13.8\,s at one session per second, and a longer tool time (8\,s) saturates
 every system earlier without changing their order.
+
+\subsection{Lessons: Implementation Effects Exceed Routing}
+\label{sec:lessons}
+
+Five effects, each found by the paired protocol, were each at least 20 times larger than the
+routing headroom.
+\emph{A first-call warm-up.} In the first timing run, the first repeat of every episode was a cold
+call (about 70\,ms against 29\,ms warm, over 1.5$\times$ the warm median in 64--99\% of episodes);
+left in, it made the split-half oracle look worse than a random choice ($-0.58$\,ms).
+An untimed warm-up per episode removed it.
+\emph{A per-row synchronization.} Building the list of reused rows with one Boolean read per row
+forced a GPU-to-host synchronization per matched row (11.3\,$\mu$s each): 2.0\,ms of assembly at 640
+tokens and 45\,ms at 4{,}096, enough to make reuse 0.48\,ms slower than all-fresh.
+Filling the buffer for all matched rows and letting active rows overwrite it removed every
+synchronization (assembly 0.18\,ms).
+\emph{A timing stream on the wrong GPU.} In the two-GPU run, CUDA events recorded without a stream
+used the current device's stream, so work on GPU~1 was timed by GPU~0's idle stream and GPU~1 looked
+7\,ms faster; recording on the model device's stream fixed it.
+\emph{Shape steps.} Upper-block time is not linear in active rows (Fig.~\ref{fig:kv}b): counts
+513--520 cost about 2\,ms more than 512, and 544, 576, 672 and 704 are single slow counts, on all
+four prompts; on 1{,}024-token prompts 832 rows cost 4.5\,ms more than 831.
+The same steps appear in our executor (832 rows $+$3.9\,ms and 896 rows $+$1.6\,ms on a
+1{,}145-token prompt) and in a table that times one upper block's matrix multiplications alone
+(106\,$\mu$s extra at 832 rows, 3.3\,ms over 31 blocks), so they come from the GEMM kernels chosen
+for those row counts, not from attention.
+These steps are as large as the whole donor gap, so a router should use a measured rows-to-time
+table rather than a row count; padding the active set to a multiple of 8 rows made things worse
+(+0.14\,ms), because some slow counts are multiples of 8.
+Padding instead to the cheapest count within 8 rows, chosen from the GEMM table, saved
+0.002\,ms [$-$0.018, 0.020] per request on 64 long-passage episodes, whose active counts (136--302
+rows) lie below the large steps; on 1{,}024-token prompts, where active counts cross them, the
+measured sweep implies 0.11\,ms on average and up to 3.8\,ms.
+\emph{The executor.} A second packed implementation (eager attention, per-layer assembly) was about
+10\,ms slower on the same requests and disagreed on the faster copy in 6 of 24, partly because of a
+different $\tau$; our first executor, assembling K/V per block, was 0.9\,ms \emph{slower} than
+all-fresh.
