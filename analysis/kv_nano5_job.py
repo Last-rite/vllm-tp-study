@@ -66,7 +66,7 @@ def ssh(cmd, timeout=60):
     c = cfg()
     return subprocess.check_output(
         ["ssh", "-o", "BatchMode=yes", "-o", "ProxyCommand=false", "-o", "ConnectTimeout=6",
-         c["host"], cmd], text=True, timeout=timeout).strip()
+         c["host"], cmd], timeout=timeout).decode("utf-8", "replace").strip()   # wallet prints Big5
 
 
 def scp(args, timeout=300):
@@ -74,10 +74,10 @@ def scp(args, timeout=300):
                    check=True, timeout=timeout)
 
 
-def remote_env(cmd):
+def remote_env(cmd, timeout=60):
     """Run cmd on nano5 after sourcing the repo's env file (defines $STORE, $SLURM_ACCT)."""
     c = cfg()
-    return ssh(f"cd {c['repo']} && VENV=/nonexistent source env/nano5.env.sh >/dev/null && {cmd}")
+    return ssh(f"cd {c['repo']} && VENV=/nonexistent source env/nano5.env.sh >/dev/null && {cmd}", timeout)
 
 
 def spent():
@@ -106,13 +106,25 @@ def check():
     print("host:", ssh("hostname"))
     print(remote_env("echo STORE=$STORE ACCT=$SLURM_ACCT"))
     print(remote_env(f"test -x {c['venv']}/bin/python && {c['venv']}/bin/python -c "
-                     "'import torch,transformers;print(\"env\",torch.__version__,transformers.__version__)'"))
+                     "'import torch,transformers,tokenizers;print(\"env\",torch.__version__,"
+                     "transformers.__version__,tokenizers.__version__)'"))
     print(remote_env(f"test -r {c['model']}/config.json && echo model ok"))
     print(remote_env("squeue -h -u $USER | wc -l | sed 's/^/jobs queued or running: /'"))
     print(remote_env("wallet $SLURM_ACCT 2>&1 | tail -5 || true"))
     used, exposure = spent()
     print(f"local ledger: {used:.2f} SU charged, {exposure:.2f} SU committed incl. uncollected jobs; "
           f"budget {c['budget_su']} SU, reserve {c['reserve_su']} SU")
+
+
+def verify():
+    """Check the nano5 checkpoint against the model/ lines of the prior H100 receipt (b968826)."""
+    c = cfg()
+    want = [l for l in (ROOT / "results/kv/openhands_final/inputs.sha256").read_text().splitlines()
+            if l.split()[1].startswith("model/")]
+    lines = " ".join(shlex.quote(l.replace("model/", "", 1)) for l in want)
+    out = remote_env(f"cd {c['model']} && printf '%s\\n' {lines} | sha256sum -c - 2>&1; echo exit=$?", timeout=1200)
+    print(out)
+    assert out.endswith("exit=0") and out.count(": OK") == len(want), "model hash mismatch"
 
 
 def stage(d):
@@ -228,5 +240,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "check":
         check()
+    elif cmd == "verify":
+        verify()
     else:
         {"stage": stage, "submit": submit, "status": status, "collect": collect}[cmd](sys.argv[2])
