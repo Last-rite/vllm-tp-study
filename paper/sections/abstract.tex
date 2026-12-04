@@ -3,7 +3,10 @@ inside the prompt. We expose these interior donors at dispatch. Moving pays when
 work verification saves on the donor replica exceeds the cost of giving up the best
 ordinary prefix. In an interleaved replay of recorded OpenHands attempts on two H100
 replicas of Qwen3-8B, donor-aware placement saved an estimated 0.244\,ms of prefill per
-admitted turn over native Dynamo placement with the same local executor. A simple
+admitted turn (95\% sampling interval 0.212--0.275\,ms) over native Dynamo placement
+with the same local executor. The 5\% of issues with 8--10 recorded attempts supplied
+more than half of the eligible turns, and a replay that kept two attempts per issue had
+about a third fewer moves per admitted turn. A simple
 guard that keeps the native prefix when a move would forfeit at least the donor's
 length came within 1.26\,$\mu$s per arrival of the learned policy on this cohort.
 On question-first contracts, timing both modes on the donor replica attributed

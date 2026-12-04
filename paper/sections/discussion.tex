@@ -18,8 +18,21 @@ schema-valid tool calls under Joint, 26 under Fallback, and 25 under ordinary pr
 Dynamo's worker within a common 256-token limit. Joint and ordinary prefill produced identical full calls on 24 of the 25 turns
 where both completed. Joint and Fallback chose the same tool names
 on all 25 requests where both completed and identical arguments on 20. Each matched the
-recorded historical action exactly twice. We evaluated the generated calls without executing
-them. An interactive run would be needed to measure agent task completion.
+recorded historical action exactly twice. Most of these 29 turns are stays, on which Joint
+runs ordinary prefill, so they say little about verified reuse. The 24 timed shared moves
+behind the 0.244\,ms estimate had no output check. The longer-context panel supplies one
+for moves of the same kind. On its 41 timed Joint--Local disagreements among common
+12,288-token turns, Joint's verified prefill and ordinary prefill on Dynamo's worker gave
+the same first greedy token on 40 and the same tool action on 35. At 24,576 tokens the
+counts were 33 and 27 of 34 common turns, and 5 and 5 of 6 newly admitted turns. On
+Retail, verified and ordinary prefill agreed on the first token in 88 of 89 balanced-panel
+cases and on all 64 generated tokens in 77. We evaluated the generated calls without
+executing them. An interactive run would be needed to measure agent task completion.
+
+The verifier threshold $\tau$ was calibrated on software inputs and was not recalibrated
+for contracts or QuALITY. Accepted-row counts in those domains therefore reflect a
+transferred threshold. Their three- and four-choice readouts are too coarse to show
+that the accepted rows preserve answers.
 
 \paragraph{What the timing estimates cover.}
 Matched snapshots identify the immediate service effect of choosing a different action.
@@ -31,17 +44,28 @@ here. A companion live ContractNLI comparison reported by our team near capacity
 identifiable policy effect. Run order and warm-up dominated the observed differences.
 The matched service results therefore give no client-latency or throughput guarantee.
 
-Our OpenHands estimate covers interleaved attempts. In sequential retries, a donor may
-be evicted between attempts.
+Our OpenHands estimate covers one replay schedule. Each issue has at most two
+concurrent attempts, and each worker has a 16-entry interior budget. On issues with
+8--10 attempts, later attempts follow earlier ones and can lose donors to eviction
+inside the replay. The schedule does not model idle time between retries, unrelated
+traffic in the same cache, or more than two concurrent samples per issue. Longer gaps
+or more traffic would evict more donors. Wider parallel sampling would expose more
+siblings at once.
 
 \paragraph{Within-session context management.}
 Rewriting a conversation can expose interior matches within a single attempt.
 In a separate message-level CPU replay of 1,499 SWE-agent sessions~\cite{nebiusswetrajectories},
 0.9\% of prompt tokens matched earlier messages only outside the exact prefix under full
 history. Sliding windows of 8K and 16K tokens raised this share to 25.8\% and 24.6\%.
-The CPU replay counted matching text. Verifier acceptance and GPU service time under
-these policies remain unmeasured. A session pinned to one worker could use its
-donors locally.
+The 8K window rewrote 57\% of steps and the 16K window 30\%. At least 512 such tokens
+appeared on 32\% and 21\% of steps, compared with 8.4\% under full history.
+These shares count tokens or steps at message granularity in a different agent trace.
+They are not comparable with the 0.75\% of turns that had an eligible 2,048-token donor
+in our replay. The CPU replay counted matching text. Verifier acceptance and GPU
+service time under these policies remain unmeasured. Because these donors come from
+the same session, a session pinned to one worker could reuse them with the local
+executor alone. Cross-replica dispatch would matter only if a session moved between
+workers.
 
 \paragraph{Deployment alternatives.}
 Contract affinity could colocate all 17 questions. Copying a donor over NVLink could

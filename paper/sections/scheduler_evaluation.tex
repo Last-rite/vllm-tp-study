@@ -12,8 +12,9 @@ We compare placement with the local execution choices held fixed, then isolate d
 The key findings are:
 \begin{itemize}
 \item \textbf{Seeing donors is what pays.} On the OpenHands replay, Joint saved
-0.244\,ms per admitted turn over Local. Moves to a sole donor contributed $+0.2442$\,ms
-and donor changes $-0.0007$\,ms (\S\ref{sec:contract}).
+0.244\,ms per admitted turn over Local [0.212, 0.275]. Moves to a sole donor contributed
+$+0.2442$\,ms and donor changes $-0.0007$\,ms. More than half of the eligible turns
+came from issues with 8--10 recorded attempts (\S\ref{sec:contract}).
 \item \textbf{Protecting a long prefix matters, and one rule captures it.} Staying
 saved 116.19\,ms per decision where an availability-only policy moved; a one-line
 guard came within 1.26\,$\mu$s per arrival of the learned score.
@@ -86,7 +87,7 @@ validation questions on 115 articles. The article texts, IDs and questions are d
 discovery. The policy, span length and executor stay frozen across the two domains.
 
 For OpenHands we reconstruct the conversation and tool definitions before each assistant
-call and withhold the target reply~\cite{swegymdata}. Of 92,114 held-out turns, 41,148
+call and withhold the target reply~\cite{pan2024swegym,swegymdata}. Of 92,114 held-out turns, 41,148
 (44.7\%) fit the 12,288-token limit with full history. These turns cover 4,965 recorded
 attempts on 2,309 issues from 11 repositories represented in earlier experiments.
 The release preserves turn order within an attempt but supplies no timestamps for
@@ -103,6 +104,16 @@ per 1,000 from issues with 8--10 attempts. All 80 moves in the two-attempt group
 came from distinct issues. Single-attempt issues offered no eligible donor in
 this replay.
 Of the 287 turns on which Joint selected verified execution, 286 used a sibling donor.
+
+The two-stream cap leaves issues with one or two attempts unchanged. Those issues
+supplied 32,182 admitted turns and 80 moves, or 2.49 per 1,000. On issues with
+8--10 attempts, the cap also makes the third and later attempts start only after an
+earlier attempt of the same issue has finished. A separate CPU replay of the full
+issue roster kept only the first two recorded attempts of each issue. At the same
+12,288-token limit it admitted 36,308 turns, and 88 of them (2.42 per 1,000) changed
+placement, compared with 3.57 per 1,000 in the primary replay. These moves were not
+timed. If they saved the primary mean of 68.16\,ms per changed placement, the
+two-attempt replay would save about 0.17\,ms per admitted turn.
 
 \begin{table}[t]
 \caption{Primary OpenHands replay by recorded attempts per issue. Eligible counts turns
@@ -173,8 +184,9 @@ QuALITY & 2,086 & 960 & 52 \\
 \caption{\textbf{Placement saves time where donors exist and costs a little where they cover
 little of the prompt.} Placement effect across all admitted arrivals. The raw points estimate Local minus Joint GPU service. The additional
 contract point removes the measured ordinary-worker gap on newly accessible donors. Whiskers show 95\% intervals from resampling contracts or
-articles. The OpenHands interval captures switch sampling conditional on its frozen
-stream. The dashed line marks equal service.}
+articles. The OpenHands whisker, 0.212--0.275\,ms, is the finite-population interval for
+sampling 24 of the 141 shared moves, conditional on the frozen stream. The dashed line
+marks equal service.}
 \Description{Milliseconds saved per arrival are 2.62 raw and 1.41 gap-removed on contracts,
 0.244 on OpenHands, and minus 0.93 on QuALITY.}
 \label{fig:workloads}
@@ -257,6 +269,12 @@ for Joint on the 147 changed placements. The 41,001 unchanged placements have no
 Those six cost Joint 4.78\,ms per switch relative to keeping the native donor.
 The shared moves contribute $+0.2442$\,ms per admitted arrival and donor changes
 $-0.0007$\,ms. Local also stays whenever Joint protects the native prefix.
+Under the prespecified hash sample, the 95\% finite-population interval for the
+estimate is 0.212--0.275\,ms. This interval covers only the choice of the 24 timed
+shared moves. Dropping any one of the 11 repositories leaves 0.199--0.259\,ms, and
+dropping any single issue in the timing panel leaves 0.229--0.244\,ms. A separate
+panel from the longer-context study timed 41 different moves on held-out issues and
+gave 0.239\,ms per admitted turn (Table~\ref{tab:cross-domain}).
 
 The comparison with Fallback reveals a second contribution that a census of switches away from
 Dynamo would miss: deciding to \emph{stay}. On 23 requests Fallback moved to the only donor and
@@ -272,12 +290,11 @@ As a retrospective check, we added one guard to Fallback: keep the native ordina
 moving to its sole alternative donor would give up at least the entire donor length in exact
 prefix tokens. Only nine decisions then differed from Joint. Joint won four and saved a net
 1.26\,$\mu$s per admitted arrival. None of the 141 shared moves crossed the
-prefix-loss threshold. In a separate output check, Joint matched ordinary prefill's full
-tool call on 24 of 25 mutually completed turns (\S\ref{sec:limits}). The guard supplies a cheap approximation for software
+prefix-loss threshold. The guard supplies a cheap approximation for software
 traffic and a stronger comparison for independent traces. The 0.244\,ms saving over Local
 measures the complete joint decision, including the many moves both rules can discover.
 
-\paragraph{Transfer to QuALITY.}
+\paragraph{Transfer to QuALITY\@.}
 On QuALITY mean service rose from 218.12 to 219.05\,ms, a 0.43\% increase. The 52 timed questions from 40 articles
 included 12 agreements, 16 of 118 ordinary-to-verified switches and 24 of 842 donor changes.
 Moves that unlocked verification occurred nearly as often as on contracts (5.7\% versus 5.1\%)
@@ -290,9 +307,10 @@ verification on these long suffixes. In a retrospective rule derived on QuALITY,
 when the suffix following the span exceeded the span length. The rule vetoed 92 of
 118 such moves (13 of 16 timed). Applying the original stratum weights to their measured
 ordinary alternatives changed the QuALITY point estimate from $-0.927$ to $+0.051$\,ms
-per arrival. On contracts the same rule vetoed 11 moves, nine of which saved time
-in the same-worker comparison (mean 13.52\,ms). On that basis the rule cost 0.143\,ms
-per arrival, reducing the 1.406\,ms estimate to 1.262\,ms. Testing the rule on an
+per arrival. On contracts the same rule vetoed 11 moves, all of them timed. Nine had
+saved time in the same-worker comparison, by a mean of 13.52\,ms. The rule lowered
+the raw contract estimate from 2.620 to 1.938\,ms per arrival. With the ordinary-worker
+gap removed, it lowered the estimate from 1.406 to 1.262\,ms. Testing the rule on an
 independent trace would establish whether this trade-off transfers.
 
 \subsection{What do mode selection and verifier feedback add?}

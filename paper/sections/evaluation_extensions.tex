@@ -35,7 +35,11 @@ attempts. Each limit rebuilt its own cache history. We excluded development issu
 and previously timed turns. Within each disagreement stratum, sampling prioritized
 distinct issues. We weighted each timed turn by its inclusion probability under that
 rule. A prompt exceeding the original limit entered only the new cohort.
-On the common turns the saving over Local persisted at both limits.
+The common rows restrict the 12,288-token cohort to issues outside the cross-domain
+development set and drop 43 turns already timed in the primary panel. That leaves
+33,003 of its 41,148 admitted turns. On the common turns the saving over Local
+persisted at both limits, at 0.239 and 0.231\,ms per arrival, close to the primary
+0.244\,ms.
 On the newly admitted turns, Joint saved an estimated 1.58\,ms per arrival over
 unguarded Fallback (nine timed issues). Against Guard only three actions differed
 and one issue was timed. These data establish the cost of following some sole donors
