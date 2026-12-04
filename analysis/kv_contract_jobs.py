@@ -15,11 +15,6 @@ MINUTES = {"past": 3, "service": 9, "control": 2}
 
 
 def submit(mode):
-    dst = WORK / mode
-    dst.mkdir(exist_ok=True)
-    assert not (dst / "attempt").exists() and not (PUB / (mode + "-job.json")).exists()
-    seal = PUB / (mode + "-panel.json")
-    panel = read(seal)
     limit = MINUTES[mode] * 60
     used = 0 if mode == "past" else read(PUB / "past-cost.json")["su"]
     gpus = 1 if mode == "control" else 2
@@ -33,7 +28,16 @@ def submit(mode):
             if mode == "past"
             else min(480, 60 * int(((budget - used) * 72 / gpus - 5) // 60))
         )
-    assert 0 < limit and used + limit * gpus / 72 <= budget and len(panel["tasks"]) > 0
+    assert 0 < limit and used + limit * gpus / 72 <= budget
+    stage(mode, WORK, PUB, gpus, limit)
+
+
+def stage(mode, work, pub, gpus, limit):
+    dst = work / mode
+    dst.mkdir(exist_ok=True)
+    assert not (dst / "attempt").exists() and not (pub / (mode + "-job.json")).exists()
+    seal = pub / (mode + "-panel.json")
+    assert read(seal)["tasks"]
     wall = f"00:{limit // 60:02}:{limit % 60:02}"
     script = (
         (BASE / "submit.sbatch")
@@ -72,7 +76,7 @@ def submit(mode):
         name = "kv_contract_control.py"
         shutil.copyfile(Path("harness") / name, dst / name)
         files.append(digest(dst / name) + "  " + name)
-    shutil.copyfile(WORK / (mode + ".json.gz"), dst / "packet.json.gz")
+    shutil.copyfile(work / (mode + ".json.gz"), dst / "packet.json.gz")
     for k in ("submit.sbatch", "packet.json.gz"):
         files.append(digest(dst / k) + "  " + k)
     (dst / "checksums").write_text("\n".join(files) + "\n")
@@ -93,7 +97,7 @@ def submit(mode):
     )
     assert job.isdigit()
     keep(
-        PUB / (mode + "-job.json"),
+        pub / (mode + "-job.json"),
         dict(
             job=job,
             remote=remote,
@@ -103,12 +107,12 @@ def submit(mode):
             seconds=limit,
         ),
     )
-    shutil.copyfile(dst / "checksums", PUB / (mode + "-inputs.sha256"))
+    shutil.copyfile(dst / "checksums", pub / (mode + "-inputs.sha256"))
     print(mode, job, remote, flush=True)
 
 
-def collect(mode):
-    spec = read(PUB / (mode + "-job.json"))
+def collect(mode, work=WORK, pub=PUB):
+    spec = read(pub / (mode + "-job.json"))
     j = spec["job"]
     receipt = ssh(
         "sacct -X -n -P -j " + j + " -o JobIDRaw,State,ExitCode,ElapsedRaw,AllocTRES"
@@ -124,10 +128,10 @@ def collect(mode):
     gpus = spec["gpus"]
     assert receipt[0] == j and f"gres/gpu={gpus}" in receipt[4].split(",")
     keep(
-        PUB / (mode + "-cost.json"),
+        pub / (mode + "-cost.json"),
         dict(accounting=receipt, su=int(receipt[3]) * gpus / 72),
     )
-    d = WORK / mode
+    d = work / mode
     remote = spec["remote"]
     scp(["nano5:" + remote + "/slurm-" + j + ".log", d / "slurm.log"])
     assert receipt[1:3] == ["COMPLETED", "0:0"], (d / "slurm.log").read_text()[-3000:]
@@ -137,7 +141,7 @@ def collect(mode):
     raw = read(d / "result.json")
     cards = sorted(raw["cards"], key=lambda c: c["rank"])
     assert len(cards) == len({c["uuid"] for c in cards}) == gpus
-    tasks = read(PUB / (mode + "-panel.json"))["tasks"]
+    tasks = read(pub / (mode + "-panel.json"))["tasks"]
     for rank, c in enumerate(cards):
         assert (c["rank"], c["job"], c["seal"], c["mode"]) == (
             rank,
@@ -149,7 +153,7 @@ def collect(mode):
         assert [(r["i"], r["n"]) for r in c["rows"]] == [
             (t["i"], t["n"]) for t in assigned
         ]
-    keep(PUB / (mode + "-raw.json"), raw)
+    keep(pub / (mode + "-raw.json"), raw)
 
 
 if __name__ == "__main__":
