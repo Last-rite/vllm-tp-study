@@ -24,3 +24,37 @@ The existing two-card census timed all placement changes on 1,037 validation req
 3. The primary metric is client p95 time from scheduled arrival to the first returned token. Report per-schedule paired differences, mean client latency, router time, queue wait, GPU service, completed requests, timeouts, and cache-hit and worker-load changes. Log first-token or fixed-label output differences. Keep warmup and setup outside the client measurement and inside the SU accounting. Treat the prior 5% improvement as a target and publish losses or mixed directions. With only two arrival schedules, present a paired pilot and its individual results. If the live cache and queue checks fail or the two complete paired schedules exceed the time cap, stop before the validation allocation.
 
 OpenHands isolates the incremental learned choice, while ContractNLI tests translation of a measured service effect into client-visible latency under a defined load. The existing QuALITY reversal belongs beside any positive result to show workload dependence. [QuALITY holdout](KV_QUALITY_VALIDATION.md)
+
+## Teammate handoff · start on a workstation
+
+The original experiment split is commit `3025f35`, the complete ContractNLI device census is `ec2a9a7`, and the OpenHands CPU coverage is `2e68001`. From a fresh directory, the following check needs Git and Python 3. It reads only committed evidence and uses zero SU.
+
+```bash
+git clone --single-branch --branch kv/ian-fresh-time-routing https://github.com/Last-rite/vllm-tp-study.git vllm-kv-live
+cd vllm-kv-live
+python3 - <<'PY'
+import gzip
+import json
+from pathlib import Path
+
+root = Path("results/kv")
+def load(name):
+    with gzip.open(root / "contract_validation" / name, "rt") as stream:
+        return json.load(stream)
+
+index = load("request-index.json.gz")
+decisions = [row for row in load("decisions.json.gz") if row["n"] == 2048]
+assert [row["i"] for row in decisions] == [row["i"] for row in index]
+changed = sum(row["choices"]["A_plus"] != row["choices"]["B"] for row in decisions)
+counts = (len(index), len({row["doc"] for row in index}), changed)
+assert counts == (1037, 61, 234)
+saved = json.loads((root / "contract_census/results.json").read_text())["effects"]["A_plus-B"]["saved_ms"]["mean"]
+print(f"{counts[0]} requests | {counts[1]} contracts | {changed} idle-snapshot changes | {saved:.2f} ms saved/request")
+PY
+```
+
+Expected output from Python is `1037 requests | 61 contracts | 234 idle-snapshot changes | 2.62 ms saved/request`. The live run will generate its own routing decisions.
+
+**Implementation starting points.** The [request index](../results/kv/contract_validation/request-index.json.gz) supplies release order and document IDs. The [source loader](../analysis/kv_scrolls_input_screen.py) pins the SCROLLS archive revision and SHA-256. The [frame builder](../analysis/kv_contract_four_arm.py) renders the validation inputs with the local tokenizer. The [live pilot](../harness/kv_live_pilot.py) supplies two workers, local IPC and first-token timestamps. The [Dynamo adapter](../analysis/kv_four_arm_dynamo.py) shows how to publish worker KV events and reservations. The teammate's first deliverable is the live cache and queue adaptation plus the CPU checks in step 1. The archived prefill difference above is the reference for interpreting that run.
+
+**Expected spending.** Ian's 53-request OpenHands panel is estimated at 7–9 SU. The teammate's two paired ContractNLI schedules are estimated at 9–13 SU, or 16–23 SU for four paired schedules. These are alternative designs at 12–16 offered requests per second, including an estimated one to two minutes for setup, resets and draining. Freeze the schedule count and offered rate before validation and retain the cumulative ceilings in the table. Return the source commit, frozen seeds/rate/orders, paired p95 and mean per schedule, request and timeout counts, output checks, and Slurm allocation receipt.
