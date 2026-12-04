@@ -1,71 +1,50 @@
 \section{Introduction}
 \label{sec:intro}
 
-Serving large language models (LLMs) is now one of the largest consumers of GPU time.
-Each request runs a compute-bound \emph{prefill} over the whole prompt and then a
-memory-bound \emph{decode}, one token per step, that reads all weights and the key--value (KV)
-cache.
-Engines such as \vllm~\cite{kwon2023pagedattention} keep GPUs busy with continuous
-batching~\cite{yu2022orca} and paged KV memory, and they split a model across GPUs with
-Megatron-style tensor parallelism (TP)~\cite{shoeybi2019megatron}.
-An operator with two GPUs therefore faces a basic choice: run one TP=2 instance, or run two
-independent replicas.
+A coding agent reads a file, runs a command, and opens the same file again. Its next prompt
+contains both a growing conversation and a repeated file. Two GPUs serving the same language
+model can hold different pieces of useful state. One has processed most of the exact conversation
+prefix. The other has keys and values (KV) for the file under an earlier context. A prefix-aware
+dispatcher can find the first hit. A position-independent cache can find the second. Which GPU
+should execute the request, and should it attempt interior reuse at all?
 
-\begin{sloppypar}
-TP halves the weights each GPU reads but adds two all-reduces per layer to every step, and whether
-that pays depends on the path the all-reduces take.
-Replicas never communicate, but each keeps its own KV cache, and prefix
-caching~\cite{kwon2023pagedattention,zheng2024sglang} reuses KV only for an exact prefix, although
-retrieved passages and tool outputs often reappear after \emph{different} preceding text.
-Position-independent reuse with selective recomputation, as in CacheBlend~\cite{yao2025cacheblend}
-and KVShare~\cite{yang2025kvshare}, can serve such text, and if both replicas hold a copy made after
-different contexts, a router could send each request to the copy that needs less repair.
-\end{sloppypar}
+Consider a 5,938-token OpenHands turn from DVC issue 4961. The native worker could serve 5,936
+tokens from its exact prefix. The other held a 2,112-token prefix and the only cached copy of a
+2,048-token file span. Verification on the second worker ultimately accepted 2,034 of those rows,
+yet prefill took 105.42\,ms. Staying on the first worker took 25.17\,ms. The dispatcher could see
+that a move would relinquish 3,824 prefix tokens before it knew how many rows would pass.
+This is the median saving among the measured agent decisions where our policy stayed and an
+availability-only policy moved. The reverse decision also occurs in practice: in our held-out
+contract workload, \emph{every} one of the 53 switches from ordinary prefill to verification
+on the other worker reduced service time.
 
-This paper studies both sides on one H100 pair, in two parts.
-\textbf{Part I (\S\ref{sec:tp})} characterizes the serving environment.
-It measures how TP in \vllm scales when the all-reduces are routed over NVLink, host memory or the
-network, explains the result with a latency--bandwidth model, and compares TP=2 with two replicas,
-with and without prefix caching and with the routing techniques that serving systems already use
-(cache affinity and random placement).
-TP=2 speeds up decode by only 1.38--1.49$\times$ even over NVLink, because a decode step's 72
-all-reduces are small and latency bound, and over slower paths the gain disappears.
-Over NVLink TP=2 still beats two replicas by 1.33--1.41$\times$ in throughput, and its pooled cache
-serves at least as many tokens as two affinity-routed ones; replicas catch up only near 1.7B
-parameters, and only with cache-aware routing.
+Existing techniques address parts of this decision. SGLang and Preble exploit prompt affinity
+when scheduling computation~\cite{zheng2024sglang,srivatsa2025preble}. CacheBlend and KVShare
+exploit interior matches with selective recomputation~\cite{yao2025cacheblend,yang2025kvshare}.
+Nebula brings position-independent caching into distributed placement and parallel
+prefill~\cite{liu2026nebula}. Our setting exposes a particular cost that matters even with
+idle replicas and no inter-GPU transfer. Moving changes the price of the \emph{ordinary}
+alternative against which verification must compete. A fast verifier on its own worker can
+still lead to a slow dispatch.
 
-\textbf{Part II (\S\ref{sec:kv})} presents our techniques for the replica side: position-independent
-KV reuse across replicas, and \emph{history-based routing}, which sends a request to the cached copy
-whose earlier verifier outcomes promise the least repair.
-We built a packed sparse executor with the verifier inside the timed path, evaluated routers with
-decisions sealed before outcomes, and timed both copies of every request with paired, alternating
-runs and identical-copy controls.
-Long non-prefix spans arise naturally when agent sessions rewrite their history to fit a context
-window, and there reuse saves 24--77\% of prefill time with answers unchanged.
-Metadata already captures the reproducible headroom between copies, and history does not improve
-placement; it captures a different quantity, each copy's stable repair cost, and makes that cost
-3.4$\times$ more predictable.
-In a serving model calibrated on Part~I, reuse raises the sustainable rate of agent sessions by up to
-72\% and widens rather than overturns TP=2's lead at 8B.
+We compare up to four feasible actions in a common unit, milliseconds of GPU prefill.
+Starting from each worker's exact prefix, the scheduler predicts the time saved by verifying
+its locally resident donor. It subtracts the cost of giving up the best ordinary path.
+This yields an explicit break-even test and also explains which interventions to compare:
+offering verification on the native worker, discovering a donor on the other worker, and
+selecting between two usable donors. A second variant can change a marginal decision using
+the same donor's last completed verification. We freeze both variants before pricing target
+requests on GPUs.
 
-This paper makes the following contributions:
-\begin{itemize}
-  \item \emph{Environment (Part I).} A controlled measurement of TP in \vllm on one GPU pair under four
-        communication paths, with prefill/decode separation, an ablation of CUDA graphs and a
-        latency--bandwidth model that must time all-reduces inside a CUDA graph to rank the paths
-        (\S\ref{sec:tpmethod}--\S\ref{sec:tpresults}).
-  \item \emph{Deployment and routing baseline (Part I).} A comparison of TP=2 with two replicas across
-        model sizes and under prefix caching with Poisson arrivals, including affinity and random
-        routing (\S\ref{sec:tpresults}, \S\ref{sec:p1}).
-  \item \emph{Where reuse arises.} Measurements of text recurrence in five public workloads and a
-        replay of agent and chat sessions under context limits (\S\ref{sec:where}).
-  \item \emph{Reuse mechanism.} A packed sparse executor with an in-path verifier, a tensor-parallel
-        variant, correctness checks against a full-shape reference, and a documented set of
-        implementation effects that each exceeded the routing headroom (\S\ref{sec:kvexec},
-        \S\ref{sec:kvtime}, \S\ref{sec:lessons}).
-  \item \emph{History-based routing.} A sealed, paired evaluation of metadata and history routers in
-        rows and in measured time, including a physical donor swap, showing that history leaves
-        placement unchanged but makes per-copy repair cost predictable (\S\ref{sec:route},
-        \S\ref{sec:history}).
-  \item \emph{System view.} A calibrated serving simulation that joins both parts (\S\ref{sec:sim}).
-\end{itemize}
+\paragraph{Contributions.}
+First, we describe and implement joint replica and mode selection with a prefix cost model,
+a per-donor service estimator, and a selective feedback rule (\S\ref{sec:kv}).
+The same executor and ordinary prefix path are available on both workers.
+Second, we isolate the benefit of each decision with native NVIDIA Dynamo
+placement~\cite{dynamo160} and matched two-H100 comparisons
+(\S\ref{sec:eval}). We measure every changed placement on held-out contracts,
+estimate the effect over 41,148 admitted agent turns, and identify a workload
+boundary on long reading-comprehension prompts. Third, our deployment characterization
+(\S\ref{sec:tp}) compares replicas with one tensor-parallel instance across communication
+paths, model sizes and cache pressure. It identifies when two independent cache locations
+are a meaningful scheduling choice.

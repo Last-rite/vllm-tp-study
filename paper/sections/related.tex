@@ -1,31 +1,34 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Serving systems and parallelism.}
-Orca~\cite{yu2022orca} introduced iteration-level scheduling and \vllm~\cite{kwon2023pagedattention}
-paged KV management; Sarathi-Serve~\cite{agrawal2024sarathi} chunks prefills and
-DistServe~\cite{zhong2024distserve} separates prefill and decode GPUs.
-FlashAttention~\cite{dao2022flashattention,dao2024flashattention2} reduces attention memory traffic.
-Megatron-LM~\cite{shoeybi2019megatron} introduced the TP partitioning \vllm uses, and
-Narayanan et al.~\cite{narayanan2021efficient} combined tensor, pipeline and data parallelism for
-training, where messages are large.
-We measure how a serving engine's TP depends on the interconnect, and compare it with replicas.
+\paragraph{Where to send a request.}
+PagedAttention and RadixAttention make exact-prefix residency useful to serving engines
+~\cite{kwon2023pagedattention,zheng2024sglang}. Preble combines distributed prompt affinity
+with load balancing and evaluates client latency under arrival processes~\cite{srivatsa2025preble}.
+Dynamo's KV-aware router supplies the upstream decision in our experiments~\cite{dynamo160}.
+Nebula explicitly integrates position-independent segments with distributed placement, including
+remote reuse and parallel prefill~\cite{liu2026nebula}. Our policy addresses the case where
+the data stay in place and the incoming request can take a different \emph{execution mode}
+on each replica. Our incremental comparison equips Dynamo's chosen worker with the same
+two modes and measures the value of seeing the alternatives before dispatch.
 
-\paragraph{Performance modeling.}
-The roofline model~\cite{williams2009roofline} and latency--bandwidth models of
-collectives~\cite{hockney1994communication,thakur2005optimization} underlie our step model.
-Pope et al.~\cite{pope2023efficiently} combine both to choose partitioning layouts for Transformer
-inference on TPU~v4; our model is calibrated on GPUs against an open-source engine, and shows that
-the all-reduce cost must be measured as the engine issues it.
+\paragraph{What to reuse.}
+Prompt Cache organizes KV for reusable prompt modules~\cite{gim2024promptcache}.
+CacheBlend selectively recomputes positions when combining cached text
+chunks~\cite{yao2025cacheblend}. KVShare uses attention and value deviations to identify
+important rows and also schedules batches~\cite{yang2025kvshare}. JanusQuant addresses
+a separate constraint by compressing resident KV for long-context
+inference~\cite{sun2026janusquant}. Our executor uses earlier selective-repair ideas. Our
+contribution is a dispatch-time estimate of both the local repair benefit and the prefix
+cost of reaching that copy, with experiments separating the contributions of donor
+availability, donor ranking and completed feedback.
 
-\paragraph{KV reuse.}
-Prefix caching reuses exact prefixes, through paged blocks in \vllm, a radix tree in
-SGLang~\cite{zheng2024sglang}, or schema-defined modules in Prompt Cache~\cite{gim2024promptcache}.
-CacheBlend~\cite{yao2025cacheblend} reuses KV of retrieved chunks at any position and recomputes the
-tokens with the largest deviation; KVShare~\cite{yang2025kvshare} applies a similar
-attention-weighted deviation score to multi-tenant reuse, and LMCache~\cite{liu2025lmcache} provides
-a KV caching layer with a blending implementation.
-These works decide \emph{which tokens} to recompute for one cached copy; we ask whether choosing
-\emph{which copy} to reuse, across replicas, is worth a predictor, and how much the executor itself
-costs.
-RAGPulse~\cite{wang2025ragpulse} releases a RAG serving trace, which we replay for copy residency.
+\paragraph{How to use two GPUs.}
+Orca and Sarathi-Serve schedule work across decoding iterations and prefill chunks
+~\cite{yu2022orca,agrawal2024sarathi}, and DistServe separates prefill and decode resources
+~\cite{zhong2024distserve}. Megatron-style TP partitions operations within a layer
+~\cite{shoeybi2019megatron}. Prior models combine compute, bandwidth and communication
+costs to select inference layouts~\cite{pope2023efficiently,williams2009roofline,
+hockney1994communication,thakur2005optimization}. Our deployment study calibrates collectives
+as the engine issues them inside a CUDA graph, then measures how the resulting layout changes
+prefix capacity and client timing. Our scheduling study holds that deployment choice fixed.

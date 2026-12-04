@@ -1,46 +1,43 @@
-\section{Background}
+\section{Two Forms of Cache Locality}
 \label{sec:background}
 
-\paragraph{Inference and tensor parallelism.}
-A decoder-only Transformer with $L$ layers and hidden size $h$ processes a prompt of $I$ tokens in
-one prefill pass and then generates tokens one decode step at a time.
-Decode reads all weights and the KV cache every step and is bound by memory bandwidth; prefill is
-bound by compute.
-Megatron-style TP~\cite{shoeybi2019megatron} splits the attention heads and MLP columns of every
-layer across $p$ GPUs, each reading $1/p$ of the weights, and sums the partial outputs with two
-all-reduces per layer, $2L$ per step.
-A decode all-reduce carries $B\cdot h$ elements, only 8--512\,KB for Qwen3-8B, so its cost is set by
-latency and launch overhead rather than by bandwidth.
-Replicas avoid all communication but halve the batch, the memory and the KV cache per instance.
+During \emph{prefill}, a causal decoder computes the attention keys and values for each prompt
+position at every layer. During \emph{decode}, later tokens attend to that state. Exact-prefix
+caching serves a common leading token sequence from memory and starts new computation at the
+first differing position. Appending text cannot change the earlier causal context.
+Paged caches and radix trees make this primitive practical across requests
+~\cite{kwon2023pagedattention,zheng2024sglang}. With two full replicas, each GPU's resident
+prefix is a separate opportunity to skip work.
 
-\paragraph{Prefix and non-prefix KV reuse.}
-Prefix caching~\cite{kwon2023pagedattention,zheng2024sglang,gim2024promptcache} reuses the KV
-entries of a cached prompt up to the first token that differs.
-A passage that reappears after different preceding text, as in retrieval-augmented generation or
-in agent sessions whose history is rewritten, misses the prefix cache although its text is
-unchanged.
-Its cached keys and values were computed with the wrong preceding context, so reusing them
-verbatim changes the attention of later tokens.
-CacheBlend~\cite{yao2025cacheblend} and KVShare~\cite{yang2025kvshare} repair this selectively: the
-first layers run fresh on all rows, a score measures how far each cached row deviates from its fresh
-value, and later layers recompute only rows above a threshold, attending over the fresh and reused
-keys together.
-Reused keys must be re-rotated by the position difference under RoPE.
+An \emph{interior donor} is cached KV for a token span that reappears after a different prefix.
+The text matches exactly. Its values can nevertheless differ because each hidden state depends
+on earlier tokens. A verifier compares the incoming context with the context that created the
+donor. It decides which upper-layer rows can be reused and which must be recomputed.
+Different replicas can hold the same token span under different contexts, making both the
+ordinary prefix and the cost of verifying that span worker-specific.
 
-\paragraph{The verifier score.}
-We use the attention-weighted value deviation of KVShare at block~4 (the fifth layer):
-\begin{equation}
-  s_i = \frac{1}{H}\sum_{k=1}^{H} a_{ik}\,\bigl\lVert V^{\mathrm{fresh}}_{i,g(k)} - V^{\mathrm{cached}}_{i,g(k)}\bigr\rVert_1 ,
-  \label{eq:score}
-\end{equation}
-where $a_{ik}$ is the attention that query head $k$ of the request's question tokens (the
-\emph{anchors}) pays to row $i$, averaged over anchors, and $g(k)$ maps the 32 query heads to the
-8 KV heads.
-Row $i$ reuses the cached KV in blocks 5--35 if $s_i\le\tau$, and is recomputed otherwise.
-Following our protocol, $\tau$ is the median positive score of a workload's training split;
-it is a calibration rule, not a tuned parameter, and it yields different values per workload.
+\paragraph{Which inputs create a choice?}
+Ordering matters even when the document, questions and cache capacity are fixed. In a controlled
+replay of 1,629 questions on 557 long QASPER papers~\cite{dasigi2021qasper}, three schedules
+interleaved 16 papers at a time. Presenting the changing question first exposed a resident donor
+with completed verifier feedback, unshadowed by an exact prefix, on 523--553 arrivals. Putting
+the paper first reduced that count to zero: ordinary prefix hits already covered the document.
+Only 26--31 question-first arrivals offered two distinct donors. Finding a donor, choosing between
+two donors, and exploiting their numerical histories therefore have different opportunity rates.
 
-\paragraph{Routing among copies.}
-With two replicas, a passage may be resident on both GPUs, cached after different contexts, and
-the copies may need different amounts of repair; a router can predict which from dispatch-time
-\emph{metadata} or from the copies' \emph{history} of verifier outcomes (\S\ref{sec:route}).
+\paragraph{Why forecast time?}
+Saving a KV row affects the upper transformer blocks. The early probe, key realignment, assembly
+and the computation for other prompt positions still have to run. Kernel costs also depend on
+the dimensions of the packed matrices. In a controlled H100 calibration across two software
+requests, a measured time curve predicted 36 held-out changes in active-row count with
+0.048\,ms mean absolute error, compared with 0.555\,ms for a linear row-count model at
+the same dimensions. We train the dispatch score on paired \emph{time} differences and keep
+row acceptance as an explanatory measurement.
+
+\paragraph{Deployment scope.}
+Tensor parallelism (TP) partitions the weights and attention heads of each layer across GPUs
+and introduces two all-reduces per layer~\cite{shoeybi2019megatron}. Replication instead gives
+each worker an independently usable model and local KV cache. Our scheduler targets the second
+layout. Section~\ref{sec:tp} measures both layouts under a common serving engine, including
+prefix affinity, so that the decision to deploy replicas can be evaluated separately from the
+decision to place a request on one of them.

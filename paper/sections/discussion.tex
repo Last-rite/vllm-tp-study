@@ -1,0 +1,36 @@
+\section{Output Quality and Limits}
+\label{sec:limits}
+
+\paragraph{Numerical controls and application outputs.}
+Forcing every row fresh isolates the correctness of cache assembly from the approximation used
+by verified reuse. The comparisons passed 422/422 forced-fresh checks on ContractNLI,
+73/73 on QuALITY and 118/118 on OpenHands. Both cards agreed on accepted-row counts.
+
+For ContractNLI we scored a fixed three-choice next-token readout. Joint changed 28 predictions
+relative to Local across 1,037 requests. Ten became correct, twelve became wrong and six changed
+between wrong options. The paired change was $-0.19$ percentage points [$-1.16,+0.87$].
+Absolute estimates were 29.00\% and 29.19\%, respectively, below the 50.05\% majority-label
+rate. QuALITY used its four original answer options and yielded a weighted difference of
+$+2.11$ points [$-0.35,+6.39$]. These readouts establish how the measured paths change
+predictions. Downstream legal accuracy remains an open question.
+
+On the 29 OpenHands disagreements with Fallback, greedy decoding produced 25 complete,
+schema-valid tool calls under Joint, 26 under Fallback, and 25 under ordinary prefill on
+Dynamo's worker within a common 256-token limit. Joint and Fallback chose the same tool names
+on all 25 requests where both completed and identical arguments on 20. Each matched the
+recorded historical action exactly twice. We evaluated the generated calls without executing
+them. An interactive run would be needed to measure agent task completion.
+
+\paragraph{What the timing estimates cover.}
+Matched snapshots identify the immediate service effect of choosing a different action.
+Client time to first token also includes routing, queueing and dispatch, and a live policy
+changes future cache contents. An earlier count-based history tie-break on 17 fixed articles
+improved mean GPU service by 0.18--0.43\,ms but raised client p95 by 39.97--107.69\,ms
+across three schedules. That policy and workload differ from the joint scheduler measured
+here. A final-policy crossover at equal offered loads with each policy building its own
+queues and caches would establish the client effect.
+
+The quantitative results pertain to batch-one Qwen3-8B on two H100s with fixed budgets and
+a frozen threshold. OpenHands rarely exposes a useful alternate donor, and the token-count
+guard was derived on this cohort. The planned independent comparison will test how much
+the learned ranking adds to that guard.

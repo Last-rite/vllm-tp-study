@@ -11,8 +11,11 @@ sections/                 各章節內容（主要在這裡寫）
   abstract.tex
   introduction.tex
   background.tex
-  design.tex
-  evaluation.tex
+  kvreuse.tex               排程器、成本模型與驗證式 prefill
+  scheduler_evaluation.tex  實驗設計、消融與實測結果
+  evaluation_extensions.tex 隊友實驗預留位置（優先順序 1–3）
+  tp.tex                    雙 GPU 部署與 tensor parallelism 分析
+  discussion.tex            輸出品質與限制
   related.tex
   conclusion.tex
 figures/                  圖檔（建議 PDF 向量圖）

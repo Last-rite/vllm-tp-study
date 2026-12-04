@@ -1,26 +1,15 @@
-% 摘要：100--400 字。問題 → 方法 → 主要結果（具體數字）→ 意義。
-Two GPUs can serve a large language model as one tensor-parallel (TP) instance or as two
-independent replicas.
-We study this choice on one NVIDIA H100 pair in two parts.
-Part~I characterizes the serving environment.
-For Qwen3-8B in vLLM, TP=2 speeds up decode by only 1.38--1.49$\times$ over NVLink, because 72 small
-all-reduces per step are latency bound, and by 1.03--1.08$\times$ or less over host memory and the
-network; a latency--bandwidth model predicts it within 2.5--7.1\% on three of four paths once
-all-reduces are timed inside a CUDA graph.
-Over NVLink TP=2 delivers 1.33--1.41$\times$ the throughput of two replicas and a 2.3$\times$ larger
-pooled KV cache, which under prefix caching serves at least as many tokens as two affinity-routed
-caches; replicas catch up only near 1.7B parameters.
-Part~II presents our techniques for replicas: position-independent KV reuse across replicas, with a
-packed sparse executor that runs a CacheBlend-style verifier at layer 5 and recomputes only failing
-rows, and history-based routing among cached copies.
-The executor matches a full-shape reference and saves 2.2--5.7\% on 640-token prompts and 24--77\%
-on 512--4{,}096-token reusable passages (16--68\% from 1{,}024 tokens when split over both GPUs),
-and reuse left all 55 answers of a long-passage QA test unchanged.
-Such spans arise naturally: under an 8K or 16K context window, a quarter of agent prompt tokens are
-reusable only by non-prefix reuse.
-Routing by verifier history does not improve placement over a metadata router in nine row-level
-studies and four timed cohorts, where the best possible choice is worth only 0.03--0.08\,ms; instead,
-history captures each copy's stable repair cost and narrows 80\% prediction intervals of that cost
-3.4$\times$.
-A calibrated serving simulation suggests that reuse raises the sustainable agent session rate by up
-to 72\%, more than any deployment or routing choice, and widens TP=2's lead at 8B.
+A request can hit the exact-prefix cache on one GPU and match a long passage or tool response
+inside the prompt on another. Moving to the second replica makes verification possible but gives
+up work already completed on the first. We present a scheduler that prices both effects before
+dispatch. It predicts the cost of ordinary prefill and the incremental saving from verifying a
+resident span on each replica, then selects the worker and execution mode jointly. A selective
+feedback rule can use the last completed verifier outcome when the estimates are close.
+On two H100s serving Qwen3-8B, joint selection reduced mean prefill from 79.56 to 76.94\,ms
+across 1,037 held-out ContractNLI requests relative to native Dynamo placement with the same
+local mode selector. All 53 switches that unlocked verification won. On 41,148 admitted OpenHands
+turns the policy saved 0.244\,ms per arrival against that baseline. Against an availability-only
+fallback it saved 91.16\,ms where their decisions differed, or 0.064\,ms per arrival.
+On QuALITY it added 0.93\,ms per arrival as the reusable span covered less of the prompt.
+The paired measurements distinguish the value of finding a donor, protecting a longer prefix,
+and ranking donors. A separate tensor-parallel deployment study explains when the two GPUs
+benefit from running as independent scheduling targets.

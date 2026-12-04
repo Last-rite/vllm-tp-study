@@ -1,21 +1,20 @@
-\section{Part I: The Serving Environment: TP versus Replicas}
+\section{Deployment Trade-offs for Two GPUs}
 \label{sec:tp}
 
-Part~I characterizes the environment in which every later result is measured: how TP behaves on
-our GPU pair, how a simple model explains it, and how a pooled cache compares with two routed
-caches under the routing techniques that serving systems already use.
+Routing between independent caches is a deployment choice. A node can instead shard one
+model over both GPUs and maintain one logical cache. We characterize that alternative under
+vLLM, varying only the transport for the collective, and then compare deployments under
+the same arrivals and prefix-cache workload. These experiments explain when an operator
+would deploy the replicas used in the preceding evaluation.
 
 \subsection{Experimental Environment}
 \label{sec:tpmethod}
 
 \paragraph{Platform and software.}
-All runs use one node of an H100 cluster: two H100 SXM 80\,GB GPUs connected by NVLink (NV18),
+The deployment characterization uses one H100 cluster node with two H100 SXM 80\,GB GPUs connected by NVLink (NV18),
 4 Xeon 8480 cores per job, InfiniBand NDR, \vllm~0.32.0, PyTorch 2.13.0, CUDA 12.9 and
 NCCL 2.29.7.
-The Part~II executor uses Hugging Face Transformers 5.19 on the same nodes.
-Jobs are limited to two GPUs and six minutes, so every harness appends each finished measurement to
-disk at once and stops before a soft time budget; a job that is cut off still leaves its completed
-rows.
+The routing experiments use the packed executor of Section~\ref{sec:kvexec}.
 
 \paragraph{Models and workloads.}
 We use Qwen3-8B~\cite{qwen3} in BF16 (36 layers, $h=4096$, 32 query and 8 KV heads) and, for the
@@ -31,8 +30,7 @@ within a job and 3\% across jobs.
 Seven runs from a session with a thermally throttled GPU are excluded; since then every job logs
 clocks, temperature, throttling reasons and node load at start and end, and aborts before loading a
 model if an allocated GPU is hot while idle.
-Every job records its step, job id and code version, and every summary in this paper is rebuilt
-from raw files by scripts that need no GPU.
+Deployment summaries are reconstructed from per-step timing records.
 
 \paragraph{Fixed communication paths.}
 \vllm~0.32 chooses among several all-reduce implementations at run time and fuses each with the
@@ -197,12 +195,20 @@ Affinity has its own cost: a popular document always lands on the same replica, 
 up to 22\% more requests than the average, and in closed batches at 1.7B this imbalance sometimes
 lets random routing finish first.
 
-\subsection{Summary of Part I}
-\label{sec:tpsummary}
+\paragraph{Sensitivity to reuse in a batched deployment.}
+We also simulated continuous batching on recorded SWE-agent sessions~\cite{yang2024sweagent},
+using an 8K context window, the measured KV capacity of each deployment and the in-graph
+collective costs above. A reused row paid for five probe layers, 15\% upper-layer recomputation
+and key realignment, plus 1\,ms per reusing request. At a target mean step latency of two
+seconds the modeled sustained rate of 8B TP=2 rose from 0.60 to 1.03 sessions/s with interior
+reuse. For affinity-routed replicas it rose from 0.54 to 0.84. Even charging the TP instance
+the single-GPU rate for reusable rows left it at 0.91 sessions/s. These are sensitivity results
+for a batched deployment model. The physical placement effects in Table~\ref{tab:primary}
+are measured independently.
 
-On this environment TP=2 is the better use of two GPUs for an 8B model over NVLink, in throughput
-and in cache reach.
-Replicas become competitive for small models, for slow links and once a shared working set
-overflows the cache, and then only with cache-aware routing.
-Prefix caching, however, serves only exact prefixes; Part~II asks what replicas, and TP, can gain from reusing cached text that reappears after
-different context, and whether routing by the history of cached copies helps.
+\paragraph{Implication for placement.}
+On NVLink, TP=2 gives the 8B model higher decode throughput and a larger pooled cache.
+For smaller models, slower links, or a shared working set that overflows the pooled cache,
+replicas become competitive. In that layout, request placement determines which prefix and
+which interior donor can serve the next prompt. The gains in Section~\ref{sec:eval}
+compare policies within this layout.

@@ -58,6 +58,7 @@
 \usepackage{subcaption}   % 子圖
 \usepackage{listings}     % 程式碼
 \usepackage{xspace}
+\usepackage{tikz}
 \graphicspath{{figures/}}
 
 \lstset{
@@ -90,7 +91,7 @@
 
 \begin{document}
 
-\title[Tensor Parallelism, Replicas, and KV Reuse on Two GPUs]{Two GPUs, One Model: Tensor Parallelism versus Replicas, and Reusing KV Caches Across Replicas}
+\title[Scheduling Verified KV Reuse Across Replicas]{Joint Replica and Prefill Scheduling for Verified Interior KV Reuse}
 
 %% ---------------- 作者資訊 ----------------
 %% 投稿版中 anonymous 選項會自動隱藏作者，但仍請填寫正確資訊，
@@ -141,14 +142,16 @@
 \end{CCSXML}
 \ccsdesc[500]{Computing methodologies~Parallel computing methodologies}
 
-\keywords{LLM inference, tensor parallelism, performance modeling, KV cache reuse, request routing}
+\keywords{LLM inference, request scheduling, KV cache reuse, prefix caching, tensor parallelism}
 
 \maketitle
 
 \input{sections/introduction}
 \input{sections/background}
-\input{sections/tp}
 \input{sections/kvreuse}
+\input{sections/scheduler_evaluation}
+\input{sections/tp}
+\input{sections/discussion}
 \input{sections/related}
 \input{sections/conclusion}
 
@@ -162,11 +165,10 @@
 \begin{acks}
 We thank the National Center for High-performance Computing (NCHC) for access to the
 Nano5 cluster, and the course staff for the shared GPU workstations.
-\todo{Confirm the exact acknowledgment wording required by NCHC.}
-\textbf{Use of generative AI.} We used Claude (Anthropic) to help plan the experiments,
-draft benchmark and analysis scripts, and edit the text of this paper. All experiments
-were run, and all numbers and claims were checked, by the authors, who take full
-responsibility for the content.
+% Camera-ready: confirm the acknowledgment wording required by NCHC.
+\textbf{Use of generative AI.} We used Claude (Anthropic) and Codex (OpenAI) to help plan the experiments,
+draft benchmark and analysis scripts, prepare figures, and edit the text. The authors
+are responsible for the final manuscript.
 \end{acks}
 
 \bibliography{references}

@@ -1,0 +1,33 @@
+% Reserved for the three cross-domain experiments in the protocol at research commit 844c5ae.
+% Replace each paragraph independently when its sealed frame, timing manifest, controls
+% and receipt arrive. Keep the earlier 12,288-token OpenHands evaluation in its own frame.
+\subsection{Planned Tests Across Workloads}
+\label{sec:extensions}
+
+Three planned tests distinguish the effects of longer prompts, shared public content and
+the number of attempts per task. Each retains ordinary exact-prefix prefill in every arm
+and compares the frozen policies on identical eligible inputs. We will report both
+per-disagreement and per-admitted-arrival service, with uncertainty grouped by issue or task.
+
+\paragraph{Longer OpenHands sessions.}
+% Priority 1. Insert common vs newly admitted turns, single vs real sibling attempts, file/shell
+% strata, Joint vs Local/Fallback/prefix guard, CPU cost, card swap and constrained tool fidelity.
+We will compare context limits of 12,288 and 24,576 tokens, report common and newly admitted
+turns separately, and distinguish genuine sibling attempts from one attempt per issue.
+This tests whether longer file rereads create valuable alternate donors or simply preserve
+more exact-prefix work on the native worker.
+
+\paragraph{Cross-task retail reuse.}
+% Priority 2. Insert task count, public product vs shared static list, measured changes,
+% weighted savings over all admitted turns and a sensitivity omitting the static list.
+On the first recorded trial of each of 115 $\tau$-bench retail tasks~\cite{yao2024taubench}, different customers can retrieve
+the same public product record. At a 512-token span, we will separate repeated product details
+from the shared catalog list and keep customer-specific records scoped to their own task.
+This isolates public content sharing across sessions from repeated attempts on the same issue.
+
+\paragraph{Independent coding harness.}
+% Priority 3. Insert CPU frame for all 500 issues and frozen GPU panel. Report both limits,
+% 2,048-token primary span, numbers of admitted and changed requests, and output checks.
+We will replay 500 single-attempt mini-SWE-agent issues~\cite{minisweagent} with their original shell observations,
+then measure a prespecified held-out GPU panel. Comparing these with single-attempt OpenHands
+at the same span and context limits tests whether the result transfers across harnesses.
