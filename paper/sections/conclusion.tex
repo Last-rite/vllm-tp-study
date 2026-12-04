@@ -1,19 +1,16 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-On replicated workers, the first routing question is whether the dispatcher can see
-an interior match at all. In the interleaved OpenHands replay, almost all eligible
-donors came from sibling attempts. Moving to a sole donor explained the observed
-gain over prefix placement. When such a move threatened a longer exact prefix, a
-one-line guard protected all 20 measured high-loss stays and came within
-1.26\,$\mu$s per admitted arrival of the learned policy. Searching among two donors
-produced a smaller gain on contracts and a loss on the six corresponding agent turns.
-The contract decomposition assigns 1.25\,ms per arrival to same-worker reuse and
-equal-prefix donor ranking, rising to 1.41\,ms when unequal-prefix ranking is included. QuALITY illustrates a
-second boundary: a long suffix can leave too little useful work for a verified span
-to remove. Single-attempt
-mini-SWE-agent traces supplied no eligible donors at the tested span, and Retail
-supplied donors whose values rarely survived verification. These results support
-making donor location and prefix loss visible at dispatch while distinguishing
-the frequency of a match from the compute it can remove. They also give learned pricing and verifier feedback explicit, measurable
-alternatives to beat.
+A replica that holds a matching passage is worth reaching when the verified work it
+saves exceeds the ordinary prefix work a move gives up. Exposing both quantities at
+dispatch made that decision measurable. In the OpenHands replay, discovering a sole
+donor accounted for the gain over native placement. A one-line prefix-loss guard
+protected all 20 threshold-crossing stays and came within 1.26\,$\mu$s per admitted
+arrival of the learned policy. On contracts, a same-worker comparison attributed
+1.20\,ms per arrival to making reuse accessible. Choosing between donors added
+0.05--0.21\,ms, depending on which prefix comparisons were credited.
+
+Only sibling attempts supplied a donor on 309 of the 310 eligible OpenHands turns.
+QuALITY and Retail illustrate two further constraints. A deployer can inspect how
+much of the prompt a donor covers before dispatch, then measure on representative
+requests how much work verification actually removes.

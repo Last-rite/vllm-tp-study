@@ -16,8 +16,9 @@ Two observed agent turns illustrate why the decision can go either way
 (Fig.~\ref{fig:examples}). On DVC issue 4961, the native worker had already computed
 5,936 of the 5,938 prompt tokens. Moving would give up 3,824 exact-prefix tokens to
 reach the only 2,048-token donor. Even though 2,034 of its rows ultimately passed
-verification, staying saved 80.25\,ms. This was the median saving among the agent
-turns where our scheduler stayed and an availability-only policy moved. On Pydantic
+verification, staying saved 80.25\,ms. Across all 23 turns where our scheduler
+stayed and Fallback would have followed the sole donor, staying saved a mean
+116.19\,ms and won on 22. On Pydantic
 issue 6283, moving gave up only 160 prefix tokens. Just 796 donor rows passed, yet
 moving saved 24.06\,ms. A dispatcher counting accepted rows alone would value these
 opportunities in the opposite order.
@@ -54,14 +55,20 @@ the same donor's last completed verification. We freeze both variants before pri
 requests on GPUs.
 
 \paragraph{Contributions.}
-First, we expose eligible interior donors to a prefix-aware dispatcher and give it a
-common ordinary and verified execution path on each replica (\S\ref{sec:kv}).
-Second, a controlled comparison with native NVIDIA Dynamo~\cite{dynamo160} isolates
-three decisions: discovering a sole donor, protecting the native prefix, and ranking
-multiple donors. On interleaved OpenHands attempts, discovery accounts for the aggregate gain and a
-one-line prefix-loss guard nearly reproduces the learned policy. The learned score
-provides a common reference for testing the guard and for cases with two eligible donors
-(\S\ref{sec:eval}). Third, our paired timings identify a transfer boundary on long
-reading-comprehension prompts and separate the predictive value of completed verifier
-feedback from its effect on actual decisions. At a 2,048-token span, every feedback
-decision agrees with the base policy in the three primary workloads.
+We give a dispatcher access to both the resident donors and the exact prefix on each
+replica. A cost model prices the feasible worker and mode choices in milliseconds
+before dispatch (\S\ref{sec:score}). This design yields a simpler policy worth testing:
+follow a sole donor unless reaching it would forfeit at least its length in exact-prefix
+tokens. On interleaved OpenHands attempts, sole-donor discovery accounts for the gain
+over native Dynamo placement~\cite{dynamo160}. The guard came within 1.26\,$\mu$s per
+admitted turn of the learned policy (\S\ref{sec:contract}).
+
+We measure the alternatives on identical cache snapshots on both H100s. Timing ordinary
+and verified prefill on the same donor replica separates the benefit of newly accessible
+reuse from a receiver-dependent cost of changing workers (\S\ref{sec:contract}).
+Across workloads, the benefit depends on whether a donor exists, how much of the
+prompt its span covers, and how many rows ultimately pass
+verification (\S\ref{sec:extensions}). Feedback from earlier uses improves the forecast
+of failed rows. On short spans, vetoing marginal verifications yielded a separate
+service gain that a rule using the presence of a qualified prior also reproduced
+(\S\ref{sec:ablation}).

@@ -10,8 +10,7 @@ by verified reuse. The comparisons passed 422/422 forced-fresh checks on Contrac
 The contract three-choice readout is too weak to support a legal-accuracy claim.
 Of 28 predictions that changed between Local and Joint, ten became correct, twelve became
 wrong and six moved between wrong options. Both absolute estimates were below uniform
-three-way guessing and the majority-label rate. The forced-fresh checks test the
-implementation independently. QuALITY's four-choice readout yielded a weighted
+three-way guessing and the majority-label rate. QuALITY's four-choice readout yielded a weighted
 difference of $+2.11$ points [$-0.35,+6.39$].
 
 On the 29 OpenHands disagreements with Fallback, greedy decoding produced 25 complete,
@@ -32,9 +31,8 @@ here. A companion live ContractNLI comparison reported by our team near capacity
 identifiable policy effect. Run order and warm-up dominated the observed differences.
 The matched service results therefore give no client-latency or throughput guarantee.
 
-The OpenHands timing estimate applies to interleaved attempts. In sequential retries,
-an earlier attempt's donor may be evicted before the next attempt starts. We did
-not replay that schedule.
+Our OpenHands estimate covers interleaved attempts. In sequential retries, a donor may
+be evicted between attempts.
 
 \paragraph{Within-session context management.}
 Rewriting a conversation can expose interior matches within a single attempt.
@@ -46,10 +44,8 @@ these policies remain unmeasured. A session pinned to one worker could use its
 donors locally.
 
 \paragraph{Deployment alternatives.}
-Routing by contract ID could colocate all 17 requests and change future cache contents. Copying a donor over NVLink could preserve the native prefix while incurring
-transfer, synchronization and assembly costs. TP=2 pools the cache and changes the unit
-of dispatch (\S\ref{sec:background}). None shares the fixed-state, two-independent-replica
-placement comparison. In the longer OpenHands test the guard differed from Joint on only
-three newly admitted turns. The independent mini-SWE-agent replay supplied no eligible
-donors at the primary span. A comparison that distinguishes Guard from Joint needs
-enough requests on which those policies make different choices.
+Contract affinity could colocate all 17 questions. Copying a donor over NVLink could
+preserve the native prefix at the cost of transfer and assembly. TP=2 pools the cache
+(\S\ref{sec:tp}). Each changes the cache state or execution paths in our comparison.
+Distinguishing Guard from Joint requires traffic on which they disagree. Only three
+newly admitted turns in the longer OpenHands replay met that condition.

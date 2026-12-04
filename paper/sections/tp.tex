@@ -1,20 +1,45 @@
-\paragraph{Why the two caches are separate.}
+\subsection{When do replicas offer a placement choice?}
 \label{sec:tp}
-A dispatcher can choose between resident copies only when each GPU can execute the model
-independently. Tensor parallelism (TP) shards one model across the devices and
-communicates within each layer~\cite{shoeybi2019megatron}. Our two-H100 NVLink study
-with \vllm and BF16 Qwen3-8B~\cite{qwen3} found a real incentive to shard.
-At matched total decode batch, TP=2 delivered $1.33$--$1.41\times$ the throughput
-of two replicas and provided $2.31\times$ the KV capacity of a single replica.
+A dispatcher can choose between cached copies when each GPU runs a full model.
+Tensor parallelism (TP) instead shards one model across the devices~\cite{shoeybi2019megatron}.
+We compared both layouts on two NVLink-connected H100s running \vllm with exact-prefix
+caching and BF16 Qwen3~\cite{qwen3}. Each request drew one of $D$ shared 1,024-token
+documents with Zipf(1.0) popularity, appended a unique 64-token suffix, and generated
+16 tokens. All layouts received the same seeded Poisson arrivals at a given model
+size. Replica placement was either by document ID (affinity) or random.
 
-Placement mattered in the replicated layout. In a separate exact-prefix experiment,
-768 arrivals drew from 512 shared documents with unique suffixes. At 70 requests/s
-with 8B, routing each document to a consistent replica reduced median client time to first
-token from 48.4 to 39.6\,ms relative to random placement. TP=2 reached 38.3\,ms on the
-same arrivals. With 1.7B at 140 requests/s, the corresponding affinity and TP times
-were 18.1 and 26.4\,ms. These measurements explain why we preserve exact-prefix
-affinity as an alternative whenever the other replica holds an interior match.
-TP=2 favored the 8B workload in these deployment tests. The scheduler results below
-apply when the deployment already uses independent replicas. They establish the
-incremental value of routing within that layout. A comparison against pooled TP with
-reuse requires a separate serving experiment.
+\begin{table}[t]
+\caption{Exact-prefix serving on 768 arrivals. Hit is the share of prompt tokens
+served from cache. TTFT is median client time to first token in ms, including
+queueing. Offered load was 70 requests/s at 8B and 140 at 1.7B. We capped each
+replica at 32.8K tokens and TP at 75.7K (8B) or 67.6K (1.7B), preserving the
+measured capacity ratios.}
+\label{tab:tp-prefix}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{TP=2} & \multicolumn{2}{c}{Affinity} & \multicolumn{2}{c}{Random}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Model & $D$ & Hit & TTFT & Hit & TTFT & Hit & TTFT\\
+\midrule
+8B & 32 & 0.90 & \textbf{15.7} & 0.90 & 20.8 & 0.82 & 21.4\\
+8B & 128 & 0.74 & \textbf{17.8} & 0.72 & 22.9 & 0.58 & 35.8\\
+8B & 512 & 0.54 & \textbf{38.3} & 0.52 & 39.6 & 0.40 & 48.4\\
+\addlinespace
+1.7B & 32 & 0.90 & \textbf{13.4} & 0.90 & 14.0 & 0.82 & 14.4\\
+1.7B & 128 & 0.72 & 17.5 & 0.72 & \textbf{15.3} & 0.58 & 17.5\\
+1.7B & 512 & 0.52 & 26.4 & 0.52 & \textbf{18.1} & 0.40 & 19.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+TP=2 had the lowest median TTFT in all three 8B settings
+(Table~\ref{tab:tp-prefix}). At 1.7B, affinity-routed replicas took the lead with
+128 and 512 documents as cache pressure grew. Matched-batch decode on NVLink also
+favored TP at 8B ($1.33$--$1.41\times$ the throughput of two replicas), reaching near
+parity at 1.7B (replicas at 95--102\% of TP throughput). Interconnect choice mattered
+at 8B. Host-memory transport brought TP to near parity and network transport favored
+replicas by $1.3$--$2.2\times$. The scheduler experiments below ask what donor-aware
+placement adds to an existing replicated deployment.

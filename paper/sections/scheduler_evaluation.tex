@@ -76,7 +76,10 @@ on the replay clock.
 Table~\ref{tab:agent-attempts} shows how opportunity varies with the number of
 recorded attempts. Issues with 8--10 attempts supplied 21.8\% of admitted turns
 and 171 of 310 donor-eligible turns. They accounted for 67 of 147 placement changes.
-The other 80 changes came from 80 distinct issues with exactly two attempts.
+Moves occurred on 2.98 per 1,000 admitted turns from two-attempt issues and 7.47
+per 1,000 from issues with 8--10 attempts. All 80 moves in the two-attempt group
+came from distinct issues. Single-attempt issues offered no eligible donor in
+this replay.
 Of the 287 turns on which Joint selected verified execution, 286 used a sibling donor.
 
 \begin{table}[t]
@@ -226,8 +229,7 @@ two donors saved 1.18 ms on contracts and cost 4.78 ms on agents.}
 On OpenHands, Joint saved an estimated 0.244\,ms per admitted arrival against Local. Only 310 arrivals (0.75\%) had an eligible donor, and 147 (0.36\%) changed
 placement across 137 issues. Both compared actions had nonempty prefixes on all 53 timed
 turns. Weighting the sample by switch stratum gives 315.00\,ms for Local and 246.84\,ms
-for Joint on the 147 changed placements. The 41,001 unchanged placements have no representative absolute-time sample. We timed 23 of them because Fallback disagreed. A full-stream percentage is therefore unidentified. For 141 of those placements Joint and
-Fallback moved to the same sole donor. A prespecified hash sample of 24 of these moves yielded
+for Joint on the 147 changed placements. The 41,001 unchanged placements have no representative absolute-time sample. We timed 23 of them because Fallback disagreed. A full-stream percentage is therefore unidentified. On 141 of the 147 changed placements, Joint and Fallback moved to the same sole donor. A prespecified hash sample of 24 of these moves yielded
 23 wins, averaging 71.27\,ms per move. We timed the other six changes of donor exhaustively.
 Those six cost Joint 4.78\,ms per switch relative to keeping the native donor.
 The shared moves contribute $+0.2442$\,ms per admitted arrival and donor changes
@@ -256,12 +258,12 @@ measures the complete joint decision, including the many moves both rules can di
 On QuALITY mean service rose from 218.12 to 219.05\,ms, a 0.43\% increase. The 52 timed questions from 40 articles
 included 12 agreements, 16 of 118 ordinary-to-verified switches and 24 of 842 donor changes.
 Moves that unlocked verification occurred nearly as often as on contracts (5.7\% versus 5.1\%)
-and accounted for essentially the whole penalty. In the sampled transitions, the verifier
-accepted more rows on QuALITY (median 1,705 versus 1,563), yet those rows covered only 24\%
-of the typical prompt versus 50\% on contracts. A median 4,840 tokens followed the QuALITY
-span, versus 894 on contracts. The contrast identifies \emph{coverage of the remaining prompt}
-as an important check on the predicted gain. The frozen scorer overvalued verification on
-these long suffixes. In a retrospective rule derived on QuALITY, we reverted ordinary-to-verified moves
+and accounted for essentially the whole penalty. Before dispatch, the 2,048-token span covered a median 29\% of the
+prompt on sampled QuALITY transitions, versus 69\% on contracts. A median 4,840 tokens
+followed the QuALITY span, versus 894 on contracts. After verification, QuALITY had
+more accepted rows per transition (median 1,705 versus 1,563), yet their median
+share of the prompt was only 24\% versus 50\%. The frozen scorer overvalued
+verification on these long suffixes. In a retrospective rule derived on QuALITY, we reverted ordinary-to-verified moves
 when the suffix following the span exceeded the span length. The rule vetoed 92 of
 118 such moves (13 of 16 timed). Applying the original stratum weights to their measured
 ordinary alternatives changed the QuALITY point estimate from $-0.927$ to $+0.051$\,ms

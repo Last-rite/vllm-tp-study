@@ -1,20 +1,19 @@
 An exact-prefix router can overlook a replica that holds a reusable file or passage
-inside the prompt. We index these interior matches and compare three dispatch
-policies. One follows a sole donor, another protects the native prefix, and the third
-predicts the net saving for each worker and prefill mode. Each retains ordinary
-exact-prefix execution. We evaluated an interleaved replay of recorded OpenHands
-attempts on two H100s serving Qwen3-8B. The learned scheduler saved an estimated
-0.244\,ms of prefill per admitted turn over native Dynamo placement with the same
-local executor. Discovering donors accounted for the gain. A rule that declines
-a move when its forfeited prefix is at least as long as the donor came within
-1.26\,$\mu$s per arrival of learned placement on this cohort. On question-first contracts,
-a same-worker comparison assigns 1.20\,ms per arrival to newly accessible reuse and
-0.05--0.21\,ms to changing donors, depending on whether
-unequal-prefix comparisons are included. Another 1.21\,ms of the raw difference comes from the
-ordinary-prefill paths in the timing harness. On QuALITY, long suffixes diluted the
-benefit of a verified span and the frozen scheduler added 0.93\,ms per arrival.
-With a 24,576-token limit, OpenHands offered eligible donors on 0.059\% of admitted first-attempt
-turns and 0.456\% when up to two attempts were replayed. An independent 500-issue agent
-trace yielded none at the same span. On retail tool calls, a median two accepted rows
-per 512-token match left Joint slower than native placement with local mode choice
-under balanced cache placement.
+inside the prompt. We expose these interior donors at dispatch. Moving pays when the
+work verification saves on the donor replica exceeds the cost of giving up the best
+ordinary prefix. In an interleaved replay of recorded OpenHands attempts on two H100
+replicas of Qwen3-8B, donor-aware placement saved an estimated 0.244\,ms of prefill per
+admitted turn over native Dynamo placement with the same local executor. A simple
+guard that keeps the native prefix when a move would forfeit at least the donor's
+length came within 1.26\,$\mu$s per arrival of the learned policy on this cohort.
+On question-first contracts, timing both modes on the donor replica attributed
+1.199\,ms per arrival to newly accessible reuse. A separate 1.215\,ms arose from
+short-prefix timing in our Transformers receiver. Completed verifier feedback reduced failed-row
+forecast error by 24.6\% on held-out software tasks. It changed no decision on the
+three primary workloads at a 2,048-token span. The router can see donor availability
+and span coverage before dispatch. At a 24,576-token context limit, first-attempt
+OpenHands supplied 19 eligible turns out of 32,070 and single-attempt mini-SWE-agent
+supplied none. Verification reveals how much work a match removes. On retail tool
+calls, a median of two accepted rows per 512-token donor left the policy slower
+under balanced placement. The routing estimates measure matched prefill service
+on idle replicas.
