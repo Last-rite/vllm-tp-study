@@ -85,5 +85,59 @@ def build(rate=0.045):
     print(json.dumps(plan, indent=1))
 
 
+def answer_cost(task, length, rate, decode_s=0.03):
+    """Card seconds for answer mode: setup, one prefill per distinct action, 64 decode steps each."""
+    acts = set(task["choices"].values())
+    workers = {a // 2 for a in acts}
+    verified = {w for w in workers if 2 * w + 1 in acts}
+    return (len(workers) + len(verified) + len(acts)) * length / 1000 * rate + 64 * decode_s * len(acts)
+
+
+def answers(rate=0.045):
+    """Answer-mode packets over the sealed panel (same tasks, same order). The receiver gives task j to
+    card j % 2, so a job is filled until either card's predicted time reaches the budget."""
+    panel = read(PUB / "panel.json")
+    census, ids = views()
+    jobs = []
+    for frame in FRAMES:
+        fr = read(WORK / frame / "frame.json")
+        order = sorted((r for r in panel["rows"] if r["frame"] == frame),
+                       key=lambda r: fingerprint("cross-domain-v1/retail-panel", frame, r["id"]))
+        cur, card = [], [0.0, 0.0]
+        for r in order:
+            i = next(x["i"] for x in fr if x["id"] == r["id"])
+            t = dict(frame=frame, i=i, n=SPAN, pre=r["pre"], w=r["native"], orig=r["orig"], choices=r["actions"])
+            c = answer_cost(t, r["length"], rate)
+            k = len(cur) % 2
+            if cur and card[k] + c > BUDGET_S:
+                jobs.append(cur)
+                cur, card = [], [0.0, 0.0]
+                k = 0
+            cur.append((t, fr))
+            card[k] += c
+        jobs.append(cur)
+    plan = []
+    for k, job in enumerate(jobs):
+        frame = job[0][0]["frame"]
+        fr = job[0][1]
+        need = {}
+        for t, _ in job:
+            for ix in [t["i"], *[o for o in t["orig"] if o is not None]]:
+                need[str(ix)] = dict(tokens=ids[fr[ix]["id"]].tolist(), start=fr[ix]["start"])
+        packet = JOBS / f"answer-{k}.json.gz"
+        atomic_json(packet, dict(views=need, tasks=[t for t, _ in job], tau=TAU, seal=digest(PUB / "panel.json"),
+                                 check_empty_prefix=True))
+        cards = [sum(answer_cost(t, fr[t["i"]]["length"], rate) for j, (t, _) in enumerate(job) if j % 2 == c)
+                 for c in (0, 1)]
+        plan.append(dict(job=k, frame=frame, tasks=len(job), predicted_card_s=[round(x, 1) for x in cards],
+                         packet=digest(packet)))
+    keep(PUB / "answer-jobs.json", dict(panel=digest(PUB / "panel.json"), rate_s_per_ktok_pass=rate,
+                                        decode_s_per_token=0.03, budget_s=BUDGET_S, jobs=plan))
+    print(json.dumps(plan, indent=1))
+
+
 if __name__ == "__main__":
-    build(float(sys.argv[2]) if len(sys.argv) > 2 else 0.045)
+    if sys.argv[1] == "answers":
+        answers()
+    else:
+        build(float(sys.argv[2]) if len(sys.argv) > 2 else 0.045)
