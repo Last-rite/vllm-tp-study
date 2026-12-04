@@ -370,5 +370,109 @@ def panel():
     print(json.dumps(dict(shrink=shrink, predicted_card_s=cost, jobs=plan), indent=1))
 
 
+
+def report():
+    """Design-weighted prefill saved per admitted evaluation request, by limit and row, with an
+    issue-cluster bootstrap; tool-action agreement from the quality jobs."""
+    import random
+    import statistics as st
+    from collections import defaultdict
+    import analysis.kv_openhands_fresh_cpu as cpu
+    from analysis.kv_cache_residency import read
+
+    panel = read(PUB / "panel.json")
+    cases = {(r["limit"], r["id"]): r for r in panel["rows"] if "id" in r}
+    strata = {r["limit"]: {s["cls"]: s for s in r["strata"]} for r in panel["rows"] if "strata" in r}
+    raw = PUB / "raw"
+    ms = defaultdict(lambda: defaultdict(list))
+    controls, accepted = [], []
+    for k in range(5):
+        lim = read(PUB / "jobs.json")["jobs"][k]["limit"]
+        for c in (0, 1):
+            for r in read(raw / f"service-{k}-card-{c}.json")["rows"]:
+                for a, v in r["ms"].items():
+                    ms[lim, r["id"]][int(a)] += v
+                if c == 0:
+                    controls += [x["passed"] for x in r["controls"].values()]
+                    accepted += list(r["accepted"].values())
+    assert set(ms) == set(cases)
+    pops, dev, seen, timed = population()
+
+    def admitted(lim, row):
+        d12 = read(cpu.PUB / "issue-denominators.json")
+        d24 = read(PUB / "issue-denominators-24576.json")
+        ev = [i for i in d24 if i not in dev | seen]
+        a12 = sum(d12[i].get("admitted", 0) for i in ev)
+        a24 = sum(d24[i].get("admitted", 0) for i in ev)
+        return {(12288, "common"): a12, (LIMIT, "common"): a12, (LIMIT, "new"): a24 - a12}[lim, row]
+
+    def t(key, arm):
+        return st.mean(ms[key][cases[key]["actions"][arm]])
+
+    out = {}
+    pairs = (("A_plus", "B", "changed"), ("G", "B", "B!=G"), ("F", "B", "B!=F"))
+    for lim in (12288, LIMIT):
+        for row in ("common", "new"):
+            if lim == 12288 and row == "new":
+                continue
+            res = dict(admitted=admitted(lim, row))
+            for a, b, prefix in pairs:
+                # Strata of the class that defines the disagreement; all other arrivals differ by 0.
+                cls = {c: s for c, s in strata[lim].items() if c.startswith(prefix) and f"/{row}" in c}
+                units = []          # (issue, weighted saved ms)
+                for c, s in cls.items():
+                    keys = [k for k in cases if k[0] == lim and c in cases[k]["classes"]]
+                    for k in keys:
+                        units.append((cases[k]["issue"], (t(k, a) - t(k, b)) / s["probability"]))
+                n = res["admitted"]
+                total = sum(u for _, u in units)
+                by = defaultdict(float)
+                for i, u in units:
+                    by[i] += u
+                issues = list(by)
+                rng = random.Random(f"{lim}/{row}/{a}/{b}")
+                boot = sorted(sum(by[rng.choice(issues)] for _ in issues) / n for _ in range(2000)) if issues else [0.0]
+                res[f"{a}->{b}"] = dict(arrivals_differing=sum(s["size"] for s in cls.values()),
+                                        timed=len(units), issues=len(issues),
+                                        saved_ms_per_admitted=total / n,
+                                        ci95=[boot[50], boot[1949]] if issues else [0.0, 0.0],
+                                        mean_saved_ms_per_timed=st.mean([(t(k, a) - t(k, b)) for k in cases
+                                                                          if k[0] == lim and any(c in cases[k]["classes"] for c in cls)])
+                                        if units else None)
+            out[f"{lim}/{row}"] = res
+    agree = defaultdict(lambda: [0, 0, 0])
+    import gzip
+    order12 = {c["id"] for c in json.load(gzip.open(WORK / "jobs" / "service-0.json.gz", "rt"))["cases"]} | \
+        {c["id"] for c in json.load(gzip.open(WORK / "jobs" / "service-1.json.gz", "rt"))["cases"]}
+    seen_q = set()
+    for k in range(3):
+        packet = json.load(gzip.open(WORK / "jobs" / f"quality-{k}.json.gz", "rt"))["cases"]
+        for c in (0, 1):
+            mine = [e for i, e in enumerate(packet) if i % 2 == c]       # kv_scale_receiver card split
+            got = read(raw / f"quality-{k}-card-{c}.json")["rows"]
+            assert [e["id"] for e in mine] == [r["id"] for r in got]
+            for e, r in zip(mine, got):
+                # quality packets list 12,288 cases first; an id seen twice is the 24,576 copy
+                lim = 12288 if e["id"] in order12 and (12288, e["id"]) not in seen_q else LIMIT
+                seen_q.add((lim, e["id"]))
+                key = (lim, r["id"])
+                assert cases[key]["actions"] == e["actions"], key
+                acts = cases[key]["actions"]
+                base = r["outputs"][str(acts["D0"])]
+                b = r["outputs"][str(acts["B"])]
+                row = f"{key[0]}/{'common' if cases[key]['tokens'] <= 12288 else 'new'}"
+                agree[row][0] += 1
+                agree[row][1] += b["ids"][:1] == base["ids"][:1]
+                agree[row][2] += b["action_hash"] == base["action_hash"]
+    out["quality_B_vs_D0"] = {k: dict(cases=v[0], first_token_same=v[1], tool_action_same=v[2]) for k, v in agree.items()}
+    out["controls_passed"] = [sum(controls), len(controls)]
+    out["accepted_rows"] = dict(median=st.median(accepted), min=min(accepted), max=max(accepted))
+    su = sum(read(raw / f"{j}-allocation.json")["su"] for j in
+             [f"service-{k}" for k in range(5)] + [f"quality-{k}" for k in range(3)])
+    out["su"] = round(su, 3)
+    atomic_json(PUB / "results.json", out)
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    {"render": render, "check": check, "screen": screen, "panel": panel}[sys.argv[1]]()
+    {"render": render, "check": check, "screen": screen, "panel": panel, "report": report}[sys.argv[1]]()
