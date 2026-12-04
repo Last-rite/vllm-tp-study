@@ -8,7 +8,7 @@ import zipfile
 import numpy as np
 
 from analysis.kv_cache_residency import digest, read
-from analysis.kv_contract_four_arm import ARMS, PUB, SIZES, SPLIT
+from analysis.kv_contract_four_arm import ARMS, PUB, SIZES, SPLIT, QUALITY
 from analysis.kv_contract_report import PAIRS
 from analysis.kv_docqa_report import estimate
 from analysis.kv_long_agent_external import keep
@@ -55,7 +55,7 @@ def interval(strata, population, draws, doc_counts, value):
 
 
 def report():
-    assert SPLIT == "validation"
+    assert SPLIT == "validation" or QUALITY
     panel = read(PUB / "service-panel.json")
     raw = read(PUB / "service-raw.json")
     assert digest(PUB / "decisions.json.gz") == panel["decisions"]
@@ -63,11 +63,18 @@ def report():
     frame = private_rows(PUB / "request-index.json.gz")
     docs = {d: i for i, d in enumerate(sorted({r["doc"] for r in frame}))}
     doc_counts = np.bincount([docs[r["doc"]] for r in frame])
-    assert len(doc_counts) == 61 and set(doc_counts) == {17}
-    truth = gold_labels()
+    names = LABELS
+    if QUALITY:
+        from analysis.kv_quality_articles import answers
+
+        names = tuple("ABCD")
+        truth = answers("validation", {r["id"] for r in frame})
+    else:
+        assert len(doc_counts) == 61 and set(doc_counts) == {17}
+        truth = gold_labels()
     assert set(truth) == {r["id"] for r in frame}
     decisions = private_rows(PUB / "decisions.json.gz")
-    assert len(decisions) == 2 * len(frame)
+    assert len(decisions) == len(SIZES) * len(frame)
     draw = np.random.default_rng(41173).integers(0, len(docs), (5000, len(docs)))
     results = {}
     for n in SIZES:
@@ -91,7 +98,7 @@ def report():
             }
             for card in (c0, c1):
                 assert set(map(int, card["labels"])) == expected and all(
-                    0 <= x < 3 for x in card["labels"].values()
+                    0 <= x < len(names) for x in card["labels"].values()
                 )
             ms = {
                 a: mean(
@@ -119,7 +126,10 @@ def report():
             assert panel["strata"][f"{n}/{g}"] == [len(pool), len(strata[g])]
 
         def calc(fn):
-            return interval(strata, pop, draw, doc_counts, fn)
+            estimate = interval(strata, pop, draw, doc_counts, fn)
+            if QUALITY:
+                estimate["article95"] = estimate.pop("contract95")
+            return estimate
 
         def accuracy(row, arm):
             return mean(int(card[arm] == row["gold"]) for card in row["labels"])
@@ -180,8 +190,8 @@ def report():
             by_span=results,
             document_bootstrap_seed=41173,
             bootstrap_replicates=5000,
-            label_codes=list(LABELS),
-            gold_census={LABELS[k]: v for k, v in Counter(truth.values()).items()},
+            label_codes=list(names),
+            gold_census={names[k]: v for k, v in Counter(truth.values()).items()},
             raw=digest(PUB / "service-raw.json"),
         ),
     )

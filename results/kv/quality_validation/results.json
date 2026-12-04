@@ -1,0 +1,147 @@
+{
+  "by_span": {
+    "2048": {
+      "arms": {
+        "A_plus": 218.12319219232882,
+        "A_star": 218.12319219232882,
+        "B": 219.05046261803764,
+        "C": 219.05046261803764
+      },
+      "cross_card_accepted_count_mismatches": 0,
+      "effects": {
+        "A_plus_to_B": {
+          "by_physical_mapping": [
+            -0.7224214652601185,
+            -1.1321193861574608
+          ],
+          "changes": 960,
+          "documents": 115,
+          "percent": -0.4251131740687044,
+          "sampling95_ms": [
+            -1.6356695395896468,
+            -0.2188713118279323
+          ],
+          "saved_ms": -0.9272704257087895
+        },
+        "A_plus_to_C": {
+          "by_physical_mapping": [
+            -0.7224214652601185,
+            -1.1321193861574608
+          ],
+          "changes": 960,
+          "documents": 115,
+          "percent": -0.4251131740687044,
+          "sampling95_ms": [
+            -1.6356695395896468,
+            -0.2188713118279323
+          ],
+          "saved_ms": -0.9272704257087895
+        },
+        "A_star_to_A_plus": {
+          "by_physical_mapping": [
+            0.0,
+            0.0
+          ],
+          "changes": 0,
+          "documents": 0,
+          "percent": 0.0,
+          "sampling95_ms": [
+            0.0,
+            0.0
+          ],
+          "saved_ms": 0.0
+        },
+        "A_star_to_C": {
+          "by_physical_mapping": [
+            -0.7224214652601185,
+            -1.1321193861574608
+          ],
+          "changes": 960,
+          "documents": 115,
+          "percent": -0.4251131740687044,
+          "sampling95_ms": [
+            -1.6356695395896468,
+            -0.2188713118279323
+          ],
+          "saved_ms": -0.9272704257087895
+        },
+        "B_to_C": {
+          "by_physical_mapping": [
+            0.0,
+            0.0
+          ],
+          "changes": 0,
+          "documents": 0,
+          "percent": 0.0,
+          "sampling95_ms": [
+            0.0,
+            0.0
+          ],
+          "saved_ms": 0.0
+        }
+      },
+      "first_token_agreement_with_C": {
+        "A_plus": 0.9824711326024428,
+        "A_star": 0.9824711326024428,
+        "B": 1.0,
+        "C": 1.0
+      },
+      "forced_fresh_passed": 73,
+      "forced_fresh_total": 73,
+      "history_switch_modes": {},
+      "mechanism": {
+        "A_plus_to_B/0_to_1": {
+          "changed": 118,
+          "conditional_sampling95_ms": [
+            -27.179352528794414,
+            -5.658219002455599
+          ],
+          "conditional_saved_ms": -16.418785765625007,
+          "contribution_ms_per_arrival": -0.928771198630753,
+          "sampled": 16,
+          "wins": 3
+        },
+        "A_plus_to_B/1_to_1": {
+          "changed": 842,
+          "conditional_sampling95_ms": [
+            -0.8940380364491423,
+            0.9014741702145003
+          ],
+          "conditional_saved_ms": 0.0037180668826790266,
+          "contribution_ms_per_arrival": 0.0015007729219634423,
+          "sampled": 24,
+          "wins": 11
+        }
+      },
+      "requests": 2086,
+      "same_worker_top_equal": 144,
+      "same_worker_top_total": 146,
+      "sampled": 52,
+      "sampled_documents": 40,
+      "sampled_history": 0,
+      "sampled_history_wins": 0,
+      "saved_vs_same_split_ordinary_ms": {
+        "A_plus": -14.132854706529551,
+        "A_star": -14.132854706529551,
+        "B": -14.995318013627989,
+        "C": -14.995318013627989
+      },
+      "strata": {
+        "000-same-equal": 1126,
+        "010-0to1-equal": 118,
+        "010-1to1-equal": 841,
+        "010-1to1-sacrifice": 1
+      },
+      "verifier_selections": {
+        "A_plus": 1782,
+        "A_star": 1782,
+        "B": 1900,
+        "C": 1900
+      }
+    }
+  },
+  "estimated_su": 6.555555555555555,
+  "measured_priors": 0,
+  "panel": "ce8eb9097dbc1421babd8cde991afb7e19ab2b5028bafa6677e2788aac3a49c7",
+  "raw": "73288641a5103d097f67a7add01a19c6b59fe6f016a9ddd0e355c4d111be4e22"
+}
