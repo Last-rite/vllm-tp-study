@@ -18,8 +18,10 @@ We invoke the native NVIDIA Dynamo 1.6.0 CPU selection service, populate its KV-
 using 16-token blocks, and record its worker choice on each idle two-worker snapshot.
 Upstream Dynamo samples uniformly among equal minimum-cost workers at its default zero temperature. All arms reuse the recorded native choice. Exact-prefix lengths tied on 285 of 1,037
 contract arrivals (27.5\%). Dynamo selected workers 0 and 1 on 154 and 131 ties,
-respectively, and selected the longer prefix on all 752 unequal pairs. The selector
-observes the template prefix and load. The interior document directory is supplied by
+respectively, and selected the longer prefix on all 752 unequal pairs. The native worker had an eligible 2,048-token donor on 63.5\% of tied arrivals
+and 37.0\% of unequal ones. Among the 48 unequal-prefix arrivals whose sole eligible
+donor was on the other worker, the native prefix overlapped the span on 22, making
+that side ineligible. Dynamo observes the question prefix and load. The interior document directory is supplied by
 our router. Load is equal in these idle snapshots. A prefix-hit audit reproduced the replayed
 lengths on both workers. A controlled worker reservation reversed the selector's locality
 preference on the integration fixture. The native decision thus comes from upstream software,
@@ -151,13 +153,30 @@ Removing only the first term gives 1.406\,ms [0.911, 1.959], resampling 61 contr
 This sensitivity retains the measured verified paths. It does not predict the latency
 of a different attention backend. On donor changes, Joint won 119 of 181 and saved
 1.18\,ms per change on average. Of the ranking contribution, 0.050\,ms per arrival came from 88 comparisons at
-identical zero prefixes. The remaining 0.157\,ms came from 93 comparisons with a
-16-token prefix on one side, so their backend sensitivity remains unresolved. A CPU shape trace through the receiver on the same prompt showed
-ordinary SDPA changed from a mask-free causal call at zero prefix to an explicit mask at 16
-tokens. Early verified layers showed the same change. The CPU trace cannot identify the
-kernel selected on the H100. Fallback captures the sole-donor moves,
+identical zero prefixes. The remaining 0.157\,ms came from 93 moves from a 16-token
+prefix to an empty one. Counting only equal-prefix ranking gives 1.249\,ms per
+arrival overall. Counting all ranking gives 1.406\,ms. The two values show sensitivity to which ranking comparisons are credited.
+Fallback captures the sole-donor moves,
 or about 85\% of the gap-removed estimate. We introduced it after an initial partial
 panel and froze it before timing the remaining 172 changed placements.
+
+\paragraph{Does a cached prefix switch the attention backend?}
+We reran the original BF16 receiver on one H100. On three eligible contracts
+(2,170, 2,772 and 5,949 tokens), we held the prompt and donor fixed and traced ordinary
+and verified execution at prefix lengths zero and 16. PyTorch selected cuDNN SDPA in
+all 36 layers for every action. Ordinary prefill changed from mask-free causal attention
+to an explicit rectangular mask. Giving it a 16-token prefix added 9.02, 12.72 and
+96.26\,ms respectively. The traces identify the PyTorch operator. They do not distinguish
+execution plans inside cuDNN or isolate the cost of constructing the mask.
+
+We then forced cuDNN on the original worker prefixes and donor states. The time cap
+allowed 35 of 53 planned unlocks and 18 of 24 sampled donor changes, in prespecified
+order. The mean ordinary-worker gap on unlocks was 23.07\,ms with default dispatch
+and 23.43\,ms with forced cuDNN. Same-worker reuse saved 23.77 and 23.69\,ms,
+respectively. Donor changes saved 2.25 and 2.24\,ms per timed request.
+Both settings produced the same 71 verifier masks and 141 next-token choices across
+the completed paired actions. Thus a single SDPA backend still exhibits the prefix
+timing gap. We retain the two full-stream attribution estimates above.
 
 \begin{figure*}[t]
 \centering
@@ -212,12 +231,14 @@ accepted more rows on QuALITY (median 1,705 versus 1,563), yet those rows covere
 of the typical prompt versus 50\% on contracts. A median 4,840 tokens followed the QuALITY
 span, versus 894 on contracts. The contrast identifies \emph{coverage of the remaining prompt}
 as an important check on the predicted gain. The frozen scorer overvalued verification on
-these long suffixes. In a retrospective replay, we reverted ordinary-to-verified moves
+these long suffixes. In a retrospective rule derived on QuALITY, we reverted ordinary-to-verified moves
 when the suffix following the span exceeded the span length. The rule vetoed 92 of
 118 such moves (13 of 16 timed). Applying the original stratum weights to their measured
 ordinary alternatives changed the QuALITY point estimate from $-0.927$ to $+0.051$\,ms
-per arrival. On contracts the same rule vetoed 11 moves and reduced the raw saving
-from 2.62 to 1.94\,ms. This sensitivity motivates independent evaluation of the rule.
+per arrival. On contracts the same rule vetoed 11 moves, nine of which saved time
+in the same-worker comparison (mean 13.52\,ms). On that basis the rule cost 0.143\,ms
+per arrival, reducing the 1.406\,ms estimate to 1.262\,ms. Testing the rule on an
+independent trace would establish whether this trade-off transfers.
 
 \subsection{What do mode selection and verifier feedback add?}
 \label{sec:ablation}

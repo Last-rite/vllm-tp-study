@@ -76,7 +76,7 @@ python analysis/kv_paper_receiver_probe.py /path/to/contract-validation/service 
 ```
 
 The H100 mode reports the unprofiled median of four counterbalanced observations and
-separately records the selected ATen SDPA operators. H100 backend traces are pending.
+separately records the selected ATen SDPA operators. The completed one-H100 experiment, sealed manifest, raw operator traces, paired measurements and Slurm receipt are in [the C1 H100 report](evidence/issue7/c1-h100-report.md).
 
 ## 投稿版與最終版
 

@@ -1,0 +1,386 @@
+{
+  "environment": {
+    "event": "environment",
+    "elapsed": 12.405751541024074,
+    "device": "NVIDIA H100 80GB HBM3",
+    "torch": "2.13.0+cu129",
+    "transformers": "5.19.0",
+    "job": "516998",
+    "panel_sha256": "13cb9039ef34e6eb2fb2fda40c43b639992deb2265b0363254f55f4ac7684e70"
+  },
+  "receipt_sha256": "6def58b3f34595f2d8ce511a1e10a3fd84ca6e5d63abdfef97a30d8851b4fb36",
+  "selected": "CUDNN_ATTENTION",
+  "failures": [
+    {
+      "i": 426,
+      "tokens": 500,
+      "backend": "EFFICIENT_ATTENTION",
+      "action": "ordinary0",
+      "error": "No available kernel. Aborting execution."
+    }
+  ],
+  "traces": [
+    {
+      "i": 426,
+      "tokens": 500,
+      "backend": "default",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 426,
+      "tokens": 500,
+      "backend": "CUDNN_ATTENTION",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 426,
+      "tokens": 500,
+      "backend": "MATH",
+      "operators": {
+        "ordinary0": {
+          "attention_math": 36
+        },
+        "ordinary16": {
+          "attention_math": 36
+        }
+      }
+    },
+    {
+      "i": 426,
+      "tokens": 2170,
+      "backend": "default",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        },
+        "verify0": {
+          "cudnn_attention": 36
+        },
+        "verify16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 426,
+      "tokens": 2170,
+      "backend": "CUDNN_ATTENTION",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        },
+        "verify0": {
+          "cudnn_attention": 36
+        },
+        "verify16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 426,
+      "tokens": 2170,
+      "backend": "MATH",
+      "operators": {
+        "ordinary0": {
+          "attention_math": 36
+        },
+        "ordinary16": {
+          "attention_math": 36
+        },
+        "verify0": {
+          "attention_math": 36
+        },
+        "verify16": {
+          "attention_math": 36
+        }
+      }
+    },
+    {
+      "i": 664,
+      "tokens": 2772,
+      "backend": "default",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        },
+        "verify0": {
+          "cudnn_attention": 36
+        },
+        "verify16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 664,
+      "tokens": 2772,
+      "backend": "CUDNN_ATTENTION",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        },
+        "verify0": {
+          "cudnn_attention": 36
+        },
+        "verify16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 664,
+      "tokens": 2772,
+      "backend": "MATH",
+      "operators": {
+        "ordinary0": {
+          "attention_math": 36
+        },
+        "ordinary16": {
+          "attention_math": 36
+        },
+        "verify0": {
+          "attention_math": 36
+        },
+        "verify16": {
+          "attention_math": 36
+        }
+      }
+    },
+    {
+      "i": 18,
+      "tokens": 5949,
+      "backend": "default",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        },
+        "verify0": {
+          "cudnn_attention": 36
+        },
+        "verify16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 18,
+      "tokens": 5949,
+      "backend": "CUDNN_ATTENTION",
+      "operators": {
+        "ordinary0": {
+          "cudnn_attention": 36
+        },
+        "ordinary16": {
+          "cudnn_attention": 36
+        },
+        "verify0": {
+          "cudnn_attention": 36
+        },
+        "verify16": {
+          "cudnn_attention": 36
+        }
+      }
+    },
+    {
+      "i": 18,
+      "tokens": 5949,
+      "backend": "MATH",
+      "operators": {
+        "ordinary0": {
+          "attention_math": 36
+        },
+        "ordinary16": {
+          "attention_math": 36
+        },
+        "verify0": {
+          "attention_math": 36
+        },
+        "verify16": {
+          "attention_math": 36
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "i": 426,
+      "tokens": 500,
+      "default_ms": {
+        "ordinary0": 23.578494990943,
+        "ordinary16": 25.138615994364955
+      },
+      "states": {
+        "ordinary16": {
+          "top1": 323
+        },
+        "ordinary0": {
+          "top1": 323
+        }
+      }
+    },
+    {
+      "i": 426,
+      "tokens": 2170,
+      "default_ms": {
+        "ordinary0": 74.59243800258264,
+        "ordinary16": 83.60908200847916,
+        "verify0": 46.29315048805438,
+        "verify16": 46.563137497287244
+      },
+      "states": {
+        "verify16": {
+          "top1": 7771,
+          "accepted": 1406,
+          "mask": "fbd60aa9f4886c6dccd5705359c4977ff73ae535db0aff1469b5fac4e1420a37"
+        },
+        "verify0": {
+          "top1": 7771,
+          "accepted": 1410,
+          "mask": "771f4a17dbe63d9dab4eff22941d821a896e05f1b9672dfe827191c8ce4868dd"
+        },
+        "ordinary16": {
+          "top1": 7771
+        },
+        "ordinary0": {
+          "top1": 7771
+        }
+      }
+    },
+    {
+      "i": 664,
+      "tokens": 2772,
+      "default_ms": {
+        "ordinary0": 95.5478610121645,
+        "ordinary16": 108.2657805091003,
+        "verify0": 61.956048011779785,
+        "verify16": 62.395348999416456
+      },
+      "states": {
+        "verify16": {
+          "top1": 785,
+          "accepted": 1626,
+          "mask": "9f70c10188c8c4f2cc8d7e2c44a07822597f70f7cf02ee23e214589fbf515792"
+        },
+        "verify0": {
+          "top1": 785,
+          "accepted": 1629,
+          "mask": "8337b9b9b6370b95efbfe52c2ac68404cec0ad6af33339664243ed5193a35292"
+        },
+        "ordinary16": {
+          "top1": 785
+        },
+        "ordinary0": {
+          "top1": 785
+        }
+      }
+    },
+    {
+      "i": 18,
+      "tokens": 5949,
+      "default_ms": {
+        "ordinary0": 207.1034984983271,
+        "ordinary16": 303.36796899791807,
+        "verify0": 216.4084434916731,
+        "verify16": 226.90369650081266
+      },
+      "states": {
+        "verify16": {
+          "top1": 7771,
+          "accepted": 1769,
+          "mask": "1fa89fb4457c0f2906a8750f0abe50571e270c21f065ed403cad3b407b9f23c3"
+        },
+        "verify0": {
+          "top1": 7771,
+          "accepted": 1769,
+          "mask": "4313d96500f64bdc89dc438dfe4593fe52393b8aa1040ed5525d68a418c7dd33"
+        },
+        "ordinary16": {
+          "top1": 7771
+        },
+        "ordinary0": {
+          "top1": 7771
+        }
+      }
+    }
+  ],
+  "groups": {
+    "rank": {
+      "n": 18,
+      "states": {
+        "action_comparisons": 36,
+        "top1_changes": 0,
+        "verified_comparisons": 36,
+        "mask_changes": 0
+      },
+      "default": {
+        "local_minus_joint": 2.2486212797553486
+      },
+      "CUDNN_ATTENTION": {
+        "local_minus_joint": 2.2421566609409638
+      },
+      "forced_minus_default": {
+        "local_minus_joint": -0.0064646188143847715
+      }
+    },
+    "unlock": {
+      "n": 35,
+      "states": {
+        "action_comparisons": 105,
+        "top1_changes": 0,
+        "verified_comparisons": 35,
+        "mask_changes": 0
+      },
+      "default": {
+        "local_minus_joint": 46.83680461686371,
+        "ordinary_gap": 23.06995412758884,
+        "same_worker_reuse": 23.766850489274866
+      },
+      "CUDNN_ATTENTION": {
+        "local_minus_joint": 47.118852372347774,
+        "ordinary_gap": 23.433288153942808,
+        "same_worker_reuse": 23.68556421840497
+      },
+      "forced_minus_default": {
+        "local_minus_joint": 0.2820477554840701,
+        "ordinary_gap": 0.3633340263539659,
+        "same_worker_reuse": -0.08128627086989582
+      }
+    }
+  },
+  "stop": {
+    "event": "stop",
+    "elapsed": 155.7296909110155,
+    "reason": "budget before next case",
+    "completed": 53
+  }
+}
