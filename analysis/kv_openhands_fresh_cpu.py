@@ -517,7 +517,93 @@ def report():
     print(json.dumps(result["fresh"], indent=2))
 
 
+def audit():
+    """Independent joins on sealed decisions and the original native prompt archives."""
+    summary = read(PUB / "coverage.json")
+    totals = read(PUB / "issue-denominators.json")
+    records = private_rows(PUB / "donor-decisions.json.gz")
+    assert digest(PUB / "donor-decisions.json.gz") == summary["decisions_sha256"]
+    assert digest(PUB / "issue-denominators.json") == summary["totals_sha256"]
+    assert digest(PUB / "conditional-roster.json") == summary["roster_sha256"]
+    excluded = set(summary["excluded_issues"])
+    fresh = [r for r in records if r["issue"] not in excluded]
+    table = defaultdict(list)
+    for row in fresh:
+        opts = {v["native"]: v for v in row["options"]}
+        assert all(v["B"] == v["C"] for v in opts.values())
+        d = opts[row["native"]]
+        a, b, f = d["A_plus"], d["B"], d["fallback"]
+        assert d["A_star"] == a
+        if a == b == f:
+            label = "all_agree"
+        elif b == f:
+            assert a % 2 == 0 and b % 2 == 1 and sum(row["donors"]) == 1
+            label = "both_move_to_only_donor"
+        elif a == b:
+            assert b % 2 == 0 and f % 2 == 1 and sum(row["donors"]) == 1
+            label = "joint_declines_fallback_move"
+        else:
+            assert a == f and a % 2 == b % 2 == 1 and all(row["donors"])
+            label = "joint_picks_other_donor"
+        table[label].append(row)
+    triggered = [r for k, rs in table.items() if k != "all_agree" for r in rs]
+    observed = summary["populations"]["fresh"]
+    assert len(fresh) == observed["donor"]["turns"]
+    assert (
+        sum(totals[i].get("admitted", 0) for i in totals if i not in excluded)
+        == observed["admitted"]
+    )
+    assert (
+        len(table["both_move_to_only_donor"]) + len(table["joint_picks_other_donor"])
+        == observed["changed"]["turns"]
+    )
+    assert (
+        len(table["joint_declines_fallback_move"])
+        + len(table["joint_picks_other_donor"])
+        == observed["beyond_fallback"]["turns"]
+    )
+
+    archive_counts = Counter()
+    for path in sorted((OLD_WORK / "views").glob("*.npz")):
+        with (
+            np.load(path, allow_pickle=False) as old,
+            np.load(VIEWS / path.name, allow_pickle=False) as new,
+        ):
+            current = json.loads(str(new["meta"]))
+            for turn, meta in json.loads(str(old["meta"])).items():
+                assert {k: v for k, v in meta.items() if k != "gold"} == current[turn]
+                if not meta["oversize"]:
+                    assert np.array_equal(old[turn], new[turn])
+                    archive_counts["admitted_token_arrays"] += 1
+                archive_counts["turns"] += 1
+            archive_counts["trajectories"] += 1
+    assert archive_counts == dict(
+        turns=9140, admitted_token_arrays=4304, trajectories=551
+    )
+    keep(
+        PUB / "audit.json",
+        dict(
+            archive_counts=dict(archive_counts),
+            fresh_decisions={
+                k: dict(turns=len(rs), issues=len({r["issue"] for r in rs}))
+                for k, rs in table.items()
+            },
+            any_three_policy_disagreement=dict(
+                turns=len(triggered), issues=len({r["issue"] for r in triggered})
+            ),
+            history_disagreements_or_unresolved_across_all_tie_choices=0,
+            baseline="A_plus",
+            joint="B",
+            comparator="only-donor fallback",
+        ),
+    )
+
+
 if __name__ == "__main__":
-    {"render": render, "clock": clock, "screen": screen, "report": report}[
-        sys.argv[1]
-    ]()
+    {
+        "render": render,
+        "clock": clock,
+        "screen": screen,
+        "report": report,
+        "audit": audit,
+    }[sys.argv[1]]()
