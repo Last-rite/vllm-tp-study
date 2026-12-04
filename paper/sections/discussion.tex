@@ -4,7 +4,8 @@
 \paragraph{Numerical controls and application outputs.}
 Forcing every row fresh isolates the correctness of cache assembly from the approximation used
 by verified reuse. The comparisons passed 422/422 forced-fresh checks on ContractNLI,
-73/73 on QuALITY and 118/118 on OpenHands. Both cards agreed on accepted-row counts.
+73/73 on QuALITY and 118/118 on OpenHands. Both cards agreed on accepted-row counts. The extended OpenHands panel passed
+103/103 forced-fresh checks, and the Retail balanced and sticky panels passed 89/89 and 84/84.
 
 The contract three-choice readout is too weak to support a legal-accuracy claim.
 Of 28 predictions that changed between Local and Joint, ten became correct, twelve became
@@ -35,4 +36,7 @@ The matched service results therefore give no client-latency or throughput guara
 Routing by contract ID could colocate all 17 requests and change future cache contents. Copying a donor over NVLink could preserve the native prefix while incurring
 transfer, synchronization and assembly costs. TP=2 pools the cache and changes the unit
 of dispatch (\S\ref{sec:background}). None shares the fixed-state, two-independent-replica
-placement comparison. Independent agent traces and longer contexts would test the cohort-derived guard.
+placement comparison. In the longer OpenHands test the guard differed from Joint on only
+three newly admitted turns. The independent mini-SWE-agent replay supplied no eligible
+donors at the primary span. A comparison that distinguishes Guard from Joint needs
+enough requests on which those policies make different choices.

@@ -1,33 +1,65 @@
-% Reserved for the three cross-domain experiments in the protocol at research commit 844c5ae.
-% Replace each paragraph independently when its sealed frame, timing manifest, controls
-% and receipt arrive. Keep the earlier 12,288-token OpenHands evaluation in its own frame.
-\subsection{Planned Tests Across Workloads}
+\subsection{When does a second replica have a useful donor?}
 \label{sec:extensions}
 
-Three planned tests distinguish the effects of longer prompts, shared public content and
-the number of attempts per task. Each retains ordinary exact-prefix prefill in every arm
-and compares the frozen policies on identical eligible inputs. We will report both
-per-disagreement and per-admitted-arrival service, with uncertainty grouped by issue or task.
+We froze Local, Fallback, Guard and Joint and varied the workload in two ways.
+A longer context admits more turns from the same agent sessions. A different
+application can generate repeated text whose cached values are expensive to verify.
+Table~\ref{tab:cross-domain} compares matched prefill on the two H100s. Both Local
+and Joint could execute ordinary prefill or verify a resident donor.
 
-\paragraph{Longer OpenHands sessions.}
-% Priority 1. Insert common vs newly admitted turns, single vs real sibling attempts, file/shell
-% strata, Joint vs Local/Fallback/prefix guard, CPU cost, card swap and constrained tool fidelity.
-We will compare context limits of 12,288 and 24,576 tokens, report common and newly admitted
-turns separately, and distinguish genuine sibling attempts from one attempt per issue.
-This tests whether longer file rereads create valuable alternate donors or simply preserve
-more exact-prefix work on the native worker.
+\begin{table}[t]
+\caption{Joint versus Local on the additional workloads. A positive value is
+estimated prefill time saved per arrival in the evaluation frame. Changed/timed
+counts placement or mode disagreements and how many were timed.
+The two common rows replay the same short prompts under different admission limits.}
+\label{tab:cross-domain}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Evaluation frame & Arrivals & Changed/timed & ms saved \\
+\midrule
+OpenHands, 12K common & 33,003 & 87/41 & $+0.239$ \\
+OpenHands, 24K common & 33,003 & 96/34 & $+0.231$ \\
+OpenHands, 24K new    & 22,331 & 19/6  & $+0.060$ \\
+Retail, sticky history & 1,598  & 0/0   & $0$ \\
+Retail, balanced history & 1,598 & 30/30 & $-0.457$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Cross-task retail reuse.}
-% Priority 2. Insert task count, public product vs shared static list, measured changes,
-% weighted savings over all admitted turns and a sensitivity omitting the static list.
-On the first recorded trial of each of 115 $\tau$-bench retail tasks~\cite{yao2024taubench}, different customers can retrieve
-the same public product record. At a 512-token span, we will separate repeated product details
-from the shared catalog list and keep customer-specific records scoped to their own task.
-This isolates public content sharing across sessions from repeated attempts on the same issue.
+\paragraph{Longer coding sessions.}
+We raised the admission limit from 12,288 to 24,576 tokens and replayed all recorded
+attempts. Each limit rebuilt its own cache history. We excluded development issues
+and previously timed turns. Within each disagreement stratum, sampling prioritized
+distinct issues. We weighted each timed turn by its inclusion probability under that
+rule. A prompt exceeding the original limit entered only the new cohort.
+On the common turns the saving over Local persisted at both limits.
+On the newly admitted turns, Joint saved an estimated 1.58\,ms per arrival over
+unguarded Fallback (nine timed issues). Against Guard only three actions differed
+and one issue was timed. These data establish the cost of following some sole donors
+and leave the incremental value of learning over the guard unresolved.
 
-\paragraph{Independent coding harness.}
-% Priority 3. Insert CPU frame for all 500 issues and frozen GPU panel. Report both limits,
-% 2,048-token primary span, numbers of admitted and changed requests, and output checks.
-We will replay 500 single-attempt mini-SWE-agent issues~\cite{minisweagent} with their original shell observations,
-then measure a prespecified held-out GPU panel. Comparing these with single-attempt OpenHands
-at the same span and context limits tests whether the result transfers across harnesses.
+\paragraph{The role of a second attempt.}
+A separate CPU replay groups recorded attempts by issue and counts turns with an
+eligible 2,048-token donor. At the 24,576-token limit, the first attempt alone
+produced 19 eligible arrivals among 32,070 (0.059\%). Including up to two
+recorded attempts yielded 283 among 62,045 (0.456\%). In the independent
+mini-SWE-agent trace~\cite{minisweagent}, 500 SWE-bench Verified issues supplied
+9,772 assistant turns, one attempt per issue. Under the same span and same-issue
+donor rules, none of 6,899 admitted turns at the shorter limit or 8,647 at the
+longer limit had an eligible donor. There was consequently no placement disagreement
+to time. The cache can still reuse an exact prefix on these turns.
+
+\paragraph{Sharing catalog records.}
+The first trials of 115 $\tau$-bench Retail tasks~\cite{yao2024taubench} generated
+1,598 requests. Customers could share public catalog records, while customer-specific
+records stayed task-local. A prefix-sticky cache history concentrated arrivals on
+one worker, where Joint and Local always agreed. We then balanced the history by
+request count (799 on each worker) and timed all 85 donor arrivals across 57 tasks.
+Joint moved 30 times and added 0.457\,ms per request (95\% task-bootstrap interval for
+time added, 0.246--0.696\,ms). Omitting the static catalog list from the numerator
+still gave a 0.451\,ms cost over the full stream. The verifier accepted a median
+of two rows from a 512-token match. Here the dispatcher found real matches, but
+little upper-layer work could be skipped.

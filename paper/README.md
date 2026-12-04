@@ -13,7 +13,7 @@ sections/                 各章節內容（主要在這裡寫）
   background.tex
   kvreuse.tex               排程器、成本模型與驗證式 prefill
   scheduler_evaluation.tex  實驗設計、消融與實測結果
-  evaluation_extensions.tex 隊友實驗備稿（未納入編譯）
+  evaluation_extensions.tex 長脈絡 OpenHands、Retail 與 mini-SWE-agent 實驗結果
   tp.tex                    背景中的 TP 與雙副本部署實測摘要
   discussion.tex            輸出品質與限制
   related.tex
@@ -77,6 +77,21 @@ python analysis/kv_paper_receiver_probe.py /path/to/contract-validation/service 
 
 The H100 mode reports the unprofiled median of four counterbalanced observations and
 separately records the selected ATen SDPA operators. The completed one-H100 experiment, sealed manifest, raw operator traces, paired measurements and Slurm receipt are in [the C1 H100 report](evidence/issue7/c1-h100-report.md).
+
+## Reproducing the extended workload comparison
+
+The [executor report](https://github.com/Last-rite/vllm-tp-study/blob/73303464fbb4bd244e138eb25e5b1f69f99d8c9e/docs/KV_CROSS_DOMAIN_RESULTS.md) contains the protocols, per-card logs, sealed panels and Slurm receipts. From the paper checkout, the commands below verify the OpenHands and Retail estimates, mini-SWE-agent denominator and donor census, upper-layer timings, and completed allocations. Python with NumPy is sufficient.
+
+```bash
+git worktree add --detach ../kv-paper-executor 73303464fbb4bd244e138eb25e5b1f69f99d8c9e
+python analysis/kv_paper_executor_check.py ../kv-paper-executor/results/kv
+```
+
+The OpenHands source summary divides by 33,046 common admissions. The sampling protocol excludes the 53 previously timed turn IDs. Of these, 43 belong to the evaluation issues. The revised table uses the 33,003 common admissions eligible for this evaluation and 22,331 newly admitted turns. No prior timing IDs appear in the new panel. The earlier 41,148-turn study is reported separately.
+
+The sampler ranks arrivals by a salted hash, taking one per issue before a second turn from any issue. Under a uniform hash, a turn's inclusion probability depends on the number of same-issue turns in its stratum. The check integrates that probability, verifies that probabilities sum to the stratum quota, and weights each measured difference by the reciprocal. It reproduces the original class-weighted estimates (0.237 and 0.229 ms) and the adjusted common-turn estimates (0.239 and 0.231 ms). We report the timed disagreement count alongside each estimate. The source bootstrap resamples the observed issues conditional on the panel and does not quantify all sampling uncertainty. The Retail census times every disagreement. Its interval resamples all 115 tasks while keeping the denominator fixed at 1,598 requests, as in the executor analysis.
+
+The OpenHands first-attempt and two-attempt counts come from the separate [deployment-scenario replay](https://github.com/Last-rite/vllm-tp-study/blob/73303464fbb4bd244e138eb25e5b1f69f99d8c9e/results/kv/openhands_long/scenarios.json). Those counts measure eligibility across the full issue roster. The matched GPU panel uses the all-attempt replay restricted to evaluation issues. The independent mini-SWE-agent screen yielded zero donors at both limits, so it has no GPU timing row.
 
 ## 投稿版與最終版
 

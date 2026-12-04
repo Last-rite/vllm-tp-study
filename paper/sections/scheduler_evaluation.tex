@@ -166,7 +166,9 @@ We reran the original BF16 receiver on one H100. On three eligible contracts
 and verified execution at prefix lengths zero and 16. PyTorch selected cuDNN SDPA in
 all 36 layers for every action. Ordinary prefill changed from mask-free causal attention
 to an explicit rectangular mask. Giving it a 16-token prefix added 9.02, 12.72 and
-96.26\,ms respectively. The traces identify the PyTorch operator. They do not distinguish
+96.26\,ms respectively. On the verified path, the corresponding gaps were 0.27,
+0.44 and about 10.5\,ms. The accepted rows could change with the split, so these gaps
+do not isolate a pure mask cost. The traces identify the PyTorch operator. They do not distinguish
 execution plans inside cuDNN or isolate the cost of constructing the mask.
 
 We then forced cuDNN on the original worker prefixes and donor states. The time cap
@@ -259,6 +261,8 @@ workloads a rule triggered by the presence of any qualified prior reproduced the
 The ablation supports using a conservative veto at the margin. The exact numerical fraction
 earns a forecasting gain, while availability of feedback suffices for these observed decisions.
 
+\input{sections/evaluation_extensions}
+
 \subsection{Where the GPU time goes}
 \label{sec:profile}
 
@@ -285,6 +289,14 @@ on the donor ordinary route and 61.78 ms on the donor verified route. These are 
 kernel times on the profiled GPU.}
 \label{fig:kernels}
 \end{figure}
+
+We repeated the same-worker, same-prefix comparison with CUDA events on 18 additional
+requests, six rounds per path. Across four requests in each OpenHands row of
+Table~\ref{tab:cross-domain}, verifying saved a mean 98.4, 116.9 and 134.0\,ms
+in upper layers, in table order. On six Retail requests (seven worker pairs),
+the corresponding saving was 4.4\,ms. Key realignment alone took about 2.9\,ms
+in all four groups. These measurements explain why an agent file reread can pay
+for verification while a repeated catalog record yields little benefit.
 
 The CPU decision also consumes time. Across six full passes over the OpenHands stream on an
 i5-13420H, Joint took a median 15.42\,$\mu$s per admitted arrival, Local 6.29\,$\mu$s,

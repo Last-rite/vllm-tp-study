@@ -13,5 +13,8 @@ a same-worker comparison assigns 1.20\,ms per arrival to newly accessible reuse 
 unequal-prefix comparisons are included. Another 1.21\,ms of the raw difference comes from the
 ordinary-prefill paths in the timing harness. On QuALITY, long suffixes diluted the
 benefit of a verified span and the frozen scheduler added 0.93\,ms per arrival.
-The experiments identify which cache information changes placement, how often it matters,
-and when a simple rule suffices.
+With a 24,576-token limit, OpenHands offered eligible donors on 0.059\% of admitted first-attempt
+turns and 0.456\% when up to two attempts were replayed. An independent 500-issue agent
+trace yielded none at the same span. On retail tool calls, a median two accepted rows
+per 512-token match left Joint slower than native placement with local mode choice
+under balanced cache placement.
