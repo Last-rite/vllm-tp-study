@@ -12,17 +12,20 @@ We compare placement with the local execution choices held fixed, then isolate d
 The key findings are:
 \begin{itemize}
 \item \textbf{Seeing donors is what pays.} On the OpenHands replay, Joint saved
-0.244\,ms per admitted turn over Local, all from moves to a sibling attempt's donor
-(\S\ref{sec:contract}).
+0.244\,ms per admitted turn over Local. Moves to a sole donor contributed $+0.2442$\,ms
+and donor changes $-0.0007$\,ms (\S\ref{sec:contract}).
 \item \textbf{Protecting a long prefix matters, and one rule captures it.} Staying
 saved 116.19\,ms per decision where an availability-only policy moved; a one-line
 guard came within 1.26\,$\mu$s per arrival of the learned score.
 \item \textbf{Unlocking reuse pays where a prefix router is blind.} On question-first
 contracts, same-worker reuse saved 23.46\,ms per newly accessible donor (51 of 53),
 or 1.25--1.41\,ms per arrival.
-\item \textbf{Three checks bound the benefit.} Low coverage of the remaining prompt
-(QuALITY, $-0.93$\,ms per arrival), low verifier acceptance (Retail, $-0.457$\,ms per
-request) and single-attempt traces, which supplied no donors (\S\ref{sec:extensions}).
+\item \textbf{Two pre-dispatch checks and one observed limit bound the benefit.} The
+router can see donor availability and span coverage before dispatch. Single-attempt
+mini-SWE-agent traces supplied no donors and first-attempt OpenHands only 19 of 32,070
+turns; low coverage of the remaining prompt cost $-0.93$\,ms per arrival on QuALITY.
+Low verifier acceptance, observed only after verification, cost $-0.457$\,ms per
+request on Retail (\S\ref{sec:extensions}).
 \item \textbf{Feedback helps forecasts, not long-span decisions.} The last failed
 fraction cut forecast error by 24.6\% but changed no 2,048-token decision (\S\ref{sec:ablation}).
 \item \textbf{A benchmarking pitfall.} In the Hugging Face receiver, a 16-token cached
