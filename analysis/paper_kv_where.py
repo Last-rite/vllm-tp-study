@@ -35,17 +35,17 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 7, "axes.grid": True, "grid.alpha": 0.3, "pdf.fonttype": 42, "savefig.bbox": "tight",
+    plt.rcParams.update({"font.size": 8, "legend.fontsize": 8, "axes.titlesize": 8, "axes.grid": True, "grid.alpha": 0.3, "pdf.fonttype": 42, "savefig.bbox": "tight",
                          "lines.markersize": 3.5, "lines.linewidth": 1.1, "legend.frameon": False})
     P = pd.read_csv(a.replay)
     R = pd.read_csv(a.sim)
     R["sens"] = R["sens"].fillna("")
-    fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw=dict(width_ratios=[1.0, 1.0, 1.0]))
+    fig, ax = plt.subplots(1, 3, figsize=(7.0, 3.3), gridspec_kw=dict(width_ratios=[1.0, 1.0, 1.0]))
 
     # (a) replay
-    pick = [("swe_agent", "full", "SWE-agent, no limit"), ("swe_agent", "window_8192", "SWE-agent, 8K window"),
-            ("swe_agent", "window_16384", "SWE-agent, 16K window"), ("swe_agent", "compact_16384", "SWE-agent, compaction"),
-            ("swe_agent", "elide_5", "SWE-agent, elide old outputs"), ("wildchat", "full", "WildChat, no limit"),
+    pick = [("swe_agent", "full", "SWE, no limit"), ("swe_agent", "window_8192", "SWE, 8K window"),
+            ("swe_agent", "window_16384", "SWE, 16K window"), ("swe_agent", "compact_16384", "SWE, compaction"),
+            ("swe_agent", "elide_5", "SWE, old outputs elided"), ("wildchat", "full", "WildChat, no limit"),
             ("wildchat", "window_4096", "WildChat, 4K window")][::-1]
     y = np.arange(len(pick))
     vals = [P[(P.dataset == d) & (P.policy == p)].iloc[0] for d, p, _ in pick]
@@ -56,11 +56,11 @@ def main():
     ax[0].barh(y, non, 0.7, left=pre, color="#dd8452", label="non-prefix only")
     ax[0].barh(y, new, 0.7, left=pre + non, color="#c8c8c8", label="new")
     ax[0].set_yticks(y)
-    ax[0].set_yticklabels([l for _, _, l in pick], fontsize=5.8)
+    ax[0].set_yticklabels([l for _, _, l in pick])
     ax[0].set_xlim(0, 100)
     ax[0].set_xlabel("prompt tokens (%)")
-    ax[0].set_title("(a) context-window replay", fontsize=7)
-    ax[0].legend(fontsize=5.5, loc="upper center", bbox_to_anchor=(0.4, -0.27), ncol=3, handlelength=1.0, columnspacing=0.8)
+    ax[0].set_title("(a) context-window replay")
+    ax[0].legend(loc="upper center", bbox_to_anchor=(0.35, -0.30), ncol=1, handlelength=1.2)
     ax[0].grid(axis="y", visible=False)
 
     # (b) 8B step latency vs rate
@@ -79,8 +79,8 @@ def main():
     ax[1].axhline(2.0, color="k", lw=0.6, ls=":")
     ax[1].set_xlabel("sessions arriving per second")
     ax[1].set_ylabel("mean step latency (s)")
-    ax[1].set_title("(b) Qwen3-8B, 8K window", fontsize=7)
-    ax[1].legend(fontsize=5.0, loc="upper center", bbox_to_anchor=(0.45, -0.27), ncol=2, handlelength=1.6, columnspacing=0.6)
+    ax[1].set_title("(b) Qwen3-8B, 8K window")
+    ax[1].legend(loc="upper center", bbox_to_anchor=(0.45, -0.30), ncol=1, handlelength=1.8)
 
     # (c) sustained rate, relative to TP=2 prefix cache
     models = ["Qwen3-1.7B", "Qwen3-4B", "Qwen3-8B"]
@@ -105,10 +105,10 @@ def main():
     ax[2].axhline(1, color="k", lw=0.6)
     ax[2].set_xticks(range(3))
     ax[2].set_xticklabels([m.replace("Qwen3-", "") for m in models])
-    ax[2].set_ylim(0, 3.6)
+    ax[2].set_ylim(0, 2.0)
     ax[2].set_ylabel("sustained rate / TP=2 prefix")
-    ax[2].set_title("(c) sessions/s at 2 s mean step", fontsize=7)
-    ax[2].legend(fontsize=5.0, loc="upper left", ncol=1, handlelength=1.4)
+    ax[2].set_title("(c) sessions/s at 2 s mean step")
+    ax[2].legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=1, handlelength=1.4)
     ax[2].grid(axis="x", visible=False)
     fig.tight_layout(w_pad=0.6)
     fig.savefig(a.out)

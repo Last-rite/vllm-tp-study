@@ -16,7 +16,7 @@ For replicas we built a packed sparse executor that runs a CacheBlend-style veri
 recomputes only failing rows in layers 6--36.
 It matches a full-shape reference, and with the verifier inside the clock it is 0.56\,ms (2.2\%)
 faster than an all-fresh run at the threshold calibrated for our SQuAD workload, and 1.56\,ms
-(5.7\%) at a looser one; on 512--4{,}096-token reusable passages it saves 24--77\% (17--68\% from 1{,}024 tokens when split
+(5.7\%) at a looser one; on 512--4{,}096-token reusable passages it saves 24--77\% (16--68\% from 1{,}024 tokens when split
 over both GPUs, where the reuse path is latency bound), and reuse
 left all 55 answers of a long-passage QA test unchanged.
 The routing opportunity, however, is small: across nine row-level studies and four timed cohorts,

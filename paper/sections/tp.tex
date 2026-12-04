@@ -90,8 +90,7 @@ Across model sizes, two replicas reach 71--75\% of TP=2's throughput at 8B, 80--
   \caption{Prefix caching under Poisson arrivals: share of prompt tokens served from the cache
     (hit) and median time to first token in ms, including queueing (TTFT). 768 requests, each one
     of $D$ shared 1{,}024-token documents (Zipf 1.0) plus a unique suffix; 8B at 70 and 1.7B at
-    140 requests/s; caches capped at 32.8\,k tokens per replica and 75.7\,k (8B) or 67.6\,k (1.7B)
-    for TP=2.}
+    140 requests/s; caches capped at 32.8\,k tokens per replica and 75.7\,k (8B) or 67.6\,k (1.7B) for TP=2.}
   \label{tab:p1}
   \setlength{\tabcolsep}{3.2pt}
   \begin{tabular}{llrrrrrr}
@@ -117,9 +116,9 @@ Each request is one of $D$ shared documents of 1{,}024 tokens, drawn with Zipf(1
 and followed by a unique 64-token suffix, and generates 16 tokens.
 Requests arrive as a Poisson process at a fixed system-wide rate, with the same seeded schedule for
 every deployment, and TTFT is measured at the client, so it includes queueing.
-To create cache pressure within a job, each replica's cache is capped at 32.8\,k tokens and TP=2's
-at 75.7\,k (8B) or 67.6\,k tokens (1.7B), which keeps each model's measured TP=2 to replica
-capacity ratio (2.31:1 and 2.06:1).
+To create cache pressure within a job, the caches are capped at 32.8\,k tokens per replica and at
+75.7\,k (8B) or 67.6\,k (1.7B) for TP=2, which keeps each model's measured capacity ratio
+(2.31:1 and 2.06:1).
 Replicas either route by document (affinity: document id modulo 2), so that each caches half of the
 documents, or at random.
 For 8B, TP=2 keeps the highest hit rate and the lowest median TTFT in every setting
@@ -133,7 +132,7 @@ runs.
 Random routing caches popular documents on both replicas and loses 8--14 points of hit rate against
 affinity, and under Poisson arrivals it is never the best of the three.
 Affinity has its own cost: a popular document always lands on the same replica, which then receives
-up to 20\% more requests than the average, and in closed batches at 1.7B this imbalance sometimes
+up to 22\% more requests than the average, and in closed batches at 1.7B this imbalance sometimes
 lets random routing finish first.
 
 \paragraph{CUDA graphs are a precondition.}

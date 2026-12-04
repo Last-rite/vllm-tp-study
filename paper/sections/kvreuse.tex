@@ -158,8 +158,8 @@ packed path, whose own gap is BF16 summation order.
     Reusable passage (tokens)     & 512   & 1{,}024 & 2{,}048 & 4{,}096 \\
     \midrule
     All-fresh, TP=1 (ms)          & 28.5  & 44.1  & 83.8  & 185.0 \\
-    Saved, TP=1                   & 24\%  & 46\%  & 66\%  & 77\% \\
-    Saved, TP=2                   & $-$10\% & 17\% & 46\% & 68\% \\
+    Saved, TP=1                   & 24\%  & 46\%  & 65\%  & 77\% \\
+    Saved, TP=2                   & $-$10\% & 16\% & 46\% & 68\% \\
     Answers equal to dense        & 14/14 & 14/14 & 14/14 & 13/13 \\
     \bottomrule
   \end{tabular}
@@ -175,7 +175,7 @@ On TP=2 the same passages save less.
 The all-fresh prefill is 1.12--1.54$\times$ faster on two GPUs, but after reuse the sparse blocks
 process only 160--210 active rows per request, too little work to split: they take 21--23\,ms on
 TP=2 against 16--19\,ms on one GPU, about 100\,$\mu$s per eager NCCL all-reduce.
-Reuse on TP=2 therefore pays only from 1{,}024 tokens (17--68\%), and at batch 1 the reuse path is
+Reuse on TP=2 therefore pays only from 1{,}024 tokens (16--68\%), and at batch 1 the reuse path is
 bound by latency rather than by compute.
 On a chat-format long-passage QA test, reusing the whole passage left the answer equal to dense in
 all 55 decoded episodes (95\% upper bound on the change rate about 5\%), and the verifier, a
@@ -350,7 +350,7 @@ tool outputs), below the length from which reuse pays on its own; long spans ari
 history moves, which the following replay measures.
 
 \paragraph{Context-window replay.}
-We replay 1{,}500 SWE-agent trajectories (39{,}725 generation steps) and 59{,}857 WildChat
+We replay 1{,}499 SWE-agent trajectories (39{,}725 generation steps) and 59{,}363 WildChat
 conversations~\cite{zhao2024wildchat} (172{,}418 assistant turns).
 Each step's prompt is the session's earlier messages, rewritten by a context policy: a sliding
 window that keeps the system prompt and the task and as many recent messages as fit in $W$ tokens;
