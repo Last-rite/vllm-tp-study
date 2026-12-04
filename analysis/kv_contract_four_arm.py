@@ -1,0 +1,396 @@
+"""Apply the existing four-way policy and collect paired evidence on ContractNLI."""
+
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+import sys
+
+import numpy as np
+
+from analysis.kv_cache_residency import Event, digest, read
+from analysis.kv_docqa_inputs import router_batch
+from analysis.kv_docqa_policy import ARMS
+from analysis.kv_four_arm_pilot import ordinary_features
+from analysis.kv_ide_screen import Replay
+from analysis.kv_local_mode_transfer import LOCK, predict
+from analysis.kv_long_agent_external import keep
+from analysis.kv_openhands_history_ablation import inputs
+from analysis.kv_openhands_replay import blocks, key
+from analysis.kv_overnight_screen import atomic_json, fingerprint
+from analysis.kv_scale_frame import PILOT
+from analysis.kv_scrolls_input_screen import prepare, OUT as SCREEN
+from analysis.kv_selective_work import TAU
+from analysis.kv_shared_paper_confirm import ranking
+from analysis.kv_shared_paper_hardware import actions
+from analysis.kv_trust_inputs import GATE, similarity
+
+PUB = Path("results/kv/contract_four_arm")
+WORK = Path("../kv-four-arm-work/contract-four")
+PROTOCOL = Path("docs/KV_CONTRACT_FOUR_ARM_PROTOCOL.md")
+SIZES = (512, 2048)
+TAG = "scrolls/contract_nli"
+
+
+def frame():
+    WORK.mkdir(exist_ok=True)
+    PUB.mkdir(exist_ok=True)
+    records, exclusions, ndocs = prepare("contract_nli")
+    assert not exclusions and len(records) == 7191 and ndocs == 423
+    rows, index, offset = [], {}, 0
+    sim = Replay(True)
+    with (WORK / "tokens.bin").open("wb") as f:
+        for i, r in enumerate(records):
+            ids, start = r["original"]
+            raw = ids.tobytes()
+            f.write(raw)
+            ev = Event(TAG, "ide", len(ids), blocks(raw, index), i, None, 0, True)
+            pre = [16 * c.match(ev) for c in sim.cache]
+            tie = key(f"ide-neutral/{TAG}/{i}".encode())[0] % 2
+            banks = {str(n): [None, None] for n in SIZES}
+
+            def receive(n, hits, w, donors):
+                assert hits == pre
+                banks[str(n)] = donors
+
+            before = sim.placed[1]
+            sim.record(
+                ev,
+                r["doc"],
+                key(raw[: 4 * start]),
+                raw[4 * start : -4],
+                start,
+                tie,
+                receive,
+            )
+            w = int(before != sim.placed[1])
+            rows.append(
+                dict(
+                    i=i,
+                    id=r["id"],
+                    doc=r["doc"],
+                    start=start,
+                    length=len(ids),
+                    offset=offset,
+                    pre=pre,
+                    w=w,
+                    banks=banks,
+                )
+            )
+            offset += len(ids)
+    index_file = PUB / "request-index.json.gz"
+    atomic_json(
+        index_file,
+        [
+            {k: r[k] for k in ("i", "id", "doc", "start", "length", "w", "pre")}
+            for r in rows
+        ],
+    )
+    census = read(SCREEN / "contract_nli.json")["orders"]["release"]
+    for n in SIZES:
+        assert (
+            sum(any(r["banks"][str(n)]) for r in rows)
+            == census[str(n)]["counts"]["donor_opportunities"]
+        )
+    atomic_json(WORK / "frame.json", rows)
+    keep(
+        PUB / "frame.json",
+        dict(
+            count=len(rows),
+            documents=ndocs,
+            frame=digest(WORK / "frame.json"),
+            tokens=digest(WORK / "tokens.bin"),
+            protocol=digest(PROTOCOL),
+            screen=digest(SCREEN / "contract_nli.json"),
+            models=digest(LOCK),
+        ),
+    )
+    print("frame", len(rows), flush=True)
+
+
+def load():
+    lock = read(PUB / "frame.json")
+    assert lock["tokens"] == digest(WORK / "tokens.bin") and lock["frame"] == digest(
+        WORK / "frame.json"
+    )
+    rows = read(WORK / "frame.json")
+    flat = np.memmap(WORK / "tokens.bin", mode="r", dtype=np.uint32)
+
+    @lru_cache(maxsize=128)
+    def ids(i):
+        r = rows[i]
+        return flat[r["offset"] : r["offset"] + r["length"]].tolist()
+
+    return rows, ids
+
+
+def native():
+    rows, ids = load()
+    if (PUB / "dynamo.json").exists():
+        return
+
+    def batches():
+        for start in range(0, len(rows), 40):
+            yield [
+                (i, ids(i), rows[i]["pre"])
+                for i in range(start, min(start + 40, len(rows)))
+            ]
+
+    draws = {}
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        for batch in pool.map(router_batch, batches()):
+            draws.update(batch)
+    assert len(draws) == len(rows)
+    keep(
+        PUB / "dynamo.json",
+        dict(
+            frame=digest(PUB / "frame.json"),
+            workers=[draws[i] for i in range(len(rows))],
+        ),
+    )
+    print("Dynamo", len(draws), flush=True)
+
+
+def features():
+    rows, ids = load()
+    models = read(LOCK)["models"]
+    base = read(PILOT / "decisions.json")
+    assert base["fits"] == digest(LOCK)
+    scores = []
+    for r in rows:
+        i = r["i"]
+        z = dict(start=r["start"], tokens=ids(i))
+        pre = r["pre"]
+        gap = float(
+            np.dot(
+                base["ordinary_beta"],
+                np.subtract(
+                    ordinary_features(r["length"], pre[1]),
+                    ordinary_features(r["length"], pre[0]),
+                ),
+            )
+        )
+        for n in SIZES:
+            donors = []
+            for w, record in enumerate(r["banks"][str(n)]):
+                if record is None:
+                    donors.append(None)
+                    continue
+                o, prev = record
+                lo = rows[o]["start"]
+                orig = dict(start=lo, tokens=ids(o)[: lo + n])
+                assert o < i and rows[o]["w"] == w and rows[o]["doc"] == r["doc"]
+                assert orig["tokens"][lo:] == ids(i)[r["start"] : r["start"] + n]
+                if prev is None:
+                    last = dict(**orig, prefix=0)
+                else:
+                    assert (
+                        o < prev < i
+                        and rows[prev]["w"] == w
+                        and rows[prev]["banks"][str(n)][w][0] == o
+                    )
+                    last = dict(
+                        start=rows[prev]["start"],
+                        tokens=ids(prev),
+                        prefix=rows[prev]["pre"][w],
+                    )
+                x = inputs(n, orig, last, z, 0.0)["previous"]
+                feat = np.r_[
+                    x,
+                    pre[w],
+                    r["length"] - pre[w],
+                    last["prefix"],
+                    len(last["tokens"]) - last["prefix"],
+                ]
+                donors.append(
+                    dict(
+                        text=predict(models["text"], feat),
+                        features=feat.tolist() if prev is not None else None,
+                        orig_similarity=similarity(orig, z),
+                        prev_similarity=similarity(last, z)
+                        if prev is not None
+                        else -1.0,
+                    )
+                )
+            scores.append(dict(i=i, n=n, gap=gap, donors=donors))
+    atomic_json(WORK / "features.json.gz", scores)
+    print("features", len(scores), flush=True)
+
+
+def score(s, r, worker, measured, model, margin, threshold):
+    ds, similarities = [], []
+    for w, d in enumerate(s["donors"]):
+        if d is None:
+            ds.append(None)
+            similarities.append(0.0)
+            continue
+        prev = r["banks"][str(s["n"])][w][1]
+        past = measured.get((prev, s["n"]))
+        if past is not None:
+            assert prev < r["i"] and past["w"] == w
+        f = past["failed"] / s["n"] if past and past.get("control", True) else None
+        h = predict(model, np.r_[d["features"], f]) if f is not None else d["text"]
+        ds.append(
+            dict(
+                metadata=d["text"],
+                history=h,
+                gate=d["text"],
+                carry=d["text"],
+                past=1 - f if f is not None else 0.0,
+                similarity=d["prev_similarity"] if f is not None else -1.0,
+            )
+        )
+        similarities.append(d["orig_similarity"])
+    gap = s["gap"]
+    a = actions(gap, worker, ds, margin)
+    ranked = ranking(a, ds, similarities, gap, threshold)
+    d = ds[worker]
+    choices = dict(
+        A_star=2 * worker + int(d is not None),
+        A_plus=2 * worker + int(d is not None and d["metadata"] > 0),
+        B=ranked["context_only"],
+        C=ranked["selective_history"],
+    )
+    # Identify precisely which earlier measurements the frozen veto or tie rule reads.
+    raw = a["metadata"]
+    nets = [v["metadata"] - max(g, 0.0) if v else None for v, g in zip(ds, [-gap, gap])]
+    slots = set()
+    if raw % 2 and 0 < nets[raw // 2] <= margin:
+        slots.add(raw // 2)
+    if (
+        raw % 2
+        and all(v is not None and v > 0 for v in nets)
+        and abs(nets[0] - nets[1]) <= 1e-9
+    ):
+        slots.update((0, 1))
+    priors = {r["banks"][str(s["n"])][w][1] for w in slots}
+    return choices, priors - {None}
+
+
+def packet(mode, tasks, seal, rows, ids):
+    needed = {t["i"] for t in tasks}
+    needed.update(o for t in tasks for o in t["orig"] if o is not None)
+    views = {i: dict(tokens=ids(i), start=rows[i]["start"]) for i in sorted(needed)}
+    atomic_json(
+        WORK / (mode + ".json.gz"),
+        dict(
+            views=views,
+            tasks=tasks,
+            tau=TAU,
+            seal=digest(seal),
+            check_empty_prefix=True,
+        ),
+    )
+
+
+def decisions(mode):
+    from analysis.kv_overnight_screen import private_rows
+
+    rows, ids = load()
+    up = read(PUB / "dynamo.json")
+    assert up["frame"] == digest(PUB / "frame.json")
+    upstream = up["workers"]
+    assert len(upstream) == len(rows)
+    measured = {}
+    if mode == "service":
+        raw = read(PUB / "past-raw.json")
+        required = read(PUB / "past-panel.json")["tasks"]
+        for card in raw["cards"]:
+            for r in card["rows"]:
+                k = r["i"], r["n"]
+                assert (
+                    k not in measured
+                    and r.get("control", True)
+                    and 0 <= r["failed"] <= r["n"]
+                )
+                measured[k] = r
+        assert {(r["i"], r["n"]) for r in required} == set(measured)
+    model = read(LOCK)["models"]["feedback"]
+    margin = read(PILOT / "decisions.json")["margin_ms"]
+    threshold = read(GATE)["threshold"]
+    required = set()
+    all_choices = []
+    strata = defaultdict(list)
+    scores = private_rows(WORK / "features.json.gz")
+    assert len(scores) == len(rows) * len(SIZES)
+    for idx, s in enumerate(scores):
+        i, n = s["i"], s["n"]
+        assert i == idx // len(SIZES) and n == SIZES[idx % len(SIZES)]
+        r = rows[i]
+        assert r["pre"][upstream[i]] == max(r["pre"])
+        choices, priors = score(s, r, upstream[i], measured, model, margin, threshold)
+        required.update((p, n) for p in priors)
+        if mode == "service":
+            assert all((p, n) in measured and p < i for p in priors)
+        group = "".join(
+            str(int(choices[a] != choices[b])) for a, b in zip(ARMS, ARMS[1:])
+        )
+        entry = dict(i=i, n=n, choices=choices, group=group)
+        all_choices.append(entry)
+        strata[n, group].append(entry)
+    if mode == "past":
+        tasks = []
+        for i, n in sorted(required):
+            r = rows[i]
+            orig = [rec[0] if rec else None for rec in r["banks"][str(n)]]
+            assert orig[r["w"]] is not None
+            tasks.append(dict(i=i, n=n, w=r["w"], pre=r["pre"], orig=orig))
+        seal = PUB / "past-panel.json"
+        keep(
+            seal,
+            dict(
+                frame=digest(PUB / "frame.json"),
+                upstream=digest(PUB / "dynamo.json"),
+                features=digest(WORK / "features.json.gz"),
+                tasks=tasks,
+            ),
+        )
+    else:
+        assert required == set(measured)
+        decision_file = PUB / "decisions.json.gz"
+        atomic_json(decision_file, all_choices)
+        seal = PUB / "service-panel.json"
+        tasks = []
+        counts = {}
+        for (n, group), population in sorted(strata.items()):
+            sample = sorted(
+                population,
+                key=lambda t: fingerprint(
+                    "contract-four-panel-1", n, rows[t["i"]]["id"]
+                ),
+            )[: 24 if group == "000" else 20]
+            counts[f"{n}/{group}"] = [len(population), len(sample)]
+            for t in sample:
+                r = rows[t["i"]]
+                tasks.append(
+                    dict(
+                        **t,
+                        pre=r["pre"],
+                        orig=[rec[0] if rec else None for rec in r["banks"][str(n)]],
+                    )
+                )
+        tasks.sort(
+            key=lambda t: fingerprint(
+                "contract-four-timing-1", t["n"], rows[t["i"]]["id"]
+            )
+        )
+        keep(
+            seal,
+            dict(
+                decisions=digest(decision_file),
+                frame=digest(PUB / "frame.json"),
+                past=digest(PUB / "past-raw.json"),
+                strata=counts,
+                tasks=tasks,
+            ),
+        )
+        print("strata", counts)
+    packet(mode, tasks, seal, rows, ids)
+    print(mode, "tasks", len(tasks), flush=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] in ("past", "service"):
+        decisions(sys.argv[1])
+    else:
+        {"frame": frame, "native": native, "features": features}[sys.argv[1]]()

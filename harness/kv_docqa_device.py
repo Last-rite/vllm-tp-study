@@ -76,13 +76,16 @@ def measure(rank, mode):
             w = t["w"]
             z, o, ds = setup(w, True)
             if j % 32 in (0, 1):
-                assert t["pre"][w] > 0
                 chk, _, _, _ = qualify(
                     model, e, dict(prefix=t["pre"][w]), decode=math_decode
                 )
                 row["control"] = chk["passed"]
             _, cache, scores = verified(model, e, o, ds, z, packet["tau"])
-            assert len(scores) == n and cache.get_seq_length() == len(e["tokens"])
+            assert (
+                len(scores) == n
+                and torch.isfinite(scores).all()
+                and cache.get_seq_length() == len(e["tokens"])
+            )
             row.update(failed=int((scores > packet["tau"]).sum()), w=w)
             del cache
         else:
@@ -129,15 +132,16 @@ def measure(rank, mode):
                     p = t["pre"][w]
                     base, _ = forward(model, e["tokens"][p:], z)
                     ctrl = None
-                    if rank == 0 and p > 0:
+                    if rank == 0 and (p > 0 or packet.get("check_empty_prefix", False)):
                         chk, _, _, _ = qualify(
                             model, e, dict(prefix=p), decode=math_decode
                         )
                         ctrl = chk["passed"]
-                    approx, cache, _ = execute(2 * w + 1)
+                    approx, cache, scores = execute(2 * w + 1)
                     assert cache.get_seq_length() == len(e["tokens"])
                     quality[w] = dict(
                         forced_fresh=ctrl,
+                        accepted=int((scores <= packet["tau"]).sum()),
                         same=int(base.argmax()) == int(approx.argmax()),
                         maxlogit=float((base - approx).abs().max()),
                     )

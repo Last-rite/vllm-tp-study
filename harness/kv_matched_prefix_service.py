@@ -23,7 +23,12 @@ from kv_packed_prefill import packed_prefill
 def qualify(model, entry, worker, decode=prediction_path):
     tokens = entry["tokens"]
     p = worker["prefix"]
-    _, prefix = forward(model, tokens[:p])
+    if p:
+        _, prefix = forward(model, tokens[:p])
+    else:
+        from transformers import DynamicCache
+
+        prefix = DynamicCache(config=model.config)
     ordinary, oc = forward(model, tokens[p:], prefix)
     matched = list(range(entry["start"], entry["start"] + entry["length"]))
     fresh, fc = unpacked_rows(model, tokens, matched, prefix)

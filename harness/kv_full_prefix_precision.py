@@ -97,6 +97,9 @@ def cache_comparison(base, other, p):
     fields = {}
     for field in ("keys", "values"):
         for name, span in (("prefix", slice(None, p)), ("suffix", slice(p, None))):
+            if name == "prefix" and p == 0:
+                fields[name + "_" + field] = [0.0] * len(base.layers)
+                continue
             maxima = []
             for left, right in zip(base.layers, other.layers, strict=True):
                 x, y = getattr(left, field), getattr(right, field)
