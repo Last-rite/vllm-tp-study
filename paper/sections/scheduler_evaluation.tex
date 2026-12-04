@@ -63,15 +63,43 @@ contract body or ID overlaps discovery. For QuALITY~\cite{pang2022quality} we us
 validation questions on 115 articles. The article texts, IDs and questions are disjoint from
 discovery. The policy, span length and executor stay frozen across the two domains.
 
-For software agents we reconstruct the native prompt and tool definitions preceding each
-assistant call from released OpenHands trajectories~\cite{swegymdata}. We retain all prior
-turns within a request and withhold the target reply. From 92,114 turns on held-out issues,
-41,148 prompts from 2,309 issues fit the 12,288-token limit in full. These issues span 11
-repositories that were represented in earlier experiments. This limit admits 44.7\%
-of turns and excludes longer histories that may have a different file-reread rate. A common replay builds the cache
-snapshots in chronological order and exposes a previous outcome only after its modeled
-completion. There are 310 admitted arrivals with a usable interior donor. Counting all arrivals
-captures both the fraction on which placement matters and the benefit on such a request.
+For OpenHands we reconstruct the conversation and tool definitions before each assistant
+call and withhold the target reply~\cite{swegymdata}. Of 92,114 held-out turns, 41,148
+(44.7\%) fit the 12,288-token limit with full history. These turns cover 4,965 recorded
+attempts on 2,309 issues from 11 repositories represented in earlier experiments.
+The release preserves turn order within an attempt but supplies no timestamps for
+overlap between attempts. We model parallel sampling by grouping four issues and
+interleaving up to two active attempt streams per issue, even when the issue has ten
+recorded attempts. A donor becomes visible only after its source turn completes
+on the replay clock.
+
+Table~\ref{tab:agent-attempts} shows how opportunity varies with the number of
+recorded attempts. Issues with 8--10 attempts supplied 21.8\% of admitted turns
+and 171 of 310 donor-eligible turns. They accounted for 67 of 147 placement changes.
+The other 80 changes came from 80 distinct issues with exactly two attempts.
+Of the 287 turns on which Joint selected verified execution, 286 used a sibling donor.
+
+\begin{table}[t]
+\caption{Primary OpenHands replay by recorded attempts per issue. Eligible counts turns
+with at least one usable interior donor. Moves count turns where Joint placed the
+request on a different worker from Local. Each turn is counted once.}
+\label{tab:agent-attempts}
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Attempts/issue & Issues & Admitted turns & Eligible & Moves \\
+\midrule
+1 & 622 & 5,351 & 0 & 0 \\
+2 & 1,564 & 26,831 & 139 & 80 \\
+8 & 1 & 54 & 2 & 1 \\
+9 & 13 & 980 & 14 & 7 \\
+10 & 109 & 7,932 & 155 & 59 \\
+\midrule
+Total & 2,309 & 41,148 & 310 & 147 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Paired hardware timings.}
 The routing timings use a Hugging Face Transformers receiver with PyTorch scaled

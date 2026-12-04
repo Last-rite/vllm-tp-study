@@ -2,7 +2,8 @@
 \label{sec:conclusion}
 
 On replicated workers, the first routing question is whether the dispatcher can see
-an interior match at all. On OpenHands, moving to a sole donor explained the observed
+an interior match at all. In the interleaved OpenHands replay, almost all eligible
+donors came from sibling attempts. Moving to a sole donor explained the observed
 gain over prefix placement. When such a move threatened a longer exact prefix, a
 one-line guard protected all 20 measured high-loss stays and came within
 1.26\,$\mu$s per admitted arrival of the learned policy. Searching among two donors
@@ -10,7 +11,7 @@ produced a smaller gain on contracts and a loss on the six corresponding agent t
 The contract decomposition assigns 1.25\,ms per arrival to same-worker reuse and
 equal-prefix donor ranking, rising to 1.41\,ms when unequal-prefix ranking is included. QuALITY illustrates a
 second boundary: a long suffix can leave too little useful work for a verified span
-to remove. Real second attempts increased donor availability in OpenHands. Single-attempt
+to remove. Single-attempt
 mini-SWE-agent traces supplied no eligible donors at the tested span, and Retail
 supplied donors whose values rarely survived verification. These results support
 making donor location and prefix loss visible at dispatch while distinguishing

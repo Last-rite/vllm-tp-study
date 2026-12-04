@@ -1,0 +1,114 @@
+{
+  "by_attempts": {
+    "1": {
+      "issues": 622,
+      "admitted_turns": 5351,
+      "eligible_turns": 0,
+      "changed_placements": 0,
+      "issues_with_changed_placement": 0
+    },
+    "2": {
+      "issues": 1564,
+      "admitted_turns": 26831,
+      "eligible_turns": 139,
+      "changed_placements": 80,
+      "issues_with_changed_placement": 80
+    },
+    "8": {
+      "issues": 1,
+      "admitted_turns": 54,
+      "eligible_turns": 2,
+      "changed_placements": 1,
+      "issues_with_changed_placement": 1
+    },
+    "9": {
+      "issues": 13,
+      "admitted_turns": 980,
+      "eligible_turns": 14,
+      "changed_placements": 7,
+      "issues_with_changed_placement": 5
+    },
+    "10": {
+      "issues": 109,
+      "admitted_turns": 7932,
+      "eligible_turns": 155,
+      "changed_placements": 59,
+      "issues_with_changed_placement": 51
+    }
+  },
+  "changed_by_origin": {
+    "sibling_only": 146,
+    "same_only": 1
+  },
+  "same_attempt_turns": [
+    {
+      "issue": "Project-MONAI__MONAI-3979",
+      "record": 5524,
+      "turn": 9,
+      "donors": [
+        {
+          "worker": 1,
+          "record": 5524,
+          "turn": 6,
+          "cross_attempt": false
+        }
+      ],
+      "joint": 3
+    }
+  ],
+  "eligible": 310,
+  "eligible_issues": 229,
+  "categories": {
+    "sibling_only": 309,
+    "same_only": 1
+  },
+  "slots": {
+    "sibling": 341,
+    "same": 1
+  },
+  "joint_verified": {
+    "sibling": 286,
+    "same": 1
+  },
+  "cohort_issues": 2309,
+  "recorded_attempts": 4965,
+  "recorded_distribution": {
+    "1": 622,
+    "2": 1564,
+    "8": 1,
+    "9": 13,
+    "10": 109
+  },
+  "admitted_attempts": 4965,
+  "admitted_distribution": {
+    "1": 622,
+    "2": 1564,
+    "8": 1,
+    "9": 13,
+    "10": 109
+  },
+  "dvc": {
+    "issue": "iterative__dvc-4961",
+    "record": 1293,
+    "turn": 4,
+    "donors": [
+      {
+        "worker": 1,
+        "record": 179,
+        "turn": 4,
+        "cross_attempt": true
+      }
+    ],
+    "joint": 0
+  },
+  "pydantic": {
+    "target": [
+      1579,
+      4
+    ],
+    "donor": [
+      438,
+      2
+    ]
+  }
+}

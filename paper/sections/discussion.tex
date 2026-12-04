@@ -32,6 +32,19 @@ here. A companion live ContractNLI comparison reported by our team near capacity
 identifiable policy effect. Run order and warm-up dominated the observed differences.
 The matched service results therefore give no client-latency or throughput guarantee.
 
+The OpenHands timing estimate applies to interleaved attempts. In sequential retries,
+an earlier attempt's donor may be evicted before the next attempt starts. We did
+not replay that schedule.
+
+\paragraph{Within-session context management.}
+Rewriting a conversation can expose interior matches within a single attempt.
+In a separate message-level CPU replay of 1,499 SWE-agent sessions~\cite{nebiusswetrajectories},
+0.9\% of prompt tokens matched earlier messages only outside the exact prefix under full
+history. Sliding windows of 8K and 16K tokens raised this share to 25.8\% and 24.6\%.
+The CPU replay counted matching text. Verifier acceptance and GPU service time under
+these policies remain unmeasured. A session pinned to one worker could use its
+donors locally.
+
 \paragraph{Deployment alternatives.}
 Routing by contract ID could colocate all 17 requests and change future cache contents. Copying a donor over NVLink could preserve the native prefix while incurring
 transfer, synchronization and assembly costs. TP=2 pools the cache and changes the unit

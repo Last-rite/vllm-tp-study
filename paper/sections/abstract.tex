@@ -1,11 +1,11 @@
-An exact-prefix router can send a request to a worker that has seen its opening tokens
-while overlooking another worker that holds a reusable file or passage inside the prompt.
-We give the dispatcher a directory of these interior matches and compare three ways to
-use it: follow a sole donor, protect a sufficiently long native prefix, or predict the
-net service saving for each worker and prefill mode. All policies retain ordinary
-exact-prefix execution. On two H100s serving Qwen3-8B, the learned policy saved an
-estimated 0.244\,ms per admitted OpenHands turn against native Dynamo placement with
-the same local executor. Discovering donors accounted for the gain. A rule that declines
+An exact-prefix router can overlook a replica that holds a reusable file or passage
+inside the prompt. We index these interior matches and compare three dispatch
+policies. One follows a sole donor, another protects the native prefix, and the third
+predicts the net saving for each worker and prefill mode. Each retains ordinary
+exact-prefix execution. We evaluated an interleaved replay of recorded OpenHands
+attempts on two H100s serving Qwen3-8B. The learned scheduler saved an estimated
+0.244\,ms of prefill per admitted turn over native Dynamo placement with the same
+local executor. Discovering donors accounted for the gain. A rule that declines
 a move when its forfeited prefix is at least as long as the donor came within
 1.26\,$\mu$s per arrival of learned placement on this cohort. On question-first contracts,
 a same-worker comparison assigns 1.20\,ms per arrival to newly accessible reuse and

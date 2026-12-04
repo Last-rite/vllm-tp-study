@@ -78,6 +78,8 @@ python analysis/kv_paper_receiver_probe.py /path/to/contract-validation/service 
 The H100 mode reports the unprofiled median of four counterbalanced observations and
 separately records the selected ATen SDPA operators. The completed one-H100 experiment, sealed manifest, raw operator traces, paired measurements and Slurm receipt are in [the C1 H100 report](evidence/issue7/c1-h100-report.md).
 
+The [OpenHands donor-provenance audit](evidence/issue8/README.md) traces the eligible donors in the primary replay to their source attempts and reproduces the concentration counts by issue in §4.1.
+
 ## Reproducing the extended workload comparison
 
 The [executor report](https://github.com/Last-rite/vllm-tp-study/blob/73303464fbb4bd244e138eb25e5b1f69f99d8c9e/docs/KV_CROSS_DOMAIN_RESULTS.md) contains the protocols, per-card logs, sealed panels and Slurm receipts. From the paper checkout, the commands below verify the OpenHands and Retail estimates, mini-SWE-agent denominator and donor census, upper-layer timings, and completed allocations. Python with NumPy is sufficient.

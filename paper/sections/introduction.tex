@@ -1,12 +1,16 @@
 \section{Introduction}
 \label{sec:intro}
 
-A coding agent reads a file, runs a command, and opens the same file again. Its next prompt
-contains both a growing conversation and a repeated file. Two GPUs serving the same language
-model can hold different pieces of useful state. One has processed most of the exact conversation
-prefix. The other has keys and values (KV) for the file under an earlier context. A prefix-aware
-dispatcher can find the first hit. A position-independent cache can find the second. Which GPU
-should execute the request, and should it attempt interior reuse at all?
+Two attempts to solve the same software issue can read the same file after different
+conversations. In a system that samples attempts in parallel, one GPU can hold the
+arriving attempt's exact conversation prefix while another holds keys and values (KV)
+for the file from a sibling attempt. Should the dispatcher keep the prefix or move
+the request and verify the cached file on the other GPU?
+
+In our OpenHands replay, 309 of the 310 turns with an eligible interior donor could
+draw only on sibling attempts. These 310 turns accounted for 0.75\% of the 41,148
+admitted arrivals. On the remaining eligible turn (MONAI issue 3979), the donor
+came from three turns earlier in the same attempt.
 
 Two observed agent turns illustrate why the decision can go either way
 (Fig.~\ref{fig:examples}). On DVC issue 4961, the native worker had already computed
@@ -22,10 +26,10 @@ opportunities in the opposite order.
 \centering
 \includegraphics[width=\columnwidth]{scheduler_examples}
 \caption{Stay or move on two recorded agent turns. Each pair compares ordinary prefill
-on Dynamo's worker with verified prefill on the donor replica. The DVC turn comes from
-the held-out stream and the Pydantic turn from the integration pilot. Numbers beside the mode
-give the exact prefix available there. Bars show measured service on a common linear
-scale. The shorter bar is the faster action.}
+on Dynamo's worker with verified prefill on the donor replica. In both cases the donor came
+from a sibling attempt whose source turn had already completed in the replay. Staying won
+on DVC (held-out stream) and moving won on Pydantic (integration pilot). Labels give
+each worker's exact prefix length.}
 \Description{DVC took 25.17 ms on the native worker and 105.42 ms on the donor.
 Pydantic took 108.21 ms and 84.15 ms respectively.}
 \label{fig:examples}
@@ -54,7 +58,7 @@ First, we expose eligible interior donors to a prefix-aware dispatcher and give 
 common ordinary and verified execution path on each replica (\S\ref{sec:kv}).
 Second, a controlled comparison with native NVIDIA Dynamo~\cite{dynamo160} isolates
 three decisions: discovering a sole donor, protecting the native prefix, and ranking
-multiple donors. On real agent turns, discovery accounts for the aggregate gain and a
+multiple donors. On interleaved OpenHands attempts, discovery accounts for the aggregate gain and a
 one-line prefix-loss guard nearly reproduces the learned policy. The learned score
 provides a common reference for testing the guard and for cases with two eligible donors
 (\S\ref{sec:eval}). Third, our paired timings identify a transfer boundary on long
