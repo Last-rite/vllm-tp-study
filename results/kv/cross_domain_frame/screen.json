@@ -1,0 +1,143 @@
+{
+  "gpt-4o-airline.json": {
+    "assistant_messages": 2454,
+    "first_trial_544_by_tool": {
+      "search_direct_flight": {
+        "affected_tasks": 0,
+        "distinct_repeated_blocks": 0,
+        "long_results": 1,
+        "repeated_after_other_task": 0
+      },
+      "search_onestop_flight": {
+        "affected_tasks": 1,
+        "distinct_repeated_blocks": 1,
+        "long_results": 8,
+        "repeated_after_other_task": 1
+      }
+    },
+    "first_trial_assistant_messages": 642,
+    "tasks": 50,
+    "tool_results": 1164,
+    "tool_results_at_least_2080": 10,
+    "tool_results_at_least_544": 37,
+    "tool_tokens": {
+      "p50": 285,
+      "p90": 408
+    },
+    "trajectories": 200
+  },
+  "gpt-4o-retail.json": {
+    "assistant_messages": 6564,
+    "first_trial_544_by_tool": {
+      "cancel_pending_order": {
+        "affected_tasks": 0,
+        "distinct_repeated_blocks": 0,
+        "long_results": 5,
+        "repeated_after_other_task": 0
+      },
+      "exchange_delivered_order_items": {
+        "affected_tasks": 2,
+        "distinct_repeated_blocks": 2,
+        "long_results": 13,
+        "repeated_after_other_task": 2
+      },
+      "get_order_details": {
+        "affected_tasks": 15,
+        "distinct_repeated_blocks": 10,
+        "long_results": 40,
+        "repeated_after_other_task": 18
+      },
+      "get_product_details": {
+        "affected_tasks": 38,
+        "distinct_repeated_blocks": 20,
+        "long_results": 78,
+        "repeated_after_other_task": 48
+      },
+      "list_all_product_types": {
+        "affected_tasks": 18,
+        "distinct_repeated_blocks": 1,
+        "long_results": 19,
+        "repeated_after_other_task": 18
+      },
+      "modify_pending_order_items": {
+        "affected_tasks": 0,
+        "distinct_repeated_blocks": 0,
+        "long_results": 7,
+        "repeated_after_other_task": 0
+      },
+      "return_delivered_order_items": {
+        "affected_tasks": 5,
+        "distinct_repeated_blocks": 5,
+        "long_results": 25,
+        "repeated_after_other_task": 6
+      }
+    },
+    "first_trial_assistant_messages": 1598,
+    "tasks": 115,
+    "tool_results": 3274,
+    "tool_results_at_least_2080": 0,
+    "tool_results_at_least_544": 784,
+    "tool_tokens": {
+      "p50": 289,
+      "p90": 836
+    },
+    "trajectories": 460
+  },
+  "mini_swe_agent": {
+    "admitted_at": {
+      "12288": 6899,
+      "24576": 8647,
+      "32768": 9203
+    },
+    "assistant_messages": 9772,
+    "full_encoding_crosschecks": 28,
+    "issues_with_assistant_message": 500,
+    "preceding_observations_at_least_2080": 114,
+    "preceding_observations_at_least_544": 1481,
+    "preceding_shell_observations": 9272,
+    "prompt_tokens": {
+      "p50": 7325,
+      "p90": 26226
+    },
+    "repositories": 12,
+    "shared_issue_ids_with_openhands": 0,
+    "trajectories": 500
+  },
+  "topiocqa-dev.json": {
+    "any_identical_passage": 1211,
+    "any_identical_passage_at_new_rank": 1030,
+    "dialogues": 205,
+    "first_changed_with_shared_passage": 899,
+    "followups": 2309,
+    "identical_ordered_five": 4,
+    "moved_single_passage_at_least_2080_tokens": 0,
+    "moved_single_passage_at_least_544_tokens": 0,
+    "passage_tokens": {
+      "p50": 138,
+      "p90": 181
+    },
+    "requests": 2514
+  },
+  "weblinx": {
+    "test_iid": {
+      "demos": 99,
+      "requests": 2308
+    },
+    "test_web": {
+      "demos": 211,
+      "requests": 4856
+    },
+    "valid": {
+      "demos": 100,
+      "followups_any_common_interior_run_2048": 0,
+      "followups_any_common_interior_run_512": 53,
+      "prompt_tokens": {
+        "p50": 1805,
+        "p90": 1944
+      },
+      "requests": 2126,
+      "turns_prior_same_demo_field_start_outside_prefix_2048": 0,
+      "turns_prior_same_demo_field_start_outside_prefix_512": 7
+    }
+  }
+}
