@@ -7,14 +7,20 @@ Ian delegated the method (2026-12-04), so the sequence is the one committed in t
                                        digest recorded in results/kv/four_arm_scale/snapshots.json
   3. kv_openhands_fresh_cpu render  -> ../kv-four-arm-work/openhands-fresh-cpu/views/*.npz
   4. kv_openhands_fresh_cpu clock   -> clock.json.gz (asserts against the step-2 snapshot)
-  5. kv_openhands_final             -> packet.json.gz; keep() asserts panel.json is unchanged
+  5. kv_openhands_final (via `final` below) -> packet.json.gz; keep() asserts panel.json unchanged
+The replay re-scores the original focal requests and compares with results/kv/four_arm_scale/
+decisions.json by exact equality. On this workstation's numpy/BLAS some scores differ in the last
+bit (first run: 4 of 13 controls, max relative 2.14e-16, every action identical). `final` therefore
+requires identical actions and non-float fields, allows float differences up to 1e-12 relative,
+substitutes the committed record and prints each difference. The packet stores actions, not scores,
+so its SHA-256 remains the full check.
 The replay takes every native draw from the committed donor-decisions.json.gz, so the Dynamo
 SelectionService is never called; it is still imported. Runtime: the official
 ai_dynamo_runtime-1.6.0-cp310-abi3-manylinux_2_28_x86_64.whl (sha256 c70a3f0e..., the pin in
 kv_four_arm_pilot.py) unpacked to ../kv-four-arm-work/runtime, which run() puts on PYTHONPATH.
 
   python3 -m analysis.kv_openhands_packet_rebuild preflight   # lists what is missing, no writes
-  python3 -m analysis.kv_openhands_packet_rebuild run         # CPU only; hours on the full release
+  python3 -m analysis.kv_openhands_packet_rebuild run [N]     # CPU only, hours; N = first step (1-5)
 """
 import importlib.util
 import json
@@ -38,7 +44,7 @@ STEPS = [
     ["analysis.kv_scale_frame"],
     ["analysis.kv_openhands_fresh_cpu", "render"],
     ["analysis.kv_openhands_fresh_cpu", "clock"],
-    ["analysis.kv_openhands_final"],
+    ["analysis.kv_openhands_packet_rebuild", "final"],
 ]
 
 
@@ -86,12 +92,55 @@ def preflight():
     return all(ok for _, ok, _ in rows)
 
 
+def final():
+    """Step 5 with a last-bit float tolerance on the re-scored focal controls (see docstring)."""
+    import asyncio
+    import analysis.kv_openhands_fresh_cpu as cpu
+    from analysis import kv_openhands_final as fin
+    from analysis.kv_recurrence_inputs import token_hash
+
+    old = {r["id"]: r for r in json.loads(Path("results/kv/four_arm_scale/decisions.json").read_text())["rows"]}
+    snap = {r["target"] for r in json.loads(Path("results/kv/four_arm_scale/snapshots.json").read_text())["rows"]}
+    score, counts = cpu.score_snapshot, dict(equal=0, last_bit=0)
+
+    def diffs(a, b, path=""):
+        if isinstance(a, dict) and isinstance(b, dict):
+            assert a.keys() == b.keys(), path
+            for k in a:
+                yield from diffs(a[k], b[k], f"{path}.{k}")
+        elif isinstance(a, list) and isinstance(b, list):
+            assert len(a) == len(b), path
+            for i, (x, y) in enumerate(zip(a, b)):
+                yield from diffs(x, y, f"{path}[{i}]")
+        elif a != b:
+            assert isinstance(a, float) and isinstance(b, float), (path, a, b)
+            yield path, abs(a - b) / max(abs(b), 1e-300)
+
+    def checked(target, *args):
+        d = score(target, *args)
+        o = old.get(target["id"])
+        if not (o and o["native"] == target["native"] and token_hash(target["tokens"]) in snap):
+            return d
+        assert d["actions"] == o["actions"], ("action differs", target["id"])
+        found = list(diffs(json.loads(json.dumps(d)), o))
+        assert all(r <= 1e-12 for _, r in found), (target["id"], found)
+        counts["last_bit" if found else "equal"] += 1
+        if found:
+            print(target["id"], "float-only difference, max relative", max(r for _, r in found), flush=True)
+        return o
+
+    cpu.score_snapshot = checked
+    asyncio.run(fin.prepare())
+    print("focal controls:", counts, flush=True)
+
+
 def run():
     assert preflight(), "inputs missing; nothing was run"
     assert not PACKET.exists(), f"{PACKET} exists; move it away so the check rebuilds from scratch"
     env = dict(os.environ, PYTHONPATH=f"{RUNTIME}:.", CUDA_VISIBLE_DEVICES="", HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false",
                OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
-    for step in STEPS:
+    first = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    for step in STEPS[first - 1:]:
         print("==>", *step, flush=True)
         subprocess.run([sys.executable, "-m", *step], check=True, env=env)
         if step == ["analysis.kv_scale_frame"]:
@@ -104,4 +153,4 @@ def run():
 
 
 if __name__ == "__main__":
-    {"preflight": lambda: sys.exit(not preflight()), "run": run}[sys.argv[1]]()
+    {"preflight": lambda: sys.exit(not preflight()), "run": run, "final": final}[sys.argv[1]]()
