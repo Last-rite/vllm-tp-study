@@ -1,0 +1,273 @@
+{
+  "candidates": [
+    {
+      "chunk": 0,
+      "id": "0b6aafd129ff27d27cf0bf2c1100b929961ec29be01bb4d2bb95245d53e048fb",
+      "length": 1144,
+      "pos": 13,
+      "repo": "testing-cabal__fixtures",
+      "row": 107,
+      "shard": 8,
+      "task": "testing-cabal__fixtures-58",
+      "unit": "76ec9f1a9a556652047a555653b4fc6bf85a7cade4bd13561eb9a62003cbadba"
+    },
+    {
+      "chunk": 0,
+      "id": "1ba9b943819b27a1b40ca49c9e4fea075168b56b80c9635ff676ea7f65641e12",
+      "length": 786,
+      "pos": 11,
+      "repo": "sanic-org__sanic",
+      "row": 29,
+      "shard": 8,
+      "task": "sanic-org__sanic-2651",
+      "unit": "fb8daf7ed57209da0730cdea50073e4b0161a23ffd597c2a83ce45afac32ea79"
+    },
+    {
+      "chunk": 0,
+      "id": "0c1671b50e5b28da32b2119ee7bf7717d974614c5d6af8a7a15f56682401c11a",
+      "length": 741,
+      "pos": 11,
+      "repo": "tortoise__tortoise-orm",
+      "row": 182,
+      "shard": 8,
+      "task": "tortoise__tortoise-orm-1104",
+      "unit": "7924a0a491294be724eac3b22bf8d93d02f7f064d055ea5e4ff2a6deada16a4a"
+    },
+    {
+      "chunk": 0,
+      "id": "1f3fb5e06a85c9b781a99c333bbdd9d442bc2f44059f08088e4c6d35dfbe402a",
+      "length": 1172,
+      "pos": 7,
+      "repo": "MGough__sensorhub",
+      "row": 210,
+      "shard": 8,
+      "task": "MGough__sensorhub-4",
+      "unit": "b5867fab88ad0fdfb9b33811e8eae400dae418a8551534c719b2737c63b20b64"
+    },
+    {
+      "chunk": 0,
+      "id": "06949235a2954e27bf01886181576f5ed43180be98bdc88b9be1384e9186d30d",
+      "length": 368,
+      "pos": 19,
+      "repo": "MGough__sensorhub",
+      "row": 210,
+      "shard": 8,
+      "task": "MGough__sensorhub-4",
+      "unit": "acf94235115f65f0851ec664faffac1deb80e41f73545a4808475202aad3b65c"
+    },
+    {
+      "chunk": 0,
+      "id": "0c33dea86c815508b35963e159c6b9bb89d9e520d93df2f51ccd743e4679e94b",
+      "length": 265,
+      "pos": 55,
+      "repo": "rosscdh__mkdocs-markdownextradata-plugin",
+      "row": 3,
+      "shard": 8,
+      "task": "rosscdh__mkdocs-markdownextradata-plugin-29",
+      "unit": "2ba1011a73cb46ffc27cd1867e47a4a1dafb26d08698b72dd1fa66d3dfdb3d4c"
+    },
+    {
+      "chunk": 0,
+      "id": "a6b596b733af972a7c0f1e084cc20404cae20e7042ff5c330a3b21aba33415da",
+      "length": 1510,
+      "pos": 23,
+      "repo": "MycroftAI__lingua-franca",
+      "row": 245,
+      "shard": 8,
+      "task": "MycroftAI__lingua-franca-32",
+      "unit": "2b37d9857104356efaa8e4cf48fe25634752d944dceb3ebb2523c2a899aa7c8e"
+    },
+    {
+      "chunk": 0,
+      "id": "a497d09e0a89da0abd0a0622bf07f5246b4b3bb2a758dd40f21e0ae008ccf82c",
+      "length": 1069,
+      "pos": 35,
+      "repo": "tortoise__tortoise-orm",
+      "row": 175,
+      "shard": 8,
+      "task": "tortoise__tortoise-orm-1104",
+      "unit": "d17cb89cc894d706c506d50faf75d140851350738cb2c5fc4791238330dbc216"
+    },
+    {
+      "chunk": 0,
+      "id": "49f8eceb48b434b4c3bf8ecdbf49bc6bf6a740069cb2aa7e29fc1fcbebf3ba3b",
+      "length": 565,
+      "pos": 69,
+      "repo": "zalando-stups__pierone-cli",
+      "row": 193,
+      "shard": 8,
+      "task": "zalando-stups__pierone-cli-61",
+      "unit": "3e2dd3af41686bf3cfa76f692a47cdc6fb1c64e5775e02fcab375a30026b95cb"
+    },
+    {
+      "chunk": 0,
+      "id": "cab8afc2f74413b709bdb4a91af2c25a491803863016e743174fb692f8ba1062",
+      "length": 962,
+      "pos": 61,
+      "repo": "sensein__cmixf",
+      "row": 69,
+      "shard": 8,
+      "task": "sensein__cmixf-2",
+      "unit": "779f95b0fc7f6a33b89169cccc3bebb30f650a1913477c821ad4ae40bf54e8f3"
+    }
+  ],
+  "chunk": 0,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2416,
+        "arrivals": 5130,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 78,
+        "dual_changed": 14,
+        "outside_prefix": 53
+      },
+      "repositories": [
+        "MGough__sensorhub",
+        "tortoise__tortoise-orm"
+      ],
+      "tasks": [
+        "MGough__sensorhub-4",
+        "tortoise__tortoise-orm-1104"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2416,
+        "arrivals": 5130,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 412,
+        "dual_changed": 64,
+        "outside_prefix": 207
+      },
+      "repositories": [
+        "MGough__sensorhub",
+        "MycroftAI__lingua-franca",
+        "rosscdh__mkdocs-markdownextradata-plugin",
+        "sanic-org__sanic",
+        "sensein__cmixf",
+        "shinichi-takii__ddlparse",
+        "testing-cabal__fixtures",
+        "tortoise__tortoise-orm",
+        "zalando-stups__pierone-cli"
+      ],
+      "tasks": [
+        "MGough__sensorhub-4",
+        "MycroftAI__lingua-franca-32",
+        "rosscdh__mkdocs-markdownextradata-plugin-29",
+        "sanic-org__sanic-2651",
+        "sensein__cmixf-2",
+        "shinichi-takii__ddlparse-52",
+        "testing-cabal__fixtures-58",
+        "tortoise__tortoise-orm-1104",
+        "zalando-stups__pierone-cli-61"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2416,
+        "arrivals": 5130,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 6,
+        "dual_changed": 3,
+        "outside_prefix": 6
+      },
+      "repositories": [
+        "sanic-org__sanic",
+        "testing-cabal__fixtures"
+      ],
+      "tasks": [
+        "sanic-org__sanic-2651",
+        "testing-cabal__fixtures-58"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2416,
+        "arrivals": 5130,
+        "at_least_1024_rows": 30,
+        "distinct_origins": 436,
+        "dual_changed": 79,
+        "outside_prefix": 251
+      },
+      "repositories": [
+        "MGough__sensorhub",
+        "MycroftAI__lingua-franca",
+        "rosscdh__mkdocs-markdownextradata-plugin",
+        "sanic-org__sanic",
+        "sensein__cmixf",
+        "testing-cabal__fixtures",
+        "tortoise__tortoise-orm",
+        "zalando-stups__pierone-cli"
+      ],
+      "tasks": [
+        "MGough__sensorhub-4",
+        "MycroftAI__lingua-franca-32",
+        "rosscdh__mkdocs-markdownextradata-plugin-29",
+        "sanic-org__sanic-2651",
+        "sensein__cmixf-2",
+        "testing-cabal__fixtures-58",
+        "tortoise__tortoise-orm-1104",
+        "zalando-stups__pierone-cli-61"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2416,
+        "arrivals": 5130,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 70,
+        "dual_changed": 19,
+        "outside_prefix": 62
+      },
+      "repositories": [
+        "MGough__sensorhub",
+        "rosscdh__mkdocs-markdownextradata-plugin",
+        "testing-cabal__fixtures",
+        "tortoise__tortoise-orm",
+        "zalando-stups__pierone-cli"
+      ],
+      "tasks": [
+        "MGough__sensorhub-4",
+        "rosscdh__mkdocs-markdownextradata-plugin-29",
+        "testing-cabal__fixtures-58",
+        "tortoise__tortoise-orm-1104",
+        "zalando-stups__pierone-cli-61"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2416,
+        "arrivals": 5130,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 379,
+        "dual_changed": 59,
+        "outside_prefix": 188
+      },
+      "repositories": [
+        "MGough__sensorhub",
+        "rosscdh__mkdocs-markdownextradata-plugin",
+        "sanic-org__sanic",
+        "sensein__cmixf",
+        "testing-cabal__fixtures",
+        "tortoise__tortoise-orm",
+        "zalando-stups__pierone-cli"
+      ],
+      "tasks": [
+        "MGough__sensorhub-4",
+        "rosscdh__mkdocs-markdownextradata-plugin-29",
+        "sanic-org__sanic-2651",
+        "sensein__cmixf-2",
+        "testing-cabal__fixtures-58",
+        "tortoise__tortoise-orm-1104",
+        "zalando-stups__pierone-cli-61"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "06ba7aab3658eb1b473ff46974e873c9cf2a5dae2b0172e58745238b6aacc6fc",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

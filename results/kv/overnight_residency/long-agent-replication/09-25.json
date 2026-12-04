@@ -1,0 +1,211 @@
+{
+  "candidates": [
+    {
+      "chunk": 25,
+      "id": "195474c238d5a122752a3559c73b5be5603d231e455f61503014725102bec672",
+      "length": 935,
+      "pos": 15,
+      "repo": "googleapis__python-firestore",
+      "row": 6472,
+      "shard": 9,
+      "task": "googleapis__python-firestore-821",
+      "unit": "734d2b55bf9d6c8615fc67abb63d081fbce3a2534720b1c3474bd8a7b3e7882e"
+    },
+    {
+      "chunk": 25,
+      "id": "042f47fa2d3d91baa92dface4e6d0b90b9c9eff9838e7078c32108bda654e7d7",
+      "length": 1355,
+      "pos": 11,
+      "repo": "horejsek__python-fastjsonschema",
+      "row": 6509,
+      "shard": 9,
+      "task": "horejsek__python-fastjsonschema-144",
+      "unit": "69e2c2a9e48a11b9ed306340f98117195d5cd47b45abade1320e610a8032c626"
+    },
+    {
+      "chunk": 25,
+      "id": "1f27ae14bf0ab35a43783cab81164a158da080f933b8f818a03fb356b24655f2",
+      "length": 1091,
+      "pos": 33,
+      "repo": "iterative__dvc",
+      "row": 6630,
+      "shard": 9,
+      "task": "iterative__dvc-9353",
+      "unit": "36a006abeeccc5c4bdb6501e96e6bd7d975d36f3cd56b5b46c222a4913f244e0"
+    },
+    {
+      "chunk": 25,
+      "id": "03c73bb27a56d7b902c3762e3ff4e5d32997d6c4d94b43f16110651cf7789592",
+      "length": 937,
+      "pos": 49,
+      "repo": "google__docker-explorer",
+      "row": 6421,
+      "shard": 9,
+      "task": "google__docker-explorer-57",
+      "unit": "0c76e753db3c0e2171b0e0ef48fe0cb4896c0c65a98838d0725b86fef15ec7fb"
+    },
+    {
+      "chunk": 25,
+      "id": "05afd3889badbcfec81efb01e005f207b1a2357506f766a51610c7670b9ce641",
+      "length": 254,
+      "pos": 85,
+      "repo": "horejsek__python-fastjsonschema",
+      "row": 6516,
+      "shard": 9,
+      "task": "horejsek__python-fastjsonschema-144",
+      "unit": "4ab390869b14bcb5bbfb4031d216c429003eeac5080a133912ba64f9277e0567"
+    },
+    {
+      "chunk": 25,
+      "id": "01a79a17a130e620bc87d3200d72404cf8cdc71e5a61ff1888e0f20871909398",
+      "length": 377,
+      "pos": 69,
+      "repo": "iterative__dvc",
+      "row": 6579,
+      "shard": 9,
+      "task": "iterative__dvc-3524",
+      "unit": "8cd631cc45cba46827e37ad94af7b113e4ec106b76b9842a863b1f2401e13f1c"
+    },
+    {
+      "chunk": 25,
+      "id": "07a25e72abaa8352e3c55b2a8c218904a762174303577aa1fd9d0a1c33b68d88",
+      "length": 244,
+      "pos": 55,
+      "repo": "iterative__dvc",
+      "row": 6628,
+      "shard": 9,
+      "task": "iterative__dvc-9353",
+      "unit": "0156de99bf2eb87b6280c0678f95da766024a91fcf549b4f0232742c26b7bc78"
+    }
+  ],
+  "chunk": 25,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2820,
+        "arrivals": 8527,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 41,
+        "dual_changed": 14,
+        "outside_prefix": 37
+      },
+      "repositories": [
+        "horejsek__python-fastjsonschema"
+      ],
+      "tasks": [
+        "horejsek__python-fastjsonschema-144"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2820,
+        "arrivals": 8527,
+        "at_least_1024_rows": 47,
+        "distinct_origins": 588,
+        "dual_changed": 164,
+        "outside_prefix": 319
+      },
+      "repositories": [
+        "google__docker-explorer",
+        "googleapis__python-firestore",
+        "horejsek__python-fastjsonschema",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "google__docker-explorer-57",
+        "googleapis__python-firestore-821",
+        "horejsek__python-fastjsonschema-144",
+        "iterative__dvc-3524",
+        "iterative__dvc-9353"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2820,
+        "arrivals": 8527,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 17,
+        "dual_changed": 9,
+        "outside_prefix": 17
+      },
+      "repositories": [
+        "horejsek__python-fastjsonschema",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "horejsek__python-fastjsonschema-144",
+        "iterative__dvc-9353"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2820,
+        "arrivals": 8527,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 571,
+        "dual_changed": 158,
+        "outside_prefix": 359
+      },
+      "repositories": [
+        "google__docker-explorer",
+        "googleapis__python-firestore",
+        "horejsek__python-fastjsonschema",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "google__docker-explorer-57",
+        "googleapis__python-firestore-821",
+        "horejsek__python-fastjsonschema-144",
+        "iterative__dvc-3524",
+        "iterative__dvc-9353"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2820,
+        "arrivals": 8527,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 37,
+        "dual_changed": 15,
+        "outside_prefix": 33
+      },
+      "repositories": [
+        "googleapis__python-firestore",
+        "horejsek__python-fastjsonschema"
+      ],
+      "tasks": [
+        "googleapis__python-firestore-821",
+        "horejsek__python-fastjsonschema-144"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2820,
+        "arrivals": 8527,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 482,
+        "dual_changed": 111,
+        "outside_prefix": 257
+      },
+      "repositories": [
+        "google__docker-explorer",
+        "googleapis__python-firestore",
+        "horejsek__python-fastjsonschema",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "google__docker-explorer-57",
+        "googleapis__python-firestore-821",
+        "horejsek__python-fastjsonschema-144",
+        "iterative__dvc-3524",
+        "iterative__dvc-9353"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "ebe5db81777978deed22f8bba8d0cf5ceb5705ccaffddcee976631f95c51425b",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

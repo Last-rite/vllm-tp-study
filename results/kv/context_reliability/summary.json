@@ -1,0 +1,2172 @@
+{
+  "by_length": {
+    "long": {
+      "changed": 1,
+      "loo_min": -0.07912554166666712,
+      "losses": 1,
+      "lost_ms": 0.9495065000000054,
+      "n": 13,
+      "repo_ci": [
+        -0.23737662500000134,
+        0.0
+      ],
+      "saved_ms": -0.07303896153846196,
+      "task_ci": [
+        -0.21911688461538587,
+        0.0
+      ],
+      "wins": 0,
+      "won_ms": 0.0
+    },
+    "short": {
+      "changed": 6,
+      "loo_min": -0.10225716964285712,
+      "losses": 3,
+      "lost_ms": 4.712766124999995,
+      "n": 43,
+      "repo_ci": [
+        -0.3328682988269519,
+        0.07503746871794849
+      ],
+      "saved_ms": -0.07564085755813961,
+      "task_ci": [
+        -0.3200529476017441,
+        0.07163546220930188
+      ],
+      "wins": 3,
+      "won_ms": 1.4602092499999912
+    }
+  },
+  "covered": 54,
+  "inputs": "4163316ac467797eedad5a349a219ea3a659e22033863d14c1019695a30964e4",
+  "models": [
+    {
+      "alpha": [
+        0.17815728922042834,
+        0.38858749106071117
+      ],
+      "beta": [
+        -0.5096588109288338,
+        0.37482362783398604
+      ],
+      "fold": 0,
+      "training": 44
+    },
+    {
+      "alpha": [
+        0.04076741227618711,
+        0.10713355251987122
+      ],
+      "beta": [
+        -0.5851855505715071,
+        0.47861430683405054
+      ],
+      "fold": 1,
+      "training": 39
+    },
+    {
+      "alpha": [
+        0.21828480615747106,
+        0.4310233538619112
+      ],
+      "beta": [
+        -0.3326016563772077,
+        0.40134361861366263
+      ],
+      "fold": 2,
+      "training": 45
+    },
+    {
+      "alpha": [
+        0.6740767467426663,
+        0.7848880138399372
+      ],
+      "beta": [
+        -0.5665913607402332,
+        0.22046094155896223
+      ],
+      "fold": 3,
+      "training": 44
+    },
+    {
+      "alpha": [
+        0.22716127759165036,
+        0.45064539268110787
+      ],
+      "beta": [
+        -0.358450308302669,
+        0.4291909683209163
+      ],
+      "fold": 4,
+      "training": 44
+    }
+  ],
+  "repository_folds": {
+    "Backblaze__B2_Command_Line_Tool": 4,
+    "KyleJamesWalker__yamlsettings": 0,
+    "Ma-r-co__savoia": 0,
+    "PyCQA__flake8-bugbear": 2,
+    "SirAnthony__slpp": 0,
+    "TheFriendlyCoder__friendlypins": 3,
+    "TheFriendlyCoder__pyjen": 1,
+    "adamlwgriffiths__Pyrr": 1,
+    "alanmcruickshank__sqlfluff": 3,
+    "asottile__add-trailing-comma": 2,
+    "asottile__dead": 1,
+    "beetbox__beets": 1,
+    "bids-standard__pybids": 0,
+    "cloudtools__stacker": 2,
+    "dapr__python-sdk": 0,
+    "hgrecco__pint-pandas": 3,
+    "hsahovic__poke-env": 2,
+    "hylang__hy": 2,
+    "iterative__dvc": 1,
+    "joke2k__faker": 1,
+    "kiwicom__structlog-sentry": 0,
+    "lifeomic__phc-sdk-py": 2,
+    "marcosschroh__dataclasses-avroschema": 0,
+    "mkdocs__mkdocs": 3,
+    "netaddr__netaddr": 2,
+    "networkx__networkx": 3,
+    "pre-commit__pre-commit": 3,
+    "pydantic__pydantic": 4,
+    "pylint-dev__astroid": 2,
+    "python-cmd2__cmd2": 3,
+    "qiboteam__qibolab": 0,
+    "reframe-hpc__reframe": 3,
+    "sciunto-org__python-bibtexparser": 4,
+    "scrapy__scrapy": 4,
+    "sdispater__pendulum": 1,
+    "shaarli__python-shaarli-client": 4,
+    "solegalli__feature_engine": 4,
+    "svenevs__ci_exec": 3,
+    "tefra__xsdata": 4,
+    "tobymao__sqlglot": 2,
+    "tylerwince__pydbg": 4,
+    "warpnet__salt-lint": 0,
+    "zopefoundation__DateTime": 1,
+    "zopefoundation__DocumentTemplate": 1
+  },
+  "rows": [
+    {
+      "active": [
+        818,
+        803
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 264,
+      "gaps": {
+        "carry": 0.7997192864583269,
+        "constant": 1.0051693251962455,
+        "fitted_history": 0.8886252135416584,
+        "matched": 1.0019466426310508,
+        "metadata": 0.781630312499999,
+        "weighted": 1.0080929033563917
+      },
+      "ms": [
+        48.9445895,
+        48.661638499999995
+      ],
+      "repo": "Ma-r-co__savoia",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "Ma-r-co__savoia-11"
+    },
+    {
+      "active": [
+        1018,
+        1018
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 35,
+      "gaps": {
+        "carry": 0.09778028645833814,
+        "constant": 0.09441020499827901,
+        "fitted_history": 0.020942885416673107,
+        "matched": 0.04249606820120702,
+        "metadata": -0.193614677083346,
+        "weighted": 0.13529801389960444
+      },
+      "ms": [
+        55.744865874999995,
+        55.745225749999996
+      ],
+      "repo": "KyleJamesWalker__yamlsettings",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "KyleJamesWalker__yamlsettings-36"
+    },
+    {
+      "active": [
+        1019,
+        1011
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 66,
+      "gaps": {
+        "carry": -0.07869616666666701,
+        "constant": 0.24219059135348384,
+        "fitted_history": 0.08566173958332968,
+        "matched": 0.2559622286819386,
+        "metadata": -0.0013957239583390901,
+        "weighted": 0.2175587051538582
+      },
+      "ms": [
+        55.765085125,
+        55.895069625
+      ],
+      "repo": "bids-standard__pybids",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "bids-standard__pybids-492"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 49,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.21244303849459525,
+        "fitted_history": 0.0889354635416737,
+        "matched": 0.216125685136553,
+        "metadata": 0.020670760416663825,
+        "weighted": 0.19447620441228405
+      },
+      "ms": [
+        54.779213375,
+        54.786182249999996
+      ],
+      "repo": "kiwicom__structlog-sentry",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "kiwicom__structlog-sentry-13"
+    },
+    {
+      "active": [
+        984,
+        986
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 138,
+      "gaps": {
+        "carry": 0.010690505208344803,
+        "constant": 0.23013744560344732,
+        "fitted_history": -0.04989992187499581,
+        "matched": 0.22994898117272203,
+        "metadata": 0.009632651041670215,
+        "weighted": 0.23036005006925822
+      },
+      "ms": [
+        54.767452875,
+        54.80064312499999
+      ],
+      "repo": "dapr__python-sdk",
+      "routes": {
+        "carry": 1,
+        "close": 0,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "dapr__python-sdk-272"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 25,
+      "gaps": {
+        "carry": 0.0,
+        "constant": -0.11055667195023008,
+        "fitted_history": -0.05619552604167666,
+        "matched": -0.16537247229117596,
+        "metadata": -0.30768205208333654,
+        "weighted": -0.1917231633884646
+      },
+      "ms": [
+        55.189345875,
+        55.139346624999995
+      ],
+      "repo": "bids-standard__pybids",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 0,
+        "fitted_history": 1,
+        "matched": 0,
+        "metadata": 0,
+        "weighted": 0
+      },
+      "task": "bids-standard__pybids-613"
+    },
+    {
+      "active": [
+        1002,
+        912
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 180,
+      "gaps": {
+        "carry": 3.2051327812500006,
+        "constant": 1.4428837052820591,
+        "fitted_history": 2.9374394218749984,
+        "matched": 1.0131074551310384,
+        "metadata": 0.7927911249999866,
+        "weighted": 1.8916423517783143
+      },
+      "ms": [
+        56.07029325,
+        53.423437375
+      ],
+      "repo": "SirAnthony__slpp",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "SirAnthony__slpp-32"
+    },
+    {
+      "active": [
+        990,
+        985
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 73,
+      "gaps": {
+        "carry": 0.09352453645832526,
+        "constant": 0.27315388238509686,
+        "fitted_history": 0.33907359895835043,
+        "matched": 0.26433384575605245,
+        "metadata": 0.04401751562500067,
+        "weighted": 0.28339269840862946
+      },
+      "ms": [
+        55.384237,
+        55.305052874999994
+      ],
+      "repo": "warpnet__salt-lint",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "warpnet__salt-lint-231"
+    },
+    {
+      "active": [
+        1008,
+        1001
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 74,
+      "gaps": {
+        "carry": 0.11078475520833564,
+        "constant": 0.3511424947616962,
+        "fitted_history": 0.16885896875000128,
+        "matched": 0.3374855387649558,
+        "metadata": 0.03412802083333588,
+        "weighted": 0.3649042637509668
+      },
+      "ms": [
+        56.64515025,
+        56.052350249999996
+      ],
+      "repo": "qiboteam__qibolab",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "qiboteam__qibolab-549"
+    },
+    {
+      "active": [
+        1022,
+        1021
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 18,
+      "gaps": {
+        "carry": 0.055860057291660326,
+        "constant": 0.25089570192969984,
+        "fitted_history": 0.031966765625007554,
+        "matched": 0.24287603228296478,
+        "metadata": 0.01084551041666515,
+        "weighted": 0.26012959361665317
+      },
+      "ms": [
+        55.749018375,
+        55.727411875
+      ],
+      "repo": "marcosschroh__dataclasses-avroschema",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "marcosschroh__dataclasses-avroschema-236"
+    },
+    {
+      "active": [
+        1009,
+        1012
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 45,
+      "gaps": {
+        "carry": 0.043009812500010014,
+        "constant": 0.2369073284577965,
+        "fitted_history": -0.019993468750008958,
+        "matched": 0.23933879990612994,
+        "metadata": 0.10265233854166667,
+        "weighted": 0.23440278781436874
+      },
+      "ms": [
+        56.046845624999996,
+        55.95322975
+      ],
+      "repo": "adamlwgriffiths__Pyrr",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "adamlwgriffiths__Pyrr-88"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 39,
+      "gaps": {
+        "carry": 0.6337504062500017,
+        "constant": 0.4771612352893432,
+        "fitted_history": 0.355969598958346,
+        "matched": 0.45166278420935474,
+        "metadata": 0.008288802083320945,
+        "weighted": 0.4932781139047894
+      },
+      "ms": [
+        54.850912625,
+        54.846458375
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 1,
+        "close": 0,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-2164"
+    },
+    {
+      "active": [
+        815,
+        767
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 280,
+      "gaps": {
+        "carry": -0.5526024479166622,
+        "constant": 1.5544424393982748,
+        "fitted_history": 0.02335701562500958,
+        "matched": 1.6366551217626377,
+        "metadata": 1.4640249947916573,
+        "weighted": 1.4848764246073323
+      },
+      "ms": [
+        48.759125374999996,
+        46.95675825
+      ],
+      "repo": "asottile__dead",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "asottile__dead-24"
+    },
+    {
+      "active": [
+        1011,
+        1024
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 24,
+      "gaps": {
+        "carry": -0.7120635468750081,
+        "constant": 0.4205391361017067,
+        "fitted_history": -0.22556406770832638,
+        "matched": 0.4492424875715495,
+        "metadata": -0.007987671874992941,
+        "weighted": 0.3744722003501605
+      },
+      "ms": [
+        55.966647625,
+        54.741643999999994
+      ],
+      "repo": "beetbox__beets",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "beetbox__beets-3868"
+    },
+    {
+      "active": [
+        726,
+        667
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 371,
+      "gaps": {
+        "carry": 1.239532494791682,
+        "constant": 0.39725728355844153,
+        "fitted_history": 0.8689237395833302,
+        "matched": 0.3498486296564478,
+        "metadata": 0.07662684895833394,
+        "weighted": 0.4676966760865105
+      },
+      "ms": [
+        46.228739874999995,
+        43.794942375
+      ],
+      "repo": "zopefoundation__DocumentTemplate",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "zopefoundation__DocumentTemplate-55"
+    },
+    {
+      "active": [
+        998,
+        946
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 88,
+      "gaps": {
+        "carry": 1.5260258333333425,
+        "constant": 0.3573814849940712,
+        "fitted_history": 1.268045098958332,
+        "matched": 0.29443028743598293,
+        "metadata": -0.018129020833328013,
+        "weighted": 0.45302200751444033
+      },
+      "ms": [
+        55.192079125,
+        53.467900375
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-6565"
+    },
+    {
+      "active": [
+        822,
+        790
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 299,
+      "gaps": {
+        "carry": 1.9053200364583347,
+        "constant": 1.335785275667947,
+        "fitted_history": 1.685670833333326,
+        "matched": 1.3026951077313556,
+        "metadata": 1.0936382031250034,
+        "weighted": 1.3732079451801678
+      },
+      "ms": [
+        48.706275999999995,
+        47.761002999999995
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-2133"
+    },
+    {
+      "active": [
+        1018,
+        1007
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 88,
+      "gaps": {
+        "carry": 0.10229499479166293,
+        "constant": 0.13000624969899255,
+        "fitted_history": -0.014189015624999968,
+        "matched": 0.11989859386378243,
+        "metadata": -0.1456396979166641,
+        "weighted": 0.14122878692414867
+      },
+      "ms": [
+        55.527726875,
+        55.392567125
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-8690"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 74,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.06961235051827484,
+        "fitted_history": -0.21672571354167758,
+        "matched": 0.06006481472208863,
+        "metadata": -0.23419528645832344,
+        "weighted": 0.08478038956802589
+      },
+      "ms": [
+        54.5717115,
+        54.575612875
+      ],
+      "repo": "joke2k__faker",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "joke2k__faker-1569"
+    },
+    {
+      "active": [
+        1024,
+        1011
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 74,
+      "gaps": {
+        "carry": -0.9006140833333447,
+        "constant": 0.692955798846735,
+        "fitted_history": -0.6858468281250012,
+        "matched": 0.7214743718081055,
+        "metadata": -0.20107071354166806,
+        "weighted": 0.6539372718536349
+      },
+      "ms": [
+        55.12785725,
+        56.322034124999995
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-3935"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 47,
+      "gaps": {
+        "carry": 0.0,
+        "constant": -0.01935582553811157,
+        "fitted_history": -0.15015725520833456,
+        "matched": -0.03056921483483771,
+        "metadata": -0.27505766666666887,
+        "weighted": -0.0011013098570109084
+      },
+      "ms": [
+        55.1445795,
+        55.101600624999996
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-7432"
+    },
+    {
+      "active": [
+        1017,
+        1017
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 40,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.28733725798363535,
+        "fitted_history": 0.0006970729166724254,
+        "matched": 0.2872933523299349,
+        "metadata": -0.0010769791666689343,
+        "weighted": 0.2871860927582574
+      },
+      "ms": [
+        56.261558,
+        56.2424135
+      ],
+      "repo": "sdispater__pendulum",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "sdispater__pendulum-726"
+    },
+    {
+      "active": [
+        852,
+        790
+      ],
+      "cohort": "fresh",
+      "covered": false,
+      "eligible": 436,
+      "gaps": {
+        "carry": null,
+        "constant": null,
+        "fitted_history": null,
+        "matched": null,
+        "metadata": null,
+        "weighted": null
+      },
+      "ms": [
+        50.537404124999995,
+        48.429041624999996
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-4125"
+    },
+    {
+      "active": [
+        1023,
+        1023
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 40,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.1830522282000743,
+        "fitted_history": -0.11187811458333385,
+        "matched": 0.17740111427108207,
+        "metadata": -0.13861841145833864,
+        "weighted": 0.19103725379366457
+      },
+      "ms": [
+        55.99560099999999,
+        55.985131749999994
+      ],
+      "repo": "iterative__dvc",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "iterative__dvc-9138"
+    },
+    {
+      "active": [
+        773,
+        962
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 260,
+      "gaps": {
+        "carry": -6.694405104166663,
+        "constant": -3.8783179570336275,
+        "fitted_history": -6.341456895833339,
+        "matched": -3.7717872949709985,
+        "metadata": -4.08127230729167,
+        "weighted": -4.051741494706404
+      },
+      "ms": [
+        48.10208725,
+        54.835916
+      ],
+      "repo": "TheFriendlyCoder__pyjen",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 0,
+        "fitted_history": 0,
+        "matched": 0,
+        "metadata": 0,
+        "weighted": 0
+      },
+      "task": "TheFriendlyCoder__pyjen-136"
+    },
+    {
+      "active": [
+        936,
+        809
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 220,
+      "gaps": {
+        "carry": 4.323788359375008,
+        "constant": 2.9875846545557048,
+        "fitted_history": 3.6568830052083356,
+        "matched": 2.917859234196268,
+        "metadata": 2.6134659114583343,
+        "weighted": 3.101092153996064
+      },
+      "ms": [
+        54.05598625,
+        49.185384375
+      ],
+      "repo": "zopefoundation__DateTime",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "zopefoundation__DateTime-42"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 20,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.09297428323369633,
+        "fitted_history": -0.13060367187500077,
+        "matched": 0.058929111442934584,
+        "metadata": -0.1559667500000046,
+        "weighted": 0.1292201650083269
+      },
+      "ms": [
+        54.521498625,
+        54.5174525
+      ],
+      "repo": "cloudtools__stacker",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "cloudtools__stacker-646"
+    },
+    {
+      "active": [
+        853,
+        806
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 298,
+      "gaps": {
+        "carry": 1.6979783854166683,
+        "constant": 1.5716030516989994,
+        "fitted_history": 1.8290088229166699,
+        "matched": 1.4740870067274225,
+        "metadata": 1.2512407187499903,
+        "weighted": 1.6716843298018007
+      },
+      "ms": [
+        49.9776375,
+        48.328256625
+      ],
+      "repo": "PyCQA__flake8-bugbear",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "PyCQA__flake8-bugbear-129"
+    },
+    {
+      "active": [
+        796,
+        642
+      ],
+      "cohort": "early",
+      "covered": false,
+      "eligible": 450,
+      "gaps": {
+        "carry": null,
+        "constant": null,
+        "fitted_history": null,
+        "matched": null,
+        "metadata": null,
+        "weighted": null
+      },
+      "ms": [
+        48.422377,
+        42.849281375
+      ],
+      "repo": "netaddr__netaddr",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "netaddr__netaddr-225"
+    },
+    {
+      "active": [
+        1024,
+        990
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 41,
+      "gaps": {
+        "carry": -0.06343292187500538,
+        "constant": -0.26973113977707275,
+        "fitted_history": -0.38028641145833575,
+        "matched": -0.4023182269143433,
+        "metadata": -0.6708370260416601,
+        "weighted": -0.14160829267868857
+      },
+      "ms": [
+        54.570925124999995,
+        54.59354475
+      ],
+      "repo": "hsahovic__poke-env",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 0,
+        "fitted_history": 0,
+        "matched": 0,
+        "metadata": 0,
+        "weighted": 0
+      },
+      "task": "hsahovic__poke-env-153"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 29,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.1801636910564073,
+        "fitted_history": -0.08580207291666397,
+        "matched": 0.15709281404391406,
+        "metadata": -0.10569163020833372,
+        "weighted": 0.20329187913094945
+      },
+      "ms": [
+        55.172413125,
+        55.194738625
+      ],
+      "repo": "pylint-dev__astroid",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "pylint-dev__astroid-1978"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 25,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.24244908817811647,
+        "fitted_history": 0.00017489583333940573,
+        "matched": 0.24335155714977438,
+        "metadata": 0.004134364583336492,
+        "weighted": 0.24317665113371437
+      },
+      "ms": [
+        55.165308249999995,
+        55.142480625
+      ],
+      "repo": "tobymao__sqlglot",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "tobymao__sqlglot-2023"
+    },
+    {
+      "active": [
+        1023,
+        1022
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 29,
+      "gaps": {
+        "carry": -0.0770262031250013,
+        "constant": 0.19127362435500056,
+        "fitted_history": -0.06668153645833286,
+        "matched": 0.19983593569162814,
+        "metadata": -0.03780079166667605,
+        "weighted": 0.1831294229786124
+      },
+      "ms": [
+        55.940003,
+        55.977072375
+      ],
+      "repo": "asottile__add-trailing-comma",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "asottile__add-trailing-comma-8"
+    },
+    {
+      "active": [
+        1022,
+        998
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 101,
+      "gaps": {
+        "carry": -0.03736984375000674,
+        "constant": 0.1737265179214693,
+        "fitted_history": -0.006365942708328021,
+        "matched": 0.175424218906161,
+        "metadata": -0.029592385416663092,
+        "weighted": 0.17207195273080195
+      },
+      "ms": [
+        55.99863275,
+        55.769217375
+      ],
+      "repo": "hylang__hy",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "hylang__hy-2522"
+    },
+    {
+      "active": [
+        1024,
+        1021
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 40,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.09543044722839805,
+        "fitted_history": 0.015124015624991216,
+        "matched": 0.09135057573161291,
+        "metadata": -0.01869058854165928,
+        "weighted": 0.058170102094867275
+      },
+      "ms": [
+        55.319039499999995,
+        56.272940625
+      ],
+      "repo": "lifeomic__phc-sdk-py",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "lifeomic__phc-sdk-py-69"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 81,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.2505601109143873,
+        "fitted_history": -0.04233455729166735,
+        "matched": 0.2524284571831872,
+        "metadata": 0.0085592135416519,
+        "weighted": 0.2459842757522749
+      },
+      "ms": [
+        55.298306249999996,
+        55.286274125
+      ],
+      "repo": "tobymao__sqlglot",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "tobymao__sqlglot-3326"
+    },
+    {
+      "active": [
+        990,
+        925
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 114,
+      "gaps": {
+        "carry": 2.273612473958316,
+        "constant": 2.0070489892257335,
+        "fitted_history": 1.8302966041666622,
+        "matched": 1.1677252946589722,
+        "metadata": 1.0284668750000137,
+        "weighted": 2.069985791925317
+      },
+      "ms": [
+        54.812966874999994,
+        52.54044225
+      ],
+      "repo": "reframe-hpc__reframe",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "reframe-hpc__reframe-2788"
+    },
+    {
+      "active": [
+        832,
+        831
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 235,
+      "gaps": {
+        "carry": -0.7586016562500006,
+        "constant": -0.31773096853285543,
+        "fitted_history": -0.1147348229166667,
+        "matched": 0.3063486211781731,
+        "metadata": 0.16722703124999327,
+        "weighted": -0.39018288210741203
+      },
+      "ms": [
+        53.825473249999995,
+        49.253572
+      ],
+      "repo": "hgrecco__pint-pandas",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 0,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 0
+      },
+      "task": "hgrecco__pint-pandas-204"
+    },
+    {
+      "active": [
+        1024,
+        1024
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 28,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.03175572727233483,
+        "fitted_history": -0.21871689062500366,
+        "matched": -0.18241004086189577,
+        "metadata": -0.31771718750000133,
+        "weighted": 0.06554584545678621
+      },
+      "ms": [
+        54.793428875,
+        54.7865215
+      ],
+      "repo": "svenevs__ci_exec",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 0,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "svenevs__ci_exec-29"
+    },
+    {
+      "active": [
+        1018,
+        1018
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 35,
+      "gaps": {
+        "carry": 0.00880620312499758,
+        "constant": 0.17429297621334544,
+        "fitted_history": 0.033708671875011476,
+        "matched": 0.16978453677132738,
+        "metadata": 0.0021178854166592487,
+        "weighted": 0.1761758920058443
+      },
+      "ms": [
+        55.46627375,
+        55.457523625
+      ],
+      "repo": "mkdocs__mkdocs",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "mkdocs__mkdocs-2916"
+    },
+    {
+      "active": [
+        999,
+        1012
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 44,
+      "gaps": {
+        "carry": -0.30098046875000506,
+        "constant": -0.07329993362796272,
+        "fitted_history": -0.13137750520834146,
+        "matched": 0.12958400158012343,
+        "metadata": 0.0,
+        "weighted": -0.10665196074168135
+      },
+      "ms": [
+        55.2677955,
+        55.678853124999996
+      ],
+      "repo": "alanmcruickshank__sqlfluff",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 0,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 0
+      },
+      "task": "alanmcruickshank__sqlfluff-188"
+    },
+    {
+      "active": [
+        998,
+        966
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 65,
+      "gaps": {
+        "carry": 1.080097302083324,
+        "constant": 0.8772955458774117,
+        "fitted_history": 0.9560407500000068,
+        "matched": 0.14922707032355373,
+        "metadata": 0.0,
+        "weighted": 0.9969824965096086
+      },
+      "ms": [
+        55.801583,
+        54.650022375
+      ],
+      "repo": "pre-commit__pre-commit",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "pre-commit__pre-commit-1364"
+    },
+    {
+      "active": [
+        970,
+        966
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 174,
+      "gaps": {
+        "carry": -2.1077761770833376,
+        "constant": -1.1946500127711501,
+        "fitted_history": -1.8300808906250055,
+        "matched": 0.18155796158563905,
+        "metadata": -0.06615705729167587,
+        "weighted": -1.2068414684154538
+      },
+      "ms": [
+        54.73179225,
+        54.671569625
+      ],
+      "repo": "TheFriendlyCoder__friendlypins",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 0,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 0
+      },
+      "task": "TheFriendlyCoder__friendlypins-77"
+    },
+    {
+      "active": [
+        938,
+        934
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 140,
+      "gaps": {
+        "carry": -0.2166435468749981,
+        "constant": 0.038378635067311234,
+        "fitted_history": -0.0605003906250019,
+        "matched": 0.2049046716048994,
+        "metadata": 0.030399593749997678,
+        "weighted": 0.08177790202114894
+      },
+      "ms": [
+        54.04164725,
+        53.961005
+      ],
+      "repo": "networkx__networkx",
+      "routes": {
+        "carry": 0,
+        "close": 0,
+        "constant": 0,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 0
+      },
+      "task": "networkx__networkx-5894"
+    },
+    {
+      "active": [
+        854,
+        852
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 288,
+      "gaps": {
+        "carry": 0.8148710364583351,
+        "constant": 0.7330832217919134,
+        "fitted_history": 0.6531368020833312,
+        "matched": 0.3175929809599152,
+        "metadata": 0.198486859374988,
+        "weighted": 0.8007231920463258
+      },
+      "ms": [
+        50.431729624999996,
+        50.340676625
+      ],
+      "repo": "python-cmd2__cmd2",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "python-cmd2__cmd2-681"
+    },
+    {
+      "active": [
+        693,
+        664
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 365,
+      "gaps": {
+        "carry": -6.004855437499998,
+        "constant": -3.957090388772104,
+        "fitted_history": -4.963510953125002,
+        "matched": 0.7191603434872422,
+        "metadata": 0.9324120989583378,
+        "weighted": -1.8084900530952783
+      },
+      "ms": [
+        44.647908625,
+        43.698402124999994
+      ],
+      "repo": "reframe-hpc__reframe",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 0,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 0
+      },
+      "task": "reframe-hpc__reframe-2999"
+    },
+    {
+      "active": [
+        987,
+        983
+      ],
+      "cohort": "early",
+      "covered": true,
+      "eligible": 71,
+      "gaps": {
+        "carry": 0.14319671875000495,
+        "constant": 0.28775072662319656,
+        "fitted_history": 0.2694386197916714,
+        "matched": 0.2560888528754627,
+        "metadata": 0.00381612500000017,
+        "weighted": 0.31853700462833356
+      },
+      "ms": [
+        54.972629749999996,
+        54.75410125
+      ],
+      "repo": "solegalli__feature_engine",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "solegalli__feature_engine-266"
+    },
+    {
+      "active": [
+        749,
+        718
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 341,
+      "gaps": {
+        "carry": 0.8543364999999881,
+        "constant": 1.1247536576051937,
+        "fitted_history": 0.9127109114583334,
+        "matched": 1.1638803597319505,
+        "metadata": 1.0265784531249906,
+        "weighted": 1.088034221353987
+      },
+      "ms": [
+        47.0255855,
+        46.36828625
+      ],
+      "repo": "pydantic__pydantic",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "pydantic__pydantic-4884"
+    },
+    {
+      "active": [
+        1010,
+        1007
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 80,
+      "gaps": {
+        "carry": 0.0,
+        "constant": 0.2699572264753647,
+        "fitted_history": 0.03425729687501189,
+        "matched": 0.2673577702843533,
+        "metadata": -0.01144321875000287,
+        "weighted": 0.26642653265156224
+      },
+      "ms": [
+        56.468076249999996,
+        56.168617499999996
+      ],
+      "repo": "tefra__xsdata",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "tefra__xsdata-358"
+    },
+    {
+      "active": [
+        1016,
+        1010
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 88,
+      "gaps": {
+        "carry": 0.08753091666667245,
+        "constant": 0.04314799093411203,
+        "fitted_history": 0.056256031250001115,
+        "matched": 0.026715623281450232,
+        "metadata": 0.015193026041664837,
+        "weighted": 0.05311460058628893
+      },
+      "ms": [
+        56.28791125,
+        56.276322625
+      ],
+      "repo": "tylerwince__pydbg",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "tylerwince__pydbg-4"
+    },
+    {
+      "active": [
+        1023,
+        1022
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 54,
+      "gaps": {
+        "carry": -0.12064403645834432,
+        "constant": 0.1638857492972941,
+        "fitted_history": -0.10043741666667216,
+        "matched": 0.18566144356481154,
+        "metadata": -0.024783973958335537,
+        "weighted": 0.1508545416671333
+      },
+      "ms": [
+        55.986307499999995,
+        56.014025874999994
+      ],
+      "repo": "shaarli__python-shaarli-client",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "shaarli__python-shaarli-client-54"
+    },
+    {
+      "active": [
+        677,
+        658
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 414,
+      "gaps": {
+        "carry": 0.5785345052083457,
+        "constant": 0.5877443955437511,
+        "fitted_history": 0.6060775468749924,
+        "matched": 0.5417991660847459,
+        "metadata": 0.3762763125000035,
+        "weighted": 0.6325389837488214
+      },
+      "ms": [
+        44.31586575,
+        43.624799124999996
+      ],
+      "repo": "Backblaze__B2_Command_Line_Tool",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "Backblaze__B2_Command_Line_Tool-307"
+    },
+    {
+      "active": [
+        916,
+        882
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 269,
+      "gaps": {
+        "carry": 1.3721184531249975,
+        "constant": 1.1363476788567453,
+        "fitted_history": 1.5609952864583363,
+        "matched": 0.9769828525670203,
+        "metadata": 0.6705691927083421,
+        "weighted": 1.2769712588328859
+      },
+      "ms": [
+        52.4126075,
+        51.251134
+      ],
+      "repo": "scrapy__scrapy",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 1,
+        "weighted": 1
+      },
+      "task": "scrapy__scrapy-5118"
+    },
+    {
+      "active": [
+        862,
+        867
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 230,
+      "gaps": {
+        "carry": 0.9157160364583348,
+        "constant": 0.2850979072196749,
+        "fitted_history": 0.8154392760416656,
+        "matched": 0.014131764601150176,
+        "metadata": -0.27711993229166865,
+        "weighted": 0.3149367664811001
+      },
+      "ms": [
+        50.579639875,
+        50.998202
+      ],
+      "repo": "pydantic__pydantic",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "pydantic__pydantic-860"
+    },
+    {
+      "active": [
+        950,
+        952
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 145,
+      "gaps": {
+        "carry": 1.0584134895833373,
+        "constant": 0.4920874822447566,
+        "fitted_history": 1.1844056822916826,
+        "matched": 0.25276524397040157,
+        "metadata": 0.004879010416665608,
+        "weighted": 0.7307541149718928
+      },
+      "ms": [
+        53.891791125,
+        53.9518385
+      ],
+      "repo": "pydantic__pydantic",
+      "routes": {
+        "carry": 1,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 1,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 1
+      },
+      "task": "pydantic__pydantic-610"
+    },
+    {
+      "active": [
+        1024,
+        1017
+      ],
+      "cohort": "fresh",
+      "covered": true,
+      "eligible": 66,
+      "gaps": {
+        "carry": -0.7934359843749945,
+        "constant": -0.09187259343840606,
+        "fitted_history": -0.5148485989583378,
+        "matched": 0.049896702440595214,
+        "metadata": -0.16934504166666642,
+        "weighted": -0.23134700550492207
+      },
+      "ms": [
+        54.90219675,
+        55.944441
+      ],
+      "repo": "sciunto-org__python-bibtexparser",
+      "routes": {
+        "carry": 0,
+        "close": 1,
+        "constant": 1,
+        "fitted_history": 0,
+        "matched": 1,
+        "metadata": 0,
+        "weighted": 0
+      },
+      "task": "sciunto-org__python-bibtexparser-162"
+    }
+  ],
+  "signed_gap_mae_ms": {
+    "carry": 0.5742547986111103,
+    "constant": 0.6427052663577087,
+    "fitted_history": 0.5907437584876553,
+    "matched": 0.5647663220441159,
+    "metadata": 0.5477337325424382,
+    "weighted": 0.5889909648075079
+  },
+  "similarity_check": {
+    "compared": 40,
+    "equal_error": 12,
+    "higher_q_less_accurate": 11,
+    "higher_q_more_accurate": 17,
+    "mean_fraction_error_saved": 0.038092107504639976,
+    "ties_q": 16
+  },
+  "transfers": {
+    "early": {
+      "model": {
+        "alpha": [
+          0.6702516171579139,
+          0.7381102101496648
+        ],
+        "beta": [
+          -1.5287183501334325,
+          0.16464481476229637
+        ],
+        "training": 26
+      },
+      "primary": {
+        "changed": 5,
+        "loo_min": -0.2519086467391306,
+        "losses": 3,
+        "lost_ms": 5.800806250000001,
+        "n": 24,
+        "repo_ci": [
+          -0.7111333333333333,
+          0.1313243291666666
+        ],
+        "saved_ms": -0.16957167187500014,
+        "task_ci": [
+          -0.6226920312499997,
+          0.16431796874999982
+        ],
+        "wins": 2,
+        "won_ms": 1.7310861249999974
+      },
+      "training_tasks": 26,
+      "vs_raw": {
+        "changed": 13,
+        "loo_min": -0.18005522282608688,
+        "losses": 6,
+        "lost_ms": 6.024766499999998,
+        "n": 24,
+        "repo_ci": [
+          -0.6345212526227684,
+          0.3185233967881941
+        ],
+        "saved_ms": -0.07114469270833339,
+        "task_ci": [
+          -0.5702290808593743,
+          0.34780859114583307
+        ],
+        "wins": 7,
+        "won_ms": 4.317293874999997
+      }
+    },
+    "fresh": {
+      "model": {
+        "alpha": [
+          0.0,
+          0.0
+        ],
+        "beta": [
+          -2.0266117191568345,
+          0.9185132491882562
+        ],
+        "training": 17
+      },
+      "primary": {
+        "changed": 0,
+        "loo_min": 0.0,
+        "losses": 0,
+        "lost_ms": -0.0,
+        "n": 32,
+        "repo_ci": [
+          0.0,
+          0.0
+        ],
+        "saved_ms": 0.0,
+        "task_ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "won_ms": 0.0
+      },
+      "training_tasks": 18,
+      "vs_raw": {
+        "changed": 12,
+        "loo_min": -0.08192539112903227,
+        "losses": 5,
+        "lost_ms": 2.737356124999998,
+        "n": 32,
+        "repo_ci": [
+          -0.14999913650348284,
+          0.08830613425925916
+        ],
+        "saved_ms": -0.04337895312499995,
+        "task_ci": [
+          -0.16924849921875015,
+          0.07412748564453099
+        ],
+        "wins": 7,
+        "won_ms": 1.3492296249999995
+      }
+    }
+  },
+  "vs_weighted": {
+    "carry": {
+      "changed": 13,
+      "loo_min": 8.581818181829186e-05,
+      "losses": 5,
+      "lost_ms": 1.4088478749999993,
+      "n": 56,
+      "repo_ci": [
+        -0.03955278659179681,
+        0.1374527035416663
+      ],
+      "saved_ms": 0.03226941294642861,
+      "task_ci": [
+        -0.04626888052455354,
+        0.12681371361607155
+      ],
+      "wins": 8,
+      "won_ms": 3.2159350000000018
+    },
+    "close": {
+      "changed": 11,
+      "loo_min": -0.017095677272727337,
+      "losses": 4,
+      "lost_ms": 1.0396648750000068,
+      "n": 56,
+      "repo_ci": [
+        -0.04850617108990149,
+        0.057950150205419375
+      ],
+      "saved_ms": 0.0018211071428570083,
+      "task_ci": [
+        -0.05001306294642936,
+        0.05606254079241067
+      ],
+      "wins": 7,
+      "won_ms": 1.1416468749999993
+    },
+    "constant": {
+      "changed": 1,
+      "loo_min": 0.0,
+      "losses": 0,
+      "lost_ms": -0.0,
+      "n": 56,
+      "repo_ci": [
+        0.0,
+        0.06514026562499975
+      ],
+      "saved_ms": 0.018611504464285642,
+      "task_ci": [
+        0.0,
+        0.05583451339285693
+      ],
+      "wins": 1,
+      "won_ms": 1.042244249999996
+    },
+    "fitted_history": {
+      "changed": 16,
+      "loo_min": -0.02149823636363638,
+      "losses": 6,
+      "lost_ms": 1.4127492499999974,
+      "n": 56,
+      "repo_ci": [
+        -0.04714750634832643,
+        0.07127043563281281
+      ],
+      "saved_ms": 0.0007607254464286736,
+      "task_ci": [
+        -0.06396633331473178,
+        0.06521001216517891
+      ],
+      "wins": 10,
+      "won_ms": 1.4553498750000031
+    },
+    "matched": {
+      "changed": 7,
+      "loo_min": -0.0953510477272728,
+      "losses": 4,
+      "lost_ms": 5.662272625,
+      "n": 56,
+      "repo_ci": [
+        -0.28343866105369026,
+        0.0486132034722217
+      ],
+      "saved_ms": -0.07503684598214301,
+      "task_ci": [
+        -0.26525592773437495,
+        0.0452703805245531
+      ],
+      "wins": 3,
+      "won_ms": 1.4602092499999912
+    },
+    "metadata": {
+      "changed": 24,
+      "loo_min": -0.07756132954545453,
+      "losses": 11,
+      "lost_ms": 7.417956875000002,
+      "n": 56,
+      "repo_ci": [
+        -0.2583315342281524,
+        0.13504035341956963
+      ],
+      "saved_ms": -0.032715636160714316,
+      "task_ci": [
+        -0.25662758733258895,
+        0.15063530206473208
+      ],
+      "wins": 13,
+      "won_ms": 5.58588125
+    }
+  }
+}

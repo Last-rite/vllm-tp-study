@@ -1,0 +1,113 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6684,
+        "dense_near_full": 2001,
+        "dense_reusable_tokens": 2147360,
+        "eligible_span": 568,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 281,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        11,
+        44
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K16-1": 1,
+        "K16-any": 1,
+        "K2-1": 1,
+        "K2-any": 1,
+        "K4-1": 1,
+        "K4-any": 1,
+        "K8-1": 1,
+        "K8-any": 1,
+        "changed_multi": 12,
+        "new_exact": 1,
+        "two_after_prefix": 36
+      },
+      "funnel": {
+        "arrivals": 6684,
+        "dense_near_full": 2001,
+        "dense_reusable_tokens": 2147360,
+        "eligible_span": 568,
+        "exact_history": 28,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 182,
+        "two_distinct_nontarget": 75,
+        "two_local_origins": 193
+      },
+      "peak_records_per_worker": [
+        18,
+        24
+      ],
+      "tasks": {
+        "K16-1": [
+          "django__asgiref-320"
+        ],
+        "K16-any": [
+          "django__asgiref-320"
+        ],
+        "K2-1": [
+          "django__asgiref-320"
+        ],
+        "K2-any": [
+          "django__asgiref-320"
+        ],
+        "K4-1": [
+          "django__asgiref-320"
+        ],
+        "K4-any": [
+          "django__asgiref-320"
+        ],
+        "K8-1": [
+          "django__asgiref-320"
+        ],
+        "K8-any": [
+          "django__asgiref-320"
+        ],
+        "changed_multi": [
+          "chriskuehl__rustenv-12"
+        ],
+        "new_exact": [
+          "django__asgiref-320"
+        ],
+        "two_after_prefix": [
+          "Textualize__textual-2692",
+          "chriskuehl__rustenv-12",
+          "django__asgiref-320"
+        ]
+      }
+    }
+  },
+  "families": {
+    "08fa47acf183b2801efa9bf52f9de2a2fec4d0834f547a696fd50ba5ba7c7b1f": {
+      "prior_count": 2,
+      "repo": "chriskuehl__rustenv",
+      "task": "chriskuehl__rustenv-12",
+      "unit": "e30ef4f36ca69764430e8cad891c6802fc554e1919b386579dd5705f24f807ed"
+    },
+    "47b2d7ae325a3065de35f5dd64c5c6dfd959a6a90d27b3550958a92ea6a53967": {
+      "prior_count": 2,
+      "repo": "django__asgiref",
+      "task": "django__asgiref-320",
+      "unit": "557d08e44400d68ae8ea28e13823a2f3a974a73c8b91fe6cfe6d782694bdc84d"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "8869c2c3c6efdb3cb5615835f76dd3cee0a28ad470ddd3852b8e669b6083f50c",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 12,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

@@ -1,0 +1,100 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6775,
+        "dense_near_full": 1666,
+        "dense_reusable_tokens": 1825744,
+        "eligible_span": 491,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 144,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 2
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 5,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "qiboteam__qibo-953"
+        ],
+        "1": [
+          "GSTT-CSC__hazen-363",
+          "qiboteam__qibo-953",
+          "tianocore__edk2-pytool-extensions-125",
+          "wearewhys__magnivore-9"
+        ],
+        "2": [
+          "GSTT-CSC__hazen-363"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6775,
+        "dense_near_full": 1666,
+        "dense_reusable_tokens": 1825744,
+        "eligible_span": 491,
+        "exact_history": 16,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 114,
+        "two_distinct_nontarget": 31,
+        "two_local_origins": 65
+      }
+    }
+  },
+  "families": {
+    "2d3c68c1bc1636ed0ae0354c7eaccbe7cbc0649a2946bcc21cc0b47d306eea1e": {
+      "prior_count": 1,
+      "repo": "tianocore__edk2-pytool-extensions",
+      "task": "tianocore__edk2-pytool-extensions-125",
+      "unit": "5cdcba15cdc6e287949870087f5c7d6b361ce46ca1b48cfa43a53a07a9d99b02"
+    },
+    "30af815de308513cea533814abc3342d55a347be14d0ef967b66a6ae898fe711": {
+      "prior_count": 2,
+      "repo": "GSTT-CSC__hazen",
+      "task": "GSTT-CSC__hazen-363",
+      "unit": "87cb89d1d0e26ff08ac99facf8a8042716b8c73593552b70a9c3e5d4c3010e5f"
+    },
+    "6a4258e2eb0d852aa41daebc485963726fec2c8c48d17a0e8cb669efb055b86a": {
+      "prior_count": 1,
+      "repo": "wearewhys__magnivore",
+      "task": "wearewhys__magnivore-9",
+      "unit": "b26c65121a724f0787ac3dab3be56402eb5dc73303fd4c965772713c66f39d79"
+    },
+    "a6186409fd8dd7c2ade3b769c0c75c073b8467df0fce2b1c9d9f0344781b24e8": {
+      "prior_count": 1,
+      "repo": "GSTT-CSC__hazen",
+      "task": "GSTT-CSC__hazen-363",
+      "unit": "87cb89d1d0e26ff08ac99facf8a8042716b8c73593552b70a9c3e5d4c3010e5f"
+    },
+    "af6dcda6c9a70d8656fa29d7319aa3bad6159eab400f4456fce37960fbbc7996": {
+      "prior_count": 1,
+      "repo": "qiboteam__qibo",
+      "task": "qiboteam__qibo-953",
+      "unit": "5e340e79c947c1efa190d079cc95f40de8d6d3caafecd7b830a9f1d63eb2faf6"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "cfd72f593fc7a7e6c9299f6e9617a7d6f654d3accac2e5aa3e5abf675e89452d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 16,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

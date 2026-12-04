@@ -1,0 +1,231 @@
+{
+  "candidates": [
+    {
+      "chunk": 7,
+      "id": "09b491b96fbfbff563920402c912f06c955aebc9c8a435e2e3905a15bcc58824",
+      "length": 1199,
+      "pos": 13,
+      "repo": "cdent__gabbi",
+      "row": 1821,
+      "shard": 3,
+      "task": "cdent__gabbi-186",
+      "unit": "6c148bb612a7e45ad19cac8612cb62bd9768defd69d4173a439e5cf5eb72c7ae"
+    },
+    {
+      "chunk": 7,
+      "id": "0901742b5a94a7b611b36a6fff6d48ce5211859323d44f776773f99774f90beb",
+      "length": 1118,
+      "pos": 15,
+      "repo": "dlce-eva__python-nexus",
+      "row": 1978,
+      "shard": 3,
+      "task": "dlce-eva__python-nexus-27",
+      "unit": "6e9a6a53f22d695298ed2ead02219d5dd4baf0b84ed9744bd42130b7bd8fda33"
+    },
+    {
+      "chunk": 7,
+      "id": "2a873d2f4287b336a56874a62ef377457e64afe875ddc23d8e0c45f7a53b255e",
+      "length": 761,
+      "pos": 45,
+      "repo": "dlce-eva__python-nexus",
+      "row": 2000,
+      "shard": 3,
+      "task": "dlce-eva__python-nexus-27",
+      "unit": "20d2705070607f11c95f059ece5c6b3c9f2bb1713ef8ab6004435ae159012b41"
+    },
+    {
+      "chunk": 7,
+      "id": "016efb6abff90fe34464220f5ad86eb89a7cb668a354100f48f1e97a8d90806d",
+      "length": 641,
+      "pos": 57,
+      "repo": "cekit__cekit",
+      "row": 1882,
+      "shard": 3,
+      "task": "cekit__cekit-532",
+      "unit": "4d778e22bf4bdf6b247a9b011bb8036dd34e1dbe48a3251fcc0c993a26d15239"
+    },
+    {
+      "chunk": 7,
+      "id": "09fc4a720ea7c071eb117ba709a0dcb83b18e9496bffc401c34f63d1680d79f3",
+      "length": 367,
+      "pos": 93,
+      "repo": "cdent__gabbi",
+      "row": 1836,
+      "shard": 3,
+      "task": "cdent__gabbi-186",
+      "unit": "748d12ca83490f12ed3d09e74079fb430628f813e02896811437e8d88c0dd953"
+    },
+    {
+      "chunk": 7,
+      "id": "10b0a47a1ddb3a69531ee6e7618fb0920cada17217740628f32703bd15351d89",
+      "length": 1081,
+      "pos": 9,
+      "repo": "cekit__cekit",
+      "row": 1854,
+      "shard": 3,
+      "task": "cekit__cekit-532",
+      "unit": "00eafa5db2471534039115c33e03e7af67e21605121104b0b093756a3492dc49"
+    },
+    {
+      "chunk": 7,
+      "id": "01605035218f1be911344ccdc8c2b775badf867c1960e99fc3aac2e518b6a571",
+      "length": 1103,
+      "pos": 35,
+      "repo": "emsig__emg3d",
+      "row": 2040,
+      "shard": 3,
+      "task": "emsig__emg3d-325",
+      "unit": "d16e1448bafcd4dca608181cf4974bc3c2841d0ec66359fad4971c0fccc6f325"
+    },
+    {
+      "chunk": 7,
+      "id": "26e86b0576b5fa4b9463ccb9b599a0dffb53cf740ec3680ea3131869f2972463",
+      "length": 738,
+      "pos": 19,
+      "repo": "asottile__pyupgrade",
+      "row": 1796,
+      "shard": 3,
+      "task": "asottile__pyupgrade-611",
+      "unit": "7633455f8114fda2bdef03ce1681dc22d7c0ef88de218adabc5e6b3510656d2f"
+    }
+  ],
+  "chunk": 7,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2456,
+        "arrivals": 6391,
+        "at_least_1024_rows": 70,
+        "distinct_origins": 132,
+        "dual_changed": 75,
+        "outside_prefix": 130
+      },
+      "repositories": [
+        "cdent__gabbi",
+        "cekit__cekit",
+        "dlce-eva__python-nexus",
+        "emsig__emg3d"
+      ],
+      "tasks": [
+        "cdent__gabbi-186",
+        "cekit__cekit-532",
+        "dlce-eva__python-nexus-27",
+        "emsig__emg3d-325"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2456,
+        "arrivals": 6391,
+        "at_least_1024_rows": 116,
+        "distinct_origins": 858,
+        "dual_changed": 195,
+        "outside_prefix": 407
+      },
+      "repositories": [
+        "cdent__gabbi",
+        "cekit__cekit",
+        "dlce-eva__python-nexus",
+        "emsig__emg3d"
+      ],
+      "tasks": [
+        "cdent__gabbi-186",
+        "cekit__cekit-532",
+        "dlce-eva__python-nexus-27",
+        "emsig__emg3d-325"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2456,
+        "arrivals": 6391,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 36,
+        "dual_changed": 25,
+        "outside_prefix": 36
+      },
+      "repositories": [
+        "cekit__cekit",
+        "dlce-eva__python-nexus",
+        "emsig__emg3d"
+      ],
+      "tasks": [
+        "cekit__cekit-532",
+        "dlce-eva__python-nexus-27",
+        "emsig__emg3d-325"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2456,
+        "arrivals": 6391,
+        "at_least_1024_rows": 103,
+        "distinct_origins": 779,
+        "dual_changed": 167,
+        "outside_prefix": 400
+      },
+      "repositories": [
+        "asottile__pyupgrade",
+        "cdent__gabbi",
+        "cekit__cekit",
+        "dlce-eva__python-nexus",
+        "emsig__emg3d"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-611",
+        "cdent__gabbi-186",
+        "cekit__cekit-532",
+        "dlce-eva__python-nexus-27",
+        "emsig__emg3d-325"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2456,
+        "arrivals": 6391,
+        "at_least_1024_rows": 65,
+        "distinct_origins": 98,
+        "dual_changed": 65,
+        "outside_prefix": 98
+      },
+      "repositories": [
+        "cdent__gabbi",
+        "cekit__cekit",
+        "dlce-eva__python-nexus"
+      ],
+      "tasks": [
+        "cdent__gabbi-186",
+        "cekit__cekit-532",
+        "dlce-eva__python-nexus-27"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2456,
+        "arrivals": 6391,
+        "at_least_1024_rows": 109,
+        "distinct_origins": 772,
+        "dual_changed": 158,
+        "outside_prefix": 370
+      },
+      "repositories": [
+        "cdent__gabbi",
+        "cekit__cekit",
+        "dlce-eva__python-nexus",
+        "emsig__emg3d"
+      ],
+      "tasks": [
+        "cdent__gabbi-186",
+        "cekit__cekit-532",
+        "dlce-eva__python-nexus-27",
+        "emsig__emg3d-325"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "9be08bd405f98e75af000ab76e67258313845e48afb3c042c596935470759a04",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

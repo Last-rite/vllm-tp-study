@@ -1,0 +1,117 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 9096,
+        "dense_near_full": 2238,
+        "dense_reusable_tokens": 2400608,
+        "eligible_span": 485,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 227,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 13,
+        "2": 41
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-4125",
+          "iterative__dvc-4538",
+          "iterative__dvc-4747",
+          "joblib__joblib-1165"
+        ],
+        "1": [
+          "iterative__dvc-4125",
+          "iterative__dvc-4538",
+          "iterative__dvc-4747",
+          "joblib__joblib-1165"
+        ],
+        "2": [
+          "iterative__dvc-4125",
+          "iterative__dvc-4538",
+          "iterative__dvc-4747"
+        ]
+      },
+      "funnel": {
+        "arrivals": 9096,
+        "dense_near_full": 2238,
+        "dense_reusable_tokens": 2400608,
+        "eligible_span": 485,
+        "exact_history": 50,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 173,
+        "two_distinct_nontarget": 110,
+        "two_local_origins": 169
+      }
+    }
+  },
+  "families": {
+    "0201a21319b8e210d1eba0d742c3562393c937770d313b0f69ebcdd8c09cbafc": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4125",
+      "unit": "d52780cce68c4a00596e1d61726b5d065436691eb2d1c0782659ab713088c3c0"
+    },
+    "0402f6e56f2b40868abc7b8ca835b66e2cada696a1c652f77ca953f919b5a690": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4747",
+      "unit": "5e9707aab02711305b45b1f5f62e662028ba7e66080ab42f68ead8b2cd841bc7"
+    },
+    "1e543daab29c35176bc07a7b434cd77efe7c2352323d7113614af56514d1be5d": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4538",
+      "unit": "ec15c1426685876b353f8b67cd796b9e90588898150d51e890b53ee8d7ec50eb"
+    },
+    "24cce807913f250f533cb53f0e179db089a7a231ee7a878547b2cefad0f6d3c6": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4125",
+      "unit": "d52780cce68c4a00596e1d61726b5d065436691eb2d1c0782659ab713088c3c0"
+    },
+    "746b3a764ae430e814ceae9484b7904907dde3a711abde8afefa675a83dad810": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4538",
+      "unit": "ec15c1426685876b353f8b67cd796b9e90588898150d51e890b53ee8d7ec50eb"
+    },
+    "9d13b3e3837ac73d7376183c3bd72f73a0aed8a556b2142555953b803d40948c": {
+      "prior_count": 1,
+      "repo": "joblib__joblib",
+      "task": "joblib__joblib-1165",
+      "unit": "ce7ba72a87d3526db3105997d8c5468ce6c5afc572231c01f20030ed86f231ab"
+    },
+    "d17653b8aa30f84dcfab99e7b15e180f0ff86a2c4ad1e050e333c5d189c5418a": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4747",
+      "unit": "5e9707aab02711305b45b1f5f62e662028ba7e66080ab42f68ead8b2cd841bc7"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "f8fb58b4c3b3d4d8ad65e07622ca09f2dae241c546e17d9194029e153c84d139",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 4,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

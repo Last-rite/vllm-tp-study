@@ -1,0 +1,277 @@
+{
+  "candidates": [
+    {
+      "chunk": 10,
+      "id": "10b7ba7c0c75439430e5a12e7c90646784dfd0b7e58f54588cba49c181eb11cd",
+      "length": 1089,
+      "pos": 17,
+      "repo": "mahmoud__boltons",
+      "row": 2662,
+      "shard": 10,
+      "task": "mahmoud__boltons-205",
+      "unit": "ffb31c8ea9f036566a762582c0537b064a55217526dde5889fa1c7dc77fc9ed1"
+    },
+    {
+      "chunk": 10,
+      "id": "0e29fc3fa579afa8fb9f04299066568e339e18e9fd8301e410c07d599b2e572c",
+      "length": 369,
+      "pos": 117,
+      "repo": "linw1995__data_extractor",
+      "row": 2628,
+      "shard": 10,
+      "task": "linw1995__data_extractor-22",
+      "unit": "0bf3c05d99cf2ff421011d7d7483406376d7712f4b441f06f2c99c5a760f498b"
+    },
+    {
+      "chunk": 10,
+      "id": "13c71eadbdd9aec967c31c2b1ca3d436de2f38dd05663d8c4e20dba5a4334859",
+      "length": 1095,
+      "pos": 11,
+      "repo": "jupyter__nbformat",
+      "row": 2587,
+      "shard": 10,
+      "task": "jupyter__nbformat-173",
+      "unit": "7473babec19b4f3c1260a11ca74ac37ab9d391b08d4958511771b3696518918d"
+    },
+    {
+      "chunk": 10,
+      "id": "1440f79d5d6c1c85584280f5588bd1bef1ecc1a13ae743c626eea77cbab3c0df",
+      "length": 1130,
+      "pos": 5,
+      "repo": "planetlabs__planet-client-python",
+      "row": 2767,
+      "shard": 10,
+      "task": "planetlabs__planet-client-python-389",
+      "unit": "687fe7376d98637ba6273ea7930a01c8494ce063500045120e19ce65f3ca9dee"
+    },
+    {
+      "chunk": 10,
+      "id": "8dd55186b7893d9019d4742b53674f558a418552f3dfa970a7f554e045b251e8",
+      "length": 988,
+      "pos": 17,
+      "repo": "planetlabs__planet-client-python",
+      "row": 2750,
+      "shard": 10,
+      "task": "planetlabs__planet-client-python-389",
+      "unit": "e28431334ff27168d5beeebe45d45aaf0b225bcc40f259f9ae91637bf0b55440"
+    },
+    {
+      "chunk": 10,
+      "id": "0d7759e0fdfa8fbb292e0b86177206a799acecdd1bdb691901006e3c600dfd99",
+      "length": 1066,
+      "pos": 9,
+      "repo": "pddg__uroboros",
+      "row": 2705,
+      "shard": 10,
+      "task": "pddg__uroboros-29",
+      "unit": "4f5a2f05d4fbf7cd570c2b08b758a071db4dd2e6cc83cb561944dccee6a521a7"
+    },
+    {
+      "chunk": 10,
+      "id": "4ab12b2967266ea417ba89d4ee63a37eb3e95f18065cab05fc9a82312ada052a",
+      "length": 1194,
+      "pos": 73,
+      "repo": "open-contracting__ocds-merge",
+      "row": 2676,
+      "shard": 10,
+      "task": "open-contracting__ocds-merge-22",
+      "unit": "b065d175bcc9eb5dc1d368f2e5a8e9cddfffccb1ed97cd0f6ce5e6d06f3bd464"
+    },
+    {
+      "chunk": 10,
+      "id": "0e29c41a53112ae5cee83958b4bb56ff74fba8d54abe3629e7077aeac4f41ee6",
+      "length": 1108,
+      "pos": 9,
+      "repo": "plotly__dash",
+      "row": 2781,
+      "shard": 10,
+      "task": "plotly__dash-796",
+      "unit": "f5799090174481d04d9ad133e1e31404a100f7a2845e07c3b3322a6542201f6f"
+    },
+    {
+      "chunk": 10,
+      "id": "c840fad1b8ef0e2e04bffe3ea14724c29f80435ae0ecf02f56513cab361338dc",
+      "length": 332,
+      "pos": 19,
+      "repo": "jupyter__nbformat",
+      "row": 2585,
+      "shard": 10,
+      "task": "jupyter__nbformat-173",
+      "unit": "c5d3f9f9a3feab68f0de4b9c5635976dea3aa6f66a1531da3a2747fb88be6967"
+    },
+    {
+      "chunk": 10,
+      "id": "3126d2cdcf8a03a44d69fe039e58c21657248d7eeb4f0174343931751803eb34",
+      "length": 995,
+      "pos": 97,
+      "repo": "plotly__dash",
+      "row": 2780,
+      "shard": 10,
+      "task": "plotly__dash-796",
+      "unit": "8311182ad7bf24c7898f6a57a92f4e7b13e5f7d55dc1b83ca052525a9773cb0f"
+    }
+  ],
+  "chunk": 10,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2237,
+        "arrivals": 5028,
+        "at_least_1024_rows": 22,
+        "distinct_origins": 58,
+        "dual_changed": 22,
+        "outside_prefix": 58
+      },
+      "repositories": [
+        "pddg__uroboros",
+        "planetlabs__planet-client-python",
+        "plotly__dash"
+      ],
+      "tasks": [
+        "pddg__uroboros-29",
+        "planetlabs__planet-client-python-389",
+        "plotly__dash-796"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2237,
+        "arrivals": 5028,
+        "at_least_1024_rows": 41,
+        "distinct_origins": 276,
+        "dual_changed": 70,
+        "outside_prefix": 203
+      },
+      "repositories": [
+        "jupyter__nbformat",
+        "linw1995__data_extractor",
+        "mahmoud__boltons",
+        "open-contracting__ocds-merge",
+        "pddg__uroboros",
+        "phanrahan__magma",
+        "planetlabs__planet-client-python",
+        "plotly__dash",
+        "pybel__pybel"
+      ],
+      "tasks": [
+        "jupyter__nbformat-173",
+        "linw1995__data_extractor-22",
+        "mahmoud__boltons-205",
+        "open-contracting__ocds-merge-22",
+        "pddg__uroboros-29",
+        "phanrahan__magma-1091",
+        "planetlabs__planet-client-python-389",
+        "plotly__dash-796",
+        "pybel__pybel-460"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2237,
+        "arrivals": 5028,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 12,
+        "dual_changed": 6,
+        "outside_prefix": 12
+      },
+      "repositories": [
+        "mahmoud__boltons",
+        "plotly__dash"
+      ],
+      "tasks": [
+        "mahmoud__boltons-205",
+        "plotly__dash-796"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2237,
+        "arrivals": 5028,
+        "at_least_1024_rows": 55,
+        "distinct_origins": 296,
+        "dual_changed": 71,
+        "outside_prefix": 222
+      },
+      "repositories": [
+        "jupyter__nbformat",
+        "linw1995__data_extractor",
+        "mahmoud__boltons",
+        "open-contracting__ocds-merge",
+        "pddg__uroboros",
+        "planetlabs__planet-client-python",
+        "plotly__dash"
+      ],
+      "tasks": [
+        "jupyter__nbformat-173",
+        "linw1995__data_extractor-22",
+        "mahmoud__boltons-205",
+        "open-contracting__ocds-merge-22",
+        "pddg__uroboros-29",
+        "planetlabs__planet-client-python-389",
+        "plotly__dash-796"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2237,
+        "arrivals": 5028,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 27,
+        "dual_changed": 8,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "jupyter__nbformat",
+        "mahmoud__boltons",
+        "pddg__uroboros",
+        "planetlabs__planet-client-python",
+        "plotly__dash"
+      ],
+      "tasks": [
+        "jupyter__nbformat-173",
+        "mahmoud__boltons-205",
+        "pddg__uroboros-29",
+        "planetlabs__planet-client-python-389",
+        "plotly__dash-796"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2237,
+        "arrivals": 5028,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 251,
+        "dual_changed": 56,
+        "outside_prefix": 193
+      },
+      "repositories": [
+        "jupyter__nbformat",
+        "linw1995__data_extractor",
+        "mahmoud__boltons",
+        "open-contracting__ocds-merge",
+        "pddg__uroboros",
+        "phanrahan__magma",
+        "planetlabs__planet-client-python",
+        "plotly__dash",
+        "pybel__pybel"
+      ],
+      "tasks": [
+        "jupyter__nbformat-173",
+        "linw1995__data_extractor-22",
+        "mahmoud__boltons-205",
+        "open-contracting__ocds-merge-22",
+        "pddg__uroboros-29",
+        "phanrahan__magma-1091",
+        "planetlabs__planet-client-python-389",
+        "plotly__dash-796",
+        "pybel__pybel-460"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "8f8fda09eb6e84ba2ab457e4d701857426f9060b34bcef66ad51587393855549",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

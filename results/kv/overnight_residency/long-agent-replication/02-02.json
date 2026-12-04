@@ -1,0 +1,211 @@
+{
+  "candidates": [
+    {
+      "chunk": 2,
+      "id": "01bde592ad1ad660f9528ee77d766bdbb6c76b3da41454a8ed4834a474c13cdc",
+      "length": 1230,
+      "pos": 15,
+      "repo": "PyCQA__flake8-bugbear",
+      "row": 547,
+      "shard": 2,
+      "task": "PyCQA__flake8-bugbear-230",
+      "unit": "05841c377092a2202f14437ed64b51f61b558f594dcd56a9abd0d734d1d6899d"
+    },
+    {
+      "chunk": 2,
+      "id": "001ff16604181f8b0b267bdb32f76c6ccc5ac3fcb772a8df72fb0207761c3378",
+      "length": 540,
+      "pos": 27,
+      "repo": "akolar__ogn-lib",
+      "row": 661,
+      "shard": 2,
+      "task": "akolar__ogn-lib-18",
+      "unit": "35c057f76b8d443b8be062b6cadd53688ba2fa07c6a731742eddf5ecb353a763"
+    },
+    {
+      "chunk": 2,
+      "id": "0dc59e9d32646d5ff995314e91b2691e591711914c4db79c1d1d21f9c61d66b4",
+      "length": 299,
+      "pos": 87,
+      "repo": "PyCQA__flake8-bugbear",
+      "row": 571,
+      "shard": 2,
+      "task": "PyCQA__flake8-bugbear-230",
+      "unit": "c63c16fa799a8635fb309745e6794a7d30382b49c2b86161a82339908d8e1e3c"
+    },
+    {
+      "chunk": 2,
+      "id": "2c1ac32200cb1ffad33a95710d7b3230513e1b3b7a332b10f5f4ed0ba8979aa9",
+      "length": 1646,
+      "pos": 37,
+      "repo": "weaveworks__kubediff",
+      "row": 524,
+      "shard": 2,
+      "task": "weaveworks__kubediff-82",
+      "unit": "3aa98f7c040d11cd1186763248b0862a0f7a3b59333414d9ddd07b3b40b2dcbd"
+    },
+    {
+      "chunk": 2,
+      "id": "41ef294d2cef532da03f218057a59cbe798122e92ca4266cbbd93744d2a99d52",
+      "length": 337,
+      "pos": 81,
+      "repo": "asottile__pyupgrade",
+      "row": 741,
+      "shard": 2,
+      "task": "asottile__pyupgrade-104",
+      "unit": "3f8b095f526e3cd0bd5c20f86a61bf9ec801cbd11e2c8eab55eebe842ae1d3e7"
+    },
+    {
+      "chunk": 2,
+      "id": "10e13d9aa34587e5d3b24740dc70942948ec9cc59aae5e3842bee6676dcaa048",
+      "length": 252,
+      "pos": 109,
+      "repo": "AzureAD__azure-activedirectory-library-for-python",
+      "row": 540,
+      "shard": 2,
+      "task": "AzureAD__azure-activedirectory-library-for-python-87",
+      "unit": "722bef2c12eb951a8d797a7bff524c067d710ee148b36ecb2185191eedcf82ad"
+    }
+  ],
+  "chunk": 2,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3896,
+        "arrivals": 8750,
+        "at_least_1024_rows": 30,
+        "distinct_origins": 328,
+        "dual_changed": 137,
+        "outside_prefix": 198
+      },
+      "repositories": [
+        "AzureAD__azure-activedirectory-library-for-python",
+        "PyCQA__flake8-bugbear",
+        "akolar__ogn-lib",
+        "weaveworks__kubediff"
+      ],
+      "tasks": [
+        "AzureAD__azure-activedirectory-library-for-python-87",
+        "PyCQA__flake8-bugbear-230",
+        "akolar__ogn-lib-18",
+        "weaveworks__kubediff-82"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3896,
+        "arrivals": 8750,
+        "at_least_1024_rows": 88,
+        "distinct_origins": 1475,
+        "dual_changed": 420,
+        "outside_prefix": 688
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "akolar__ogn-lib",
+        "asottile__pyupgrade",
+        "weaveworks__kubediff"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-230",
+        "akolar__ogn-lib-18",
+        "asottile__pyupgrade-168",
+        "weaveworks__kubediff-82"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3896,
+        "arrivals": 8750,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 477,
+        "dual_changed": 294,
+        "outside_prefix": 318
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "akolar__ogn-lib"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-230",
+        "akolar__ogn-lib-18"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3896,
+        "arrivals": 8750,
+        "at_least_1024_rows": 106,
+        "distinct_origins": 1292,
+        "dual_changed": 498,
+        "outside_prefix": 767
+      },
+      "repositories": [
+        "AzureAD__azure-activedirectory-library-for-python",
+        "PyCQA__flake8-bugbear",
+        "akolar__ogn-lib",
+        "asottile__pyupgrade",
+        "weaveworks__kubediff"
+      ],
+      "tasks": [
+        "AzureAD__azure-activedirectory-library-for-python-87",
+        "PyCQA__flake8-bugbear-230",
+        "akolar__ogn-lib-18",
+        "asottile__pyupgrade-104",
+        "weaveworks__kubediff-82"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3896,
+        "arrivals": 8750,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 272,
+        "dual_changed": 119,
+        "outside_prefix": 173
+      },
+      "repositories": [
+        "AzureAD__azure-activedirectory-library-for-python",
+        "PyCQA__flake8-bugbear",
+        "akolar__ogn-lib",
+        "weaveworks__kubediff"
+      ],
+      "tasks": [
+        "AzureAD__azure-activedirectory-library-for-python-87",
+        "PyCQA__flake8-bugbear-230",
+        "akolar__ogn-lib-18",
+        "weaveworks__kubediff-82"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3896,
+        "arrivals": 8750,
+        "at_least_1024_rows": 60,
+        "distinct_origins": 1254,
+        "dual_changed": 383,
+        "outside_prefix": 631
+      },
+      "repositories": [
+        "AzureAD__azure-activedirectory-library-for-python",
+        "PyCQA__flake8-bugbear",
+        "akolar__ogn-lib",
+        "asottile__pyupgrade",
+        "weaveworks__kubediff"
+      ],
+      "tasks": [
+        "AzureAD__azure-activedirectory-library-for-python-87",
+        "PyCQA__flake8-bugbear-230",
+        "akolar__ogn-lib-18",
+        "asottile__pyupgrade-168",
+        "weaveworks__kubediff-82"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "c6fe6f0529bab25621594ad64d1caa94499ddadca45e906291c602726b23e52b",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

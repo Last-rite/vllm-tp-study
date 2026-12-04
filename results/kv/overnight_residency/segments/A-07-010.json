@@ -1,0 +1,108 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5935,
+        "dense_near_full": 1733,
+        "dense_reusable_tokens": 1867216,
+        "eligible_span": 265,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 109,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 7,
+        "2": 7
+      },
+      "changed_tasks": {
+        "0": [
+          "DCC-Lab__RayTracing-223",
+          "scrapy__w3lib-192"
+        ],
+        "1": [
+          "scrapy__w3lib-192",
+          "typesafehub__conductr-cli-466",
+          "warpnet__salt-lint-196",
+          "xCDAT__xcdat-257"
+        ],
+        "2": [
+          "scrapy__w3lib-192",
+          "typesafehub__conductr-cli-466"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5935,
+        "dense_near_full": 1733,
+        "dense_reusable_tokens": 1867216,
+        "eligible_span": 265,
+        "exact_history": 25,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 87,
+        "two_distinct_nontarget": 62,
+        "two_local_origins": 73
+      }
+    }
+  },
+  "families": {
+    "28287657d6b879d354ef89adc2e67e34e59d53a9a788e4f2eea81c32b11174f3": {
+      "prior_count": 2,
+      "repo": "typesafehub__conductr-cli",
+      "task": "typesafehub__conductr-cli-466",
+      "unit": "6fc7a4487e5e199d857b0214f75d999c11ed1019e94c9fc3a48a37ab8af5220d"
+    },
+    "410c51b5a35272c7050990c11b2e3d76700b2d18db155f7da18771a4790d2725": {
+      "prior_count": 1,
+      "repo": "warpnet__salt-lint",
+      "task": "warpnet__salt-lint-196",
+      "unit": "c60e7bcb424409b752e8605f4a8861c3fc3cad0018a349766e141ce0cfd904f2"
+    },
+    "47fbcf8785421568be3508d7e8ff7618172df7b165b7b534c4c32c46dd8cd89c": {
+      "prior_count": 1,
+      "repo": "scrapy__w3lib",
+      "task": "scrapy__w3lib-192",
+      "unit": "b80717828aee93c3d93d40a3c54e32431e0b58d9db0180d87177572eb7cf1245"
+    },
+    "61038011cffa836b1367a412c0ba505a53e195cee9166faa15dc999070fa7dd8": {
+      "prior_count": 2,
+      "repo": "scrapy__w3lib",
+      "task": "scrapy__w3lib-192",
+      "unit": "b80717828aee93c3d93d40a3c54e32431e0b58d9db0180d87177572eb7cf1245"
+    },
+    "938de15df4f6797fa57c69a033a3796774682d3d99b737c9faa26d1bbc156974": {
+      "prior_count": 1,
+      "repo": "typesafehub__conductr-cli",
+      "task": "typesafehub__conductr-cli-466",
+      "unit": "6fc7a4487e5e199d857b0214f75d999c11ed1019e94c9fc3a48a37ab8af5220d"
+    },
+    "f08cbbaa9d01f88b390947cbda855748b6382de937e83e3b06d011446a2ec2f5": {
+      "prior_count": 1,
+      "repo": "xCDAT__xcdat",
+      "task": "xCDAT__xcdat-257",
+      "unit": "cfe6d29c29bbf64e76fcc45fe910c195a52a66a48d3cff58ffe8af8dd6d5d721"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "c5f90c661de93797b84a3317cfe1ed6e7aaae1ac769b013fcfd541635ebf946b",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 10,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

@@ -1,0 +1,139 @@
+{
+  "all_three_p95_positive": false,
+  "mean_paired_p95_saving_ms": -68.4004552499999,
+  "paired_savings": {
+    "72631": {
+      "mean_ms": -11.83516641071435,
+      "mean_service_ms": 0.29201539285713807,
+      "p50_ms": -9.279284999999959,
+      "p95_ms": -57.53814549999993,
+      "simulated_p95_ms": -191.38327175000086
+    },
+    "72632": {
+      "mean_ms": -8.991257696428534,
+      "mean_service_ms": 0.4297943392856496,
+      "p50_ms": 3.028690500000039,
+      "p95_ms": -107.6948897499999,
+      "simulated_p95_ms": -106.69838787500203
+    },
+    "72633": {
+      "mean_ms": 9.468650999999909,
+      "mean_service_ms": 0.17905280357138054,
+      "p50_ms": 3.893715000000043,
+      "p95_ms": -39.968330499999865,
+      "simulated_p95_ms": -38.3306498750012
+    }
+  },
+  "protocol": "db19f98fc6b5515d434107ea07ed59953ab5e79e1edde0b53fea4dd0a945490c",
+  "raw": "f01e393425d9911b3cc428a8c6312a389ac8b05afe3a9914765e67e95417b395",
+  "router_cpu": {
+    "mse": {
+      "p50_us": 161.56650000000002,
+      "p95_us": 277.85115,
+      "ties": 80
+    },
+    "signed_metadata": {
+      "p50_us": 85.651,
+      "p95_us": 150.49530000000001,
+      "ties": 79
+    }
+  },
+  "seeds": {
+    "72631": {
+      "mse": {
+        "actual_offered_rps": 2.4204858409926997,
+        "intended_offered_rps": 2.4204176860292974,
+        "mean_ms": 899.3810569285714,
+        "mean_preworker_wait_ms": 295.0409005535714,
+        "mean_service_ms": 603.4791906428571,
+        "p50_ms": 836.626001,
+        "p95_dispatch_lateness_ms": 1.226086,
+        "p95_ms": 1615.22383875,
+        "requests": 64,
+        "scored": 56,
+        "simulated_p95_ms": 1591.4163074999997,
+        "simulated_route_agreement": 1,
+        "tie_fraction": 0.5357142857142857
+      },
+      "signed_metadata": {
+        "actual_offered_rps": 2.420403547183745,
+        "intended_offered_rps": 2.4204176860292974,
+        "mean_ms": 887.5458905178571,
+        "mean_preworker_wait_ms": 282.89527010714284,
+        "mean_service_ms": 603.7712060357143,
+        "p50_ms": 827.346716,
+        "p95_dispatch_lateness_ms": 1.39277575,
+        "p95_ms": 1557.68569325,
+        "requests": 64,
+        "scored": 56,
+        "simulated_p95_ms": 1400.0330357499988,
+        "simulated_route_agreement": 0.9642857142857143,
+        "tie_fraction": 0.48214285714285715
+      }
+    },
+    "72632": {
+      "mse": {
+        "actual_offered_rps": 2.29894320987258,
+        "intended_offered_rps": 2.2989740806930747,
+        "mean_ms": 762.0433651071428,
+        "mean_preworker_wait_ms": 160.4696535892857,
+        "mean_service_ms": 600.7265431607143,
+        "p50_ms": 693.239613,
+        "p95_dispatch_lateness_ms": 1.1797834999999999,
+        "p95_ms": 1388.5413374999998,
+        "requests": 64,
+        "scored": 56,
+        "simulated_p95_ms": 1380.8720371249997,
+        "simulated_route_agreement": 1,
+        "tie_fraction": 0.42857142857142855
+      },
+      "signed_metadata": {
+        "actual_offered_rps": 2.2990028158802622,
+        "intended_offered_rps": 2.2989740806930747,
+        "mean_ms": 753.0521074107143,
+        "mean_preworker_wait_ms": 150.98308842857142,
+        "mean_service_ms": 601.1563375,
+        "p50_ms": 696.2683035,
+        "p95_dispatch_lateness_ms": 1.25329025,
+        "p95_ms": 1280.84644775,
+        "requests": 64,
+        "scored": 56,
+        "simulated_p95_ms": 1274.1736492499977,
+        "simulated_route_agreement": 1,
+        "tie_fraction": 0.4642857142857143
+      }
+    },
+    "72633": {
+      "mse": {
+        "actual_offered_rps": 2.116950190835333,
+        "intended_offered_rps": 2.116925392825956,
+        "mean_ms": 1029.918951517857,
+        "mean_preworker_wait_ms": 463.9219530178571,
+        "mean_service_ms": 564.9910992678572,
+        "p50_ms": 746.5149859999999,
+        "p95_dispatch_lateness_ms": 1.3199075,
+        "p95_ms": 2637.82630575,
+        "requests": 64,
+        "scored": 56,
+        "simulated_p95_ms": 2615.9675861249993,
+        "simulated_route_agreement": 1,
+        "tie_fraction": 0.4642857142857143
+      },
+      "signed_metadata": {
+        "actual_offered_rps": 2.1169718374107624,
+        "intended_offered_rps": 2.116925392825956,
+        "mean_ms": 1039.387602517857,
+        "mean_preworker_wait_ms": 473.31161666071426,
+        "mean_service_ms": 565.1701520714286,
+        "p50_ms": 750.408701,
+        "p95_dispatch_lateness_ms": 1.2839945,
+        "p95_ms": 2597.85797525,
+        "requests": 64,
+        "scored": 56,
+        "simulated_p95_ms": 2577.636936249998,
+        "simulated_route_agreement": 1,
+        "tie_fraction": 0.4642857142857143
+      }
+    }
+  }
+}

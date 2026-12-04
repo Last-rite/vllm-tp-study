@@ -1,0 +1,25 @@
+probe.json.gz: OK
+kv_executor.py: OK
+long_answer_probe.sbatch: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+kv_long_answer_probe.py: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9152.26it/s]
+family 1 dense F1 1.0 elapsed 3.4
+family 2 dense F1 1.0 elapsed 4.14
+family 3 dense F1 1.0 elapsed 4.9
+family 4 dense F1 0.6666666666666666 elapsed 3.14
+family 5 dense F1 0.0 elapsed 5.23
+family 6 dense F1 1.0 elapsed 4.55
+family 7 dense F1 0.6666666666666666 elapsed 3.29
+family 8 dense F1 1.0 elapsed 5.69

@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6156,
+        "dense_near_full": 1171,
+        "dense_reusable_tokens": 1228640,
+        "eligible_span": 320,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 110,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 9,
+        "2": 12
+      },
+      "changed_tasks": {
+        "0": [
+          "aesara-devs__aesara-854",
+          "asottile__pyupgrade-247"
+        ],
+        "1": [
+          "aesara-devs__aesara-854",
+          "astanin__python-tabulate-152"
+        ],
+        "2": [
+          "aesara-devs__aesara-854",
+          "astanin__python-tabulate-152"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6156,
+        "dense_near_full": 1171,
+        "dense_reusable_tokens": 1228640,
+        "eligible_span": 320,
+        "exact_history": 33,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 88,
+        "two_distinct_nontarget": 56,
+        "two_local_origins": 75
+      }
+    }
+  },
+  "families": {
+    "06c7e91cfb6d81cb8a649316153e33c277c63ab0a2e7257c1bae33ef6a3ffb48": {
+      "prior_count": 2,
+      "repo": "aesara-devs__aesara",
+      "task": "aesara-devs__aesara-854",
+      "unit": "f8343632c67567a7d15ea9e2b95679d93d9db89da6b0d5437e69098c1fc8f49b"
+    },
+    "1ac4b0e7d75514aba5932f6f54b7c6685b3a3a626672bb5b3329ecb6091781ac": {
+      "prior_count": 1,
+      "repo": "astanin__python-tabulate",
+      "task": "astanin__python-tabulate-152",
+      "unit": "a85bea01b93a475131b28f9e601d13edde902a0d9fa36c629298cc0d6d030d87"
+    },
+    "63481efaa14e0a6fd451a75efd17d3ca72bc1f7723a60ed51f391e0358bca760": {
+      "prior_count": 1,
+      "repo": "aesara-devs__aesara",
+      "task": "aesara-devs__aesara-854",
+      "unit": "68eb4aee12a550d1677a1ff6cd1ccad6e962cee5f70a16e6a831228f5195fa6c"
+    },
+    "b68bc74270584d9cdbbfa94ca54ede065d7e101b6084a6309cf9bdfc86df6f46": {
+      "prior_count": 2,
+      "repo": "astanin__python-tabulate",
+      "task": "astanin__python-tabulate-152",
+      "unit": "a85bea01b93a475131b28f9e601d13edde902a0d9fa36c629298cc0d6d030d87"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "66df5a2eb488b8da5455506493be8721aa6832a57abe3f7b15dfef821b6d099d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 20,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

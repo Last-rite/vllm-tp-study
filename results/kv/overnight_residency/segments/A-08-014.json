@@ -1,0 +1,105 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 1,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-2481"
+        ],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8764,
+        "dense_near_full": 2376,
+        "dense_reusable_tokens": 2652016,
+        "eligible_span": 534,
+        "exact_history": 2,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 268,
+        "two_distinct_nontarget": 3,
+        "two_local_origins": 3
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 10,
+        "1": 27,
+        "2": 21
+      },
+      "changed_tasks": {
+        "0": [
+          "erikrose__parsimonious-211",
+          "influxdata__influxdb-client-python-203",
+          "intelsdi-x__snap-plugin-lib-py-6",
+          "iterative__dvc-2481"
+        ],
+        "1": [
+          "influxdata__influxdb-client-python-203",
+          "intelsdi-x__snap-plugin-lib-py-6",
+          "iterative__dvc-2481"
+        ],
+        "2": [
+          "influxdata__influxdb-client-python-203",
+          "intelsdi-x__snap-plugin-lib-py-6"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8764,
+        "dense_near_full": 2376,
+        "dense_reusable_tokens": 2652016,
+        "eligible_span": 534,
+        "exact_history": 51,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 211,
+        "two_distinct_nontarget": 112,
+        "two_local_origins": 185
+      }
+    }
+  },
+  "families": {
+    "00383f3ef94c17542cc765bd5f7061659fa33b635669b47ef83d8c39d008a81d": {
+      "prior_count": 2,
+      "repo": "influxdata__influxdb-client-python",
+      "task": "influxdata__influxdb-client-python-203",
+      "unit": "1f9b11c003eee8e7b451887b0294632d860443e38c63ad1957936bdc561c7f22"
+    },
+    "0442db0df30ec15e85dea48e174cb41c776a8fb9a45f946342f8a6fb465f1587": {
+      "prior_count": 1,
+      "repo": "influxdata__influxdb-client-python",
+      "task": "influxdata__influxdb-client-python-203",
+      "unit": "1f9b11c003eee8e7b451887b0294632d860443e38c63ad1957936bdc561c7f22"
+    },
+    "08089dff03751e1f2d86d24380e7f346c5854364091ac9364958814fd7c315bb": {
+      "prior_count": 1,
+      "repo": "intelsdi-x__snap-plugin-lib-py",
+      "task": "intelsdi-x__snap-plugin-lib-py-6",
+      "unit": "5447706a6fe1791841ddd851967eac5257283aeff210760ea554e3aa1b7caf96"
+    },
+    "0bb9c923ad875cd766832b574cb2d4e44b257e48cf6947961bfca1f23124d168": {
+      "prior_count": 2,
+      "repo": "intelsdi-x__snap-plugin-lib-py",
+      "task": "intelsdi-x__snap-plugin-lib-py-6",
+      "unit": "5447706a6fe1791841ddd851967eac5257283aeff210760ea554e3aa1b7caf96"
+    },
+    "58f5529f84fc79f1db9ced450d3dbd31e45c7800f9bcea7ba0eecc292207d86e": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2481",
+      "unit": "38d7dad2e2e0d2cd3b6025e8c70dd9621c468044b39e3c369784acc2dae6f58f"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "11607b3f0719b0f64b140178c56c5a11e75d86239dbc2590e627f0de99e65f6e",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 14,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

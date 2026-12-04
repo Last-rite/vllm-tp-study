@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7849,
+        "dense_near_full": 2698,
+        "dense_reusable_tokens": 2807520,
+        "eligible_span": 356,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 115,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 7,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "streamlink__streamlink-3765",
+          "tobymao__sqlglot-1944",
+          "wbond__asn1crypto-271"
+        ],
+        "1": [
+          "streamlink__streamlink-3765",
+          "tobymao__sqlglot-1944",
+          "tobymao__sqlglot-3162"
+        ],
+        "2": [
+          "streamlink__streamlink-3765"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7849,
+        "dense_near_full": 2698,
+        "dense_reusable_tokens": 2807520,
+        "eligible_span": 356,
+        "exact_history": 26,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 87,
+        "two_distinct_nontarget": 39,
+        "two_local_origins": 83
+      }
+    }
+  },
+  "families": {
+    "0422608b3ab7e2e7b02737f24cdb7f338775eabc17ed9ad2f05573e5437b55ff": {
+      "prior_count": 1,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-1944",
+      "unit": "986d3f4edbf983572f37c0a8fc4edc022efb4327b2f4203823af28665084d85b"
+    },
+    "1da90abb1d351f047a1ae571a8df255104ebe873c9de19df78d14a7e90ad0196": {
+      "prior_count": 2,
+      "repo": "streamlink__streamlink",
+      "task": "streamlink__streamlink-3765",
+      "unit": "551769c2b4c22fa5231b525c165b132f3678c8a82d14807c96248b2d954661bd"
+    },
+    "3a51baf21201e212aae27e88c7fd84fe3498c86e084bdeed2619cd7a15d6b142": {
+      "prior_count": 1,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-3162",
+      "unit": "1c4482f2c96d8ef3da948eee68f6c479060919b030c365118e7d606bf2e68c37"
+    },
+    "61405ad087e116083aaad8e99f7258f1d09a5bb426e2f3b59dd4944c856c0461": {
+      "prior_count": 1,
+      "repo": "streamlink__streamlink",
+      "task": "streamlink__streamlink-3765",
+      "unit": "551769c2b4c22fa5231b525c165b132f3678c8a82d14807c96248b2d954661bd"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "78e0235231962bdc7dec95506524cecb4d82a82383febf4bc6390029d29e5b40",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 22,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

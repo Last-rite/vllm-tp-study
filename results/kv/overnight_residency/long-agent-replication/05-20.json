@@ -1,0 +1,227 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "03f1463d219f616d8297d5acdb154b5daba6348135cb6e1265ad845d5803f9a7",
+      "length": 1075,
+      "pos": 11,
+      "repo": "googleapis__python-datastore",
+      "row": 5134,
+      "shard": 5,
+      "task": "googleapis__python-datastore-115",
+      "unit": "5a5282e7f288ca54e8507ef16212dff2b0159aecfba771dee3641f23b2c254a5"
+    },
+    {
+      "chunk": 20,
+      "id": "117181c50b96904cc1e28af40fd1344c41ab864ec8fbe9ae28dc5450a7ec57c3",
+      "length": 476,
+      "pos": 43,
+      "repo": "googleapis__python-datastore",
+      "row": 5175,
+      "shard": 5,
+      "task": "googleapis__python-datastore-115",
+      "unit": "6a4fd9bb04b8b91503c4667b8332c15b3f929d4dbfa5860c4522a6b942d3f2e3"
+    },
+    {
+      "chunk": 20,
+      "id": "09d0dbd7a0c309674b837694638de8734beffcf48a2c726aaec635524538aade",
+      "length": 397,
+      "pos": 61,
+      "repo": "grabbles__grabbit",
+      "row": 5228,
+      "shard": 5,
+      "task": "grabbles__grabbit-6",
+      "unit": "338cba0fd168817326ed44c61085d331b30cb46640aaad85267b9ed7443cab9e"
+    },
+    {
+      "chunk": 20,
+      "id": "0182213e923a26d98a25813af577f06dcf03d789cfe29b70835364e18a0ac024",
+      "length": 412,
+      "pos": 119,
+      "repo": "iterative__dvc",
+      "row": 5322,
+      "shard": 5,
+      "task": "iterative__dvc-5906",
+      "unit": "0812978972a84dbec7c4bc6f3549ba112de461f94b1349f15ac5198212c804e3"
+    },
+    {
+      "chunk": 20,
+      "id": "16b64c8dc51d3800fcd67c87c3c713b2b50dcb4cf8ab7e421870faa6145902b5",
+      "length": 501,
+      "pos": 47,
+      "repo": "ifosch__accloudtant",
+      "row": 5274,
+      "shard": 5,
+      "task": "ifosch__accloudtant-88",
+      "unit": "91d09ab7acef12016dd91618caa34a2947efe3201b5fc1acd84250ea0a40ff8e"
+    },
+    {
+      "chunk": 20,
+      "id": "9a731fbae536f998031e117316fc759550e36184b6bff4a1c32ef0867d9c04ca",
+      "length": 918,
+      "pos": 15,
+      "repo": "iodevs__pyresult",
+      "row": 5301,
+      "shard": 5,
+      "task": "iodevs__pyresult-49",
+      "unit": "45f0a35227d0fd5ce6e05a77b5b0d1e33130df3d255f7a6048a92116b12159ad"
+    },
+    {
+      "chunk": 20,
+      "id": "027e50b59877ef4bab8624b57abe31918c5860f0d54d61c3522f76e5826f2912",
+      "length": 703,
+      "pos": 33,
+      "repo": "iterative__dvc",
+      "row": 5344,
+      "shard": 5,
+      "task": "iterative__dvc-7703",
+      "unit": "6a61e49412416f313b871686aa44521b42f7067ee47cf95d6db62dce81d42944"
+    },
+    {
+      "chunk": 20,
+      "id": "06c5bc5ed70c784c439895dadfd65de945322d2903892e42f44df3ff18612507",
+      "length": 335,
+      "pos": 35,
+      "repo": "iterative__dvc",
+      "row": 5362,
+      "shard": 5,
+      "task": "iterative__dvc-7971",
+      "unit": "e2d70c8c2eda7b7f1e1610a79f7e1e3dde12bb961bbb7890626040e9cf6a40b2"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2029,
+        "arrivals": 5498,
+        "at_least_1024_rows": 57,
+        "distinct_origins": 92,
+        "dual_changed": 59,
+        "outside_prefix": 92
+      },
+      "repositories": [
+        "googleapis__python-datastore",
+        "ifosch__accloudtant"
+      ],
+      "tasks": [
+        "googleapis__python-datastore-115",
+        "ifosch__accloudtant-88"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2029,
+        "arrivals": 5498,
+        "at_least_1024_rows": 64,
+        "distinct_origins": 426,
+        "dual_changed": 135,
+        "outside_prefix": 281
+      },
+      "repositories": [
+        "googleapis__python-datastore",
+        "grabbles__grabbit",
+        "ifosch__accloudtant",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "googleapis__python-datastore-115",
+        "grabbles__grabbit-6",
+        "ifosch__accloudtant-88",
+        "iterative__dvc-5906",
+        "iterative__dvc-7703",
+        "iterative__dvc-7971"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2029,
+        "arrivals": 5498,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 22,
+        "dual_changed": 17,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "googleapis__python-datastore"
+      ],
+      "tasks": [
+        "googleapis__python-datastore-115"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2029,
+        "arrivals": 5498,
+        "at_least_1024_rows": 88,
+        "distinct_origins": 493,
+        "dual_changed": 146,
+        "outside_prefix": 317
+      },
+      "repositories": [
+        "googleapis__python-datastore",
+        "grabbles__grabbit",
+        "ifosch__accloudtant",
+        "iodevs__pyresult",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "googleapis__python-datastore-115",
+        "grabbles__grabbit-6",
+        "ifosch__accloudtant-88",
+        "iodevs__pyresult-49",
+        "iterative__dvc-5906",
+        "iterative__dvc-7703",
+        "iterative__dvc-7971"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2029,
+        "arrivals": 5498,
+        "at_least_1024_rows": 40,
+        "distinct_origins": 78,
+        "dual_changed": 41,
+        "outside_prefix": 78
+      },
+      "repositories": [
+        "googleapis__python-datastore",
+        "ifosch__accloudtant"
+      ],
+      "tasks": [
+        "googleapis__python-datastore-115",
+        "ifosch__accloudtant-88"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2029,
+        "arrivals": 5498,
+        "at_least_1024_rows": 107,
+        "distinct_origins": 434,
+        "dual_changed": 175,
+        "outside_prefix": 291
+      },
+      "repositories": [
+        "googleapis__python-datastore",
+        "grabbles__grabbit",
+        "ifosch__accloudtant",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "googleapis__python-datastore-115",
+        "grabbles__grabbit-6",
+        "ifosch__accloudtant-88",
+        "iterative__dvc-5906",
+        "iterative__dvc-7703",
+        "iterative__dvc-7971"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "889d12b0d5db690bfd2ba93e30710bcbc35a3d6d49cb093c118187a8f62edc69",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 5,
+  "source": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

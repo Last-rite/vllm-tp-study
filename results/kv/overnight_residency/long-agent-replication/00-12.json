@@ -1,0 +1,248 @@
+{
+  "candidates": [
+    {
+      "chunk": 12,
+      "id": "0e40950628b67c67ad0f939cd3ff7ec01b4f08be744f9f4c66017c37e87a3ccf",
+      "length": 839,
+      "pos": 7,
+      "repo": "microsoft__electionguard-python",
+      "row": 3161,
+      "shard": 0,
+      "task": "microsoft__electionguard-python-83",
+      "unit": "04675491fd5c04ecf329342da3e7adae38db020f62d0f614f8d0b3c21f130d38"
+    },
+    {
+      "chunk": 12,
+      "id": "3ae51f12dd8415fd4bcece8d9769949ba35553c6c76f34f17d1bb909d7303c30",
+      "length": 623,
+      "pos": 67,
+      "repo": "pydantic__pydantic",
+      "row": 3300,
+      "shard": 0,
+      "task": "pydantic__pydantic-3975",
+      "unit": "d1f2a83027b87db9581d73dbab33c5ab8fb8d9e8ccaf31df56822c8f66af2e5a"
+    },
+    {
+      "chunk": 12,
+      "id": "3418ed2bb147a4bbee1b6d215b93d5ab2f053c0b595926e78ae0911fdf617d2c",
+      "length": 843,
+      "pos": 49,
+      "repo": "keras-team__keras-nlp",
+      "row": 3078,
+      "shard": 0,
+      "task": "keras-team__keras-nlp-131",
+      "unit": "7b2ee0e184388147bdb745f8deca7fa5ed5b309ac598c4dd2025925232a8dc5f"
+    },
+    {
+      "chunk": 12,
+      "id": "033311cb428d1f10572c08cafaafef8ae861a865289b0e78fdee3c65e626f6b4",
+      "length": 851,
+      "pos": 11,
+      "repo": "oasis-open__cti-python-stix2",
+      "row": 3181,
+      "shard": 0,
+      "task": "oasis-open__cti-python-stix2-454",
+      "unit": "516e36123752fa9eee1448b15c1a7f9a6f8ec1bee2e35976d4829e34bb38cba4"
+    },
+    {
+      "chunk": 12,
+      "id": "1800131f2ca3a7d2143e24ad708c90e1de0f4490774e77cb207d74d1df5855f9",
+      "length": 1102,
+      "pos": 17,
+      "repo": "oasis-open__cti-python-stix2",
+      "row": 3177,
+      "shard": 0,
+      "task": "oasis-open__cti-python-stix2-454",
+      "unit": "cffa32c9c6d998d2aa81f8a65299c2f7af46a65f4ed6199c2854683d74752ff5"
+    },
+    {
+      "chunk": 12,
+      "id": "000f3134e283f9c8b679714836e0de5f308b7d4e699936e329e9ec8014829414",
+      "length": 571,
+      "pos": 63,
+      "repo": "pimutils__todoman",
+      "row": 3243,
+      "shard": 0,
+      "task": "pimutils__todoman-170",
+      "unit": "ed1b904f0db2bbe9b95ce86dc40653d0d610178936dd0c3e6942ab5d006f5f7a"
+    },
+    {
+      "chunk": 12,
+      "id": "10a22a0ce9ed08e1dc22ac605311e2f03387a38c88c8bb1d523f2b26c0a732ad",
+      "length": 1277,
+      "pos": 41,
+      "repo": "keras-team__keras-nlp",
+      "row": 3094,
+      "shard": 0,
+      "task": "keras-team__keras-nlp-131",
+      "unit": "c92278dea4ffe67bd0c6056da92edf795f120cfa5e5a75cc33c7a2ba8f44e063"
+    },
+    {
+      "chunk": 12,
+      "id": "cb82aa9fd503b5af6d7e2cb75ed5771bb13df3cc7cd56c3c9d290e9acf4b1afe",
+      "length": 640,
+      "pos": 59,
+      "repo": "pior__pyramid_useragent",
+      "row": 3247,
+      "shard": 0,
+      "task": "pior__pyramid_useragent-3",
+      "unit": "9a45aedcfc1960cb48c920d8c47c7581ae4b651f724a936cdbf7a58e02a42031"
+    },
+    {
+      "chunk": 12,
+      "id": "2b85d799e040f370f1a707837d9ea3693f4c12168ba34ad78cd13a772cc22ba5",
+      "length": 1551,
+      "pos": 27,
+      "repo": "lightkurve__lightkurve",
+      "row": 3120,
+      "shard": 0,
+      "task": "lightkurve__lightkurve-1392",
+      "unit": "563e295cf95675e21c80f46e4952502affea42676304648c2ee0fe67e4882489"
+    }
+  ],
+  "chunk": 12,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2454,
+        "arrivals": 5596,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 63,
+        "dual_changed": 33,
+        "outside_prefix": 63
+      },
+      "repositories": [
+        "microsoft__electionguard-python",
+        "oasis-open__cti-python-stix2",
+        "pior__pyramid_useragent"
+      ],
+      "tasks": [
+        "microsoft__electionguard-python-83",
+        "oasis-open__cti-python-stix2-454",
+        "pior__pyramid_useragent-3"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2454,
+        "arrivals": 5596,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 450,
+        "dual_changed": 67,
+        "outside_prefix": 212
+      },
+      "repositories": [
+        "keras-team__keras-nlp",
+        "lightkurve__lightkurve",
+        "microsoft__electionguard-python",
+        "oasis-open__cti-python-stix2",
+        "pimutils__todoman",
+        "pior__pyramid_useragent",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "keras-team__keras-nlp-131",
+        "lightkurve__lightkurve-1392",
+        "microsoft__electionguard-python-83",
+        "oasis-open__cti-python-stix2-454",
+        "pimutils__todoman-170",
+        "pior__pyramid_useragent-3",
+        "pydantic__pydantic-3975"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2454,
+        "arrivals": 5596,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 32,
+        "dual_changed": 15,
+        "outside_prefix": 32
+      },
+      "repositories": [
+        "oasis-open__cti-python-stix2"
+      ],
+      "tasks": [
+        "oasis-open__cti-python-stix2-454"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2454,
+        "arrivals": 5596,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 512,
+        "dual_changed": 97,
+        "outside_prefix": 247
+      },
+      "repositories": [
+        "keras-team__keras-nlp",
+        "lightkurve__lightkurve",
+        "microsoft__electionguard-python",
+        "oasis-open__cti-python-stix2",
+        "pimutils__todoman",
+        "pior__pyramid_useragent",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "keras-team__keras-nlp-131",
+        "lightkurve__lightkurve-1392",
+        "microsoft__electionguard-python-83",
+        "oasis-open__cti-python-stix2-454",
+        "pimutils__todoman-170",
+        "pior__pyramid_useragent-3",
+        "pydantic__pydantic-3975"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2454,
+        "arrivals": 5596,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 68,
+        "dual_changed": 36,
+        "outside_prefix": 68
+      },
+      "repositories": [
+        "microsoft__electionguard-python",
+        "oasis-open__cti-python-stix2"
+      ],
+      "tasks": [
+        "microsoft__electionguard-python-83",
+        "oasis-open__cti-python-stix2-454"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2454,
+        "arrivals": 5596,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 503,
+        "dual_changed": 64,
+        "outside_prefix": 225
+      },
+      "repositories": [
+        "keras-team__keras-nlp",
+        "microsoft__electionguard-python",
+        "oasis-open__cti-python-stix2",
+        "pimutils__todoman",
+        "pior__pyramid_useragent",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "keras-team__keras-nlp-131",
+        "microsoft__electionguard-python-83",
+        "oasis-open__cti-python-stix2-454",
+        "pimutils__todoman-170",
+        "pior__pyramid_useragent-3",
+        "pydantic__pydantic-3975"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "0b076db1b06dcc0c4bab963981307e3d3484c6cc2a0e22cae6adecfc10d6c275",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

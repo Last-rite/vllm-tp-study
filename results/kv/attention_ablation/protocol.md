@@ -1,0 +1,17 @@
+# Does attention weighting improve a failed-fraction router?
+
+Freeze this design before computing the unweighted thresholds, coefficients, placements or outcomes. The prior studies have already reported some outcomes on these workloads. This is a paired, retrospective feature ablation.
+
+## Comparisons and calibration
+
+Use the original N44 SWE-agent and N42 SQuAD task/article splits, metadata features, close-only cutoff, family-balanced ridge fit, target active-row labels and reference verifier threshold. For both candidate arms, compute the A minus B difference of the fraction of rows over a historical threshold using one completed observation per donor. Weighted uses the original attention-weighted verifier score. Unweighted uses the mean absolute value drift over all KV heads and dimensions, equivalent up to constant scaling to assigning an equal coefficient to every head and row. This comparison removes attention magnitude as well as its distribution across heads and rows.
+
+For each workload, pool all *training historical rows*, including zeros and both workers. Fix one threshold for unweighted drift that yields the nearest achievable count to the existing weighted failed-row count, under strict greater-than. Keep identical raw values together. If two counts are equally close, select the smaller count. Do not change the target threshold or objective. Fit both arms on the same training outcomes with the original procedure. Verify the weighted arm exactly reproduces the historical fits and placements. Include metadata alone and the earlier continuous unweighted log-L1 arm for orientation.
+
+The primary contrast is paired active rows saved by weighted versus unweighted failed fraction on all N44 test tasks. Report validation separately, and report N42 as a second workload. Average within a task/article first. Resample families 10,000 times with the existing deterministic paired bootstrap. Describe both arms' savings versus metadata, policy disagreements with wins/ties/losses, numbers of families driving the difference and training failure-rate calibration. Save decisions before joining held-out target costs. Do not select a cutoff or policy using these effects.
+
+## Chronological SWE transfer check
+
+Apply the frozen N44 fits to the prior 40-task chronological pilot, with its original metadata and verifier outcomes. It stored weighted scores only. The 32 metadata-ineligible placements are already determined in both arms. Recover the latest unweighted raw drift only for the eligible tasks, selected solely from sealed metadata choices. Use their A/B cached origins and A2/B2 historical contexts only. Never pass the current target to this probe. On the original H100 reference stack require exact reproduction of every archived latest *row failure flag* for these historical observations before using the new arrays. Check compatible controls for raw unweighted drift against archived N44 to validate the extraction. Save transfer choices before joining the old target costs. Report the paired comparison across all 40 tasks and identify which placements differ. The target outcomes have already been seen in a different comparison.
+
+Archive comparisons require CPU only. If the missing transfer measurements require Nano5, notify the user, use one dev H100 capped at three minutes, and stop on authentication failure. No new target forwards or serving timings.

@@ -1,0 +1,142 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 4934,
+        "dense_near_full": 1036,
+        "dense_reusable_tokens": 1150144,
+        "eligible_span": 545,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 302,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        68,
+        27
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 7,
+        "K16-any": 7,
+        "K2-1": 2,
+        "K2-any": 2,
+        "K4-1": 5,
+        "K4-any": 5,
+        "K8-1": 6,
+        "K8-any": 6,
+        "changed_multi": 72,
+        "new_exact": 4,
+        "two_after_prefix": 126
+      },
+      "funnel": {
+        "arrivals": 4934,
+        "dense_near_full": 1036,
+        "dense_reusable_tokens": 1150144,
+        "eligible_span": 545,
+        "exact_history": 1,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 241,
+        "two_distinct_nontarget": 126,
+        "two_local_origins": 220
+      },
+      "peak_records_per_worker": [
+        44,
+        47
+      ],
+      "tasks": {
+        "K1-1": [
+          "bids-standard__pybids-492"
+        ],
+        "K1-any": [
+          "bids-standard__pybids-492"
+        ],
+        "K16-1": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "K16-any": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "K2-1": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "K2-any": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "K4-1": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "K4-any": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "K8-1": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "K8-any": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "changed_multi": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "new_exact": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ],
+        "two_after_prefix": [
+          "bids-standard__pybids-492",
+          "dirty-cat__dirty_cat-378"
+        ]
+      }
+    }
+  },
+  "families": {
+    "101dd7f893aad6ca1d05b318abbab01dac437f75de85cf7b0808d27f1ef1b74e": {
+      "prior_count": 2,
+      "repo": "bids-standard__pybids",
+      "task": "bids-standard__pybids-492",
+      "unit": "839e563a395955a667420125095d1459bf939b03c7aecdb1f15b0f334788f250"
+    },
+    "114ea8352f060369f6a99029b6e0bde7a6e9141bb41b51e1453545dd05591332": {
+      "prior_count": 2,
+      "repo": "dirty-cat__dirty_cat",
+      "task": "dirty-cat__dirty_cat-378",
+      "unit": "6601bca201464b7ca3de86c2b61d311b743f99ff26c12588cbade08472b8488f"
+    },
+    "21687005ad628cf481e2257c88ed2cff256808478a8e112a4165e989ede28004": {
+      "prior_count": 2,
+      "repo": "bids-standard__pybids",
+      "task": "bids-standard__pybids-492",
+      "unit": "839e563a395955a667420125095d1459bf939b03c7aecdb1f15b0f334788f250"
+    },
+    "5db5d90c5ca6b415dbb19fd895e611a705ff88a35ee40af2c320ec024634edaf": {
+      "prior_count": 2,
+      "repo": "dirty-cat__dirty_cat",
+      "task": "dirty-cat__dirty_cat-378",
+      "unit": "6601bca201464b7ca3de86c2b61d311b743f99ff26c12588cbade08472b8488f"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "14059b8cfbaf4a66347b38f0910a074cb82bfdc11ee72a632ed5e0119a2aad3e",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 7,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

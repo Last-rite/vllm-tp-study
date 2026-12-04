@@ -1,0 +1,113 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 1,
+        "1": 4,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-7970"
+        ],
+        "1": [
+          "oasis-open__cti-stix-validator-109"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6334,
+        "dense_near_full": 1332,
+        "dense_reusable_tokens": 1537600,
+        "eligible_span": 441,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 109,
+        "two_distinct_nontarget": 5,
+        "two_local_origins": 5
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 5,
+        "2": 4
+      },
+      "changed_tasks": {
+        "0": [
+          "lenskit__lkpy-312",
+          "mgcth__mysgen-59",
+          "oasis-open__cti-stix-validator-109"
+        ],
+        "1": [
+          "lenskit__lkpy-312",
+          "mathLab__EZyRB-213",
+          "mgcth__mysgen-59",
+          "mie-lab__trackintel-516"
+        ],
+        "2": [
+          "lenskit__lkpy-312",
+          "mgcth__mysgen-59"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6334,
+        "dense_near_full": 1332,
+        "dense_reusable_tokens": 1537600,
+        "eligible_span": 441,
+        "exact_history": 4,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 87,
+        "two_distinct_nontarget": 19,
+        "two_local_origins": 40
+      }
+    }
+  },
+  "families": {
+    "01e8fd455458d2cbb8dca11cc429d762e3cc17ab3fd7096ca7d5399d4d440ba7": {
+      "prior_count": 1,
+      "repo": "mgcth__mysgen",
+      "task": "mgcth__mysgen-59",
+      "unit": "3f970fdf3b5e0e44cf05f5ff69db06eef29cc3904eded35ca22e170544783876"
+    },
+    "08c7ff6e96aceee410dddc148265cdda1f9d69234f60f7fdaab333ac099d4296": {
+      "prior_count": 2,
+      "repo": "lenskit__lkpy",
+      "task": "lenskit__lkpy-312",
+      "unit": "5e7904920866c041871cedba30d850bd3c561cb1e2dbe6528ccba0ec373eb4d8"
+    },
+    "1d1820bf5f1e52fe03c46ac4336aea1d8ea7dc1b8770c5fa3005a4416aabcf99": {
+      "prior_count": 2,
+      "repo": "mgcth__mysgen",
+      "task": "mgcth__mysgen-59",
+      "unit": "3f970fdf3b5e0e44cf05f5ff69db06eef29cc3904eded35ca22e170544783876"
+    },
+    "26e1d15d430ec8163d67940880d205056e3a5bde11c7a23380ab80e1f34acf02": {
+      "prior_count": 1,
+      "repo": "mathLab__EZyRB",
+      "task": "mathLab__EZyRB-213",
+      "unit": "3e195ba2682121157ef746b541c43e509eba430aed49b962a453e99a3eb2ede5"
+    },
+    "660e4fa59ed3d82c36124c29e2a30f4a36725d93c67bb59b6a18b58a65de1142": {
+      "prior_count": 1,
+      "repo": "mie-lab__trackintel",
+      "task": "mie-lab__trackintel-516",
+      "unit": "b1dc0b6d9dabfde23e6fa22996a2f695a9fecc4a4fea27285e78cf675e7d059e"
+    },
+    "aa193534170dc21c412bb78c4d3f8699a0509c24b216a292ab2f1098135af175": {
+      "prior_count": 1,
+      "repo": "lenskit__lkpy",
+      "task": "lenskit__lkpy-312",
+      "unit": "5e7904920866c041871cedba30d850bd3c561cb1e2dbe6528ccba0ec373eb4d8"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "4c25abc929556c7aa2ca544bc5436dd4533f2261e85bcd5d194c3d29e4b69236",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 14,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

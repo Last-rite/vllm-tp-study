@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5617,
+        "dense_near_full": 1345,
+        "dense_reusable_tokens": 1417552,
+        "eligible_span": 201,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 87,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 3,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "omni-us__jsonargparse-364",
+          "omni-us__jsonargparse-405"
+        ],
+        "1": [
+          "omni-us__jsonargparse-364",
+          "omni-us__jsonargparse-405"
+        ],
+        "2": [
+          "omni-us__jsonargparse-405"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5617,
+        "dense_near_full": 1345,
+        "dense_reusable_tokens": 1417552,
+        "eligible_span": 201,
+        "exact_history": 4,
+        "exact_history_dense_miss": 2,
+        "residual": 2,
+        "sparse": 61,
+        "two_distinct_nontarget": 13,
+        "two_local_origins": 72
+      }
+    }
+  },
+  "families": {
+    "3f003fb703eb582fdc645cfe1fa3d789978f8ac310e498d0b459a5603ec00b63": {
+      "prior_count": 2,
+      "repo": "omni-us__jsonargparse",
+      "task": "omni-us__jsonargparse-405",
+      "unit": "171ffcc87f89cecb9becc0710fbd049bd216776dc8bad3969e024d858b69869d"
+    },
+    "4ae88b94a59ea0413f5c1b0b1c0e64c9527939a6e7c8f34c405465deb4a16a85": {
+      "prior_count": 1,
+      "repo": "omni-us__jsonargparse",
+      "task": "omni-us__jsonargparse-405",
+      "unit": "171ffcc87f89cecb9becc0710fbd049bd216776dc8bad3969e024d858b69869d"
+    },
+    "68b89362ae3a9095607f5e180d9ccbf201872a9dc5b69fe043525bf06dc1ba4b": {
+      "prior_count": 1,
+      "repo": "omni-us__jsonargparse",
+      "task": "omni-us__jsonargparse-364",
+      "unit": "b135f4ab45b6c305b20b8de44bfdb65680f6e9062bc01f247178d73fecfc2ebd"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "db5c4e4bffe4968696029a25b49fee760b039f35f03d25c34a873b8377b9017c",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 19,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

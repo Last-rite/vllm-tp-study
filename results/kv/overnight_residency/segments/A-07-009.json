@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5414,
+        "dense_near_full": 857,
+        "dense_reusable_tokens": 946992,
+        "eligible_span": 270,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 132,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 5,
+        "2": 32
+      },
+      "changed_tasks": {
+        "0": [
+          "pydantic__pydantic-3551",
+          "repobee__repobee-509"
+        ],
+        "1": [
+          "pydantic__pydantic-3241",
+          "pydantic__pydantic-3551"
+        ],
+        "2": [
+          "pydantic__pydantic-3551"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5414,
+        "dense_near_full": 857,
+        "dense_reusable_tokens": 946992,
+        "eligible_span": 270,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 101,
+        "two_distinct_nontarget": 41,
+        "two_local_origins": 77
+      }
+    }
+  },
+  "families": {
+    "0aba45c1a76cafa4a72e112d3417374eadce7ff5b79b040c5d52dcf52d2641ad": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-3551",
+      "unit": "baf583b158aa6e320457fd3c6a726c15ac411e64056a130aee6bd1bdcf7fc003"
+    },
+    "6b4d1ae8526ee83d7be5d4d664e0b1e8c261634c27a154178eb27dc28dd1ff99": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-3551",
+      "unit": "3f49b8eff119fa29ffb385e880053f35da2916de1f5582ac09d9fad2192e0bf5"
+    },
+    "af1dfa9651776862317608d4c9d1fadfcafff986deec04f9ff72686e10822713": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-3241",
+      "unit": "50d783fd4ed6c8a43fecbd2749948ae7925e4cec4f869a0dbd14ed47c86112a3"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "83509d6ac9812c1f4c3c312282c8baa531d92fa368f80969b0449e5923b43173",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 9,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

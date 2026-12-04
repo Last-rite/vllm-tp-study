@@ -1,0 +1,94 @@
+{
+  "accounting": [
+    "516079",
+    "COMPLETED",
+    "0:0",
+    "59",
+    "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+  ],
+  "job": "516079",
+  "raw": "f2a380e201361521867f203849d2132b830dd2dedfdef4a4a7b3a72d6d1df581",
+  "rows": [
+    {
+      "action_hash": null,
+      "issue": "iterative__dvc-4785",
+      "match_recorded": false,
+      "stop": "cap",
+      "tokens": 256,
+      "tool_names": [],
+      "variant": "default"
+    },
+    {
+      "action_hash": "44d3077eedcce09b3f307e9409dc163d14d0f514b29eee966b4d2f706cbacb8d",
+      "issue": "iterative__dvc-4785",
+      "match_recorded": false,
+      "stop": "action",
+      "tokens": 90,
+      "tool_names": [
+        "str_replace_editor"
+      ],
+      "variant": "thinking_disabled"
+    },
+    {
+      "action_hash": null,
+      "issue": "pydantic__pydantic-6283",
+      "match_recorded": false,
+      "stop": "cap",
+      "tokens": 256,
+      "tool_names": [],
+      "variant": "default"
+    },
+    {
+      "action_hash": "3666de4426bba4b30971e77dceee27b017b28266dfdd56202f4aa088ad0f98ca",
+      "issue": "pydantic__pydantic-6283",
+      "match_recorded": true,
+      "stop": "action",
+      "tokens": 43,
+      "tool_names": [
+        "str_replace_editor"
+      ],
+      "variant": "thinking_disabled"
+    },
+    {
+      "action_hash": null,
+      "issue": "pydantic__pydantic-6043",
+      "match_recorded": false,
+      "stop": "cap",
+      "tokens": 256,
+      "tool_names": [],
+      "variant": "default"
+    },
+    {
+      "action_hash": "1a47766a2f5fa0962c79b266136ce13e00b93d871c59c0a489630a2eed6c58dc",
+      "issue": "pydantic__pydantic-6043",
+      "match_recorded": false,
+      "stop": "action",
+      "tokens": 128,
+      "tool_names": [
+        "str_replace_editor"
+      ],
+      "variant": "thinking_disabled"
+    },
+    {
+      "action_hash": null,
+      "issue": "pydantic__pydantic-8316",
+      "match_recorded": false,
+      "stop": "cap",
+      "tokens": 256,
+      "tool_names": [],
+      "variant": "default"
+    },
+    {
+      "action_hash": "7431d334cc300f082965d36b001da4dcb361a013303fb3c274474bc78ff5e8c3",
+      "issue": "pydantic__pydantic-8316",
+      "match_recorded": false,
+      "stop": "action",
+      "tokens": 44,
+      "tool_names": [
+        "str_replace_editor"
+      ],
+      "variant": "thinking_disabled"
+    }
+  ],
+  "su": 0.8194444444444444
+}

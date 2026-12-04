@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6021,
+        "dense_near_full": 1329,
+        "dense_reusable_tokens": 1419760,
+        "eligible_span": 526,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 133,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 6,
+        "2": 5
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-4767"
+        ],
+        "1": [
+          "iris-hep__qastle-47",
+          "iterative__dvc-4767"
+        ],
+        "2": [
+          "iterative__dvc-4767"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6021,
+        "dense_near_full": 1329,
+        "dense_reusable_tokens": 1419760,
+        "eligible_span": 526,
+        "exact_history": 19,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 105,
+        "two_distinct_nontarget": 36,
+        "two_local_origins": 51
+      }
+    }
+  },
+  "families": {
+    "17a0719cda464077ae428782a2ab8a8ae7695ba1fe72c3fc9f80f91243fbab85": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4767",
+      "unit": "5e3b8d2d766448e3583d2d540a4c291f051c9ad3d1381abf1e0b95501c75e2b4"
+    },
+    "276f0ac0ecfb33e330b726fd797cd23fce6f3bcdf12e11cbdbed15fcff1e5dc9": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4767",
+      "unit": "538d557d09c951ff281ca8bb16435fcb35ece7062bcca4d3f7fb3ec452bfdd49"
+    },
+    "6438d0fc459c292f68b0e1a072d37c2cba88518905b5b206d502001238b95ff1": {
+      "prior_count": 1,
+      "repo": "iris-hep__qastle",
+      "task": "iris-hep__qastle-47",
+      "unit": "539827487832d24d258defb1cce2172705029917336ae00dc276448b4af1653b"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "3acb27f3a8714f420f51fa51e14c5c0372dceef94a0134207a9136e7e6802b78",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 10,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

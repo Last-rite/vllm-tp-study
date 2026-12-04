@@ -1,0 +1,203 @@
+{
+  "candidates": [
+    {
+      "chunk": 13,
+      "id": "17f2b7cc3577431814664091eed4d47d7743ffb98d06549927e5f170c2dfe6bd",
+      "length": 604,
+      "pos": 33,
+      "repo": "linkml__linkml",
+      "row": 3490,
+      "shard": 7,
+      "task": "linkml__linkml-1772",
+      "unit": "c9336bb2639a248c7b6060b3ac3371259c1b6c58c570b15cc156959eab4612d1"
+    },
+    {
+      "chunk": 13,
+      "id": "06efa072268d20e5fdd9761df9a0736e28477cf4c65a4978f868f14a17af4a2d",
+      "length": 1071,
+      "pos": 23,
+      "repo": "googleapis__python-pubsub",
+      "row": 3363,
+      "shard": 7,
+      "task": "googleapis__python-pubsub-38",
+      "unit": "8226f657065f7db1c1ba333d223a181d7024a9abadb5e277bba1b81e5857d0f7"
+    },
+    {
+      "chunk": 13,
+      "id": "0355647825a52e9c8a6f97d414937cdb96128670480b7764cd19d8d7555ca32a",
+      "length": 1060,
+      "pos": 41,
+      "repo": "melexis__warnings-plugin",
+      "row": 3534,
+      "shard": 7,
+      "task": "melexis__warnings-plugin-9",
+      "unit": "3d3b029b7562be6c67414c31d1a871adb434f06314e0642f35d47f86cbd94203"
+    },
+    {
+      "chunk": 13,
+      "id": "021919354985bf25c22442a3f475e0458400d80f396b516dd0696e5253a7e466",
+      "length": 356,
+      "pos": 41,
+      "repo": "melexis__warnings-plugin",
+      "row": 3568,
+      "shard": 7,
+      "task": "melexis__warnings-plugin-9",
+      "unit": "9a08f79fe72676aa8aec02fe709da02075c9bd48113376f2e18445bd2244f58a"
+    },
+    {
+      "chunk": 13,
+      "id": "b9450ad2ecef4bd9e704de8f7178d238b2c876fdeace9ba624729482adc85481",
+      "length": 595,
+      "pos": 21,
+      "repo": "iterative__dvc",
+      "row": 3447,
+      "shard": 7,
+      "task": "iterative__dvc-6602",
+      "unit": "c934316bdc5b8f7ee488510c76a4eeb8fb2296bf1c0413dbd357f9d949482645"
+    },
+    {
+      "chunk": 13,
+      "id": "022edf690f7ea2bfb8f3c13ed47c5db0a1f309a55afdb0d4e2b78d5e10be0e74",
+      "length": 496,
+      "pos": 33,
+      "repo": "googleapis__python-pubsub",
+      "row": 3382,
+      "shard": 7,
+      "task": "googleapis__python-pubsub-38",
+      "unit": "3a47b45dfd7bd4e11d6e4fdd3f15f3a6a04040e025f2a7bfb4a330ba7775c9e0"
+    }
+  ],
+  "chunk": 13,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2404,
+        "arrivals": 8025,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 47,
+        "dual_changed": 19,
+        "outside_prefix": 47
+      },
+      "repositories": [
+        "googleapis__python-pubsub",
+        "linkml__linkml",
+        "melexis__warnings-plugin"
+      ],
+      "tasks": [
+        "googleapis__python-pubsub-38",
+        "linkml__linkml-1772",
+        "melexis__warnings-plugin-9"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2404,
+        "arrivals": 8025,
+        "at_least_1024_rows": 32,
+        "distinct_origins": 355,
+        "dual_changed": 114,
+        "outside_prefix": 206
+      },
+      "repositories": [
+        "googleapis__python-pubsub",
+        "iterative__dvc",
+        "keras-team__keras-autodoc",
+        "linkml__linkml",
+        "melexis__warnings-plugin"
+      ],
+      "tasks": [
+        "googleapis__python-pubsub-38",
+        "iterative__dvc-6602",
+        "keras-team__keras-autodoc-32",
+        "linkml__linkml-1772",
+        "melexis__warnings-plugin-9"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2404,
+        "arrivals": 8025,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 18,
+        "dual_changed": 4,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "googleapis__python-pubsub"
+      ],
+      "tasks": [
+        "googleapis__python-pubsub-38"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2404,
+        "arrivals": 8025,
+        "at_least_1024_rows": 31,
+        "distinct_origins": 382,
+        "dual_changed": 114,
+        "outside_prefix": 242
+      },
+      "repositories": [
+        "googleapis__python-pubsub",
+        "iterative__dvc",
+        "linkml__linkml",
+        "melexis__warnings-plugin"
+      ],
+      "tasks": [
+        "googleapis__python-pubsub-38",
+        "iterative__dvc-6602",
+        "linkml__linkml-1772",
+        "melexis__warnings-plugin-9"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2404,
+        "arrivals": 8025,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 27,
+        "dual_changed": 6,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "googleapis__python-pubsub",
+        "linkml__linkml",
+        "melexis__warnings-plugin"
+      ],
+      "tasks": [
+        "googleapis__python-pubsub-38",
+        "linkml__linkml-1772",
+        "melexis__warnings-plugin-9"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2404,
+        "arrivals": 8025,
+        "at_least_1024_rows": 25,
+        "distinct_origins": 333,
+        "dual_changed": 87,
+        "outside_prefix": 194
+      },
+      "repositories": [
+        "googleapis__python-pubsub",
+        "iterative__dvc",
+        "linkml__linkml",
+        "melexis__warnings-plugin"
+      ],
+      "tasks": [
+        "googleapis__python-pubsub-38",
+        "iterative__dvc-6602",
+        "linkml__linkml-1772",
+        "melexis__warnings-plugin-9"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "d263f6fd7d6ee0d3e446978410c556f47e7ad88f7888fc7be9c77e135a958d74",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 7,
+  "source": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

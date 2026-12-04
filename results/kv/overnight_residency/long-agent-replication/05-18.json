@@ -1,0 +1,252 @@
+{
+  "candidates": [
+    {
+      "chunk": 18,
+      "id": "0372717141084a38124fa7f5648c5d9b2c79b931f1bbf2c2d16a5ae451b36b12",
+      "length": 1000,
+      "pos": 15,
+      "repo": "sscpac__statick",
+      "row": 4800,
+      "shard": 5,
+      "task": "sscpac__statick-83",
+      "unit": "adaedc307fec5f037346f095a155cca4e31ae629d654506154b23d53bd579f7a"
+    },
+    {
+      "chunk": 18,
+      "id": "74c0a1dda61fb50d6c33972b8c600226cf317c7ef452e565b6d3bedc14dc71f5",
+      "length": 330,
+      "pos": 77,
+      "repo": "valohai__valohai-yaml",
+      "row": 4821,
+      "shard": 5,
+      "task": "valohai__valohai-yaml-132",
+      "unit": "19dae1999704e957dcb1f2f0337761031c1776b129dd0e56fee8b430655b0e8c"
+    },
+    {
+      "chunk": 18,
+      "id": "2b6b00ff0f755706d5cabe293550c3fcc197537049f5b78287a747a43f748e0a",
+      "length": 1256,
+      "pos": 9,
+      "repo": "tobymao__sqlglot",
+      "row": 4802,
+      "shard": 5,
+      "task": "tobymao__sqlglot-2199",
+      "unit": "5f57e516921c240afef7ff4479847f0877b94b0baf30a4d11a6d6aa4e851c70c"
+    },
+    {
+      "chunk": 18,
+      "id": "20808eafa973dd0bb4c2db2bb371e3989528302e398726dd0cef4f9898a05b52",
+      "length": 892,
+      "pos": 19,
+      "repo": "rubik__radon",
+      "row": 4636,
+      "shard": 5,
+      "task": "rubik__radon-212",
+      "unit": "4b6ccdaac44f0ec536eb96cf10b88e7a527b6367875fbcc2f550f48d92f5d501"
+    },
+    {
+      "chunk": 18,
+      "id": "33befcb5c8d52f8cd1238c7d3edfc73a23f0a2efb96ca9973686b1c4ea2f573e",
+      "length": 439,
+      "pos": 19,
+      "repo": "tobymao__sqlglot",
+      "row": 4802,
+      "shard": 5,
+      "task": "tobymao__sqlglot-2199",
+      "unit": "a107b8772431a80db30791443d0e11ee6a86df420d7ec857c3b3fac2165f2549"
+    },
+    {
+      "chunk": 18,
+      "id": "1f707f2dde9bd932dad47e1feccd40698d31767446a5990db0cf3377ab42f5c3",
+      "length": 916,
+      "pos": 9,
+      "repo": "springload__draftjs_exporter",
+      "row": 4735,
+      "shard": 5,
+      "task": "springload__draftjs_exporter-22",
+      "unit": "fa3efe7c2cb885d7aa4094e9a273d22a0c632c3198f4f66b872119b94b222aa6"
+    },
+    {
+      "chunk": 18,
+      "id": "333cc5815c15e5577ca3b71bdbe3f1ab6594f1c08af789e6012c3752259e5e61",
+      "length": 994,
+      "pos": 83,
+      "repo": "somm15__PyViCare",
+      "row": 4729,
+      "shard": 5,
+      "task": "somm15__PyViCare-122",
+      "unit": "8e1645b0e738d0b89ec91ecd840bdf9afd1124f9a9366182f7c7c986905ea3d6"
+    },
+    {
+      "chunk": 18,
+      "id": "475c54f8d2966d53c04eb2e6e53ff679b6acd15b0bad105f0e5c1c8d2607e056",
+      "length": 1041,
+      "pos": 35,
+      "repo": "ASFHyP3__hyp3-sdk",
+      "row": 4861,
+      "shard": 5,
+      "task": "ASFHyP3__hyp3-sdk-152",
+      "unit": "1f098bb2fce6b590b2e71598dd30da789b956e5c4a442614546baf48951aade4"
+    },
+    {
+      "chunk": 18,
+      "id": "b61fcc855f44e8536d2d6d39a52142d8f6da0a7f36faefdf6b92c72723c625be",
+      "length": 920,
+      "pos": 41,
+      "repo": "sqlfluff__sqlfluff",
+      "row": 4754,
+      "shard": 5,
+      "task": "sqlfluff__sqlfluff-2336",
+      "unit": "3670b364931a78adadbdd80215046fd87f00f975e380341a8fe053931fe511fa"
+    }
+  ],
+  "chunk": 18,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2593,
+        "arrivals": 5981,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 72,
+        "dual_changed": 46,
+        "outside_prefix": 71
+      },
+      "repositories": [
+        "rubik__radon",
+        "sscpac__statick"
+      ],
+      "tasks": [
+        "rubik__radon-212",
+        "sscpac__statick-83"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2593,
+        "arrivals": 5981,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 428,
+        "dual_changed": 165,
+        "outside_prefix": 284
+      },
+      "repositories": [
+        "ASFHyP3__hyp3-sdk",
+        "rubik__radon",
+        "somm15__PyViCare",
+        "springload__draftjs_exporter",
+        "sscpac__statick",
+        "tobymao__sqlglot",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "ASFHyP3__hyp3-sdk-152",
+        "rubik__radon-212",
+        "somm15__PyViCare-122",
+        "springload__draftjs_exporter-22",
+        "sscpac__statick-83",
+        "tobymao__sqlglot-2199",
+        "valohai__valohai-yaml-132"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2593,
+        "arrivals": 5981,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 39,
+        "dual_changed": 32,
+        "outside_prefix": 39
+      },
+      "repositories": [
+        "rubik__radon",
+        "springload__draftjs_exporter",
+        "sscpac__statick",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "rubik__radon-212",
+        "springload__draftjs_exporter-22",
+        "sscpac__statick-83",
+        "tobymao__sqlglot-2199"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2593,
+        "arrivals": 5981,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 411,
+        "dual_changed": 160,
+        "outside_prefix": 267
+      },
+      "repositories": [
+        "ASFHyP3__hyp3-sdk",
+        "rubik__radon",
+        "somm15__PyViCare",
+        "springload__draftjs_exporter",
+        "sqlfluff__sqlfluff",
+        "sscpac__statick",
+        "tobymao__sqlglot",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "ASFHyP3__hyp3-sdk-152",
+        "rubik__radon-212",
+        "somm15__PyViCare-122",
+        "springload__draftjs_exporter-22",
+        "sqlfluff__sqlfluff-2336",
+        "sscpac__statick-83",
+        "tobymao__sqlglot-2199",
+        "valohai__valohai-yaml-132"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2593,
+        "arrivals": 5981,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 34,
+        "dual_changed": 16,
+        "outside_prefix": 34
+      },
+      "repositories": [
+        "rubik__radon",
+        "sscpac__statick"
+      ],
+      "tasks": [
+        "rubik__radon-212",
+        "sscpac__statick-83"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2593,
+        "arrivals": 5981,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 397,
+        "dual_changed": 137,
+        "outside_prefix": 266
+      },
+      "repositories": [
+        "rubik__radon",
+        "springload__draftjs_exporter",
+        "sscpac__statick",
+        "tobymao__sqlglot",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "rubik__radon-212",
+        "springload__draftjs_exporter-22",
+        "sscpac__statick-83",
+        "tobymao__sqlglot-2199",
+        "valohai__valohai-yaml-132"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "e4b775b5edc25d0e9205bb990f79be156ead52b9b39761c4f0ac2e452399dc32",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 5,
+  "source": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

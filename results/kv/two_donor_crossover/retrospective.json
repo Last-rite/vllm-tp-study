@@ -1,0 +1,553 @@
+{
+  "groups": {
+    "controlled": {
+      "by_family": {
+        "devsnd__tinytag": {
+          "best_over_fresh": 1.653484000000006,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 1.8138940000000048,
+          "metadata_over_fresh": -1.8138940000000048
+        },
+        "oxan__djangorestframework-dataclasses": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.0,
+          "metadata_over_fresh": 0.0
+        }
+      },
+      "counts": {
+        "any_faster_donor": 1,
+        "changed_action": 3,
+        "consistent_crossover": 0,
+        "crossover": 1,
+        "fresh_picked_faster_verified": 0,
+        "history_picked_faster_verified": 0,
+        "metadata_picked_faster_verified": 1,
+        "switched_worker": 2
+      },
+      "families": 2,
+      "sum_ms": {
+        "best_over_fresh": 1.653484000000006,
+        "history_over_fresh": 0.0,
+        "history_over_metadata": 1.8138940000000048,
+        "metadata_over_fresh": -1.8138940000000048
+      },
+      "targets": 4
+    },
+    "natural": {
+      "by_family": {
+        "Textualize__textual": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.0,
+          "metadata_over_fresh": 0.0
+        }
+      },
+      "counts": {
+        "any_faster_donor": 1,
+        "changed_action": 0,
+        "consistent_crossover": 1,
+        "crossover": 1,
+        "fresh_picked_faster_verified": 0,
+        "history_picked_faster_verified": 0,
+        "metadata_picked_faster_verified": 0,
+        "switched_worker": 0
+      },
+      "families": 1,
+      "sum_ms": {
+        "best_over_fresh": 0.0,
+        "history_over_fresh": 0.0,
+        "history_over_metadata": 0.0,
+        "metadata_over_fresh": 0.0
+      },
+      "targets": 1
+    }
+  },
+  "old_choices": [
+    "714badac15927f6aa00aa78101b193dd164028002d3af842b5bd0872b1a08f04",
+    "1290e5bfe3ad735a9d154296a1ea5ebf611b18413f68e2f3f435c7e378163762"
+  ],
+  "protocol": "5aaa49842174adc41672a5dfc763220a654bc544fa5703cd845790d95f5e82ae",
+  "rows": [
+    {
+      "common_fresh": {
+        "actions": {
+          "fresh": 2,
+          "history": 2,
+          "metadata": 2
+        },
+        "actual_accepted": [
+          985,
+          622
+        ],
+        "consistent_crossover": true,
+        "crossover": true,
+        "gap_ms": -7.919097561505623,
+        "hindsight": 2,
+        "margins_ms": [
+          4.716868750000003,
+          -5.49650874999999
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            1.691148499999997,
+            5.385711000000015
+          ],
+          [
+            -6.304060499999991,
+            -2.582490000000007
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.0,
+          "metadata_over_fresh": 0.0
+        },
+        "switched_worker": false,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "comparison": {
+        "actions": {
+          "fresh": 2,
+          "history": 2,
+          "metadata": 2
+        },
+        "actual_accepted": [
+          985,
+          622
+        ],
+        "consistent_crossover": true,
+        "crossover": true,
+        "gap_ms": -7.919097561505623,
+        "hindsight": 2,
+        "margins_ms": [
+          4.101527000000004,
+          -5.495662499999995
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            1.0203520000000026,
+            6.166899999999998
+          ],
+          [
+            -5.985835000000009,
+            -1.8495810000000006
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.0,
+          "metadata_over_fresh": 0.0
+        },
+        "switched_worker": false,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "id": "73f0c9a65381260491584dcfbdea3a5397fe77ee8dde2b9380543c11f25f7dbe",
+      "panel": "natural",
+      "repo": "Textualize__textual",
+      "target": "24394d69cf5c282b6baef5a058b9c69d05dbe8d120e17e7d75206eb6af045517"
+    },
+    {
+      "common_fresh": {
+        "actions": {
+          "fresh": 0,
+          "history": 0,
+          "metadata": 1
+        },
+        "actual_accepted": [
+          840,
+          652
+        ],
+        "consistent_crossover": false,
+        "crossover": false,
+        "gap_ms": 0.0,
+        "hindsight": 0,
+        "margins_ms": [
+          -0.016890250000017204,
+          -4.8333997500000265
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -1.9161760000000072,
+            4.915166499999998
+          ],
+          [
+            -7.757648499999988,
+            -0.9840964999999926
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.016890250000017204,
+          "metadata_over_fresh": -0.016890250000017204
+        },
+        "switched_worker": false,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "comparison": {
+        "actions": {
+          "fresh": 0,
+          "history": 0,
+          "metadata": 1
+        },
+        "actual_accepted": [
+          840,
+          652
+        ],
+        "consistent_crossover": false,
+        "crossover": false,
+        "gap_ms": 0.0,
+        "hindsight": 0,
+        "margins_ms": [
+          -0.4713465000000099,
+          -5.113270000000014
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -2.484255999999988,
+            3.1878010000000074
+          ],
+          [
+            -7.377699999999976,
+            0.743268999999998
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.4713465000000099,
+          "metadata_over_fresh": -0.4713465000000099
+        },
+        "switched_worker": false,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "id": "2e1d1648f3bd6d3ce0252ecd5572119ab8d71e411ab42ce0fce9d8241311d64a",
+      "panel": "controlled",
+      "repo": "devsnd__tinytag",
+      "target": "c9ec6f2b23351aa36450c337fef724ba49a2d5d08a6a0cd8209e6b4d5135385a"
+    },
+    {
+      "common_fresh": {
+        "actions": {
+          "fresh": 2,
+          "history": 2,
+          "metadata": 1
+        },
+        "actual_accepted": [
+          836,
+          670
+        ],
+        "consistent_crossover": false,
+        "crossover": true,
+        "gap_ms": 0.0,
+        "hindsight": 1,
+        "margins_ms": [
+          1.281322500000016,
+          -4.397605999999996
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -1.4467204999999979,
+            2.6754229999999666
+          ],
+          [
+            -5.424789000000004,
+            0.45198149999998805
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 1.281322500000016,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": -1.281322500000016,
+          "metadata_over_fresh": 1.281322500000016
+        },
+        "switched_worker": true,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": true
+        }
+      },
+      "comparison": {
+        "actions": {
+          "fresh": 2,
+          "history": 2,
+          "metadata": 1
+        },
+        "actual_accepted": [
+          836,
+          670
+        ],
+        "consistent_crossover": false,
+        "crossover": true,
+        "gap_ms": 0.0,
+        "hindsight": 1,
+        "margins_ms": [
+          1.653484000000006,
+          -4.1228275
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -2.313873000000001,
+            4.83514599999998
+          ],
+          [
+            -6.143387999999987,
+            1.532445999999993
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 1.653484000000006,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": -1.653484000000006,
+          "metadata_over_fresh": 1.653484000000006
+        },
+        "switched_worker": true,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": true
+        }
+      },
+      "id": "9ad06263706fbf321df2b736a33081ad201d11a762ac68b29e9418a24624af9f",
+      "panel": "controlled",
+      "repo": "devsnd__tinytag",
+      "target": "a372c18d3c9850231f4a640a334ebe9197f74d0e51308b91a7d79f8e0bc85286"
+    },
+    {
+      "common_fresh": {
+        "actions": {
+          "fresh": 0,
+          "history": 0,
+          "metadata": 3
+        },
+        "actual_accepted": [
+          715,
+          730
+        ],
+        "consistent_crossover": false,
+        "crossover": false,
+        "gap_ms": 0.0,
+        "hindsight": 0,
+        "margins_ms": [
+          -3.6014182499999947,
+          -2.7219115000000045
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -5.977389499999987,
+            -1.2172304999999994
+          ],
+          [
+            -4.220488500000016,
+            0.6842545000000086
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 2.7219115000000045,
+          "metadata_over_fresh": -2.7219115000000045
+        },
+        "switched_worker": true,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "comparison": {
+        "actions": {
+          "fresh": 0,
+          "history": 0,
+          "metadata": 3
+        },
+        "actual_accepted": [
+          715,
+          730
+        ],
+        "consistent_crossover": false,
+        "crossover": false,
+        "gap_ms": 0.0,
+        "hindsight": 0,
+        "margins_ms": [
+          -3.574685500000001,
+          -2.996031500000001
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -8.750057999999996,
+            -1.0326179999999852
+          ],
+          [
+            -4.7720740000000035,
+            3.456922999999989
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 2.996031500000001,
+          "metadata_over_fresh": -2.996031500000001
+        },
+        "switched_worker": true,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "id": "a03a16c041e1c195ddfb4af8d38a072e34f723384d0cb3569566a4886e7b3968",
+      "panel": "controlled",
+      "repo": "devsnd__tinytag",
+      "target": "dea5c580721f6618781e20c612c4289fb786631a7770564d81f65ec27757f7a8"
+    },
+    {
+      "common_fresh": {
+        "actions": {
+          "fresh": 0,
+          "history": 0,
+          "metadata": 0
+        },
+        "actual_accepted": [
+          504,
+          502
+        ],
+        "consistent_crossover": false,
+        "crossover": false,
+        "gap_ms": 0.0,
+        "hindsight": 0,
+        "margins_ms": [
+          -10.800049999999999,
+          -10.741491499999995
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -14.735903999999977,
+            -6.319823000000014
+          ],
+          [
+            -13.240355999999991,
+            -6.3620229999999935
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.0,
+          "metadata_over_fresh": 0.0
+        },
+        "switched_worker": false,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "comparison": {
+        "actions": {
+          "fresh": 0,
+          "history": 0,
+          "metadata": 0
+        },
+        "actual_accepted": [
+          504,
+          502
+        ],
+        "consistent_crossover": false,
+        "crossover": false,
+        "gap_ms": 0.0,
+        "hindsight": 0,
+        "margins_ms": [
+          -10.903199499999985,
+          -10.945532499999999
+        ],
+        "next_token_equal": [
+          true,
+          true
+        ],
+        "range_ms": [
+          [
+            -15.229141999999996,
+            -8.645889000000011
+          ],
+          [
+            -13.700231000000002,
+            -4.035956999999996
+          ]
+        ],
+        "savings_ms": {
+          "best_over_fresh": 0.0,
+          "history_over_fresh": 0.0,
+          "history_over_metadata": 0.0,
+          "metadata_over_fresh": 0.0
+        },
+        "switched_worker": false,
+        "verified_by": {
+          "fresh": false,
+          "history": false,
+          "metadata": false
+        }
+      },
+      "id": "ded153ccc46776b715b5e9799ea33d0bd2c564965030cb2e6e2971ef42add2f1",
+      "panel": "controlled",
+      "repo": "oxan__djangorestframework-dataclasses",
+      "target": "f5022bdce58eb10a6c4b3b76a41817179aa0e8a8a1737fad2bf3137fa00a98d9"
+    }
+  ]
+}

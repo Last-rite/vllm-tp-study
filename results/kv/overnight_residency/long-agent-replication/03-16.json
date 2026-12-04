@@ -1,0 +1,250 @@
+{
+  "candidates": [
+    {
+      "chunk": 16,
+      "id": "037a0d6430c2536707f62e4dbc6432c477bf094eb3caf114bd3421e4b7d65484",
+      "length": 1298,
+      "pos": 15,
+      "repo": "cherrypy__cherrypy",
+      "row": 4328,
+      "shard": 3,
+      "task": "cherrypy__cherrypy-1578",
+      "unit": "e07d62e6272a88e0cef70fafece86d1a6043abb692600966b0f90f6ecaba6c93"
+    },
+    {
+      "chunk": 16,
+      "id": "00612b806f352221920d8416568e68ef8f1a2cac825c7e37280b7c1741726c1e",
+      "length": 1104,
+      "pos": 33,
+      "repo": "andialbrecht__sqlparse",
+      "row": 4220,
+      "shard": 3,
+      "task": "andialbrecht__sqlparse-633",
+      "unit": "b2b19c1e04808674b7f675c856dab8a7971bde60a7ae80844f091351316e0ad5"
+    },
+    {
+      "chunk": 16,
+      "id": "1ed1ceff981c7b31d0b563184d8fcf00fb5c0cb0175befb488cba3098342f789",
+      "length": 311,
+      "pos": 85,
+      "repo": "awdeorio__mailmerge",
+      "row": 4294,
+      "shard": 3,
+      "task": "awdeorio__mailmerge-60",
+      "unit": "325a8e9045593b3c3b018ab9c337aa0100c53b7ea3cd2b8395648cac499d09bb"
+    },
+    {
+      "chunk": 16,
+      "id": "926c304d5b2c0393cec8272fc25befc03ed6d7219d31569e0a1fce6dd5900c29",
+      "length": 1768,
+      "pos": 21,
+      "repo": "andialbrecht__sqlparse",
+      "row": 4178,
+      "shard": 3,
+      "task": "andialbrecht__sqlparse-231",
+      "unit": "c7d8b4de078e320ff6efe14ff35a76591767d80b0df796c1cef8a3e10dfe4388"
+    },
+    {
+      "chunk": 16,
+      "id": "05947dc7fb470ac5a46efddffaaf62d738181926c0a34659113bc722ecc65526",
+      "length": 1009,
+      "pos": 13,
+      "repo": "andialbrecht__sqlparse",
+      "row": 4213,
+      "shard": 3,
+      "task": "andialbrecht__sqlparse-231",
+      "unit": "cc5a9162a71bd5d8f57d944f090128f33182e4442d5d8c7d5a709ba676cef663"
+    },
+    {
+      "chunk": 16,
+      "id": "513ae0ee7eb98a978cbc41b4f6867e375a92f0149962c810b4376bd28908abb1",
+      "length": 277,
+      "pos": 39,
+      "repo": "andialbrecht__sqlparse",
+      "row": 4278,
+      "shard": 3,
+      "task": "andialbrecht__sqlparse-633",
+      "unit": "ab7a90782747ac2c2d111ba62c6d4d817e74e3ac43ccc644e7bb7e900a58610b"
+    },
+    {
+      "chunk": 16,
+      "id": "37b86614093d0c655df96ff6181cbedcd02ae2f041e09276d81c55ab7e23aa05",
+      "length": 1015,
+      "pos": 17,
+      "repo": "ReproNim__reproman",
+      "row": 4149,
+      "shard": 3,
+      "task": "ReproNim__reproman-508",
+      "unit": "482ea6d5ca8f01291fa017521866db5de6e782965c49d0c2a317cee9e982c4ac"
+    },
+    {
+      "chunk": 16,
+      "id": "3ee45e565da32942ce5bf86c80b53fa707a90d61e9c24c43af236c913ec7ea2a",
+      "length": 458,
+      "pos": 81,
+      "repo": "QB3__sparse-ho",
+      "row": 4105,
+      "shard": 3,
+      "task": "QB3__sparse-ho-67",
+      "unit": "0fd6418760b4ea2cc77cbd51c49b95460febd488885bcec24cc6abecf5e9ae15"
+    },
+    {
+      "chunk": 16,
+      "id": "66fbbab31a87bf09661e8ea5935c91b3410a41c65ed572f5da6a20ca5f8aa932",
+      "length": 1600,
+      "pos": 31,
+      "repo": "ReproNim__reproman",
+      "row": 4117,
+      "shard": 3,
+      "task": "ReproNim__reproman-508",
+      "unit": "64b56aff28d8b25ea63b5f3a1a07bb0c18d074e6dfbf27a928150d6a822e20d6"
+    },
+    {
+      "chunk": 16,
+      "id": "d77fdce44daa4769bf201857c95b9b9a0c599023aad32e513f71bcd20367fd70",
+      "length": 624,
+      "pos": 23,
+      "repo": "cherrypy__cherrypy",
+      "row": 4312,
+      "shard": 3,
+      "task": "cherrypy__cherrypy-1578",
+      "unit": "993378407d07f8462e26b78c10d7b4671eaadec9de409ac6c8046647ba5e1835"
+    }
+  ],
+  "chunk": 16,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2746,
+        "arrivals": 5835,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 74,
+        "dual_changed": 21,
+        "outside_prefix": 59
+      },
+      "repositories": [
+        "ReproNim__reproman",
+        "andialbrecht__sqlparse",
+        "cherrypy__cherrypy"
+      ],
+      "tasks": [
+        "ReproNim__reproman-508",
+        "andialbrecht__sqlparse-633",
+        "cherrypy__cherrypy-1578"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2746,
+        "arrivals": 5835,
+        "at_least_1024_rows": 34,
+        "distinct_origins": 486,
+        "dual_changed": 69,
+        "outside_prefix": 219
+      },
+      "repositories": [
+        "QB3__sparse-ho",
+        "ReproNim__reproman",
+        "andialbrecht__sqlparse",
+        "awdeorio__mailmerge",
+        "cherrypy__cherrypy"
+      ],
+      "tasks": [
+        "QB3__sparse-ho-67",
+        "ReproNim__reproman-508",
+        "andialbrecht__sqlparse-231",
+        "andialbrecht__sqlparse-633",
+        "awdeorio__mailmerge-60",
+        "cherrypy__cherrypy-1578"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2746,
+        "arrivals": 5835,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 21,
+        "dual_changed": 15,
+        "outside_prefix": 21
+      },
+      "repositories": [
+        "andialbrecht__sqlparse"
+      ],
+      "tasks": [
+        "andialbrecht__sqlparse-633"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2746,
+        "arrivals": 5835,
+        "at_least_1024_rows": 50,
+        "distinct_origins": 384,
+        "dual_changed": 78,
+        "outside_prefix": 231
+      },
+      "repositories": [
+        "QB3__sparse-ho",
+        "ReproNim__reproman",
+        "andialbrecht__sqlparse",
+        "awdeorio__mailmerge",
+        "cherrypy__cherrypy"
+      ],
+      "tasks": [
+        "QB3__sparse-ho-67",
+        "ReproNim__reproman-508",
+        "andialbrecht__sqlparse-231",
+        "andialbrecht__sqlparse-633",
+        "awdeorio__mailmerge-60",
+        "cherrypy__cherrypy-1578"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2746,
+        "arrivals": 5835,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 58,
+        "dual_changed": 23,
+        "outside_prefix": 45
+      },
+      "repositories": [
+        "andialbrecht__sqlparse",
+        "cherrypy__cherrypy"
+      ],
+      "tasks": [
+        "andialbrecht__sqlparse-633",
+        "cherrypy__cherrypy-1578"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2746,
+        "arrivals": 5835,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 404,
+        "dual_changed": 42,
+        "outside_prefix": 183
+      },
+      "repositories": [
+        "ReproNim__reproman",
+        "andialbrecht__sqlparse",
+        "awdeorio__mailmerge",
+        "cherrypy__cherrypy"
+      ],
+      "tasks": [
+        "ReproNim__reproman-508",
+        "andialbrecht__sqlparse-231",
+        "andialbrecht__sqlparse-633",
+        "awdeorio__mailmerge-60",
+        "cherrypy__cherrypy-1578"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "fe4ae54d8848b550f39c2a6663020dbbc1305a0551318ff6e9875783385c7894",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

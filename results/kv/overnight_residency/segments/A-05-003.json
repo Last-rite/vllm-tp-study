@@ -1,0 +1,108 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7204,
+        "dense_near_full": 1514,
+        "dense_reusable_tokens": 1673280,
+        "eligible_span": 385,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 164,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 5,
+        "2": 16
+      },
+      "changed_tasks": {
+        "0": [
+          "Textualize__textual-2981",
+          "Textualize__textual-2984"
+        ],
+        "1": [
+          "Textualize__textual-2984",
+          "astropy__pyvo-357",
+          "zopefoundation__DateTime-62"
+        ],
+        "2": [
+          "Textualize__textual-2984",
+          "astropy__pyvo-357",
+          "zopefoundation__DateTime-62"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7204,
+        "dense_near_full": 1514,
+        "dense_reusable_tokens": 1673280,
+        "eligible_span": 385,
+        "exact_history": 49,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 143,
+        "two_distinct_nontarget": 80,
+        "two_local_origins": 132
+      }
+    }
+  },
+  "families": {
+    "019b955db4307d57d3ac9e981a4b31964c0c721518cb22768d5abaf6bfe1f66c": {
+      "prior_count": 1,
+      "repo": "zopefoundation__DateTime",
+      "task": "zopefoundation__DateTime-62",
+      "unit": "60406025ecfef40c8003f76de5b6ec3c3cc2b3cb0474a0f85e2de80c4bafc885"
+    },
+    "0e10ebc248c8de7cc0a7de12a7614c5da1fb1bc212022f34582bcd0dd4b0e45a": {
+      "prior_count": 2,
+      "repo": "zopefoundation__DateTime",
+      "task": "zopefoundation__DateTime-62",
+      "unit": "60406025ecfef40c8003f76de5b6ec3c3cc2b3cb0474a0f85e2de80c4bafc885"
+    },
+    "19a4fa4bc7fa39cd82d72b18f81a59a498eb6f12f3f765f5f008dbba847c18e5": {
+      "prior_count": 2,
+      "repo": "Textualize__textual",
+      "task": "Textualize__textual-2984",
+      "unit": "f979b05e132e62754a7fa9fbd5cf38c78dfd801fb2f0e16b7724d555cd6b5cbd"
+    },
+    "1cb33b0eb86a7622f58a89ba7b9a28a7ff0d546252e98cc379ef7e049d8af338": {
+      "prior_count": 1,
+      "repo": "astropy__pyvo",
+      "task": "astropy__pyvo-357",
+      "unit": "32aa88db7e58f3a6113e5497ed156aa8497003f51b91335da92a86ee794f45c1"
+    },
+    "242e55666456a488c2e9e96712d60e43f129275d763a82b89a4f2932605b55e6": {
+      "prior_count": 2,
+      "repo": "astropy__pyvo",
+      "task": "astropy__pyvo-357",
+      "unit": "25682c6754be4a117b414d0122503b09cd11767cd563247491e4e0199b407b7a"
+    },
+    "726e0720899341a03447532b3e4527b7cb15b36bc1f90008ca22d85a33d68acc": {
+      "prior_count": 1,
+      "repo": "Textualize__textual",
+      "task": "Textualize__textual-2984",
+      "unit": "463ceef4a727aee1cc9591ea4bba1bacd08a91feb85a0385975bb59c5e680181"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "18fb85694acd1c6366f997a4997c1c4e96ce6186eb24fc1703a5603089003835",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 3,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

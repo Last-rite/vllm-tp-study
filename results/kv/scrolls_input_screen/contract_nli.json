@@ -1,0 +1,127 @@
+{
+  "admitted_documents": 423,
+  "admitted_requests": 7191,
+  "dataset": "contract_nli",
+  "excluded_ids": [],
+  "fit_sha256": "136828ab6adba824f56d1d5d4fb3fdd4c56a86c140d68b58c4776c95909ef54d",
+  "margin_ms": 3.1611453306701565,
+  "max_tokens": 11572,
+  "median_tokens": 1948,
+  "orders": {
+    "eight_documents": {
+      "512": {
+        "changed": 3406,
+        "counts": {
+          "donor_opportunities": 6575,
+          "joint_changes_local": 3406,
+          "joint_moves_to_only_donor_on_prefix_tie": 42,
+          "joint_moves_verify_to_other_on_prefix_tie": 931,
+          "marginal_verifications": 257,
+          "marginal_with_prior": 181,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 6987,
+          "prefix_covers_block": 6548
+        },
+        "fits": 6987,
+        "history_endpoint_diagnostic": {
+          "docs_with_marginal_prior": 78,
+          "varies_with_failed_fraction": 181,
+          "veto_possible": 181,
+          "veto_regardless_of_fraction": 0
+        },
+        "largest_document_switches": 15,
+        "median_block_fraction_changed": 0.24746254229096182,
+        "median_prompt_changed": 2069.0,
+        "ordinary_to_verify": 1143,
+        "prefix_given_up": 2475,
+        "switch_documents": 401,
+        "verify_to_verify": 2263
+      },
+      "2048": {
+        "changed": 1597,
+        "counts": {
+          "donor_opportunities": 2896,
+          "joint_changes_local": 1597,
+          "joint_moves_to_only_donor_on_prefix_tie": 21,
+          "joint_moves_verify_to_other_on_prefix_tie": 426,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 3077,
+          "prefix_covers_block": 2810
+        },
+        "fits": 3077,
+        "largest_document_switches": 14,
+        "median_block_fraction_changed": 0.7125956854558108,
+        "median_prompt_changed": 2874,
+        "ordinary_to_verify": 521,
+        "prefix_given_up": 1171,
+        "switch_documents": 181,
+        "verify_to_verify": 1076
+      }
+    },
+    "release": {
+      "512": {
+        "changed": 3416,
+        "counts": {
+          "donor_opportunities": 6574,
+          "joint_changes_local": 3416,
+          "joint_moves_to_only_donor_on_prefix_tie": 29,
+          "joint_moves_verify_to_other_on_prefix_tie": 911,
+          "marginal_verifications": 262,
+          "marginal_with_prior": 189,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 6987,
+          "prefix_covers_block": 6577
+        },
+        "fits": 6987,
+        "history_endpoint_diagnostic": {
+          "docs_with_marginal_prior": 82,
+          "varies_with_failed_fraction": 189,
+          "veto_possible": 189,
+          "veto_regardless_of_fraction": 0
+        },
+        "largest_document_switches": 15,
+        "median_block_fraction_changed": 0.2475223736599877,
+        "median_prompt_changed": 2068.5,
+        "ordinary_to_verify": 950,
+        "prefix_given_up": 2505,
+        "switch_documents": 401,
+        "verify_to_verify": 2466
+      },
+      "2048": {
+        "changed": 1609,
+        "counts": {
+          "donor_opportunities": 2896,
+          "joint_changes_local": 1609,
+          "joint_moves_to_only_donor_on_prefix_tie": 20,
+          "joint_moves_verify_to_other_on_prefix_tie": 513,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 3077,
+          "prefix_covers_block": 2896
+        },
+        "fits": 3077,
+        "largest_document_switches": 15,
+        "median_block_fraction_changed": 0.7108642832349878,
+        "median_prompt_changed": 2881,
+        "ordinary_to_verify": 390,
+        "prefix_given_up": 1096,
+        "switch_documents": 181,
+        "verify_to_verify": 1219
+      }
+    }
+  },
+  "p90_tokens": 3949,
+  "reference_sha256": "e4a0aef1c5140563a8af8247cb5a4fef7ee38fb3e3271a3c693de87ef7c7204b",
+  "source_documents": 423,
+  "source_requests": 7191,
+  "source_revision": "927b875150ac8f02262ddd3b078d33a9debc935b",
+  "source_sha256": "590e9b4698a51d14899d1a5b72b12ba10b37f0492fadd8b4c2159818c78f28c1",
+  "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+}

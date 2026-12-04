@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6751,
+        "dense_near_full": 1634,
+        "dense_reusable_tokens": 1722576,
+        "eligible_span": 512,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 142,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 6
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 5,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "ResearchObject__ro-crate-py-169"
+        ],
+        "1": [
+          "RDFLib__rdflib-2474",
+          "ResearchObject__ro-crate-py-169"
+        ],
+        "2": [
+          "RDFLib__rdflib-2474"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6751,
+        "dense_near_full": 1634,
+        "dense_reusable_tokens": 1722576,
+        "eligible_span": 512,
+        "exact_history": 36,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 120,
+        "two_distinct_nontarget": 43,
+        "two_local_origins": 78
+      }
+    }
+  },
+  "families": {
+    "06cbafe6c3cb5964e3e8bac81ae35ac2a5ee5189edc673efdffe567a1bfce572": {
+      "prior_count": 1,
+      "repo": "RDFLib__rdflib",
+      "task": "RDFLib__rdflib-2474",
+      "unit": "09568279bb06442c4ac269f71c3cfc9d9f8bbc869fc2c378187aad241fd9f912"
+    },
+    "72b844a6aa48454ebbaee0a6e183b8fadd14b44b5f0392ecea749d61f9840fe7": {
+      "prior_count": 1,
+      "repo": "ResearchObject__ro-crate-py",
+      "task": "ResearchObject__ro-crate-py-169",
+      "unit": "03dac31fe516eeacb9a98cff032834c5137079e529d8038e14498fada7583d1e"
+    },
+    "bd827ac216eefd769c136c6c3276cd52aef0f00fe4db2c7f69be64d87d3b6a35": {
+      "prior_count": 2,
+      "repo": "RDFLib__rdflib",
+      "task": "RDFLib__rdflib-2474",
+      "unit": "0f448eda25acca7a9f1442cbb435ea75d2e46bbae4a9eb00da7d2171f3d8b41d"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "21b4d106c2bc7490456e40c64eb7420f5f3a0103e0fc23ee03daa5ab86e2f065",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 11,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

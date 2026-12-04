@@ -1,0 +1,233 @@
+{
+  "candidates": [
+    {
+      "chunk": 6,
+      "id": "017907a0f2324cec8ee371d3ce631aacdaf83dfbe95cfeee3b75135974b76b69",
+      "length": 231,
+      "pos": 87,
+      "repo": "Textualize__textual",
+      "row": 1785,
+      "shard": 3,
+      "task": "Textualize__textual-2580",
+      "unit": "28f894ea70622ab4d98289718fd9a44ba0787aa9b2e731769ec38bef66381d46"
+    },
+    {
+      "chunk": 6,
+      "id": "03c6f9ffcce4b6d2b127f9cd748d47a63504abc8603f213486abb5a10f92a5d9",
+      "length": 1145,
+      "pos": 15,
+      "repo": "Textualize__textual",
+      "row": 1783,
+      "shard": 3,
+      "task": "Textualize__textual-2580",
+      "unit": "7fbcd477ff972f9008b41085453969933cd03fe4ef9716e76fd3a1eba3f08d64"
+    },
+    {
+      "chunk": 6,
+      "id": "01ef6e044174f43757bab897c5317014f2e305810d00bdbadb78c8fd0d02a610",
+      "length": 1154,
+      "pos": 23,
+      "repo": "tobymao__sqlglot",
+      "row": 1634,
+      "shard": 3,
+      "task": "tobymao__sqlglot-2576",
+      "unit": "939f7e71b4337eb5785fe815c3bcdf428ef43a3da920f71d8826bd7de12b9954"
+    },
+    {
+      "chunk": 6,
+      "id": "188602b05e6cdf14e76e9c6fe596d1a5af105877ed4f5db3f8ea0360f1db3911",
+      "length": 773,
+      "pos": 43,
+      "repo": "tobymao__sqlglot",
+      "row": 1620,
+      "shard": 3,
+      "task": "tobymao__sqlglot-2576",
+      "unit": "ae9e23cdfd1cd875f73c0ae69ab5024dd53077414e4d49e3396263cb168a57fc"
+    },
+    {
+      "chunk": 6,
+      "id": "1ba05dc7618b8b2116f0f7ba1f825cc92541905d0c7c02c94a4af61fbf4dbfa2",
+      "length": 240,
+      "pos": 81,
+      "repo": "SAP__python-pyodata",
+      "row": 1689,
+      "shard": 3,
+      "task": "SAP__python-pyodata-149",
+      "unit": "85ab571409edf4feeeff879dcb88d0609884e2c18f6e6e555b8111da4f6e5d05"
+    },
+    {
+      "chunk": 6,
+      "id": "3fc4cf3ac4492f784e50535b04813f84b8916fd1cfcb9d62b750b5e625934151",
+      "length": 939,
+      "pos": 13,
+      "repo": "spiral-project__ihatemoney",
+      "row": 1545,
+      "shard": 3,
+      "task": "spiral-project__ihatemoney-1193",
+      "unit": "01a513b4b35d88662737de847aa40a3b49bc91b6adcbdc6740e98ffb302139b3"
+    },
+    {
+      "chunk": 6,
+      "id": "ee336460127239b898e51bcb0d1bde065f136d604bf8eaae3290a33879527e52",
+      "length": 1068,
+      "pos": 13,
+      "repo": "SAP__python-pyodata",
+      "row": 1680,
+      "shard": 3,
+      "task": "SAP__python-pyodata-149",
+      "unit": "6dd946f2cbe98f2e67916da8eeb3ea457d7edd748051463d4e48a01628b41b0c"
+    },
+    {
+      "chunk": 6,
+      "id": "9d6a95aaa5aa055781e5f856d2cd84fbd303215af0245b273a0b6370362aca39",
+      "length": 580,
+      "pos": 39,
+      "repo": "ShawHahnLab__igseq",
+      "row": 1701,
+      "shard": 3,
+      "task": "ShawHahnLab__igseq-37",
+      "unit": "40bf25fff0706ad49e9d69fde2d6ffd468ea1ea04f9de389baf54673d52e6eb3"
+    }
+  ],
+  "chunk": 6,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 4056,
+        "arrivals": 8639,
+        "at_least_1024_rows": 43,
+        "distinct_origins": 135,
+        "dual_changed": 65,
+        "outside_prefix": 105
+      },
+      "repositories": [
+        "Textualize__textual",
+        "spiral-project__ihatemoney",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "Textualize__textual-2580",
+        "spiral-project__ihatemoney-1193",
+        "tobymao__sqlglot-2576"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 4056,
+        "arrivals": 8639,
+        "at_least_1024_rows": 46,
+        "distinct_origins": 1170,
+        "dual_changed": 237,
+        "outside_prefix": 452
+      },
+      "repositories": [
+        "Netflix-Skunkworks__policyuniverse",
+        "SAP__python-pyodata",
+        "ShawHahnLab__igseq",
+        "Textualize__textual",
+        "spiral-project__ihatemoney",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "Netflix-Skunkworks__policyuniverse-99",
+        "SAP__python-pyodata-149",
+        "ShawHahnLab__igseq-37",
+        "Textualize__textual-2580",
+        "spiral-project__ihatemoney-1193",
+        "tobymao__sqlglot-2576"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 4056,
+        "arrivals": 8639,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 22,
+        "dual_changed": 7,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "spiral-project__ihatemoney",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "spiral-project__ihatemoney-1193",
+        "tobymao__sqlglot-2576"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 4056,
+        "arrivals": 8639,
+        "at_least_1024_rows": 44,
+        "distinct_origins": 1006,
+        "dual_changed": 193,
+        "outside_prefix": 492
+      },
+      "repositories": [
+        "SAP__python-pyodata",
+        "ShawHahnLab__igseq",
+        "Textualize__textual",
+        "spiral-project__ihatemoney",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "SAP__python-pyodata-149",
+        "ShawHahnLab__igseq-37",
+        "Textualize__textual-2580",
+        "spiral-project__ihatemoney-1193",
+        "tobymao__sqlglot-2576"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 4056,
+        "arrivals": 8639,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 110,
+        "dual_changed": 39,
+        "outside_prefix": 81
+      },
+      "repositories": [
+        "Textualize__textual",
+        "spiral-project__ihatemoney",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "Textualize__textual-2580",
+        "spiral-project__ihatemoney-1193",
+        "tobymao__sqlglot-2576"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 4056,
+        "arrivals": 8639,
+        "at_least_1024_rows": 39,
+        "distinct_origins": 1070,
+        "dual_changed": 179,
+        "outside_prefix": 418
+      },
+      "repositories": [
+        "Netflix-Skunkworks__policyuniverse",
+        "SAP__python-pyodata",
+        "Textualize__textual",
+        "spiral-project__ihatemoney",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "Netflix-Skunkworks__policyuniverse-99",
+        "SAP__python-pyodata-149",
+        "Textualize__textual-2580",
+        "spiral-project__ihatemoney-1193",
+        "tobymao__sqlglot-2576"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "ca6e155dfee9815d4cc30e545354958990629445651ba3ff712cb7de2f0a51fe",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

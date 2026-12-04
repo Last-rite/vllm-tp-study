@@ -1,0 +1,34 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+paired_executor.sbatch: OK
+cases.json.gz: OK
+kv_handoff.json: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 52, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10393.03it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 MicroPyramid__forex-python-27/exact rows [693, 693] pass True
+checked 2 MicroPyramid__forex-python-27/changed_A rows [752, 741] pass True
+checked 3 MicroPyramid__forex-python-27/changed_B rows [741, 752] pass True
+checked 4 MicroPyramid__forex-python-27/stable rows [741, 741] pass True
+checked 5 MicroPyramid__forex-python-27/short rows [998, 996] pass True
+checked 6 nose-devs__nose2-410/changed_B rows [721, 753] pass True
+checked 7 nose-devs__nose2-410/exact rows [717, 717] pass True
+checked 8 nose-devs__nose2-410/short rows [962, 971] pass True
+checked 9 nose-devs__nose2-410/changed_A rows [753, 721] pass True
+checked 10 nose-devs__nose2-410/stable rows [721, 721] pass True
+checked 11 pylint-dev__astroid-1616/stable rows [763, 763] pass True
+checked 12 pylint-dev__astroid-1616/changed_B rows [763, 783] pass True
+checked 13 pylint-dev__astroid-1616/exact rows [755, 755] pass True
+checked 14 pylint-dev__astroid-1616/short rows [971, 966] pass True
+checked 15 pylint-dev__astroid-1616/changed_A rows [783, 763] pass True

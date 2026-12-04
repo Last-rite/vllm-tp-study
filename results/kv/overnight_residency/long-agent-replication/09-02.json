@@ -1,0 +1,207 @@
+{
+  "candidates": [
+    {
+      "chunk": 2,
+      "id": "0515ad4f3d23ef4d377aa3fb5ce636058c11b991dfa41444d6d8925010296715",
+      "length": 1200,
+      "pos": 5,
+      "repo": "requests__requests-oauthlib",
+      "row": 680,
+      "shard": 9,
+      "task": "requests__requests-oauthlib-279",
+      "unit": "5f15403b5847b6dc388de380c5356fb730d94b78738082ef08fc8fdce6737b79"
+    },
+    {
+      "chunk": 2,
+      "id": "16997b7fc0c35d87dfe8f43201e9ef3615d72bb759c32ba3d3fe5d6c8eefb2ea",
+      "length": 1247,
+      "pos": 27,
+      "repo": "pylint-dev__astroid",
+      "row": 614,
+      "shard": 9,
+      "task": "pylint-dev__astroid-1903",
+      "unit": "409f5ac98a692b06949c0f9bcb56efa1c1d299f2ad41e7045cb00851ae5aaa27"
+    },
+    {
+      "chunk": 2,
+      "id": "02b03a1bca6d3bf6d495874702dc0a36eaf6b5fb6ad27b01bc6792bb216fc70c",
+      "length": 530,
+      "pos": 73,
+      "repo": "requests__requests-oauthlib",
+      "row": 712,
+      "shard": 9,
+      "task": "requests__requests-oauthlib-279",
+      "unit": "fc465bfdb513a2016c0d7d1a9421c88a6237da4a0daf581f610fbc8c63b2c22b"
+    },
+    {
+      "chunk": 2,
+      "id": "01a4bf69ba2776d8a1e23ed8912ef94da2381717dbe29178468df24e50f0548f",
+      "length": 732,
+      "pos": 79,
+      "repo": "pydantic__pydantic",
+      "row": 580,
+      "shard": 9,
+      "task": "pydantic__pydantic-5132",
+      "unit": "2c0c86f2f499c560ce7419d58315eccb730fc08d536496e07fa35df8dfd27f37"
+    },
+    {
+      "chunk": 2,
+      "id": "03295e6aa5cd6ecb6315b38942598ea74ddfae12d560d96bb5c730b74ed70fdb",
+      "length": 539,
+      "pos": 27,
+      "repo": "pylint-dev__astroid",
+      "row": 655,
+      "shard": 9,
+      "task": "pylint-dev__astroid-1903",
+      "unit": "16a91947683c0ef6777ed41339b7b69ccfd825fbfd6066abf304d2d3eef56cd1"
+    },
+    {
+      "chunk": 2,
+      "id": "4986ca33e9c9f2cd4679a1dab6ab9fca6b58c371de1f07130f4d9fff43cb0799",
+      "length": 1389,
+      "pos": 57,
+      "repo": "pydantic__pydantic",
+      "row": 596,
+      "shard": 9,
+      "task": "pydantic__pydantic-5132",
+      "unit": "288d17497b7116fe67be40fae95e6851748bf4d8f27fade315de8538807a3a65"
+    },
+    {
+      "chunk": 2,
+      "id": "748792157c1f8f6f856676f8d27b368c635c49872286e78f4c931982eb7ccf19",
+      "length": 338,
+      "pos": 45,
+      "repo": "pydantic__pydantic",
+      "row": 533,
+      "shard": 9,
+      "task": "pydantic__pydantic-4482",
+      "unit": "c1923838e8bd7181db5dc51fc32d798a79b78518d5ad1510fb107a1b827df88d"
+    }
+  ],
+  "chunk": 2,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3526,
+        "arrivals": 8049,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 56,
+        "dual_changed": 20,
+        "outside_prefix": 47
+      },
+      "repositories": [
+        "pylint-dev__astroid",
+        "requests__requests-oauthlib"
+      ],
+      "tasks": [
+        "pylint-dev__astroid-1903",
+        "requests__requests-oauthlib-279"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3526,
+        "arrivals": 8049,
+        "at_least_1024_rows": 52,
+        "distinct_origins": 770,
+        "dual_changed": 162,
+        "outside_prefix": 324
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pylint-dev__astroid",
+        "requests__requests-oauthlib",
+        "sdss__sdss_access"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4482",
+        "pydantic__pydantic-5132",
+        "pylint-dev__astroid-1903",
+        "requests__requests-oauthlib-279",
+        "sdss__sdss_access-20"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3526,
+        "arrivals": 8049,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 15,
+        "dual_changed": 1,
+        "outside_prefix": 13
+      },
+      "repositories": [
+        "requests__requests-oauthlib"
+      ],
+      "tasks": [
+        "requests__requests-oauthlib-279"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3526,
+        "arrivals": 8049,
+        "at_least_1024_rows": 60,
+        "distinct_origins": 735,
+        "dual_changed": 157,
+        "outside_prefix": 377
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pylint-dev__astroid",
+        "requests__requests-oauthlib"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4482",
+        "pydantic__pydantic-5132",
+        "pylint-dev__astroid-1903",
+        "requests__requests-oauthlib-279"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3526,
+        "arrivals": 8049,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 36,
+        "dual_changed": 21,
+        "outside_prefix": 36
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "requests__requests-oauthlib"
+      ],
+      "tasks": [
+        "pydantic__pydantic-5132",
+        "requests__requests-oauthlib-279"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3526,
+        "arrivals": 8049,
+        "at_least_1024_rows": 35,
+        "distinct_origins": 599,
+        "dual_changed": 106,
+        "outside_prefix": 250
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "pylint-dev__astroid",
+        "requests__requests-oauthlib"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4482",
+        "pydantic__pydantic-5132",
+        "pylint-dev__astroid-1903",
+        "requests__requests-oauthlib-279"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "cc98a20129e836614dafa563d8f24e3a5eeab724fad2bf4c754e51417ffa14db",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

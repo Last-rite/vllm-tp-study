@@ -1,0 +1,260 @@
+{
+  "candidates": [
+    {
+      "chunk": 19,
+      "id": "00cdf203b6547f4445185ec4d79cc0eb7a4d4f58cf5dad3bff73f4943897655e",
+      "length": 987,
+      "pos": 7,
+      "repo": "iterative__dvc",
+      "row": 5082,
+      "shard": 2,
+      "task": "iterative__dvc-6649",
+      "unit": "1df13024dd87189a1ad8e08523e826d8087d9d4d046d23ea24aed1ccd0c0fcfe"
+    },
+    {
+      "chunk": 19,
+      "id": "1835239d2c8cd029b1d104370118149c43333a7112cf9c6a981a3b3ba81da8f4",
+      "length": 1344,
+      "pos": 9,
+      "repo": "data61__blocklib",
+      "row": 4936,
+      "shard": 2,
+      "task": "data61__blocklib-75",
+      "unit": "27e437e3b3275f6691448ba2dc1b3b19fa112ae43d1542a359df37443ea6f929"
+    },
+    {
+      "chunk": 19,
+      "id": "02dfcb8335c58f5d2f33d3bfd905cfaf3c87a2e012e136bbe1ace77f968b693d",
+      "length": 826,
+      "pos": 11,
+      "repo": "iterative__dvc",
+      "row": 5107,
+      "shard": 2,
+      "task": "iterative__dvc-7234",
+      "unit": "22a6c4621476230769e3b21a08e3746f5021f2979dabe4c302791186fea2312b"
+    },
+    {
+      "chunk": 19,
+      "id": "52a8a30f4266a0ceae6375614776fbe478fb03a2a70b6a1dfd75bdf3d34e0a4a",
+      "length": 1049,
+      "pos": 17,
+      "repo": "html5lib__html5lib-python",
+      "row": 4961,
+      "shard": 2,
+      "task": "html5lib__html5lib-python-259",
+      "unit": "acd83f43dcc7dfe5a6940b2b3c42e02989ca8924923b4e26b42079d0da4363f2"
+    },
+    {
+      "chunk": 19,
+      "id": "00657743f6a7e44ee3db9ac2cf16d80ac5bdf844180a257593149b97c1ef138f",
+      "length": 537,
+      "pos": 37,
+      "repo": "iterative__dvc",
+      "row": 5021,
+      "shard": 2,
+      "task": "iterative__dvc-3935",
+      "unit": "eba5d98fab22ac2c4e06f2e84eb24c99b57928338781bd0e6690b3683c7f2940"
+    },
+    {
+      "chunk": 19,
+      "id": "09489e8c7123140cda15458f41947b6c15f8c19980d1c603f2d39a08196d70c5",
+      "length": 518,
+      "pos": 67,
+      "repo": "isi-vista__adam",
+      "row": 4984,
+      "shard": 2,
+      "task": "isi-vista__adam-166",
+      "unit": "2c99df89df23c69a38c9f8b3c23cc42e4a6386d58406e1ea89498bb237cec0ea"
+    },
+    {
+      "chunk": 19,
+      "id": "1e4774a615555edd7125ecc4319f92961fb766e3ae1288b99e5c22439a97c939",
+      "length": 1479,
+      "pos": 73,
+      "repo": "corteva__rioxarray",
+      "row": 4895,
+      "shard": 2,
+      "task": "corteva__rioxarray-516",
+      "unit": "bce4064ee45cd036ae1dd8b2843f65959bc7aec714141a85817e380e2cddd1c7"
+    },
+    {
+      "chunk": 19,
+      "id": "0f9d08f38970f4e01b7ccefc5d68e02f06d1130e7eb3c7c813b0d89c9fbdc16f",
+      "length": 499,
+      "pos": 25,
+      "repo": "iterative__dvc",
+      "row": 4995,
+      "shard": 2,
+      "task": "iterative__dvc-2319",
+      "unit": "2e4eeb131e39bce0829bced7883f0cffd227fc2e7d60003c1c41afa966822ed2"
+    },
+    {
+      "chunk": 19,
+      "id": "2264bafb0b2fb1152ffe923b91963ce68b7d9937da14ef4412f66b2ed5bd733b",
+      "length": 1183,
+      "pos": 21,
+      "repo": "commitizen-tools__commitizen",
+      "row": 4876,
+      "shard": 2,
+      "task": "commitizen-tools__commitizen-497",
+      "unit": "a6dcbad4b07b108a8807022ee944e3f0999daae2ba1695f3251d1218ff721ded"
+    },
+    {
+      "chunk": 19,
+      "id": "ce66815f71c95cb965ede06edbbd17712c0cf6c646534cabc753f0366cc2bc95",
+      "length": 592,
+      "pos": 75,
+      "repo": "html5lib__html5lib-python",
+      "row": 4963,
+      "shard": 2,
+      "task": "html5lib__html5lib-python-259",
+      "unit": "8e75b36c81bb1aa586af5e344c54e774049c60cb5df5400d34239e2e787b3818"
+    }
+  ],
+  "chunk": 19,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3641,
+        "arrivals": 7511,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 66,
+        "dual_changed": 9,
+        "outside_prefix": 40
+      },
+      "repositories": [
+        "data61__blocklib",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "data61__blocklib-75",
+        "iterative__dvc-6649"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3641,
+        "arrivals": 7511,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 985,
+        "dual_changed": 134,
+        "outside_prefix": 329
+      },
+      "repositories": [
+        "corteva__rioxarray",
+        "data61__blocklib",
+        "html5lib__html5lib-python",
+        "isi-vista__adam",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "corteva__rioxarray-516",
+        "data61__blocklib-75",
+        "html5lib__html5lib-python-259",
+        "isi-vista__adam-166",
+        "iterative__dvc-2319",
+        "iterative__dvc-3935",
+        "iterative__dvc-6649",
+        "iterative__dvc-7234"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3641,
+        "arrivals": 7511,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 12,
+        "dual_changed": 7,
+        "outside_prefix": 12
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-6649"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3641,
+        "arrivals": 7511,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 853,
+        "dual_changed": 144,
+        "outside_prefix": 376
+      },
+      "repositories": [
+        "commitizen-tools__commitizen",
+        "corteva__rioxarray",
+        "data61__blocklib",
+        "html5lib__html5lib-python",
+        "isi-vista__adam",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "commitizen-tools__commitizen-497",
+        "corteva__rioxarray-516",
+        "data61__blocklib-75",
+        "html5lib__html5lib-python-259",
+        "isi-vista__adam-166",
+        "iterative__dvc-2319",
+        "iterative__dvc-3935",
+        "iterative__dvc-6649",
+        "iterative__dvc-7234"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3641,
+        "arrivals": 7511,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 23,
+        "dual_changed": 9,
+        "outside_prefix": 23
+      },
+      "repositories": [
+        "html5lib__html5lib-python",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "html5lib__html5lib-python-259",
+        "iterative__dvc-6649"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3641,
+        "arrivals": 7511,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 778,
+        "dual_changed": 91,
+        "outside_prefix": 258
+      },
+      "repositories": [
+        "commitizen-tools__commitizen",
+        "corteva__rioxarray",
+        "data61__blocklib",
+        "html5lib__html5lib-python",
+        "isi-vista__adam",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "commitizen-tools__commitizen-497",
+        "corteva__rioxarray-516",
+        "data61__blocklib-75",
+        "html5lib__html5lib-python-259",
+        "isi-vista__adam-166",
+        "iterative__dvc-2319",
+        "iterative__dvc-3935",
+        "iterative__dvc-6649",
+        "iterative__dvc-7234"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "bb4ce1c1d825d8841c3a821e319e4dc7c43bd9607e8a3d7178ac5bf5a07e79ef",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

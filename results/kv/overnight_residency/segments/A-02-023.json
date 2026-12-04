@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6498,
+        "dense_near_full": 1568,
+        "dense_reusable_tokens": 1783408,
+        "eligible_span": 360,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 137,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 6,
+        "2": 8
+      },
+      "changed_tasks": {
+        "0": [
+          "scikit-hep__scikit-hep-333",
+          "tobymao__sqlglot-1746"
+        ],
+        "1": [
+          "PyMySQL__PyMySQL-1160",
+          "readthedocs__sphinx-hoverxref-195"
+        ],
+        "2": [
+          "readthedocs__sphinx-hoverxref-195"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6498,
+        "dense_near_full": 1568,
+        "dense_reusable_tokens": 1783408,
+        "eligible_span": 360,
+        "exact_history": 47,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 112,
+        "two_distinct_nontarget": 63,
+        "two_local_origins": 92
+      }
+    }
+  },
+  "families": {
+    "12609ccf060391862665de87e27f9263c5708436ca4678dc9976af545698b8fd": {
+      "prior_count": 2,
+      "repo": "readthedocs__sphinx-hoverxref",
+      "task": "readthedocs__sphinx-hoverxref-195",
+      "unit": "c4818feac3e30df4553a9b7f2cec93787f67d2286887f46781642f76f338418f"
+    },
+    "49df5191fa77a9e17bcfb1e7441597b1274d086a0eb154d3eafba7a6a35e4039": {
+      "prior_count": 1,
+      "repo": "readthedocs__sphinx-hoverxref",
+      "task": "readthedocs__sphinx-hoverxref-195",
+      "unit": "c4818feac3e30df4553a9b7f2cec93787f67d2286887f46781642f76f338418f"
+    },
+    "a134687856bd6471f25d22b323d53beccf1ea17efcfa22fb7d8f157ad8d7323c": {
+      "prior_count": 1,
+      "repo": "PyMySQL__PyMySQL",
+      "task": "PyMySQL__PyMySQL-1160",
+      "unit": "16f200bf43fe846560ecbbfbe3e38ca1da3ff730e1cf4def9d8f9507192c2ba4"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "3d8dec0e5ffdb9b09a97767d0294d3eb79db5d558272687e0d64284011ac720c",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 23,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

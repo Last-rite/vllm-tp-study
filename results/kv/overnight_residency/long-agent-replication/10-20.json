@@ -1,0 +1,215 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "020e382b5c6f585ed43cf7a319891ead141f0dc5e8696f6f4d0f3097c6166e89",
+      "length": 1106,
+      "pos": 9,
+      "repo": "adamboche__python-marshmallow-union",
+      "row": 5184,
+      "shard": 10,
+      "task": "adamboche__python-marshmallow-union-33",
+      "unit": "15e965180bb043df0035eafba867b0fb245a8ab93d8d3fea950010eebcd0026f"
+    },
+    {
+      "chunk": 20,
+      "id": "0c5b2d3a7b566ed33d2eaedeb457c68a0f8865f20b119b140f065d20d865cf68",
+      "length": 591,
+      "pos": 73,
+      "repo": "andrewgodwin__urlman",
+      "row": 5345,
+      "shard": 10,
+      "task": "andrewgodwin__urlman-12",
+      "unit": "8abb777de0c9bb36ae7a0d68b1521531de13942f0e643e5108a43b72b559d647"
+    },
+    {
+      "chunk": 20,
+      "id": "065008532fa51394feb612875db8a0ffb4d813cd51f850a472566d8a810f2147",
+      "length": 226,
+      "pos": 107,
+      "repo": "asottile__pyupgrade",
+      "row": 5367,
+      "shard": 10,
+      "task": "asottile__pyupgrade-191",
+      "unit": "c8a50f4015cd154b8acedce0599af410b254e05b3ac48175954766ffff65adf5"
+    },
+    {
+      "chunk": 20,
+      "id": "6599329ff42d41a2618e8896072fc1468ec47013a6316249730705109eb2da6d",
+      "length": 692,
+      "pos": 59,
+      "repo": "adamboche__python-marshmallow-union",
+      "row": 5139,
+      "shard": 10,
+      "task": "adamboche__python-marshmallow-union-33",
+      "unit": "b65ffd1a3fcb50f9e8331d5246488777a3c54b7e6cd0f4a6743a748ea9686cb2"
+    },
+    {
+      "chunk": 20,
+      "id": "3c1c055d74e36440e6ab91a7a1fec72cf9bb82e8ca238b68379705edc928bcd2",
+      "length": 1138,
+      "pos": 11,
+      "repo": "adamchainz__apig-wsgi",
+      "row": 5229,
+      "shard": 10,
+      "task": "adamchainz__apig-wsgi-187",
+      "unit": "29dcf72acab8afa04dec4a39efb935c9ef85f04a52b497e311b88a918d6f13af"
+    },
+    {
+      "chunk": 20,
+      "id": "0795b560d9e58a1aacb1c30a87c6931e98334716c513e9b386d19ebf31f13bce",
+      "length": 607,
+      "pos": 89,
+      "repo": "alexander-akhmetov__python-telegram",
+      "row": 5248,
+      "shard": 10,
+      "task": "alexander-akhmetov__python-telegram-208",
+      "unit": "a0852bbb0d823b700963d760996d819f85756b99f2d192e880184c2e2eb4336b"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 1989,
+        "arrivals": 4378,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 89,
+        "dual_changed": 50,
+        "outside_prefix": 89
+      },
+      "repositories": [
+        "adamboche__python-marshmallow-union",
+        "adamchainz__apig-wsgi",
+        "alexander-akhmetov__python-telegram",
+        "andrewgodwin__urlman"
+      ],
+      "tasks": [
+        "adamboche__python-marshmallow-union-33",
+        "adamchainz__apig-wsgi-187",
+        "alexander-akhmetov__python-telegram-208",
+        "andrewgodwin__urlman-12"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 1989,
+        "arrivals": 4378,
+        "at_least_1024_rows": 66,
+        "distinct_origins": 412,
+        "dual_changed": 153,
+        "outside_prefix": 293
+      },
+      "repositories": [
+        "adamboche__python-marshmallow-union",
+        "adamchainz__apig-wsgi",
+        "alexander-akhmetov__python-telegram",
+        "andrewgodwin__urlman",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "adamboche__python-marshmallow-union-33",
+        "adamchainz__apig-wsgi-187",
+        "alexander-akhmetov__python-telegram-208",
+        "andrewgodwin__urlman-12",
+        "asottile__pyupgrade-191"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 1989,
+        "arrivals": 4378,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 42,
+        "dual_changed": 18,
+        "outside_prefix": 29
+      },
+      "repositories": [
+        "adamchainz__apig-wsgi",
+        "alexander-akhmetov__python-telegram",
+        "andrewgodwin__urlman"
+      ],
+      "tasks": [
+        "adamchainz__apig-wsgi-187",
+        "alexander-akhmetov__python-telegram-208",
+        "andrewgodwin__urlman-12"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 1989,
+        "arrivals": 4378,
+        "at_least_1024_rows": 60,
+        "distinct_origins": 447,
+        "dual_changed": 140,
+        "outside_prefix": 290
+      },
+      "repositories": [
+        "adamboche__python-marshmallow-union",
+        "adamchainz__apig-wsgi",
+        "alexander-akhmetov__python-telegram",
+        "andrewgodwin__urlman",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "adamboche__python-marshmallow-union-33",
+        "adamchainz__apig-wsgi-187",
+        "alexander-akhmetov__python-telegram-208",
+        "andrewgodwin__urlman-12",
+        "asottile__pyupgrade-191"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 1989,
+        "arrivals": 4378,
+        "at_least_1024_rows": 25,
+        "distinct_origins": 71,
+        "dual_changed": 27,
+        "outside_prefix": 70
+      },
+      "repositories": [
+        "adamboche__python-marshmallow-union",
+        "adamchainz__apig-wsgi",
+        "alexander-akhmetov__python-telegram",
+        "andrewgodwin__urlman"
+      ],
+      "tasks": [
+        "adamboche__python-marshmallow-union-33",
+        "adamchainz__apig-wsgi-187",
+        "alexander-akhmetov__python-telegram-208",
+        "andrewgodwin__urlman-12"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 1989,
+        "arrivals": 4378,
+        "at_least_1024_rows": 46,
+        "distinct_origins": 360,
+        "dual_changed": 115,
+        "outside_prefix": 242
+      },
+      "repositories": [
+        "adamboche__python-marshmallow-union",
+        "adamchainz__apig-wsgi",
+        "alexander-akhmetov__python-telegram",
+        "andrewgodwin__urlman",
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "adamboche__python-marshmallow-union-33",
+        "adamchainz__apig-wsgi-187",
+        "alexander-akhmetov__python-telegram-208",
+        "andrewgodwin__urlman-12",
+        "asottile__pyupgrade-191"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "50006ad6cb9efaef16c14f9a2dfa37bde916c87a4efb1ee6be1c77f75ead260c",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

@@ -1,0 +1,203 @@
+{
+  "candidates": [
+    {
+      "chunk": 18,
+      "id": "17cd7ffc9003d759062ff39cc0f5028fd2ad90012dc37987dc75eb286ce051ef",
+      "length": 1197,
+      "pos": 13,
+      "repo": "smarr__ReBench",
+      "row": 4638,
+      "shard": 11,
+      "task": "smarr__ReBench-227",
+      "unit": "1be53fd2151e4720fdcb37cb6376d6b8e7a30a7cd129cc03c88fa4edf35f57aa"
+    },
+    {
+      "chunk": 18,
+      "id": "062cf80596df3cd035a5515ba64aef03d7babca4a7b88d26e296cd19d3ccd425",
+      "length": 573,
+      "pos": 81,
+      "repo": "tlsfuzzer__python-ecdsa",
+      "row": 4790,
+      "shard": 11,
+      "task": "tlsfuzzer__python-ecdsa-281",
+      "unit": "49bef7076a9bde1429c78fe9e6b427866e8fa7204b168671cfd80c114345554c"
+    },
+    {
+      "chunk": 18,
+      "id": "a0d67b0271a5deb7e23899fe6be2fc76d3fbb34906b79f0a51cf9e818e8848bc",
+      "length": 407,
+      "pos": 55,
+      "repo": "smarr__ReBench",
+      "row": 4656,
+      "shard": 11,
+      "task": "smarr__ReBench-227",
+      "unit": "7f8f8df70be12721925fa09e6d7b8f86661954ce50985e5f42f89b25ee0d977d"
+    },
+    {
+      "chunk": 18,
+      "id": "030296edf843172ae4a2183a72009edeeca05217cd01f7be815a90acc6220f2d",
+      "length": 1345,
+      "pos": 19,
+      "repo": "tlsfuzzer__python-ecdsa",
+      "row": 4742,
+      "shard": 11,
+      "task": "tlsfuzzer__python-ecdsa-281",
+      "unit": "b8030f30cfeca067709ea58347b0f630b3f81ba4dc430d27676b66a3626d744e"
+    },
+    {
+      "chunk": 18,
+      "id": "02f4243484ce7889c22f710824a5ba5b31be92e398943b787d368710baa25a8b",
+      "length": 388,
+      "pos": 51,
+      "repo": "sibson__redbeat",
+      "row": 4627,
+      "shard": 11,
+      "task": "sibson__redbeat-245",
+      "unit": "969cc9e97dbee647a5426ccd3de94b0abfb7df9fc4880debfdde81bdd1136221"
+    },
+    {
+      "chunk": 18,
+      "id": "2936dea34e334aff0834c565540299c30f96f7471f639d562de9387fdead7a49",
+      "length": 596,
+      "pos": 33,
+      "repo": "spdx__tools-python",
+      "row": 4705,
+      "shard": 11,
+      "task": "spdx__tools-python-588",
+      "unit": "5374f2f0f7f46d6d060829838dbf86d8043c3423f63830703b30e62c8496f80a"
+    }
+  ],
+  "chunk": 18,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3698,
+        "arrivals": 7496,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 74,
+        "dual_changed": 29,
+        "outside_prefix": 52
+      },
+      "repositories": [
+        "smarr__ReBench",
+        "tlsfuzzer__python-ecdsa"
+      ],
+      "tasks": [
+        "smarr__ReBench-227",
+        "tlsfuzzer__python-ecdsa-281"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3698,
+        "arrivals": 7496,
+        "at_least_1024_rows": 72,
+        "distinct_origins": 1024,
+        "dual_changed": 167,
+        "outside_prefix": 364
+      },
+      "repositories": [
+        "sibson__redbeat",
+        "smarr__ReBench",
+        "spcl__pymlir",
+        "spdx__tools-python",
+        "tlsfuzzer__python-ecdsa",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "sibson__redbeat-245",
+        "smarr__ReBench-227",
+        "spcl__pymlir-16",
+        "spdx__tools-python-588",
+        "tlsfuzzer__python-ecdsa-281",
+        "tobymao__sqlglot-2047"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3698,
+        "arrivals": 7496,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 27,
+        "dual_changed": 15,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "smarr__ReBench",
+        "tlsfuzzer__python-ecdsa"
+      ],
+      "tasks": [
+        "smarr__ReBench-227",
+        "tlsfuzzer__python-ecdsa-281"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3698,
+        "arrivals": 7496,
+        "at_least_1024_rows": 92,
+        "distinct_origins": 896,
+        "dual_changed": 185,
+        "outside_prefix": 396
+      },
+      "repositories": [
+        "sibson__redbeat",
+        "smarr__ReBench",
+        "spdx__tools-python",
+        "tlsfuzzer__python-ecdsa"
+      ],
+      "tasks": [
+        "sibson__redbeat-245",
+        "smarr__ReBench-227",
+        "spdx__tools-python-588",
+        "tlsfuzzer__python-ecdsa-281"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3698,
+        "arrivals": 7496,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 50,
+        "dual_changed": 22,
+        "outside_prefix": 45
+      },
+      "repositories": [
+        "smarr__ReBench",
+        "tlsfuzzer__python-ecdsa"
+      ],
+      "tasks": [
+        "smarr__ReBench-227",
+        "tlsfuzzer__python-ecdsa-281"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3698,
+        "arrivals": 7496,
+        "at_least_1024_rows": 49,
+        "distinct_origins": 758,
+        "dual_changed": 104,
+        "outside_prefix": 275
+      },
+      "repositories": [
+        "sibson__redbeat",
+        "smarr__ReBench",
+        "spcl__pymlir",
+        "tlsfuzzer__python-ecdsa"
+      ],
+      "tasks": [
+        "sibson__redbeat-245",
+        "smarr__ReBench-227",
+        "spcl__pymlir-16",
+        "tlsfuzzer__python-ecdsa-281"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "5d372f8d6641cfdba3e09aec38721d7d6cd39406a486fa608897b07789e27b7f",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

@@ -1,0 +1,215 @@
+{
+  "candidates": [
+    {
+      "chunk": 8,
+      "id": "01c5ef28ffd6676fb669d09070348a535d766ebe740283c505fd3c0b6ab8e5a2",
+      "length": 955,
+      "pos": 15,
+      "repo": "iterative__dvc",
+      "row": 2213,
+      "shard": 4,
+      "task": "iterative__dvc-3891",
+      "unit": "6a2996b2c90ebcf8f84916738abe3e7b3c2984887a4f222a9bfc464fda854be2"
+    },
+    {
+      "chunk": 8,
+      "id": "0fc6f7f0886e4bdeaae82ebd84c56f1f7d155d78cb977e4970960475e40a06eb",
+      "length": 1208,
+      "pos": 15,
+      "repo": "glotzerlab__rowan",
+      "row": 2130,
+      "shard": 4,
+      "task": "glotzerlab__rowan-18",
+      "unit": "fc9b6b3b55a3a1d6c7ba08beedec80e52bc040fd40f26642f9afc7b4496c8bfe"
+    },
+    {
+      "chunk": 8,
+      "id": "01e4a16d5c1827112cca9d710afcc8bc1f993ac28a1e8f8a71e9a99a5e645dd4",
+      "length": 490,
+      "pos": 33,
+      "repo": "graphql-python__graphene",
+      "row": 2162,
+      "shard": 4,
+      "task": "graphql-python__graphene-644",
+      "unit": "2d4dac5a7d9b2b503f4c951a1a56801975c98e4b379089e43a950f3fb7816054"
+    },
+    {
+      "chunk": 8,
+      "id": "009f5384c4b67336301f58ea7c4c674835fbe95e6d92f933741a076093106251",
+      "length": 476,
+      "pos": 51,
+      "repo": "iterative__dvc",
+      "row": 2261,
+      "shard": 4,
+      "task": "iterative__dvc-4488",
+      "unit": "d723a5a8865de75b1f1d779af4ad2b50e87138bfe55405a9a5738b578a0d48a7"
+    },
+    {
+      "chunk": 8,
+      "id": "0305abe9b010bd14edf104cd68220eac5c205c86d318c192ef8630c26d32a521",
+      "length": 1006,
+      "pos": 15,
+      "repo": "just-work__fffw",
+      "row": 2285,
+      "shard": 4,
+      "task": "just-work__fffw-70",
+      "unit": "705c33eb5ad828c1a8b73039743921cc6bfb6f4bfb189515ef0826d8cc01ac40"
+    },
+    {
+      "chunk": 8,
+      "id": "15cec383e945c302ac65802f6def76dc9ce7361042ccd8818ac18ad70771dacb",
+      "length": 536,
+      "pos": 59,
+      "repo": "iterative__dvc",
+      "row": 2277,
+      "shard": 4,
+      "task": "iterative__dvc-4642",
+      "unit": "5eacc68535a39de6ba3afec3567f9bbc4d5fc63b25cc9e29f2ae891b401f6ab9"
+    }
+  ],
+  "chunk": 8,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2864,
+        "arrivals": 6421,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 105,
+        "dual_changed": 35,
+        "outside_prefix": 78
+      },
+      "repositories": [
+        "drvinceknight__nbchkr",
+        "glotzerlab__rowan",
+        "graphql-python__graphene",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "drvinceknight__nbchkr-19",
+        "glotzerlab__rowan-18",
+        "graphql-python__graphene-644",
+        "iterative__dvc-3891"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2864,
+        "arrivals": 6421,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 780,
+        "dual_changed": 195,
+        "outside_prefix": 389
+      },
+      "repositories": [
+        "glotzerlab__rowan",
+        "graphql-python__graphene",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "glotzerlab__rowan-18",
+        "graphql-python__graphene-644",
+        "iterative__dvc-3891",
+        "iterative__dvc-4488",
+        "iterative__dvc-4642"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2864,
+        "arrivals": 6421,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 34,
+        "dual_changed": 16,
+        "outside_prefix": 34
+      },
+      "repositories": [
+        "drvinceknight__nbchkr",
+        "glotzerlab__rowan",
+        "graphql-python__graphene"
+      ],
+      "tasks": [
+        "drvinceknight__nbchkr-19",
+        "glotzerlab__rowan-18",
+        "graphql-python__graphene-644"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2864,
+        "arrivals": 6421,
+        "at_least_1024_rows": 45,
+        "distinct_origins": 777,
+        "dual_changed": 232,
+        "outside_prefix": 414
+      },
+      "repositories": [
+        "glotzerlab__rowan",
+        "graphql-python__graphene",
+        "iterative__dvc",
+        "just-work__fffw"
+      ],
+      "tasks": [
+        "glotzerlab__rowan-18",
+        "graphql-python__graphene-644",
+        "iterative__dvc-3891",
+        "iterative__dvc-4488",
+        "iterative__dvc-4642",
+        "just-work__fffw-70"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2864,
+        "arrivals": 6421,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 154,
+        "dual_changed": 53,
+        "outside_prefix": 106
+      },
+      "repositories": [
+        "drvinceknight__nbchkr",
+        "glotzerlab__rowan",
+        "graphql-python__graphene",
+        "iterative__dvc",
+        "just-work__fffw"
+      ],
+      "tasks": [
+        "drvinceknight__nbchkr-19",
+        "glotzerlab__rowan-18",
+        "graphql-python__graphene-644",
+        "iterative__dvc-3891",
+        "just-work__fffw-70"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2864,
+        "arrivals": 6421,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 671,
+        "dual_changed": 132,
+        "outside_prefix": 311
+      },
+      "repositories": [
+        "glotzerlab__rowan",
+        "graphql-python__graphene",
+        "iterative__dvc",
+        "just-work__fffw"
+      ],
+      "tasks": [
+        "glotzerlab__rowan-18",
+        "graphql-python__graphene-644",
+        "iterative__dvc-3891",
+        "iterative__dvc-4488",
+        "iterative__dvc-4642",
+        "just-work__fffw-70"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "fa9fb128ec516204e6da927be936cd088691438ad2283c34639fedae06ef4554",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 4,
+  "source": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

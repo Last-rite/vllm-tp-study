@@ -37,13 +37,19 @@ def jaccard(a,b):
     return len(a&b)/len(a|b) if a or b else 0.
 
 
-def past_features(ep, target, worker, k, prior, tau, scales):
+def public_features(ep, target, worker, k):
     donor, prime = ep["donors"][worker], ep["primes"][worker]
     t,s = target["start"], donor["start"]
     if target["tokens"][t:t+k] != donor["tokens"][s:s+k]:
         raise ValueError("mismatched aligned passage")
     ctx = lambda p: p["tokens"][max(0,p["start"]-32):p["start"]]
     q = lambda p: [p["tokens"][i] for i in p["question"]]
+    return dict(length=k,offset=np.arange(k)/max(1,k-1),shift=abs(t-s),context=jaccard(ctx(target),ctx(donor)),
+                qdiff=1-jaccard(q(prime),q(target)),cdiff=1-jaccard(ctx(prime),ctx(target)))
+
+
+def past_features(ep, target, worker, k, prior, tau, scales):
+    values = public_features(ep, target, worker, k)
     score,e,l1 = prior[worker,:k].T.astype(float)
     bit = (score <= tau).astype(float)
     i=np.arange(k)
@@ -51,9 +57,7 @@ def past_features(ep, target, worker, k, prior, tau, scales):
     sums = np.r_[0.,bit.cumsum()]
     count = hi-lo-1
     neighbors = np.divide(sums[hi]-sums[lo]-bit,count,out=np.zeros(k),where=count>0)
-    values = dict(length=k,offset=i/max(1,k-1),shift=abs(t-s),context=jaccard(ctx(target),ctx(donor)),
-                  qdiff=1-jaccard(q(prime),q(target)),cdiff=1-jaccard(ctx(prime),ctx(target)),
-                  bit=bit,margin=score/tau-1,logscore=np.log1p(score/tau),
+    values.update(bit=bit,margin=score/tau-1,logscore=np.log1p(score/tau),
                   l1=np.log1p(l1/scales["l1"]),mse=np.log1p(e/scales["mse"]),
                   concentration=np.log(np.maximum(1,e/np.maximum(l1*l1,1e-24))),neighbors=neighbors)
     for term in ("qdiff","cdiff"):

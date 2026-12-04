@@ -1,0 +1,59 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 4744,
+        "dense_near_full": 748,
+        "dense_reusable_tokens": 814400,
+        "eligible_span": 209,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 37,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        12,
+        11
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "two_after_prefix": 3
+      },
+      "funnel": {
+        "arrivals": 4744,
+        "dense_near_full": 748,
+        "dense_reusable_tokens": 814400,
+        "eligible_span": 209,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 21,
+        "two_distinct_nontarget": 3,
+        "two_local_origins": 8
+      },
+      "peak_records_per_worker": [
+        11,
+        3
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "docker__docker-py-1167",
+          "geopandas__geopandas-1336"
+        ]
+      }
+    }
+  },
+  "families": {},
+  "panel": "C",
+  "private_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 14,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

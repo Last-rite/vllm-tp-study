@@ -1,0 +1,3 @@
+# Complete trace census
+
+After the fixed 128-issue screen, replicate its mixed four-issue/two-sibling schedule across every available issue. Keep the initial 128 as the same leading groups and report the rest separately as a disjoint structural extension. Show both append and tail4k, concentrating on the predeclared leading 2048-token read. Classify tool calls from their published names and editor operation at dispatch. Enumerate qualifying dual-donor arrivals, prior completion provenance, prefix sizes, worker waits and issue concentration. These data describe the modeled placement path. H100 development inputs and decisions are already independently specified.

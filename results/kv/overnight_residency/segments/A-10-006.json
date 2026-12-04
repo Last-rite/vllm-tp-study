@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6020,
+        "dense_near_full": 1342,
+        "dense_reusable_tokens": 1450976,
+        "eligible_span": 437,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 216,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 2,
+        "2": 27
+      },
+      "changed_tasks": {
+        "0": [
+          "nipype__pydra-211",
+          "oauthlib__oauthlib-771"
+        ],
+        "1": [
+          "mozman__steputils-3",
+          "oauthlib__oauthlib-771"
+        ],
+        "2": [
+          "mozman__steputils-3",
+          "oauthlib__oauthlib-771"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6020,
+        "dense_near_full": 1342,
+        "dense_reusable_tokens": 1450976,
+        "eligible_span": 437,
+        "exact_history": 50,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 193,
+        "two_distinct_nontarget": 81,
+        "two_local_origins": 177
+      }
+    }
+  },
+  "families": {
+    "08869302768b5fde79d8bf485609c14ba8455acc3d452c787ee2de502cff13bd": {
+      "prior_count": 2,
+      "repo": "mozman__steputils",
+      "task": "mozman__steputils-3",
+      "unit": "14af5f965d995bfa2c5ff4610abe8952c653dbb9f8244026712a137d2d84ed58"
+    },
+    "42ae99a63cf5ed23ee8a5d76a302577383dd34dabe67df716e7d555e4aa88fd3": {
+      "prior_count": 2,
+      "repo": "oauthlib__oauthlib",
+      "task": "oauthlib__oauthlib-771",
+      "unit": "1e1033e9d0a0c0f6a5e05ffe482612fa870849cc204398156368da2b1d0f0f49"
+    },
+    "50854d7aa21b774f9646a413919cab1f71ca091d9fe5d49c4f6f5b737be34013": {
+      "prior_count": 1,
+      "repo": "mozman__steputils",
+      "task": "mozman__steputils-3",
+      "unit": "14af5f965d995bfa2c5ff4610abe8952c653dbb9f8244026712a137d2d84ed58"
+    },
+    "b4b702a8487c3cd322b3e02362c73b6d950a2d6dc091a31d1971748b59d0dea4": {
+      "prior_count": 1,
+      "repo": "oauthlib__oauthlib",
+      "task": "oauthlib__oauthlib-771",
+      "unit": "1e1033e9d0a0c0f6a5e05ffe482612fa870849cc204398156368da2b1d0f0f49"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "4e333eff7b67d09300db37beec7383c983498fd33f8a5598c6a92264d47b1f05",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 6,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

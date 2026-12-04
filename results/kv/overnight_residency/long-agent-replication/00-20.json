@@ -1,0 +1,196 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "020689e242d5f8efd2fe3ea6d13421be45c64178ce10ea7e58ebaf8526d44382",
+      "length": 470,
+      "pos": 39,
+      "repo": "deardurham__ciprs-reader",
+      "row": 5282,
+      "shard": 0,
+      "task": "deardurham__ciprs-reader-38",
+      "unit": "325b5581cce147d1025e96aaa81304232c9cd896369487574b2efba40b5c534d"
+    },
+    {
+      "chunk": 20,
+      "id": "0628a78be313933e9d9addc87c981ec6d2b679a76f63faa9fdc7e31293061827",
+      "length": 1111,
+      "pos": 19,
+      "repo": "dfm__emcee",
+      "row": 5326,
+      "shard": 0,
+      "task": "dfm__emcee-295",
+      "unit": "1d58d3dc890d10a6987ca35e2e097aba44b315e73486a22fe140c229230f7d5d"
+    },
+    {
+      "chunk": 20,
+      "id": "0596ac2f2dbe855eccf18eb8794a06811be753b3ead17d412970e1bad4c01549",
+      "length": 1000,
+      "pos": 13,
+      "repo": "bids-standard__pybids",
+      "row": 5165,
+      "shard": 0,
+      "task": "bids-standard__pybids-611",
+      "unit": "e88e49acb8b362b9eacb91b723ef81b97b6681434a636e846b28cbd8a3e87301"
+    },
+    {
+      "chunk": 20,
+      "id": "2ca3582bc145279bb47a2fec8e10f3e22ac8c788ec32b95c613015d7f5703e28",
+      "length": 623,
+      "pos": 49,
+      "repo": "dfm__emcee",
+      "row": 5339,
+      "shard": 0,
+      "task": "dfm__emcee-295",
+      "unit": "f68c6006a578918fe2af9354bc9f04aa467a3c3ee9f31667566d183d08aba081"
+    },
+    {
+      "chunk": 20,
+      "id": "0af9b9b17b5094e91a7fdf5663174052d9df2341332ace6523715a43f739ad66",
+      "length": 548,
+      "pos": 15,
+      "repo": "childsish__dynamic-yaml",
+      "row": 5206,
+      "shard": 0,
+      "task": "childsish__dynamic-yaml-31",
+      "unit": "4031bc22373436e12e4345b24779ddf57c1f39995ba9ee37e6d11938f5ed38f1"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3200,
+        "arrivals": 7395,
+        "at_least_1024_rows": 14,
+        "distinct_origins": 171,
+        "dual_changed": 69,
+        "outside_prefix": 125
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "childsish__dynamic-yaml",
+        "deardurham__ciprs-reader",
+        "dfm__emcee"
+      ],
+      "tasks": [
+        "bids-standard__pybids-611",
+        "childsish__dynamic-yaml-31",
+        "deardurham__ciprs-reader-38",
+        "dfm__emcee-295"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3200,
+        "arrivals": 7395,
+        "at_least_1024_rows": 70,
+        "distinct_origins": 870,
+        "dual_changed": 226,
+        "outside_prefix": 410
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "childsish__dynamic-yaml",
+        "deardurham__ciprs-reader",
+        "dfm__emcee"
+      ],
+      "tasks": [
+        "bids-standard__pybids-611",
+        "childsish__dynamic-yaml-31",
+        "deardurham__ciprs-reader-38",
+        "dfm__emcee-295"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3200,
+        "arrivals": 7395,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 28,
+        "dual_changed": 17,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "deardurham__ciprs-reader",
+        "dfm__emcee"
+      ],
+      "tasks": [
+        "deardurham__ciprs-reader-38",
+        "dfm__emcee-295"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3200,
+        "arrivals": 7395,
+        "at_least_1024_rows": 94,
+        "distinct_origins": 871,
+        "dual_changed": 225,
+        "outside_prefix": 445
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "childsish__dynamic-yaml",
+        "deardurham__ciprs-reader",
+        "dfm__emcee"
+      ],
+      "tasks": [
+        "bids-standard__pybids-611",
+        "childsish__dynamic-yaml-31",
+        "deardurham__ciprs-reader-38",
+        "dfm__emcee-295"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3200,
+        "arrivals": 7395,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 88,
+        "dual_changed": 36,
+        "outside_prefix": 82
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "childsish__dynamic-yaml",
+        "deardurham__ciprs-reader",
+        "dfm__emcee"
+      ],
+      "tasks": [
+        "bids-standard__pybids-611",
+        "childsish__dynamic-yaml-31",
+        "deardurham__ciprs-reader-38",
+        "dfm__emcee-295"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3200,
+        "arrivals": 7395,
+        "at_least_1024_rows": 64,
+        "distinct_origins": 761,
+        "dual_changed": 175,
+        "outside_prefix": 357
+      },
+      "repositories": [
+        "bids-standard__pybids",
+        "childsish__dynamic-yaml",
+        "deardurham__ciprs-reader",
+        "dfm__emcee"
+      ],
+      "tasks": [
+        "bids-standard__pybids-611",
+        "childsish__dynamic-yaml-31",
+        "deardurham__ciprs-reader-38",
+        "dfm__emcee-295"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "c1e52fd0a518ea59cde38ba0e6b8964a61914a1763054c656174e59d1a109bd7",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

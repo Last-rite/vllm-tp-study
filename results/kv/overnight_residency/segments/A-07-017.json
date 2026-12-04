@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5606,
+        "dense_near_full": 1043,
+        "dense_reusable_tokens": 1190528,
+        "eligible_span": 309,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 116,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 6,
+        "2": 14
+      },
+      "changed_tasks": {
+        "0": [
+          "PyThaiNLP__pythainlp-371"
+        ],
+        "1": [
+          "PyThaiNLP__pythainlp-371",
+          "allrod5__parameters-validation-6"
+        ],
+        "2": [
+          "allrod5__parameters-validation-6"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5606,
+        "dense_near_full": 1043,
+        "dense_reusable_tokens": 1190528,
+        "eligible_span": 309,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 101,
+        "two_distinct_nontarget": 21,
+        "two_local_origins": 50
+      }
+    }
+  },
+  "families": {
+    "11e4b81b61d761098f45494616c1d75e78aecbbcb04e54290c5c6cd126ac3eeb": {
+      "prior_count": 1,
+      "repo": "allrod5__parameters-validation",
+      "task": "allrod5__parameters-validation-6",
+      "unit": "4b1d84aaa3f3f4d8d4367ce1f599223f967e616c9ea30317c6f2568b707ca888"
+    },
+    "17767916eaff5cd92e937acd662ea00049ca5878f9a819c6f7fbc9148de431fb": {
+      "prior_count": 2,
+      "repo": "allrod5__parameters-validation",
+      "task": "allrod5__parameters-validation-6",
+      "unit": "4b1d84aaa3f3f4d8d4367ce1f599223f967e616c9ea30317c6f2568b707ca888"
+    },
+    "95c80f7803b56c08dc654ef5c7474f5a4b073d01416f0492d4879ff21bafc1d4": {
+      "prior_count": 1,
+      "repo": "PyThaiNLP__pythainlp",
+      "task": "PyThaiNLP__pythainlp-371",
+      "unit": "4a9c79302eae32d0b009c40ce976ba77dcd357a652c833cf5bf14a3e71fbd6c1"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "0694865b18a82a0b815268952d1e58de77910eb221c4970e3f68ab6bc7bcc9d3",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 17,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

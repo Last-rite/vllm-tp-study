@@ -1,0 +1,216 @@
+{
+  "candidates": [
+    {
+      "chunk": 24,
+      "id": "26fb14c1eb29e67b3824253a89d26b7c69e06b2023cc1f07a955f8b8fa1cb492",
+      "length": 1376,
+      "pos": 15,
+      "repo": "unit8co__darts",
+      "row": 6260,
+      "shard": 5,
+      "task": "unit8co__darts-2152",
+      "unit": "da089e5129861116d76dc348547b4a043207f0df51edd60d37345d948d2e143d"
+    },
+    {
+      "chunk": 24,
+      "id": "1bfc4fba78371b1dc0f09c1b362db77565b29b3a80bc0725b47a0994b9c78bcb",
+      "length": 1472,
+      "pos": 5,
+      "repo": "ARMmbed__greentea",
+      "row": 6395,
+      "shard": 5,
+      "task": "ARMmbed__greentea-263",
+      "unit": "8facbe86f9b76302b606debc0d07a63298c0874487fd15f4052859df47ad6acc"
+    },
+    {
+      "chunk": 24,
+      "id": "05a927e4dd44f516cc44a0895c0b92e809ab1c6462da1d58dea9e582ea8e3864",
+      "length": 1220,
+      "pos": 19,
+      "repo": "tobymao__sqlglot",
+      "row": 6167,
+      "shard": 5,
+      "task": "tobymao__sqlglot-1703",
+      "unit": "19822f9a639b5bc773785538365885eb36c351211d27835529e4ec9bda52d1d4"
+    },
+    {
+      "chunk": 24,
+      "id": "6588ec965629a608c37f73c8f1f5343c8bb1c5897edf25a0478b31b206c93b59",
+      "length": 1641,
+      "pos": 11,
+      "repo": "urllib3__urllib3",
+      "row": 6297,
+      "shard": 5,
+      "task": "urllib3__urllib3-1692",
+      "unit": "227e54d1ad95ed8bc2f6b39544305f7762d279296a5047df090ae402d117b44a"
+    },
+    {
+      "chunk": 24,
+      "id": "371e70a0f709428606936999712f05db2ecb2f4228c5f86588c7a523758735da",
+      "length": 817,
+      "pos": 69,
+      "repo": "tobymao__sqlglot",
+      "row": 6219,
+      "shard": 5,
+      "task": "tobymao__sqlglot-1703",
+      "unit": "0bf42247a4d2795b295247e2fd85bfbe5d1d5cad9bace1970b9dbb5f74d60da0"
+    },
+    {
+      "chunk": 24,
+      "id": "621d9f11f114ad7e82c0d6c94d1a2236175faca37d1c53f9b2bdefdc71bf8ac5",
+      "length": 705,
+      "pos": 45,
+      "repo": "ARMmbed__greentea",
+      "row": 6345,
+      "shard": 5,
+      "task": "ARMmbed__greentea-263",
+      "unit": "586b749474f261363bb93f7df6eaab6ebb61f83db6103cfb20fe90dddaf7e672"
+    },
+    {
+      "chunk": 24,
+      "id": "0323253f3924d87f3cfeec18371690ae6794836d6e467dd93f7d2c894f511dcb",
+      "length": 350,
+      "pos": 103,
+      "repo": "vitalik__django-ninja",
+      "row": 6330,
+      "shard": 5,
+      "task": "vitalik__django-ninja-133",
+      "unit": "15d4e198e639e3ec8f8b4bcae9c64c781c512538f67d30f3409963ad31c82b27"
+    }
+  ],
+  "chunk": 24,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2994,
+        "arrivals": 6095,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 25,
+        "dual_changed": 11,
+        "outside_prefix": 25
+      },
+      "repositories": [
+        "ARMmbed__greentea",
+        "tobymao__sqlglot",
+        "urllib3__urllib3"
+      ],
+      "tasks": [
+        "ARMmbed__greentea-263",
+        "tobymao__sqlglot-1703",
+        "urllib3__urllib3-1692"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2994,
+        "arrivals": 6095,
+        "at_least_1024_rows": 35,
+        "distinct_origins": 306,
+        "dual_changed": 63,
+        "outside_prefix": 175
+      },
+      "repositories": [
+        "ARMmbed__greentea",
+        "tobymao__sqlglot",
+        "unit8co__darts",
+        "urllib3__urllib3",
+        "vitalik__django-ninja"
+      ],
+      "tasks": [
+        "ARMmbed__greentea-263",
+        "tobymao__sqlglot-1703",
+        "unit8co__darts-2152",
+        "urllib3__urllib3-1692",
+        "vitalik__django-ninja-133"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2994,
+        "arrivals": 6095,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 6,
+        "dual_changed": 2,
+        "outside_prefix": 6
+      },
+      "repositories": [
+        "unit8co__darts"
+      ],
+      "tasks": [
+        "unit8co__darts-2152"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2994,
+        "arrivals": 6095,
+        "at_least_1024_rows": 55,
+        "distinct_origins": 317,
+        "dual_changed": 76,
+        "outside_prefix": 236
+      },
+      "repositories": [
+        "ARMmbed__greentea",
+        "tobymao__sqlglot",
+        "unit8co__darts",
+        "urllib3__urllib3",
+        "vitalik__django-ninja"
+      ],
+      "tasks": [
+        "ARMmbed__greentea-263",
+        "tobymao__sqlglot-1703",
+        "unit8co__darts-2152",
+        "urllib3__urllib3-1692",
+        "vitalik__django-ninja-133"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2994,
+        "arrivals": 6095,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 15,
+        "dual_changed": 5,
+        "outside_prefix": 15
+      },
+      "repositories": [
+        "ARMmbed__greentea",
+        "urllib3__urllib3"
+      ],
+      "tasks": [
+        "ARMmbed__greentea-263",
+        "urllib3__urllib3-1692"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2994,
+        "arrivals": 6095,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 278,
+        "dual_changed": 42,
+        "outside_prefix": 154
+      },
+      "repositories": [
+        "ARMmbed__greentea",
+        "tobymao__sqlglot",
+        "unit8co__darts",
+        "urllib3__urllib3",
+        "vitalik__django-ninja"
+      ],
+      "tasks": [
+        "ARMmbed__greentea-263",
+        "tobymao__sqlglot-1703",
+        "unit8co__darts-2152",
+        "urllib3__urllib3-1692",
+        "vitalik__django-ninja-133"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "375c9217e4d877e5014b013157c7f629973e335325317a5fef18d78a20fe3e9e",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 5,
+  "source": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

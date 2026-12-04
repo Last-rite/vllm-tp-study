@@ -1,0 +1,262 @@
+{
+  "candidates": [
+    {
+      "chunk": 25,
+      "id": "33680aecb65c3c44d8fb2a06585f3aeadc72144ab535b5ae1797e0b6d7587ae6",
+      "length": 1167,
+      "pos": 61,
+      "repo": "pydantic__pydantic",
+      "row": 6596,
+      "shard": 7,
+      "task": "pydantic__pydantic-2092",
+      "unit": "17323e8a0dbe64b5f40dba51d90340f5f30fbc61b718cc2051a3103b66151c01"
+    },
+    {
+      "chunk": 25,
+      "id": "0a4a99667e76e2b991b9d70f6f2363a257c0994739d637f7e2382139a159eae0",
+      "length": 455,
+      "pos": 53,
+      "repo": "kennethreitz__records",
+      "row": 6457,
+      "shard": 7,
+      "task": "kennethreitz__records-118",
+      "unit": "2bf6e7809fc80339675733e887648018a69f601e16d259beec0b8954fe9f3ee9"
+    },
+    {
+      "chunk": 25,
+      "id": "3d05f7bd6b6689b1147eefe97de28f99c37748898e221466928c912726a5e2f0",
+      "length": 1008,
+      "pos": 183,
+      "repo": "iterative__dvc",
+      "row": 6424,
+      "shard": 7,
+      "task": "iterative__dvc-9220",
+      "unit": "edb8a261603416be39e38fccd6e27d94192c82962c7243e472edb6225550f97d"
+    },
+    {
+      "chunk": 25,
+      "id": "03e02b2c8fa93eb5b5f2ccb12fd5532e77b348932567bac81f2d5b2f2373f189",
+      "length": 440,
+      "pos": 33,
+      "repo": "iterative__dvc",
+      "row": 6408,
+      "shard": 7,
+      "task": "iterative__dvc-5888",
+      "unit": "a1c90567e372fca8917490cf0b3b212146da3fbf1155327d88d063f4e15aaba4"
+    },
+    {
+      "chunk": 25,
+      "id": "2303e12e7303d7fe52047ec94f02d9055b8d9fdeec7957e98a7d9089eb9792c2",
+      "length": 1248,
+      "pos": 21,
+      "repo": "oasis-open__cti-python-stix2",
+      "row": 6550,
+      "shard": 7,
+      "task": "oasis-open__cti-python-stix2-258",
+      "unit": "807e0444dc9c765364524ff85590957e003e08f6859d92659681b8d47c0e896f"
+    },
+    {
+      "chunk": 25,
+      "id": "00ae279e86f91cd921131050c903605afab71596587a4d204b67c86858a75629",
+      "length": 761,
+      "pos": 49,
+      "repo": "jupyterhub__kubespawner",
+      "row": 6445,
+      "shard": 7,
+      "task": "jupyterhub__kubespawner-239",
+      "unit": "6cf44a932ad3397b10b7b94ed8d2536fcc6f1d667a6f85a9ee4985ea96549681"
+    },
+    {
+      "chunk": 25,
+      "id": "5ce0074f92f8c692ac7517eb6126870c9af68eca594a7b6c9094c674ea1adaf9",
+      "length": 977,
+      "pos": 33,
+      "repo": "pydantic__pydantic",
+      "row": 6590,
+      "shard": 7,
+      "task": "pydantic__pydantic-2092",
+      "unit": "33351fa86241efd40771efe7f5c45ce3ff3d0b764103e867a59990dceb57216e"
+    },
+    {
+      "chunk": 25,
+      "id": "09fc5017539f26e421dbdac9a5cdede22261d52b9ded1890225195ab01acf644",
+      "length": 1059,
+      "pos": 5,
+      "repo": "pyout__pyout",
+      "row": 6652,
+      "shard": 7,
+      "task": "pyout__pyout-92",
+      "unit": "9cbdae9ca44b1ca90b01e21ccd1af09f2e7c760e6e4e9b67a65e88e04a711aa9"
+    },
+    {
+      "chunk": 25,
+      "id": "04ee99ff290b660ed89695432ffe6d6867430bdf193e1c0c085028f71a59a966",
+      "length": 235,
+      "pos": 15,
+      "repo": "oasis-open__cti-python-stix2",
+      "row": 6538,
+      "shard": 7,
+      "task": "oasis-open__cti-python-stix2-258",
+      "unit": "43ab8c65fa9c3739f2c143417b1b6ca08b35417e81ad0a353853c962e9ef2f41"
+    },
+    {
+      "chunk": 25,
+      "id": "5a9898f06f325a841b120f1cbe27887c1f114112e0f07d5eee0c907723a82ca0",
+      "length": 403,
+      "pos": 55,
+      "repo": "pydantic__pydantic",
+      "row": 6568,
+      "shard": 7,
+      "task": "pydantic__pydantic-1585",
+      "unit": "8fd17fc434bbc779717ad332b3bbe8aef6ed51055d6fc5339e2e50209bac8c01"
+    }
+  ],
+  "chunk": 25,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3372,
+        "arrivals": 7582,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 21,
+        "dual_changed": 3,
+        "outside_prefix": 13
+      },
+      "repositories": [
+        "jupyterhub__kubespawner",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "jupyterhub__kubespawner-239",
+        "pydantic__pydantic-2092"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3372,
+        "arrivals": 7582,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 606,
+        "dual_changed": 93,
+        "outside_prefix": 222
+      },
+      "repositories": [
+        "iterative__dvc",
+        "jupyterhub__kubespawner",
+        "kennethreitz__records",
+        "mbiokyle29__place",
+        "pydantic__pydantic",
+        "pyout__pyout"
+      ],
+      "tasks": [
+        "iterative__dvc-5888",
+        "iterative__dvc-9220",
+        "jupyterhub__kubespawner-239",
+        "kennethreitz__records-118",
+        "mbiokyle29__place-8",
+        "pydantic__pydantic-1585",
+        "pydantic__pydantic-2092",
+        "pydantic__pydantic-2720",
+        "pyout__pyout-92"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3372,
+        "arrivals": 7582,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 5,
+        "dual_changed": 2,
+        "outside_prefix": 5
+      },
+      "repositories": [
+        "jupyterhub__kubespawner"
+      ],
+      "tasks": [
+        "jupyterhub__kubespawner-239"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3372,
+        "arrivals": 7582,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 496,
+        "dual_changed": 99,
+        "outside_prefix": 239
+      },
+      "repositories": [
+        "iterative__dvc",
+        "jupyterhub__kubespawner",
+        "kennethreitz__records",
+        "oasis-open__cti-python-stix2",
+        "pydantic__pydantic",
+        "pyout__pyout"
+      ],
+      "tasks": [
+        "iterative__dvc-5888",
+        "iterative__dvc-9220",
+        "jupyterhub__kubespawner-239",
+        "kennethreitz__records-118",
+        "oasis-open__cti-python-stix2-258",
+        "pydantic__pydantic-1585",
+        "pydantic__pydantic-2092",
+        "pyout__pyout-92"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3372,
+        "arrivals": 7582,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 9,
+        "dual_changed": 3,
+        "outside_prefix": 9
+      },
+      "repositories": [
+        "jupyterhub__kubespawner",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "jupyterhub__kubespawner-239",
+        "pydantic__pydantic-2092"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3372,
+        "arrivals": 7582,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 467,
+        "dual_changed": 56,
+        "outside_prefix": 173
+      },
+      "repositories": [
+        "iterative__dvc",
+        "jupyterhub__kubespawner",
+        "kennethreitz__records",
+        "mbiokyle29__place",
+        "oasis-open__cti-python-stix2",
+        "pydantic__pydantic",
+        "pyout__pyout"
+      ],
+      "tasks": [
+        "iterative__dvc-5888",
+        "iterative__dvc-9220",
+        "jupyterhub__kubespawner-239",
+        "kennethreitz__records-118",
+        "mbiokyle29__place-8",
+        "oasis-open__cti-python-stix2-258",
+        "pydantic__pydantic-1585",
+        "pydantic__pydantic-2092",
+        "pyout__pyout-92"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "54d8b944233649a6085bb2231ea4f18cff2509a13626641ed6490f948cd34654",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 7,
+  "source": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

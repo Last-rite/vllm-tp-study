@@ -1,0 +1,4597 @@
+{
+  "audit": {
+    "bootstrap": 13744,
+    "compared_flags": 15156,
+    "counted_pairs": 70,
+    "differing_flags": 262,
+    "eligible": 1363,
+    "excluded_repos": 577,
+    "forced_fresh_same": 9,
+    "gpu_seconds": 121,
+    "independent_repositories": 81,
+    "priors": 200,
+    "receipts": {
+      "context-trust-prior": {
+        "exit": "0:0",
+        "files": {
+          "inputs.sha256": "f9121e762e630bb584c981faa10248cebdafee6bf96cb1ab3e65bcc76ea45c21",
+          "raw.json": "2ec222c397695b3213bce99c92307844e0db35cbfe0d1d3098c84b47be0722ac"
+        },
+        "gpu_seconds": 34,
+        "job": "514865",
+        "state": "COMPLETED",
+        "tres": "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+      },
+      "context-trust-service": {
+        "exit": "0:0",
+        "files": {
+          "inputs.sha256": "f8f2e3b2fca328b8d2de7ec22e5fa50509873caff066c440699774f67624fa27",
+          "raw.json": "545822ee87a77772eadd1f9535e97eb6790521fced183942f3e5042aa8badc5e"
+        },
+        "gpu_seconds": 70,
+        "job": "514879",
+        "state": "COMPLETED",
+        "tres": "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+      },
+      "context-trust-target-count": {
+        "exit": "0:0",
+        "files": {
+          "inputs.sha256": "29891353ff327afd764c991bd696e7347069f05388e29e3bc78748902f65592f",
+          "raw.json": "3dec7fec72e85b91c300dbb0e2c6dffe091d456094a7500cdf9caf2c3e9e36de"
+        },
+        "gpu_seconds": 17,
+        "job": "514878",
+        "state": "COMPLETED",
+        "tres": "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+      }
+    },
+    "timed_pairs": 9,
+    "top1_same": 9,
+    "total": 162444
+  },
+  "lock": "0cc52824c5f86f333b58e84ca44d24337d92652e408ee222b7f91c6ec389ba72",
+  "panels": {
+    "-1": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 10.965949500000008,
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -1,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 10.965949500000008,
+            "repeat_range": [
+              7.882445999999987,
+              15.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 15,
+          "resolved": 1211,
+          "same": 1196,
+          "unresolved": 152,
+          "untimed_changes": 12,
+          "worker_changes": 4
+        },
+        "covered_ms": 34.889983250000014,
+        "relevant_repositories": 2
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1341,
+          "same": 1341,
+          "same_by_construction": 152,
+          "unresolved": 22
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 4.393031500000006,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "gap": -1,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 4.393031500000006,
+            "repeat_range": [
+              -0.1971099999999808,
+              5.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1211,
+          "same": 1206,
+          "unresolved": 152,
+          "worker_changes": 1
+        },
+        "covered_ms": 25.458069499999993,
+        "relevant_repositories": 3
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 10.965949500000008,
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -1,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 10.965949500000008,
+            "repeat_range": [
+              7.882445999999987,
+              15.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 15,
+          "resolved": 1189,
+          "same": 1174,
+          "unresolved": 174,
+          "untimed_changes": 12,
+          "worker_changes": 4
+        },
+        "covered_ms": 34.889983250000014,
+        "relevant_repositories": 2
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 4.393031500000006,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "gap": -1,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 4.393031500000006,
+            "repeat_range": [
+              -0.1971099999999808,
+              5.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -1,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1189,
+          "same": 1184,
+          "unresolved": 174,
+          "worker_changes": 1
+        },
+        "covered_ms": 25.458069499999993,
+        "relevant_repositories": 3
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 1.7311570000000103,
+          "CleanCut__green": 10.965949500000008,
+          "ReproNim__reproman": 23.924033750000007,
+          "andialbrecht__sqlparse": -4.393031500000006,
+          "wandera__1password-client": -22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -11.071303,
+            "repeat_range": [
+              -13.927908000000002,
+              -9.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -11.724891999999997,
+            "repeat_range": [
+              -16.629267,
+              -9.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -1,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -4.393031500000006,
+            "repeat_range": [
+              -5.363722999999993,
+              0.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -3.2319480000000027,
+            "repeat_range": [
+              -7.73832299999998,
+              -0.07617400000000885
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 4.963105000000013,
+            "repeat_range": [
+              2.0159730000000025,
+              7.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -1,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 10.965949500000008,
+            "repeat_range": [
+              7.882445999999987,
+              15.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 32,
+          "resolved": 1363,
+          "same": 1331,
+          "untimed_changes": 24,
+          "worker_changes": 14
+        },
+        "covered_ms": 9.431913750000021,
+        "relevant_repositories": 5
+      }
+    },
+    "-15": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          }
+        ],
+        "counts": {
+          "different": 12,
+          "resolved": 1280,
+          "same": 1268,
+          "unresolved": 83,
+          "untimed_changes": 10,
+          "worker_changes": 0
+        },
+        "covered_ms": 23.924033750000007,
+        "relevant_repositories": 1
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1353,
+          "same": 1353,
+          "same_by_construction": 83,
+          "unresolved": 10
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 4,
+          "resolved": 1280,
+          "same": 1276,
+          "unresolved": 83,
+          "worker_changes": 0
+        },
+        "covered_ms": 21.065037999999987,
+        "relevant_repositories": 2
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          }
+        ],
+        "counts": {
+          "different": 12,
+          "resolved": 1270,
+          "same": 1258,
+          "unresolved": 93,
+          "untimed_changes": 10,
+          "worker_changes": 0
+        },
+        "covered_ms": 23.924033750000007,
+        "relevant_repositories": 1
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -15,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 4,
+          "resolved": 1270,
+          "same": 1266,
+          "unresolved": 93,
+          "worker_changes": 0
+        },
+        "covered_ms": 21.065037999999987,
+        "relevant_repositories": 2
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 1.7311570000000103,
+          "ReproNim__reproman": 23.924033750000007,
+          "wandera__1password-client": -22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -11.071303,
+            "repeat_range": [
+              -13.927908000000002,
+              -9.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -11.724891999999997,
+            "repeat_range": [
+              -16.629267,
+              -9.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -3.2319480000000027,
+            "repeat_range": [
+              -7.73832299999998,
+              -0.07617400000000885
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -15,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 4.963105000000013,
+            "repeat_range": [
+              2.0159730000000025,
+              7.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 18,
+          "resolved": 1363,
+          "same": 1345,
+          "untimed_changes": 12,
+          "worker_changes": 0
+        },
+        "covered_ms": 2.8589957500000196,
+        "relevant_repositories": 3
+      }
+    },
+    "-2": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 9.965949500000008,
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -2,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 9.965949500000008,
+            "repeat_range": [
+              6.882445999999987,
+              14.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 15,
+          "resolved": 1211,
+          "same": 1196,
+          "unresolved": 152,
+          "untimed_changes": 12,
+          "worker_changes": 4
+        },
+        "covered_ms": 33.889983250000014,
+        "relevant_repositories": 2
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1341,
+          "same": 1341,
+          "same_by_construction": 152,
+          "unresolved": 22
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 5.393031500000006,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "gap": -2,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 5.393031500000006,
+            "repeat_range": [
+              0.8028900000000192,
+              6.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1211,
+          "same": 1206,
+          "unresolved": 152,
+          "worker_changes": 1
+        },
+        "covered_ms": 26.458069499999993,
+        "relevant_repositories": 3
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 9.965949500000008,
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -2,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 9.965949500000008,
+            "repeat_range": [
+              6.882445999999987,
+              14.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 15,
+          "resolved": 1189,
+          "same": 1174,
+          "unresolved": 174,
+          "untimed_changes": 12,
+          "worker_changes": 4
+        },
+        "covered_ms": 33.889983250000014,
+        "relevant_repositories": 2
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 5.393031500000006,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "gap": -2,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 5.393031500000006,
+            "repeat_range": [
+              0.8028900000000192,
+              6.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -2,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1189,
+          "same": 1184,
+          "unresolved": 174,
+          "worker_changes": 1
+        },
+        "covered_ms": 26.458069499999993,
+        "relevant_repositories": 3
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 1.7311570000000103,
+          "CleanCut__green": 9.965949500000008,
+          "ReproNim__reproman": 23.924033750000007,
+          "andialbrecht__sqlparse": -5.393031500000006,
+          "wandera__1password-client": -22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -11.071303,
+            "repeat_range": [
+              -13.927908000000002,
+              -9.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -11.724891999999997,
+            "repeat_range": [
+              -16.629267,
+              -9.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -2,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -5.393031500000006,
+            "repeat_range": [
+              -6.363722999999993,
+              -0.8028900000000192
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -3.2319480000000027,
+            "repeat_range": [
+              -7.73832299999998,
+              -0.07617400000000885
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -2,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 4.963105000000013,
+            "repeat_range": [
+              2.0159730000000025,
+              7.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -2,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 9.965949500000008,
+            "repeat_range": [
+              6.882445999999987,
+              14.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 31,
+          "resolved": 1363,
+          "same": 1332,
+          "untimed_changes": 23,
+          "worker_changes": 13
+        },
+        "covered_ms": 7.431913750000021,
+        "relevant_repositories": 5
+      }
+    },
+    "-4": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 7.965949500000008,
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -4,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 7.965949500000008,
+            "repeat_range": [
+              4.882445999999987,
+              12.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 13,
+          "resolved": 1248,
+          "same": 1235,
+          "unresolved": 115,
+          "untimed_changes": 10,
+          "worker_changes": 2
+        },
+        "covered_ms": 31.889983250000014,
+        "relevant_repositories": 2
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1342,
+          "same": 1342,
+          "same_by_construction": 115,
+          "unresolved": 21
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1248,
+          "same": 1242,
+          "unresolved": 115,
+          "untimed_changes": 2,
+          "worker_changes": 2
+        },
+        "covered_ms": 21.065037999999987,
+        "relevant_repositories": 2
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 7.965949500000008,
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -4,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 7.965949500000008,
+            "repeat_range": [
+              4.882445999999987,
+              12.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 13,
+          "resolved": 1227,
+          "same": 1214,
+          "unresolved": 136,
+          "untimed_changes": 10,
+          "worker_changes": 2
+        },
+        "covered_ms": 31.889983250000014,
+        "relevant_repositories": 2
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -4,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1227,
+          "same": 1221,
+          "unresolved": 136,
+          "untimed_changes": 2,
+          "worker_changes": 2
+        },
+        "covered_ms": 21.065037999999987,
+        "relevant_repositories": 2
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 1.7311570000000103,
+          "CleanCut__green": 7.965949500000008,
+          "ReproNim__reproman": 23.924033750000007,
+          "wandera__1password-client": -22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -11.071303,
+            "repeat_range": [
+              -13.927908000000002,
+              -9.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -11.724891999999997,
+            "repeat_range": [
+              -16.629267,
+              -9.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -3.2319480000000027,
+            "repeat_range": [
+              -7.73832299999998,
+              -0.07617400000000885
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -4,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 4.963105000000013,
+            "repeat_range": [
+              2.0159730000000025,
+              7.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -4,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 7.965949500000008,
+            "repeat_range": [
+              4.882445999999987,
+              12.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 22,
+          "resolved": 1363,
+          "same": 1341,
+          "untimed_changes": 15,
+          "worker_changes": 4
+        },
+        "covered_ms": 10.824945250000027,
+        "relevant_repositories": 4
+      }
+    },
+    "-8": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          }
+        ],
+        "counts": {
+          "different": 12,
+          "resolved": 1264,
+          "same": 1252,
+          "unresolved": 99,
+          "untimed_changes": 10,
+          "worker_changes": 1
+        },
+        "covered_ms": 23.924033750000007,
+        "relevant_repositories": 1
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1349,
+          "same": 1349,
+          "same_by_construction": 99,
+          "unresolved": 14
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "CleanCut__green": -3.965949500000008,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "gap": -8,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": -3.965949500000008,
+            "repeat_range": [
+              -8.99018000000001,
+              -0.8824459999999874
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1264,
+          "same": 1259,
+          "unresolved": 99,
+          "worker_changes": 1
+        },
+        "covered_ms": 17.09908849999998,
+        "relevant_repositories": 3
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "ReproNim__reproman": 23.924033750000007
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          }
+        ],
+        "counts": {
+          "different": 12,
+          "resolved": 1250,
+          "same": 1238,
+          "unresolved": 113,
+          "untimed_changes": 10,
+          "worker_changes": 1
+        },
+        "covered_ms": 23.924033750000007,
+        "relevant_repositories": 1
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "CleanCut__green": -3.965949500000008,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -8,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "gap": -8,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": -3.965949500000008,
+            "repeat_range": [
+              -8.99018000000001,
+              -0.8824459999999874
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1250,
+          "same": 1245,
+          "unresolved": 113,
+          "worker_changes": 1
+        },
+        "covered_ms": 17.09908849999998,
+        "relevant_repositories": 3
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 1.7311570000000103,
+          "CleanCut__green": 3.965949500000008,
+          "ReproNim__reproman": 23.924033750000007,
+          "wandera__1password-client": -22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -11.071303,
+            "repeat_range": [
+              -13.927908000000002,
+              -9.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -11.724891999999997,
+            "repeat_range": [
+              -16.629267,
+              -9.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -3.2319480000000027,
+            "repeat_range": [
+              -7.73832299999998,
+              -0.07617400000000885
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -8,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 4.963105000000013,
+            "repeat_range": [
+              2.0159730000000025,
+              7.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": -8,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 3.965949500000008,
+            "repeat_range": [
+              0.8824459999999874,
+              8.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 20,
+          "resolved": 1363,
+          "same": 1343,
+          "untimed_changes": 13,
+          "worker_changes": 2
+        },
+        "covered_ms": 6.824945250000027,
+        "relevant_repositories": 4
+      }
+    },
+    "0": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 23.924033750000007,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": 0,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 0,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 16,
+          "resolved": 1208,
+          "same": 1192,
+          "unresolved": 155,
+          "untimed_changes": 12,
+          "worker_changes": 7
+        },
+        "covered_ms": 35.85744075000002,
+        "relevant_repositories": 3
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1341,
+          "same": 1341,
+          "same_by_construction": 155,
+          "unresolved": 22
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": 0,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 0,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 0,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": 0,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": 0,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": 0,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1208,
+          "same": 1202,
+          "unresolved": 155,
+          "worker_changes": 2
+        },
+        "covered_ms": 24.425527000000002,
+        "relevant_repositories": 4
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 23.924033750000007,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": 0,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 0,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 16,
+          "resolved": 1186,
+          "same": 1170,
+          "unresolved": 177,
+          "untimed_changes": 12,
+          "worker_changes": 7
+        },
+        "covered_ms": 35.85744075000002,
+        "relevant_repositories": 3
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": 0,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 0,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 0,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "gap": 0,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": 0,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": 0,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1186,
+          "same": 1180,
+          "unresolved": 177,
+          "worker_changes": 2
+        },
+        "covered_ms": 24.425527000000002,
+        "relevant_repositories": 4
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 1.7311570000000103,
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 23.924033750000007,
+          "andialbrecht__sqlparse": -3.3930315000000064,
+          "wandera__1password-client": -22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -11.071303,
+            "repeat_range": [
+              -13.927908000000002,
+              -9.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 0,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -11.724891999999997,
+            "repeat_range": [
+              -16.629267,
+              -9.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 0,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -3.3930315000000064,
+            "repeat_range": [
+              -4.363722999999993,
+              1.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 12.394057250000003,
+            "repeat_range": [
+              9.966146000000009,
+              13.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -3.2319480000000027,
+            "repeat_range": [
+              -7.73832299999998,
+              -0.07617400000000885
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": 0,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 4.963105000000013,
+            "repeat_range": [
+              2.0159730000000025,
+              7.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 0,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 32,
+          "resolved": 1363,
+          "same": 1331,
+          "untimed_changes": 24,
+          "worker_changes": 13
+        },
+        "covered_ms": 11.431913750000021,
+        "relevant_repositories": 5
+      }
+    },
+    "1": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 21.924033750000007,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 11.394057250000003,
+            "repeat_range": [
+              8.966146000000009,
+              12.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 10.529976500000004,
+            "repeat_range": [
+              8.660595999999998,
+              12.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 16,
+          "resolved": 1212,
+          "same": 1196,
+          "unresolved": 151,
+          "untimed_changes": 12,
+          "worker_changes": 6
+        },
+        "covered_ms": 33.85744075000002,
+        "relevant_repositories": 3
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1342,
+          "same": 1342,
+          "same_by_construction": 151,
+          "unresolved": 21
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 0.26884299999998973,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104,
+          "wandera__1password-client": 24.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 12.071303,
+            "repeat_range": [
+              10.456776999999988,
+              14.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 12.724891999999997,
+            "repeat_range": [
+              10.572403000000008,
+              17.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 1,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 4.231948000000003,
+            "repeat_range": [
+              1.0761740000000088,
+              8.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -3.963105000000013,
+            "repeat_range": [
+              -6.459097999999983,
+              -1.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1212,
+          "same": 1206,
+          "unresolved": 151,
+          "worker_changes": 4
+        },
+        "covered_ms": 28.425527000000002,
+        "relevant_repositories": 4
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 21.924033750000007,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 11.394057250000003,
+            "repeat_range": [
+              8.966146000000009,
+              12.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 10.529976500000004,
+            "repeat_range": [
+              8.660595999999998,
+              12.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 16,
+          "resolved": 1191,
+          "same": 1175,
+          "unresolved": 172,
+          "untimed_changes": 12,
+          "worker_changes": 6
+        },
+        "covered_ms": 33.85744075000002,
+        "relevant_repositories": 3
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 0.26884299999998973,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104,
+          "wandera__1password-client": 24.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 12.071303,
+            "repeat_range": [
+              10.456776999999988,
+              14.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 12.724891999999997,
+            "repeat_range": [
+              10.572403000000008,
+              17.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 1,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 4.231948000000003,
+            "repeat_range": [
+              1.0761740000000088,
+              8.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 1,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -3.963105000000013,
+            "repeat_range": [
+              -6.459097999999983,
+              -1.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1191,
+          "same": 1185,
+          "unresolved": 172,
+          "worker_changes": 4
+        },
+        "covered_ms": 28.425527000000002,
+        "relevant_repositories": 4
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -0.26884299999998973,
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 21.924033750000007,
+          "andialbrecht__sqlparse": -3.3930315000000064,
+          "wandera__1password-client": -24.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -12.071303,
+            "repeat_range": [
+              -14.927908000000002,
+              -10.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -12.724891999999997,
+            "repeat_range": [
+              -17.629267,
+              -10.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -3.3930315000000064,
+            "repeat_range": [
+              -4.363722999999993,
+              1.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 11.394057250000003,
+            "repeat_range": [
+              8.966146000000009,
+              12.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 10.529976500000004,
+            "repeat_range": [
+              8.660595999999998,
+              12.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -4.231948000000003,
+            "repeat_range": [
+              -8.73832299999998,
+              -1.0761740000000088
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 1,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 3.963105000000013,
+            "repeat_range": [
+              1.0159730000000025,
+              6.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 1,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 32,
+          "resolved": 1363,
+          "same": 1331,
+          "untimed_changes": 24,
+          "worker_changes": 12
+        },
+        "covered_ms": 5.431913750000021,
+        "relevant_repositories": 5
+      }
+    },
+    "15": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 10,
+          "resolved": 1282,
+          "same": 1272,
+          "unresolved": 81,
+          "untimed_changes": 8,
+          "worker_changes": 0
+        },
+        "covered_ms": 11.933407000000017,
+        "relevant_repositories": 2
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1351,
+          "same": 1351,
+          "same_by_construction": 81,
+          "unresolved": 12
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 15,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          }
+        ],
+        "counts": {
+          "different": 2,
+          "resolved": 1282,
+          "same": 1280,
+          "unresolved": 81,
+          "worker_changes": 0
+        },
+        "covered_ms": 3.3604890000000154,
+        "relevant_repositories": 2
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 10,
+          "resolved": 1270,
+          "same": 1260,
+          "unresolved": 93,
+          "untimed_changes": 8,
+          "worker_changes": 0
+        },
+        "covered_ms": 11.933407000000017,
+        "relevant_repositories": 2
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 15,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          }
+        ],
+        "counts": {
+          "different": 2,
+          "resolved": 1270,
+          "same": 1268,
+          "unresolved": 93,
+          "worker_changes": 0
+        },
+        "covered_ms": 3.3604890000000154,
+        "relevant_repositories": 2
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "andialbrecht__sqlparse": -3.3930315000000064
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -3.3930315000000064,
+            "repeat_range": [
+              -4.363722999999993,
+              1.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 15,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 20,
+          "resolved": 1363,
+          "same": 1343,
+          "untimed_changes": 18,
+          "worker_changes": 0
+        },
+        "covered_ms": 8.572918000000001,
+        "relevant_repositories": 2
+      }
+    },
+    "2": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 19.924033750000007,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 10.394057250000003,
+            "repeat_range": [
+              7.966146000000009,
+              11.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 9.529976500000004,
+            "repeat_range": [
+              7.660595999999998,
+              11.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 16,
+          "resolved": 1214,
+          "same": 1198,
+          "unresolved": 149,
+          "untimed_changes": 12,
+          "worker_changes": 6
+        },
+        "covered_ms": 31.857440750000023,
+        "relevant_repositories": 3
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1342,
+          "same": 1342,
+          "same_by_construction": 149,
+          "unresolved": 21
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 2.2688429999999897,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104,
+          "wandera__1password-client": 26.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 13.071303,
+            "repeat_range": [
+              11.456776999999988,
+              15.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 13.724891999999997,
+            "repeat_range": [
+              11.572403000000008,
+              18.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 2,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 5.231948000000003,
+            "repeat_range": [
+              2.076174000000009,
+              9.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -2.963105000000013,
+            "repeat_range": [
+              -5.459097999999983,
+              -0.015973000000002457
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1214,
+          "same": 1208,
+          "unresolved": 149,
+          "worker_changes": 4
+        },
+        "covered_ms": 32.425527,
+        "relevant_repositories": 4
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 19.924033750000007,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 10.394057250000003,
+            "repeat_range": [
+              7.966146000000009,
+              11.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 9.529976500000004,
+            "repeat_range": [
+              7.660595999999998,
+              11.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 16,
+          "resolved": 1193,
+          "same": 1177,
+          "unresolved": 170,
+          "untimed_changes": 12,
+          "worker_changes": 6
+        },
+        "covered_ms": 31.857440750000023,
+        "relevant_repositories": 3
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 2.2688429999999897,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104,
+          "wandera__1password-client": 26.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 13.071303,
+            "repeat_range": [
+              11.456776999999988,
+              15.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 13.724891999999997,
+            "repeat_range": [
+              11.572403000000008,
+              18.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 2,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 5.231948000000003,
+            "repeat_range": [
+              2.076174000000009,
+              9.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 2,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -2.963105000000013,
+            "repeat_range": [
+              -5.459097999999983,
+              -0.015973000000002457
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 6,
+          "resolved": 1193,
+          "same": 1187,
+          "unresolved": 170,
+          "worker_changes": 4
+        },
+        "covered_ms": 32.425527,
+        "relevant_repositories": 4
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -2.2688429999999897,
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 19.924033750000007,
+          "andialbrecht__sqlparse": -3.3930315000000064,
+          "wandera__1password-client": -26.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -13.071303,
+            "repeat_range": [
+              -15.927908000000002,
+              -11.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -13.724891999999997,
+            "repeat_range": [
+              -18.629267,
+              -11.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -3.3930315000000064,
+            "repeat_range": [
+              -4.363722999999993,
+              1.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 10.394057250000003,
+            "repeat_range": [
+              7.966146000000009,
+              11.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 9.529976500000004,
+            "repeat_range": [
+              7.660595999999998,
+              11.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -5.231948000000003,
+            "repeat_range": [
+              -9.73832299999998,
+              -2.076174000000009
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 2,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 2.963105000000013,
+            "repeat_range": [
+              0.015973000000002457,
+              5.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 2,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 32,
+          "resolved": 1363,
+          "same": 1331,
+          "untimed_changes": 24,
+          "worker_changes": 12
+        },
+        "covered_ms": -0.568086249999979,
+        "relevant_repositories": 5
+      }
+    },
+    "4": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 12,
+          "resolved": 1259,
+          "same": 1247,
+          "unresolved": 104,
+          "untimed_changes": 10,
+          "worker_changes": 2
+        },
+        "covered_ms": 11.933407000000017,
+        "relevant_repositories": 2
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1346,
+          "same": 1346,
+          "same_by_construction": 104,
+          "unresolved": 17
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -0.963105000000013,
+          "ReproNim__reproman": -15.924033750000007,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 4,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 4,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": -8.394057250000003,
+            "repeat_range": [
+              -9.238089000000002,
+              -5.966146000000009
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 4,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": -7.529976500000004,
+            "repeat_range": [
+              -9.942542000000003,
+              -5.660595999999998
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 4,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -0.963105000000013,
+            "repeat_range": [
+              -3.459097999999983,
+              1.9840269999999975
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1259,
+          "same": 1254,
+          "unresolved": 104,
+          "worker_changes": 3
+        },
+        "covered_ms": -13.526649750000004,
+        "relevant_repositories": 4
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 12,
+          "resolved": 1242,
+          "same": 1230,
+          "unresolved": 121,
+          "untimed_changes": 10,
+          "worker_changes": 2
+        },
+        "covered_ms": 11.933407000000017,
+        "relevant_repositories": 2
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -0.963105000000013,
+          "ReproNim__reproman": -15.924033750000007,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 4,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 4,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": -8.394057250000003,
+            "repeat_range": [
+              -9.238089000000002,
+              -5.966146000000009
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 4,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": -7.529976500000004,
+            "repeat_range": [
+              -9.942542000000003,
+              -5.660595999999998
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 4,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -0.963105000000013,
+            "repeat_range": [
+              -3.459097999999983,
+              1.9840269999999975
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1242,
+          "same": 1237,
+          "unresolved": 121,
+          "worker_changes": 3
+        },
+        "covered_ms": -13.526649750000004,
+        "relevant_repositories": 4
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 0.963105000000013,
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 15.924033750000007,
+          "andialbrecht__sqlparse": -3.3930315000000064
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -3.3930315000000064,
+            "repeat_range": [
+              -4.363722999999993,
+              1.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 4,
+            "id": "22c760ed036d26802bb3d23f4f76cc870f20e06c7217003ccee1f866870bbfb2",
+            "ms": 8.394057250000003,
+            "repeat_range": [
+              5.966146000000009,
+              9.238089000000002
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 4,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 7.529976500000004,
+            "repeat_range": [
+              5.660595999999998,
+              9.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 4,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 0.963105000000013,
+            "repeat_range": [
+              -1.9840269999999975,
+              3.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 4,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 25,
+          "resolved": 1363,
+          "same": 1338,
+          "untimed_changes": 20,
+          "worker_changes": 5
+        },
+        "covered_ms": 25.46005675000002,
+        "relevant_repositories": 4
+      }
+    },
+    "8": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 10,
+          "resolved": 1270,
+          "same": 1260,
+          "unresolved": 93,
+          "untimed_changes": 8,
+          "worker_changes": 0
+        },
+        "covered_ms": 11.933407000000017,
+        "relevant_repositories": 2
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1350,
+          "same": 1350,
+          "same_by_construction": 93,
+          "unresolved": 13
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 8,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          }
+        ],
+        "counts": {
+          "different": 2,
+          "resolved": 1270,
+          "same": 1268,
+          "unresolved": 93,
+          "worker_changes": 0
+        },
+        "covered_ms": 3.3604890000000154,
+        "relevant_repositories": 2
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 10,
+          "resolved": 1257,
+          "same": 1247,
+          "unresolved": 106,
+          "untimed_changes": 8,
+          "worker_changes": 0
+        },
+        "covered_ms": 11.933407000000017,
+        "relevant_repositories": 2
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "edgi-govdata-archiving__wayback": -0.03254249999999104
+        },
+        "contributions": [
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 8,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "178808c60d30a6faefbd5d75e619e7a9a828080169fc849fb1a2da7dd3c7d0ab",
+            "ms": -0.03254249999999104,
+            "repeat_range": [
+              -5.067014,
+              1.6490809999999954
+            ],
+            "repo": "edgi-govdata-archiving__wayback",
+            "target": "e26e818705797b99f7bda0d4c7726621e59299e1618aa07628c66b30f64703a7"
+          }
+        ],
+        "counts": {
+          "different": 2,
+          "resolved": 1257,
+          "same": 1255,
+          "unresolved": 106,
+          "worker_changes": 0
+        },
+        "covered_ms": 3.3604890000000154,
+        "relevant_repositories": 2
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "andialbrecht__sqlparse": -3.3930315000000064
+        },
+        "contributions": [
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -3.3930315000000064,
+            "repeat_range": [
+              -4.363722999999993,
+              1.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 8,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 20,
+          "resolved": 1363,
+          "same": 1343,
+          "untimed_changes": 18,
+          "worker_changes": 0
+        },
+        "covered_ms": 8.572918000000001,
+        "relevant_repositories": 2
+      }
+    },
+    "observed": {
+      "gate_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 11.529976500000004
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1.9693609913811088,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 25.185108795005362,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 13,
+          "resolved": 1286,
+          "same": 1273,
+          "unresolved": 77,
+          "untimed_changes": 11,
+          "worker_changes": 0
+        },
+        "covered_ms": 23.49592600000001,
+        "relevant_repositories": 2
+      },
+      "gate_over_history": {
+        "by_repo": {},
+        "contributions": [],
+        "counts": {
+          "resolved": 1350,
+          "same": 1350,
+          "same_by_construction": 77,
+          "unresolved": 13
+        },
+        "covered_ms": 0.0,
+        "relevant_repositories": 0
+      },
+      "gate_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -83.27299020075588,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 0.0,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 54.30095598680782,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -125.724248677172,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -92.40923154869233,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1286,
+          "same": 1281,
+          "unresolved": 77,
+          "worker_changes": 1
+        },
+        "covered_ms": 24.458069499999993,
+        "relevant_repositories": 3
+      },
+      "history_over_fresh": {
+        "by_repo": {
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 11.529976500000004
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1.9693609913811088,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 25.185108795005362,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 13,
+          "resolved": 1273,
+          "same": 1260,
+          "unresolved": 90,
+          "untimed_changes": 11,
+          "worker_changes": 0
+        },
+        "covered_ms": 23.49592600000001,
+        "relevant_repositories": 2
+      },
+      "history_over_metadata": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": -1.7311570000000103,
+          "andialbrecht__sqlparse": 3.3930315000000064,
+          "wandera__1password-client": 22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -83.27299020075588,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": 11.071303,
+            "repeat_range": [
+              9.456776999999988,
+              13.927908000000002
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "gap": 0.0,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": 11.724891999999997,
+            "repeat_range": [
+              9.572403000000008,
+              16.629267
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "gap": 54.30095598680782,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": 3.3930315000000064,
+            "repeat_range": [
+              -1.1971099999999808,
+              4.363722999999993
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -125.724248677172,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": 3.2319480000000027,
+            "repeat_range": [
+              0.07617400000000885,
+              7.73832299999998
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "gap": -92.40923154869233,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": -4.963105000000013,
+            "repeat_range": [
+              -7.459097999999983,
+              -2.0159730000000025
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          }
+        ],
+        "counts": {
+          "different": 5,
+          "resolved": 1273,
+          "same": 1268,
+          "unresolved": 90,
+          "worker_changes": 1
+        },
+        "covered_ms": 24.458069499999993,
+        "relevant_repositories": 3
+      },
+      "metadata_over_fresh": {
+        "by_repo": {
+          "AzureAD__microsoft-authentication-library-for-python": 1.7311570000000103,
+          "CleanCut__green": 11.965949500000008,
+          "ReproNim__reproman": 11.529976500000004,
+          "andialbrecht__sqlparse": -3.3930315000000064,
+          "wandera__1password-client": -22.796194999999997
+        },
+        "contributions": [
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -83.27299020075588,
+            "id": "ebe1b81ddffed85f43167938c81c0186faf4920bf4079f80834fef11ca0fd84c",
+            "ms": -11.071303,
+            "repeat_range": [
+              -13.927908000000002,
+              -9.456776999999988
+            ],
+            "repo": "wandera__1password-client",
+            "target": "9e9828ec4e1c375c22b8eaaaeec10112fd56e5bbe3eedef3f3ad38c5d8457016"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "gap": 0.0,
+            "id": "5935709e94f4c7fcbcfb98d06b6395df0400da0ba661828dfd80ad2b435c19f9",
+            "ms": -11.724891999999997,
+            "repeat_range": [
+              -16.629267,
+              -9.572403000000008
+            ],
+            "repo": "wandera__1password-client",
+            "target": "02323f35f8ed60facb3c7c0288ac4230ec56581c063ca68d8b9c97cba317d49f"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 54.30095598680782,
+            "id": "13818b614b8ccd9962e4d9f8e991bd1ff487aa17cdca759a692aa0979ac8f1b1",
+            "ms": -3.3930315000000064,
+            "repeat_range": [
+              -4.363722999999993,
+              1.1971099999999808
+            ],
+            "repo": "andialbrecht__sqlparse",
+            "target": "30a129db39f10cdf84b8a3ee53ff5ab043b4960c64f4b9159b9b1e91ad52806c"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -1.9693609913811088,
+            "id": "de2f2113e59796e82e143d98aaf9f0ddfdb708284a0ca7c301f436a70a939a15",
+            "ms": 11.529976500000004,
+            "repeat_range": [
+              9.660595999999998,
+              13.942542000000003
+            ],
+            "repo": "ReproNim__reproman",
+            "target": "2cb8a25cf878ec43e79eda735708ebf4b680c59cd317bf120671358e90e80985"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -125.724248677172,
+            "id": "1a50b6c0b630775d35d44072d5f56d2d450447da9344bb78ad40046ea618982a",
+            "ms": -3.2319480000000027,
+            "repeat_range": [
+              -7.73832299999998,
+              -0.07617400000000885
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "918de13db72c763559c99d0d3118e4c03238de937da5b6a4ccea9b6ba2ee0746"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "gap": -92.40923154869233,
+            "id": "341b4d57c833dd42143614c1cdb2e8b2cd83d697bb5c64b8744376923fb06e98",
+            "ms": 4.963105000000013,
+            "repeat_range": [
+              2.0159730000000025,
+              7.459097999999983
+            ],
+            "repo": "AzureAD__microsoft-authentication-library-for-python",
+            "target": "3d9864b7e3d056938f5883557c6d09ddf20de97fe7e3d9ab3d21f469cb336795"
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "gap": 25.185108795005362,
+            "id": "73e1354afd17b3d39081b0b5612e96fa5d981b598b0bb4c070a8e6706d63d759",
+            "ms": 11.965949500000008,
+            "repeat_range": [
+              8.882445999999987,
+              16.99018000000001
+            ],
+            "repo": "CleanCut__green",
+            "target": "7502fc5e8574ade834c9710bdffdf61aa92ceb72f59fc917f37e3160ce13ed95"
+          }
+        ],
+        "counts": {
+          "different": 24,
+          "resolved": 1363,
+          "same": 1339,
+          "untimed_changes": 17,
+          "worker_changes": 3
+        },
+        "covered_ms": -0.962143499999982,
+        "relevant_repositories": 5
+      }
+    }
+  },
+  "roster": "e702adf8f0ed4ed01ac5fc5b152fbc39b7fe095188cfb31f15e184d41425aa03"
+}

@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7011,
+        "dense_near_full": 2238,
+        "dense_reusable_tokens": 2418928,
+        "eligible_span": 221,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 65,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 4,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "ikalchev__HAP-python-458"
+        ],
+        "1": [
+          "datalad__datalad-next-278",
+          "ikalchev__HAP-python-458"
+        ],
+        "2": [
+          "datalad__datalad-next-278"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7011,
+        "dense_near_full": 2238,
+        "dense_reusable_tokens": 2418928,
+        "eligible_span": 221,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 50,
+        "two_distinct_nontarget": 6,
+        "two_local_origins": 12
+      }
+    }
+  },
+  "families": {
+    "610db6c7dd14c5e89ab75bc3681cec48b412162bfd7d2b2efb49542b0133c319": {
+      "prior_count": 1,
+      "repo": "ikalchev__HAP-python",
+      "task": "ikalchev__HAP-python-458",
+      "unit": "e1a0e53508cc33d149723b545dd6afba87fa78697e67a20d8a9e763a8bf5247e"
+    },
+    "8d3c4d3c45c5a90841dc941f5a8eed7916867c09e2d5c35478812156839f5318": {
+      "prior_count": 1,
+      "repo": "datalad__datalad-next",
+      "task": "datalad__datalad-next-278",
+      "unit": "38ef68395057c9c0104ed990f374052e4e6b713665965eac93ff0a7a97318d83"
+    },
+    "eef3b50a06404cf964a872c16ea5b21f8594e8962dbd90e899d1c8ff7ecf092d": {
+      "prior_count": 2,
+      "repo": "datalad__datalad-next",
+      "task": "datalad__datalad-next-278",
+      "unit": "38ef68395057c9c0104ed990f374052e4e6b713665965eac93ff0a7a97318d83"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "c07652800a3d9ec2725d862448cebbdc0f27a0f6e63122d1c4f0224592df8247",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 15,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

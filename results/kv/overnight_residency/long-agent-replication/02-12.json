@@ -1,0 +1,178 @@
+{
+  "candidates": [
+    {
+      "chunk": 12,
+      "id": "3a9c5c1d2c722cd5ac51eb95b4d502e775b96d503ccc8f1a855161b83213f656",
+      "length": 1261,
+      "pos": 11,
+      "repo": "zopefoundation__Zope",
+      "row": 3247,
+      "shard": 2,
+      "task": "zopefoundation__Zope-1183",
+      "unit": "bd53c6ac0ceab29d3fbc333ffa9caf67b964d2c20194b10723af079b014fd647"
+    },
+    {
+      "chunk": 12,
+      "id": "2d52e34a4fb12bad9f63bcab857d66535ecfb4f80b56f1a4f300bf17aaa20174",
+      "length": 478,
+      "pos": 101,
+      "repo": "tobymao__sqlglot",
+      "row": 3217,
+      "shard": 2,
+      "task": "tobymao__sqlglot-3077",
+      "unit": "bc7fb56156679e9db9c7e6b9c8a39056a2e3041b12b33113851ab0952c0cc902"
+    },
+    {
+      "chunk": 12,
+      "id": "054ff16bd36db0dc2285492a8a21f3084b63c4f3cf97a6e3c4215d6b1efcadc2",
+      "length": 764,
+      "pos": 117,
+      "repo": "sensein__cmixf",
+      "row": 3104,
+      "shard": 2,
+      "task": "sensein__cmixf-4",
+      "unit": "7d5f3e33cb26a022f1b7e1579f4f7a530ff2b0ef70df024254b0f6f0a2ed3dd7"
+    },
+    {
+      "chunk": 12,
+      "id": "0501163189b91320df44eaded16df0ea8cff2471676901a07c319e21bc778510",
+      "length": 414,
+      "pos": 93,
+      "repo": "Backblaze__B2_Command_Line_Tool",
+      "row": 3277,
+      "shard": 2,
+      "task": "Backblaze__B2_Command_Line_Tool-307",
+      "unit": "cad5e29cbe021d83fb2ce96f30b3e10a7956a02b85c4d87622adc58ef4fb52d8"
+    },
+    {
+      "chunk": 12,
+      "id": "99840015b36c566db4020800360b666fbff3c16b716dc64ba620371bf61db82b",
+      "length": 377,
+      "pos": 69,
+      "repo": "snowflakedb__snowflake-connector-python",
+      "row": 3129,
+      "shard": 2,
+      "task": "snowflakedb__snowflake-connector-python-1465",
+      "unit": "de35964b30c2a4267e73fa06f56b856bcd7bfc93353e4e9dfe8ecf8d819323c3"
+    }
+  ],
+  "chunk": 12,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2551,
+        "arrivals": 5657,
+        "distinct_origins": 25,
+        "outside_prefix": 13
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2551,
+        "arrivals": 5657,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 270,
+        "dual_changed": 42,
+        "outside_prefix": 128
+      },
+      "repositories": [
+        "Backblaze__B2_Command_Line_Tool",
+        "sciunto-org__python-bibtexparser",
+        "sensein__cmixf",
+        "snowflakedb__snowflake-connector-python",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "Backblaze__B2_Command_Line_Tool-307",
+        "sciunto-org__python-bibtexparser-316",
+        "sensein__cmixf-4",
+        "snowflakedb__snowflake-connector-python-1465",
+        "tobymao__sqlglot-2529",
+        "tobymao__sqlglot-3077"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2551,
+        "arrivals": 5657,
+        "distinct_origins": 1,
+        "outside_prefix": 1
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2551,
+        "arrivals": 5657,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 195,
+        "dual_changed": 23,
+        "outside_prefix": 112
+      },
+      "repositories": [
+        "Backblaze__B2_Command_Line_Tool",
+        "sensein__cmixf",
+        "snowflakedb__snowflake-connector-python",
+        "tobymao__sqlglot",
+        "zopefoundation__Zope"
+      ],
+      "tasks": [
+        "Backblaze__B2_Command_Line_Tool-307",
+        "sensein__cmixf-4",
+        "snowflakedb__snowflake-connector-python-1465",
+        "tobymao__sqlglot-3077",
+        "zopefoundation__Zope-1183"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2551,
+        "arrivals": 5657,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 4,
+        "dual_changed": 1,
+        "outside_prefix": 3
+      },
+      "repositories": [
+        "sensein__cmixf"
+      ],
+      "tasks": [
+        "sensein__cmixf-4"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2551,
+        "arrivals": 5657,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 178,
+        "dual_changed": 28,
+        "outside_prefix": 112
+      },
+      "repositories": [
+        "Backblaze__B2_Command_Line_Tool",
+        "sciunto-org__python-bibtexparser",
+        "sensein__cmixf",
+        "shaarli__python-shaarli-client",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "Backblaze__B2_Command_Line_Tool-307",
+        "sciunto-org__python-bibtexparser-316",
+        "sensein__cmixf-4",
+        "shaarli__python-shaarli-client-54",
+        "tobymao__sqlglot-2529",
+        "tobymao__sqlglot-3077"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "5c95955db2a1cd5e1305aca1e1a20340d786746fafe52c91ca25555b7603eaa8",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

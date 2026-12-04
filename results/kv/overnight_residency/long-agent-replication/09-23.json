@@ -1,0 +1,247 @@
+{
+  "candidates": [
+    {
+      "chunk": 23,
+      "id": "9ff86845076ca51c0838c2523e85ef04c37d296775505ed1d613a3fd5ef3b2f5",
+      "length": 1415,
+      "pos": 11,
+      "repo": "allo-media__text2num",
+      "row": 5975,
+      "shard": 9,
+      "task": "allo-media__text2num-96",
+      "unit": "5b42e00db2913d9f404ff80e9967eb827df1809ef7285398aad34fdfff3b7f21"
+    },
+    {
+      "chunk": 23,
+      "id": "0575b3ff2e8923cce72facd094a0dc168dac7dab6c40c0eb8ec5d71e9ab2cd77",
+      "length": 711,
+      "pos": 59,
+      "repo": "PyCQA__pyflakes",
+      "row": 5907,
+      "shard": 9,
+      "task": "PyCQA__pyflakes-606",
+      "unit": "c30f5be75515144c356615509fdca777044b89440ec4d5c55820973f72fc1a21"
+    },
+    {
+      "chunk": 23,
+      "id": "43712862bef6c9d17bfc8f1a2bda70b0b9bb67468afd44b9e67256816d7b4b59",
+      "length": 267,
+      "pos": 89,
+      "repo": "beetbox__mediafile",
+      "row": 6043,
+      "shard": 9,
+      "task": "beetbox__mediafile-64",
+      "unit": "9435d65854e2d0f2eaf5b45452e8249edb00ae1863e095f41c51f8d6f118eb77"
+    },
+    {
+      "chunk": 23,
+      "id": "4b402430be8774928e219875eda253c6c00396cc86b20f3bcb52fddc604d56fa",
+      "length": 535,
+      "pos": 73,
+      "repo": "airspeed-velocity__asv",
+      "row": 5931,
+      "shard": 9,
+      "task": "airspeed-velocity__asv-681",
+      "unit": "06ac431326cec6273a971cd15f09659c216e7370c3d78f1995b5d75edf2fdee3"
+    },
+    {
+      "chunk": 23,
+      "id": "0d58e04c8d2157d87cd65e01d70eb02d207f2c5d0b3a595f7cb3191d9af3a208",
+      "length": 1026,
+      "pos": 13,
+      "repo": "PyCQA__pyflakes",
+      "row": 5905,
+      "shard": 9,
+      "task": "PyCQA__pyflakes-606",
+      "unit": "0e8d6eeea007263211b01821bd7ec32ea5a137e4655fb03154218f9a4dd2e9a2"
+    },
+    {
+      "chunk": 23,
+      "id": "25cedd25bba5d1b11fb084af2985a1ee27f96d1b0e6738de0fb7bff868fd8334",
+      "length": 271,
+      "pos": 109,
+      "repo": "beetbox__beets",
+      "row": 6005,
+      "shard": 9,
+      "task": "beetbox__beets-4359",
+      "unit": "42101d801a88009f314422c50fcfcf675fbd4cfc46b008b82dbdf4780271640c"
+    },
+    {
+      "chunk": 23,
+      "id": "fa080c58377698ee94c8f9eb650d78e4024bb89b1779fd1e77b843e76a6dcf9d",
+      "length": 892,
+      "pos": 27,
+      "repo": "benjamincorcoran__sasdocs",
+      "row": 6064,
+      "shard": 9,
+      "task": "benjamincorcoran__sasdocs-16",
+      "unit": "ede5f4af67a595173399e9b57b96985731d5f9a5aab93dbc50fcedce3bd2ba0d"
+    },
+    {
+      "chunk": 23,
+      "id": "03949580e0af4898900b0dedec357c6d4ca65de241eb815ec74078864ca01545",
+      "length": 974,
+      "pos": 9,
+      "repo": "briggySmalls__pyflipdot",
+      "row": 6098,
+      "shard": 9,
+      "task": "briggySmalls__pyflipdot-5",
+      "unit": "2966c7a4df8fc9d095c7f9b4fade9941335388be13a37fac28540ba3cc923db8"
+    },
+    {
+      "chunk": 23,
+      "id": "ba2f69aaf04197ff4e57e5cae95d713b6bf38fd9bcc357839e452e3f383191a9",
+      "length": 1407,
+      "pos": 9,
+      "repo": "albumentations-team__albumentations",
+      "row": 5940,
+      "shard": 9,
+      "task": "albumentations-team__albumentations-1379",
+      "unit": "c5c967df862244311867a394b3efea7128b6117231845e7bde8ef633a87fb1c4"
+    },
+    {
+      "chunk": 23,
+      "id": "574d96f255d5af8ce2658454f2b29f54d3fa6cb71901cff842487a9534e1240b",
+      "length": 1094,
+      "pos": 155,
+      "repo": "beetbox__beets",
+      "row": 6002,
+      "shard": 9,
+      "task": "beetbox__beets-4359",
+      "unit": "0621672d609f92ad50a918ce4e6fa79e418aff3aeacc09bdccc2a45f0fa07bcf"
+    }
+  ],
+  "chunk": 23,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2441,
+        "arrivals": 6772,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 20,
+        "dual_changed": 3,
+        "outside_prefix": 19
+      },
+      "repositories": [
+        "PyCQA__pyflakes",
+        "beetbox__mediafile"
+      ],
+      "tasks": [
+        "PyCQA__pyflakes-606",
+        "beetbox__mediafile-64"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2441,
+        "arrivals": 6772,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 367,
+        "dual_changed": 60,
+        "outside_prefix": 160
+      },
+      "repositories": [
+        "PyCQA__pyflakes",
+        "airspeed-velocity__asv",
+        "beetbox__mediafile",
+        "benjamincorcoran__sasdocs",
+        "briggySmalls__pyflipdot"
+      ],
+      "tasks": [
+        "PyCQA__pyflakes-606",
+        "airspeed-velocity__asv-681",
+        "beetbox__mediafile-64",
+        "benjamincorcoran__sasdocs-16",
+        "briggySmalls__pyflipdot-5"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2441,
+        "arrivals": 6772,
+        "distinct_origins": 2,
+        "outside_prefix": 2
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2441,
+        "arrivals": 6772,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 359,
+        "dual_changed": 62,
+        "outside_prefix": 181
+      },
+      "repositories": [
+        "PyCQA__pyflakes",
+        "airspeed-velocity__asv",
+        "albumentations-team__albumentations",
+        "allo-media__text2num",
+        "beetbox__beets",
+        "beetbox__mediafile",
+        "benjamincorcoran__sasdocs",
+        "briggySmalls__pyflipdot"
+      ],
+      "tasks": [
+        "PyCQA__pyflakes-606",
+        "airspeed-velocity__asv-681",
+        "albumentations-team__albumentations-1379",
+        "allo-media__text2num-96",
+        "beetbox__beets-4359",
+        "beetbox__mediafile-64",
+        "benjamincorcoran__sasdocs-16",
+        "briggySmalls__pyflipdot-5"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2441,
+        "arrivals": 6772,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 27,
+        "dual_changed": 2,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "beetbox__mediafile"
+      ],
+      "tasks": [
+        "beetbox__mediafile-64"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2441,
+        "arrivals": 6772,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 333,
+        "dual_changed": 34,
+        "outside_prefix": 148
+      },
+      "repositories": [
+        "PyCQA__pyflakes",
+        "airspeed-velocity__asv",
+        "beetbox__beets",
+        "beetbox__mediafile",
+        "benjamincorcoran__sasdocs",
+        "briggySmalls__pyflipdot"
+      ],
+      "tasks": [
+        "PyCQA__pyflakes-606",
+        "airspeed-velocity__asv-681",
+        "beetbox__beets-4359",
+        "beetbox__mediafile-64",
+        "benjamincorcoran__sasdocs-16",
+        "briggySmalls__pyflipdot-5"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "30f9ac62ce923ba0209aefb63bdf6ff66c0e079a761b6a0db392876f99a6f091",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

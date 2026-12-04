@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5633,
+        "dense_near_full": 1355,
+        "dense_reusable_tokens": 1474512,
+        "eligible_span": 322,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 59,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 2,
+        "2": 7
+      },
+      "changed_tasks": {
+        "0": [
+          "asottile__pyupgrade-545"
+        ],
+        "1": [
+          "casbin__pycasbin-53",
+          "fairlearn__fairlearn-896"
+        ],
+        "2": [
+          "fairlearn__fairlearn-896"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5633,
+        "dense_near_full": 1355,
+        "dense_reusable_tokens": 1474512,
+        "eligible_span": 322,
+        "exact_history": 4,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 45,
+        "two_distinct_nontarget": 20,
+        "two_local_origins": 27
+      }
+    }
+  },
+  "families": {
+    "02dcae9006cb9d1c7054cacbb11388312e9e8888a56a04894bcfe66a18ffc364": {
+      "prior_count": 2,
+      "repo": "fairlearn__fairlearn",
+      "task": "fairlearn__fairlearn-896",
+      "unit": "bc03ca8700a152369eb0f328ff17853a1ff93586a5888dc8cccaad5414ab92e3"
+    },
+    "dab8e7d1d1ac12187d7b6c39d16e5d02aebdaf09db6f2a0868e71ab8f3f1cbee": {
+      "prior_count": 1,
+      "repo": "casbin__pycasbin",
+      "task": "casbin__pycasbin-53",
+      "unit": "f16f7334d0cde6f13f68f2a52d981b0c25d44156f16b010a8dd6c98ab00fda66"
+    },
+    "f16dc3fb664a0306d43683813be2e09bd0bf7bb5680bc69d55c38ad390e0621f": {
+      "prior_count": 1,
+      "repo": "fairlearn__fairlearn",
+      "task": "fairlearn__fairlearn-896",
+      "unit": "bc03ca8700a152369eb0f328ff17853a1ff93586a5888dc8cccaad5414ab92e3"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "daba1fd11ea728f6636c8e64134a564b4b063f3605fe399505839ab5b417280e",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 1,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

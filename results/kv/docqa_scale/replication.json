@@ -1,0 +1,86 @@
+{
+  "costs": {
+    "past": {
+      "accounting": [
+        "516092",
+        "COMPLETED",
+        "0:0",
+        "304",
+        "billing=8,cpu=8,gres/gpu=2,mem=400G,node=1"
+      ],
+      "raw": "14afa219fac5152307ff9fbe7b6005327129312f141d39b995308b7105ec36a2",
+      "su": 8.444444444444445
+    },
+    "replicate": {
+      "accounting": [
+        "516106",
+        "TIMEOUT",
+        "0:0",
+        "64",
+        "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+      ],
+      "raw": "3a1c0783f37493a15d25d5202c4855963accbd2e6e3bd105e6d3e4ebae6c3d25",
+      "su": 0.8888888888888888
+    },
+    "service": {
+      "accounting": [
+        "516102",
+        "TIMEOUT",
+        "0:0",
+        "360",
+        "billing=8,cpu=8,gres/gpu=2,mem=400G,node=1"
+      ],
+      "raw": "7e1768af8c701ab2ffe9d14a03b481fb6e3d953ed7e4a5f57a28cca673102f01",
+      "su": 10.0
+    }
+  },
+  "devices": [
+    "d9a38c2c-9833-8818-61a6-a275f70f05b2",
+    "924b481c-776a-6343-2979-19a9013d1f04"
+  ],
+  "different_devices": true,
+  "forced_fresh": [
+    32,
+    32
+  ],
+  "groups": {
+    "2048/A_plus_to_B": {
+      "card_mean_saved_ms": [
+        0.4091862500000012,
+        -0.0676314999999974
+      ],
+      "faster": [
+        2,
+        1
+      ],
+      "n": 4,
+      "sign_agreement": 3
+    },
+    "512/A_plus_to_B": {
+      "card_mean_saved_ms": [
+        -3.2615318749999958,
+        -3.2817176250000006
+      ],
+      "faster": [
+        0,
+        0
+      ],
+      "n": 4,
+      "sign_agreement": 4
+    },
+    "512/B_to_C": {
+      "card_mean_saved_ms": [
+        3.9063342499999996,
+        4.066693666666667
+      ],
+      "faster": [
+        12,
+        12
+      ],
+      "n": 12,
+      "sign_agreement": 12
+    }
+  },
+  "remaining_su": 0.6666666666666679,
+  "total_su": 19.333333333333332
+}

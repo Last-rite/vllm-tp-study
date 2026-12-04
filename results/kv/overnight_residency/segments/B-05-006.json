@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 10374,
+        "dense_near_full": 3582,
+        "dense_reusable_tokens": 3734224,
+        "eligible_span": 611,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 395,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 27,
+        "2": 24
+      },
+      "changed_tasks": {
+        "0": [
+          "minio__minio-py-1054",
+          "pact-foundation__pact-python-35",
+          "pydantic__pydantic-2519"
+        ],
+        "1": [
+          "minio__minio-py-1054",
+          "pact-foundation__pact-python-35",
+          "pydantic__pydantic-2519"
+        ],
+        "2": [
+          "minio__minio-py-1054",
+          "pact-foundation__pact-python-35",
+          "pydantic__pydantic-2519"
+        ]
+      },
+      "funnel": {
+        "arrivals": 10374,
+        "dense_near_full": 3582,
+        "dense_reusable_tokens": 3734224,
+        "eligible_span": 611,
+        "exact_history": 16,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 293,
+        "two_distinct_nontarget": 103,
+        "two_local_origins": 276
+      }
+    }
+  },
+  "families": {
+    "183809e6248c29a4476d5fcee7e3e81e47556d09d920e9aa44fd879a64c0990f": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2519",
+      "unit": "362fdd7bce5730e62205aba14794e5bfc0cb2d7de1e7900ac0145cf5cbd6fa96"
+    },
+    "1a2f4439a7ab9f345f4bd1792ccc6334f361dff5bf37129cf8c375bc30ab7b02": {
+      "prior_count": 1,
+      "repo": "pact-foundation__pact-python",
+      "task": "pact-foundation__pact-python-35",
+      "unit": "bee6331000fe17552882a40456a838fe392442d7aeef9fb49666bd45d8888b69"
+    },
+    "214fcb8ec28a0aab822f3af6c024e9db5eff0062e064ef567af96089316591e8": {
+      "prior_count": 2,
+      "repo": "minio__minio-py",
+      "task": "minio__minio-py-1054",
+      "unit": "6b0d1970dd0b7ade4a369e81e7a742ebaa3397b49ca663b065ce17910efcc3b9"
+    },
+    "2c12972b5fa64d5a9813c8cb26f5354f06eb54c9680f91737b2f686998666fa0": {
+      "prior_count": 1,
+      "repo": "minio__minio-py",
+      "task": "minio__minio-py-1054",
+      "unit": "6b0d1970dd0b7ade4a369e81e7a742ebaa3397b49ca663b065ce17910efcc3b9"
+    },
+    "2dca88c66df20c5484c55727d204769d5ca8aaccba82c79824e89e5774493553": {
+      "prior_count": 2,
+      "repo": "pact-foundation__pact-python",
+      "task": "pact-foundation__pact-python-35",
+      "unit": "bee6331000fe17552882a40456a838fe392442d7aeef9fb49666bd45d8888b69"
+    },
+    "cf9b31133d1147816915c7573cf36282e3f2f1b4c23c37c237d3d15748282e90": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2519",
+      "unit": "362fdd7bce5730e62205aba14794e5bfc0cb2d7de1e7900ac0145cf5cbd6fa96"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "707274d34c0b98cd76794cf721d5d50710c7dea942c6803b09c6de2d87166e60",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 6,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

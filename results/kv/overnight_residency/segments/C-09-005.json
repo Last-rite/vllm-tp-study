@@ -1,0 +1,136 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6064,
+        "dense_near_full": 1318,
+        "dense_reusable_tokens": 1397648,
+        "eligible_span": 322,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 143,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        13,
+        38
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 2,
+        "K16-any": 2,
+        "K2-1": 2,
+        "K2-any": 2,
+        "K4-1": 2,
+        "K4-any": 2,
+        "K8-1": 2,
+        "K8-any": 2,
+        "changed_multi": 19,
+        "new_exact": 1,
+        "two_after_prefix": 41
+      },
+      "funnel": {
+        "arrivals": 6064,
+        "dense_near_full": 1318,
+        "dense_reusable_tokens": 1397648,
+        "eligible_span": 322,
+        "exact_history": 1,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 111,
+        "two_distinct_nontarget": 41,
+        "two_local_origins": 72
+      },
+      "peak_records_per_worker": [
+        15,
+        25
+      ],
+      "tasks": {
+        "K1-1": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K1-any": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K16-1": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K16-any": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K2-1": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K2-any": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K4-1": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K4-any": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K8-1": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "K8-any": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "changed_multi": [
+          "iterative__dvc-5822",
+          "lmmentel__mendeleev-116",
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "new_exact": [
+          "lovasoa__marshmallow_dataclass-53"
+        ],
+        "two_after_prefix": [
+          "iterative__dvc-5822",
+          "iterative__dvc-7907",
+          "lmmentel__mendeleev-116",
+          "lovasoa__marshmallow_dataclass-53"
+        ]
+      }
+    }
+  },
+  "families": {
+    "11ad5ab43fefeb82b4b8ccb0b17de5382685534b7be944187ecb85c75208d61b": {
+      "prior_count": 2,
+      "repo": "lovasoa__marshmallow_dataclass",
+      "task": "lovasoa__marshmallow_dataclass-53",
+      "unit": "ed0d43ca5826ae13cd6508bdac8e2effc3998cfa1a69796221e022880dd13139"
+    },
+    "250b999bb67c2750718fbbf9284c2d4c2a438cfc867acb0a4c48051f7b7b9c2d": {
+      "prior_count": 2,
+      "repo": "lmmentel__mendeleev",
+      "task": "lmmentel__mendeleev-116",
+      "unit": "f50cba3efa8578c8a5a9459de0d8b67b7c9588464593300ba126d6173f8abada"
+    },
+    "29b35466f0ff26dfe80ee0ddccff5b98715ce8e770417b8cccfcb1b082d8ab76": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5822",
+      "unit": "49bb6f6d7b5de5eecf66e60289ee130b7385be57fa8d51b53d12ce95406c2f22"
+    },
+    "5a414dfca5666d88171660dc4afc1fea8ccf9ad59d1055749978802fac85c84c": {
+      "prior_count": 1,
+      "repo": "lovasoa__marshmallow_dataclass",
+      "task": "lovasoa__marshmallow_dataclass-53",
+      "unit": "ed0d43ca5826ae13cd6508bdac8e2effc3998cfa1a69796221e022880dd13139"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "3deff0edd5cd785585384b98f20d75dac6fc7e065d74160bf164d35453f75c03",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 5,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

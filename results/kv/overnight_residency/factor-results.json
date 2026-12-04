@@ -1,0 +1,645 @@
+{
+  "archived_reproduction": {
+    "prior_max_abs": 0.0,
+    "target_max_abs": 0.0,
+    "threshold_flag_mismatches": 0
+  },
+  "factorial": {
+    "development_median": {
+      "arms": {
+        "pp": {
+          "count_mae": 100.78125,
+          "excess_rows_fixed_A_ties": 7.125,
+          "signed_gap_mae": 92.0625,
+          "signed_gap_rmse": 114.04467326447123,
+          "strict_rank_reversals": 7
+        },
+        "pt": {
+          "count_mae": 31.9375,
+          "excess_rows_fixed_A_ties": 4.75,
+          "signed_gap_mae": 25,
+          "signed_gap_rmse": 34.06794681221632,
+          "strict_rank_reversals": 4
+        },
+        "tp": {
+          "count_mae": 77.8125,
+          "excess_rows_fixed_A_ties": 2.5625,
+          "signed_gap_mae": 65.5,
+          "signed_gap_rmse": 91.32907532653553,
+          "strict_rank_reversals": 5
+        },
+        "tt": {
+          "count_mae": 0,
+          "excess_rows_fixed_A_ties": 0,
+          "signed_gap_mae": 0,
+          "signed_gap_rmse": 0.0,
+          "strict_rank_reversals": 0
+        }
+      },
+      "gap_mae_contributions": {
+        "attention": 66.28125,
+        "value_drift": 25.78125
+      }
+    },
+    "fixed": {
+      "arms": {
+        "pp": {
+          "count_mae": 3.46875,
+          "excess_rows_fixed_A_ties": 0.3125,
+          "signed_gap_mae": 4.8125,
+          "signed_gap_rmse": 13.908181045701124,
+          "strict_rank_reversals": 1
+        },
+        "pt": {
+          "count_mae": 0.84375,
+          "excess_rows_fixed_A_ties": 0.0625,
+          "signed_gap_mae": 0.9375,
+          "signed_gap_rmse": 1.4361406616345072,
+          "strict_rank_reversals": 0
+        },
+        "tp": {
+          "count_mae": 3.15625,
+          "excess_rows_fixed_A_ties": 0.375,
+          "signed_gap_mae": 4.9375,
+          "signed_gap_rmse": 14.069026263391507,
+          "strict_rank_reversals": 2
+        },
+        "tt": {
+          "count_mae": 0,
+          "excess_rows_fixed_A_ties": 0,
+          "signed_gap_mae": 0,
+          "signed_gap_rmse": 0.0,
+          "strict_rank_reversals": 0
+        }
+      },
+      "gap_mae_contributions": {
+        "attention": 4.40625,
+        "value_drift": 0.40625
+      }
+    }
+  },
+  "length_intervention": {
+    "comparisons_per_arm": 5432,
+    "flag_flips": {
+      "development_median": {
+        "flips_after": 9,
+        "flips_before": 1593,
+        "reversed_before": 2
+      },
+      "fixed": {
+        "flips_after": 4,
+        "flips_before": 483,
+        "reversed_before": 1
+      }
+    },
+    "max_V_after": 0.0185546875,
+    "max_V_before": 0.0185546875,
+    "max_score_after": 0.0001602894626557827,
+    "mean_passage_attention": [
+      0.11108134500682354,
+      0.033816922397818416,
+      0.11100629065185785
+    ],
+    "median_score_ratio_before": 0.21807777881622314,
+    "rows": [
+      {
+        "attention_mass": [
+          0.09166352450847626,
+          0.030583616346120834,
+          0.09171879291534424
+        ],
+        "id": "0dae8a03171d456fda21df59dd4855d09c2785b30c2aeec0165716d747b77d13",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.0146484375,
+            0.0146484375
+          ],
+          "B": [
+            0.0,
+            0.016387939453125,
+            0.016387939453125
+          ],
+          "Z": [
+            0.0,
+            0.016387939453125,
+            0.016387939453125
+          ]
+        },
+        "max_abs_score_after_control": 4.14667883887887e-05,
+        "median_ratio_before_to_short": 0.21807777881622314,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                253,
+                0
+              ],
+              [
+                106,
+                0
+              ],
+              [
+                252,
+                0
+              ]
+            ],
+            "flips_after": 5,
+            "flips_before": 151,
+            "reversed_before": false
+          },
+          "fixed": {
+            "failed": [
+              [
+                10,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "flips_after": 1,
+            "flips_before": 8,
+            "reversed_before": false
+          }
+        }
+      },
+      {
+        "attention_mass": [
+          0.16517327725887299,
+          0.06794552505016327,
+          0.16524454951286316
+        ],
+        "id": "0dca8f06b4b5269a3300098d10cb9495f254875fd0c34370e4dda8f1a5630923",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.0087890625,
+            0.0087890625
+          ],
+          "B": [
+            0.0,
+            0.0087890625,
+            0.0087890625
+          ],
+          "Z": [
+            0.0,
+            0.0087890625,
+            0.0087890625
+          ]
+        },
+        "max_abs_score_after_control": 0.0,
+        "median_ratio_before_to_short": null,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 0,
+            "reversed_before": false
+          },
+          "fixed": {
+            "failed": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 0,
+            "reversed_before": false
+          }
+        }
+      },
+      {
+        "attention_mass": [
+          0.11343647539615631,
+          0.03648506850004196,
+          0.11346042156219482
+        ],
+        "id": "0e8e56ad23a1aa6ea5bc90c355eecedcda1e1b0438e723da72a72036092a5538",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.01123046875,
+            0.01123046875
+          ],
+          "B": [
+            0.0,
+            0.012847900390625,
+            0.012847900390625
+          ],
+          "Z": [
+            0.0,
+            0.013671875,
+            0.013671875
+          ]
+        },
+        "max_abs_score_after_control": 0.0001492516603320837,
+        "median_ratio_before_to_short": 0.27815452218055725,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                372,
+                368
+              ],
+              [
+                304,
+                305
+              ],
+              [
+                372,
+                367
+              ]
+            ],
+            "flips_after": 1,
+            "flips_before": 131,
+            "reversed_before": true
+          },
+          "fixed": {
+            "failed": [
+              [
+                50,
+                58
+              ],
+              [
+                16,
+                18
+              ],
+              [
+                50,
+                59
+              ]
+            ],
+            "flips_after": 1,
+            "flips_before": 78,
+            "reversed_before": false
+          }
+        }
+      },
+      {
+        "attention_mass": [
+          0.13747131824493408,
+          0.0475027859210968,
+          0.1370890736579895
+        ],
+        "id": "0f50733c32782ede75f5f66b89eb631ae9d5c31f8ca2b814fab88d35dc11f7b0",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.011474609375,
+            0.011474609375
+          ],
+          "B": [
+            0.0,
+            0.014892578125,
+            0.014892578125
+          ],
+          "Z": [
+            0.0,
+            0.01171875,
+            0.01171875
+          ]
+        },
+        "max_abs_score_after_control": 0.0001602894626557827,
+        "median_ratio_before_to_short": 0.28851521015167236,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                316,
+                317
+              ],
+              [
+                257,
+                251
+              ],
+              [
+                316,
+                317
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 125,
+            "reversed_before": true
+          },
+          "fixed": {
+            "failed": [
+              [
+                38,
+                29
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                38,
+                29
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 57,
+            "reversed_before": false
+          }
+        }
+      },
+      {
+        "attention_mass": [
+          0.10197708010673523,
+          0.017069915309548378,
+          0.10189473628997803
+        ],
+        "id": "11713d3bce4ee8bf6f6dd0c26aac6fd32d5b43d9aa409542404528a1eaafa592",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.01171875,
+            0.01171875
+          ],
+          "B": [
+            0.0,
+            0.013671875,
+            0.013671875
+          ],
+          "Z": [
+            0.0,
+            0.0118408203125,
+            0.0118408203125
+          ]
+        },
+        "max_abs_score_after_control": 0.0001477375626564026,
+        "median_ratio_before_to_short": 0.10603825747966766,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                343,
+                344
+              ],
+              [
+                117,
+                119
+              ],
+              [
+                343,
+                344
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 451,
+            "reversed_before": false
+          },
+          "fixed": {
+            "failed": [
+              [
+                26,
+                29
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                26,
+                30
+              ]
+            ],
+            "flips_after": 1,
+            "flips_before": 51,
+            "reversed_before": false
+          }
+        }
+      },
+      {
+        "attention_mass": [
+          0.1544809341430664,
+          0.04945595562458038,
+          0.15420088171958923
+        ],
+        "id": "12ed0f239df3f5382916d6475250ac59e4cc32d61063de4e86533e424db8eed5",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.0107421875,
+            0.0107421875
+          ],
+          "B": [
+            0.0,
+            0.01171875,
+            0.01171875
+          ],
+          "Z": [
+            0.0,
+            0.0087890625,
+            0.0087890625
+          ]
+        },
+        "max_abs_score_after_control": 5.543115548789501e-05,
+        "median_ratio_before_to_short": 0.16642093658447266,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                370,
+                370
+              ],
+              [
+                260,
+                262
+              ],
+              [
+                370,
+                370
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 218,
+            "reversed_before": false
+          },
+          "fixed": {
+            "failed": [
+              [
+                43,
+                51
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                43,
+                51
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 88,
+            "reversed_before": false
+          }
+        }
+      },
+      {
+        "attention_mass": [
+          0.05747196078300476,
+          0.014022637158632278,
+          0.05743139237165451
+        ],
+        "id": "15f4b4aac78116822aaa614a32f23918a7e2b535e9d01de9c261bc2fb820f0ea",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.01171875,
+            0.01171875
+          ],
+          "B": [
+            0.0,
+            0.013671875,
+            0.013671875
+          ],
+          "Z": [
+            0.0,
+            0.015625,
+            0.015625
+          ]
+        },
+        "max_abs_score_after_control": 7.289252243936062e-05,
+        "median_ratio_before_to_short": 0.22380195558071136,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                293,
+                292
+              ],
+              [
+                185,
+                183
+              ],
+              [
+                294,
+                292
+              ]
+            ],
+            "flips_after": 3,
+            "flips_before": 217,
+            "reversed_before": false
+          },
+          "fixed": {
+            "failed": [
+              [
+                51,
+                54
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                51,
+                54
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 84,
+            "reversed_before": true
+          }
+        }
+      },
+      {
+        "attention_mass": [
+          0.06697618961334229,
+          0.007469875272363424,
+          0.06701047718524933
+        ],
+        "id": "1610702fd752058ebeb2574bd714f9b051ecff3e050192bce25ac6632fb173a7",
+        "max_V_change": {
+          "A": [
+            0.0,
+            0.012939453125,
+            0.012939453125
+          ],
+          "B": [
+            0.0,
+            0.0185546875,
+            0.0185546875
+          ],
+          "Z": [
+            0.0,
+            0.0166015625,
+            0.0166015625
+          ]
+        },
+        "max_abs_score_after_control": 9.519141167402267e-05,
+        "median_ratio_before_to_short": 0.10551103949546814,
+        "thresholds": {
+          "development_median": {
+            "failed": [
+              [
+                340,
+                338
+              ],
+              [
+                195,
+                183
+              ],
+              [
+                340,
+                338
+              ]
+            ],
+            "flips_after": 0,
+            "flips_before": 300,
+            "reversed_before": false
+          },
+          "fixed": {
+            "failed": [
+              [
+                67,
+                54
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                68,
+                54
+              ]
+            ],
+            "flips_after": 1,
+            "flips_before": 117,
+            "reversed_before": false
+          }
+        }
+      }
+    ]
+  },
+  "protocol": "8d1a3911932fa9584cf9dd3da0f079a3546389ebdf5187af762678a2414175a4",
+  "scores": "026f5534ac64cadd9d4ed1e64fa816bc7d702547864c0d8aeee565613e251af7"
+}

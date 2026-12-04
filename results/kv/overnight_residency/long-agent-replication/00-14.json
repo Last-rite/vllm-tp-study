@@ -1,0 +1,263 @@
+{
+  "candidates": [
+    {
+      "chunk": 14,
+      "id": "1a4609792f8173af04e6aa41396b854973160073e25a7ecf64ac925dec4653c2",
+      "length": 1155,
+      "pos": 43,
+      "repo": "geopandas__geopandas",
+      "row": 3825,
+      "shard": 0,
+      "task": "geopandas__geopandas-1336",
+      "unit": "b41f47beed54ac061e3a318a507c3ac585a954102ec1d71f5c60a961da6c4460"
+    },
+    {
+      "chunk": 14,
+      "id": "53691797d7ac1b970edc893281a2e10c9f2ff6128cdc7090e0eb6c4062075b93",
+      "length": 1663,
+      "pos": 45,
+      "repo": "asottile__pyupgrade",
+      "row": 3655,
+      "shard": 0,
+      "task": "asottile__pyupgrade-313",
+      "unit": "a9e6b48f57c776e1c74ddcd3553525ad3ee697744fbcd1d4e2bddf9cfaff4fc6"
+    },
+    {
+      "chunk": 14,
+      "id": "0c7e6130a61b112cd3ebb6828f229cdbdea5b0f327b374645b4263f18348fc94",
+      "length": 993,
+      "pos": 17,
+      "repo": "PyCQA__flake8-bugbear",
+      "row": 3629,
+      "shard": 0,
+      "task": "PyCQA__flake8-bugbear-161",
+      "unit": "4b25c3b6e4002a1392e676355a77d635a93eacf434556612343ded1b4fdf769b"
+    },
+    {
+      "chunk": 14,
+      "id": "58e431c9081ba8f626fdb9681c7494c1c8ed8e1380410f058b4ef9c832bd152e",
+      "length": 1001,
+      "pos": 7,
+      "repo": "docker__docker-py",
+      "row": 3757,
+      "shard": 0,
+      "task": "docker__docker-py-1167",
+      "unit": "600617c146620d7249e439c2483b52131f2540be608f55c81b1482529bb257d1"
+    },
+    {
+      "chunk": 14,
+      "id": "1ff942d408a79294354e2b29504a29a3fc98532d44671a6829e9c0257e80d607",
+      "length": 966,
+      "pos": 5,
+      "repo": "cunybpl__isdparser",
+      "row": 3722,
+      "shard": 0,
+      "task": "cunybpl__isdparser-4",
+      "unit": "aa627df47a48de511d7d83397276deb488416aa9a15bbd7b828e99846c912711"
+    },
+    {
+      "chunk": 14,
+      "id": "0bc903ab3182eaa15e7d4fde660d0dc808c13dc6fedb4bbc8b326c432b5f36d4",
+      "length": 545,
+      "pos": 37,
+      "repo": "geopandas__geopandas",
+      "row": 3827,
+      "shard": 0,
+      "task": "geopandas__geopandas-1336",
+      "unit": "0a9922bdaaf87cc385e8ee493139eb15f1435e39b88bf3952f2c2e54c978d385"
+    },
+    {
+      "chunk": 14,
+      "id": "61a6298b253ba21ee25338c6e0683422c2fb75531120f5867c2e675a8a4c3663",
+      "length": 712,
+      "pos": 57,
+      "repo": "ICB-DCM__pyPESTO",
+      "row": 3585,
+      "shard": 0,
+      "task": "ICB-DCM__pyPESTO-676",
+      "unit": "57817047e3d6c13e1ed4402c4731f1adcfef6ad9fb7ca4e6bdd3c6795f562248"
+    },
+    {
+      "chunk": 14,
+      "id": "271668a8ef1cf21ef0180bb0df0d184600036cb048efda76eaa6fa71350aef09",
+      "length": 485,
+      "pos": 35,
+      "repo": "EdinburghGenomics__EGCG-Core",
+      "row": 3584,
+      "shard": 0,
+      "task": "EdinburghGenomics__EGCG-Core-88",
+      "unit": "9e058ec9cededcaf47dfad462a14191deecc8a524aaba6b4d12f292094fe2a41"
+    },
+    {
+      "chunk": 14,
+      "id": "22007ad9041ab868e18bc4e53b68b42a812ddb3f3752d7020f8b8029dc9b90ae",
+      "length": 1026,
+      "pos": 75,
+      "repo": "google__mobly",
+      "row": 3839,
+      "shard": 0,
+      "task": "google__mobly-311",
+      "unit": "2cd36f2d9b824985a58fed438d39a7bad9bf63a9703f35759845d5730481298c"
+    }
+  ],
+  "chunk": 14,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2096,
+        "arrivals": 4744,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 58,
+        "dual_changed": 24,
+        "outside_prefix": 55
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "cunybpl__isdparser",
+        "docker__docker-py",
+        "geopandas__geopandas"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-161",
+        "cunybpl__isdparser-4",
+        "docker__docker-py-1167",
+        "geopandas__geopandas-1336"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2096,
+        "arrivals": 4744,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 281,
+        "dual_changed": 52,
+        "outside_prefix": 147
+      },
+      "repositories": [
+        "EdinburghGenomics__EGCG-Core",
+        "ICB-DCM__pyPESTO",
+        "PyCQA__flake8-bugbear",
+        "asottile__pyupgrade",
+        "cunybpl__isdparser",
+        "datalad__datalad",
+        "docker__docker-py",
+        "geopandas__geopandas"
+      ],
+      "tasks": [
+        "EdinburghGenomics__EGCG-Core-88",
+        "ICB-DCM__pyPESTO-676",
+        "PyCQA__flake8-bugbear-161",
+        "PyCQA__flake8-bugbear-284",
+        "asottile__pyupgrade-313",
+        "cunybpl__isdparser-4",
+        "datalad__datalad-5749",
+        "docker__docker-py-1167",
+        "geopandas__geopandas-1336"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2096,
+        "arrivals": 4744,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 5,
+        "dual_changed": 5,
+        "outside_prefix": 5
+      },
+      "repositories": [
+        "cunybpl__isdparser"
+      ],
+      "tasks": [
+        "cunybpl__isdparser-4"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2096,
+        "arrivals": 4744,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 316,
+        "dual_changed": 65,
+        "outside_prefix": 188
+      },
+      "repositories": [
+        "EdinburghGenomics__EGCG-Core",
+        "ICB-DCM__pyPESTO",
+        "PyCQA__flake8-bugbear",
+        "asottile__pyupgrade",
+        "cunybpl__isdparser",
+        "docker__docker-py",
+        "geopandas__geopandas",
+        "google__mobly"
+      ],
+      "tasks": [
+        "EdinburghGenomics__EGCG-Core-88",
+        "ICB-DCM__pyPESTO-676",
+        "PyCQA__flake8-bugbear-161",
+        "asottile__pyupgrade-313",
+        "cunybpl__isdparser-4",
+        "docker__docker-py-1167",
+        "geopandas__geopandas-1336",
+        "google__mobly-311"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2096,
+        "arrivals": 4744,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 35,
+        "dual_changed": 19,
+        "outside_prefix": 35
+      },
+      "repositories": [
+        "PyCQA__flake8-bugbear",
+        "celery__billiard",
+        "cunybpl__isdparser",
+        "docker__docker-py"
+      ],
+      "tasks": [
+        "PyCQA__flake8-bugbear-161",
+        "celery__billiard-372",
+        "cunybpl__isdparser-4",
+        "docker__docker-py-1167"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2096,
+        "arrivals": 4744,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 246,
+        "dual_changed": 46,
+        "outside_prefix": 146
+      },
+      "repositories": [
+        "EdinburghGenomics__EGCG-Core",
+        "ICB-DCM__pyPESTO",
+        "PyCQA__flake8-bugbear",
+        "asottile__pyupgrade",
+        "cunybpl__isdparser",
+        "docker__docker-py",
+        "geopandas__geopandas",
+        "google__mobly"
+      ],
+      "tasks": [
+        "EdinburghGenomics__EGCG-Core-88",
+        "ICB-DCM__pyPESTO-676",
+        "PyCQA__flake8-bugbear-161",
+        "asottile__pyupgrade-313",
+        "cunybpl__isdparser-4",
+        "docker__docker-py-1167",
+        "geopandas__geopandas-1336",
+        "google__mobly-311"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "ad2c65d1c422c101f7ac379425051a5294171b6adb49dfd04b8f145b82d062a3",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 0,
+  "source": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

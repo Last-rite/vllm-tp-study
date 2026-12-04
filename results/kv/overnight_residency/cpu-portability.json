@@ -1,0 +1,49 @@
+{
+  "h100_scores": "58998deb1e33a779f5c39bc37e3af18ea5a7983dee0f58ac7be13a18527f38db",
+  "model": "Qwen3-8B BF16 blocks 0\u20134",
+  "rows": [
+    {
+      "changed_flags": 3,
+      "cpu_failed": 10,
+      "eligible": 295,
+      "h100_failed": 11,
+      "max_abs_score_difference": 0.0004180602263659239,
+      "mean_abs_score_difference": 1.2551877262012567e-05,
+      "task": "Azure__msrest-for-python-43",
+      "worker": "A"
+    },
+    {
+      "changed_flags": 1,
+      "cpu_failed": 4,
+      "eligible": 295,
+      "h100_failed": 5,
+      "max_abs_score_difference": 0.00035109545569866896,
+      "mean_abs_score_difference": 1.1836043086077552e-05,
+      "task": "Azure__msrest-for-python-43",
+      "worker": "B"
+    },
+    {
+      "changed_flags": 2,
+      "cpu_failed": 19,
+      "eligible": 409,
+      "h100_failed": 19,
+      "max_abs_score_difference": 0.0006246012053452432,
+      "mean_abs_score_difference": 1.2462086488085333e-05,
+      "task": "DataDog__datadogpy-555",
+      "worker": "A"
+    },
+    {
+      "changed_flags": 2,
+      "cpu_failed": 27,
+      "eligible": 409,
+      "h100_failed": 27,
+      "max_abs_score_difference": 0.00043045799247920513,
+      "mean_abs_score_difference": 1.358980171062285e-05,
+      "task": "DataDog__datadogpy-555",
+      "worker": "B"
+    }
+  ],
+  "threads": 3,
+  "threshold": 0.0005460154497995973,
+  "torch": "2.8.0"
+}

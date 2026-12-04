@@ -1,0 +1,260 @@
+{
+  "design": "e4a0aef1c5140563a8af8247cb5a4fef7ee38fb3e3271a3c693de87ef7c7204b",
+  "failed_controls": [],
+  "issues": [
+    {
+      "actions": {
+        "A_plus": 1,
+        "A_star": 1,
+        "B": 1,
+        "C": 1
+      },
+      "issue": "pydantic__pydantic-6043",
+      "ms_by_mapping": {
+        "A_plus": [
+          64.401025,
+          64.596023
+        ],
+        "A_star": [
+          64.401025,
+          64.596023
+        ],
+        "B": [
+          64.401025,
+          64.596023
+        ],
+        "C": [
+          64.401025,
+          64.596023
+        ]
+      },
+      "ordinary_teacher_agreement": true,
+      "savings_ms": {
+        "A_plus_vs_A_star": [
+          0.0,
+          0.0
+        ],
+        "B_vs_A_plus": [
+          0.0,
+          0.0
+        ],
+        "C_vs_A_star": [
+          0.0,
+          0.0
+        ],
+        "C_vs_B": [
+          0.0,
+          0.0
+        ]
+      },
+      "top_matches_by_card": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "actions": {
+        "A_plus": 3,
+        "A_star": 3,
+        "B": 3,
+        "C": 3
+      },
+      "issue": "iterative__dvc-4785",
+      "ms_by_mapping": {
+        "A_plus": [
+          79.5707905,
+          78.7710165
+        ],
+        "A_star": [
+          79.5707905,
+          78.7710165
+        ],
+        "B": [
+          79.5707905,
+          78.7710165
+        ],
+        "C": [
+          79.5707905,
+          78.7710165
+        ]
+      },
+      "ordinary_teacher_agreement": true,
+      "savings_ms": {
+        "A_plus_vs_A_star": [
+          0.0,
+          0.0
+        ],
+        "B_vs_A_plus": [
+          0.0,
+          0.0
+        ],
+        "C_vs_A_star": [
+          0.0,
+          0.0
+        ],
+        "C_vs_B": [
+          0.0,
+          0.0
+        ]
+      },
+      "top_matches_by_card": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "actions": {
+        "A_plus": 2,
+        "A_star": 2,
+        "B": 1,
+        "C": 1
+      },
+      "issue": "pydantic__pydantic-6283",
+      "ms_by_mapping": {
+        "A_plus": [
+          108.4587535,
+          107.960964
+        ],
+        "A_star": [
+          108.4587535,
+          107.960964
+        ],
+        "B": [
+          83.857497,
+          84.43649099999999
+        ],
+        "C": [
+          83.857497,
+          84.43649099999999
+        ]
+      },
+      "ordinary_teacher_agreement": true,
+      "savings_ms": {
+        "A_plus_vs_A_star": [
+          0.0,
+          0.0
+        ],
+        "B_vs_A_plus": [
+          24.601256500000005,
+          23.524473000000015
+        ],
+        "C_vs_A_star": [
+          24.601256500000005,
+          23.524473000000015
+        ],
+        "C_vs_B": [
+          0.0,
+          0.0
+        ]
+      },
+      "top_matches_by_card": [
+        [
+          true,
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "actions": {
+        "A_plus": 3,
+        "A_star": 3,
+        "B": 3,
+        "C": 3
+      },
+      "issue": "pydantic__pydantic-8316",
+      "ms_by_mapping": {
+        "A_plus": [
+          73.15965249999999,
+          72.745921
+        ],
+        "A_star": [
+          73.15965249999999,
+          72.745921
+        ],
+        "B": [
+          73.15965249999999,
+          72.745921
+        ],
+        "C": [
+          73.15965249999999,
+          72.745921
+        ]
+      },
+      "ordinary_teacher_agreement": true,
+      "savings_ms": {
+        "A_plus_vs_A_star": [
+          0.0,
+          0.0
+        ],
+        "B_vs_A_plus": [
+          0.0,
+          0.0
+        ],
+        "C_vs_A_star": [
+          0.0,
+          0.0
+        ],
+        "C_vs_B": [
+          0.0,
+          0.0
+        ]
+      },
+      "top_matches_by_card": [
+        [
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  ],
+  "job": "516069",
+  "mean_savings_ms": {
+    "A_plus_vs_A_star": 0.0,
+    "B_vs_A_plus": 6.0157161875000025,
+    "C_vs_A_star": 6.0157161875000025,
+    "C_vs_B": 0.0
+  },
+  "mean_service_ms": {
+    "A_plus": 81.20801825000001,
+    "A_star": 81.20801825000001,
+    "B": 75.1923020625,
+    "C": 75.1923020625
+  },
+  "total_controls": 16
+}

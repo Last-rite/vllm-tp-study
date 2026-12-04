@@ -1,0 +1,127 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 7511,
+        "dense_near_full": 2103,
+        "dense_reusable_tokens": 2226256,
+        "eligible_span": 449,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 208,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        20,
+        23
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 4,
+        "K16-any": 4,
+        "K2-1": 1,
+        "K2-any": 1,
+        "K4-1": 4,
+        "K4-any": 4,
+        "K8-1": 4,
+        "K8-any": 4,
+        "changed_multi": 23,
+        "new_exact": 3,
+        "two_after_prefix": 45
+      },
+      "funnel": {
+        "arrivals": 7511,
+        "dense_near_full": 2103,
+        "dense_reusable_tokens": 2226256,
+        "eligible_span": 449,
+        "exact_history": 30,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 153,
+        "two_distinct_nontarget": 93,
+        "two_local_origins": 140
+      },
+      "peak_records_per_worker": [
+        17,
+        30
+      ],
+      "tasks": {
+        "K1-1": [
+          "corteva__rioxarray-516"
+        ],
+        "K1-any": [
+          "corteva__rioxarray-516"
+        ],
+        "K16-1": [
+          "corteva__rioxarray-516",
+          "iterative__dvc-6649"
+        ],
+        "K16-any": [
+          "corteva__rioxarray-516",
+          "iterative__dvc-6649"
+        ],
+        "K2-1": [
+          "corteva__rioxarray-516"
+        ],
+        "K2-any": [
+          "corteva__rioxarray-516"
+        ],
+        "K4-1": [
+          "corteva__rioxarray-516",
+          "iterative__dvc-6649"
+        ],
+        "K4-any": [
+          "corteva__rioxarray-516",
+          "iterative__dvc-6649"
+        ],
+        "K8-1": [
+          "corteva__rioxarray-516",
+          "iterative__dvc-6649"
+        ],
+        "K8-any": [
+          "corteva__rioxarray-516",
+          "iterative__dvc-6649"
+        ],
+        "changed_multi": [
+          "iterative__dvc-6649"
+        ],
+        "new_exact": [
+          "iterative__dvc-6649"
+        ],
+        "two_after_prefix": [
+          "corteva__rioxarray-516",
+          "isi-vista__adam-166",
+          "iterative__dvc-6649"
+        ]
+      }
+    }
+  },
+  "families": {
+    "13de64b633ae658d7003e187285f56533b1d4c7c0a6f62009a1dbd92eec4c018": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-6649",
+      "unit": "4aad8a78d11b80468de7c5d9fac22770787be51021e70a7da3961ac3e696f06c"
+    },
+    "4eccd5c71bf05e51115da5289e28b644d3cf96cba49c498afcabfc1820f9bd97": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-6649",
+      "unit": "4aad8a78d11b80468de7c5d9fac22770787be51021e70a7da3961ac3e696f06c"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "58a5062510c80c56e9f90b4b712299edcbf932b003cd407ec272e62c26344e06",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 19,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "chunk": 23,
+      "id": "235fc10e04cedca6479793550a83a7cd5f0d64f8e8801e4e5ffc1eafd67b8e3a",
+      "length": 1151,
+      "pos": 5,
+      "repo": "python-babel__flask-babel",
+      "row": 6084,
+      "shard": 3,
+      "task": "python-babel__flask-babel-230",
+      "unit": "26b4bcbaf17669d7166e6a9f41e50a9b06095240c364e38fb90c1b1350f0a2be"
+    },
+    {
+      "chunk": 23,
+      "id": "13f11652f608b1a080f8692d12e473f4b0ea39776886cab082c710e46c849b32",
+      "length": 420,
+      "pos": 13,
+      "repo": "python-babel__flask-babel",
+      "row": 6078,
+      "shard": 3,
+      "task": "python-babel__flask-babel-230",
+      "unit": "7f122a880e637a20b0deacaf36ba09b0b69ba622e53392d0a1b95010fdd045ed"
+    },
+    {
+      "chunk": 23,
+      "id": "1fd5be5085b40580ad763ab493809aeb676d2c7aa67bee08d849be468ece8141",
+      "length": 433,
+      "pos": 47,
+      "repo": "marcosschroh__dataclasses-avroschema",
+      "row": 5921,
+      "shard": 3,
+      "task": "marcosschroh__dataclasses-avroschema-244",
+      "unit": "3d4456bc2e744e0d8933c7c7a7255b025f5ab6d4e9ebcdc2d883065f86e0b446"
+    },
+    {
+      "chunk": 23,
+      "id": "0362adb069eea22f6750a44b3e9a1c7b6a4744eada032e340d134be69ef3f592",
+      "length": 459,
+      "pos": 43,
+      "repo": "pydantic__pydantic",
+      "row": 6046,
+      "shard": 3,
+      "task": "pydantic__pydantic-3847",
+      "unit": "205ed739a50957a557d6deea260d78a916b004e89bfe6e85b4dcc82b8b5ac73d"
+    },
+    {
+      "chunk": 23,
+      "id": "02a9bb0514e520327b918dc397c8739a23c5d668c224375fa1ba08da64f2a903",
+      "length": 1652,
+      "pos": 15,
+      "repo": "mps-gmbh__hl7-parser",
+      "row": 6008,
+      "shard": 3,
+      "task": "mps-gmbh__hl7-parser-27",
+      "unit": "f47f6ca733ec68e2f85d3780d00cc4723dc65c1a7ba831c1625fd64578a61aa8"
+    },
+    {
+      "chunk": 23,
+      "id": "61e6146c0e8c4282b47724fcdbc5f982cec33c74423473112625dd174ee16439",
+      "length": 1074,
+      "pos": 11,
+      "repo": "marshmallow-code__marshmallow",
+      "row": 5937,
+      "shard": 3,
+      "task": "marshmallow-code__marshmallow-1702",
+      "unit": "62ba9eb6a5c4d0aa9647144597889975f5b630875023c2c98a32e5925d37da04"
+    },
+    {
+      "chunk": 23,
+      "id": "d965002abcd71a41d239719e649bd0f41752abf1143dbe3eb2a904e295f666ef",
+      "length": 828,
+      "pos": 45,
+      "repo": "mps-gmbh__hl7-parser",
+      "row": 5995,
+      "shard": 3,
+      "task": "mps-gmbh__hl7-parser-27",
+      "unit": "e8140961bd5d6219f3240a5216f5a2bc080ce5de4a09ae1e95f155e3b1e485e1"
+    },
+    {
+      "chunk": 23,
+      "id": "0de66e9a0c93a7692b011827812c9346d3b82d89ee11a3bf7e7f7e0e655eb3fb",
+      "length": 345,
+      "pos": 81,
+      "repo": "pyvisa__pyvisa",
+      "row": 6137,
+      "shard": 3,
+      "task": "pyvisa__pyvisa-774",
+      "unit": "4806c299e3bc344a876e4f1e9af112c8f09fcd7798780df35a6447c726960688"
+    },
+    {
+      "chunk": 23,
+      "id": "04b7f2a625b1eae7b349a5efdd0cdf051b63231556844c7eea0abe0bdc84e3bf",
+      "length": 1273,
+      "pos": 41,
+      "repo": "pyvisa__pyvisa",
+      "row": 6135,
+      "shard": 3,
+      "task": "pyvisa__pyvisa-774",
+      "unit": "40164b54a0ea50d08e205c6640599a1bdf21135856a399f7117a3aeb6afb49ce"
+    }
+  ],
+  "chunk": 23,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3114,
+        "arrivals": 5687,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 44,
+        "dual_changed": 9,
+        "outside_prefix": 44
+      },
+      "repositories": [
+        "python-babel__flask-babel"
+      ],
+      "tasks": [
+        "python-babel__flask-babel-230"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3114,
+        "arrivals": 5687,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 454,
+        "dual_changed": 76,
+        "outside_prefix": 210
+      },
+      "repositories": [
+        "marcosschroh__dataclasses-avroschema",
+        "marshmallow-code__marshmallow",
+        "metov__openeditor",
+        "mps-gmbh__hl7-parser",
+        "pydantic__pydantic",
+        "python-babel__flask-babel",
+        "pyvisa__pyvisa"
+      ],
+      "tasks": [
+        "marcosschroh__dataclasses-avroschema-244",
+        "marshmallow-code__marshmallow-1702",
+        "metov__openeditor-4",
+        "mps-gmbh__hl7-parser-27",
+        "pydantic__pydantic-3847",
+        "python-babel__flask-babel-230",
+        "pyvisa__pyvisa-774"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3114,
+        "arrivals": 5687,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 3,
+        "dual_changed": 1,
+        "outside_prefix": 3
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-3847"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3114,
+        "arrivals": 5687,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 563,
+        "dual_changed": 117,
+        "outside_prefix": 302
+      },
+      "repositories": [
+        "marcosschroh__dataclasses-avroschema",
+        "marshmallow-code__marshmallow",
+        "mps-gmbh__hl7-parser",
+        "pydantic__pydantic",
+        "python-babel__flask-babel",
+        "pyvisa__pyvisa"
+      ],
+      "tasks": [
+        "marcosschroh__dataclasses-avroschema-244",
+        "marshmallow-code__marshmallow-1702",
+        "mps-gmbh__hl7-parser-27",
+        "pydantic__pydantic-3847",
+        "python-babel__flask-babel-230",
+        "pyvisa__pyvisa-774"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3114,
+        "arrivals": 5687,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 19,
+        "dual_changed": 8,
+        "outside_prefix": 19
+      },
+      "repositories": [
+        "mps-gmbh__hl7-parser",
+        "opendatakosovo__cyrillic-transliteration",
+        "python-babel__flask-babel"
+      ],
+      "tasks": [
+        "mps-gmbh__hl7-parser-27",
+        "opendatakosovo__cyrillic-transliteration-28",
+        "python-babel__flask-babel-230"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3114,
+        "arrivals": 5687,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 446,
+        "dual_changed": 64,
+        "outside_prefix": 219
+      },
+      "repositories": [
+        "marcosschroh__dataclasses-avroschema",
+        "marshmallow-code__marshmallow",
+        "mps-gmbh__hl7-parser",
+        "opendatakosovo__cyrillic-transliteration",
+        "pydantic__pydantic",
+        "python-babel__flask-babel",
+        "pyvisa__pyvisa"
+      ],
+      "tasks": [
+        "marcosschroh__dataclasses-avroschema-244",
+        "marshmallow-code__marshmallow-1702",
+        "mps-gmbh__hl7-parser-27",
+        "opendatakosovo__cyrillic-transliteration-28",
+        "pydantic__pydantic-3847",
+        "python-babel__flask-babel-230",
+        "pyvisa__pyvisa-774"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "438c793ecd468d4b6cb82ab28d5d739b97343487cf2e09c568cab645af509a48",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

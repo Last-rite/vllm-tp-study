@@ -1,0 +1,838 @@
+{
+  "completed": {
+    "513789": {
+      "elapsed_s": 22,
+      "gpu_seconds": 22,
+      "gpus": 1,
+      "receipt_sha256": "ef29dcde40a86e67064196fc024b364403af7113897d1ad1ccc748d8d6f1a1f9",
+      "stage": "rag-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "rag-device-history-inputs.sha256",
+        "rag-device-history-scores.npz"
+      ]
+    },
+    "513792": {
+      "elapsed_s": 18,
+      "gpu_seconds": 18,
+      "gpus": 1,
+      "receipt_sha256": "485723576dabace05830d1ad05fded76c1c4c35cad4d8e1ee79f55efc1c42562",
+      "stage": "rag-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "rag-device-reveal-inputs.sha256",
+        "rag-device-reveal-scores.npz"
+      ]
+    },
+    "513796": {
+      "elapsed_s": 17,
+      "gpu_seconds": 17,
+      "gpus": 1,
+      "receipt_sha256": "04f679f65ddebdfe5519d6b30d7152b7951f2f0edbe306342aa0344e5a673a01",
+      "stage": "device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "device-history-inputs.sha256",
+        "device-history-scores.npz"
+      ]
+    },
+    "513801": {
+      "elapsed_s": 17,
+      "gpu_seconds": 17,
+      "gpus": 1,
+      "receipt_sha256": "f20b726e56ab23f1013213b60c3d8e697c0c9b033f27d2b32a1b6a4106cab398",
+      "stage": "device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "device-reveal-inputs.sha256",
+        "device-reveal-scores.npz"
+      ]
+    },
+    "513802": {
+      "elapsed_s": 21,
+      "gpu_seconds": 21,
+      "gpus": 1,
+      "receipt_sha256": "8e5b755729ae98666892886678eabf8554ecae4cf2f9e22aed0ddef5bcf63e89",
+      "stage": "factor-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "factor-device-history-inputs.sha256",
+        "factor-device-history-scores.npz"
+      ]
+    },
+    "513815": {
+      "elapsed_s": 23,
+      "gpu_seconds": 23,
+      "gpus": 1,
+      "receipt_sha256": "3e9051558d26e5d0fccf1c22afd8d450a7d417dad56934bdd22c516f73160c95",
+      "stage": "transport-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "transport-device-history-inputs.sha256",
+        "transport-device-history-scores.npz"
+      ]
+    },
+    "513818": {
+      "elapsed_s": 17,
+      "gpu_seconds": 17,
+      "gpus": 1,
+      "receipt_sha256": "647cafe709e1b9d82d2ba6f94ea054feef3add8cb891b514d7c970eec10420b1",
+      "stage": "transport-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "transport-device-reveal-inputs.sha256",
+        "transport-device-reveal-scores.npz"
+      ]
+    },
+    "513820": {
+      "elapsed_s": 65,
+      "gpu_seconds": 65,
+      "gpus": 1,
+      "receipt_sha256": "674c1e650426f64112ea2bb6602de28c868c7fc1b37349d9884100400613a373",
+      "stage": "quality-0",
+      "state": "COMPLETED",
+      "verified": [
+        "quality-0-answers.json"
+      ]
+    },
+    "513822": {
+      "elapsed_s": 60,
+      "gpu_seconds": 60,
+      "gpus": 1,
+      "receipt_sha256": "0b741948d97f26fe86112d19dc363a5aa0c6bf65cfa339ccd852b1c14073aad5",
+      "stage": "quality-1",
+      "state": "COMPLETED",
+      "verified": [
+        "quality-1-answers.json"
+      ]
+    },
+    "513825": {
+      "elapsed_s": 36,
+      "gpu_seconds": 36,
+      "gpus": 1,
+      "receipt_sha256": "d29b0d34e345efed20af4b770e4b4c550eac9cd1e4c526727070a8daeb8212a0",
+      "stage": "row-history-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "row-history-device-history-inputs.sha256",
+        "row-history-device-history-scores.npz"
+      ]
+    },
+    "513827": {
+      "elapsed_s": 15,
+      "gpu_seconds": 15,
+      "gpus": 1,
+      "receipt_sha256": "f79aa2618454e55c51faafd5e1584645b42207162281d35b4b65431b09835fb5",
+      "stage": "row-history-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "row-history-device-reveal-inputs.sha256",
+        "row-history-device-reveal-scores.npz"
+      ]
+    },
+    "513828": {
+      "elapsed_s": 13,
+      "gpu_seconds": 13,
+      "gpus": 1,
+      "receipt_sha256": "0477913c42b1676c581af582b17268895d22c9bbc3f31e1f38469f92a35ca726",
+      "stage": "volatility-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "volatility-device-history-inputs.sha256",
+        "volatility-device-history-scores.npz"
+      ]
+    },
+    "513830": {
+      "elapsed_s": 11,
+      "gpu_seconds": 11,
+      "gpus": 1,
+      "receipt_sha256": "8697e72fe55f44f361db6181a572457d3d4be447268eaf514de84ea729d83a33",
+      "stage": "volatility-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "volatility-device-reveal-inputs.sha256",
+        "volatility-device-reveal-scores.npz"
+      ]
+    },
+    "513833": {
+      "elapsed_s": 184,
+      "gpu_seconds": 184,
+      "gpus": 1,
+      "receipt_sha256": "3d71ba319a20f30f05ebae6ffea4f6c2f79e4a96e494278eacc21f673d249d79",
+      "stage": "long-service-0",
+      "state": "COMPLETED",
+      "verified": [
+        "long-service-0.json"
+      ]
+    },
+    "513840": {
+      "elapsed_s": 211,
+      "gpu_seconds": 422,
+      "gpus": 2,
+      "receipt_sha256": "8046e3e81807e64aecb125931fa0cf34c091b0287b55f0da39346ecfe80120bb",
+      "stage": "physical-swap",
+      "state": "COMPLETED",
+      "verified": [
+        "physical-swap-device-0.json",
+        "physical-swap-device-1.json"
+      ]
+    },
+    "513863": {
+      "elapsed_s": 40,
+      "gpu_seconds": 40,
+      "gpus": 1,
+      "receipt_sha256": "b2b1addd66f2b61164edda4f0371f01699a0f55acde41ddf0dbb8ce3176c76ab",
+      "stage": "capacity-transfer-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "capacity-transfer-device-history-inputs.sha256",
+        "capacity-transfer-device-history-scores.npz"
+      ]
+    },
+    "513881": {
+      "elapsed_s": 31,
+      "gpu_seconds": 31,
+      "gpus": 1,
+      "receipt_sha256": "f608a7c4f48a064f1670f06be3154a0038fdbe591f3dc00bb013376fee0e3773",
+      "stage": "capacity-transfer-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "capacity-transfer-device-reveal-inputs.sha256",
+        "capacity-transfer-device-reveal-scores.npz"
+      ]
+    },
+    "513894": {
+      "elapsed_s": 216,
+      "gpu_seconds": 432,
+      "gpus": 2,
+      "receipt_sha256": "eb54600cc0a601f9d9fa8234a703803bffa080a0662513334838ed7517b89eba",
+      "stage": "live-pilot-0",
+      "state": "COMPLETED",
+      "verified": [
+        "live-pilot-0-raw.json"
+      ]
+    },
+    "514071": {
+      "elapsed_s": 24,
+      "gpu_seconds": 24,
+      "gpus": 1,
+      "receipt_sha256": "fab31f82aba7c60fee5a978008a876f076d0b557b9ea96e85da41e81145f02f8",
+      "stage": "multi-passage-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "multi-passage-device-history-inputs.sha256",
+        "multi-passage-device-history-scores.npz"
+      ]
+    },
+    "514074": {
+      "elapsed_s": 19,
+      "gpu_seconds": 19,
+      "gpus": 1,
+      "receipt_sha256": "e62f518d81f7ba223a9330635f67ce7cf0ffb465105127f28c20a215907fd35a",
+      "stage": "multi-passage-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "multi-passage-device-reveal-inputs.sha256",
+        "multi-passage-device-reveal-scores.npz"
+      ]
+    },
+    "514075": {
+      "elapsed_s": 23,
+      "gpu_seconds": 23,
+      "gpus": 1,
+      "receipt_sha256": "71c4ff924612432adea33e48aa371346e720f91238518d9a45a49daec5a09071",
+      "stage": "multi-qa-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "multi-qa-device-history-inputs.sha256",
+        "multi-qa-device-history-scores.npz"
+      ]
+    },
+    "514077": {
+      "elapsed_s": 76,
+      "gpu_seconds": 76,
+      "gpus": 1,
+      "receipt_sha256": "a7a944077b3d3e2d0729802f3e118c40bd5a2762c2cc448e79d6fb62e642225c",
+      "stage": "multi-qa-part0",
+      "state": "COMPLETED",
+      "verified": [
+        "multi-qa-part0-answers.json",
+        "multi-qa-part0-current.npz"
+      ]
+    },
+    "514079": {
+      "elapsed_s": 94,
+      "gpu_seconds": 94,
+      "gpus": 1,
+      "receipt_sha256": "1120318bab5227c29c0008cf6220a1f3531f181679a8fcb84a19d030f12da050",
+      "stage": "multi-qa-part1",
+      "state": "COMPLETED",
+      "verified": [
+        "multi-qa-part1-answers.json",
+        "multi-qa-part1-current.npz"
+      ]
+    },
+    "514092": {
+      "elapsed_s": 66,
+      "gpu_seconds": 66,
+      "gpus": 1,
+      "receipt_sha256": "18365d9ec4e23a82fe4fbce82befb07be3f3d0e6bf5860cc7baae3b61f053884",
+      "stage": "multi-qa-part2",
+      "state": "COMPLETED",
+      "verified": [
+        "multi-qa-part2-answers.json",
+        "multi-qa-part2-current.npz"
+      ]
+    },
+    "514094": {
+      "elapsed_s": 80,
+      "gpu_seconds": 80,
+      "gpus": 1,
+      "receipt_sha256": "f4c244382d2cfa5a971dce8bbe43f8b7633f3f1443d9ea6f221e0f410da32b25",
+      "stage": "multi-qa-part3",
+      "state": "COMPLETED",
+      "verified": [
+        "multi-qa-part3-answers.json",
+        "multi-qa-part3-current.npz"
+      ]
+    },
+    "514097": {
+      "elapsed_s": 19,
+      "gpu_seconds": 19,
+      "gpus": 1,
+      "receipt_sha256": "214bfa047577ba5e509b743d8f5c59b417ca06243c249ce3469b5aaf84143909",
+      "stage": "topic-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "topic-device-history-inputs.sha256",
+        "topic-device-history-scores.npz"
+      ]
+    },
+    "514098": {
+      "elapsed_s": 24,
+      "gpu_seconds": 24,
+      "gpus": 1,
+      "receipt_sha256": "4b26f99c4e92384bea727cf2daa9b6a066ffecfc02808cc14113eb227c1346cb",
+      "stage": "topic-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "topic-device-reveal-inputs.sha256",
+        "topic-device-reveal-scores.npz"
+      ]
+    },
+    "514099": {
+      "elapsed_s": 24,
+      "gpu_seconds": 24,
+      "gpus": 1,
+      "receipt_sha256": "7853dc414f926cceeef788632f5c0453dd0bd4e508d2c70930b4d76708420e3c",
+      "stage": "question-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "question-device-history-inputs.sha256",
+        "question-device-history-scores.npz"
+      ]
+    },
+    "514101": {
+      "elapsed_s": 40,
+      "gpu_seconds": 40,
+      "gpus": 1,
+      "receipt_sha256": "14b71d8219d765b3f6a7696a6137171d903e2f57b4169754401eb595718fa401",
+      "stage": "question-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "question-device-reveal-inputs.sha256",
+        "question-device-reveal-scores.npz"
+      ]
+    },
+    "514139": {
+      "elapsed_s": 22,
+      "gpu_seconds": 22,
+      "gpus": 1,
+      "receipt_sha256": "c4f644bb4119a457b1078ee2a3544828ea47f630f36604f0215372dd88b61550",
+      "stage": "online-context-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "online-context-device-history-inputs.sha256",
+        "online-context-device-history-scores.npz"
+      ]
+    },
+    "514141": {
+      "elapsed_s": 20,
+      "gpu_seconds": 20,
+      "gpus": 1,
+      "receipt_sha256": "13f1dea1a724d0ee0fa5a8d6667bbacc0b0d3896915e00adc7fedbcd533260db",
+      "stage": "online-context-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "online-context-device-reveal-inputs.sha256",
+        "online-context-device-reveal-scores.npz"
+      ]
+    },
+    "514143": {
+      "elapsed_s": 33,
+      "gpu_seconds": 33,
+      "gpus": 1,
+      "receipt_sha256": "0bdd9be2f2e6486e2e7a5ecbd13c785b7668c88f40911e1864ddb1fc8c60537c",
+      "stage": "order-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "order-device-history-inputs.sha256",
+        "order-device-history-scores.npz"
+      ]
+    },
+    "514144": {
+      "elapsed_s": 49,
+      "gpu_seconds": 49,
+      "gpus": 1,
+      "receipt_sha256": "169675afa1bede730391943d100a86bec9a09b45181faefc9e088e97e240df28",
+      "stage": "order-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "order-device-reveal-inputs.sha256",
+        "order-device-reveal-scores.npz"
+      ]
+    },
+    "514147": {
+      "elapsed_s": 56,
+      "gpu_seconds": 56,
+      "gpus": 1,
+      "receipt_sha256": "e01b18ad1dd6d00152498a57350bd1893473cd2790be5fcdd61a6e87f9d557a5",
+      "stage": "census-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "census-device-history-inputs.sha256",
+        "census-device-history-scores.npz"
+      ]
+    },
+    "514149": {
+      "elapsed_s": 43,
+      "gpu_seconds": 43,
+      "gpus": 1,
+      "receipt_sha256": "a31fe91d6228b0eaa5f1d89f29c3ee1013fac7a784ce3179219f8a44832a3ec5",
+      "stage": "census-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "census-device-reveal-inputs.sha256",
+        "census-device-reveal-scores.npz"
+      ]
+    },
+    "514177": {
+      "elapsed_s": 16,
+      "gpu_seconds": 16,
+      "gpus": 1,
+      "receipt_sha256": "e3565246407a0852965429d98d83cc1fb331ce03a46d4caf7e3d1b6980888a35",
+      "stage": "path-main1-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "path-main1-device-history-inputs.sha256",
+        "path-main1-device-history-scores.npz"
+      ]
+    },
+    "514211": {
+      "elapsed_s": 74,
+      "gpu_seconds": 74,
+      "gpus": 1,
+      "receipt_sha256": "0cb8c23ccc4fc43895d6b16352ade33e9d2242dbd0f1e42c60b07515bce2e487",
+      "stage": "path-light1-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "path-light1-device-history-inputs.sha256",
+        "path-light1-device-history-scores.npz"
+      ]
+    },
+    "514212": {
+      "elapsed_s": 110,
+      "gpu_seconds": 110,
+      "gpus": 1,
+      "receipt_sha256": "f78c9b5abcd2d73ec3d414f40908a6a75812f543d0953ee1488d1e4999aff18e",
+      "stage": "asym-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "asym-device-history-inputs.sha256",
+        "asym-device-history-scores.npz"
+      ]
+    },
+    "514214": {
+      "elapsed_s": 51,
+      "gpu_seconds": 51,
+      "gpus": 1,
+      "receipt_sha256": "0f1803f4e7f6d9151ccf892200e4150e32666fb904f66e4b3628565dd73e5273",
+      "stage": "path-light2-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "path-light2-device-history-inputs.sha256",
+        "path-light2-device-history-scores.npz"
+      ]
+    },
+    "514216": {
+      "elapsed_s": 144,
+      "gpu_seconds": 144,
+      "gpus": 1,
+      "receipt_sha256": "2112a7310a8176f166645517c3a91ec000f1f661e6d95bca8ae83db15899fc17",
+      "stage": "asym-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "asym-device-reveal-inputs.sha256",
+        "asym-device-reveal-scores.npz"
+      ]
+    },
+    "514223": {
+      "elapsed_s": 255,
+      "gpu_seconds": 255,
+      "gpus": 1,
+      "receipt_sha256": "b8e3ac24c21583b568be144a126cdf325e6fb3f1e6ace4a34f177d993371d22b",
+      "stage": "path-eval-device-reveal",
+      "state": "TIMEOUT",
+      "verified": [
+        "path-eval-device-reveal-inputs.sha256",
+        "path-eval-device-reveal-scores.npz"
+      ]
+    },
+    "514226": {
+      "elapsed_s": 70,
+      "gpu_seconds": 70,
+      "gpus": 1,
+      "receipt_sha256": "8840271dbab1b77324e83d74c10c80f49fdafdc624693cfecf4acf726a6311a6",
+      "stage": "long-agent-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "long-agent-device-history-inputs.sha256",
+        "long-agent-device-history-scores.npz"
+      ]
+    },
+    "514230": {
+      "elapsed_s": 33,
+      "gpu_seconds": 33,
+      "gpus": 1,
+      "receipt_sha256": "73780b24d5e2f7bb09210186c2216aa1c106a86a10274c07836cd33e43af37f5",
+      "stage": "long-agent-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "long-agent-device-reveal-inputs.sha256",
+        "long-agent-device-reveal-scores.npz"
+      ]
+    },
+    "514231": {
+      "elapsed_s": 44,
+      "gpu_seconds": 44,
+      "gpus": 1,
+      "receipt_sha256": "a5d9cacca671567fdd7dc9e643b25ebca03548ba5873efc80d0564651cb641dd",
+      "stage": "downstream-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "downstream-device-reveal-inputs.sha256",
+        "downstream-device-reveal-scores.npz"
+      ]
+    },
+    "514235": {
+      "elapsed_s": 13,
+      "gpu_seconds": 13,
+      "gpus": 1,
+      "receipt_sha256": "28f351c036feb9866db0f7dbcda9ec8477f89bb199cc9c79388b1c143d1fc6d7",
+      "stage": "chunk-confirm-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "chunk-confirm-device-reveal-inputs.sha256",
+        "chunk-confirm-device-reveal-scores.npz"
+      ]
+    },
+    "514237": {
+      "elapsed_s": 33,
+      "gpu_seconds": 33,
+      "gpus": 1,
+      "receipt_sha256": "fb14615260b566a644ea8ae9a7d05011f09b15a305e528cddadd3503bb588d31",
+      "stage": "downstream-long0-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "downstream-long0-device-reveal-inputs.sha256",
+        "downstream-long0-device-reveal-scores.npz"
+      ]
+    },
+    "514238": {
+      "elapsed_s": 33,
+      "gpu_seconds": 33,
+      "gpus": 1,
+      "receipt_sha256": "e0a1194a57cb40d99e56cbeb97e6470023c7b49cddd72bb6ea6da76949ba11db",
+      "stage": "downstream-long1-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "downstream-long1-device-reveal-inputs.sha256",
+        "downstream-long1-device-reveal-scores.npz"
+      ]
+    },
+    "514239": {
+      "elapsed_s": 28,
+      "gpu_seconds": 28,
+      "gpus": 1,
+      "receipt_sha256": "b30a27552947b8535896512b7499c3b04ffd0b655d96d3bf41f4b534aba16aa2",
+      "stage": "coarse-order-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "coarse-order-device-history-inputs.sha256",
+        "coarse-order-device-history-scores.npz"
+      ]
+    },
+    "514242": {
+      "elapsed_s": 36,
+      "gpu_seconds": 36,
+      "gpus": 1,
+      "receipt_sha256": "965e5cbfaaf9880bce8e1b88e240041d3f5892e1e5353f48672e54738bec154c",
+      "stage": "coarse-order-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "coarse-order-device-reveal-inputs.sha256",
+        "coarse-order-device-reveal-scores.npz"
+      ]
+    },
+    "514244": {
+      "elapsed_s": 48,
+      "gpu_seconds": 48,
+      "gpus": 1,
+      "receipt_sha256": "24338b5270ffa574cb90d06913715e60efd5ea16473484dfaf91dde611aaa579",
+      "stage": "paired-census-pilot",
+      "state": "COMPLETED",
+      "verified": [
+        "paired-census-pilot-inputs.sha256",
+        "paired-census-pilot-masks.tar",
+        "paired-census-pilot-metrics.json"
+      ]
+    },
+    "514246": {
+      "elapsed_s": 604,
+      "gpu_seconds": 604,
+      "gpus": 1,
+      "receipt_sha256": "fd9564f8cd77ae2d5a07dab0f6a5ee71ce373b2ede7ec2c51f5de5f0bc2c8342",
+      "stage": "paired-census-main",
+      "state": "COMPLETED",
+      "verified": [
+        "paired-census-main-inputs.sha256",
+        "paired-census-main-masks.tar",
+        "paired-census-main-metrics.json"
+      ]
+    },
+    "514260": {
+      "elapsed_s": 261,
+      "gpu_seconds": 261,
+      "gpus": 1,
+      "receipt_sha256": "066890dbfb93e5f06041415d21cf788d4870e01b1393882e00a5cd0c47e39cf9",
+      "stage": "natural-path-h100",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-path-h100-inputs.sha256",
+        "natural-path-h100-metrics.json",
+        "natural-path-h100-scores.npz"
+      ]
+    },
+    "514267": {
+      "elapsed_s": 30,
+      "gpu_seconds": 30,
+      "gpus": 1,
+      "receipt_sha256": "53f0db8274c5dcfeb7aae4e43d4e30c542cb53b7495b4205de5c4c2e9a4ed177",
+      "stage": "long-agent-external-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "long-agent-external-device-history-inputs.sha256",
+        "long-agent-external-device-history-scores.npz"
+      ]
+    },
+    "514268": {
+      "elapsed_s": 28,
+      "gpu_seconds": 28,
+      "gpus": 1,
+      "receipt_sha256": "95effb9f2f601768bb53f3dc58a6cfa69c8629b1a36c350b3a3da584d09680be",
+      "stage": "long-agent-external-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "long-agent-external-device-reveal-inputs.sha256",
+        "long-agent-external-device-reveal-scores.npz"
+      ]
+    },
+    "514273": {
+      "elapsed_s": 63,
+      "gpu_seconds": 63,
+      "gpus": 1,
+      "receipt_sha256": "ec023276aa90e233572536743f2097927079e910151d705d609b8d086b9369ee",
+      "stage": "tool-decision-loss-device-history",
+      "state": "COMPLETED",
+      "verified": [
+        "tool-decision-loss-device-history-inputs.sha256",
+        "tool-decision-loss-device-history-scores.npz"
+      ]
+    },
+    "514276": {
+      "elapsed_s": 56,
+      "gpu_seconds": 56,
+      "gpus": 1,
+      "receipt_sha256": "e24bc8e6f787100a017be89ffd71733169d43872369030f88627cb8c21c641fb",
+      "stage": "tool-decision-loss-device-reveal",
+      "state": "COMPLETED",
+      "verified": [
+        "tool-decision-loss-device-reveal-inputs.sha256",
+        "tool-decision-loss-device-reveal-scores.npz"
+      ]
+    },
+    "514279": {
+      "elapsed_s": 445,
+      "gpu_seconds": 445,
+      "gpus": 1,
+      "receipt_sha256": "b1d27a41ae9a6783bb5268ec47a82009e83eb1fa045b2f442157b775595664da",
+      "stage": "natural-persistence-h100",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-persistence-h100-inputs.sha256",
+        "natural-persistence-h100-metrics.json",
+        "natural-persistence-h100-scores.npz"
+      ]
+    },
+    "514280": {
+      "elapsed_s": 107,
+      "gpu_seconds": 107,
+      "gpus": 1,
+      "receipt_sha256": "d78b6e464b65b46e2fcee7d98a18e2428573d2b49c5e41078baa011a70133c1e",
+      "stage": "natural-output-quality",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-output-quality-inputs.sha256",
+        "natural-output-quality-raw.json"
+      ]
+    },
+    "514283": {
+      "elapsed_s": 314,
+      "gpu_seconds": 314,
+      "gpus": 1,
+      "receipt_sha256": "19019db5a22f0b086826a0bbc180e98a08aa3905b3c25a207266eae7eb25bf9f",
+      "stage": "natural-executor-calibration",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-executor-calibration-inputs.sha256",
+        "natural-executor-calibration-raw.json"
+      ]
+    },
+    "514298": {
+      "elapsed_s": 115,
+      "gpu_seconds": 115,
+      "gpus": 1,
+      "receipt_sha256": "74d482b515bee66f2ea05b799578dc1c502cc4f41125674534ad722cb38ec3c0",
+      "stage": "natural-hybrid-executor",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-hybrid-executor-inputs.sha256",
+        "natural-hybrid-executor-raw.json"
+      ]
+    },
+    "514318": {
+      "elapsed_s": 23,
+      "gpu_seconds": 23,
+      "gpus": 1,
+      "receipt_sha256": "7baabf09fd293f821dafae2e027da6308c18ac4735aa891a13b2c8e1c8ba1aa1",
+      "stage": "natural-kernel-trace",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-kernel-trace-inputs.sha256",
+        "natural-kernel-trace-profile.json",
+        "natural-kernel-trace-raw.json"
+      ]
+    },
+    "514319": {
+      "elapsed_s": 110,
+      "gpu_seconds": 110,
+      "gpus": 1,
+      "receipt_sha256": "cc1fc6d2dafb5ebae9620ae23839376c101ce88e82dd0f6e7c5bbc19cb21579c",
+      "stage": "natural-high-reuse",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-high-reuse-inputs.sha256",
+        "natural-high-reuse-raw.json"
+      ]
+    },
+    "514323": {
+      "elapsed_s": 62,
+      "gpu_seconds": 62,
+      "gpus": 1,
+      "receipt_sha256": "e7681a4e7e486b2997ec8391e523fa9b577c650a6b3835dd283dcd354469d5ed",
+      "stage": "natural-anchor-service",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-anchor-service-inputs.sha256",
+        "natural-anchor-service-raw.json"
+      ]
+    },
+    "514334": {
+      "elapsed_s": 13,
+      "gpu_seconds": 13,
+      "gpus": 1,
+      "receipt_sha256": "c5ca20a21bc3f7d57535d43c54a2ab5db215cbe5a9d8d3d30d80866fb7d13ccc",
+      "stage": "natural-fresh-mode-history",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-fresh-mode-history-inputs.sha256",
+        "natural-fresh-mode-history-raw.json"
+      ]
+    },
+    "514337": {
+      "elapsed_s": 193,
+      "gpu_seconds": 193,
+      "gpus": 1,
+      "receipt_sha256": "ce23754b6eb676f817bd4ab3746a63f17e8bfeee21205f6d1318dd3df3cafc27",
+      "stage": "natural-anchor-quality",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-anchor-quality-inputs.sha256",
+        "natural-anchor-quality-raw.json"
+      ]
+    },
+    "514338": {
+      "elapsed_s": 20,
+      "gpu_seconds": 20,
+      "gpus": 1,
+      "receipt_sha256": "e80b5c1b855e494e725aaff93260b1142dc4618282aebff7ab59a9d073245c81",
+      "stage": "natural-recurring-mode-history",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-recurring-mode-history-inputs.sha256",
+        "natural-recurring-mode-history-raw.json"
+      ]
+    },
+    "514342": {
+      "elapsed_s": 50,
+      "gpu_seconds": 50,
+      "gpus": 1,
+      "receipt_sha256": "df522bb36b029ffedb51d6cb4f532b78319960b93d97241ed3dbc3071b641047",
+      "stage": "natural-recurring-mode-target",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-recurring-mode-target-inputs.sha256",
+        "natural-recurring-mode-target-raw.json"
+      ]
+    },
+    "514343": {
+      "elapsed_s": 50,
+      "gpu_seconds": 50,
+      "gpus": 1,
+      "receipt_sha256": "00d3a82c65deea33f28edfa7d9c603f79691fbd6d9e2b4de3c09aaf098a5955b",
+      "stage": "natural-calibrated-mode",
+      "state": "COMPLETED",
+      "verified": [
+        "natural-calibrated-mode-inputs.sha256",
+        "natural-calibrated-mode-raw.json"
+      ]
+    }
+  },
+  "completed_gpu_seconds": 5433,
+  "completed_jobs": 67,
+  "failed_without_outputs": {
+    "514228": {
+      "gpu_seconds": 16,
+      "receipt_sha256": "db584680b761b00c5ad4c3cace998af8d51aec565d1a0f887410ec964f138f27",
+      "stage": "downstream",
+      "state": "FAILED"
+    }
+  },
+  "gpu_hours": 1.5844444444444445,
+  "pending_collection": {},
+  "recovered_outputs_from_uncompleted_jobs": [
+    "514223"
+  ],
+  "total_verified_allocation_gpu_seconds": 5704,
+  "upper_bound_including_uncollected_gpu_seconds": 5704
+}

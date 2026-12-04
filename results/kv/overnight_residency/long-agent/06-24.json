@@ -1,0 +1,335 @@
+{
+  "candidates": [
+    {
+      "chunk": 24,
+      "id": "4866355e8ecc0a4c527a93dd2061b64cc25fb82742dfa1c49d8b85fbd07e3e24",
+      "length": 706,
+      "pos": 11,
+      "repo": "scrapy__scrapy",
+      "row": 6233,
+      "shard": 6,
+      "sources": {
+        "A": "689a8ab092867469331f27cdcf08775fa0ead03c330c46b61132ac3298ba6cdc",
+        "A2": "993685d75d73c7565a62736a3a1d3cc95c5402090e9645e4ed472e26c27d168b",
+        "B": "f71226adda9ae0b21f61e3be659fa43edbd35193ee883d32d8f4efeffb08914e",
+        "B2": "f9287895a121838b31ec7df6faa0766519964511f3b1e3a34a1b9622d17747df",
+        "Z": "b177c7a911d3682467c74a0cb432fd213c561d6ff55219e029777c7ce9bf3afa"
+      },
+      "task": "scrapy__scrapy-2956",
+      "unit": "73bfa5ed42aea38a076f585a51e49abc3f5c770cf9ffd33cedd29d7c0db0480a"
+    },
+    {
+      "chunk": 24,
+      "id": "24c658f00b67b92e26935275eb8359e4e82bed4d02fe5099226edfd454b2ae88",
+      "length": 691,
+      "pos": 55,
+      "repo": "tobymao__sqlglot",
+      "row": 6365,
+      "shard": 6,
+      "sources": {
+        "A": "21f162bdb5c8103da3c930bea1c00e23b1dba2b1eedf0396712226c7cd2bf801",
+        "A2": "bde9f241154268d78ed95ff82cf45ef476b796543223df4fbcfc90f7c74ae5d3",
+        "B": "0dc096076416c7ee9afdf88ed9ab459284a8d22e81de7b60b6312173e9696acd",
+        "B2": "1357890c4ce96fbb14772f847d36aadaf3a9409be4df495d33f20a23bcd04d06",
+        "Z": "456c734bb6d931a3abb670e8e6ef25b6ef3f044d802802d08893b45d9cbf22ed"
+      },
+      "task": "tobymao__sqlglot-2443",
+      "unit": "100d80b55fc86a940dfaed15e059659d2f3397aeb5f1727a585f860c55d746f8"
+    },
+    {
+      "chunk": 24,
+      "id": "09bdcd9d9a70cdffa0fa2f0bc7b4367be2dd0939869f2949e578c5be966b8ec3",
+      "length": 1108,
+      "pos": 23,
+      "repo": "tobymao__sqlglot",
+      "row": 6359,
+      "shard": 6,
+      "sources": {
+        "A": "c967a3857667c497a929b2153100a1e55059fbe583dafd60b3554bf99901aa1f",
+        "A2": "69a7355c64268efeed96833d99fecb3442fa546c838322868eb0c736dcc224d9",
+        "B": "76855f16137c76566cc38b8f2feb3961ef1357255f275d67dd2b83e55a3f3987",
+        "B2": "54437c7b20b684281b26ee4edf3a6c407fa3c46ab3641a206403a8eec16015c2",
+        "Z": "535c95c9e673cca016321dcf115685671c0aa4897f05af626f7d2087548e3923"
+      },
+      "task": "tobymao__sqlglot-2443",
+      "unit": "bf12208ac998208255542c03172000be11d853590e0472a10c6f2a9d076de644"
+    },
+    {
+      "chunk": 24,
+      "id": "0762c03bfa62720ff9914bf89a8d44341ede8c4f752aa9abf59dd5e31ae01d76",
+      "length": 841,
+      "pos": 27,
+      "repo": "swar__nba_api",
+      "row": 6319,
+      "shard": 6,
+      "sources": {
+        "A": "ecc8d2d5109979f531ba4a8d90a43642cefe6d10f22acdaa9407a5742863f7e7",
+        "A2": "fc12d72a0fdde693f7b193e319bdfbe0c8d486a125b102f4798cf10658c748d8",
+        "B": "5562d7e97ac795318634855d8f3283300f28a92c063b6fd8f005713a9252ec61",
+        "B2": "40000c24f088fb86ae385de75ab90f7494b77c147e9b4fb3480c7e4a06a2570b",
+        "Z": "3e4ebae1220f4a000b42647c4ab3314d59ba4ec3bdb64b28b7393f190113d4e4"
+      },
+      "task": "swar__nba_api-286",
+      "unit": "6ea82f98336a4f9c92f7bf8ad2dd5605f38e3e400b71d2109bd28604e2e5f83b"
+    }
+  ],
+  "conditions": {
+    "1024/broad/16384/affinity": {
+      "counts": {
+        "accepted_size": 1129,
+        "arrivals": 6095
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "1024/broad/16384/round_robin": {
+      "counts": {
+        "accepted_size": 1129,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 99,
+        "dual_changed": 22,
+        "outside_prefix": 61
+      },
+      "repositories": [
+        "scrapy__scrapy",
+        "swar__nba_api",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "scrapy__scrapy-2956",
+        "swar__nba_api-286",
+        "tobymao__sqlglot-2443"
+      ]
+    },
+    "1024/broad/65536/affinity": {
+      "counts": {
+        "accepted_size": 1129,
+        "arrivals": 6095
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "1024/broad/65536/round_robin": {
+      "counts": {
+        "accepted_size": 1129,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 195,
+        "dual_changed": 107,
+        "outside_prefix": 148
+      },
+      "repositories": [
+        "rolepoint__pyseeyou",
+        "scrapy__scrapy",
+        "swar__nba_api",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "rolepoint__pyseeyou-14",
+        "scrapy__scrapy-2956",
+        "swar__nba_api-286",
+        "tobymao__sqlglot-2443"
+      ]
+    },
+    "1024/narrow/16384/affinity": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "1024/narrow/16384/round_robin": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 22,
+        "dual_changed": 5,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "rolepoint__pyseeyou"
+      ],
+      "tasks": [
+        "rolepoint__pyseeyou-14"
+      ]
+    },
+    "1024/narrow/65536/affinity": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "1024/narrow/65536/round_robin": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 33,
+        "dual_changed": 24,
+        "outside_prefix": 33
+      },
+      "repositories": [
+        "rolepoint__pyseeyou",
+        "spdx__tools-python"
+      ],
+      "tasks": [
+        "rolepoint__pyseeyou-14",
+        "spdx__tools-python-439"
+      ]
+    },
+    "4096/broad/16384/affinity": {
+      "counts": {
+        "accepted_size": 2009,
+        "arrivals": 6095,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 11,
+        "dual_changed": 6,
+        "outside_prefix": 11
+      },
+      "repositories": [
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2443"
+      ]
+    },
+    "4096/broad/16384/round_robin": {
+      "counts": {
+        "accepted_size": 2009,
+        "arrivals": 6095,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 152,
+        "dual_changed": 26,
+        "outside_prefix": 98
+      },
+      "repositories": [
+        "scrapy__scrapy",
+        "swar__nba_api",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "scrapy__scrapy-2956",
+        "swar__nba_api-286",
+        "tobymao__sqlglot-2443"
+      ]
+    },
+    "4096/broad/65536/affinity": {
+      "counts": {
+        "accepted_size": 2009,
+        "arrivals": 6095,
+        "at_least_1024_rows": 13,
+        "distinct_origins": 68,
+        "dual_changed": 26,
+        "outside_prefix": 56
+      },
+      "repositories": [
+        "scrapy__scrapy",
+        "swar__nba_api",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "scrapy__scrapy-2956",
+        "swar__nba_api-286",
+        "tobymao__sqlglot-2443"
+      ]
+    },
+    "4096/broad/65536/round_robin": {
+      "counts": {
+        "accepted_size": 2009,
+        "arrivals": 6095,
+        "at_least_1024_rows": 22,
+        "distinct_origins": 279,
+        "dual_changed": 78,
+        "outside_prefix": 167
+      },
+      "repositories": [
+        "scrapy__scrapy",
+        "swar__nba_api",
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "scrapy__scrapy-2956",
+        "swar__nba_api-286",
+        "tobymao__sqlglot-2443"
+      ]
+    },
+    "4096/narrow/16384/affinity": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 4,
+        "dual_changed": 2,
+        "outside_prefix": 4
+      },
+      "repositories": [
+        "spdx__tools-python"
+      ],
+      "tasks": [
+        "spdx__tools-python-439"
+      ]
+    },
+    "4096/narrow/16384/round_robin": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 37,
+        "dual_changed": 5,
+        "outside_prefix": 34
+      },
+      "repositories": [
+        "rolepoint__pyseeyou"
+      ],
+      "tasks": [
+        "rolepoint__pyseeyou-14"
+      ]
+    },
+    "4096/narrow/65536/affinity": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 11,
+        "dual_changed": 9,
+        "outside_prefix": 11
+      },
+      "repositories": [
+        "rolepoint__pyseeyou",
+        "spdx__tools-python"
+      ],
+      "tasks": [
+        "rolepoint__pyseeyou-14",
+        "spdx__tools-python-439"
+      ]
+    },
+    "4096/narrow/65536/round_robin": {
+      "counts": {
+        "accepted_size": 278,
+        "arrivals": 6095,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 48,
+        "dual_changed": 24,
+        "outside_prefix": 35
+      },
+      "repositories": [
+        "rolepoint__pyseeyou",
+        "spdx__tools-python"
+      ],
+      "tasks": [
+        "rolepoint__pyseeyou-14",
+        "spdx__tools-python-439"
+      ]
+    }
+  },
+  "private": "211d7bad7cf09d13e16ec4a37cfbdbccec7748df6054213d9362e75810adcedd",
+  "protocol": "a82c4aae77acca5219adfc108e155938388551851bf3ddad6ff480c2d75abea9",
+  "segment": 24,
+  "shard": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

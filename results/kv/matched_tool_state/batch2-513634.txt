@@ -1,0 +1,34 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+paired_executor.sbatch: OK
+cases.json.gz: OK
+kv_handoff.json: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 52, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9868.95it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 testing-cabal__systemfixtures-9/exact rows [719, 719] pass True
+checked 2 testing-cabal__systemfixtures-9/short rows [972, 974] pass True
+checked 3 testing-cabal__systemfixtures-9/changed_B rows [739, 742] pass True
+checked 4 testing-cabal__systemfixtures-9/changed_A rows [742, 739] pass True
+checked 5 testing-cabal__systemfixtures-9/stable rows [739, 739] pass True
+checked 6 spdx__tools-python-467/short rows [1001, 999] pass True
+checked 7 spdx__tools-python-467/exact rows [674, 674] pass True
+checked 8 spdx__tools-python-467/stable rows [741, 741] pass True
+checked 9 spdx__tools-python-467/changed_B rows [741, 772] pass True
+checked 10 spdx__tools-python-467/changed_A rows [772, 741] pass True
+checked 11 akolar__ogn-lib-18/exact rows [696, 696] pass True
+checked 12 akolar__ogn-lib-18/short rows [966, 968] pass True
+checked 13 akolar__ogn-lib-18/stable rows [708, 708] pass True
+checked 14 akolar__ogn-lib-18/changed_A rows [717, 708] pass True
+checked 15 akolar__ogn-lib-18/changed_B rows [708, 717] pass True

@@ -1,0 +1,210 @@
+{
+  "candidates": [
+    {
+      "chunk": 12,
+      "id": "04d62712d8f9d9b2a38d0f8e9247931667e273ce06967cc72b9c882991012fa3",
+      "length": 1213,
+      "pos": 5,
+      "repo": "astropy__specutils",
+      "row": 3103,
+      "shard": 7,
+      "task": "astropy__specutils-976",
+      "unit": "5669898573bfd5606b79119c16deb85ec2307c01cf93034e936604401473b4af"
+    },
+    {
+      "chunk": 12,
+      "id": "10d11cd8468435ac59d5d6c1dc02cce809ad00f1103a19d2d911bd9b38ce5be2",
+      "length": 1168,
+      "pos": 27,
+      "repo": "chimpler__pyhocon",
+      "row": 3213,
+      "shard": 7,
+      "task": "chimpler__pyhocon-292",
+      "unit": "169ac1520372119153f14e65940e556e6decbb233484198ba9ae143e6117a306"
+    },
+    {
+      "chunk": 12,
+      "id": "0253a17093c3f9fbd35d40171e78b2077794ca84ef991b7eb7ee6b8f9b79f4b0",
+      "length": 572,
+      "pos": 41,
+      "repo": "ebroecker__canmatrix",
+      "row": 3310,
+      "shard": 7,
+      "task": "ebroecker__canmatrix-481",
+      "unit": "68e08acb3b73caee55298b080bc1f2df484e1f648c160222ddd734a701fa8a78"
+    },
+    {
+      "chunk": 12,
+      "id": "6ca40e4164914e93af3df029e22b55f4a7a2a6fea48193d8aa0dbbed8ee979a9",
+      "length": 554,
+      "pos": 17,
+      "repo": "bradleygolden__pytailor",
+      "row": 3180,
+      "shard": 7,
+      "task": "bradleygolden__pytailor-15",
+      "unit": "d591f416dceb332953f49b961b3b6f0210003785e42ca97dd71662e470a29165"
+    },
+    {
+      "chunk": 12,
+      "id": "0a9af75261bd548afbc6cf33a17f08c2e0f467e9b46daf8d8f6f9603d2bb9967",
+      "length": 481,
+      "pos": 17,
+      "repo": "astropy__specutils",
+      "row": 3122,
+      "shard": 7,
+      "task": "astropy__specutils-976",
+      "unit": "ca75a5cdf49334481dfb0cd3e6a7eb848046460d59807610407a30c43d424379"
+    },
+    {
+      "chunk": 12,
+      "id": "101d0816217b71dca9bd696d985b4873ca649318ecfe56148fdd7212e092072d",
+      "length": 937,
+      "pos": 19,
+      "repo": "chimpler__pyhocon",
+      "row": 3231,
+      "shard": 7,
+      "task": "chimpler__pyhocon-292",
+      "unit": "c0297c815be5501c6a8d4b5e51411bf679ec1f850ec33b5ae5e869f860f78529"
+    },
+    {
+      "chunk": 12,
+      "id": "036086c5f06829d22e6e4ec1d0e44e0dfb68b4f8d07d28f3e1239b0bafd84bce",
+      "length": 1091,
+      "pos": 13,
+      "repo": "ebroecker__canmatrix",
+      "row": 3311,
+      "shard": 7,
+      "task": "ebroecker__canmatrix-481",
+      "unit": "56737f6f3cfe56c8262c5e3a94e434443aaf3e589dbb1724350a497b42bed013"
+    }
+  ],
+  "chunk": 12,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3582,
+        "arrivals": 6302,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 42,
+        "dual_changed": 12,
+        "outside_prefix": 37
+      },
+      "repositories": [
+        "astropy__specutils",
+        "chimpler__pyhocon"
+      ],
+      "tasks": [
+        "astropy__specutils-976",
+        "chimpler__pyhocon-292"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3582,
+        "arrivals": 6302,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 520,
+        "dual_changed": 69,
+        "outside_prefix": 250
+      },
+      "repositories": [
+        "asottile__setup-cfg-fmt",
+        "astropy__specutils",
+        "bradleygolden__pytailor",
+        "chimpler__pyhocon",
+        "ebroecker__canmatrix"
+      ],
+      "tasks": [
+        "asottile__setup-cfg-fmt-54",
+        "astropy__specutils-976",
+        "bradleygolden__pytailor-15",
+        "chimpler__pyhocon-292",
+        "ebroecker__canmatrix-481"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3582,
+        "arrivals": 6302,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 19,
+        "dual_changed": 7,
+        "outside_prefix": 19
+      },
+      "repositories": [
+        "astropy__specutils",
+        "chimpler__pyhocon"
+      ],
+      "tasks": [
+        "astropy__specutils-976",
+        "chimpler__pyhocon-292"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3582,
+        "arrivals": 6302,
+        "at_least_1024_rows": 67,
+        "distinct_origins": 525,
+        "dual_changed": 137,
+        "outside_prefix": 349
+      },
+      "repositories": [
+        "astropy__specutils",
+        "bradleygolden__pytailor",
+        "chimpler__pyhocon",
+        "ebroecker__canmatrix"
+      ],
+      "tasks": [
+        "astropy__specutils-976",
+        "bradleygolden__pytailor-15",
+        "chimpler__pyhocon-292",
+        "ebroecker__canmatrix-481"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3582,
+        "arrivals": 6302,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 31,
+        "dual_changed": 11,
+        "outside_prefix": 29
+      },
+      "repositories": [
+        "astropy__specutils",
+        "chimpler__pyhocon"
+      ],
+      "tasks": [
+        "astropy__specutils-976",
+        "chimpler__pyhocon-292"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3582,
+        "arrivals": 6302,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 447,
+        "dual_changed": 64,
+        "outside_prefix": 233
+      },
+      "repositories": [
+        "astropy__specutils",
+        "chimpler__pyhocon",
+        "ebroecker__canmatrix"
+      ],
+      "tasks": [
+        "astropy__specutils-976",
+        "chimpler__pyhocon-292",
+        "ebroecker__canmatrix-481"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "0151ca8324398447f1834f842e35a313dbceb5e89f5c4a10841fdcf5ca89ca75",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 7,
+  "source": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

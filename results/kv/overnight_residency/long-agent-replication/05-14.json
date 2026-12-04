@@ -1,0 +1,231 @@
+{
+  "candidates": [
+    {
+      "chunk": 14,
+      "id": "1d289c9e5651ed0c24b1fe7606c2af26ed613ec2e71db6d0e41ebddaaa3f983f",
+      "length": 983,
+      "pos": 9,
+      "repo": "Azure__WALinuxAgent",
+      "row": 3667,
+      "shard": 5,
+      "task": "Azure__WALinuxAgent-1105",
+      "unit": "353131a970e90e7dba650103d3489de9990451bff22917ee98faee2cc548a7f3"
+    },
+    {
+      "chunk": 14,
+      "id": "0564a93477932b8bb6cc6fac201e66a297ba6d76993509e0cfc296bbe9b08fde",
+      "length": 968,
+      "pos": 13,
+      "repo": "Abjad__abjad-ext-nauert",
+      "row": 3636,
+      "shard": 5,
+      "task": "Abjad__abjad-ext-nauert-24",
+      "unit": "146aef511c5ea88a4639ced3b1587644c395783e64e8a792bc9d50d586a0f8dd"
+    },
+    {
+      "chunk": 14,
+      "id": "9f365c7b84b28cc6f30268319560c15a8765edbc9ef013038e6ff38dc812209c",
+      "length": 745,
+      "pos": 53,
+      "repo": "Benardi__touvlo",
+      "row": 3713,
+      "shard": 5,
+      "task": "Benardi__touvlo-47",
+      "unit": "d1a528cf461934124e8e8004bdd0b4854f2c6ab141f4bc177da0fbc959d6401c"
+    },
+    {
+      "chunk": 14,
+      "id": "02690d12f613c8293d4f9056f5f78a8f97331ddd84d7e4350c48c299d370e836",
+      "length": 1095,
+      "pos": 11,
+      "repo": "Electrostatics__mmcif_pdbx",
+      "row": 3815,
+      "shard": 5,
+      "task": "Electrostatics__mmcif_pdbx-27",
+      "unit": "edbc42ec579dd0ac768736cbf6fa612e5a72edfda510efc77349a1f0ddc8913a"
+    },
+    {
+      "chunk": 14,
+      "id": "020608183ef97890b8e5c69772295b2ad91f008ce1fcf7143b4ec08e36006795",
+      "length": 583,
+      "pos": 47,
+      "repo": "Electrostatics__mmcif_pdbx",
+      "row": 3817,
+      "shard": 5,
+      "task": "Electrostatics__mmcif_pdbx-27",
+      "unit": "dbc4262e7990b35fecd170e50d5f6a7a9413d1088615e8747fe68285ab4b5881"
+    },
+    {
+      "chunk": 14,
+      "id": "07c909376ddb64881bf15162b10bb74bd554f47303b61e306e8758af4e389be0",
+      "length": 472,
+      "pos": 91,
+      "repo": "CycloneDX__cyclonedx-python",
+      "row": 3718,
+      "shard": 5,
+      "task": "CycloneDX__cyclonedx-python-367",
+      "unit": "5ed153e61c723f9a2523649a1d63462dd3f90287f760fa4a6627fcf3ac14b72f"
+    },
+    {
+      "chunk": 14,
+      "id": "174eac399ee9a655b542cbd943e1ca5750015bd9a139b226a71938cc5e51b80e",
+      "length": 1120,
+      "pos": 33,
+      "repo": "Abjad__abjad-ext-nauert",
+      "row": 3635,
+      "shard": 5,
+      "task": "Abjad__abjad-ext-nauert-24",
+      "unit": "9790bf5efb45962352e2a6af3c4e25df05b9c7f199a750193dace2a96106e8a0"
+    },
+    {
+      "chunk": 14,
+      "id": "08c9402970894cbeebff37a1d7a82c0549f1dd0739f90bc36abc2bbcb9b55574",
+      "length": 1095,
+      "pos": 9,
+      "repo": "CycloneDX__cyclonedx-python",
+      "row": 3763,
+      "shard": 5,
+      "task": "CycloneDX__cyclonedx-python-367",
+      "unit": "ce970729a8a4d856b2fe5e30fa45c0b321226934fd043193314c74535d529e9c"
+    }
+  ],
+  "chunk": 14,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3861,
+        "arrivals": 7035,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 40,
+        "dual_changed": 10,
+        "outside_prefix": 36
+      },
+      "repositories": [
+        "Abjad__abjad-ext-nauert",
+        "CycloneDX__cyclonedx-python",
+        "Electrostatics__mmcif_pdbx"
+      ],
+      "tasks": [
+        "Abjad__abjad-ext-nauert-24",
+        "CycloneDX__cyclonedx-python-367",
+        "Electrostatics__mmcif_pdbx-27"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3861,
+        "arrivals": 7035,
+        "at_least_1024_rows": 13,
+        "distinct_origins": 1059,
+        "dual_changed": 186,
+        "outside_prefix": 437
+      },
+      "repositories": [
+        "Abjad__abjad-ext-nauert",
+        "Azure__WALinuxAgent",
+        "Benardi__touvlo",
+        "CycloneDX__cyclonedx-python",
+        "Electrostatics__mmcif_pdbx"
+      ],
+      "tasks": [
+        "Abjad__abjad-ext-nauert-24",
+        "Azure__WALinuxAgent-1105",
+        "Benardi__touvlo-47",
+        "CycloneDX__cyclonedx-python-367",
+        "Electrostatics__mmcif_pdbx-27"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3861,
+        "arrivals": 7035,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 11,
+        "dual_changed": 5,
+        "outside_prefix": 11
+      },
+      "repositories": [
+        "Azure__WALinuxAgent"
+      ],
+      "tasks": [
+        "Azure__WALinuxAgent-1105"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3861,
+        "arrivals": 7035,
+        "at_least_1024_rows": 39,
+        "distinct_origins": 889,
+        "dual_changed": 185,
+        "outside_prefix": 452
+      },
+      "repositories": [
+        "Abjad__abjad-ext-nauert",
+        "Azure__WALinuxAgent",
+        "Benardi__touvlo",
+        "CycloneDX__cyclonedx-python",
+        "Electrostatics__mmcif_pdbx"
+      ],
+      "tasks": [
+        "Abjad__abjad-ext-nauert-24",
+        "Azure__WALinuxAgent-1105",
+        "Benardi__touvlo-47",
+        "CycloneDX__cyclonedx-python-367",
+        "Electrostatics__mmcif_pdbx-27"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3861,
+        "arrivals": 7035,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 46,
+        "dual_changed": 15,
+        "outside_prefix": 44
+      },
+      "repositories": [
+        "Abjad__abjad-ext-nauert",
+        "Azure__WALinuxAgent",
+        "CycloneDX__cyclonedx-python",
+        "Electrostatics__mmcif_pdbx"
+      ],
+      "tasks": [
+        "Abjad__abjad-ext-nauert-24",
+        "Azure__WALinuxAgent-1105",
+        "CycloneDX__cyclonedx-python-367",
+        "Electrostatics__mmcif_pdbx-27"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3861,
+        "arrivals": 7035,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 822,
+        "dual_changed": 133,
+        "outside_prefix": 365
+      },
+      "repositories": [
+        "Abjad__abjad-ext-nauert",
+        "Azure__WALinuxAgent",
+        "Benardi__touvlo",
+        "CycloneDX__cyclonedx-python",
+        "Electrostatics__mmcif_pdbx"
+      ],
+      "tasks": [
+        "Abjad__abjad-ext-nauert-24",
+        "Azure__WALinuxAgent-1105",
+        "Benardi__touvlo-47",
+        "CycloneDX__cyclonedx-python-367",
+        "Electrostatics__mmcif_pdbx-27"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "4297c80d233b74c1c5da8b6fbecdcd962b44336fd088ccfbfea347713b20881b",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 5,
+  "source": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

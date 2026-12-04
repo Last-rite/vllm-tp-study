@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6955,
+        "dense_near_full": 1886,
+        "dense_reusable_tokens": 2057904,
+        "eligible_span": 400,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 184,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 20,
+        "2": 12
+      },
+      "changed_tasks": {
+        "0": [
+          "lidatong__dataclasses-json-123",
+          "mapbox__untiler-28"
+        ],
+        "1": [
+          "kiwicom__structlog-sentry-13",
+          "lidatong__dataclasses-json-123",
+          "mapbox__untiler-28"
+        ],
+        "2": [
+          "mapbox__untiler-28"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6955,
+        "dense_near_full": 1886,
+        "dense_reusable_tokens": 2057904,
+        "eligible_span": 400,
+        "exact_history": 21,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 112,
+        "two_distinct_nontarget": 55,
+        "two_local_origins": 132
+      }
+    }
+  },
+  "families": {
+    "00019a60acf7bc393360921005db301d25bb729a6290df59829917efea81100d": {
+      "prior_count": 1,
+      "repo": "lidatong__dataclasses-json",
+      "task": "lidatong__dataclasses-json-123",
+      "unit": "8004860d93046c56e68ae69b59ce20e375f602973fba7f9c1f5a3e32f70ee4db"
+    },
+    "04d20e7d61a211acdbcad27616a12a381877f7a074f285e9a475bb4fabb62cf9": {
+      "prior_count": 1,
+      "repo": "mapbox__untiler",
+      "task": "mapbox__untiler-28",
+      "unit": "3ee1c7e9718b7c65ddf3243a118cf3bddc7197d925f64e555e2ed5d79a842ba8"
+    },
+    "08a488e4681b2d2217cbcd7b4c6f743c56c1664a3377aefe2967416afbd2e528": {
+      "prior_count": 2,
+      "repo": "mapbox__untiler",
+      "task": "mapbox__untiler-28",
+      "unit": "5e5768c82150c9ca03139c3802003c4a348b969371d4b5498e9cdbed92bb4ad2"
+    },
+    "800cb7332e06b4562b41a87bf73b3c4c2b6823f12cf4bc221105d47157092d58": {
+      "prior_count": 1,
+      "repo": "kiwicom__structlog-sentry",
+      "task": "kiwicom__structlog-sentry-13",
+      "unit": "3766418de98ef8ab2436fab39bdc7bc3c4fb00ebc09d9f68a203520aec07b77a"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "0e2106eb25e13881bfeaf71afb2da23d577af2ec95645179ea631885029edcd9",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 9,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

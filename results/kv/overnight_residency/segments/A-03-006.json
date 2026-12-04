@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8639,
+        "dense_near_full": 3125,
+        "dense_reusable_tokens": 3287296,
+        "eligible_span": 596,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 370,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 7,
+        "1": 21,
+        "2": 8
+      },
+      "changed_tasks": {
+        "0": [
+          "SAP__python-pyodata-149",
+          "Textualize__textual-2580"
+        ],
+        "1": [
+          "Textualize__textual-2580",
+          "stfc__fparser-311"
+        ],
+        "2": [
+          "Textualize__textual-2580",
+          "stfc__fparser-311"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8639,
+        "dense_near_full": 3125,
+        "dense_reusable_tokens": 3287296,
+        "eligible_span": 596,
+        "exact_history": 127,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 296,
+        "two_distinct_nontarget": 169,
+        "two_local_origins": 289
+      }
+    }
+  },
+  "families": {
+    "071e61a6b4c3efb91a0a6694f99f08481fbcce35dd8bf16516df7b2849e10403": {
+      "prior_count": 1,
+      "repo": "Textualize__textual",
+      "task": "Textualize__textual-2580",
+      "unit": "f7f22a04533ce2317ecbf678900c28399b0e623d585bcd67432276a79a4896fb"
+    },
+    "0f9336e91fa45e6654559ed91305754c1effe43a65546257444efc691e95625e": {
+      "prior_count": 2,
+      "repo": "Textualize__textual",
+      "task": "Textualize__textual-2580",
+      "unit": "c0bbfe17e291f7ace57e1503ac45a51500092ac2c88c75cc0c0c773fc172c6a4"
+    },
+    "76e014c2efd4bbe557de52912e5c940156a5788a1fb1c33e2f97391e1e7d3097": {
+      "prior_count": 1,
+      "repo": "stfc__fparser",
+      "task": "stfc__fparser-311",
+      "unit": "8794e63fd1a8dbd952d1ef201a04101281a46f9f1ab77403b333084b437f5985"
+    },
+    "7e9f4de40adc6ae4bdee4a57ee1ce07f6d3f8c544dcb8882f0238c4d647dfb25": {
+      "prior_count": 2,
+      "repo": "stfc__fparser",
+      "task": "stfc__fparser-311",
+      "unit": "8794e63fd1a8dbd952d1ef201a04101281a46f9f1ab77403b333084b437f5985"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "b8b3805485377829df43f1d0642e838657c653eff3dca70d1cbd5e951220d537",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 6,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

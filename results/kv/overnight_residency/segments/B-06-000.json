@@ -1,0 +1,126 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 1,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "iterative__dvc-3156"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6689,
+        "dense_near_full": 1613,
+        "dense_reusable_tokens": 1725792,
+        "eligible_span": 685,
+        "exact_history": 7,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 424,
+        "two_distinct_nontarget": 8,
+        "two_local_origins": 18
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 8,
+        "1": 19,
+        "2": 21
+      },
+      "changed_tasks": {
+        "0": [
+          "awdeorio__mailmerge-155",
+          "common-workflow-language__cwltool-1469",
+          "iterative__dvc-3156",
+          "iterative__dvc-8904"
+        ],
+        "1": [
+          "adamchainz__pip-lock-121",
+          "awdeorio__mailmerge-155",
+          "iterative__dvc-3156",
+          "iterative__dvc-8904"
+        ],
+        "2": [
+          "adamchainz__pip-lock-121",
+          "awdeorio__mailmerge-155",
+          "iterative__dvc-3156",
+          "iterative__dvc-8904"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6689,
+        "dense_near_full": 1613,
+        "dense_reusable_tokens": 1725792,
+        "eligible_span": 685,
+        "exact_history": 78,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 298,
+        "two_distinct_nontarget": 171,
+        "two_local_origins": 333
+      }
+    }
+  },
+  "families": {
+    "0a43ffcac9ad7d019c53161b4a0098c0c69ee0734d5484729958fbe1d0d90f03": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3156",
+      "unit": "2137a13ee6053648e09af46f0ece2b3b40832a891a6aff8253fc9bd334329b2e"
+    },
+    "1524d0900ba50ff56543916b1cdabaf4be611fd7a3e5fce289806735a42bb124": {
+      "prior_count": 1,
+      "repo": "awdeorio__mailmerge",
+      "task": "awdeorio__mailmerge-155",
+      "unit": "78695bddc93e824c0049878a79f3e2747b1596b083d8e9d6034d8acff8da2f71"
+    },
+    "1e57005c30f967bbb24625e4c9237e08c07646e403867dc804757a155b871853": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8904",
+      "unit": "32f4ee3a44989d6435f5dd5fbfd416fc9793c936322c697c631535d6d3c6d57a"
+    },
+    "20d21b78ac177c12eb7e52784f96b3e2e93b2fdcca842454b071b1b93fa3ab04": {
+      "prior_count": 2,
+      "repo": "awdeorio__mailmerge",
+      "task": "awdeorio__mailmerge-155",
+      "unit": "848d5d8e1887b2c65cf17e46297a53d93bdff8749a84fa7b636d6c915412102b"
+    },
+    "512d77ab545a7c029724601b94f296686eb6a9bc8a33c1233add780f63cce361": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3156",
+      "unit": "2a893dcbe2c5d500116c790bb6cd08a4f6f73a9f214ef1376bbc323feef40d62"
+    },
+    "730575b176b2613c3486c3c1575702c6192390b3285a40e5de80a48a9aa4bab4": {
+      "prior_count": 2,
+      "repo": "adamchainz__pip-lock",
+      "task": "adamchainz__pip-lock-121",
+      "unit": "41bf088684cf0e7d7a3e7a4b76df8b63d54752d3b6746e4fda9c4c90466b8148"
+    },
+    "8db9cb52b5c74db974aea22c635f88a59ec91f7c98441029ec1a23c5c0d183b0": {
+      "prior_count": 1,
+      "repo": "adamchainz__pip-lock",
+      "task": "adamchainz__pip-lock-121",
+      "unit": "41bf088684cf0e7d7a3e7a4b76df8b63d54752d3b6746e4fda9c4c90466b8148"
+    },
+    "92674538298aaa037f3a68585e9db981119eab1210389e30ae4bdcaf51b1e467": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8904",
+      "unit": "fadd90560b3d2029285a1113a8dc38cbacdbd1c1835aede7e3de7fef0d38f72f"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "d43dbcfe51093f72be7ca45f8b0d83359991e63bafa4a94a9e44d3c71c139e55",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 0,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

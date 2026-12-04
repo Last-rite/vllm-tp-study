@@ -1,0 +1,116 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 2,
+        "1": 1,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "reframe-hpc__reframe-3058"
+        ],
+        "1": [
+          "reframe-hpc__reframe-3058"
+        ],
+        "2": [
+          "reframe-hpc__reframe-3058"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6324,
+        "dense_near_full": 1082,
+        "dense_reusable_tokens": 1206848,
+        "eligible_span": 526,
+        "exact_history": 7,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 206,
+        "two_distinct_nontarget": 11,
+        "two_local_origins": 11
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 6,
+        "1": 8,
+        "2": 17
+      },
+      "changed_tasks": {
+        "0": [
+          "pydantic__pydantic-2000",
+          "reframe-hpc__reframe-3058",
+          "tarohi24__typedflow-68",
+          "tobymao__sqlglot-2640"
+        ],
+        "1": [
+          "pydantic__pydantic-2000",
+          "reframe-hpc__reframe-3058",
+          "tarohi24__typedflow-68"
+        ],
+        "2": [
+          "pydantic__pydantic-2000",
+          "reframe-hpc__reframe-3058",
+          "tarohi24__typedflow-68"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6324,
+        "dense_near_full": 1082,
+        "dense_reusable_tokens": 1206848,
+        "eligible_span": 526,
+        "exact_history": 48,
+        "exact_history_dense_miss": 2,
+        "residual": 2,
+        "sparse": 168,
+        "two_distinct_nontarget": 79,
+        "two_local_origins": 131
+      }
+    }
+  },
+  "families": {
+    "0723f44b242713273131a6f02242e1f893ae9291a13188d82a758a80b4400f5a": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2000",
+      "unit": "e64813107167021dbe222f6c4869617af503fe988d8e408e4200ae1227650778"
+    },
+    "13c072bcf422914a25f30a6587649866242be0d061555df17f240abe90d1338b": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2000",
+      "unit": "480aa54143272a4f7ba033f701fcd56aa7f66bbcb63e21dc895d954ba286ee34"
+    },
+    "475519beae744c3b3353c8d55b062c85f8aeedf9aae46f65fb4bc2fd50fa4c6b": {
+      "prior_count": 2,
+      "repo": "tarohi24__typedflow",
+      "task": "tarohi24__typedflow-68",
+      "unit": "2aa9c6bae2f10e8a90bd381d0fd96b11612fa3663436bf5dd6db1f63fbc55a53"
+    },
+    "4df2a5addd2601b4ed0dd9f274a3bcb0c9d720272bedc31919d3627b8910836c": {
+      "prior_count": 1,
+      "repo": "reframe-hpc__reframe",
+      "task": "reframe-hpc__reframe-3058",
+      "unit": "6fbeb77d3194537d823c58b0c4f46ebf83358dbe92fdcac0062299d89fd63b2d"
+    },
+    "83846cce831d8c26883270f5820366dcf6f1419fd330b5509dfe0176fe3b09ec": {
+      "prior_count": 1,
+      "repo": "tarohi24__typedflow",
+      "task": "tarohi24__typedflow-68",
+      "unit": "2aa9c6bae2f10e8a90bd381d0fd96b11612fa3663436bf5dd6db1f63fbc55a53"
+    },
+    "bc9351c334888e78f520b75a2224706cbecaa5999b7612ce061a5880a96eed17": {
+      "prior_count": 2,
+      "repo": "reframe-hpc__reframe",
+      "task": "reframe-hpc__reframe-3058",
+      "unit": "6fbeb77d3194537d823c58b0c4f46ebf83358dbe92fdcac0062299d89fd63b2d"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "234f052b1a3a16660058203a5fef1a6a11baf2e7399191c9473660292f4c08c1",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 4,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

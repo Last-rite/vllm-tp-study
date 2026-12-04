@@ -1,0 +1,259 @@
+{
+  "candidates": [
+    {
+      "chunk": 3,
+      "id": "038723ec32bd6c7ed6fe5c0aa52f84b1b76d97e11af69592cf6489f209e59cdc",
+      "length": 1240,
+      "pos": 11,
+      "repo": "inhumantsar__python-ec2-reaper",
+      "row": 910,
+      "shard": 3,
+      "task": "inhumantsar__python-ec2-reaper-16",
+      "unit": "e8aa2bd73bd20104db05a2708b02008fa094206353117e048a547255ad8c079e"
+    },
+    {
+      "chunk": 3,
+      "id": "14f6e4cf5981950eeba361661353889ba439875b92ddb1f6c9ec06ef0cf0bf3f",
+      "length": 567,
+      "pos": 27,
+      "repo": "inhumantsar__python-ec2-reaper",
+      "row": 934,
+      "shard": 3,
+      "task": "inhumantsar__python-ec2-reaper-16",
+      "unit": "bfab5ebdaeaec80f38e934170322f4ff13c1ba0da9a06ec855cbf70d334229dc"
+    },
+    {
+      "chunk": 3,
+      "id": "031fc1dfea75a7674a0bc81b2863832890b8e5fffae1822573ab58101108a448",
+      "length": 978,
+      "pos": 119,
+      "repo": "iterative__dvc",
+      "row": 995,
+      "shard": 3,
+      "task": "iterative__dvc-5265",
+      "unit": "cd639f4af56fc7df3bc459fe6950de97ba53966a6a91e506c11b38f54b9279a7"
+    },
+    {
+      "chunk": 3,
+      "id": "275f67c76502ac840448a58b8177c3ac1bfdd637ec2b820d3f752c87f53f48e8",
+      "length": 428,
+      "pos": 85,
+      "repo": "dedupeio__dedupe",
+      "row": 773,
+      "shard": 3,
+      "task": "dedupeio__dedupe-837",
+      "unit": "856b7111fd4ddaa41d693203412a1a73693ad599aa76ca3241b7116175a69ded"
+    },
+    {
+      "chunk": 3,
+      "id": "389fcfcda0c9363c0d65501e3f4db4aa8030e799d81c199c3a66722a766b15a6",
+      "length": 1166,
+      "pos": 25,
+      "repo": "iterative__dvc",
+      "row": 1002,
+      "shard": 3,
+      "task": "iterative__dvc-5265",
+      "unit": "978259439f0820b02b226f02bf1b112fd8b43a094edea639cde5d3271225366e"
+    },
+    {
+      "chunk": 3,
+      "id": "30a55e15b98a8a726ce0c64ee646bbc1381f6f709172446e76ad6c6e5ee34d89",
+      "length": 398,
+      "pos": 27,
+      "repo": "iterative__dvc",
+      "row": 969,
+      "shard": 3,
+      "task": "iterative__dvc-4031",
+      "unit": "74d29f843675fed2fbea49ef5d377e07da01acdf9df2b9367aa696adf3740d5d"
+    },
+    {
+      "chunk": 3,
+      "id": "0cac8f99d6746dd6f2b8599458fd734f5ab24b905a36c33a4fa299efe2f6721e",
+      "length": 571,
+      "pos": 35,
+      "repo": "getsentry__responses",
+      "row": 852,
+      "shard": 3,
+      "task": "getsentry__responses-530",
+      "unit": "d284037d87eb1dee55235133abfd204e03593ed882fa3d3b514304b2d75ff334"
+    },
+    {
+      "chunk": 3,
+      "id": "f3da3f002cb380f1cdefa25f1e8ba48644e4e1ff588c002eadca014576f969d6",
+      "length": 1174,
+      "pos": 31,
+      "repo": "getsentry__responses",
+      "row": 876,
+      "shard": 3,
+      "task": "getsentry__responses-530",
+      "unit": "23ee53790907a39616c4babd3c9f7c4edb836ae77abd515665ba97c6576fd16e"
+    },
+    {
+      "chunk": 3,
+      "id": "25d9a538dc70a2c4652e5dd49fa1176d85983a250bc1a1cd25260b4f0a2cd427",
+      "length": 474,
+      "pos": 57,
+      "repo": "iterative__dvc",
+      "row": 987,
+      "shard": 3,
+      "task": "iterative__dvc-4196",
+      "unit": "beee340695d30d511f5b4305784b2b0c6bfaecb80be620b6c8555184f620851f"
+    },
+    {
+      "chunk": 3,
+      "id": "e92afd4748e7b5bacf892f01e6b708eb62c97447b3af4f5798ff8f4538ea2a0f",
+      "length": 1062,
+      "pos": 93,
+      "repo": "dedupeio__dedupe",
+      "row": 769,
+      "shard": 3,
+      "task": "dedupeio__dedupe-837",
+      "unit": "98c5cd3b92f88af5c97801499da3e97ee85be82ed38ebce3141a19b1a750052d"
+    }
+  ],
+  "chunk": 3,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2253,
+        "arrivals": 6706,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 64,
+        "dual_changed": 34,
+        "outside_prefix": 60
+      },
+      "repositories": [
+        "fatiando__pooch",
+        "getsentry__responses",
+        "inhumantsar__python-ec2-reaper"
+      ],
+      "tasks": [
+        "fatiando__pooch-77",
+        "getsentry__responses-530",
+        "inhumantsar__python-ec2-reaper-16"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2253,
+        "arrivals": 6706,
+        "at_least_1024_rows": 26,
+        "distinct_origins": 537,
+        "dual_changed": 99,
+        "outside_prefix": 246
+      },
+      "repositories": [
+        "dedupeio__dedupe",
+        "en0__dnry-config",
+        "fatiando__pooch",
+        "getsentry__responses",
+        "inhumantsar__python-ec2-reaper",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "dedupeio__dedupe-837",
+        "en0__dnry-config-4",
+        "fatiando__pooch-77",
+        "getsentry__responses-530",
+        "inhumantsar__python-ec2-reaper-16",
+        "iterative__dvc-4031",
+        "iterative__dvc-4196",
+        "iterative__dvc-5265"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2253,
+        "arrivals": 6706,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 10,
+        "dual_changed": 6,
+        "outside_prefix": 10
+      },
+      "repositories": [
+        "getsentry__responses"
+      ],
+      "tasks": [
+        "getsentry__responses-530"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2253,
+        "arrivals": 6706,
+        "at_least_1024_rows": 30,
+        "distinct_origins": 493,
+        "dual_changed": 83,
+        "outside_prefix": 254
+      },
+      "repositories": [
+        "dedupeio__dedupe",
+        "en0__dnry-config",
+        "getsentry__responses",
+        "inhumantsar__python-ec2-reaper",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "dedupeio__dedupe-837",
+        "en0__dnry-config-4",
+        "getsentry__responses-530",
+        "inhumantsar__python-ec2-reaper-16",
+        "iterative__dvc-4031",
+        "iterative__dvc-4196",
+        "iterative__dvc-5265"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2253,
+        "arrivals": 6706,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 61,
+        "dual_changed": 23,
+        "outside_prefix": 53
+      },
+      "repositories": [
+        "en0__dnry-config",
+        "getsentry__responses",
+        "inhumantsar__python-ec2-reaper"
+      ],
+      "tasks": [
+        "en0__dnry-config-4",
+        "getsentry__responses-530",
+        "inhumantsar__python-ec2-reaper-16"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2253,
+        "arrivals": 6706,
+        "at_least_1024_rows": 22,
+        "distinct_origins": 454,
+        "dual_changed": 100,
+        "outside_prefix": 222
+      },
+      "repositories": [
+        "dedupeio__dedupe",
+        "en0__dnry-config",
+        "fatiando__pooch",
+        "getsentry__responses",
+        "inhumantsar__python-ec2-reaper",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "dedupeio__dedupe-837",
+        "en0__dnry-config-4",
+        "fatiando__pooch-77",
+        "getsentry__responses-530",
+        "inhumantsar__python-ec2-reaper-16",
+        "iterative__dvc-5265"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "766a702f64e519c1c5ec85cfc12468080c532279e606a86cf8609dc2c3424869",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

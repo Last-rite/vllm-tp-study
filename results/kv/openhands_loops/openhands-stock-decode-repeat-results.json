@@ -1,0 +1,285 @@
+{
+  "controls": [
+    {
+      "issue": "getmoto__moto-7331",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "qualification",
+      "worker": 0
+    },
+    {
+      "issue": "getmoto__moto-7331",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "qualification",
+      "worker": 1
+    },
+    {
+      "issue": "getmoto__moto-4975",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "qualification",
+      "worker": 0
+    },
+    {
+      "issue": "getmoto__moto-4975",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "qualification",
+      "worker": 1
+    },
+    {
+      "issue": "getmoto__moto-6226",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "qualification",
+      "worker": 0
+    },
+    {
+      "issue": "getmoto__moto-6226",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "qualification",
+      "worker": 1
+    },
+    {
+      "issue": "dask__dask-8792",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 0
+    },
+    {
+      "issue": "dask__dask-8792",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 1
+    },
+    {
+      "issue": "conan-io__conan-13230",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 0
+    },
+    {
+      "issue": "conan-io__conan-13230",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 1
+    },
+    {
+      "issue": "pydantic__pydantic-5662",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 0
+    },
+    {
+      "issue": "pydantic__pydantic-5662",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 1
+    },
+    {
+      "issue": "Project-MONAI__MONAI-4775",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 0
+    },
+    {
+      "issue": "Project-MONAI__MONAI-4775",
+      "max_error": 0.0,
+      "passed": true,
+      "phase": "holdout",
+      "worker": 1
+    }
+  ],
+  "design": "1d5e21582f1099617d7c96eb605822a9a4aec03e8951559c12ecb541e31053e1",
+  "estimated_su": 0.9722222222222222,
+  "gpu_seconds": 70,
+  "issue_means": {
+    "Project-MONAI__MONAI-4775": 65.711806,
+    "conan-io__conan-13230": 63.907109750000004,
+    "dask__dask-8792": 93.62065525,
+    "pydantic__pydantic-5662": 77.60852225000001
+  },
+  "job": "515883",
+  "mean_saved_ms": 75.21202331250001,
+  "raw": "5443ff626befaf3745aa67d5d265e102ad906544a1fa2f4051c87a9201998faf",
+  "stopped": false,
+  "timed": [
+    {
+      "accepted": 1741,
+      "issue": "dask__dask-8792",
+      "max_kl": 0.009833670404671091,
+      "mean_kl": 0.006301142858843942,
+      "median_ms": {
+        "prefix": 363.6690185,
+        "verified": 271.80242799999996
+      },
+      "n": 8835,
+      "prefix": 2880,
+      "same_top": 4,
+      "saved_ms": 91.99412999999998,
+      "saving_range": [
+        91.22338300000001,
+        93.57036499999998
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 0
+    },
+    {
+      "accepted": 1745,
+      "issue": "dask__dask-8792",
+      "max_kl": 0.014178945886520296,
+      "mean_kl": 0.009283094065565397,
+      "median_ms": {
+        "prefix": 480.3259355,
+        "verified": 385.584251
+      },
+      "n": 8835,
+      "prefix": 944,
+      "same_top": 4,
+      "saved_ms": 95.24718050000001,
+      "saving_range": [
+        92.806196,
+        95.76773700000001
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 1
+    },
+    {
+      "accepted": 1814,
+      "issue": "conan-io__conan-13230",
+      "max_kl": 0.0055923774812060584,
+      "mean_kl": 0.0014472531726749825,
+      "median_ms": {
+        "prefix": 224.2821955,
+        "verified": 155.53011199999997
+      },
+      "n": 6674,
+      "prefix": 1920,
+      "same_top": 4,
+      "saved_ms": 68.5940205,
+      "saving_range": [
+        66.538094,
+        73.41477799999998
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 0
+    },
+    {
+      "accepted": 1653,
+      "issue": "conan-io__conan-13230",
+      "max_kl": 0.006118435014247474,
+      "mean_kl": 0.0015317171446608692,
+      "median_ms": {
+        "prefix": 202.739866,
+        "verified": 144.0926685
+      },
+      "n": 6674,
+      "prefix": 2400,
+      "same_top": 4,
+      "saved_ms": 59.22019900000001,
+      "saving_range": [
+        53.61218400000001,
+        61.36065399999998
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 1
+    },
+    {
+      "accepted": 1682,
+      "issue": "pydantic__pydantic-5662",
+      "max_kl": 0.18526098074380237,
+      "mean_kl": 0.07744252219025365,
+      "median_ms": {
+        "prefix": 270.26582199999996,
+        "verified": 201.591882
+      },
+      "n": 9152,
+      "prefix": 3904,
+      "same_top": 3,
+      "saved_ms": 69.15412,
+      "saving_range": [
+        66.424248,
+        70.85307699999998
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 0
+    },
+    {
+      "accepted": 1997,
+      "issue": "pydantic__pydantic-5662",
+      "max_kl": 0.02348884286124797,
+      "mean_kl": 0.008352557794803607,
+      "median_ms": {
+        "prefix": 368.804222,
+        "verified": 283.5647225
+      },
+      "n": 9152,
+      "prefix": 1984,
+      "same_top": 3,
+      "saved_ms": 86.06292450000001,
+      "saving_range": [
+        81.98297200000002,
+        91.16609300000005
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 1
+    },
+    {
+      "accepted": 1348,
+      "issue": "Project-MONAI__MONAI-4775",
+      "max_kl": 0.021232491247169413,
+      "mean_kl": 0.005319125920517111,
+      "median_ms": {
+        "prefix": 264.243905,
+        "verified": 211.844332
+      },
+      "n": 7494,
+      "prefix": 2032,
+      "same_top": 4,
+      "saved_ms": 52.86773849999997,
+      "saving_range": [
+        48.741444,
+        57.42610799999997
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 0
+    },
+    {
+      "accepted": 1968,
+      "issue": "Project-MONAI__MONAI-4775",
+      "max_kl": 0.0025916096419201498,
+      "mean_kl": 0.0006683901516850852,
+      "median_ms": {
+        "prefix": 315.359705,
+        "verified": 236.65982
+      },
+      "n": 7494,
+      "prefix": 944,
+      "same_top": 4,
+      "saved_ms": 78.5558735,
+      "saving_range": [
+        74.99100899999996,
+        86.911227
+      ],
+      "tool": "editor.view",
+      "winning_rounds": 6,
+      "worker": 1
+    }
+  ]
+}

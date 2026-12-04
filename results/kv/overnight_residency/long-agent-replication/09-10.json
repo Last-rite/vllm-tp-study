@@ -1,0 +1,258 @@
+{
+  "candidates": [
+    {
+      "chunk": 10,
+      "id": "1bc01e01865640889c58b9b83c6cf026bf71d9e508b7195960a92e3f3c7f6818",
+      "length": 530,
+      "pos": 83,
+      "repo": "iterative__dvc",
+      "row": 2613,
+      "shard": 9,
+      "task": "iterative__dvc-5064",
+      "unit": "5a78e1211dc995410ef8bf79aba6d86aa4187379667928067860951064dc25f9"
+    },
+    {
+      "chunk": 10,
+      "id": "165b616a4023fab4b6330a18a1dc8692fddc4fff1101dca566de54b97175c0ea",
+      "length": 1179,
+      "pos": 23,
+      "repo": "pydantic__pydantic",
+      "row": 2764,
+      "shard": 9,
+      "task": "pydantic__pydantic-3194",
+      "unit": "2e89af38248f81155f91f1500833b58258e8099b2e9cfb19ea563ed9b4ad3200"
+    },
+    {
+      "chunk": 10,
+      "id": "18465c065cb3cd9733d1cd1bedb61b06ef0eb6f995660501e01dce2ad3831bd7",
+      "length": 323,
+      "pos": 29,
+      "repo": "pydantic__pydantic",
+      "row": 2814,
+      "shard": 9,
+      "task": "pydantic__pydantic-3907",
+      "unit": "993e1ec362ba92899cb4c6cdce279a96936f695e53e2e4ced7c45cf45bf4b9b2"
+    },
+    {
+      "chunk": 10,
+      "id": "00b502db0bfdc70970e0bc6afb58a38093131824bdc7a31ff418e82a036ab8b9",
+      "length": 669,
+      "pos": 39,
+      "repo": "ikamensh__flynt",
+      "row": 2579,
+      "shard": 9,
+      "task": "ikamensh__flynt-163",
+      "unit": "b2bdf3df095d7d40bfec438bc1f57a06b50fb4de1a0282f6bed15962bc4ad3b6"
+    },
+    {
+      "chunk": 10,
+      "id": "24e4d3eb268a66c43385bfa5c7f5b34c9d03b01a06b904e640b79c1730f03965",
+      "length": 1442,
+      "pos": 11,
+      "repo": "planetlabs__planet-client-python",
+      "row": 2725,
+      "shard": 9,
+      "task": "planetlabs__planet-client-python-780",
+      "unit": "d2f9b0c9e0a13e890bf45aa69752053d1a77847b5b885f7095c8147856b05754"
+    },
+    {
+      "chunk": 10,
+      "id": "13a4e7a02709560643f9a345932dd7a81a3811ecb853e4413c6d2ae09ff015e0",
+      "length": 999,
+      "pos": 17,
+      "repo": "planetlabs__planet-client-python",
+      "row": 2725,
+      "shard": 9,
+      "task": "planetlabs__planet-client-python-780",
+      "unit": "a91910963998e7990ab38d6aa164728997222e2d3ab8901daa1144f39304aa53"
+    },
+    {
+      "chunk": 10,
+      "id": "1a0df148e145bcf148eeed73b847e330c777ee5be6b3635cde3f82ba27944016",
+      "length": 442,
+      "pos": 71,
+      "repo": "mjs__imapclient",
+      "row": 2686,
+      "shard": 9,
+      "task": "mjs__imapclient-300",
+      "unit": "60a9060aabed16d9140813c7fae8cd260c976e6ce0d0fd8f8a42f8f39f425cf7"
+    },
+    {
+      "chunk": 10,
+      "id": "330be5d2150b571f56af7cd4acf1ca265bdd03959509a48214d11dbbfdc42ecf",
+      "length": 1050,
+      "pos": 23,
+      "repo": "ikamensh__flynt",
+      "row": 2587,
+      "shard": 9,
+      "task": "ikamensh__flynt-163",
+      "unit": "7c393f3d53998f842e2a1913deb711e08860549c3e2a85205725c94f2f823668"
+    },
+    {
+      "chunk": 10,
+      "id": "182d8d6cc1994ddbd092bdcb2096003c3287606f9996a6d65f8ce785f0227826",
+      "length": 536,
+      "pos": 29,
+      "repo": "iterative__dvc",
+      "row": 2598,
+      "shard": 9,
+      "task": "iterative__dvc-3883",
+      "unit": "2403d5f0a33774b54f8431d598cd5ec6218edabb2df41b644710265d156f45ad"
+    },
+    {
+      "chunk": 10,
+      "id": "1ce8395fbcf9c60773e4de63606068bcbcb856a3166b1a150d394d82a1d07709",
+      "length": 332,
+      "pos": 39,
+      "repo": "iterative__dvc",
+      "row": 2638,
+      "shard": 9,
+      "task": "iterative__dvc-6933",
+      "unit": "bb5bedbeb2409efcd21e32dd76d8a4ee1ee7d80afe1a33111117654d5927b02c"
+    }
+  ],
+  "chunk": 10,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3449,
+        "arrivals": 8812,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 29,
+        "dual_changed": 9,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "ikamensh__flynt",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "ikamensh__flynt-163",
+        "pydantic__pydantic-3194"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3449,
+        "arrivals": 8812,
+        "at_least_1024_rows": 30,
+        "distinct_origins": 755,
+        "dual_changed": 114,
+        "outside_prefix": 295
+      },
+      "repositories": [
+        "ikamensh__flynt",
+        "iterative__dvc",
+        "mjs__imapclient",
+        "omry__omegaconf",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "ikamensh__flynt-163",
+        "iterative__dvc-3883",
+        "iterative__dvc-5064",
+        "iterative__dvc-6933",
+        "mjs__imapclient-300",
+        "omry__omegaconf-53",
+        "pydantic__pydantic-2183",
+        "pydantic__pydantic-3194",
+        "pydantic__pydantic-3907"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3449,
+        "arrivals": 8812,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 14,
+        "dual_changed": 5,
+        "outside_prefix": 14
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-3194"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3449,
+        "arrivals": 8812,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 607,
+        "dual_changed": 125,
+        "outside_prefix": 336
+      },
+      "repositories": [
+        "ikamensh__flynt",
+        "iterative__dvc",
+        "mjs__imapclient",
+        "planetlabs__planet-client-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "ikamensh__flynt-163",
+        "iterative__dvc-3883",
+        "iterative__dvc-5064",
+        "iterative__dvc-6933",
+        "mjs__imapclient-300",
+        "planetlabs__planet-client-python-780",
+        "pydantic__pydantic-3194",
+        "pydantic__pydantic-3907"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3449,
+        "arrivals": 8812,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 25,
+        "dual_changed": 4,
+        "outside_prefix": 23
+      },
+      "repositories": [
+        "ikamensh__flynt",
+        "marshmallow-code__apispec",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "ikamensh__flynt-163",
+        "marshmallow-code__apispec-672",
+        "pydantic__pydantic-3194"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3449,
+        "arrivals": 8812,
+        "at_least_1024_rows": 31,
+        "distinct_origins": 538,
+        "dual_changed": 112,
+        "outside_prefix": 272
+      },
+      "repositories": [
+        "ikamensh__flynt",
+        "iterative__dvc",
+        "omry__omegaconf",
+        "planetlabs__planet-client-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "ikamensh__flynt-163",
+        "iterative__dvc-3883",
+        "iterative__dvc-5064",
+        "omry__omegaconf-53",
+        "planetlabs__planet-client-python-780",
+        "pydantic__pydantic-3194",
+        "pydantic__pydantic-3907"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "2ed293e2144b05b9edf7045d3e3b9fe37ee6b03f15d69a9ff265fea4c37bbce5",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

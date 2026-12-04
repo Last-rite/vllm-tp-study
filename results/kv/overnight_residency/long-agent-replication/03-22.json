@@ -1,0 +1,237 @@
+{
+  "candidates": [
+    {
+      "chunk": 22,
+      "id": "00634abf80a1077320be5d234a64a26981f85e532bbe3a927a5cef55067d33a8",
+      "length": 1037,
+      "pos": 41,
+      "repo": "iterative__dvc",
+      "row": 5764,
+      "shard": 3,
+      "task": "iterative__dvc-7845",
+      "unit": "72dcc6550ca204466ed172295354e01bad3db1ff72562709172b40580d1794d7"
+    },
+    {
+      "chunk": 22,
+      "id": "00074147811d57ddd74f3ea3a30051d320a39bab46175f6f60d99e21822c2dc8",
+      "length": 548,
+      "pos": 97,
+      "repo": "iterative__dvc",
+      "row": 5804,
+      "shard": 3,
+      "task": "iterative__dvc-8623",
+      "unit": "bd887e63a838fd636cc1a617a8f29b49a2ee66b397413af986a2fd4d545a7300"
+    },
+    {
+      "chunk": 22,
+      "id": "0d616753e37a26591f8308e88970f933263e82093daacea36f2982f9994e156f",
+      "length": 291,
+      "pos": 63,
+      "repo": "iterative__dvc",
+      "row": 5780,
+      "shard": 3,
+      "task": "iterative__dvc-7845",
+      "unit": "e6620363cac08007d9c7a4bb4bcb04fc63cab96a0568a2a4e127650edd74bfda"
+    },
+    {
+      "chunk": 22,
+      "id": "28db6759d7ea505298b44c236fcfa2e287de8d5065924f428798748c6f8d4575",
+      "length": 993,
+      "pos": 25,
+      "repo": "epogrebnyak__weo-reader",
+      "row": 5706,
+      "shard": 3,
+      "task": "epogrebnyak__weo-reader-12",
+      "unit": "e4ff4ede4879de20e03d7b13d6d46160425120086e4a8c2334d468949a4d1d88"
+    },
+    {
+      "chunk": 22,
+      "id": "001ea47351de6ea5afed909bf4e152a46048b6626a6f40c9c879bdc58f83b0f8",
+      "length": 1069,
+      "pos": 21,
+      "repo": "lightstep__lightstep-tracer-python",
+      "row": 5874,
+      "shard": 3,
+      "task": "lightstep__lightstep-tracer-python-109",
+      "unit": "f500fdd71419bd8143b917f489e9983061dfd35a655fb4adfc077384d970bb76"
+    },
+    {
+      "chunk": 22,
+      "id": "71749e8f2540ca88e786ca86a0239e535014a05736d5f5aec90c363f5bd3f092",
+      "length": 1151,
+      "pos": 19,
+      "repo": "beetbox__confuse",
+      "row": 5657,
+      "shard": 3,
+      "task": "beetbox__confuse-78",
+      "unit": "3067204981eddb5a68a8dfbc3256b3322e1ccbb222ee68f657dad3437fd4ea10"
+    },
+    {
+      "chunk": 22,
+      "id": "8c7c047b28664f42b8f11855863cfae80afa474771560e4a5f9af0062366c270",
+      "length": 715,
+      "pos": 41,
+      "repo": "marcosschroh__dataclasses-avroschema",
+      "row": 5877,
+      "shard": 3,
+      "task": "marcosschroh__dataclasses-avroschema-244",
+      "unit": "d1a9cce0e26d96ee28ae0034797f99d8cfdc676e8cd5b3d0a88d2a97571126ae"
+    },
+    {
+      "chunk": 22,
+      "id": "187d541e3bc5d449f94a3fae37e7fef27ec9ff162e51f792c974c6de9ada3745",
+      "length": 1131,
+      "pos": 9,
+      "repo": "iterative__dvc",
+      "row": 5796,
+      "shard": 3,
+      "task": "iterative__dvc-8623",
+      "unit": "cb12e66e138afd6ea7cadfd130783570c10a9062de989007f6b4c82270b530c0"
+    },
+    {
+      "chunk": 22,
+      "id": "cb7ca095737a550cb3934cfe587f4475fc3827abcb8c39cfbf7e9c9af027a8fb",
+      "length": 552,
+      "pos": 15,
+      "repo": "lightstep__lightstep-tracer-python",
+      "row": 5865,
+      "shard": 3,
+      "task": "lightstep__lightstep-tracer-python-109",
+      "unit": "302a403462f2449dd3fd53c424958aaa2b38e7200ea0f8b8e2aa75d6684d3f83"
+    }
+  ],
+  "chunk": 22,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2775,
+        "arrivals": 9227,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 38,
+        "dual_changed": 15,
+        "outside_prefix": 30
+      },
+      "repositories": [
+        "iterative__dvc",
+        "lightstep__lightstep-tracer-python"
+      ],
+      "tasks": [
+        "iterative__dvc-7845",
+        "lightstep__lightstep-tracer-python-109"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2775,
+        "arrivals": 9227,
+        "at_least_1024_rows": 50,
+        "distinct_origins": 473,
+        "dual_changed": 111,
+        "outside_prefix": 251
+      },
+      "repositories": [
+        "beetbox__confuse",
+        "epogrebnyak__weo-reader",
+        "iterative__dvc",
+        "lightstep__lightstep-tracer-python",
+        "marcosschroh__dataclasses-avroschema"
+      ],
+      "tasks": [
+        "beetbox__confuse-78",
+        "epogrebnyak__weo-reader-12",
+        "iterative__dvc-7845",
+        "iterative__dvc-8623",
+        "iterative__dvc-9725",
+        "lightstep__lightstep-tracer-python-109",
+        "marcosschroh__dataclasses-avroschema-244"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2775,
+        "arrivals": 9227,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 50,
+        "dual_changed": 19,
+        "outside_prefix": 30
+      },
+      "repositories": [
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "iterative__dvc-7845",
+        "iterative__dvc-8623"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2775,
+        "arrivals": 9227,
+        "at_least_1024_rows": 83,
+        "distinct_origins": 544,
+        "dual_changed": 160,
+        "outside_prefix": 352
+      },
+      "repositories": [
+        "beetbox__confuse",
+        "epogrebnyak__weo-reader",
+        "iterative__dvc",
+        "lightstep__lightstep-tracer-python",
+        "marcosschroh__dataclasses-avroschema"
+      ],
+      "tasks": [
+        "beetbox__confuse-78",
+        "epogrebnyak__weo-reader-12",
+        "iterative__dvc-7845",
+        "iterative__dvc-8623",
+        "lightstep__lightstep-tracer-python-109",
+        "marcosschroh__dataclasses-avroschema-244"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2775,
+        "arrivals": 9227,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 25,
+        "dual_changed": 7,
+        "outside_prefix": 25
+      },
+      "repositories": [
+        "iterative__dvc",
+        "lightstep__lightstep-tracer-python"
+      ],
+      "tasks": [
+        "iterative__dvc-7845",
+        "lightstep__lightstep-tracer-python-109"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2775,
+        "arrivals": 9227,
+        "at_least_1024_rows": 39,
+        "distinct_origins": 449,
+        "dual_changed": 93,
+        "outside_prefix": 242
+      },
+      "repositories": [
+        "epogrebnyak__weo-reader",
+        "iterative__dvc",
+        "lightstep__lightstep-tracer-python"
+      ],
+      "tasks": [
+        "epogrebnyak__weo-reader-12",
+        "iterative__dvc-7845",
+        "iterative__dvc-8623",
+        "lightstep__lightstep-tracer-python-109"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "991e5ca5a84733e9a8210a5546251ee4d8b633411ef432ca2d61143c04737099",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

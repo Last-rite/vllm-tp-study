@@ -1,0 +1,110 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7035,
+        "dense_near_full": 1965,
+        "dense_reusable_tokens": 2131984,
+        "eligible_span": 305,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 133,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 8,
+        "1": 7,
+        "2": 7
+      },
+      "changed_tasks": {
+        "0": [
+          "Abjad__abjad-ext-nauert-24",
+          "Azure__WALinuxAgent-1105",
+          "CycloneDX__cyclonedx-python-367",
+          "Electrostatics__mmcif_pdbx-27"
+        ],
+        "1": [
+          "Abjad__abjad-ext-nauert-24",
+          "Azure__WALinuxAgent-1105",
+          "CycloneDX__cyclonedx-python-367",
+          "Electrostatics__mmcif_pdbx-27"
+        ],
+        "2": [
+          "Abjad__abjad-ext-nauert-24",
+          "Electrostatics__mmcif_pdbx-27"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7035,
+        "dense_near_full": 1965,
+        "dense_reusable_tokens": 2131984,
+        "eligible_span": 305,
+        "exact_history": 32,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 106,
+        "two_distinct_nontarget": 54,
+        "two_local_origins": 78
+      }
+    }
+  },
+  "families": {
+    "12284f33a631427528153db1b0b9e7d59bb391b6154df8230ea983bca749e4eb": {
+      "prior_count": 2,
+      "repo": "Abjad__abjad-ext-nauert",
+      "task": "Abjad__abjad-ext-nauert-24",
+      "unit": "edca02e8b600bf97aa9c683b3cc5d1f8ef88ed520cc40e1d0d8cc538b4b52cdd"
+    },
+    "150404402d13249771a0af2645a777909fff47a7955f0fb2461182606c25b554": {
+      "prior_count": 2,
+      "repo": "Electrostatics__mmcif_pdbx",
+      "task": "Electrostatics__mmcif_pdbx-27",
+      "unit": "9a90db92ce2aa2efd610f6004f26dbe1fb05f08d0208839c535ce901ee26c917"
+    },
+    "1b951d981180b169ee9c29d8865d0f9dc5525009eb063d1a52b193155563a0a5": {
+      "prior_count": 1,
+      "repo": "Azure__WALinuxAgent",
+      "task": "Azure__WALinuxAgent-1105",
+      "unit": "8bc35f18cbbac654d49e5f57985aab35efacd1277a3241f968e47bceb0605f69"
+    },
+    "3611965e00cd44eaaadbb6cd7cf8970afb3e0b4313fe73887fec2f8a79e966d6": {
+      "prior_count": 1,
+      "repo": "CycloneDX__cyclonedx-python",
+      "task": "CycloneDX__cyclonedx-python-367",
+      "unit": "694a157870f87cd57e716ae59127a87496bcafa2e01f7b6f7eb6a3020068b0e2"
+    },
+    "3db617d0e7b795767639578f0c12b39721798bbb2fa3f67c48a8be7daff58f4e": {
+      "prior_count": 1,
+      "repo": "Abjad__abjad-ext-nauert",
+      "task": "Abjad__abjad-ext-nauert-24",
+      "unit": "edca02e8b600bf97aa9c683b3cc5d1f8ef88ed520cc40e1d0d8cc538b4b52cdd"
+    },
+    "5a06c3b01b92ab97786dea6e694f9658925e9148931eb398eebce356432d6cba": {
+      "prior_count": 1,
+      "repo": "Electrostatics__mmcif_pdbx",
+      "task": "Electrostatics__mmcif_pdbx-27",
+      "unit": "9a90db92ce2aa2efd610f6004f26dbe1fb05f08d0208839c535ce901ee26c917"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "95b83fd11cf4355f059ea46e480e3187b78d5b32acaa5ac9456b7b5f3604c130",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 14,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

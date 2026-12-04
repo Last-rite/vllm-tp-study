@@ -1,0 +1,81 @@
+{
+  "bounds": {
+    "affinity": {
+      "arrivals": 1262631,
+      "both": 66,
+      "exact": 2,
+      "one": 37,
+      "optimistic_curve_saving_us_all_arrivals": {
+        "including_exact": 1.1938307510270225,
+        "one_or_two_changed_histories": 1.1710911176741268,
+        "only_two_changed_histories": 0.7504079006455571
+      }
+    },
+    "round_robin": {
+      "arrivals": 1262631,
+      "both": 2946,
+      "exact": 38,
+      "one": 1657,
+      "optimistic_curve_saving_us_all_arrivals": {
+        "including_exact": 52.76731919539439,
+        "one_or_two_changed_histories": 52.33526616168938,
+        "only_two_changed_histories": 33.49547992881532
+      }
+    }
+  },
+  "caveat": "Upper bounds for the tabulated 1024-token service model on frozen placement sequences. No queue feedback or observation of deployment cost.",
+  "coverage_sources": {
+    "A": "df05b1d515daad09748daad53544f72f27281e8bec3eec62d15440284dc52718",
+    "B": "88d01ecf52c24babf0ccf61a4e32208a7f0d1ef85051d952c904ebc291fbe149"
+  },
+  "curve_calibration": {
+    "accepted": true,
+    "linear_mae": 0.3023108177757138,
+    "lookup_mae": 0.04050160215053787,
+    "minimum": 604,
+    "points": 421,
+    "validation_points": 94
+  },
+  "curve_max_ms": 56.02682,
+  "curve_min_ms": 41.670936999999995,
+  "device": "ff0e27a8a098df0142f2c6fbb9bd8ec6ac69943dbb39609aa19a0eba36659cb2",
+  "maximum_difference_ms": 14.355883000000006,
+  "paired_error_components": {
+    "carry": {
+      "absolute_donor_mae": 28.414683948863637,
+      "common_rmse": 37.01425990321167,
+      "distinct_time_pairs": 87,
+      "half_difference_rmse": 32.02039133351483,
+      "rule_overhead_free_excess_ms": 0.41331930681818163,
+      "signed_gap_mae": 39.454486268939384,
+      "signed_row_order_correct": 63,
+      "signed_time_order_correct": 60,
+      "target_distinct_rows": 87,
+      "tasks": 88
+    },
+    "history": {
+      "absolute_donor_mae": 27.554332386363637,
+      "common_rmse": 33.604141811821826,
+      "distinct_time_pairs": 87,
+      "half_difference_rmse": 28.01530600218125,
+      "rule_overhead_free_excess_ms": 0.3002125795454543,
+      "signed_gap_mae": 34.817471590909086,
+      "signed_row_order_correct": 65,
+      "signed_time_order_correct": 62,
+      "target_distinct_rows": 87,
+      "tasks": 88
+    },
+    "metadata": {
+      "absolute_donor_mae": 38.825284090909086,
+      "common_rmse": 43.58594730061473,
+      "distinct_time_pairs": 87,
+      "half_difference_rmse": 17.539462765006224,
+      "rule_overhead_free_excess_ms": 0.08000542045454533,
+      "signed_gap_mae": 23.336884469696965,
+      "signed_row_order_correct": 75,
+      "signed_time_order_correct": 69,
+      "target_distinct_rows": 87,
+      "tasks": 88
+    }
+  }
+}

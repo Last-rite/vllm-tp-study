@@ -1,0 +1,252 @@
+{
+  "candidates": [
+    {
+      "chunk": 22,
+      "id": "27db6e3c6238df7f286fdb44c3a9bb128b7217335b5cf9ebf369cc42ad20eadf",
+      "length": 1127,
+      "pos": 21,
+      "repo": "pydantic__pydantic",
+      "row": 5635,
+      "shard": 7,
+      "task": "pydantic__pydantic-4484",
+      "unit": "89f04912851235f307257e9f2c8f7388db09fb24030b904055288055bf39f515"
+    },
+    {
+      "chunk": 22,
+      "id": "d1d8197e66d7ad05546a58304d56c7a84ecbf727def011cc4d265059678a586c",
+      "length": 437,
+      "pos": 93,
+      "repo": "EdinburghGenomics__pyclarity-lims",
+      "row": 5885,
+      "shard": 7,
+      "task": "EdinburghGenomics__pyclarity-lims-19",
+      "unit": "1ccf1322ef52bacc178a9b6efc23c5d3e7c42f3bc07a011710eedf969b8c7989"
+    },
+    {
+      "chunk": 22,
+      "id": "3142de53e51615752f8de7b13e31caab373a98dbd94b84e1076bf700570d8f45",
+      "length": 1040,
+      "pos": 9,
+      "repo": "Backblaze__B2_Command_Line_Tool",
+      "row": 5856,
+      "shard": 7,
+      "task": "Backblaze__B2_Command_Line_Tool-488",
+      "unit": "f64971d7777d3326b942583cd6b06d56a034700fbb04810b00b2612eedac8dcb"
+    },
+    {
+      "chunk": 22,
+      "id": "2a4e5e7cf309b5aa0f3efe30d6bd677569dd1bbb92f13a5f07336bb595136930",
+      "length": 1070,
+      "pos": 97,
+      "repo": "valohai__valohai-yaml",
+      "row": 5797,
+      "shard": 7,
+      "task": "valohai__valohai-yaml-94",
+      "unit": "075bffb8ec5d657076e913a2d9d8cb306c125b73cdc4ba127dada1c031a21d1d"
+    },
+    {
+      "chunk": 22,
+      "id": "07483ca40c6e59626b84d3d19452ef13e056f3d3049c23484ae3ced0bf4928ba",
+      "length": 550,
+      "pos": 41,
+      "repo": "spencerahill__aospy",
+      "row": 5715,
+      "shard": 7,
+      "task": "spencerahill__aospy-232",
+      "unit": "e5a787e05dd480f24a073f2988bd0449a5bae2ba15a979934d05901e07cb7ffa"
+    },
+    {
+      "chunk": 22,
+      "id": "138cdb6e95d4fe209a936bc1c376a341d41b43d7b3face112a33097954e71fab",
+      "length": 257,
+      "pos": 51,
+      "repo": "tobymao__sqlglot",
+      "row": 5754,
+      "shard": 7,
+      "task": "tobymao__sqlglot-1944",
+      "unit": "986d3f4edbf983572f37c0a8fc4edc022efb4327b2f4203823af28665084d85b"
+    },
+    {
+      "chunk": 22,
+      "id": "26a87ba727b6eb68a3f10a69ad04c350bb7aedcfcd09f76cd6cd18522c58ed8e",
+      "length": 258,
+      "pos": 75,
+      "repo": "tox-dev__tox-docker",
+      "row": 5774,
+      "shard": 7,
+      "task": "tox-dev__tox-docker-19",
+      "unit": "def1e90567839ee7a725fd5bf376426edc24479956de5c082b44399ab981c49c"
+    },
+    {
+      "chunk": 22,
+      "id": "037cab84328f92269d2338c8913f031d83de3e1667bc1c7b40260b87584ae198",
+      "length": 783,
+      "pos": 75,
+      "repo": "valohai__valohai-yaml",
+      "row": 5789,
+      "shard": 7,
+      "task": "valohai__valohai-yaml-94",
+      "unit": "b3fa33bc1fc3923d2ac182b3a8ce280f0cf6914617be8723252402b261f97305"
+    },
+    {
+      "chunk": 22,
+      "id": "4ff1cb8391503abf429e5bc8a3383b6afb7417f312246353ba9b409fb4731907",
+      "length": 691,
+      "pos": 73,
+      "repo": "tobymao__sqlglot",
+      "row": 5770,
+      "shard": 7,
+      "task": "tobymao__sqlglot-3162",
+      "unit": "a575bc2d5b4253b50f0f25e1808539875c188318d92ac8da1e7fd6355971538a"
+    }
+  ],
+  "chunk": 22,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2632,
+        "arrivals": 7849,
+        "at_least_1024_rows": 16,
+        "distinct_origins": 56,
+        "dual_changed": 16,
+        "outside_prefix": 33
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "spencerahill__aospy"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4484",
+        "spencerahill__aospy-232"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2632,
+        "arrivals": 7849,
+        "at_least_1024_rows": 31,
+        "distinct_origins": 351,
+        "dual_changed": 55,
+        "outside_prefix": 166
+      },
+      "repositories": [
+        "AmiiThinks__driving_gridworld",
+        "Backblaze__B2_Command_Line_Tool",
+        "pydantic__pydantic",
+        "reframe-hpc__reframe",
+        "spencerahill__aospy",
+        "tobymao__sqlglot",
+        "tox-dev__tox-docker",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "AmiiThinks__driving_gridworld-13",
+        "Backblaze__B2_Command_Line_Tool-488",
+        "pydantic__pydantic-4484",
+        "reframe-hpc__reframe-2544",
+        "spencerahill__aospy-232",
+        "tobymao__sqlglot-1944",
+        "tobymao__sqlglot-3162",
+        "tox-dev__tox-docker-19",
+        "valohai__valohai-yaml-94"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2632,
+        "arrivals": 7849,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 6,
+        "dual_changed": 2,
+        "outside_prefix": 6
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4484"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2632,
+        "arrivals": 7849,
+        "at_least_1024_rows": 45,
+        "distinct_origins": 343,
+        "dual_changed": 66,
+        "outside_prefix": 191
+      },
+      "repositories": [
+        "Backblaze__B2_Command_Line_Tool",
+        "EdinburghGenomics__pyclarity-lims",
+        "pydantic__pydantic",
+        "spencerahill__aospy",
+        "tobymao__sqlglot",
+        "tox-dev__tox-docker",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "Backblaze__B2_Command_Line_Tool-488",
+        "EdinburghGenomics__pyclarity-lims-19",
+        "pydantic__pydantic-4484",
+        "spencerahill__aospy-232",
+        "tobymao__sqlglot-1944",
+        "tobymao__sqlglot-3162",
+        "tox-dev__tox-docker-19",
+        "valohai__valohai-yaml-94"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2632,
+        "arrivals": 7849,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 23,
+        "dual_changed": 7,
+        "outside_prefix": 17
+      },
+      "repositories": [
+        "Backblaze__B2_Command_Line_Tool",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "Backblaze__B2_Command_Line_Tool-488",
+        "pydantic__pydantic-4484"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2632,
+        "arrivals": 7849,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 348,
+        "dual_changed": 35,
+        "outside_prefix": 162
+      },
+      "repositories": [
+        "AmiiThinks__driving_gridworld",
+        "pydantic__pydantic",
+        "reframe-hpc__reframe",
+        "spencerahill__aospy",
+        "tobymao__sqlglot",
+        "valohai__valohai-yaml",
+        "wbond__asn1crypto"
+      ],
+      "tasks": [
+        "AmiiThinks__driving_gridworld-13",
+        "pydantic__pydantic-4484",
+        "reframe-hpc__reframe-2544",
+        "spencerahill__aospy-232",
+        "tobymao__sqlglot-1944",
+        "valohai__valohai-yaml-94",
+        "wbond__asn1crypto-271"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "251e99a200b36da0bc13d7e8e527beeec1853c9e8f3dc9f6e68daf4702e7ef5f",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 7,
+  "source": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

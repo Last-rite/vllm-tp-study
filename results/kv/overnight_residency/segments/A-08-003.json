@@ -1,0 +1,103 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6121,
+        "dense_near_full": 1434,
+        "dense_reusable_tokens": 1599120,
+        "eligible_span": 461,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 171,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 6,
+        "2": 4
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-8204",
+          "iterative__dvc-9356",
+          "oasis-open__cti-python-stix2-470",
+          "palantir__python-language-server-220"
+        ],
+        "1": [
+          "iterative__dvc-8204",
+          "oasis-open__cti-python-stix2-470",
+          "palantir__python-language-server-220"
+        ],
+        "2": [
+          "oasis-open__cti-python-stix2-470",
+          "palantir__python-language-server-220"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6121,
+        "dense_near_full": 1434,
+        "dense_reusable_tokens": 1599120,
+        "eligible_span": 461,
+        "exact_history": 73,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 148,
+        "two_distinct_nontarget": 87,
+        "two_local_origins": 138
+      }
+    }
+  },
+  "families": {
+    "096c24e32cce3aa5735212357e8d9efe7cd613e2f79fc82213e96eb276a618e4": {
+      "prior_count": 2,
+      "repo": "palantir__python-language-server",
+      "task": "palantir__python-language-server-220",
+      "unit": "bc1054f02fefd1d06f94db6e0896cabf90ab966e81094e095e5102b0ff325974"
+    },
+    "2ebadf0a86d70608594922c4818a58bbdf51dccab4ffbb21af21ddae2d40d9a5": {
+      "prior_count": 1,
+      "repo": "palantir__python-language-server",
+      "task": "palantir__python-language-server-220",
+      "unit": "bc1054f02fefd1d06f94db6e0896cabf90ab966e81094e095e5102b0ff325974"
+    },
+    "39137c5fc9374496e310ecb474a8a4f04880355c94887c293cf5924d11558907": {
+      "prior_count": 1,
+      "repo": "oasis-open__cti-python-stix2",
+      "task": "oasis-open__cti-python-stix2-470",
+      "unit": "145eddf984be38030650e4b51c28fd2baf85d8d49ea10ffa5b79562587dde93d"
+    },
+    "40fb2b42bea4c8c9e7c1d210a5983ce7b964fc9ac04e7b0d110f54ae446e655b": {
+      "prior_count": 2,
+      "repo": "oasis-open__cti-python-stix2",
+      "task": "oasis-open__cti-python-stix2-470",
+      "unit": "145eddf984be38030650e4b51c28fd2baf85d8d49ea10ffa5b79562587dde93d"
+    },
+    "f8541d61b5dfd312c620fe964352b19318aa4c468bd5e2358d86f78aacc7a4b5": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8204",
+      "unit": "d7d3e02bdb2fd45988dcdfc191598bc574624ecc21a2320b34ea365acd5dba58"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "f25c1ac5a974f760675fa31616571cff23f8cd43de441466260360f130fd156d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 3,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

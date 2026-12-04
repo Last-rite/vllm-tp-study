@@ -1,0 +1,140 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7549,
+        "dense_near_full": 1467,
+        "dense_reusable_tokens": 1607232,
+        "eligible_span": 819,
+        "exact_history": 20,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 383,
+        "two_distinct_nontarget": 21,
+        "two_local_origins": 23
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 14,
+        "1": 34,
+        "2": 29
+      },
+      "changed_tasks": {
+        "0": [
+          "getsentry__responses-485",
+          "iterative__dvc-2142",
+          "iterative__dvc-3337",
+          "iterative__dvc-5148",
+          "iterative__dvc-7618",
+          "iterative__dvc-7937"
+        ],
+        "1": [
+          "getsentry__responses-485",
+          "iterative__dvc-2142",
+          "iterative__dvc-3337",
+          "iterative__dvc-5148",
+          "iterative__dvc-8882"
+        ],
+        "2": [
+          "getsentry__responses-485",
+          "iterative__dvc-2142",
+          "iterative__dvc-3337",
+          "iterative__dvc-5148",
+          "iterative__dvc-8882"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7549,
+        "dense_near_full": 1467,
+        "dense_reusable_tokens": 1607232,
+        "eligible_span": 819,
+        "exact_history": 79,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 292,
+        "two_distinct_nontarget": 162,
+        "two_local_origins": 247
+      }
+    }
+  },
+  "families": {
+    "03f6994790ccebba794b57726d8c22b4b54d014eadf2d06f2550682185268de8": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5148",
+      "unit": "54ffb6d5a87ae72189efaab3959ae097b42a9b9c3d1cd0f666f8c30882be2ba9"
+    },
+    "11c0c3bd8237ca3344b43ba516af0a574610cf70a6e69ed78d3d6114c127e479": {
+      "prior_count": 2,
+      "repo": "getsentry__responses",
+      "task": "getsentry__responses-485",
+      "unit": "fe599e293019a26d80f5977eaaff1ee58fb3b659d86cef972cc85dce06808d54"
+    },
+    "1511b91d68b5c71bfb12212044c5826001c54d608fbe2a2f529545ff7f6ddea9": {
+      "prior_count": 1,
+      "repo": "getsentry__responses",
+      "task": "getsentry__responses-485",
+      "unit": "fe599e293019a26d80f5977eaaff1ee58fb3b659d86cef972cc85dce06808d54"
+    },
+    "238108e38eb1d835970790cbd81d3e324cc4ab7bbce98254737b303c5f9d1957": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5148",
+      "unit": "54ffb6d5a87ae72189efaab3959ae097b42a9b9c3d1cd0f666f8c30882be2ba9"
+    },
+    "3599987acfd079c9fad530203c1f2153cb29df9f9e4a70e85cf001f3716233d4": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8882",
+      "unit": "e7b04ee33a82c506c605a12fff41c61c9299d0bb98fd6205e681d612c09881b4"
+    },
+    "6f1db305017544eba77d1a40a0f0d897176cd6089c683d1900a3b7a7015a027a": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3337",
+      "unit": "6c5fb01395696ef6f5f1e55f6df84b0dd413eb22e3219cbb20fba1d8f19f5552"
+    },
+    "81632f145f7f6b79c04ff5343399ebd280c755c0c66173f330c87cbb094debd2": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3337",
+      "unit": "6cccd4cb6fa62cc1f12ac08a17729d5f582964da7882f776eb215a6d3d6ac299"
+    },
+    "9658ea980971ea94b3d6061409c78e4575bb6c5d119f85460786f14acc6d6935": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8882",
+      "unit": "e7b04ee33a82c506c605a12fff41c61c9299d0bb98fd6205e681d612c09881b4"
+    },
+    "d3188eead971228fba6e5038cde50bcc8775373c6fb52103762a26621247d858": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2142",
+      "unit": "84bacb95e93e2e4e6bf0ee65850730b06838c83078377a2bf2563b6e7594650d"
+    },
+    "e5d3c5078558bac07b50de4a11bf31a9d727077342c48a5ed5b063bd25553a5b": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2142",
+      "unit": "84bacb95e93e2e4e6bf0ee65850730b06838c83078377a2bf2563b6e7594650d"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "cfcd707924b2cc4d34d55b2a01c871a9805e00d385c218e375d941fd9a56e5cc",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 25,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

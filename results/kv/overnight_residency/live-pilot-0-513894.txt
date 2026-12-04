@@ -1,0 +1,28 @@
+router.json.gz: OK
+worker-0.json.gz: OK
+worker-1.json.gz: OK
+live_pilot.sbatch: OK
+kv_executor.py: OK
+kv_live_pilot.py: OK
+kv_packed_prefill.py: OK
+kv_long_dispatch.py: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, GPU-da46a9c5-e985-f3f3-3c81-649a2625cca9, 81559 MiB, 345 MHz
+NVIDIA H100 80GB HBM3, GPU-374d8b2a-c237-0992-5360-68493f9c8c1b, 81559 MiB, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9092.59it/s]
+Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9574.56it/s]
+block 0 seed 72631 mse 64
+block 1 seed 72631 signed_metadata 64
+block 2 seed 72632 signed_metadata 64
+block 3 seed 72632 mse 64
+block 4 seed 72633 mse 64
+block 5 seed 72633 signed_metadata 64

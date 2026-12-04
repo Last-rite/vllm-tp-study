@@ -1,0 +1,79 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 5687,
+        "dense_near_full": 1344,
+        "dense_reusable_tokens": 1466016,
+        "eligible_span": 718,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 334,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        39,
+        59
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 25,
+        "two_after_prefix": 86
+      },
+      "funnel": {
+        "arrivals": 5687,
+        "dense_near_full": 1344,
+        "dense_reusable_tokens": 1466016,
+        "eligible_span": 718,
+        "exact_history": 8,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 245,
+        "two_distinct_nontarget": 96,
+        "two_local_origins": 169
+      },
+      "peak_records_per_worker": [
+        27,
+        32
+      ],
+      "tasks": {
+        "changed_multi": [
+          "pydantic__pydantic-3847",
+          "python-babel__flask-babel-230"
+        ],
+        "two_after_prefix": [
+          "marcosschroh__dataclasses-avroschema-244",
+          "metov__openeditor-4",
+          "pydantic__pydantic-3847",
+          "python-babel__flask-babel-230"
+        ]
+      }
+    }
+  },
+  "families": {
+    "0544989c69c2f8f4746905ecc5d220a9fe0786be6fce718ff161a3b9aa2cacd0": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-3847",
+      "unit": "72524a6554e999b82f150e0a8c1b764bd5893418b5fd57fe1c4e2db0eb291c5b"
+    },
+    "10468265287c6297c8c7cf38024d7f87787610cd9c466ad1cb483a94d161585e": {
+      "prior_count": 2,
+      "repo": "python-babel__flask-babel",
+      "task": "python-babel__flask-babel-230",
+      "unit": "7f122a880e637a20b0deacaf36ba09b0b69ba622e53392d0a1b95010fdd045ed"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "a4ca04c8cecaef3b618150c1fcadc5435e9bc9c65c3518fbf1acc7146a27fd3b",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 23,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

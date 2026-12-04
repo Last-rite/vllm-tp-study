@@ -1,0 +1,91 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 4555,
+        "dense_near_full": 933,
+        "dense_reusable_tokens": 1024576,
+        "eligible_span": 287,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 34,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 0,
+        "1": 2,
+        "2": 11
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "mhostetter__galois-361",
+          "mie-lab__trackintel-408"
+        ],
+        "2": [
+          "mhostetter__galois-361",
+          "mie-lab__trackintel-408"
+        ]
+      },
+      "funnel": {
+        "arrivals": 4555,
+        "dense_near_full": 933,
+        "dense_reusable_tokens": 1024576,
+        "eligible_span": 287,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 24,
+        "two_distinct_nontarget": 13,
+        "two_local_origins": 15
+      }
+    }
+  },
+  "families": {
+    "135b70398a64cf8fa272f98e81266d06cb52928f1f3e30dbe6bc44c30f00e8c0": {
+      "prior_count": 2,
+      "repo": "mie-lab__trackintel",
+      "task": "mie-lab__trackintel-408",
+      "unit": "063ce0cd8a51238f5a4776880bd31c73696b8dec054628615a722eef615f503a"
+    },
+    "303f367d32e4ee1b4536eae038cf0c0b81f4d4ffbe27d1b3bc55db9003a40309": {
+      "prior_count": 2,
+      "repo": "mhostetter__galois",
+      "task": "mhostetter__galois-361",
+      "unit": "ba7ea7f6dfcb88865449a9fbe69a225cf7480acc93532dde75dc8f8bdc126701"
+    },
+    "cfdffef3efa2322638433f4418724eb7a0a7b59e7502af35d98948a500fae6d9": {
+      "prior_count": 1,
+      "repo": "mhostetter__galois",
+      "task": "mhostetter__galois-361",
+      "unit": "ba7ea7f6dfcb88865449a9fbe69a225cf7480acc93532dde75dc8f8bdc126701"
+    },
+    "d59127e579e598ce22182eb3ae3bff254fea1a8fc8a3d16620cc5b22dadb0861": {
+      "prior_count": 1,
+      "repo": "mie-lab__trackintel",
+      "task": "mie-lab__trackintel-408",
+      "unit": "063ce0cd8a51238f5a4776880bd31c73696b8dec054628615a722eef615f503a"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "969395b618377f71941e3ca97a93d8a000ea4299387c991e68e791fd5eb327f3",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 0,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

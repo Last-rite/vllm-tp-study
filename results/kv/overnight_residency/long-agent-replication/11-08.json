@@ -1,0 +1,205 @@
+{
+  "candidates": [
+    {
+      "chunk": 8,
+      "id": "296ad69b4ff001982a772ad18dd550aeddc44568da69783adf8a19ff19094180",
+      "length": 535,
+      "pos": 25,
+      "repo": "scrapy__w3lib",
+      "row": 2172,
+      "shard": 11,
+      "task": "scrapy__w3lib-136",
+      "unit": "6e92a892ea37fbda2c23d1b7d3237eb64a2bbe5045699b74f57ffb8bb163fd50"
+    },
+    {
+      "chunk": 8,
+      "id": "0dd940aa5f07f3d849355e5c730430483d15c86cba80e2cdf9fd9087955284ff",
+      "length": 1181,
+      "pos": 13,
+      "repo": "scrapy__w3lib",
+      "row": 2146,
+      "shard": 11,
+      "task": "scrapy__w3lib-136",
+      "unit": "cf7f5e0526698a8cd50e5b9ead0361490219bfa82496468ffe9e8fe8cb399813"
+    },
+    {
+      "chunk": 8,
+      "id": "104c788d3716161101fcb8b510aa8078e2a52e5a5672566945f3def9efa031e2",
+      "length": 893,
+      "pos": 15,
+      "repo": "valohai__valohai-yaml",
+      "row": 2280,
+      "shard": 11,
+      "task": "valohai__valohai-yaml-131",
+      "unit": "60ceac4e38721a25fe8044701f110874a2f11b1bea89b7770963cb960108272d"
+    },
+    {
+      "chunk": 8,
+      "id": "1b4066d21588db02dbe01f6d8692cbb36d0d8e847624f198e1776c163a4fc6e1",
+      "length": 1043,
+      "pos": 59,
+      "repo": "scrapinghub__price-parser",
+      "row": 2125,
+      "shard": 11,
+      "task": "scrapinghub__price-parser-42",
+      "unit": "87834004209340cc3cdb0d872123f3ce4fb2b49611d801f62834a494979b7cf9"
+    },
+    {
+      "chunk": 8,
+      "id": "72096e588a0807ee9477c7dad2a288664ba6724d832fc2b67e87e1d737d93bcd",
+      "length": 1286,
+      "pos": 23,
+      "repo": "tobymao__sqlglot",
+      "row": 2252,
+      "shard": 11,
+      "task": "tobymao__sqlglot-902",
+      "unit": "6ccb01a00faf00e207be762bcc57d4713e6c73334517a4c6585588293006e7e5"
+    },
+    {
+      "chunk": 8,
+      "id": "262d0a7bff505eb249baa6fbb66dcc1868a5457d14df80b09b6e7a453328a5ae",
+      "length": 613,
+      "pos": 93,
+      "repo": "ultrabug__py3status",
+      "row": 2271,
+      "shard": 11,
+      "task": "ultrabug__py3status-1221",
+      "unit": "f49947ac27518e5d60c1df84c9480641fef1a7e1fb23f6012b11a5e2b3404639"
+    }
+  ],
+  "chunk": 8,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3003,
+        "arrivals": 5380,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 21,
+        "dual_changed": 3,
+        "outside_prefix": 21
+      },
+      "repositories": [
+        "scrapy__w3lib",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "scrapy__w3lib-136",
+        "valohai__valohai-yaml-131"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3003,
+        "arrivals": 5380,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 530,
+        "dual_changed": 66,
+        "outside_prefix": 188
+      },
+      "repositories": [
+        "redhat-cip__hardware",
+        "scrapinghub__price-parser",
+        "scrapy__w3lib",
+        "tobymao__sqlglot",
+        "ultrabug__py3status",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "redhat-cip__hardware-189",
+        "scrapinghub__price-parser-42",
+        "scrapy__w3lib-136",
+        "tobymao__sqlglot-902",
+        "ultrabug__py3status-1221",
+        "valohai__valohai-yaml-131"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3003,
+        "arrivals": 5380,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 10,
+        "dual_changed": 2,
+        "outside_prefix": 10
+      },
+      "repositories": [
+        "reata__sqllineage"
+      ],
+      "tasks": [
+        "reata__sqllineage-56"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3003,
+        "arrivals": 5380,
+        "at_least_1024_rows": 25,
+        "distinct_origins": 489,
+        "dual_changed": 61,
+        "outside_prefix": 218
+      },
+      "repositories": [
+        "scrapinghub__price-parser",
+        "scrapy__w3lib",
+        "tobymao__sqlglot",
+        "ultrabug__py3status",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "scrapinghub__price-parser-42",
+        "scrapy__w3lib-136",
+        "tobymao__sqlglot-902",
+        "ultrabug__py3status-1221",
+        "valohai__valohai-yaml-131"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3003,
+        "arrivals": 5380,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 15,
+        "dual_changed": 3,
+        "outside_prefix": 15
+      },
+      "repositories": [
+        "scrapy__w3lib",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "scrapy__w3lib-136",
+        "valohai__valohai-yaml-131"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3003,
+        "arrivals": 5380,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 397,
+        "dual_changed": 33,
+        "outside_prefix": 116
+      },
+      "repositories": [
+        "redhat-cip__hardware",
+        "scrapy__w3lib",
+        "tobymao__sqlglot",
+        "ultrabug__py3status",
+        "valohai__valohai-yaml"
+      ],
+      "tasks": [
+        "redhat-cip__hardware-189",
+        "scrapy__w3lib-136",
+        "tobymao__sqlglot-902",
+        "ultrabug__py3status-1221",
+        "valohai__valohai-yaml-131"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "5c6eeaf29325ee3cef24c1537946b1289493ce9e6587697a305c75a2eb42be4d",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

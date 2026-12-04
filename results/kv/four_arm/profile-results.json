@@ -1,0 +1,60 @@
+{
+  "accounting": [
+    "516078",
+    "COMPLETED",
+    "0:0",
+    "32",
+    "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+  ],
+  "arms": {
+    "donor_ordinary": {
+      "mean_kernel_ms": 110.20435049999995,
+      "mean_launches": 2225,
+      "phase_kernel_ms": {
+        "lower": 15.155738000000003,
+        "outside_layers": 0.6522650000000001,
+        "upper": 94.39634749999996
+      }
+    },
+    "joint_verify": {
+      "mean_kernel_ms": 79.78516199999991,
+      "mean_launches": 2771,
+      "phase_kernel_ms": {
+        "lower": 15.327476999999988,
+        "stage/realign": 2.048272,
+        "stage/verify_pack_forward": 0.633337,
+        "upper": 61.776075999999925
+      }
+    },
+    "router_ordinary": {
+      "mean_kernel_ms": 104.73104449999988,
+      "mean_launches": 2225,
+      "phase_kernel_ms": {
+        "lower": 14.508013499999997,
+        "outside_layers": 0.6369545,
+        "upper": 89.5860764999999
+      }
+    }
+  },
+  "job": "516078",
+  "raw": {
+    "design": "e4a0aef1c5140563a8af8247cb5a4fef7ee38fb3e3271a3c693de87ef7c7204b",
+    "donor": 0,
+    "first_upper": 5,
+    "issue": "pydantic__pydantic-6283",
+    "job": "516078",
+    "prefixes": [
+      1936,
+      2096
+    ],
+    "tokens": 4251,
+    "upper_rows": {
+      "0": 1519,
+      "1": 1519
+    }
+  },
+  "report": "../kv-four-arm-work/profile/placement.nsys-rep",
+  "report_sha256": "6d64dde423dccbb683b40a6bc0b1150c8e975bf4ee62fa6976ae466525fa776b",
+  "su": 0.4444444444444444,
+  "unattributed_kernels": 0
+}

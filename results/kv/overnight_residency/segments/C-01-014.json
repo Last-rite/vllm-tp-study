@@ -1,0 +1,120 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 4
+      },
+      "funnel": {
+        "arrivals": 7491,
+        "dense_near_full": 2086,
+        "dense_reusable_tokens": 2256208,
+        "eligible_span": 405,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 188,
+        "two_distinct_nontarget": 4,
+        "two_local_origins": 4
+      },
+      "peak_records_per_worker": [
+        41,
+        14
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "iterative__dvc-3876"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "K16-1": 3,
+        "K16-any": 3,
+        "K4-1": 2,
+        "K4-any": 2,
+        "K8-1": 3,
+        "K8-any": 3,
+        "changed_multi": 38,
+        "new_exact": 2,
+        "two_after_prefix": 68
+      },
+      "funnel": {
+        "arrivals": 7491,
+        "dense_near_full": 2086,
+        "dense_reusable_tokens": 2256208,
+        "eligible_span": 405,
+        "exact_history": 45,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 169,
+        "two_distinct_nontarget": 115,
+        "two_local_origins": 135
+      },
+      "peak_records_per_worker": [
+        32,
+        25
+      ],
+      "tasks": {
+        "K16-1": [
+          "iterative__dvc-3876"
+        ],
+        "K16-any": [
+          "iterative__dvc-3876"
+        ],
+        "K4-1": [
+          "iterative__dvc-3876"
+        ],
+        "K4-any": [
+          "iterative__dvc-3876"
+        ],
+        "K8-1": [
+          "iterative__dvc-3876"
+        ],
+        "K8-any": [
+          "iterative__dvc-3876"
+        ],
+        "changed_multi": [
+          "macbre__sql-metadata-113",
+          "mhostetter__galois-393"
+        ],
+        "new_exact": [
+          "iterative__dvc-3876"
+        ],
+        "two_after_prefix": [
+          "iterative__dvc-3876",
+          "jameslamb__doppel-cli-121",
+          "macbre__sql-metadata-113",
+          "magmax__python-inquirer-516",
+          "mhostetter__galois-393"
+        ]
+      }
+    }
+  },
+  "families": {
+    "1c198d87a5afbf78f976d5c6b91e549ae9c56ab92617a64f1feb7d3f547ddffb": {
+      "prior_count": 2,
+      "repo": "macbre__sql-metadata",
+      "task": "macbre__sql-metadata-113",
+      "unit": "f47459586fe6d1344ab681601bdcafe353ff75dc4891c82c18fcfd57abeb37a2"
+    },
+    "44ea8e09ce0fadafebfe533c5c73207c1417acd0b72b922b77c639896865e914": {
+      "prior_count": 2,
+      "repo": "mhostetter__galois",
+      "task": "mhostetter__galois-393",
+      "unit": "209c6070955f9650ed5f0ff59e4c5efab73f5c4789681773206e4f1e811fc413"
+    },
+    "552d19e9492cbc84977ff742997cee6d7683d020df3b09d599167c1a9fcb9c45": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3876",
+      "unit": "f62fb91abf0fa755914b0754d8c891a4f9a391e8085f152b0ced83893fafd11a"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "5d7580726e817698c2180591ac1ef52f0f9534bcc81aa74353f7b78b5e1f33e7",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 14,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

@@ -1,0 +1,5242 @@
+{
+  "accounting": {
+    "exit": "0:0",
+    "files": {
+      "inputs.sha256": "2eaf00ddec7acc08a38353519179234ab6f895a1534aad711092c62f228bb6f1",
+      "raw.json": "6f00f8b12e922c465a885ec8cc96f0b81b8953b1955f4d27e3f5b1f105d7acc2"
+    },
+    "gpu_seconds": 638,
+    "job": "515936",
+    "state": "COMPLETED",
+    "tres": "billing=8,cpu=8,gres/gpu=2,mem=400G,node=1",
+    "wall_seconds": 319
+  },
+  "changed_legacy_masks": [],
+  "comparisons": {
+    "chosen_fixed_to_joint": {
+      "by_mapping_ms": [
+        4.173909173076923,
+        4.195196019230768
+      ],
+      "changed": 7,
+      "half_sample_shift_ms": 0.22743082692307853,
+      "interval95": [
+        1.4701875961538458,
+        7.5038400473557685
+      ],
+      "kinds": {
+        "mode": 7,
+        "same": 19
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 4.344536447916666,
+        "dask__dask": 5.7262298684210515,
+        "getmoto__moto": 3.239447443181818,
+        "iterative__dvc": 3.736336930555554,
+        "pydantic__pydantic": 3.4835133020833333,
+        "python__mypy": 4.730363804347825
+      },
+      "losses": 0,
+      "mean": 4.1845525961538454,
+      "service_ms": 4.1845525961538454,
+      "wait_ms": 0.0,
+      "wins": 7
+    },
+    "context_to_joint": {
+      "by_mapping_ms": [
+        0.6580280961538458,
+        0.62897676923077
+      ],
+      "changed": 4,
+      "half_sample_shift_ms": 0.07466769230769242,
+      "interval95": [
+        -0.13397403846153957,
+        2.0400086442307708
+      ],
+      "kinds": {
+        "mode": 1,
+        "same": 22,
+        "worker": 3
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 0.6971276354166669,
+        "dask__dask": 0.955168894736843,
+        "getmoto__moto": 0.7605028750000002,
+        "iterative__dvc": -0.07628916666666738,
+        "pydantic__pydantic": 0.6971276354166669,
+        "python__mypy": 0.7255270652173916
+      },
+      "losses": 1,
+      "mean": 0.6435024326923079,
+      "service_ms": 0.6435024326923079,
+      "wait_ms": 0.0,
+      "wins": 3
+    },
+    "prior_fixed_to_chosen_fixed": {
+      "by_mapping_ms": [
+        0.043231288461537516,
+        -0.11420326923076975
+      ],
+      "changed": 5,
+      "half_sample_shift_ms": 0.042208567307693116,
+      "interval95": [
+        -0.4285841612980796,
+        0.25436232788461366
+      ],
+      "kinds": {
+        "same": 21,
+        "worker": 5
+      },
+      "leave_repo_out": {
+        "conan-io__conan": -0.0384431562500008,
+        "dask__dask": -0.048559776315790476,
+        "getmoto__moto": 0.13311752272727226,
+        "iterative__dvc": -0.21151558333333398,
+        "pydantic__pydantic": -0.0384431562500008,
+        "python__mypy": -0.042025065217392014
+      },
+      "losses": 1,
+      "mean": -0.03548599038461612,
+      "service_ms": -0.03548599038461612,
+      "wait_ms": 0.0,
+      "wins": 4
+    },
+    "prior_fixed_to_context": {
+      "by_mapping_ms": [
+        3.5591123653846144,
+        3.4520159807692283
+      ],
+      "changed": 10,
+      "half_sample_shift_ms": 0.19497170192307925,
+      "interval95": [
+        0.9482439721153852,
+        6.6307576793269165
+      ],
+      "kinds": {
+        "mode": 6,
+        "same": 16,
+        "worker": 4
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 3.6089656562499983,
+        "dask__dask": 4.722501197368419,
+        "getmoto__moto": 2.61206209090909,
+        "iterative__dvc": 3.601110513888887,
+        "pydantic__pydantic": 2.747942510416666,
+        "python__mypy": 3.962811673913042
+      },
+      "losses": 1,
+      "mean": 3.505564173076922,
+      "service_ms": 3.505564173076922,
+      "wait_ms": 0.0,
+      "wins": 9
+    },
+    "prior_fixed_to_joint": {
+      "by_mapping_ms": [
+        4.2171404615384604,
+        4.080992749999998
+      ],
+      "changed": 11,
+      "half_sample_shift_ms": 0.26963939423077166,
+      "interval95": [
+        1.3605841639423069,
+        7.476874378124995
+      ],
+      "kinds": {
+        "both": 1,
+        "mode": 6,
+        "same": 15,
+        "worker": 4
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 4.306093291666666,
+        "dask__dask": 5.677670092105261,
+        "getmoto__moto": 3.37256496590909,
+        "iterative__dvc": 3.52482134722222,
+        "pydantic__pydantic": 3.445070145833333,
+        "python__mypy": 4.688338739130433
+      },
+      "losses": 1,
+      "mean": 4.149066605769229,
+      "service_ms": 4.149066605769229,
+      "wait_ms": 0.0,
+      "wins": 10
+    },
+    "prior_prefix_to_joint": {
+      "by_mapping_ms": [
+        12.888771692307692,
+        12.831628326923079
+      ],
+      "changed": 20,
+      "half_sample_shift_ms": 0.062211855769228865,
+      "interval95": [
+        8.085797488701921,
+        17.482839223798074
+      ],
+      "kinds": {
+        "both": 4,
+        "mode": 15,
+        "same": 6,
+        "worker": 1
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 14.454617093750002,
+        "dask__dask": 9.910820078947367,
+        "getmoto__moto": 15.012044500000002,
+        "iterative__dvc": 12.255666499999998,
+        "pydantic__pydantic": 13.748495062499998,
+        "python__mypy": 11.120815304347826
+      },
+      "losses": 1,
+      "mean": 12.860200009615387,
+      "service_ms": 12.860200009615387,
+      "wait_ms": 0.0,
+      "wins": 19
+    },
+    "prior_prefix_to_prior_fixed": {
+      "by_mapping_ms": [
+        8.671631230769231,
+        8.750635576923079
+      ],
+      "changed": 26,
+      "half_sample_shift_ms": -0.2074275384615428,
+      "interval95": [
+        1.6638755396634657,
+        15.229785770673077
+      ],
+      "kinds": {
+        "mode": 26
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 10.148523802083337,
+        "dask__dask": 4.233149986842106,
+        "getmoto__moto": 11.639479534090912,
+        "iterative__dvc": 8.73084515277778,
+        "pydantic__pydantic": 10.303424916666668,
+        "python__mypy": 6.432476565217393
+      },
+      "losses": 8,
+      "mean": 8.711133403846155,
+      "service_ms": 8.711133403846155,
+      "wait_ms": 0.0,
+      "wins": 18
+    },
+    "wait_fixed_to_joint": {
+      "by_mapping_ms": [
+        4.287993173076922,
+        4.315437576923076
+      ],
+      "changed": 10,
+      "half_sample_shift_ms": 0.2941789134615412,
+      "interval95": [
+        1.5701260697115371,
+        7.571668706971147
+      ],
+      "kinds": {
+        "mode": 7,
+        "same": 16,
+        "worker": 3
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 4.471462791666665,
+        "dask__dask": 5.762031486842105,
+        "getmoto__moto": 3.377912545454545,
+        "iterative__dvc": 3.8677814583333308,
+        "pydantic__pydantic": 3.610439645833333,
+        "python__mypy": 4.862808684782608
+      },
+      "losses": 1,
+      "mean": 4.301715375,
+      "service_ms": 4.301715375,
+      "wait_ms": 0.0,
+      "wins": 9
+    },
+    "wait_prefix_to_joint": {
+      "by_mapping_ms": [
+        12.877714403846154,
+        12.851302615384615
+      ],
+      "changed": 19,
+      "half_sample_shift_ms": 0.03684909615384495,
+      "interval95": [
+        8.077926094230769,
+        17.50091167499999
+      ],
+      "kinds": {
+        "both": 3,
+        "mode": 16,
+        "same": 7
+      },
+      "leave_repo_out": {
+        "conan-io__conan": 14.459284635416667,
+        "dask__dask": 9.92222072368421,
+        "getmoto__moto": 15.001274875,
+        "iterative__dvc": 12.294067666666667,
+        "pydantic__pydantic": 13.753162604166667,
+        "python__mypy": 11.106257108695653
+      },
+      "losses": 1,
+      "mean": 12.864508509615387,
+      "service_ms": 12.864508509615387,
+      "wait_ms": 0.0,
+      "wins": 18
+    }
+  },
+  "cross_card_mask_differences": [],
+  "design": "a31c116c0c6f3e7ea24ad50bb97cec9399078a4d52b02458bf2a0f0924b5b048",
+  "equal_masks_across_cards": true,
+  "issues": 26,
+  "issues_detail": [
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            3.966477999999995,
+            4.836159500000008
+          ],
+          "kind": "mode",
+          "service_ms": 4.4013187500000015,
+          "split_difference_ms": -1.2566745000000026,
+          "total_ms": 4.4013187500000015,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            3.966477999999995,
+            4.836159500000008
+          ],
+          "kind": "mode",
+          "service_ms": 4.4013187500000015,
+          "split_difference_ms": -1.2566745000000026,
+          "total_ms": 4.4013187500000015,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            3.966477999999995,
+            4.836159500000008
+          ],
+          "kind": "mode",
+          "service_ms": 4.4013187500000015,
+          "split_difference_ms": -1.2566745000000026,
+          "total_ms": 4.4013187500000015,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "pydantic__pydantic-8567",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "pydantic__pydantic",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        128
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            -3.6632040000000075,
+            -4.03923850000001
+          ],
+          "kind": "worker",
+          "service_ms": -3.851221250000009,
+          "split_difference_ms": -0.9405114999999995,
+          "total_ms": -3.851221250000009,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            -3.6632040000000075,
+            -4.03923850000001
+          ],
+          "kind": "worker",
+          "service_ms": -3.851221250000009,
+          "split_difference_ms": -0.9405114999999995,
+          "total_ms": -3.851221250000009,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            -3.6632040000000075,
+            -4.03923850000001
+          ],
+          "kind": "worker",
+          "service_ms": -3.851221250000009,
+          "split_difference_ms": -0.9405114999999995,
+          "total_ms": -3.851221250000009,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            3.9191730000000007,
+            4.281269499999979
+          ],
+          "kind": "both",
+          "service_ms": 4.10022124999999,
+          "split_difference_ms": 0.8637860000000188,
+          "total_ms": 4.10022124999999,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            7.582377000000008,
+            8.32050799999999
+          ],
+          "kind": "mode",
+          "service_ms": 7.951442499999999,
+          "split_difference_ms": 1.8042975000000183,
+          "total_ms": 7.951442499999999,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            3.639543500000002,
+            5.2588044999999966
+          ],
+          "kind": "mode",
+          "service_ms": 4.449173999999999,
+          "split_difference_ms": 0.7769062500000103,
+          "total_ms": 4.449173999999999,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "getmoto__moto-5767",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "getmoto__moto",
+      "tool": "execute_bash",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            20.76082000000001,
+            20.605004500000007
+          ],
+          "kind": "mode",
+          "service_ms": 20.682912250000008,
+          "split_difference_ms": -2.1684952500000065,
+          "total_ms": 20.682912250000008,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            20.76082000000001,
+            20.605004500000007
+          ],
+          "kind": "mode",
+          "service_ms": 20.682912250000008,
+          "split_difference_ms": -2.1684952500000065,
+          "total_ms": 20.682912250000008,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            20.76082000000001,
+            20.605004500000007
+          ],
+          "kind": "mode",
+          "service_ms": 20.682912250000008,
+          "split_difference_ms": -2.1684952500000065,
+          "total_ms": 20.682912250000008,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "python__mypy-16869",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "python__mypy",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        5
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            19.62251549999999,
+            20.460447000000002
+          ],
+          "kind": "mode",
+          "service_ms": 20.041481249999997,
+          "split_difference_ms": 2.4627767500000104,
+          "total_ms": 20.041481249999997,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            19.62251549999999,
+            20.460447000000002
+          ],
+          "kind": "mode",
+          "service_ms": 20.041481249999997,
+          "split_difference_ms": 2.4627767500000104,
+          "total_ms": 20.041481249999997,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            4.0280124999999884,
+            3.5382819999999953
+          ],
+          "kind": "worker",
+          "service_ms": 3.783147249999992,
+          "split_difference_ms": 1.0612575000000035,
+          "total_ms": 3.783147249999992,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            20.060983499999992,
+            20.110497500000022
+          ],
+          "kind": "both",
+          "service_ms": 20.085740500000007,
+          "split_difference_ms": 1.8429160000000238,
+          "total_ms": 20.085740500000007,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "dask__dask-7656",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "dask__dask",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 0,
+        "joint": 0,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            4.579925500000002,
+            4.479060000000004
+          ],
+          "kind": "mode",
+          "service_ms": 4.529492750000003,
+          "split_difference_ms": 1.458447000000021,
+          "total_ms": 4.529492750000003,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            4.579925500000002,
+            4.479060000000004
+          ],
+          "kind": "mode",
+          "service_ms": 4.529492750000003,
+          "split_difference_ms": 1.458447000000021,
+          "total_ms": 4.529492750000003,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            4.579925500000002,
+            4.479060000000004
+          ],
+          "kind": "mode",
+          "service_ms": 4.529492750000003,
+          "split_difference_ms": 1.458447000000021,
+          "total_ms": 4.529492750000003,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -4.579925500000002,
+            -4.479060000000004
+          ],
+          "kind": "mode",
+          "service_ms": -4.529492750000003,
+          "split_difference_ms": -1.458447000000021,
+          "total_ms": -4.529492750000003,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            4.579925500000002,
+            4.479060000000004
+          ],
+          "kind": "mode",
+          "service_ms": 4.529492750000003,
+          "split_difference_ms": 1.458447000000021,
+          "total_ms": 4.529492750000003,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "conan-io__conan-12397",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "conan-io__conan",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        2
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 2,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            17.45820600000002,
+            17.389869000000004
+          ],
+          "kind": "mode",
+          "service_ms": 17.42403750000001,
+          "split_difference_ms": 0.972381249999998,
+          "total_ms": 17.42403750000001,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            17.45820600000002,
+            17.389869000000004
+          ],
+          "kind": "mode",
+          "service_ms": 17.42403750000001,
+          "split_difference_ms": 0.972381249999998,
+          "total_ms": 17.42403750000001,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.3326564999999846,
+            -0.17117550000000392
+          ],
+          "kind": "worker",
+          "service_ms": 0.08074049999999033,
+          "split_difference_ms": 0.10082150000000922,
+          "total_ms": 0.08074049999999033,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.3326564999999846,
+            -0.17117550000000392
+          ],
+          "kind": "worker",
+          "service_ms": 0.08074049999999033,
+          "split_difference_ms": 0.10082150000000922,
+          "total_ms": 0.08074049999999033,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            17.790862500000003,
+            17.2186935
+          ],
+          "kind": "both",
+          "service_ms": 17.504778,
+          "split_difference_ms": 1.0732027500000072,
+          "total_ms": 17.504778,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.3843980000000329,
+            0.48133699999999635
+          ],
+          "kind": "worker",
+          "service_ms": 0.4328675000000146,
+          "split_difference_ms": 1.0253265000000056,
+          "total_ms": 0.4328675000000146,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -17.40646449999997,
+            -16.737356500000004
+          ],
+          "kind": "mode",
+          "service_ms": -17.071910499999987,
+          "split_difference_ms": -0.04787625000000162,
+          "total_ms": -17.071910499999987,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            17.45820600000002,
+            17.389869000000004
+          ],
+          "kind": "mode",
+          "service_ms": 17.42403750000001,
+          "split_difference_ms": 0.972381249999998,
+          "total_ms": 17.42403750000001,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "iterative__dvc-9395",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 0,
+        "joint": 0,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            24.186433999999963,
+            26.201662499999998
+          ],
+          "kind": "mode",
+          "service_ms": 25.19404824999998,
+          "split_difference_ms": 0.5841547500000104,
+          "total_ms": 25.19404824999998,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            24.186433999999963,
+            26.201662499999998
+          ],
+          "kind": "mode",
+          "service_ms": 25.19404824999998,
+          "split_difference_ms": 0.5841547500000104,
+          "total_ms": 25.19404824999998,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            24.186433999999963,
+            26.201662499999998
+          ],
+          "kind": "mode",
+          "service_ms": 25.19404824999998,
+          "split_difference_ms": 0.5841547500000104,
+          "total_ms": 25.19404824999998,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -24.186433999999963,
+            -26.201662499999998
+          ],
+          "kind": "mode",
+          "service_ms": -25.19404824999998,
+          "split_difference_ms": -0.5841547500000104,
+          "total_ms": -25.19404824999998,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            24.186433999999963,
+            26.201662499999998
+          ],
+          "kind": "mode",
+          "service_ms": 25.19404824999998,
+          "split_difference_ms": 0.5841547500000104,
+          "total_ms": 25.19404824999998,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        1
+      ],
+      "issue": "pydantic__pydantic-9214",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "pydantic__pydantic",
+      "tool": "editor.view",
+      "waits": [
+        51,
+        112
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 0,
+        "joint": 0,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            14.741209499999997,
+            14.218899499999992
+          ],
+          "kind": "mode",
+          "service_ms": 14.480054499999994,
+          "split_difference_ms": -0.4837042500000024,
+          "total_ms": 14.480054499999994,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            14.741209499999997,
+            14.218899499999992
+          ],
+          "kind": "mode",
+          "service_ms": 14.480054499999994,
+          "split_difference_ms": -0.4837042500000024,
+          "total_ms": 14.480054499999994,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            14.741209499999997,
+            14.218899499999992
+          ],
+          "kind": "mode",
+          "service_ms": 14.480054499999994,
+          "split_difference_ms": -0.4837042500000024,
+          "total_ms": 14.480054499999994,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -14.741209499999997,
+            -14.218899499999992
+          ],
+          "kind": "mode",
+          "service_ms": -14.480054499999994,
+          "split_difference_ms": 0.4837042500000024,
+          "total_ms": -14.480054499999994,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            14.741209499999997,
+            14.218899499999992
+          ],
+          "kind": "mode",
+          "service_ms": 14.480054499999994,
+          "split_difference_ms": -0.4837042500000024,
+          "total_ms": 14.480054499999994,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "getmoto__moto-5124",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "getmoto__moto",
+      "tool": "execute_bash",
+      "waits": [
+        0,
+        109
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            28.52693400000001,
+            28.634701500000006
+          ],
+          "kind": "mode",
+          "service_ms": 28.58081775000001,
+          "split_difference_ms": -0.6657622500000002,
+          "total_ms": 28.58081775000001,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            28.52693400000001,
+            28.634701500000006
+          ],
+          "kind": "mode",
+          "service_ms": 28.58081775000001,
+          "split_difference_ms": -0.6657622500000002,
+          "total_ms": 28.58081775000001,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            28.52693400000001,
+            28.634701500000006
+          ],
+          "kind": "mode",
+          "service_ms": 28.58081775000001,
+          "split_difference_ms": -0.6657622500000002,
+          "total_ms": 28.58081775000001,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "python__mypy-12417",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "python__mypy",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        57
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 3,
+        "prior_prefix": 2,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            26.08686250000001,
+            26.64447150000001
+          ],
+          "kind": "mode",
+          "service_ms": 26.36566700000001,
+          "split_difference_ms": 1.6281177500000084,
+          "total_ms": 26.36566700000001,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            26.08686250000001,
+            26.64447150000001
+          ],
+          "kind": "mode",
+          "service_ms": 26.36566700000001,
+          "split_difference_ms": 1.6281177500000084,
+          "total_ms": 26.36566700000001,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            26.08686250000001,
+            26.64447150000001
+          ],
+          "kind": "mode",
+          "service_ms": 26.36566700000001,
+          "split_difference_ms": 1.6281177500000084,
+          "total_ms": 26.36566700000001,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        0
+      ],
+      "issue": "dask__dask-9212",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "dask__dask",
+      "tool": "editor.view",
+      "waits": [
+        107,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 3,
+        "prior_prefix": 2,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            -12.064658500000007,
+            -13.026561500000014
+          ],
+          "kind": "mode",
+          "service_ms": -12.54561000000001,
+          "split_difference_ms": -1.816720750000016,
+          "total_ms": -12.54561000000001,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -12.064658500000007,
+            -13.026561500000014
+          ],
+          "kind": "mode",
+          "service_ms": -12.54561000000001,
+          "split_difference_ms": -1.816720750000016,
+          "total_ms": -12.54561000000001,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            -12.064658500000007,
+            -13.026561500000014
+          ],
+          "kind": "mode",
+          "service_ms": -12.54561000000001,
+          "split_difference_ms": -1.816720750000016,
+          "total_ms": -12.54561000000001,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        0
+      ],
+      "issue": "conan-io__conan-13788",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "conan-io__conan",
+      "tool": "editor.view",
+      "waits": [
+        48,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            16.819101499999988,
+            15.995468999999986
+          ],
+          "kind": "mode",
+          "service_ms": 16.407285249999987,
+          "split_difference_ms": 0.2646517499999703,
+          "total_ms": 16.407285249999987,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            16.819101499999988,
+            15.995468999999986
+          ],
+          "kind": "mode",
+          "service_ms": 16.407285249999987,
+          "split_difference_ms": 0.2646517499999703,
+          "total_ms": 16.407285249999987,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            16.819101499999988,
+            15.995468999999986
+          ],
+          "kind": "mode",
+          "service_ms": 16.407285249999987,
+          "split_difference_ms": 0.2646517499999703,
+          "total_ms": 16.407285249999987,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "iterative__dvc-5839",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        92
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 0,
+        "joint": 0,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            7.371242999999993,
+            7.314594499999998
+          ],
+          "kind": "mode",
+          "service_ms": 7.3429187499999955,
+          "split_difference_ms": 1.3889195000000285,
+          "total_ms": 7.3429187499999955,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            7.371242999999993,
+            7.314594499999998
+          ],
+          "kind": "mode",
+          "service_ms": 7.3429187499999955,
+          "split_difference_ms": 1.3889195000000285,
+          "total_ms": 7.3429187499999955,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            7.371242999999993,
+            7.314594499999998
+          ],
+          "kind": "mode",
+          "service_ms": 7.3429187499999955,
+          "split_difference_ms": 1.3889195000000285,
+          "total_ms": 7.3429187499999955,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -7.371242999999993,
+            -7.314594499999998
+          ],
+          "kind": "mode",
+          "service_ms": -7.3429187499999955,
+          "split_difference_ms": -1.3889195000000285,
+          "total_ms": -7.3429187499999955,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            7.371242999999993,
+            7.314594499999998
+          ],
+          "kind": "mode",
+          "service_ms": 7.3429187499999955,
+          "split_difference_ms": 1.3889195000000285,
+          "total_ms": 7.3429187499999955,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        2,
+        2
+      ],
+      "issue": "getmoto__moto-5699",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "getmoto__moto",
+      "tool": "execute_bash",
+      "waits": [
+        227,
+        236
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 1,
+        "joint": 3,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.7123529999999931,
+            -0.6244714999999985
+          ],
+          "kind": "worker",
+          "service_ms": 0.04394074999999731,
+          "split_difference_ms": 0.2947859999999807,
+          "total_ms": 0.04394074999999731,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.7123529999999931,
+            -0.6244714999999985
+          ],
+          "kind": "worker",
+          "service_ms": 0.04394074999999731,
+          "split_difference_ms": 0.2947859999999807,
+          "total_ms": 0.04394074999999731,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.7123529999999931,
+            -0.6244714999999985
+          ],
+          "kind": "worker",
+          "service_ms": 0.04394074999999731,
+          "split_difference_ms": 0.2947859999999807,
+          "total_ms": 0.04394074999999731,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            29.27841449999997,
+            29.36702199999999
+          ],
+          "kind": "both",
+          "service_ms": 29.32271824999998,
+          "split_difference_ms": 1.069338000000002,
+          "total_ms": 29.32271824999998,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            28.566061499999975,
+            29.99149349999999
+          ],
+          "kind": "mode",
+          "service_ms": 29.278777499999983,
+          "split_difference_ms": 0.7745520000000212,
+          "total_ms": 29.278777499999983,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            29.721423499999986,
+            29.817731999999978
+          ],
+          "kind": "mode",
+          "service_ms": 29.769577749999982,
+          "split_difference_ms": 1.3987852499999889,
+          "total_ms": 29.769577749999982,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "python__mypy-10430",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "python__mypy",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            19.347034000000008,
+            19.775078000000008
+          ],
+          "kind": "mode",
+          "service_ms": 19.561056000000008,
+          "split_difference_ms": -1.6962500000000063,
+          "total_ms": 19.561056000000008,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            19.347034000000008,
+            19.775078000000008
+          ],
+          "kind": "mode",
+          "service_ms": 19.561056000000008,
+          "split_difference_ms": -1.6962500000000063,
+          "total_ms": 19.561056000000008,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            19.347034000000008,
+            19.775078000000008
+          ],
+          "kind": "mode",
+          "service_ms": 19.561056000000008,
+          "split_difference_ms": -1.6962500000000063,
+          "total_ms": 19.561056000000008,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        1
+      ],
+      "issue": "dask__dask-7894",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "dask__dask",
+      "tool": "editor.view",
+      "waits": [
+        77,
+        110
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            3.312365,
+            0.9349819999999909
+          ],
+          "kind": "worker",
+          "service_ms": 2.1236734999999953,
+          "split_difference_ms": 0.9569600000000165,
+          "total_ms": 2.1236734999999953,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            3.312365,
+            0.9349819999999909
+          ],
+          "kind": "worker",
+          "service_ms": 2.1236734999999953,
+          "split_difference_ms": 0.9569600000000165,
+          "total_ms": 2.1236734999999953,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            3.312365,
+            0.9349819999999909
+          ],
+          "kind": "worker",
+          "service_ms": 2.1236734999999953,
+          "split_difference_ms": 0.9569600000000165,
+          "total_ms": 2.1236734999999953,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            20.28294649999998,
+            18.20202550000002
+          ],
+          "kind": "both",
+          "service_ms": 19.242486,
+          "split_difference_ms": 1.598298999999983,
+          "total_ms": 19.242486,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            16.97058149999998,
+            17.267043500000028
+          ],
+          "kind": "mode",
+          "service_ms": 17.118812500000004,
+          "split_difference_ms": 0.6413389999999666,
+          "total_ms": 17.118812500000004,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            19.76612,
+            18.426187
+          ],
+          "kind": "mode",
+          "service_ms": 19.0961535,
+          "split_difference_ms": 2.0600217500000184,
+          "total_ms": 19.0961535,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "iterative__dvc-5822",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 2,
+        "joint": 2,
+        "prior_fixed": 3,
+        "prior_prefix": 2,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            16.586797500000017,
+            14.828303499999976
+          ],
+          "kind": "mode",
+          "service_ms": 15.707550499999996,
+          "split_difference_ms": 1.523468749999978,
+          "total_ms": 15.707550499999996,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            16.586797500000017,
+            14.828303499999976
+          ],
+          "kind": "mode",
+          "service_ms": 15.707550499999996,
+          "split_difference_ms": 1.523468749999978,
+          "total_ms": 15.707550499999996,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            16.586797500000017,
+            14.828303499999976
+          ],
+          "kind": "mode",
+          "service_ms": 15.707550499999996,
+          "split_difference_ms": 1.523468749999978,
+          "total_ms": 15.707550499999996,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -16.586797500000017,
+            -14.828303499999976
+          ],
+          "kind": "mode",
+          "service_ms": -15.707550499999996,
+          "split_difference_ms": -1.523468749999978,
+          "total_ms": -15.707550499999996,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            16.586797500000017,
+            14.828303499999976
+          ],
+          "kind": "mode",
+          "service_ms": 15.707550499999996,
+          "split_difference_ms": 1.523468749999978,
+          "total_ms": 15.707550499999996,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        2,
+        1
+      ],
+      "issue": "getmoto__moto-5737",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "getmoto__moto",
+      "tool": "execute_bash",
+      "waits": [
+        216,
+        77
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 3,
+        "prior_prefix": 2,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            2.73418700000002,
+            2.373857000000015
+          ],
+          "kind": "mode",
+          "service_ms": 2.5540220000000176,
+          "split_difference_ms": 1.4769457499999987,
+          "total_ms": 2.5540220000000176,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            2.73418700000002,
+            2.373857000000015
+          ],
+          "kind": "mode",
+          "service_ms": 2.5540220000000176,
+          "split_difference_ms": 1.4769457499999987,
+          "total_ms": 2.5540220000000176,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            2.73418700000002,
+            2.373857000000015
+          ],
+          "kind": "mode",
+          "service_ms": 2.5540220000000176,
+          "split_difference_ms": 1.4769457499999987,
+          "total_ms": 2.5540220000000176,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        0
+      ],
+      "issue": "dask__dask-6626",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "dask__dask",
+      "tool": "editor.view",
+      "waits": [
+        8,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 0,
+        "joint": 0,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            23.597823000000005,
+            24.6427075
+          ],
+          "kind": "mode",
+          "service_ms": 24.120265250000003,
+          "split_difference_ms": 0.46953450000000885,
+          "total_ms": 24.120265250000003,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            23.597823000000005,
+            24.6427075
+          ],
+          "kind": "mode",
+          "service_ms": 24.120265250000003,
+          "split_difference_ms": 0.46953450000000885,
+          "total_ms": 24.120265250000003,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            23.597823000000005,
+            24.6427075
+          ],
+          "kind": "mode",
+          "service_ms": 24.120265250000003,
+          "split_difference_ms": 0.46953450000000885,
+          "total_ms": 24.120265250000003,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            -23.597823000000005,
+            -24.6427075
+          ],
+          "kind": "mode",
+          "service_ms": -24.120265250000003,
+          "split_difference_ms": -0.46953450000000885,
+          "total_ms": -24.120265250000003,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            23.597823000000005,
+            24.6427075
+          ],
+          "kind": "mode",
+          "service_ms": 24.120265250000003,
+          "split_difference_ms": 0.46953450000000885,
+          "total_ms": 24.120265250000003,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "iterative__dvc-4066",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        18
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            24.994743,
+            25.15315849999999
+          ],
+          "kind": "mode",
+          "service_ms": 25.073950749999995,
+          "split_difference_ms": 0.854084499999999,
+          "total_ms": 25.073950749999995,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            24.994743,
+            25.15315849999999
+          ],
+          "kind": "mode",
+          "service_ms": 25.073950749999995,
+          "split_difference_ms": 0.854084499999999,
+          "total_ms": 25.073950749999995,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            24.994743,
+            25.15315849999999
+          ],
+          "kind": "mode",
+          "service_ms": 25.073950749999995,
+          "split_difference_ms": 0.854084499999999,
+          "total_ms": 25.073950749999995,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        1
+      ],
+      "issue": "dask__dask-7138",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "dask__dask",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        133
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 1,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            18.720617000000004,
+            17.418924000000004
+          ],
+          "kind": "mode",
+          "service_ms": 18.069770500000004,
+          "split_difference_ms": -1.4620527500000122,
+          "total_ms": 18.069770500000004,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            18.720617000000004,
+            17.418924000000004
+          ],
+          "kind": "mode",
+          "service_ms": 18.069770500000004,
+          "split_difference_ms": -1.4620527500000122,
+          "total_ms": 18.069770500000004,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            18.720617000000004,
+            17.418924000000004
+          ],
+          "kind": "mode",
+          "service_ms": 18.069770500000004,
+          "split_difference_ms": -1.4620527500000122,
+          "total_ms": 18.069770500000004,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "iterative__dvc-2231",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "execute_bash",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 1,
+        "context": 3,
+        "joint": 1,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            -1.4916715000000238,
+            -1.3426199999999966
+          ],
+          "kind": "worker",
+          "service_ms": -1.4171457500000102,
+          "split_difference_ms": -0.011173999999989803,
+          "total_ms": -1.4171457500000102,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            1.4916715000000238,
+            1.3426199999999966
+          ],
+          "kind": "worker",
+          "service_ms": 1.4171457500000102,
+          "split_difference_ms": 0.011173999999989803,
+          "total_ms": 1.4171457500000102,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            25.15855049999999,
+            25.680891000000003
+          ],
+          "kind": "mode",
+          "service_ms": 25.419720749999996,
+          "split_difference_ms": 0.17701025000000925,
+          "total_ms": 25.419720749999996,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            25.15855049999999,
+            25.680891000000003
+          ],
+          "kind": "mode",
+          "service_ms": 25.419720749999996,
+          "split_difference_ms": 0.17701025000000925,
+          "total_ms": 25.419720749999996,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            -1.4916715000000238,
+            -1.3426199999999966
+          ],
+          "kind": "worker",
+          "service_ms": -1.4171457500000102,
+          "split_difference_ms": -0.011173999999989803,
+          "total_ms": -1.4171457500000102,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            25.17043799999996,
+            25.371302499999985
+          ],
+          "kind": "both",
+          "service_ms": 25.270870249999973,
+          "split_difference_ms": 0.4584755000000058,
+          "total_ms": 25.270870249999973,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "dask__dask-8597",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "dask__dask",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 1,
+        "joint": 3,
+        "prior_fixed": 1,
+        "prior_prefix": 0,
+        "wait_fixed": 1,
+        "wait_prefix": 0
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.4298430000000053,
+            0.9306185000000085
+          ],
+          "kind": "worker",
+          "service_ms": 0.6802307500000069,
+          "split_difference_ms": 0.6853667500000142,
+          "total_ms": 0.6802307500000069,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.4298430000000053,
+            0.9306185000000085
+          ],
+          "kind": "worker",
+          "service_ms": 0.6802307500000069,
+          "split_difference_ms": 0.6853667500000142,
+          "total_ms": 0.6802307500000069,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.4298430000000053,
+            0.9306185000000085
+          ],
+          "kind": "worker",
+          "service_ms": 0.6802307500000069,
+          "split_difference_ms": 0.6853667500000142,
+          "total_ms": 0.6802307500000069,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            15.542156500000004,
+            15.247099500000019
+          ],
+          "kind": "both",
+          "service_ms": 15.394628000000012,
+          "split_difference_ms": -1.5690887499999917,
+          "total_ms": 15.394628000000012,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            15.112313499999999,
+            14.31648100000001
+          ],
+          "kind": "mode",
+          "service_ms": 14.714397250000005,
+          "split_difference_ms": -2.254455500000006,
+          "total_ms": 14.714397250000005,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.4298430000000053,
+            0.9306185000000085
+          ],
+          "kind": "worker",
+          "service_ms": 0.6802307500000069,
+          "split_difference_ms": 0.6853667500000142,
+          "total_ms": 0.6802307500000069,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            15.542156500000004,
+            15.247099500000019
+          ],
+          "kind": "both",
+          "service_ms": 15.394628000000012,
+          "split_difference_ms": -1.5690887499999917,
+          "total_ms": 15.394628000000012,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        0,
+        0
+      ],
+      "issue": "iterative__dvc-3576",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "editor.view",
+      "waits": [
+        0,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 3,
+        "prior_prefix": 2,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            27.5673635,
+            26.52007850000001
+          ],
+          "kind": "mode",
+          "service_ms": 27.043721000000005,
+          "split_difference_ms": 1.502468499999992,
+          "total_ms": 27.043721000000005,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            27.5673635,
+            26.52007850000001
+          ],
+          "kind": "mode",
+          "service_ms": 27.043721000000005,
+          "split_difference_ms": 1.502468499999992,
+          "total_ms": 27.043721000000005,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            27.5673635,
+            26.52007850000001
+          ],
+          "kind": "mode",
+          "service_ms": 27.043721000000005,
+          "split_difference_ms": 1.502468499999992,
+          "total_ms": 27.043721000000005,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        0
+      ],
+      "issue": "dask__dask-9378",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "dask__dask",
+      "tool": "editor.view",
+      "waits": [
+        21,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 3,
+        "prior_prefix": 2,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            14.286867999999998,
+            15.034596499999992
+          ],
+          "kind": "mode",
+          "service_ms": 14.660732249999995,
+          "split_difference_ms": -1.4634512500000056,
+          "total_ms": 14.660732249999995,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            14.286867999999998,
+            15.034596499999992
+          ],
+          "kind": "mode",
+          "service_ms": 14.660732249999995,
+          "split_difference_ms": -1.4634512500000056,
+          "total_ms": 14.660732249999995,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            14.286867999999998,
+            15.034596499999992
+          ],
+          "kind": "mode",
+          "service_ms": 14.660732249999995,
+          "split_difference_ms": -1.4634512500000056,
+          "total_ms": 14.660732249999995,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        0
+      ],
+      "issue": "iterative__dvc-4778",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "editor.view",
+      "waits": [
+        111,
+        0
+      ]
+    },
+    {
+      "actions": {
+        "chosen_fixed": 3,
+        "context": 3,
+        "joint": 3,
+        "prior_fixed": 3,
+        "prior_prefix": 2,
+        "wait_fixed": 3,
+        "wait_prefix": 2
+      },
+      "comparisons": {
+        "chosen_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "context_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_chosen_fixed": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_context": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_joint": {
+          "by_mapping_ms": [
+            29.173559499999982,
+            29.937308
+          ],
+          "kind": "mode",
+          "service_ms": 29.55543374999999,
+          "split_difference_ms": 0.7931989999999942,
+          "total_ms": 29.55543374999999,
+          "wait_ms": 0
+        },
+        "prior_prefix_to_prior_fixed": {
+          "by_mapping_ms": [
+            29.173559499999982,
+            29.937308
+          ],
+          "kind": "mode",
+          "service_ms": 29.55543374999999,
+          "split_difference_ms": 0.7931989999999942,
+          "total_ms": 29.55543374999999,
+          "wait_ms": 0
+        },
+        "wait_fixed_to_joint": {
+          "by_mapping_ms": [
+            0.0,
+            0.0
+          ],
+          "kind": "same",
+          "service_ms": 0.0,
+          "split_difference_ms": 0.0,
+          "total_ms": 0.0,
+          "wait_ms": 0
+        },
+        "wait_prefix_to_joint": {
+          "by_mapping_ms": [
+            29.173559499999982,
+            29.937308
+          ],
+          "kind": "mode",
+          "service_ms": 29.55543374999999,
+          "split_difference_ms": 0.7931989999999942,
+          "total_ms": 29.55543374999999,
+          "wait_ms": 0
+        }
+      },
+      "counts": [
+        1,
+        0
+      ],
+      "issue": "iterative__dvc-3620",
+      "quality": {
+        "chosen_fixed": [
+          true,
+          true
+        ],
+        "context": [
+          true,
+          true
+        ],
+        "joint": [
+          true,
+          true
+        ],
+        "prior_fixed": [
+          true,
+          true
+        ],
+        "prior_prefix": [
+          true,
+          true
+        ],
+        "wait_fixed": [
+          true,
+          true
+        ],
+        "wait_prefix": [
+          true,
+          true
+        ]
+      },
+      "repo": "iterative__dvc",
+      "tool": "editor.view",
+      "waits": [
+        138,
+        0
+      ]
+    }
+  ],
+  "now_priced_routes": 52,
+  "previous_routes": 36,
+  "quality_mismatches": {
+    "chosen_fixed": [
+      0,
+      0
+    ],
+    "context": [
+      0,
+      0
+    ],
+    "joint": [
+      0,
+      0
+    ],
+    "prior_fixed": [
+      0,
+      0
+    ],
+    "prior_prefix": [
+      0,
+      0
+    ],
+    "wait_fixed": [
+      0,
+      0
+    ],
+    "wait_prefix": [
+      0,
+      0
+    ]
+  },
+  "reference_mask_disagreements": [
+    [
+      "07aae915ea2f6c237a99079f1219724695dc494856275c15f739b5de60994e71",
+      20
+    ],
+    [
+      "07aae915ea2f6c237a99079f1219724695dc494856275c15f739b5de60994e71",
+      20
+    ],
+    [
+      "587345aa00652d5f833a186649fd086b614500382a293baab5bf7dc150bee90b",
+      20
+    ],
+    [
+      "587345aa00652d5f833a186649fd086b614500382a293baab5bf7dc150bee90b",
+      20
+    ],
+    [
+      "9d6172ce2707d1a40100ea540700f922767136908a4e370dd7a54c149e60b84b",
+      17
+    ],
+    [
+      "9d6172ce2707d1a40100ea540700f922767136908a4e370dd7a54c149e60b84b",
+      17
+    ],
+    [
+      "f766bb02431e6f94289bc6275854fc7605208cf19de2015f2c9a64a959063e4c",
+      16
+    ],
+    [
+      "f766bb02431e6f94289bc6275854fc7605208cf19de2015f2c9a64a959063e4c",
+      16
+    ],
+    [
+      "3a24d29bcb055e4e40833d717c9fb92c7cafb7b55d42234f9165b13803f76f74",
+      24
+    ],
+    [
+      "3a24d29bcb055e4e40833d717c9fb92c7cafb7b55d42234f9165b13803f76f74",
+      24
+    ],
+    [
+      "a78bb28994d8dc4ab519cce6078b41adc491a7178adafcb37294455a0e7ebc7f",
+      26
+    ],
+    [
+      "a78bb28994d8dc4ab519cce6078b41adc491a7178adafcb37294455a0e7ebc7f",
+      26
+    ],
+    [
+      "ef4fdd1b6294eba2376a1776bf7d5e318b3be5aa49ee63b516ed8d117c697d47",
+      40
+    ],
+    [
+      "ef4fdd1b6294eba2376a1776bf7d5e318b3be5aa49ee63b516ed8d117c697d47",
+      40
+    ],
+    [
+      "76a12359054b5682b3be35c5e0bb1008ae5ac0a4265e5a5bd7d406b8cbdd65fb",
+      39
+    ],
+    [
+      "76a12359054b5682b3be35c5e0bb1008ae5ac0a4265e5a5bd7d406b8cbdd65fb",
+      39
+    ],
+    [
+      "820cfd9c2a97075106818717f0c27cf487856c2da1d4e6b3039fdef9979bb463",
+      31
+    ],
+    [
+      "820cfd9c2a97075106818717f0c27cf487856c2da1d4e6b3039fdef9979bb463",
+      31
+    ],
+    [
+      "e6182f0853237190e2b280e1239bf67343398b46dfe795dc7971cef0fc50737a",
+      18
+    ],
+    [
+      "e6182f0853237190e2b280e1239bf67343398b46dfe795dc7971cef0fc50737a",
+      18
+    ],
+    [
+      "5580b73ed2e7b682a2cf716f234c336990d907005ffc23eb79f6cbcc7267d086",
+      7
+    ],
+    [
+      "5580b73ed2e7b682a2cf716f234c336990d907005ffc23eb79f6cbcc7267d086",
+      7
+    ],
+    [
+      "71d11037612d307ab8a6121597dc481eae223f95cb0c92014d26c967718b09e5",
+      10
+    ],
+    [
+      "71d11037612d307ab8a6121597dc481eae223f95cb0c92014d26c967718b09e5",
+      10
+    ],
+    [
+      "199dcdd676114bbd672d7d22c65f39e7619a0aee83307004297f42ecfaf0d9e4",
+      5
+    ],
+    [
+      "199dcdd676114bbd672d7d22c65f39e7619a0aee83307004297f42ecfaf0d9e4",
+      5
+    ],
+    [
+      "ebdb45709dc621e0d786b84bfd723edeef0527897c2aeaa77a53cbca5c7f1823",
+      4
+    ],
+    [
+      "ebdb45709dc621e0d786b84bfd723edeef0527897c2aeaa77a53cbca5c7f1823",
+      4
+    ],
+    [
+      "bc4dcb003582540ea27e50b78fe1407099507d848bd7d8cee154c98ed386bc7b",
+      7
+    ],
+    [
+      "bc4dcb003582540ea27e50b78fe1407099507d848bd7d8cee154c98ed386bc7b",
+      7
+    ],
+    [
+      "db2ed50b527fcad9e1b2bdd6b66a24738e0883c43239f05ac709bcd605503478",
+      33
+    ],
+    [
+      "db2ed50b527fcad9e1b2bdd6b66a24738e0883c43239f05ac709bcd605503478",
+      33
+    ],
+    [
+      "f6ffbf4b9e197577495d4da9d45ba21b48e945a39d416e01d53aaac4b9377ab3",
+      18
+    ],
+    [
+      "f6ffbf4b9e197577495d4da9d45ba21b48e945a39d416e01d53aaac4b9377ab3",
+      18
+    ],
+    [
+      "d7d455b05a49dadb3f73e9925942911be842e38373fa09631de2f5b78b2dd42d",
+      18
+    ],
+    [
+      "d7d455b05a49dadb3f73e9925942911be842e38373fa09631de2f5b78b2dd42d",
+      18
+    ],
+    [
+      "869e4e81fd254ae5c06e9e63d262b062120ca5eccdf58c093576a9f40ad5cb96",
+      36
+    ],
+    [
+      "869e4e81fd254ae5c06e9e63d262b062120ca5eccdf58c093576a9f40ad5cb96",
+      36
+    ],
+    [
+      "129754dd2be11dca55027d50f67d2d24dda4c44dc361d587a97677b529694899",
+      24
+    ],
+    [
+      "129754dd2be11dca55027d50f67d2d24dda4c44dc361d587a97677b529694899",
+      24
+    ],
+    [
+      "365701bc7899674470619b96c614bbc93c11ab4ae50a91f9e6f04429981d81f2",
+      23
+    ],
+    [
+      "365701bc7899674470619b96c614bbc93c11ab4ae50a91f9e6f04429981d81f2",
+      23
+    ],
+    [
+      "3faf0b37af139d0bcaf0a57f311156460a0635a600c65b4eb7fd88fa55805347",
+      26
+    ],
+    [
+      "3faf0b37af139d0bcaf0a57f311156460a0635a600c65b4eb7fd88fa55805347",
+      26
+    ],
+    [
+      "20dba6106ef7bc31b6bba41413e0717b9e1e6dde465b2c8515ee9e4076d5ea65",
+      10
+    ],
+    [
+      "20dba6106ef7bc31b6bba41413e0717b9e1e6dde465b2c8515ee9e4076d5ea65",
+      10
+    ],
+    [
+      "fa87c9a095134ef854a55b4090820f667749a41f264005d5e441cc8280d3eac6",
+      17
+    ],
+    [
+      "fa87c9a095134ef854a55b4090820f667749a41f264005d5e441cc8280d3eac6",
+      17
+    ],
+    [
+      "04cfe02c5841cc01af5e283f20a7a42a95f726443f4a2ce9daaf6e2cb593e6ac",
+      9
+    ],
+    [
+      "04cfe02c5841cc01af5e283f20a7a42a95f726443f4a2ce9daaf6e2cb593e6ac",
+      9
+    ],
+    [
+      "55f34d9a2a219eb1c8bb0cfccbec72e9bd8a8e206b933c33f1eceb538002d5a6",
+      23
+    ],
+    [
+      "55f34d9a2a219eb1c8bb0cfccbec72e9bd8a8e206b933c33f1eceb538002d5a6",
+      23
+    ],
+    [
+      "71cf11e007ba14c6ebbe08fd2b35aff2a1a9c40e3a13e66dbca3608dd0b81ec7",
+      19
+    ],
+    [
+      "71cf11e007ba14c6ebbe08fd2b35aff2a1a9c40e3a13e66dbca3608dd0b81ec7",
+      19
+    ],
+    [
+      "0900c5e4adf70abc47dbdf338fae142ebea20c49c34059675d9a624158609e36",
+      29
+    ],
+    [
+      "0900c5e4adf70abc47dbdf338fae142ebea20c49c34059675d9a624158609e36",
+      29
+    ],
+    [
+      "badea6dfcbe822e7f6a0b699fd4fda55d97db33b2dc2e3e00c58ad32dc472725",
+      47
+    ],
+    [
+      "badea6dfcbe822e7f6a0b699fd4fda55d97db33b2dc2e3e00c58ad32dc472725",
+      47
+    ],
+    [
+      "80344d338f644eb11de1e56d9bf05def2cb09215a05b13442482d13ab5d8b039",
+      40
+    ],
+    [
+      "80344d338f644eb11de1e56d9bf05def2cb09215a05b13442482d13ab5d8b039",
+      40
+    ],
+    [
+      "6c42594d7df538f08e3824c98f8cfc52bfa211b5d2e9c904d8c94b9c66c10777",
+      27
+    ],
+    [
+      "6c42594d7df538f08e3824c98f8cfc52bfa211b5d2e9c904d8c94b9c66c10777",
+      27
+    ],
+    [
+      "d49ecec84bab82c4ee98be0910b244cce0450475fc6d8d48a4f67a0374681286",
+      23
+    ],
+    [
+      "d49ecec84bab82c4ee98be0910b244cce0450475fc6d8d48a4f67a0374681286",
+      23
+    ],
+    [
+      "feb3422a7aa282e5cb0d166d992c795fec2d55c851ea428de877c548f4a2fd3b",
+      31
+    ],
+    [
+      "feb3422a7aa282e5cb0d166d992c795fec2d55c851ea428de877c548f4a2fd3b",
+      31
+    ],
+    [
+      "372766b59cabfccddbcce7f2eb01bdb35a9f5e1dd42242f57351b5532328127f",
+      7
+    ],
+    [
+      "372766b59cabfccddbcce7f2eb01bdb35a9f5e1dd42242f57351b5532328127f",
+      7
+    ],
+    [
+      "c4a8d516558c092434c477c67206981d8dd4a2c5591f2588b11a734250fb9484",
+      41
+    ],
+    [
+      "c4a8d516558c092434c477c67206981d8dd4a2c5591f2588b11a734250fb9484",
+      41
+    ],
+    [
+      "71993875603959da04df77bd341136d08549ed6aa25e55e0fcd905dce211d06a",
+      42
+    ],
+    [
+      "71993875603959da04df77bd341136d08549ed6aa25e55e0fcd905dce211d06a",
+      42
+    ],
+    [
+      "636428af6b4e95edd8d6a9d57d358540bbb32331730e04a3fdfa5a865d38306d",
+      12
+    ],
+    [
+      "636428af6b4e95edd8d6a9d57d358540bbb32331730e04a3fdfa5a865d38306d",
+      12
+    ],
+    [
+      "ff727f4a5ba0a330768c31381a320d095065458042435379284c2f62bdb72c8c",
+      10
+    ],
+    [
+      "ff727f4a5ba0a330768c31381a320d095065458042435379284c2f62bdb72c8c",
+      10
+    ],
+    [
+      "e82feb270f7741f20f0029808f6f0c63dacf6bdb34c783cbde378ad1a31824b0",
+      47
+    ],
+    [
+      "e82feb270f7741f20f0029808f6f0c63dacf6bdb34c783cbde378ad1a31824b0",
+      47
+    ],
+    [
+      "e23f8599f41bc8d3e74f1f3663939d4ed7e055c7a1134e05d19e693c3ca1a564",
+      51
+    ],
+    [
+      "e23f8599f41bc8d3e74f1f3663939d4ed7e055c7a1134e05d19e693c3ca1a564",
+      51
+    ],
+    [
+      "4aaa25f49862dddac32174dc79a3d3b621d36316cfc729a86f4951b5bcd03e6e",
+      39
+    ],
+    [
+      "4aaa25f49862dddac32174dc79a3d3b621d36316cfc729a86f4951b5bcd03e6e",
+      39
+    ],
+    [
+      "6381e5b8ac4d0f6371ecaa0c7edbcd3a82c393d12bf28d1cbb68134fdb442028",
+      42
+    ],
+    [
+      "6381e5b8ac4d0f6371ecaa0c7edbcd3a82c393d12bf28d1cbb68134fdb442028",
+      42
+    ],
+    [
+      "9b5ff0b9da98de99845c991b69c4840b5d0b4d1417301cd5de86ebf5d390a0c9",
+      34
+    ],
+    [
+      "9b5ff0b9da98de99845c991b69c4840b5d0b4d1417301cd5de86ebf5d390a0c9",
+      34
+    ],
+    [
+      "84877fcd972277524386f17c0a3379b993cf284002d2b054f8f9d773934fde48",
+      39
+    ],
+    [
+      "84877fcd972277524386f17c0a3379b993cf284002d2b054f8f9d773934fde48",
+      39
+    ],
+    [
+      "e6bdb5ba9ec40ab34a75194dc63db506ecd24dc9e7fea8a3ae9d18364e782d35",
+      28
+    ],
+    [
+      "e6bdb5ba9ec40ab34a75194dc63db506ecd24dc9e7fea8a3ae9d18364e782d35",
+      28
+    ],
+    [
+      "9e5102dc86f4e0937b7a049281a3b5afb050c3003c7de61e417a749939ce6b37",
+      33
+    ],
+    [
+      "9e5102dc86f4e0937b7a049281a3b5afb050c3003c7de61e417a749939ce6b37",
+      33
+    ],
+    [
+      "c503eff4ea5706c2397dbcb78c19040e1ed7a9c0e1b6e12a8e38a7b453986bcf",
+      29
+    ],
+    [
+      "c503eff4ea5706c2397dbcb78c19040e1ed7a9c0e1b6e12a8e38a7b453986bcf",
+      29
+    ],
+    [
+      "15c80ad5b0ac9c657742ead906dc5485c3e296e71ab49e7b94b863bb02b1432d",
+      33
+    ],
+    [
+      "15c80ad5b0ac9c657742ead906dc5485c3e296e71ab49e7b94b863bb02b1432d",
+      33
+    ],
+    [
+      "2c2b22b3aa6df113445c8f78b7920b85a7f5c402ee12ea53c57cb1b5bbd633ce",
+      17
+    ],
+    [
+      "2c2b22b3aa6df113445c8f78b7920b85a7f5c402ee12ea53c57cb1b5bbd633ce",
+      17
+    ],
+    [
+      "02b519c51e1914e364e31f0370c8354fdcfa062f2755e7f514508d08817306a0",
+      15
+    ],
+    [
+      "02b519c51e1914e364e31f0370c8354fdcfa062f2755e7f514508d08817306a0",
+      15
+    ],
+    [
+      "8372d5596ba71d9c07393e4c127b41f55ca0b08d16564afff370baf2ba621689",
+      34
+    ],
+    [
+      "8372d5596ba71d9c07393e4c127b41f55ca0b08d16564afff370baf2ba621689",
+      34
+    ],
+    [
+      "422836c80d2b1cc882246d65de202ea2b88bdb5238f4c9dd2efc6a476658a6e4",
+      39
+    ],
+    [
+      "422836c80d2b1cc882246d65de202ea2b88bdb5238f4c9dd2efc6a476658a6e4",
+      39
+    ]
+  ],
+  "repos": 6,
+  "route_controls": [
+    {
+      "gain_by_card_ms": [
+        4.457369499999999,
+        4.576801500000002
+      ],
+      "issue": "pydantic__pydantic-8567",
+      "previously_measured": true,
+      "prior_gain_ms": 4.477631500000001,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        0.6281444999999906,
+        1.9308300000000145
+      ],
+      "issue": "pydantic__pydantic-8567",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        8.005713,
+        8.195017000000007
+      ],
+      "issue": "getmoto__moto-5767",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        4.8163880000000034,
+        3.893652000000017
+      ],
+      "issue": "getmoto__moto-5767",
+      "previously_measured": true,
+      "prior_gain_ms": 5.624217000000002,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        20.567895,
+        20.724611999999993
+      ],
+      "issue": "python__mypy-16869",
+      "previously_measured": true,
+      "prior_gain_ms": 20.616816,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        31.690786000000003,
+        31.015659000000007
+      ],
+      "issue": "python__mypy-16869",
+      "previously_measured": true,
+      "prior_gain_ms": 31.58330250000001,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        19.80490749999999,
+        19.615606999999997
+      ],
+      "issue": "dask__dask-7656",
+      "previously_measured": true,
+      "prior_gain_ms": 19.372221999999994,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        15.544698499999988,
+        16.437634000000003
+      ],
+      "issue": "dask__dask-7656",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -4.36506399999999,
+        -4.2674769999999995
+      ],
+      "issue": "conan-io__conan-12397",
+      "previously_measured": true,
+      "prior_gain_ms": -3.5628830000000136,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        -3.7467570000000165,
+        -3.5847160000000002
+      ],
+      "issue": "conan-io__conan-12397",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -17.54844349999999,
+        -17.127083499999998
+      ],
+      "issue": "iterative__dvc-9395",
+      "previously_measured": true,
+      "prior_gain_ms": -16.277057999999997,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        -17.678630499999997,
+        -17.156532499999997
+      ],
+      "issue": "iterative__dvc-9395",
+      "previously_measured": true,
+      "prior_gain_ms": -16.682609999999983,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -24.254154999999997,
+        -26.09950499999998
+      ],
+      "issue": "pydantic__pydantic-9214",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        -26.4480875,
+        -24.26245800000001
+      ],
+      "issue": "pydantic__pydantic-9214",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -15.150123000000008,
+        -13.807060500000006
+      ],
+      "issue": "getmoto__moto-5124",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        8.008539000000013,
+        8.914670000000001
+      ],
+      "issue": "getmoto__moto-5124",
+      "previously_measured": true,
+      "prior_gain_ms": 8.629296999999994,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        28.4855795,
+        28.721092500000005
+      ],
+      "issue": "python__mypy-12417",
+      "previously_measured": true,
+      "prior_gain_ms": 30.047168,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        29.45746049999999,
+        29.848853999999996
+      ],
+      "issue": "python__mypy-12417",
+      "previously_measured": true,
+      "prior_gain_ms": 29.911609999999996,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        26.4386395,
+        27.124358
+      ],
+      "issue": "dask__dask-9212",
+      "previously_measured": true,
+      "prior_gain_ms": 28.197580500000008,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        26.72014150000001,
+        26.649442500000006
+      ],
+      "issue": "dask__dask-9212",
+      "previously_measured": true,
+      "prior_gain_ms": 27.166931999999996,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -10.905479499999998,
+        -11.789914500000009
+      ],
+      "issue": "conan-io__conan-13788",
+      "previously_measured": true,
+      "prior_gain_ms": -10.494467500000013,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        -13.11209150000002,
+        -11.880321999999992
+      ],
+      "issue": "conan-io__conan-13788",
+      "previously_measured": true,
+      "prior_gain_ms": -11.421002999999999,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        16.514656000000002,
+        15.996292499999988
+      ],
+      "issue": "iterative__dvc-5839",
+      "previously_measured": true,
+      "prior_gain_ms": 16.374959999999987,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        26.309383000000004,
+        27.272763000000005
+      ],
+      "issue": "iterative__dvc-5839",
+      "previously_measured": true,
+      "prior_gain_ms": 26.535177000000004,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -6.867256000000012,
+        -6.972239000000002
+      ],
+      "issue": "getmoto__moto-5699",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        -1.0436474999999916,
+        -1.0051459999999963
+      ],
+      "issue": "getmoto__moto-5699",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        29.093213499999997,
+        30.307039000000003
+      ],
+      "issue": "python__mypy-10430",
+      "previously_measured": true,
+      "prior_gain_ms": 29.802412000000004,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        29.648850499999995,
+        30.193167000000003
+      ],
+      "issue": "python__mypy-10430",
+      "previously_measured": true,
+      "prior_gain_ms": 30.001797999999994,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        19.4981995,
+        20.54627049999999
+      ],
+      "issue": "dask__dask-7894",
+      "previously_measured": true,
+      "prior_gain_ms": 20.382558500000002,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        29.9472935,
+        30.0969775
+      ],
+      "issue": "dask__dask-7894",
+      "previously_measured": true,
+      "prior_gain_ms": 29.924210000000002,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        17.196537000000006,
+        17.493627499999988
+      ],
+      "issue": "iterative__dvc-5822",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        19.090892000000004,
+        19.218178
+      ],
+      "issue": "iterative__dvc-5822",
+      "previously_measured": true,
+      "prior_gain_ms": 19.668417499999997,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        11.333073000000013,
+        11.627263499999998
+      ],
+      "issue": "getmoto__moto-5737",
+      "previously_measured": true,
+      "prior_gain_ms": 11.510479500000002,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        -14.857907499999996,
+        -16.456214000000003
+      ],
+      "issue": "getmoto__moto-5737",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -4.079357999999999,
+        -4.571700500000006
+      ],
+      "issue": "dask__dask-6626",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        2.629305500000001,
+        2.545410000000004
+      ],
+      "issue": "dask__dask-6626",
+      "previously_measured": true,
+      "prior_gain_ms": 3.5275805000000133,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        -23.65819900000001,
+        -23.756438500000016
+      ],
+      "issue": "iterative__dvc-4066",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        -25.26545150000001,
+        -23.463949
+      ],
+      "issue": "iterative__dvc-4066",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        24.9077045,
+        25.647726499999997
+      ],
+      "issue": "dask__dask-7138",
+      "previously_measured": true,
+      "prior_gain_ms": 25.623257499999994,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        26.099681500000003,
+        27.341857499999996
+      ],
+      "issue": "dask__dask-7138",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        18.553542999999998,
+        17.797877
+      ],
+      "issue": "iterative__dvc-2231",
+      "previously_measured": true,
+      "prior_gain_ms": 18.187700500000005,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        11.5769935,
+        11.945467500000007
+      ],
+      "issue": "iterative__dvc-2231",
+      "previously_measured": false,
+      "prior_gain_ms": null,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        25.19545150000001,
+        25.9323925
+      ],
+      "issue": "dask__dask-8597",
+      "previously_measured": true,
+      "prior_gain_ms": 25.869481999999998,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        26.939759499999994,
+        27.115017499999993
+      ],
+      "issue": "dask__dask-8597",
+      "previously_measured": true,
+      "prior_gain_ms": 27.770531999999996,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        15.153199499999992,
+        15.001160499999997
+      ],
+      "issue": "iterative__dvc-3576",
+      "previously_measured": true,
+      "prior_gain_ms": 15.558467,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        16.432943499999993,
+        16.140106999999993
+      ],
+      "issue": "iterative__dvc-3576",
+      "previously_measured": true,
+      "prior_gain_ms": 15.862658999999994,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        26.458577500000004,
+        26.28800849999999
+      ],
+      "issue": "dask__dask-9378",
+      "previously_measured": true,
+      "prior_gain_ms": 25.386923499999995,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        26.44570449999999,
+        27.189902999999994
+      ],
+      "issue": "dask__dask-9378",
+      "previously_measured": true,
+      "prior_gain_ms": 27.148863,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        14.833908000000001,
+        13.710822000000007
+      ],
+      "issue": "iterative__dvc-4778",
+      "previously_measured": true,
+      "prior_gain_ms": 14.302233999999999,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        14.638114000000009,
+        14.603812500000004
+      ],
+      "issue": "iterative__dvc-4778",
+      "previously_measured": true,
+      "prior_gain_ms": 13.5129485,
+      "worker": 1
+    },
+    {
+      "gain_by_card_ms": [
+        27.08536749999999,
+        27.481234500000006
+      ],
+      "issue": "iterative__dvc-3620",
+      "previously_measured": true,
+      "prior_gain_ms": 27.749831999999998,
+      "worker": 0
+    },
+    {
+      "gain_by_card_ms": [
+        29.77536200000001,
+        30.024466500000003
+      ],
+      "issue": "iterative__dvc-3620",
+      "previously_measured": true,
+      "prior_gain_ms": 29.44855299999999,
+      "worker": 1
+    }
+  ]
+}

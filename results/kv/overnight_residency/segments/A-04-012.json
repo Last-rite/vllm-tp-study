@@ -1,0 +1,79 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5866,
+        "dense_near_full": 1551,
+        "dense_reusable_tokens": 1694160,
+        "eligible_span": 218,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 63,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 2,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "aio-libs__multidict-100"
+        ],
+        "1": [
+          "aio-libs__multidict-100"
+        ],
+        "2": [
+          "aio-libs__multidict-100"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5866,
+        "dense_near_full": 1551,
+        "dense_reusable_tokens": 1694160,
+        "eligible_span": 218,
+        "exact_history": 7,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 54,
+        "two_distinct_nontarget": 12,
+        "two_local_origins": 40
+      }
+    }
+  },
+  "families": {
+    "0c8ede8daa307794dfc3440f75eac6c9bed9883403e7e2663c1112f057629f32": {
+      "prior_count": 2,
+      "repo": "aio-libs__multidict",
+      "task": "aio-libs__multidict-100",
+      "unit": "09614b4e680dabde186f1d907482c90364a14226a8d471bef94ce2690e85ed98"
+    },
+    "5970183c999dcd20c2507bf7638e08aebae53c53e280c1848773ce5a645ef7f8": {
+      "prior_count": 1,
+      "repo": "aio-libs__multidict",
+      "task": "aio-libs__multidict-100",
+      "unit": "e6ac7a8c23ce2e438de4acecf9c78ca1091c500783b9f4e674fe531e59ef8471"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "272f82a814abd4ad17e5e68164a01a33eafede08647aa8d5e244f31c696ac373",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 12,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

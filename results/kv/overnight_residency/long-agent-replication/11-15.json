@@ -1,0 +1,241 @@
+{
+  "candidates": [
+    {
+      "chunk": 15,
+      "id": "172b4cb18e9aa0ac7d32b3e78fab0474ffb0409e829c43066b7b230e1d1c4fa7",
+      "length": 934,
+      "pos": 19,
+      "repo": "asottile__pyupgrade",
+      "row": 3877,
+      "shard": 11,
+      "task": "asottile__pyupgrade-120",
+      "unit": "6762bee1486c2b096beecbc33eee3d1c9a6ff8c20e1504d8aff9c42efc047667"
+    },
+    {
+      "chunk": 15,
+      "id": "04f0c467219fe046bf3177ee064370d4a42bec268a1d8c5cba4ffebd3a500d2e",
+      "length": 1252,
+      "pos": 45,
+      "repo": "asottile__pyupgrade",
+      "row": 3849,
+      "shard": 11,
+      "task": "asottile__pyupgrade-120",
+      "unit": "b37b81744c2821ebcf3603f999e721288b21ee57670e79ff66a0e05d9d2062e3"
+    },
+    {
+      "chunk": 15,
+      "id": "186d7e52c4286283cd04f3e8d7bd484a5c81550051b24f578ea3ae536971dfb4",
+      "length": 694,
+      "pos": 37,
+      "repo": "ikalchev__HAP-python",
+      "row": 4073,
+      "shard": 11,
+      "task": "ikalchev__HAP-python-458",
+      "unit": "92dec61043421fe8d67d51887130b3386f4a796a40b960ab3224ee6d2c11005d"
+    },
+    {
+      "chunk": 15,
+      "id": "23b4af912f48ea5a3b1306be8649f6130cd7b3b68f3246cae9e21608176b71e8",
+      "length": 563,
+      "pos": 27,
+      "repo": "fatiando__boule",
+      "row": 4000,
+      "shard": 11,
+      "task": "fatiando__boule-83",
+      "unit": "b6e328efa9cd65fe8de4f9b3e9920fdb61e8965350c8477bebf3b737a608a8f2"
+    },
+    {
+      "chunk": 15,
+      "id": "062c898243d3ae046d1b106cc00537b51c62a1f94d507fc222cba723e3dd75b2",
+      "length": 1017,
+      "pos": 79,
+      "repo": "django__asgiref",
+      "row": 3996,
+      "shard": 11,
+      "task": "django__asgiref-325",
+      "unit": "0fab7abf7da448443746a4d241ce213b954b271eccdfa63e05540a526643e256"
+    },
+    {
+      "chunk": 15,
+      "id": "34cd71f3f9c6d59591e4fe5736888fced90742d24b0e0b272a3197a103e9c89b",
+      "length": 1308,
+      "pos": 63,
+      "repo": "ikalchev__HAP-python",
+      "row": 4095,
+      "shard": 11,
+      "task": "ikalchev__HAP-python-458",
+      "unit": "6204d53878b168b08871420bfbc60206964302d1f6f376b45a77a69d936b39d9"
+    },
+    {
+      "chunk": 15,
+      "id": "0877e7f62a5a9edc1dd107604cc68d3d1a823c5989a3f208971f39947d9d8fc3",
+      "length": 443,
+      "pos": 91,
+      "repo": "asottile__pyupgrade",
+      "row": 3933,
+      "shard": 11,
+      "task": "asottile__pyupgrade-263",
+      "unit": "7ae9b6819f668714c13c23d04e6eb6d524ca0888ffaa65ef1d36defc5b72fa83"
+    },
+    {
+      "chunk": 15,
+      "id": "00e9c5ba7fba077b841a52d2a4edd11e9e856a5cb450d3d5effc3942dff5123e",
+      "length": 1289,
+      "pos": 119,
+      "repo": "asottile__pyupgrade",
+      "row": 3931,
+      "shard": 11,
+      "task": "asottile__pyupgrade-263",
+      "unit": "12f8307f069b56d9cf5851aaa8a35376fbf8207bb04ac190a6dbf25cd626f6be"
+    },
+    {
+      "chunk": 15,
+      "id": "1b8964fbced439a148678b2721a25fd38df8ad0f1d64fcfbcd4324a1d42cd9da",
+      "length": 327,
+      "pos": 137,
+      "repo": "dag-hammarskjold-library__dlx",
+      "row": 3955,
+      "shard": 11,
+      "task": "dag-hammarskjold-library__dlx-227",
+      "unit": "a20de0dfb6522ac5b3e00d24da94a0015f760995d03d242ea904280565015c59"
+    }
+  ],
+  "chunk": 15,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3054,
+        "arrivals": 7011,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 44,
+        "dual_changed": 20,
+        "outside_prefix": 37
+      },
+      "repositories": [
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-120"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3054,
+        "arrivals": 7011,
+        "at_least_1024_rows": 45,
+        "distinct_origins": 503,
+        "dual_changed": 110,
+        "outside_prefix": 263
+      },
+      "repositories": [
+        "alexhsamuel__ntab",
+        "asottile__pyupgrade",
+        "dag-hammarskjold-library__dlx",
+        "django__asgiref",
+        "fatiando__boule",
+        "ikalchev__HAP-python"
+      ],
+      "tasks": [
+        "alexhsamuel__ntab-14",
+        "asottile__pyupgrade-120",
+        "asottile__pyupgrade-158",
+        "asottile__pyupgrade-263",
+        "dag-hammarskjold-library__dlx-227",
+        "django__asgiref-325",
+        "fatiando__boule-83",
+        "ikalchev__HAP-python-243",
+        "ikalchev__HAP-python-458"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3054,
+        "arrivals": 7011,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 18,
+        "dual_changed": 7,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-120"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3054,
+        "arrivals": 7011,
+        "at_least_1024_rows": 32,
+        "distinct_origins": 333,
+        "dual_changed": 106,
+        "outside_prefix": 259
+      },
+      "repositories": [
+        "asottile__pyupgrade",
+        "dag-hammarskjold-library__dlx",
+        "django__asgiref",
+        "fatiando__boule",
+        "ikalchev__HAP-python"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-120",
+        "asottile__pyupgrade-263",
+        "dag-hammarskjold-library__dlx-227",
+        "django__asgiref-325",
+        "fatiando__boule-83",
+        "ikalchev__HAP-python-458"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3054,
+        "arrivals": 7011,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 66,
+        "dual_changed": 38,
+        "outside_prefix": 50
+      },
+      "repositories": [
+        "asottile__pyupgrade"
+      ],
+      "tasks": [
+        "asottile__pyupgrade-120"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3054,
+        "arrivals": 7011,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 461,
+        "dual_changed": 96,
+        "outside_prefix": 239
+      },
+      "repositories": [
+        "alexhsamuel__ntab",
+        "asottile__pyupgrade",
+        "django__asgiref",
+        "fatiando__boule",
+        "ikalchev__HAP-python"
+      ],
+      "tasks": [
+        "alexhsamuel__ntab-14",
+        "asottile__pyupgrade-120",
+        "asottile__pyupgrade-158",
+        "asottile__pyupgrade-263",
+        "django__asgiref-325",
+        "fatiando__boule-83",
+        "ikalchev__HAP-python-243",
+        "ikalchev__HAP-python-458"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "0dd6f07c47a706ffc036e9de501fcb55a4827cc91ee52f2a117385aa14c49674",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

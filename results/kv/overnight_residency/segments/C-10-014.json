@@ -1,0 +1,72 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6933,
+        "dense_near_full": 1949,
+        "dense_reusable_tokens": 2075312,
+        "eligible_span": 431,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 119,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        8,
+        20
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 5,
+        "two_after_prefix": 29
+      },
+      "funnel": {
+        "arrivals": 6933,
+        "dense_near_full": 1949,
+        "dense_reusable_tokens": 2075312,
+        "eligible_span": 431,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 92,
+        "two_distinct_nontarget": 29,
+        "two_local_origins": 76
+      },
+      "peak_records_per_worker": [
+        21,
+        9
+      ],
+      "tasks": {
+        "changed_multi": [
+          "duo-labs__parliament-177"
+        ],
+        "two_after_prefix": [
+          "codingedward__flask-sieve-37",
+          "duo-labs__parliament-177",
+          "fastmonkeys__stellar-76",
+          "glotzerlab__signac-169"
+        ]
+      }
+    }
+  },
+  "families": {
+    "023ba5ff6132ca2747461f6d744e2ee80004642345330cae6f068117b0e1c7d2": {
+      "prior_count": 2,
+      "repo": "duo-labs__parliament",
+      "task": "duo-labs__parliament-177",
+      "unit": "631665a5ba22e989911adbfa719b8220889d4feb72fac5fe77379988dbf420d9"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "2befad6f387868dfdae320051c1cac95b5605e59cfffd088e30822e88da3b2e7",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 14,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

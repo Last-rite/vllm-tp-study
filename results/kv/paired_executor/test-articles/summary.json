@@ -1,0 +1,1206 @@
+{
+  "groups": {
+    "test_articles": {
+      "attempted": 24,
+      "changes": 2,
+      "losses": 0,
+      "omit_one_mean_range_ms": [
+        0.009070304347826061,
+        0.06201795652173914
+      ],
+      "qa": {
+        "dense": {
+          "em": 0.8333333333333334,
+          "f1": 0.9075854700854701
+        },
+        "history": {
+          "em": 0.8333333333333334,
+          "f1": 0.9075854700854701
+        },
+        "metadata": {
+          "em": 0.8333333333333334,
+          "f1": 0.9075854700854701
+        }
+      },
+      "savings_ms": {
+        "family_bootstrap_95": [
+          0.0,
+          0.16960925000000004
+        ],
+        "mean": 0.059433875000000004
+      },
+      "timed": 24,
+      "wins": 2
+    }
+  },
+  "job": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "job": "513062",
+    "tau": 0.0005352537555154413,
+    "torch": "2.13.0+cu129"
+  },
+  "rows": [
+    {
+      "A": {
+        "active": 2,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true
+      },
+      "B": {
+        "active": 4,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true
+      },
+      "all_fresh_error": 0.0,
+      "group": "fixture",
+      "identical_donor_error": 0.0,
+      "passed": true,
+      "request": "target-01",
+      "tolerance": 0.28125
+    },
+    {
+      "A": {
+        "active": 574,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 610,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Black_Death",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "57264684708984140094c126",
+      "timing": {
+        "aa_median_absolute_ms": 0.03548749999999856,
+        "aa_signed_ms": -0.1282531250000014,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 38.362140124999996,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 38.362140124999996,
+        "service_A_ms": 38.362140124999996,
+        "service_B_ms": 40.521346375
+      },
+      "tolerance": 1.0625
+    },
+    {
+      "A": {
+        "active": 567,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 502,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "American_Broadcasting_Company",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "57277de9dd62a815002e9ea4",
+      "timing": {
+        "aa_median_absolute_ms": 0.01636699999999891,
+        "aa_signed_ms": -0.008050500000000405,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 35.425318,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 35.425318,
+        "service_A_ms": 38.39907975,
+        "service_B_ms": 35.425318
+      },
+      "tolerance": 1.5
+    },
+    {
+      "A": {
+        "active": 625,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 597,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Victoria_(Australia)",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "570d4c3bfed7b91900d45e31",
+      "timing": {
+        "aa_median_absolute_ms": 0.029728500000000935,
+        "aa_signed_ms": 0.020204249999999924,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 39.20571725,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 39.20571725,
+        "service_A_ms": 39.6008575,
+        "service_B_ms": 39.20571725
+      },
+      "tolerance": 0.9375
+    },
+    {
+      "A": {
+        "active": 566,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 554,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Geology",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "572683f95951b619008f7526",
+      "timing": {
+        "aa_median_absolute_ms": 0.031703999999997734,
+        "aa_signed_ms": 0.13923562499999953,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 35.787771875,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 35.787771875,
+        "service_A_ms": 35.957148374999996,
+        "service_B_ms": 35.787771875
+      },
+      "tolerance": 1.7265625
+    },
+    {
+      "A": {
+        "active": 446,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 442,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Nikola_Tesla",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "56e0cdb9231d4119001ac3ca",
+      "timing": {
+        "aa_median_absolute_ms": 0.015700500000001227,
+        "aa_signed_ms": -0.01127625000000032,
+        "crossfit_oracle_saved_ms": 0.2086169999999994,
+        "history_ms": 29.503808749999997,
+        "history_saved_ms": 0.2086169999999994,
+        "metadata_ms": 29.712425749999998,
+        "service_A_ms": 29.712425749999998,
+        "service_B_ms": 29.503808749999997
+      },
+      "tolerance": 1.0
+    },
+    {
+      "A": {
+        "active": 575,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 578,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Construction",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "572751b4708984140094dc1f",
+      "timing": {
+        "aa_median_absolute_ms": 0.041677500000002254,
+        "aa_signed_ms": -0.011144124999998617,
+        "crossfit_oracle_saved_ms": 1.2177960000000008,
+        "history_ms": 37.741108249999996,
+        "history_saved_ms": 1.2177960000000008,
+        "metadata_ms": 38.958904249999996,
+        "service_A_ms": 37.741108249999996,
+        "service_B_ms": 38.958904249999996
+      },
+      "tolerance": 0.65625
+    },
+    {
+      "A": {
+        "active": 562,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.5
+        }
+      },
+      "B": {
+        "active": 567,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.5
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": false,
+        "f1": 0.5
+      },
+      "family": "Ctenophora",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "57265746dd62a815002e8219",
+      "timing": {
+        "aa_median_absolute_ms": 0.024186999999997738,
+        "aa_signed_ms": 0.02571362499999985,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 34.017783125,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 34.017783125,
+        "service_A_ms": 34.017783125,
+        "service_B_ms": 34.1159815
+      },
+      "tolerance": 1.0
+    },
+    {
+      "A": {
+        "active": 664,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 598,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Rhine",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "57300580b2c2fd1400568751",
+      "timing": {
+        "aa_median_absolute_ms": 0.018056500000000142,
+        "aa_signed_ms": 0.13552512500000002,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 38.5774085,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 38.5774085,
+        "service_A_ms": 40.55641625,
+        "service_B_ms": 38.5774085
+      },
+      "tolerance": 0.8125
+    },
+    {
+      "A": {
+        "active": 559,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 613,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Newcastle_upon_Tyne",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "57266ec2dd62a815002e84a1",
+      "timing": {
+        "aa_median_absolute_ms": 0.02476649999999836,
+        "aa_signed_ms": -0.009013999999999633,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 36.74709675,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 36.74709675,
+        "service_A_ms": 36.74709675,
+        "service_B_ms": 39.06327725
+      },
+      "tolerance": 1.25
+    },
+    {
+      "A": {
+        "active": 538,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 595,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "European_Union_law",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "572691545951b619008f76e2",
+      "timing": {
+        "aa_median_absolute_ms": 0.021633000000001346,
+        "aa_signed_ms": 0.13980800000000038,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 34.793308624999995,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 34.793308624999995,
+        "service_A_ms": 34.793308624999995,
+        "service_B_ms": 36.97627325
+      },
+      "tolerance": 0.8125
+    },
+    {
+      "A": {
+        "active": 545,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 541,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Civil_disobedience",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "5728151b4b864d1900164429",
+      "timing": {
+        "aa_median_absolute_ms": 0.04384650000000079,
+        "aa_signed_ms": 0.1277204999999988,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 31.574931624999998,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 31.574931624999998,
+        "service_A_ms": 32.070515,
+        "service_B_ms": 31.574931624999998
+      },
+      "tolerance": 1.4375
+    },
+    {
+      "A": {
+        "active": 507,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 555,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Doctor_Who",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "572808bf4b864d190016429d",
+      "timing": {
+        "aa_median_absolute_ms": 0.03225049999999818,
+        "aa_signed_ms": -0.020345999999998643,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 31.555333625,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 31.555333625,
+        "service_A_ms": 31.555333625,
+        "service_B_ms": 32.934483375
+      },
+      "tolerance": 0.875
+    },
+    {
+      "A": {
+        "active": 514,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 465,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Economic_inequality",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "572a20816aef0514001552e6",
+      "timing": {
+        "aa_median_absolute_ms": 0.044917999999999125,
+        "aa_signed_ms": -0.02714362500000078,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 31.860048999999997,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 31.860048999999997,
+        "service_A_ms": 34.472547999999996,
+        "service_B_ms": 31.860048999999997
+      },
+      "tolerance": 0.9375
+    },
+    {
+      "A": {
+        "active": 449,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 470,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Chloroplast",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "57296a65af94a219006aa3c3",
+      "timing": {
+        "aa_median_absolute_ms": 0.05495300000000469,
+        "aa_signed_ms": -0.11392649999999893,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 32.35249025,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 32.35249025,
+        "service_A_ms": 32.35249025,
+        "service_B_ms": 32.404862625
+      },
+      "tolerance": 0.625
+    },
+    {
+      "A": {
+        "active": 613,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 609,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "French_and_Indian_War",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "5733d68ed058e614000b6381",
+      "timing": {
+        "aa_median_absolute_ms": 0.03667550000000119,
+        "aa_signed_ms": -0.01519724999999994,
+        "crossfit_oracle_saved_ms": -0.07971600000000123,
+        "history_ms": 40.34196,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 40.34196,
+        "service_A_ms": 40.34196,
+        "service_B_ms": 40.401467499999995
+      },
+      "tolerance": 1.0
+    },
+    {
+      "A": {
+        "active": 536,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 536,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Fresno,_California",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "5725daa8ec44d21400f3d6b4",
+      "timing": {
+        "aa_median_absolute_ms": 0.04501949999999866,
+        "aa_signed_ms": 0.1077583750000013,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 33.7773765,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 33.7773765,
+        "service_A_ms": 33.869285999999995,
+        "service_B_ms": 33.7773765
+      },
+      "tolerance": 0.59375
+    },
+    {
+      "A": {
+        "active": 527,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 526,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Immune_system",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "5728fd206aef05140015494f",
+      "timing": {
+        "aa_median_absolute_ms": 0.014746500000001106,
+        "aa_signed_ms": 0.005968500000000709,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 33.676635125,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 33.676635125,
+        "service_A_ms": 33.76545725,
+        "service_B_ms": 33.676635125
+      },
+      "tolerance": 0.7744140625
+    },
+    {
+      "A": {
+        "active": 603,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 606,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "United_Methodist_Church",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "5730d3adaca1c71400fe5af7",
+      "timing": {
+        "aa_median_absolute_ms": 0.046276000000002426,
+        "aa_signed_ms": 0.00212050000000108,
+        "crossfit_oracle_saved_ms": -0.08555937500000077,
+        "history_ms": 40.002880625,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 40.002880625,
+        "service_A_ms": 40.066810249999996,
+        "service_B_ms": 40.002880625
+      },
+      "tolerance": 1.1328125
+    },
+    {
+      "A": {
+        "active": 530,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 532,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Pharmacy",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "5726d9935951b619008f7fee",
+      "timing": {
+        "aa_median_absolute_ms": 0.05021099999999734,
+        "aa_signed_ms": -0.18007937500000093,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 33.0083035,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 33.0083035,
+        "service_A_ms": 33.107216125,
+        "service_B_ms": 33.0083035
+      },
+      "tolerance": 0.75
+    },
+    {
+      "A": {
+        "active": 517,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 450,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Normans",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "56de0ed14396321400ee2579",
+      "timing": {
+        "aa_median_absolute_ms": 0.047084499999996865,
+        "aa_signed_ms": -0.005818124999999341,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 33.550242374999996,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 33.550242374999996,
+        "service_A_ms": 34.985155625,
+        "service_B_ms": 33.550242374999996
+      },
+      "tolerance": 1.5390625
+    },
+    {
+      "A": {
+        "active": 559,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.0
+        }
+      },
+      "B": {
+        "active": 599,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": false,
+        "f1": 0.0
+      },
+      "family": "Packet_switching",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "5726462b708984140094c119",
+      "timing": {
+        "aa_median_absolute_ms": 0.05410800000000293,
+        "aa_signed_ms": 0.0331461250000018,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 35.119991999999996,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 35.119991999999996,
+        "service_A_ms": 35.119991999999996,
+        "service_B_ms": 37.28430425
+      },
+      "tolerance": 1.26171875
+    },
+    {
+      "A": {
+        "active": 554,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 630,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Yuan_dynasty",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "572885c44b864d1900164a7a",
+      "timing": {
+        "aa_median_absolute_ms": 0.05827999999999989,
+        "aa_signed_ms": 0.04379562500000045,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 35.90675975,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 35.90675975,
+        "service_A_ms": 35.90675975,
+        "service_B_ms": 37.818918374999996
+      },
+      "tolerance": 1.25
+    },
+    {
+      "A": {
+        "active": 525,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.6153846153846154
+        }
+      },
+      "B": {
+        "active": 546,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.6153846153846154
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": false,
+        "f1": 0.6153846153846154
+      },
+      "family": "Huguenot",
+      "group": "test_articles",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "571099b2b654c5140001f9b7",
+      "timing": {
+        "aa_median_absolute_ms": 0.056622499999999576,
+        "aa_signed_ms": -0.0018157499999995608,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 33.733050625,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 33.733050625,
+        "service_A_ms": 33.733050625,
+        "service_B_ms": 34.171274125
+      },
+      "tolerance": 1.00390625
+    },
+    {
+      "A": {
+        "active": 646,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.6666666666666666
+        }
+      },
+      "B": {
+        "active": 591,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.6666666666666666
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": false,
+        "f1": 0.6666666666666666
+      },
+      "family": "Sky_(United_Kingdom)",
+      "group": "test_articles",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "57094b4f9928a814004714f6",
+      "timing": {
+        "aa_median_absolute_ms": 0.03658500000000231,
+        "aa_signed_ms": -0.023682500000000495,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 37.807147875,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 37.807147875,
+        "service_A_ms": 39.422756375,
+        "service_B_ms": 37.807147875
+      },
+      "tolerance": 1.125
+    }
+  ],
+  "timed_group_means": {
+    "test_articles": {
+      "aa_median_absolute_ms": 0.036703520833333426,
+      "aa_signed_ms": 0.009385380208333535,
+      "crossfit_oracle_saved_ms": 0.05254740104166659,
+      "history_ms": 35.18452558854167,
+      "history_saved_ms": 0.059433875000000004,
+      "metadata_ms": 35.243959463541664,
+      "service_A_ms": 35.69402897395833,
+      "service_B_ms": 35.76702849479167
+    }
+  }
+}

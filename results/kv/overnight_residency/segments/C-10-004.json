@@ -1,0 +1,150 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 3
+      },
+      "funnel": {
+        "arrivals": 5218,
+        "dense_near_full": 1054,
+        "dense_reusable_tokens": 1137376,
+        "eligible_span": 454,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 207,
+        "two_distinct_nontarget": 3,
+        "two_local_origins": 6
+      },
+      "peak_records_per_worker": [
+        30,
+        29
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "TabViewer__tabview-165"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 2,
+        "K16-any": 2,
+        "K2-1": 2,
+        "K2-any": 2,
+        "K4-1": 2,
+        "K4-any": 2,
+        "K8-1": 2,
+        "K8-any": 2,
+        "changed_multi": 25,
+        "new_exact": 1,
+        "two_after_prefix": 56
+      },
+      "funnel": {
+        "arrivals": 5218,
+        "dense_near_full": 1054,
+        "dense_reusable_tokens": 1137376,
+        "eligible_span": 454,
+        "exact_history": 3,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 156,
+        "two_distinct_nontarget": 58,
+        "two_local_origins": 104
+      },
+      "peak_records_per_worker": [
+        21,
+        14
+      ],
+      "tasks": {
+        "K1-1": [
+          "TabViewer__tabview-165"
+        ],
+        "K1-any": [
+          "TabViewer__tabview-165"
+        ],
+        "K16-1": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "K16-any": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "K2-1": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "K2-any": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "K4-1": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "K4-any": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "K8-1": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "K8-any": [
+          "TabViewer__tabview-165",
+          "gorakhargosh__watchdog-760"
+        ],
+        "changed_multi": [
+          "alanmcruickshank__sqlfluff-262",
+          "getsentry__responses-455",
+          "gorakhargosh__watchdog-760"
+        ],
+        "new_exact": [
+          "gorakhargosh__watchdog-760"
+        ],
+        "two_after_prefix": [
+          "TabViewer__tabview-165",
+          "alanmcruickshank__sqlfluff-262",
+          "getsentry__responses-455",
+          "gorakhargosh__watchdog-760"
+        ]
+      }
+    }
+  },
+  "families": {
+    "06a36dda57b2e3165d4b39067e0aff87a51bd444e895b010f830890380224eb1": {
+      "prior_count": 2,
+      "repo": "alanmcruickshank__sqlfluff",
+      "task": "alanmcruickshank__sqlfluff-262",
+      "unit": "bacbd365084be9403b019fad05abf5c72cc118f76d04004766f11765705454cd"
+    },
+    "0c26ac80eff6247ccab7f83729cc3028d9610bdd2a6367093ada0feda5546f2c": {
+      "prior_count": 2,
+      "repo": "gorakhargosh__watchdog",
+      "task": "gorakhargosh__watchdog-760",
+      "unit": "09860bcbafa1cf6f7a3218914f07d0b48d53bd3a646265d60b99c682d555bbb9"
+    },
+    "26b383f616a019e64005ec08a33e8a2b172c784eb444d8cb460bedb1bc3d093d": {
+      "prior_count": 2,
+      "repo": "getsentry__responses",
+      "task": "getsentry__responses-455",
+      "unit": "a47e838a3eacf76c0b5195e1f53ad2d5da2bf3f3e46368a1e8ca73829df66ed4"
+    },
+    "45075fb153d279418529ff2661fad8e30abf2f41836135f7afc11104b4fdd1ce": {
+      "prior_count": 2,
+      "repo": "gorakhargosh__watchdog",
+      "task": "gorakhargosh__watchdog-760",
+      "unit": "09860bcbafa1cf6f7a3218914f07d0b48d53bd3a646265d60b99c682d555bbb9"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "af3f5a6ffae6f9ff819f4fbec5e0254d697b45a978382ff262ad889f84f350ac",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 4,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

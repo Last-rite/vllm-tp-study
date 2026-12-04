@@ -1,0 +1,474 @@
+{
+  "cutoff": {
+    "bound": 0.3364914425427873,
+    "carry": 0.12060546875,
+    "history": 0.10062166672998361,
+    "metadata": 0.08358820609052005
+  },
+  "panels": {
+    "independent": {
+      "eligible": 399,
+      "original_arrivals": 40715,
+      "thresholds": {
+        "0.1": {
+          "arms": {
+            "bound": {
+              "average_precision": 0.31288461553617314,
+              "initial_top_five_pct": {
+                "fn": 9,
+                "fp": 16,
+                "precision": 0.2,
+                "recall": 0.3076923076923077,
+                "tp": 4
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 331,
+                "precision": 0.0377906976744186,
+                "recall": 1.0,
+                "tp": 13
+              }
+            },
+            "carry": {
+              "average_precision": 0.4626087786438466,
+              "initial_top_five_pct": {
+                "fn": 6,
+                "fp": 8,
+                "precision": 0.4666666666666667,
+                "recall": 0.5384615384615384,
+                "tp": 7
+              },
+              "same_threshold": {
+                "fn": 5,
+                "fp": 9,
+                "precision": 0.47058823529411764,
+                "recall": 0.6153846153846154,
+                "tp": 8
+              }
+            },
+            "history": {
+              "average_precision": 0.6489712750250158,
+              "initial_top_five_pct": {
+                "fn": 4,
+                "fp": 4,
+                "precision": 0.6923076923076923,
+                "recall": 0.6923076923076923,
+                "tp": 9
+              },
+              "same_threshold": {
+                "fn": 4,
+                "fp": 5,
+                "precision": 0.6428571428571429,
+                "recall": 0.6923076923076923,
+                "tp": 9
+              }
+            },
+            "metadata": {
+              "average_precision": 0.6034984325899218,
+              "initial_top_five_pct": {
+                "fn": 3,
+                "fp": 15,
+                "precision": 0.4,
+                "recall": 0.7692307692307693,
+                "tp": 10
+              },
+              "same_threshold": {
+                "fn": 8,
+                "fp": 8,
+                "precision": 0.38461538461538464,
+                "recall": 0.38461538461538464,
+                "tp": 5
+              }
+            }
+          },
+          "fraction_of_arrivals": 0.00031929264398870193,
+          "fraction_of_eligible": 0.03258145363408521,
+          "positives": 13
+        },
+        "0.2": {
+          "arms": {
+            "bound": {
+              "average_precision": 0.4777777777777778,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 17,
+                "precision": 0.15,
+                "recall": 1.0,
+                "tp": 3
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 225,
+                "precision": 0.013157894736842105,
+                "recall": 1.0,
+                "tp": 3
+              }
+            },
+            "carry": {
+              "average_precision": 0.525,
+              "initial_top_five_pct": {
+                "fn": 1,
+                "fp": 13,
+                "precision": 0.13333333333333333,
+                "recall": 0.6666666666666666,
+                "tp": 2
+              },
+              "same_threshold": {
+                "fn": 1,
+                "fp": 2,
+                "precision": 0.5,
+                "recall": 0.6666666666666666,
+                "tp": 2
+              }
+            },
+            "history": {
+              "average_precision": 0.8666666666666667,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 10,
+                "precision": 0.23076923076923078,
+                "recall": 1.0,
+                "tp": 3
+              },
+              "same_threshold": {
+                "fn": 1,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "tp": 2
+              }
+            },
+            "metadata": {
+              "average_precision": 1.0,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 22,
+                "precision": 0.12,
+                "recall": 1.0,
+                "tp": 3
+              },
+              "same_threshold": {
+                "fn": 3,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "tp": 0
+              }
+            }
+          },
+          "fraction_of_arrivals": 7.36829178435466e-05,
+          "fraction_of_eligible": 0.007518796992481203,
+          "positives": 3
+        },
+        "0.3": {
+          "arms": {
+            "bound": {
+              "average_precision": 0.2,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 19,
+                "precision": 0.05,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 63,
+                "precision": 0.015625,
+                "recall": 1.0,
+                "tp": 1
+              }
+            },
+            "carry": {
+              "average_precision": 1.0,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 14,
+                "precision": 0.06666666666666667,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              }
+            },
+            "history": {
+              "average_precision": 1.0,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 12,
+                "precision": 0.07692307692307693,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "same_threshold": {
+                "fn": 1,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "metadata": {
+              "average_precision": 1.0,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 24,
+                "precision": 0.04,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "same_threshold": {
+                "fn": 1,
+                "fp": 0,
+                "precision": null,
+                "recall": 0.0,
+                "tp": 0
+              }
+            }
+          },
+          "fraction_of_arrivals": 2.4560972614515536e-05,
+          "fraction_of_eligible": 0.002506265664160401,
+          "positives": 1
+        }
+      }
+    },
+    "initial": {
+      "eligible": 222,
+      "original_arrivals": 31141,
+      "thresholds": {
+        "0.1": {
+          "arms": {
+            "bound": {
+              "average_precision": 0.3134973106231851,
+              "initial_top_five_pct": {
+                "fn": 12,
+                "fp": 8,
+                "precision": 0.3333333333333333,
+                "recall": 0.25,
+                "tp": 4
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 171,
+                "precision": 0.0855614973262032,
+                "recall": 1.0,
+                "tp": 16
+              }
+            },
+            "carry": {
+              "average_precision": 0.41160515405066767,
+              "initial_top_five_pct": {
+                "fn": 12,
+                "fp": 8,
+                "precision": 0.3333333333333333,
+                "recall": 0.25,
+                "tp": 4
+              },
+              "same_threshold": {
+                "fn": 6,
+                "fp": 15,
+                "precision": 0.4,
+                "recall": 0.625,
+                "tp": 10
+              }
+            },
+            "history": {
+              "average_precision": 0.7563677044722126,
+              "initial_top_five_pct": {
+                "fn": 6,
+                "fp": 2,
+                "precision": 0.8333333333333334,
+                "recall": 0.625,
+                "tp": 10
+              },
+              "same_threshold": {
+                "fn": 5,
+                "fp": 2,
+                "precision": 0.8461538461538461,
+                "recall": 0.6875,
+                "tp": 11
+              }
+            },
+            "metadata": {
+              "average_precision": 0.7716645501900921,
+              "initial_top_five_pct": {
+                "fn": 6,
+                "fp": 2,
+                "precision": 0.8333333333333334,
+                "recall": 0.625,
+                "tp": 10
+              },
+              "same_threshold": {
+                "fn": 10,
+                "fp": 1,
+                "precision": 0.8571428571428571,
+                "recall": 0.375,
+                "tp": 6
+              }
+            }
+          },
+          "fraction_of_arrivals": 0.0005137921068687582,
+          "fraction_of_eligible": 0.07207207207207207,
+          "positives": 16
+        },
+        "0.2": {
+          "arms": {
+            "bound": {
+              "average_precision": 0.5169491525423728,
+              "initial_top_five_pct": {
+                "fn": 1,
+                "fp": 11,
+                "precision": 0.08333333333333333,
+                "recall": 0.5,
+                "tp": 1
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 147,
+                "precision": 0.013422818791946308,
+                "recall": 1.0,
+                "tp": 2
+              }
+            },
+            "carry": {
+              "average_precision": 1.0,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 10,
+                "precision": 0.16666666666666666,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 2
+              }
+            },
+            "history": {
+              "average_precision": 1.0,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 10,
+                "precision": 0.16666666666666666,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "same_threshold": {
+                "fn": 1,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.5,
+                "tp": 1
+              }
+            },
+            "metadata": {
+              "average_precision": 0.8333333333333333,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 10,
+                "precision": 0.16666666666666666,
+                "recall": 1.0,
+                "tp": 2
+              },
+              "same_threshold": {
+                "fn": 1,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.5,
+                "tp": 1
+              }
+            }
+          },
+          "fraction_of_arrivals": 6.422401335859478e-05,
+          "fraction_of_eligible": 0.009009009009009009,
+          "positives": 2
+        },
+        "0.3": {
+          "arms": {
+            "bound": {
+              "average_precision": null,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 12,
+                "precision": 0.0,
+                "recall": null,
+                "tp": 0
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 61,
+                "precision": 0.0,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "carry": {
+              "average_precision": null,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 12,
+                "precision": 0.0,
+                "recall": null,
+                "tp": 0
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "history": {
+              "average_precision": null,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 12,
+                "precision": 0.0,
+                "recall": null,
+                "tp": 0
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "metadata": {
+              "average_precision": null,
+              "initial_top_five_pct": {
+                "fn": 0,
+                "fp": 12,
+                "precision": 0.0,
+                "recall": null,
+                "tp": 0
+              },
+              "same_threshold": {
+                "fn": 0,
+                "fp": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            }
+          },
+          "fraction_of_arrivals": 0.0,
+          "fraction_of_eligible": 0.0,
+          "positives": 0
+        }
+      }
+    }
+  },
+  "predictions": "7b57ea718dc4bb81af4037dc105fc91201d310a93cc81e0c656fbba0223a6a52",
+  "targets": "0249b92811a15eb2206b7d88dff0ee6b60afcb0eb247a6652aa600b4fea1e2a0"
+}

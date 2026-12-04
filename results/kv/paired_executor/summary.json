@@ -1,0 +1,402 @@
+{
+  "groups": {
+    "disagreement": {
+      "attempted": 2,
+      "changes": 2,
+      "losses": 1,
+      "omit_one_mean_range_ms": [
+        -0.16978149999999914,
+        1.085139374999999
+      ],
+      "qa": {
+        "dense": {
+          "em": 0.5,
+          "f1": 0.9
+        },
+        "history": {
+          "em": 0.5,
+          "f1": 0.9
+        },
+        "metadata": {
+          "em": 0.5,
+          "f1": 0.9
+        }
+      },
+      "savings_ms": {
+        "family_bootstrap_95": [
+          -0.16978149999999914,
+          1.085139374999999
+        ],
+        "mean": 0.4576789374999999
+      },
+      "timed": 2,
+      "wins": 1
+    },
+    "unconditioned": {
+      "attempted": 4,
+      "changes": 1,
+      "losses": 1,
+      "omit_one_mean_range_ms": [
+        -0.5689857500000004,
+        0.0
+      ],
+      "qa": {
+        "dense": {
+          "em": 0.75,
+          "f1": 0.9375
+        },
+        "history": {
+          "em": 0.75,
+          "f1": 0.9375
+        },
+        "metadata": {
+          "em": 0.75,
+          "f1": 0.9375
+        }
+      },
+      "savings_ms": {
+        "family_bootstrap_95": [
+          -1.280217937500001,
+          0.0
+        ],
+        "mean": -0.4267393125000003
+      },
+      "timed": 4,
+      "wins": 0
+    }
+  },
+  "job": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "job": "513057",
+    "tau": 0.0005352537555154413,
+    "torch": "2.13.0+cu129"
+  },
+  "rows": [
+    {
+      "A": {
+        "active": 2,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true
+      },
+      "B": {
+        "active": 4,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true
+      },
+      "all_fresh_error": 0.0,
+      "group": "fixture",
+      "identical_donor_error": 0.0,
+      "passed": true,
+      "request": "target-01",
+      "tolerance": 0.28125
+    },
+    {
+      "A": {
+        "active": 617,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 574,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Victoria_and_Albert_Museum",
+      "group": "unconditioned",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "5726bc505951b619008f7c7c",
+      "timing": {
+        "aa_median_absolute_ms": 0.03195400000000248,
+        "aa_signed_ms": 0.01004987499999821,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 35.933236875,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 35.933236875,
+        "service_A_ms": 37.94543425,
+        "service_B_ms": 35.933236875
+      },
+      "tolerance": 0.73974609375
+    },
+    {
+      "A": {
+        "active": 579,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 579,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Steam_engine",
+      "group": "unconditioned",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "5711651050c2381900b54acc",
+      "timing": {
+        "aa_median_absolute_ms": 0.03016449999999793,
+        "aa_signed_ms": 0.0074840000000016005,
+        "crossfit_oracle_saved_ms": -0.0022678750000002523,
+        "history_ms": 38.162052124999995,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 38.162052124999995,
+        "service_A_ms": 38.162052124999995,
+        "service_B_ms": 38.158905499999996
+      },
+      "tolerance": 0.75
+    },
+    {
+      "A": {
+        "active": 514,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.75
+        }
+      },
+      "B": {
+        "active": 512,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.75
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": false,
+        "f1": 0.75
+      },
+      "family": "Warsaw",
+      "group": "unconditioned",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 1,
+      "passed": true,
+      "request": "57335fcad058e614000b5974",
+      "timing": {
+        "aa_median_absolute_ms": 0.03789400000000143,
+        "aa_signed_ms": 0.013066749999999239,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 35.269150124999996,
+        "history_saved_ms": -1.7069572500000012,
+        "metadata_ms": 33.562192874999994,
+        "service_A_ms": 35.269150124999996,
+        "service_B_ms": 33.562192874999994
+      },
+      "tolerance": 0.640625
+    },
+    {
+      "A": {
+        "active": 520,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 577,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Super_Bowl_50",
+      "group": "unconditioned",
+      "history": 0,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "56d9c3a6dc89441400fdb7b6",
+      "timing": {
+        "aa_median_absolute_ms": 0.01885250000000127,
+        "aa_signed_ms": -0.015337625000000799,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 34.470431999999995,
+        "history_saved_ms": 0.0,
+        "metadata_ms": 34.470431999999995,
+        "service_A_ms": 34.470431999999995,
+        "service_B_ms": 36.007107999999995
+      },
+      "tolerance": 0.8125
+    },
+    {
+      "A": {
+        "active": 626,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "B": {
+        "active": 620,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": true,
+          "f1": 1.0
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": true,
+        "f1": 1.0
+      },
+      "family": "Amazon_rainforest",
+      "group": "disagreement",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "5729ef266aef05140015511f",
+      "timing": {
+        "aa_median_absolute_ms": 0.035479499999997444,
+        "aa_signed_ms": -0.03661712500000025,
+        "crossfit_oracle_saved_ms": 0.0,
+        "history_ms": 40.4824875,
+        "history_saved_ms": -0.16978149999999914,
+        "metadata_ms": 40.312706,
+        "service_A_ms": 40.312706,
+        "service_B_ms": 40.4824875
+      },
+      "tolerance": 1.25
+    },
+    {
+      "A": {
+        "active": 525,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.8
+        }
+      },
+      "B": {
+        "active": 500,
+        "error": 0.0,
+        "first_match": true,
+        "gate_match": true,
+        "greedy_match": true,
+        "qa": {
+          "em": false,
+          "f1": 0.8
+        }
+      },
+      "all_fresh_error": 0.0,
+      "dense_qa": {
+        "em": false,
+        "f1": 0.8
+      },
+      "family": "Force",
+      "group": "disagreement",
+      "history": 1,
+      "identical_donor_error": 0.0,
+      "metadata": 0,
+      "passed": true,
+      "request": "5737a5931c456719005744e9",
+      "timing": {
+        "aa_median_absolute_ms": 0.04993349999999808,
+        "aa_signed_ms": -0.027318874999998854,
+        "crossfit_oracle_saved_ms": 1.085139374999999,
+        "history_ms": 32.22189575,
+        "history_saved_ms": 1.085139374999999,
+        "metadata_ms": 33.307035125,
+        "service_A_ms": 33.307035125,
+        "service_B_ms": 32.22189575
+      },
+      "tolerance": 1.0
+    }
+  ],
+  "timed_group_means": {
+    "disagreement": {
+      "aa_median_absolute_ms": 0.04270649999999776,
+      "aa_signed_ms": -0.03196799999999955,
+      "crossfit_oracle_saved_ms": 0.5425696874999995,
+      "history_ms": 36.352191625,
+      "history_saved_ms": 0.4576789374999999,
+      "metadata_ms": 36.809870562499995,
+      "service_A_ms": 36.809870562499995,
+      "service_B_ms": 36.352191625
+    },
+    "unconditioned": {
+      "aa_median_absolute_ms": 0.029716250000000777,
+      "aa_signed_ms": 0.0038157499999995625,
+      "crossfit_oracle_saved_ms": -0.0005669687500000631,
+      "history_ms": 35.958717781249995,
+      "history_saved_ms": -0.4267393125000003,
+      "metadata_ms": 35.53197846875,
+      "service_A_ms": 36.461767124999994,
+      "service_B_ms": 35.9153608125
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "candidates": [
+    {
+      "chunk": 9,
+      "id": "185a030a51fc42813a99b3b69429052a6388e11b6d1724b0597ed294c3e3be07",
+      "length": 361,
+      "pos": 7,
+      "repo": "googleapis__python-containeranalysis",
+      "row": 2447,
+      "shard": 2,
+      "task": "googleapis__python-containeranalysis-251",
+      "unit": "e9490cfafc7f1380dfc48201ab2223b62cac27eb217de606e459f1f419e58800"
+    },
+    {
+      "chunk": 9,
+      "id": "0485a478a4c1170d033f22e617e75faade3428d4d771788b3cc2fa33b2d5491a",
+      "length": 1108,
+      "pos": 15,
+      "repo": "crccheck__project_runpy",
+      "row": 2336,
+      "shard": 2,
+      "task": "crccheck__project_runpy-17",
+      "unit": "d2ea79bb307009e0374eba9fdecdc74f5457b540df2c1fe29248d48bab72b4a1"
+    },
+    {
+      "chunk": 9,
+      "id": "05ca73cadd7d91899b2d317d15b94e997fd799bbec48ac2bbcb51180d8d45222",
+      "length": 1213,
+      "pos": 17,
+      "repo": "ilevkivskyi__com2ann",
+      "row": 2509,
+      "shard": 2,
+      "task": "ilevkivskyi__com2ann-21",
+      "unit": "b1aa66295f659c8b7663a4205eb99801c5b3586d0145f5fa34d268ab6b0f1676"
+    },
+    {
+      "chunk": 9,
+      "id": "9bf8e1256ebc2be135fd8e8f7dd53bf6787af406bf685ddc0a942cf9f321ac4d",
+      "length": 927,
+      "pos": 15,
+      "repo": "einsteinpy__einsteinpy",
+      "row": 2397,
+      "shard": 2,
+      "task": "einsteinpy__einsteinpy-427",
+      "unit": "13bea9c9e9bb7e9adb00a63d71999646b3ec8d50abea80dad14009caf2c040b8"
+    },
+    {
+      "chunk": 9,
+      "id": "22a85147142e07eeacf965b704cfa0347e5224d41e9f239efd82ef8b44b1ae72",
+      "length": 1072,
+      "pos": 29,
+      "repo": "hynek__structlog",
+      "row": 2483,
+      "shard": 2,
+      "task": "hynek__structlog-550",
+      "unit": "6b4e5ebc9aa74dec26d8c61255bbbea5e768122024da70c15f1d6d97d52bfc5b"
+    },
+    {
+      "chunk": 9,
+      "id": "7048f6600a75b068e52ffd8f5be6bf662d5348add83064d69190bed8cca6a8df",
+      "length": 889,
+      "pos": 39,
+      "repo": "iterative__dvc",
+      "row": 2556,
+      "shard": 2,
+      "task": "iterative__dvc-3650",
+      "unit": "ae366f9934acaeae5cded9190d8bb5869cca4760b7c16664c5f15128329bec04"
+    },
+    {
+      "chunk": 9,
+      "id": "1d997842b97cd2fda12d4a9c0d2db1e6f54942571accc87892810674d39a3cfd",
+      "length": 648,
+      "pos": 17,
+      "repo": "iterative__dvc",
+      "row": 2530,
+      "shard": 2,
+      "task": "iterative__dvc-2462",
+      "unit": "a3b2055edee8533d91e54bcb5e92ffc99d9535c4b565402adb75725a569df31a"
+    },
+    {
+      "chunk": 9,
+      "id": "26baa99b2733f3bfec9ac6883a6c6d20793a8e80545121abe200a6aaae7e960e",
+      "length": 998,
+      "pos": 13,
+      "repo": "ilevkivskyi__com2ann",
+      "row": 2503,
+      "shard": 2,
+      "task": "ilevkivskyi__com2ann-21",
+      "unit": "f8b6d86f5aab9871ee4d124f1dc8600c5abca1e42644ae388c3eb350ada427b3"
+    },
+    {
+      "chunk": 9,
+      "id": "0cc5fd5d96812fb3dfa89a7177d2a9118aadd7fd9599d50a238fa3f51d0961df",
+      "length": 1052,
+      "pos": 57,
+      "repo": "duo-labs__py_webauthn",
+      "row": 2393,
+      "shard": 2,
+      "task": "duo-labs__py_webauthn-167",
+      "unit": "83b96a55e49f24fbca009a385d8fd7189f4f5ecc0ba4448065608de7ff1973bb"
+    }
+  ],
+  "chunk": 9,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 6688,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 55,
+        "dual_changed": 13,
+        "outside_prefix": 55
+      },
+      "repositories": [
+        "crccheck__project_runpy",
+        "einsteinpy__einsteinpy",
+        "googleapis__python-containeranalysis",
+        "ilevkivskyi__com2ann"
+      ],
+      "tasks": [
+        "crccheck__project_runpy-17",
+        "einsteinpy__einsteinpy-427",
+        "googleapis__python-containeranalysis-251",
+        "ilevkivskyi__com2ann-21"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 6688,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 505,
+        "dual_changed": 113,
+        "outside_prefix": 230
+      },
+      "repositories": [
+        "crccheck__project_runpy",
+        "cthoyt__class-resolver",
+        "einsteinpy__einsteinpy",
+        "google__importlab",
+        "googleapis__python-containeranalysis",
+        "hynek__structlog",
+        "ilevkivskyi__com2ann",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "crccheck__project_runpy-17",
+        "cthoyt__class-resolver-37",
+        "einsteinpy__einsteinpy-427",
+        "google__importlab-23",
+        "googleapis__python-containeranalysis-251",
+        "hynek__structlog-550",
+        "ilevkivskyi__com2ann-21",
+        "iterative__dvc-2462",
+        "iterative__dvc-3650",
+        "iterative__dvc-3852"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 6688,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 15,
+        "dual_changed": 11,
+        "outside_prefix": 14
+      },
+      "repositories": [
+        "googleapis__python-containeranalysis"
+      ],
+      "tasks": [
+        "googleapis__python-containeranalysis-251"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 6688,
+        "at_least_1024_rows": 38,
+        "distinct_origins": 574,
+        "dual_changed": 121,
+        "outside_prefix": 310
+      },
+      "repositories": [
+        "crccheck__project_runpy",
+        "duo-labs__py_webauthn",
+        "einsteinpy__einsteinpy",
+        "googleapis__python-containeranalysis",
+        "hynek__structlog",
+        "ilevkivskyi__com2ann",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "crccheck__project_runpy-17",
+        "duo-labs__py_webauthn-167",
+        "einsteinpy__einsteinpy-427",
+        "googleapis__python-containeranalysis-251",
+        "hynek__structlog-550",
+        "ilevkivskyi__com2ann-21",
+        "iterative__dvc-2462",
+        "iterative__dvc-3650"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 6688,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 62,
+        "dual_changed": 24,
+        "outside_prefix": 61
+      },
+      "repositories": [
+        "einsteinpy__einsteinpy",
+        "googleapis__python-containeranalysis",
+        "ilevkivskyi__com2ann"
+      ],
+      "tasks": [
+        "einsteinpy__einsteinpy-427",
+        "googleapis__python-containeranalysis-251",
+        "ilevkivskyi__com2ann-21"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 6688,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 501,
+        "dual_changed": 101,
+        "outside_prefix": 221
+      },
+      "repositories": [
+        "crccheck__project_runpy",
+        "cthoyt__class-resolver",
+        "duo-labs__py_webauthn",
+        "googleapis__python-containeranalysis",
+        "ilevkivskyi__com2ann",
+        "iterative__dvc"
+      ],
+      "tasks": [
+        "crccheck__project_runpy-17",
+        "cthoyt__class-resolver-37",
+        "duo-labs__py_webauthn-167",
+        "googleapis__python-containeranalysis-251",
+        "ilevkivskyi__com2ann-21",
+        "iterative__dvc-2462",
+        "iterative__dvc-3650",
+        "iterative__dvc-3852"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "aad16e9fa64f017b8268b852b5d62ff0080758db24d38819a84b686784729d52",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

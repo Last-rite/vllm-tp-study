@@ -1,0 +1,120 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 8866,
+        "dense_near_full": 2980,
+        "dense_reusable_tokens": 3112400,
+        "eligible_span": 588,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 283,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        27,
+        16
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 1,
+        "K16-any": 1,
+        "K2-1": 1,
+        "K2-any": 1,
+        "K4-1": 1,
+        "K4-any": 1,
+        "K8-1": 1,
+        "K8-any": 1,
+        "changed_multi": 10,
+        "two_after_prefix": 34
+      },
+      "funnel": {
+        "arrivals": 8866,
+        "dense_near_full": 2980,
+        "dense_reusable_tokens": 3112400,
+        "eligible_span": 588,
+        "exact_history": 47,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 232,
+        "two_distinct_nontarget": 136,
+        "two_local_origins": 204
+      },
+      "peak_records_per_worker": [
+        15,
+        17
+      ],
+      "tasks": {
+        "K1-1": [
+          "jitsi__jiwer-64"
+        ],
+        "K1-any": [
+          "jitsi__jiwer-64"
+        ],
+        "K16-1": [
+          "jitsi__jiwer-64"
+        ],
+        "K16-any": [
+          "jitsi__jiwer-64"
+        ],
+        "K2-1": [
+          "jitsi__jiwer-64"
+        ],
+        "K2-any": [
+          "jitsi__jiwer-64"
+        ],
+        "K4-1": [
+          "jitsi__jiwer-64"
+        ],
+        "K4-any": [
+          "jitsi__jiwer-64"
+        ],
+        "K8-1": [
+          "jitsi__jiwer-64"
+        ],
+        "K8-any": [
+          "jitsi__jiwer-64"
+        ],
+        "changed_multi": [
+          "iterative__dvc-3998",
+          "jitsi__jiwer-64"
+        ],
+        "two_after_prefix": [
+          "iterative__dvc-3998",
+          "iterative__dvc-8381",
+          "jitsi__jiwer-64",
+          "jmwri__ioccontainer-4",
+          "maxfischer2781__asyncstdlib-108"
+        ]
+      }
+    }
+  },
+  "families": {
+    "267e6fd143bf83094f532625a99aa830e16f429c007fdec170a2bff57e238fa2": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3998",
+      "unit": "2bb3c48b91d046bed1b1cc1e2d627a347444e99d5581f920818c88df792ef8e9"
+    },
+    "3fd3d652141a2894dbc9a396df673607fd187a21868744d9f1068c1aa9714772": {
+      "prior_count": 2,
+      "repo": "jitsi__jiwer",
+      "task": "jitsi__jiwer-64",
+      "unit": "eb068e9aebc6064ea2ca2280cfeb65c3334151411975f35c6a1782c544cdb6c2"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "45cf44a0d7095f5da36a220688661e36b7b1f85fd1ef6c44433e81ad340a542d",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 10,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

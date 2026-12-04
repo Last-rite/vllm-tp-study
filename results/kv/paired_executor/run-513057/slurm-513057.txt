@@ -1,0 +1,25 @@
+cases.json.gz: OK
+kv_executor.py: OK
+kv_handoff.json: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+paired_executor.sbatch: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 27, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10277.95it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 5726bc505951b619008f7c7c rows [617, 574] pass True
+checked 2 5711651050c2381900b54acc rows [579, 579] pass True
+checked 3 57335fcad058e614000b5974 rows [514, 512] pass True
+checked 4 56d9c3a6dc89441400fdb7b6 rows [520, 577] pass True
+checked 5 5729ef266aef05140015511f rows [626, 620] pass True
+checked 6 5737a5931c456719005744e9 rows [525, 500] pass True

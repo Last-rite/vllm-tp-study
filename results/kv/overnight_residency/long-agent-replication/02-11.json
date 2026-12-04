@@ -1,0 +1,253 @@
+{
+  "candidates": [
+    {
+      "chunk": 11,
+      "id": "74f9e81fb717501fe68d08e1df889fe04301dccac5f548c317ae65723a9c08e0",
+      "length": 582,
+      "pos": 39,
+      "repo": "pydantic__pydantic",
+      "row": 2875,
+      "shard": 2,
+      "task": "pydantic__pydantic-2582",
+      "unit": "1dcbbc252e4ffe39f088b5768ea2303048f3b5a61b3c326dc41028f25507b405"
+    },
+    {
+      "chunk": 11,
+      "id": "42216c0f81c10c19ff34aee81cf19b262cd5925b7769d6eaa8c0b4ab6bdb2346",
+      "length": 368,
+      "pos": 47,
+      "repo": "pydantic__pydantic",
+      "row": 2938,
+      "shard": 2,
+      "task": "pydantic__pydantic-610",
+      "unit": "cb4c578519139d8828d2702d39971e9e5c92de720bf7fb44cf7f3bd91691be3c"
+    },
+    {
+      "chunk": 11,
+      "id": "0be7be6cf60f7f616bdb7a0721c57e6547ada72bdb09e104342bdb304de00562",
+      "length": 558,
+      "pos": 73,
+      "repo": "reframe-hpc__reframe",
+      "row": 3048,
+      "shard": 2,
+      "task": "reframe-hpc__reframe-2999",
+      "unit": "c519b671f0908e6d280a71588ae1531d3ab8fa73d369bfb6dbb1d545f91cd34f"
+    },
+    {
+      "chunk": 11,
+      "id": "222ec09d9d92f702fd7907be1f173cdf397552f1a462eb5aa79153fc55372201",
+      "length": 288,
+      "pos": 75,
+      "repo": "python-cmd2__cmd2",
+      "row": 2975,
+      "shard": 2,
+      "task": "python-cmd2__cmd2-681",
+      "unit": "ddd06a7acd941f96a267322cb534fdd4785edc15a23bfcd8a93c0dd923db5aa8"
+    },
+    {
+      "chunk": 11,
+      "id": "06635989d13f5fa888b878888a2eff283ec4bb917e2b577f008256e1dd805a1a",
+      "length": 341,
+      "pos": 59,
+      "repo": "pydantic__pydantic",
+      "row": 2921,
+      "shard": 2,
+      "task": "pydantic__pydantic-4884",
+      "unit": "d2c79a571ee8348ca39039576fd3cc89d45657bf6eda3c4380a54b85e06fc7ce"
+    },
+    {
+      "chunk": 11,
+      "id": "14277a5544dffb208cd0f72736d5b8d94635b46a5f8b0f47a2260febc5586360",
+      "length": 1240,
+      "pos": 47,
+      "repo": "ppizarror__pygame-menu",
+      "row": 2866,
+      "shard": 2,
+      "task": "ppizarror__pygame-menu-334",
+      "unit": "a4d6f13e4992c84820ae471f2b2c00109832768a5980896cdcf7e8e2d9f98612"
+    },
+    {
+      "chunk": 11,
+      "id": "036dbabb0abe94e36ef1b0af3a6c641f09cbf9b28af4efba506e71966d9b8b9e",
+      "length": 1246,
+      "pos": 13,
+      "repo": "pydantic__pydantic",
+      "row": 2899,
+      "shard": 2,
+      "task": "pydantic__pydantic-4884",
+      "unit": "87f8b401217e45043704e95effe0790d7113927a1c5f25857d4bdd6691f34bff"
+    },
+    {
+      "chunk": 11,
+      "id": "3ff75795571d1849c20e90b40ab60b35ffaf6fe8281da8826f4687a4355f7943",
+      "length": 225,
+      "pos": 43,
+      "repo": "ofek__hatch-vcs",
+      "row": 2834,
+      "shard": 2,
+      "task": "ofek__hatch-vcs-17",
+      "unit": "ea33ea8c8dce5239416afa1255935b04c416ad000b6a75f0c6dc497eac31b9eb"
+    },
+    {
+      "chunk": 11,
+      "id": "f03f84c4a47d25e2bf1bbae7c53a78cbb9782a2823b34083ecc1278f4dadffa7",
+      "length": 1586,
+      "pos": 49,
+      "repo": "python-cmd2__cmd2",
+      "row": 2989,
+      "shard": 2,
+      "task": "python-cmd2__cmd2-681",
+      "unit": "6addf1c5918a09c72ad74fb35ebe3a02ca62db39f8052926097a335ed2a31945"
+    },
+    {
+      "chunk": 11,
+      "id": "1d55d6c37398704a02181a93016cfbea1131585bec9d29a79436f800ad5a3c2a",
+      "length": 627,
+      "pos": 33,
+      "repo": "orcasgit__python-nokia",
+      "row": 2840,
+      "shard": 2,
+      "task": "orcasgit__python-nokia-28",
+      "unit": "51696c7f526b612c137cf202d6e7624985c49a1a77ae657e5a29ac5f35e1f0d3"
+    }
+  ],
+  "chunk": 11,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3295,
+        "arrivals": 6500,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 34,
+        "dual_changed": 19,
+        "outside_prefix": 34
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "reframe-hpc__reframe"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4884",
+        "reframe-hpc__reframe-2999"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3295,
+        "arrivals": 6500,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 641,
+        "dual_changed": 88,
+        "outside_prefix": 231
+      },
+      "repositories": [
+        "orcasgit__python-nokia",
+        "ppizarror__pygame-menu",
+        "pydantic__pydantic",
+        "python-cmd2__cmd2",
+        "reframe-hpc__reframe"
+      ],
+      "tasks": [
+        "orcasgit__python-nokia-28",
+        "ppizarror__pygame-menu-334",
+        "pydantic__pydantic-2582",
+        "pydantic__pydantic-4884",
+        "pydantic__pydantic-610",
+        "python-cmd2__cmd2-681",
+        "reframe-hpc__reframe-2927",
+        "reframe-hpc__reframe-2999"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3295,
+        "arrivals": 6500,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 19,
+        "dual_changed": 18,
+        "outside_prefix": 19
+      },
+      "repositories": [
+        "reframe-hpc__reframe"
+      ],
+      "tasks": [
+        "reframe-hpc__reframe-2999"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3295,
+        "arrivals": 6500,
+        "at_least_1024_rows": 13,
+        "distinct_origins": 587,
+        "dual_changed": 79,
+        "outside_prefix": 234
+      },
+      "repositories": [
+        "ofek__hatch-vcs",
+        "orcasgit__python-nokia",
+        "ppizarror__pygame-menu",
+        "pydantic__pydantic",
+        "python-cmd2__cmd2",
+        "reframe-hpc__reframe"
+      ],
+      "tasks": [
+        "ofek__hatch-vcs-17",
+        "orcasgit__python-nokia-28",
+        "ppizarror__pygame-menu-334",
+        "pydantic__pydantic-2582",
+        "pydantic__pydantic-4884",
+        "pydantic__pydantic-610",
+        "python-cmd2__cmd2-681",
+        "reframe-hpc__reframe-2999"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3295,
+        "arrivals": 6500,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 22,
+        "dual_changed": 19,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "reata__sqllineage",
+        "reframe-hpc__reframe"
+      ],
+      "tasks": [
+        "reata__sqllineage-19",
+        "reframe-hpc__reframe-2999"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3295,
+        "arrivals": 6500,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 407,
+        "dual_changed": 53,
+        "outside_prefix": 163
+      },
+      "repositories": [
+        "orcasgit__python-nokia",
+        "pydantic__pydantic",
+        "python-cmd2__cmd2",
+        "reframe-hpc__reframe"
+      ],
+      "tasks": [
+        "orcasgit__python-nokia-28",
+        "pydantic__pydantic-4884",
+        "pydantic__pydantic-610",
+        "python-cmd2__cmd2-681",
+        "reframe-hpc__reframe-2999"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "e3ae466185f94c3c73ee506c6f7f16927ac921921544caf2b856e84dc1c73005",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

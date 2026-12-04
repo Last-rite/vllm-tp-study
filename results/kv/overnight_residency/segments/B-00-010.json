@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6046,
+        "dense_near_full": 912,
+        "dense_reusable_tokens": 1037040,
+        "eligible_span": 384,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 82,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 4,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "alexander-akhmetov__python-telegram-168",
+          "amplify-education__python-hcl2-73",
+          "devopshq__artifactory-439"
+        ],
+        "1": [
+          "amplify-education__python-hcl2-73",
+          "devopshq__artifactory-439"
+        ],
+        "2": [
+          "devopshq__artifactory-439"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6046,
+        "dense_near_full": 912,
+        "dense_reusable_tokens": 1037040,
+        "eligible_span": 384,
+        "exact_history": 4,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 70,
+        "two_distinct_nontarget": 18,
+        "two_local_origins": 19
+      }
+    }
+  },
+  "families": {
+    "2341202bfc483044e8e8d449c4d60b20e3f0a3ab1793703a9736019b8a9dfd30": {
+      "prior_count": 1,
+      "repo": "devopshq__artifactory",
+      "task": "devopshq__artifactory-439",
+      "unit": "4b8a160099a902518ebbf89f612e2f4cad3056a52af239745038ae940e81e380"
+    },
+    "511f424c284075e432f8cd8b50bcf7d06f8fcd6a811c9d5503208d82f35b269c": {
+      "prior_count": 2,
+      "repo": "devopshq__artifactory",
+      "task": "devopshq__artifactory-439",
+      "unit": "4b8a160099a902518ebbf89f612e2f4cad3056a52af239745038ae940e81e380"
+    },
+    "7b3cbd64e96bf46cf12980cde8b3809d36245886e3a99c1e80b635e053b29648": {
+      "prior_count": 1,
+      "repo": "amplify-education__python-hcl2",
+      "task": "amplify-education__python-hcl2-73",
+      "unit": "9dd87f2ff3659b46392d75366e4ab7b589efdc1d45d68dd9f7dceb1cfe1745fc"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "90eb7960cb9cfbabb5a0589f78d11119557f71d421e8eec7148485c81b07ae56",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 10,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

@@ -1,0 +1,131 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 5509,
+        "dense_near_full": 1557,
+        "dense_reusable_tokens": 1631392,
+        "eligible_span": 630,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 330,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        70,
+        27
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 2,
+        "K16-any": 2,
+        "K2-1": 1,
+        "K2-any": 1,
+        "K4-1": 2,
+        "K4-any": 2,
+        "K8-1": 2,
+        "K8-any": 2,
+        "changed_multi": 54,
+        "new_exact": 1,
+        "two_after_prefix": 122
+      },
+      "funnel": {
+        "arrivals": 5509,
+        "dense_near_full": 1557,
+        "dense_reusable_tokens": 1631392,
+        "eligible_span": 630,
+        "exact_history": 50,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 282,
+        "two_distinct_nontarget": 177,
+        "two_local_origins": 227
+      },
+      "peak_records_per_worker": [
+        41,
+        55
+      ],
+      "tasks": {
+        "K1-1": [
+          "streamlink__streamlink-2102"
+        ],
+        "K1-any": [
+          "streamlink__streamlink-2102"
+        ],
+        "K16-1": [
+          "streamlink__streamlink-2102"
+        ],
+        "K16-any": [
+          "streamlink__streamlink-2102"
+        ],
+        "K2-1": [
+          "streamlink__streamlink-2102"
+        ],
+        "K2-any": [
+          "streamlink__streamlink-2102"
+        ],
+        "K4-1": [
+          "streamlink__streamlink-2102"
+        ],
+        "K4-any": [
+          "streamlink__streamlink-2102"
+        ],
+        "K8-1": [
+          "streamlink__streamlink-2102"
+        ],
+        "K8-any": [
+          "streamlink__streamlink-2102"
+        ],
+        "changed_multi": [
+          "streamlink__streamlink-2102",
+          "tobymao__sqlglot-2337"
+        ],
+        "new_exact": [
+          "streamlink__streamlink-2102"
+        ],
+        "two_after_prefix": [
+          "Azure__msrest-for-python-12",
+          "MatterMiners__tardis-238",
+          "Pylons__colander-321",
+          "sqlfluff__sqlfluff-1763",
+          "streamlink__streamlink-2102",
+          "tobymao__sqlglot-2337"
+        ]
+      }
+    }
+  },
+  "families": {
+    "013369fc1b464b2d195526d465badd8b1a485c49b34ba8cdf1ba03643f37579b": {
+      "prior_count": 2,
+      "repo": "streamlink__streamlink",
+      "task": "streamlink__streamlink-2102",
+      "unit": "24344b6f98b5f3436c634907b1252c06a5ca3a83e3aea787ad9659804d18ee2c"
+    },
+    "1554b531ef3786ce1f6197867328a16362fc269a27ff49ecf5d939824f755eee": {
+      "prior_count": 2,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-2337",
+      "unit": "0ef930b4cc8a7c4c8bfc08b5e37653bd61310f5734c5967c5c1c4876f723aa18"
+    },
+    "99128fdd0e08117b287ce75ba9aee86ed614c46e9c78f20f833d5920ace0ad87": {
+      "prior_count": 2,
+      "repo": "streamlink__streamlink",
+      "task": "streamlink__streamlink-2102",
+      "unit": "24344b6f98b5f3436c634907b1252c06a5ca3a83e3aea787ad9659804d18ee2c"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "382c9e03cbda88d4cfcab532cebc0ebe5f4bc29ddd24fd0696078ddd517009f7",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 3,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6302,
+        "dense_near_full": 1365,
+        "dense_reusable_tokens": 1479152,
+        "eligible_span": 529,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 155,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        6,
+        14
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 3,
+        "two_after_prefix": 16
+      },
+      "funnel": {
+        "arrivals": 6302,
+        "dense_near_full": 1365,
+        "dense_reusable_tokens": 1479152,
+        "eligible_span": 529,
+        "exact_history": 23,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 96,
+        "two_distinct_nontarget": 39,
+        "two_local_origins": 83
+      },
+      "peak_records_per_worker": [
+        7,
+        8
+      ],
+      "tasks": {
+        "changed_multi": [
+          "chimpler__pyhocon-292"
+        ],
+        "two_after_prefix": [
+          "astropy__specutils-976",
+          "chimpler__pyhocon-292",
+          "common-workflow-language__cwltool-1446",
+          "dandi__dandi-cli-209",
+          "ebroecker__canmatrix-481"
+        ]
+      }
+    }
+  },
+  "families": {
+    "45c569701976aebd00ec30be8a6e80a584212fc96733ef321b45d5d5e8241a80": {
+      "prior_count": 2,
+      "repo": "chimpler__pyhocon",
+      "task": "chimpler__pyhocon-292",
+      "unit": "ad27b2c52b985e8b079abdebf6a9ef056ff3d66851a39b4219679a584e52e7eb"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "42c575a6fcfd7ea8d04889f93f2b9bbaedbe82bc175239328687aa8159e32ac9",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 12,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

@@ -1,0 +1,244 @@
+{
+  "candidates": [
+    {
+      "chunk": 0,
+      "id": "0592521b4ee42da61fa36a140f6f2febd2bd328b5ccdf766816c04a1c4de8d02",
+      "length": 1279,
+      "pos": 11,
+      "repo": "Turbo87__utm",
+      "row": 93,
+      "shard": 7,
+      "task": "Turbo87__utm-31",
+      "unit": "55ddd02835fb01985bd797b0bd12bb93bad969dad53ae1542397152f3310ca30"
+    },
+    {
+      "chunk": 0,
+      "id": "16788896f56d49efbf9cfd28105be4ec649ff2dc2a72cdfa9fd9f00b09fd0657",
+      "length": 869,
+      "pos": 45,
+      "repo": "Clarifai__clarifai-python",
+      "row": 7,
+      "shard": 7,
+      "task": "Clarifai__clarifai-python-228",
+      "unit": "6e328408478df58143dea9026f3abbede250664ecb34ebf0d25fcffc836ea577"
+    },
+    {
+      "chunk": 0,
+      "id": "1d693511199741a50474c7661c85413fa371fbfbc3f9e3d4ea8b7df8ca86234a",
+      "length": 917,
+      "pos": 31,
+      "repo": "benmoran56__esper",
+      "row": 181,
+      "shard": 7,
+      "task": "benmoran56__esper-83",
+      "unit": "06f4aacf082235c9744e2e51bf7b5473aaa3ed6571215fcf4c5621c781d5b592"
+    },
+    {
+      "chunk": 0,
+      "id": "147f1cdd9c46088a3f1535f6841f4b902a4a065fba156be0aa8231e51011fb23",
+      "length": 497,
+      "pos": 41,
+      "repo": "agronholm__anyio",
+      "row": 133,
+      "shard": 7,
+      "task": "agronholm__anyio-319",
+      "unit": "4bd3d4b295646261b8f5ee742e066e17b462f0a70155fbd7596a4efd7171aa3a"
+    },
+    {
+      "chunk": 0,
+      "id": "0ae41140f2ee1f7ce13059885949c30b6f71701c28c17b76bf06135ad739fd51",
+      "length": 508,
+      "pos": 67,
+      "repo": "corteva__rioxarray",
+      "row": 232,
+      "shard": 7,
+      "task": "corteva__rioxarray-388",
+      "unit": "217b0c53e39a543dddb0ceab906a7e4b3f8f8fcd592ddeadd085af706dcb082e"
+    },
+    {
+      "chunk": 0,
+      "id": "00a0cd1d5784a9ca031e18f2e67f133475d8dc847880d96adeb22f76ac8f75c6",
+      "length": 908,
+      "pos": 49,
+      "repo": "Dorthu__openapi3",
+      "row": 13,
+      "shard": 7,
+      "task": "Dorthu__openapi3-76",
+      "unit": "3bb74141bcea4ee458138ace15025a08ee043c8ea62c8f81328bb49e7806e607"
+    },
+    {
+      "chunk": 0,
+      "id": "4d24659f588aff6ffe7750007cba7457a8e399498b17eb673faf4463e4199935",
+      "length": 379,
+      "pos": 103,
+      "repo": "byllyfish__precis_i18n",
+      "row": 207,
+      "shard": 7,
+      "task": "byllyfish__precis_i18n-32",
+      "unit": "c1ece6af926ef98e712d12fa40a2eafcbc5d448f73b4e79a8f9698723482301a"
+    },
+    {
+      "chunk": 0,
+      "id": "ad5581cd5358ab3a94ef80d76619491fe29acc98023f8ccc57426ddb566770c9",
+      "length": 791,
+      "pos": 53,
+      "repo": "Turbo87__utm",
+      "row": 119,
+      "shard": 7,
+      "task": "Turbo87__utm-31",
+      "unit": "0da69a7abd288062365b8bbda713e34ac5a2be445ae322cd89565eab0b2d4150"
+    },
+    {
+      "chunk": 0,
+      "id": "58c72b035cde87033646fe8ec501ba130236d98e62f0597f17139b017f92dcab",
+      "length": 1117,
+      "pos": 31,
+      "repo": "byllyfish__precis_i18n",
+      "row": 210,
+      "shard": 7,
+      "task": "byllyfish__precis_i18n-32",
+      "unit": "3d077272084ae58b350de51cbe3a70e06e936c4e1bc53e44885f5694a76ae1df"
+    }
+  ],
+  "chunk": 0,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 5595,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 38,
+        "dual_changed": 15,
+        "outside_prefix": 33
+      },
+      "repositories": [
+        "Turbo87__utm"
+      ],
+      "tasks": [
+        "Turbo87__utm-31"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 5595,
+        "at_least_1024_rows": 31,
+        "distinct_origins": 408,
+        "dual_changed": 100,
+        "outside_prefix": 253
+      },
+      "repositories": [
+        "Clarifai__clarifai-python",
+        "Dorthu__openapi3",
+        "Open-EO__openeo-python-client",
+        "Turbo87__utm",
+        "agronholm__anyio",
+        "benmoran56__esper",
+        "byllyfish__precis_i18n",
+        "corteva__rioxarray"
+      ],
+      "tasks": [
+        "Clarifai__clarifai-python-228",
+        "Dorthu__openapi3-76",
+        "Open-EO__openeo-python-client-230",
+        "Turbo87__utm-31",
+        "agronholm__anyio-319",
+        "benmoran56__esper-83",
+        "byllyfish__precis_i18n-32",
+        "corteva__rioxarray-388"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 5595,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 3,
+        "dual_changed": 2,
+        "outside_prefix": 3
+      },
+      "repositories": [
+        "Turbo87__utm"
+      ],
+      "tasks": [
+        "Turbo87__utm-31"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 5595,
+        "at_least_1024_rows": 29,
+        "distinct_origins": 401,
+        "dual_changed": 114,
+        "outside_prefix": 292
+      },
+      "repositories": [
+        "Clarifai__clarifai-python",
+        "Dorthu__openapi3",
+        "Turbo87__utm",
+        "agronholm__anyio",
+        "benmoran56__esper",
+        "byllyfish__precis_i18n",
+        "corteva__rioxarray"
+      ],
+      "tasks": [
+        "Clarifai__clarifai-python-228",
+        "Dorthu__openapi3-76",
+        "Turbo87__utm-31",
+        "agronholm__anyio-319",
+        "benmoran56__esper-83",
+        "byllyfish__precis_i18n-32",
+        "corteva__rioxarray-388"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 5595,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 27,
+        "dual_changed": 7,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "Turbo87__utm",
+        "byllyfish__precis_i18n"
+      ],
+      "tasks": [
+        "Turbo87__utm-31",
+        "byllyfish__precis_i18n-32"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2799,
+        "arrivals": 5595,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 272,
+        "dual_changed": 62,
+        "outside_prefix": 179
+      },
+      "repositories": [
+        "Clarifai__clarifai-python",
+        "Dorthu__openapi3",
+        "Turbo87__utm",
+        "byllyfish__precis_i18n",
+        "corteva__rioxarray"
+      ],
+      "tasks": [
+        "Clarifai__clarifai-python-228",
+        "Dorthu__openapi3-76",
+        "Turbo87__utm-31",
+        "byllyfish__precis_i18n-32",
+        "corteva__rioxarray-388"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "670fd0d59d5f68f1f992992dbb8625418ccbf262369f1b0b1849a20fcdf43057",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 7,
+  "source": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

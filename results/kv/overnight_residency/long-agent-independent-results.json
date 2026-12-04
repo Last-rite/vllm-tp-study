@@ -1,0 +1,6529 @@
+{
+  "lock": "4ae4c6c300e2b29cc7075356d777be681d9a75bf708225675ff54ae81473273d",
+  "results": {
+    "development_median": {
+      "groups": {
+        "full": {
+          "arms": {
+            "carry": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.09375,
+                  7.16692708333333
+                ],
+                "mean": 2.4583333333333335
+              },
+              "losses": 1,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.3645833333333335,
+                  19.82317708333333
+                ],
+                "mean": 9.78125
+              },
+              "switches": 10,
+              "wins": 5
+            },
+            "context": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -12.55234375,
+                  7.333593749999996
+                ],
+                "mean": -2.0833333333333335
+              },
+              "losses": 8,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.0208333333333333,
+                  11.719010416666663
+                ],
+                "mean": 5.239583333333333
+              },
+              "switches": 17,
+              "wins": 8
+            },
+            "context_history": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.21875,
+                  16.823437499999994
+                ],
+                "mean": 7.322916666666667
+              },
+              "switches": 0,
+              "wins": 0
+            },
+            "l1": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.3541666666666667,
+                  0.6041666666666666
+                ],
+                "mean": 0.125
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.375,
+                  16.885416666666668
+                ],
+                "mean": 7.447916666666667
+              },
+              "switches": 11,
+              "wins": 6
+            },
+            "mse": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.2604166666666667,
+                  0.9375
+                ],
+                "mean": 0.3125
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.5625,
+                  17.072916666666668
+                ],
+                "mean": 7.635416666666667
+              },
+              "switches": 12,
+              "wins": 7
+            },
+            "row_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -1.5104166666666667,
+                  27.760416666666668
+                ],
+                "mean": 12.6875
+              },
+              "losses": 12,
+              "oracle": {
+                "family_bootstrap_95": [
+                  9.520833333333334,
+                  32.927083333333336
+                ],
+                "mean": 20.010416666666668
+              },
+              "switches": 39,
+              "wins": 22
+            },
+            "signed_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -2.52109375,
+                  26.3125
+                ],
+                "mean": 11.5
+              },
+              "losses": 9,
+              "oracle": {
+                "family_bootstrap_95": [
+                  8.562239583333334,
+                  31.364583333333332
+                ],
+                "mean": 18.822916666666668
+              },
+              "switches": 34,
+              "wins": 22
+            },
+            "suffix": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  6.4375,
+                  48.291666666666664
+                ],
+                "mean": 24.270833333333332
+              },
+              "losses": 10,
+              "oracle": {
+                "family_bootstrap_95": [
+                  12.883854166666667,
+                  56.83437499999999
+                ],
+                "mean": 31.59375
+              },
+              "switches": 37,
+              "wins": 23
+            }
+          },
+          "repositories": 96
+        },
+        "large": {
+          "arms": {
+            "carry": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.65625,
+                  20.65625
+                ],
+                "mean": 6.84375
+              },
+              "losses": 1,
+              "oracle": {
+                "family_bootstrap_95": [
+                  5.655468750000001,
+                  55.68828124999999
+                ],
+                "mean": 27.125
+              },
+              "switches": 4,
+              "wins": 3
+            },
+            "context": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -44.1875,
+                  0.375
+                ],
+                "mean": -17.71875
+              },
+              "losses": 6,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.28125,
+                  5.75
+                ],
+                "mean": 2.5625
+              },
+              "switches": 9,
+              "wins": 3
+            },
+            "context_history": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.40625,
+                  46.46953124999999
+                ],
+                "mean": 20.28125
+              },
+              "switches": 0,
+              "wins": 0
+            },
+            "l1": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.40625
+                ],
+                "mean": 0.15625
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.5625,
+                  46.625
+                ],
+                "mean": 20.4375
+              },
+              "switches": 2,
+              "wins": 2
+            },
+            "mse": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.40625
+                ],
+                "mean": 0.15625
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.5625,
+                  46.625
+                ],
+                "mean": 20.4375
+              },
+              "switches": 2,
+              "wins": 2
+            },
+            "row_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -32.46953125,
+                  41.56406249999998
+                ],
+                "mean": 4.0625
+              },
+              "losses": 7,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.25,
+                  54.71875
+                ],
+                "mean": 24.34375
+              },
+              "switches": 13,
+              "wins": 6
+            },
+            "signed_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -35.5625,
+                  35.34453124999999
+                ],
+                "mean": -0.78125
+              },
+              "losses": 6,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.75,
+                  48.90625
+                ],
+                "mean": 19.5
+              },
+              "switches": 10,
+              "wins": 4
+            },
+            "suffix": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  1.1875,
+                  117.40859374999997
+                ],
+                "mean": 49.75
+              },
+              "losses": 7,
+              "oracle": {
+                "family_bootstrap_95": [
+                  19.74921875,
+                  138.12734374999997
+                ],
+                "mean": 70.03125
+              },
+              "switches": 17,
+              "wins": 10
+            }
+          },
+          "repositories": 32
+        },
+        "smaller": {
+          "arms": {
+            "carry": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.765625
+                ],
+                "mean": 0.265625
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.34375,
+                  2.078125
+                ],
+                "mean": 1.109375
+              },
+              "switches": 6,
+              "wins": 2
+            },
+            "context": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.09375,
+                  15.34375
+                ],
+                "mean": 5.734375
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.546875,
+                  16.234375
+                ],
+                "mean": 6.578125
+              },
+              "switches": 8,
+              "wins": 5
+            },
+            "context_history": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.1875,
+                  1.6875
+                ],
+                "mean": 0.84375
+              },
+              "switches": 0,
+              "wins": 0
+            },
+            "l1": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.609375,
+                  0.8125
+                ],
+                "mean": 0.109375
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.28125,
+                  1.796875
+                ],
+                "mean": 0.953125
+              },
+              "switches": 9,
+              "wins": 4
+            },
+            "mse": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.453125,
+                  1.328125
+                ],
+                "mean": 0.390625
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.421875,
+                  2.25
+                ],
+                "mean": 1.234375
+              },
+              "switches": 10,
+              "wins": 5
+            },
+            "row_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  6.983984375,
+                  29.344140624999994
+                ],
+                "mean": 17.0
+              },
+              "losses": 5,
+              "oracle": {
+                "family_bootstrap_95": [
+                  7.90625,
+                  30.125
+                ],
+                "mean": 17.84375
+              },
+              "switches": 26,
+              "wins": 16
+            },
+            "signed_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  7.6875,
+                  29.875390624999994
+                ],
+                "mean": 17.640625
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  8.546484375,
+                  30.734375
+                ],
+                "mean": 18.484375
+              },
+              "switches": 24,
+              "wins": 18
+            },
+            "suffix": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  3.796875,
+                  22.14140624999999
+                ],
+                "mean": 11.53125
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  4.6875,
+                  22.906640624999994
+                ],
+                "mean": 12.375
+              },
+              "switches": 20,
+              "wins": 13
+            }
+          },
+          "repositories": 64
+        }
+      },
+      "rows": [
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 903,
+            "context": 897,
+            "context_history": 903,
+            "l1": 903,
+            "mse": 903,
+            "row_metadata": 897,
+            "signed_metadata": 897,
+            "suffix": 897
+          },
+          "eligible": 974,
+          "failed": [
+            903,
+            897
+          ],
+          "id": "0d931aebebf97097c804923926341268b486a844ff85f9f3bba03eacabb87d70",
+          "repo": "open-dynaMIX__raiseorlaunch"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 265,
+            "context": 265,
+            "context_history": 265,
+            "l1": 265,
+            "mse": 265,
+            "row_metadata": 265,
+            "signed_metadata": 265,
+            "suffix": 265
+          },
+          "eligible": 265,
+          "failed": [
+            265,
+            265
+          ],
+          "id": "0c33dea86c815508b35963e159c6b9bb89d9e520d93df2f51ccd743e4679e94b",
+          "repo": "rosscdh__mkdocs-markdownextradata-plugin"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 771,
+            "context": 771,
+            "context_history": 771,
+            "l1": 771,
+            "mse": 771,
+            "row_metadata": 838,
+            "signed_metadata": 838,
+            "suffix": 771
+          },
+          "eligible": 854,
+          "failed": [
+            771,
+            838
+          ],
+          "id": "0688971edceec22c5284a782a1023277c76dcfaf6f8017ec9825bf21591e5343",
+          "repo": "aio-libs__aioftp"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 228,
+            "context": 228,
+            "context_history": 228,
+            "l1": 228,
+            "mse": 228,
+            "row_metadata": 228,
+            "signed_metadata": 228,
+            "suffix": 228
+          },
+          "eligible": 228,
+          "failed": [
+            228,
+            228
+          ],
+          "id": "03f29d84883ca7adae3eb6acc0b681fc9d585531c72da6ef6a63b7a155d2e260",
+          "repo": "dgasmith__opt_einsum"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 408,
+            "context": 408,
+            "context_history": 408,
+            "l1": 408,
+            "mse": 408,
+            "row_metadata": 408,
+            "signed_metadata": 408,
+            "suffix": 408
+          },
+          "eligible": 422,
+          "failed": [
+            422,
+            408
+          ],
+          "id": "098e46d67bfe758f7aab24f6190a9c67a6bf9d6d21b88e23f911756ad84c1a23",
+          "repo": "aio-libs__yarl"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 346,
+            "context": 346,
+            "context_history": 346,
+            "l1": 346,
+            "mse": 346,
+            "row_metadata": 346,
+            "signed_metadata": 346,
+            "suffix": 346
+          },
+          "eligible": 350,
+          "failed": [
+            347,
+            346
+          ],
+          "id": "0323253f3924d87f3cfeec18371690ae6794836d6e467dd93f7d2c894f511dcb",
+          "repo": "vitalik__django-ninja"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 541,
+            "context": 541,
+            "context_history": 541,
+            "l1": 541,
+            "mse": 541,
+            "row_metadata": 541,
+            "signed_metadata": 541,
+            "suffix": 541
+          },
+          "eligible": 559,
+          "failed": [
+            541,
+            554
+          ],
+          "id": "0476437f311d22ea6273065da8e01af8fc56a58052c23b71071dca0caa0522b1",
+          "repo": "jpetrucciani__hubspot3"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 455,
+            "context": 455,
+            "context_history": 455,
+            "l1": 455,
+            "mse": 455,
+            "row_metadata": 455,
+            "signed_metadata": 455,
+            "suffix": 455
+          },
+          "eligible": 551,
+          "failed": [
+            498,
+            455
+          ],
+          "id": "007ff14234390cb0c1e095e3fc24a762e223d8939ea004df6dd020e704e11aeb",
+          "repo": "pynamodb__PynamoDB"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 717,
+            "context": 717,
+            "context_history": 717,
+            "l1": 717,
+            "mse": 717,
+            "row_metadata": 717,
+            "signed_metadata": 717,
+            "suffix": 748
+          },
+          "eligible": 764,
+          "failed": [
+            748,
+            717
+          ],
+          "id": "0f6a4e8dd11ae50de2a336cc5fb46c44d84711e489664c8a1fedd5464a3c417a",
+          "repo": "carpedm20__emoji"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 395,
+            "context": 395,
+            "context_history": 395,
+            "l1": 395,
+            "mse": 395,
+            "row_metadata": 395,
+            "signed_metadata": 395,
+            "suffix": 395
+          },
+          "eligible": 424,
+          "failed": [
+            424,
+            395
+          ],
+          "id": "07162c05f02af7d012085f93ebcbbe01d54a1f2907eabc2a283f50a24847ab50",
+          "repo": "PyThaiNLP__pythainlp"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 967,
+            "context": 967,
+            "context_history": 967,
+            "l1": 967,
+            "mse": 967,
+            "row_metadata": 969,
+            "signed_metadata": 967,
+            "suffix": 967
+          },
+          "eligible": 973,
+          "failed": [
+            967,
+            969
+          ],
+          "id": "117d91f7ae4269ad6b47ed7b2672cb0631a35df38fba992f11f2cb6c71a51786",
+          "repo": "twu__skjold"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 553,
+            "context": 553,
+            "context_history": 553,
+            "l1": 553,
+            "mse": 553,
+            "row_metadata": 553,
+            "signed_metadata": 553,
+            "suffix": 553
+          },
+          "eligible": 787,
+          "failed": [
+            637,
+            553
+          ],
+          "id": "584af1356c8ef9fd571d3aa9e2548812a772fa86b3a5f155c787f45b67e9b9a0",
+          "repo": "sloria__sphinx-issues"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 274,
+            "context": 519,
+            "context_history": 274,
+            "l1": 274,
+            "mse": 274,
+            "row_metadata": 519,
+            "signed_metadata": 519,
+            "suffix": 519
+          },
+          "eligible": 546,
+          "failed": [
+            519,
+            274
+          ],
+          "id": "014cea6ee298df30500743021bfbafa096887384871616bbeec8467d5eac68fa",
+          "repo": "ImagingDataCommons__highdicom"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1082,
+            "context": 1082,
+            "context_history": 1082,
+            "l1": 1084,
+            "mse": 1084,
+            "row_metadata": 1084,
+            "signed_metadata": 1082,
+            "suffix": 1084
+          },
+          "eligible": 1117,
+          "failed": [
+            1084,
+            1082
+          ],
+          "id": "d5c190056bbde97f1821667bf8fbd9ac9bfacc853228bb323ce72f689bbadee6",
+          "repo": "Parallel-in-Time__pySDC"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 702,
+            "context": 702,
+            "context_history": 702,
+            "l1": 702,
+            "mse": 702,
+            "row_metadata": 761,
+            "signed_metadata": 761,
+            "suffix": 761
+          },
+          "eligible": 770,
+          "failed": [
+            702,
+            761
+          ],
+          "id": "3ae3e3366cc1d2460d462ee7dae3101b3df44e727400580c5885079279ba8d2f",
+          "repo": "AzureAD__microsoft-authentication-library-for-python"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 308,
+            "context": 308,
+            "context_history": 308,
+            "l1": 308,
+            "mse": 308,
+            "row_metadata": 308,
+            "signed_metadata": 308,
+            "suffix": 308
+          },
+          "eligible": 668,
+          "failed": [
+            308,
+            620
+          ],
+          "id": "0ca50f1344b690005db0864a3f7f00e880dd70b5531fc3c1c82c49096b652840",
+          "repo": "python-jsonschema__check-jsonschema"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1065,
+            "context": 1094,
+            "context_history": 1065,
+            "l1": 1065,
+            "mse": 1065,
+            "row_metadata": 1065,
+            "signed_metadata": 1094,
+            "suffix": 1094
+          },
+          "eligible": 1151,
+          "failed": [
+            1094,
+            1065
+          ],
+          "id": "02e855f66fdf83316e1f711936b392a6a5fcffc8e07d74cbfe0e32b59dd77a37",
+          "repo": "springload__draftjs_exporter"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 381,
+            "context": 381,
+            "context_history": 381,
+            "l1": 385,
+            "mse": 385,
+            "row_metadata": 381,
+            "signed_metadata": 381,
+            "suffix": 381
+          },
+          "eligible": 397,
+          "failed": [
+            381,
+            385
+          ],
+          "id": "09d0dbd7a0c309674b837694638de8734beffcf48a2c726aaec635524538aade",
+          "repo": "grabbles__grabbit"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 245,
+            "context": 245,
+            "context_history": 245,
+            "l1": 245,
+            "mse": 245,
+            "row_metadata": 245,
+            "signed_metadata": 245,
+            "suffix": 245
+          },
+          "eligible": 302,
+          "failed": [
+            245,
+            295
+          ],
+          "id": "04c1d215d78d5f0113de521ef23e86b55044585e17d0c67ee3547927e16f8d52",
+          "repo": "J-CPelletier__webcomix"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 261,
+            "context": 261,
+            "context_history": 261,
+            "l1": 261,
+            "mse": 261,
+            "row_metadata": 261,
+            "signed_metadata": 261,
+            "suffix": 261
+          },
+          "eligible": 261,
+          "failed": [
+            261,
+            261
+          ],
+          "id": "13e01e3614f34aaaa2aef936819556aa334e3595ec11df2c3099ff63cbf7713e",
+          "repo": "mwouts__jupytext"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1158,
+            "context": 1135,
+            "context_history": 1135,
+            "l1": 1135,
+            "mse": 1135,
+            "row_metadata": 1135,
+            "signed_metadata": 1135,
+            "suffix": 1158
+          },
+          "eligible": 1162,
+          "failed": [
+            1158,
+            1135
+          ],
+          "id": "0246302d056832b8b15be1d41411df61666903819224359c2747af9068fd771e",
+          "repo": "typesafehub__conductr-cli"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 302,
+            "context": 302,
+            "context_history": 302,
+            "l1": 302,
+            "mse": 302,
+            "row_metadata": 302,
+            "signed_metadata": 302,
+            "suffix": 302
+          },
+          "eligible": 304,
+          "failed": [
+            304,
+            302
+          ],
+          "id": "4d93869fca086f5449a9cc06592846f66e8e1303d8830b99fa760295820fcb29",
+          "repo": "xarray-contrib__xskillscore"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1094,
+            "context": 1094,
+            "context_history": 1094,
+            "l1": 1094,
+            "mse": 1094,
+            "row_metadata": 1094,
+            "signed_metadata": 1094,
+            "suffix": 1094
+          },
+          "eligible": 1335,
+          "failed": [
+            1094,
+            1313
+          ],
+          "id": "11b7e82f57f756795dd30f8e888930f98aceedb8937114e88a566d7e68cd70f5",
+          "repo": "amplify-education__python-hcl2"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 852,
+            "context": 852,
+            "context_history": 852,
+            "l1": 852,
+            "mse": 870,
+            "row_metadata": 870,
+            "signed_metadata": 870,
+            "suffix": 852
+          },
+          "eligible": 934,
+          "failed": [
+            870,
+            852
+          ],
+          "id": "36bb9882e4fc4d604c348385c08d4de5646e5c88fcbe2f5047939ed01b6341c1",
+          "repo": "globus__globus-sdk-python"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 297,
+            "context": 297,
+            "context_history": 297,
+            "l1": 297,
+            "mse": 297,
+            "row_metadata": 297,
+            "signed_metadata": 297,
+            "suffix": 297
+          },
+          "eligible": 297,
+          "failed": [
+            297,
+            297
+          ],
+          "id": "006d48006cff04ba5c6418f197222741e9ceebc81ef62d02dac663cc6ceb81ae",
+          "repo": "streamlink__streamlink"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1127,
+            "context": 1127,
+            "context_history": 1127,
+            "l1": 1127,
+            "mse": 1127,
+            "row_metadata": 1127,
+            "signed_metadata": 1127,
+            "suffix": 1127
+          },
+          "eligible": 1136,
+          "failed": [
+            1127,
+            1125
+          ],
+          "id": "00efc19dd275e871c35d23bf79ffe8c43f4a6ad25f8439fc2f1e35f9d17251d6",
+          "repo": "Axelrod-Python__Axelrod"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 364,
+            "context": 364,
+            "context_history": 364,
+            "l1": 364,
+            "mse": 364,
+            "row_metadata": 364,
+            "signed_metadata": 364,
+            "suffix": 364
+          },
+          "eligible": 458,
+          "failed": [
+            364,
+            394
+          ],
+          "id": "3c1b316b3ee454ce4768df6b6d64922c73efeed25be1ffc3a3245f82e2aa6fc5",
+          "repo": "SmileyChris__django-countries"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 471,
+            "context": 456,
+            "context_history": 456,
+            "l1": 471,
+            "mse": 471,
+            "row_metadata": 471,
+            "signed_metadata": 471,
+            "suffix": 456
+          },
+          "eligible": 497,
+          "failed": [
+            456,
+            471
+          ],
+          "id": "185af3fd2b5d9a5a08c8c795a68ecc4c6abbc2cfa72586c11db464f62843ef8d",
+          "repo": "zooba__deck"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 751,
+            "context": 751,
+            "context_history": 751,
+            "l1": 751,
+            "mse": 751,
+            "row_metadata": 751,
+            "signed_metadata": 751,
+            "suffix": 842
+          },
+          "eligible": 1112,
+          "failed": [
+            842,
+            751
+          ],
+          "id": "ab4383b1e82a74e37c1327e240fe2c2f9b712575b4bb879f70f2cdb0a185dbba",
+          "repo": "pycasbin__sqlalchemy-adapter"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 489,
+            "context": 489,
+            "context_history": 489,
+            "l1": 489,
+            "mse": 489,
+            "row_metadata": 489,
+            "signed_metadata": 489,
+            "suffix": 489
+          },
+          "eligible": 772,
+          "failed": [
+            769,
+            489
+          ],
+          "id": "87eaab519e1b249cc5359176ba932df22444803635d5246caeb9d04b42663c7e",
+          "repo": "mopidy__mopidy-spotify"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 263,
+            "context": 263,
+            "context_history": 263,
+            "l1": 263,
+            "mse": 263,
+            "row_metadata": 263,
+            "signed_metadata": 263,
+            "suffix": 263
+          },
+          "eligible": 1292,
+          "failed": [
+            263,
+            973
+          ],
+          "id": "58136fa4a15d25faba7fae66114d1e334320f329451e1b5c78f5c4fb3be64a3c",
+          "repo": "lebedov__msgpack-numpy"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 470,
+            "context": 470,
+            "context_history": 470,
+            "l1": 470,
+            "mse": 470,
+            "row_metadata": 470,
+            "signed_metadata": 470,
+            "suffix": 470
+          },
+          "eligible": 484,
+          "failed": [
+            470,
+            482
+          ],
+          "id": "0d539971ee75fec4a3a38b500424b2b0ac4887fde04143916674b364a9693d09",
+          "repo": "ithaka__apiron"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 551,
+            "context": 551,
+            "context_history": 551,
+            "l1": 551,
+            "mse": 551,
+            "row_metadata": 582,
+            "signed_metadata": 582,
+            "suffix": 582
+          },
+          "eligible": 611,
+          "failed": [
+            582,
+            551
+          ],
+          "id": "07e717e18d0dadc1147c6cf63f3d096c35048ff0dc5a8a2dc82bf6959866d778",
+          "repo": "willnx__iiqtools"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 241,
+            "context": 241,
+            "context_history": 241,
+            "l1": 241,
+            "mse": 241,
+            "row_metadata": 241,
+            "signed_metadata": 241,
+            "suffix": 241
+          },
+          "eligible": 243,
+          "failed": [
+            241,
+            243
+          ],
+          "id": "1cdc0d703c94051456e735bb442d5b38fe8a44e2fd9a2c068d302ec54919d60c",
+          "repo": "pysal__esda"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 697,
+            "context": 697,
+            "context_history": 697,
+            "l1": 697,
+            "mse": 697,
+            "row_metadata": 697,
+            "signed_metadata": 697,
+            "suffix": 697
+          },
+          "eligible": 892,
+          "failed": [
+            697,
+            839
+          ],
+          "id": "20808eafa973dd0bb4c2db2bb371e3989528302e398726dd0cef4f9898a05b52",
+          "repo": "rubik__radon"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 872,
+            "context": 862,
+            "context_history": 872,
+            "l1": 872,
+            "mse": 872,
+            "row_metadata": 862,
+            "signed_metadata": 872,
+            "suffix": 872
+          },
+          "eligible": 1136,
+          "failed": [
+            872,
+            862
+          ],
+          "id": "095cbf7d6e9a90fb320aaec992fc63815fc237643d9bdf6cd62cb28c9736b388",
+          "repo": "PyCQA__isort"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 515,
+            "context": 515,
+            "context_history": 515,
+            "l1": 515,
+            "mse": 515,
+            "row_metadata": 515,
+            "signed_metadata": 515,
+            "suffix": 515
+          },
+          "eligible": 577,
+          "failed": [
+            577,
+            515
+          ],
+          "id": "264ca777e826380eeab716993c7fce193b8179dd31787a1d9ccd3f570e6b9141",
+          "repo": "awisu2__imagenatepy"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 497,
+            "context": 497,
+            "context_history": 497,
+            "l1": 497,
+            "mse": 497,
+            "row_metadata": 491,
+            "signed_metadata": 491,
+            "suffix": 497
+          },
+          "eligible": 731,
+          "failed": [
+            497,
+            491
+          ],
+          "id": "9300913cdb8db70e223059b0c071e849c04f2d38d45bdc7c41718bbc31c37518",
+          "repo": "pypa__twine"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 929,
+            "context": 929,
+            "context_history": 929,
+            "l1": 929,
+            "mse": 929,
+            "row_metadata": 929,
+            "signed_metadata": 1113,
+            "suffix": 1113
+          },
+          "eligible": 1187,
+          "failed": [
+            1113,
+            929
+          ],
+          "id": "07cb64894068670de2cf4ad95ab7122bdd40b21dcea4d9623b1b75ec52c40eb2",
+          "repo": "imageio__imageio"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 554,
+            "context": 554,
+            "context_history": 554,
+            "l1": 554,
+            "mse": 554,
+            "row_metadata": 683,
+            "signed_metadata": 554,
+            "suffix": 554
+          },
+          "eligible": 1073,
+          "failed": [
+            554,
+            683
+          ],
+          "id": "0439440f7763c19a2876d96e027cc68f0b4b96c257b9bfe917a765db025f3807",
+          "repo": "sdss__clu"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 977,
+            "context": 977,
+            "context_history": 977,
+            "l1": 977,
+            "mse": 977,
+            "row_metadata": 977,
+            "signed_metadata": 977,
+            "suffix": 1045
+          },
+          "eligible": 1058,
+          "failed": [
+            977,
+            1045
+          ],
+          "id": "1cabcc6ea575ec4ec5ea09648f6fb3c0d446d20ab0c2e2412b4140535ea505f0",
+          "repo": "simphony__simphony-remote"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 961,
+            "context": 959,
+            "context_history": 959,
+            "l1": 961,
+            "mse": 961,
+            "row_metadata": 961,
+            "signed_metadata": 961,
+            "suffix": 961
+          },
+          "eligible": 996,
+          "failed": [
+            961,
+            959
+          ],
+          "id": "0e589fb45f1e7be2f1be10beef07c543eed4c037598b3a739f439a0bf8f67666",
+          "repo": "tern-tools__tern"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1017,
+            "context": 989,
+            "context_history": 1017,
+            "l1": 1017,
+            "mse": 1017,
+            "row_metadata": 1017,
+            "signed_metadata": 989,
+            "suffix": 989
+          },
+          "eligible": 1041,
+          "failed": [
+            989,
+            1017
+          ],
+          "id": "bbf6435112d0fba0a4d6d586fa0ecb86319ea6258c3778aca75bee53da1c761b",
+          "repo": "Clinical-Genomics__scout"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 776,
+            "context": 776,
+            "context_history": 776,
+            "l1": 776,
+            "mse": 776,
+            "row_metadata": 776,
+            "signed_metadata": 776,
+            "suffix": 776
+          },
+          "eligible": 1092,
+          "failed": [
+            776,
+            866
+          ],
+          "id": "01266d1fcacc2388b16251a8b8f4e16a9838fe2d6991c5f36b211203ee434788",
+          "repo": "MicroPyramid__forex-python"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 310,
+            "context": 310,
+            "context_history": 310,
+            "l1": 310,
+            "mse": 310,
+            "row_metadata": 310,
+            "signed_metadata": 310,
+            "suffix": 310
+          },
+          "eligible": 310,
+          "failed": [
+            310,
+            310
+          ],
+          "id": "45c188884940417493a8c8b425324bc801f343f1b49a9321596974dfa1b49e73",
+          "repo": "happyleavesaoc__python-snapcast"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 501,
+            "context": 501,
+            "context_history": 501,
+            "l1": 501,
+            "mse": 501,
+            "row_metadata": 589,
+            "signed_metadata": 589,
+            "suffix": 589
+          },
+          "eligible": 689,
+          "failed": [
+            589,
+            501
+          ],
+          "id": "0947269880b73bc1771ff3704f5957299ceb7185928eeaa6eebfc3abed921b28",
+          "repo": "spyder-ide__qtsass"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 453,
+            "context": 453,
+            "context_history": 453,
+            "l1": 453,
+            "mse": 453,
+            "row_metadata": 453,
+            "signed_metadata": 453,
+            "suffix": 453
+          },
+          "eligible": 510,
+          "failed": [
+            453,
+            502
+          ],
+          "id": "003517c4be75a6c9508f8c6daf95366c26c41860dd0593c5481b8dd3a2ab37f6",
+          "repo": "omni-us__jsonargparse"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 780,
+            "context": 780,
+            "context_history": 780,
+            "l1": 780,
+            "mse": 780,
+            "row_metadata": 780,
+            "signed_metadata": 780,
+            "suffix": 780
+          },
+          "eligible": 1064,
+          "failed": [
+            780,
+            903
+          ],
+          "id": "25fa158fddaa3d22f6a5ad7338b7522c8068ba395ac7d9926becd52d353efda7",
+          "repo": "EdinburghGenomics__pyclarity-lims"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 974,
+            "context": 974,
+            "context_history": 974,
+            "l1": 974,
+            "mse": 974,
+            "row_metadata": 1174,
+            "signed_metadata": 974,
+            "suffix": 974
+          },
+          "eligible": 1376,
+          "failed": [
+            974,
+            1174
+          ],
+          "id": "10f7b04bcd7b94457cba4429d9f381d2ac2925c12eae5bb269ff389fa46f34c6",
+          "repo": "M0r13n__pyais"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 230,
+            "context": 230,
+            "context_history": 230,
+            "l1": 230,
+            "mse": 230,
+            "row_metadata": 230,
+            "signed_metadata": 230,
+            "suffix": 230
+          },
+          "eligible": 230,
+          "failed": [
+            230,
+            230
+          ],
+          "id": "02b9f67ccc7b659ae4ff5977079106301aafa011fb2e528474b03e00a108cb26",
+          "repo": "wireservice__agate"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 206,
+            "context": 206,
+            "context_history": 206,
+            "l1": 206,
+            "mse": 206,
+            "row_metadata": 597,
+            "signed_metadata": 597,
+            "suffix": 597
+          },
+          "eligible": 1064,
+          "failed": [
+            597,
+            206
+          ],
+          "id": "04a83eaee452ce356f5f5a6a387e17d3ea87c1f6d06c27289405709e591d29cc",
+          "repo": "glotzerlab__signac"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 303,
+            "context": 303,
+            "context_history": 303,
+            "l1": 303,
+            "mse": 303,
+            "row_metadata": 303,
+            "signed_metadata": 303,
+            "suffix": 303
+          },
+          "eligible": 327,
+          "failed": [
+            321,
+            303
+          ],
+          "id": "1b8964fbced439a148678b2721a25fd38df8ad0f1d64fcfbcd4324a1d42cd9da",
+          "repo": "dag-hammarskjold-library__dlx"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 883,
+            "context": 883,
+            "context_history": 883,
+            "l1": 883,
+            "mse": 883,
+            "row_metadata": 883,
+            "signed_metadata": 897,
+            "suffix": 883
+          },
+          "eligible": 979,
+          "failed": [
+            883,
+            897
+          ],
+          "id": "05e7ebf4eed7ceb6b94c955f9a426d8a9733a9a563a3e41b3e8d522f5951c6b0",
+          "repo": "ReviewNB__treon"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 459,
+            "context": 459,
+            "context_history": 459,
+            "l1": 459,
+            "mse": 459,
+            "row_metadata": 459,
+            "signed_metadata": 459,
+            "suffix": 459
+          },
+          "eligible": 597,
+          "failed": [
+            579,
+            459
+          ],
+          "id": "032f6c6687d18828c7f2338b335d1c626d17c864b6f7d49b82a39bd5c10ab02a",
+          "repo": "napalm-automation-community__napalm-s350"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 522,
+            "context": 522,
+            "context_history": 522,
+            "l1": 522,
+            "mse": 522,
+            "row_metadata": 522,
+            "signed_metadata": 522,
+            "suffix": 522
+          },
+          "eligible": 1410,
+          "failed": [
+            1073,
+            522
+          ],
+          "id": "02624f8b750f179646f8c2fbcb28ad6ca30ac7c96340e116e76b69e278f9d8e0",
+          "repo": "chrahunt__hlp"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 940,
+            "context": 940,
+            "context_history": 940,
+            "l1": 940,
+            "mse": 940,
+            "row_metadata": 934,
+            "signed_metadata": 940,
+            "suffix": 940
+          },
+          "eligible": 1002,
+          "failed": [
+            940,
+            934
+          ],
+          "id": "06a42e175a221992598139ab956f82d090bc5f06e75f4cbb48d978e60115572c",
+          "repo": "delph-in__pydelphin"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 246,
+            "context": 246,
+            "context_history": 246,
+            "l1": 246,
+            "mse": 246,
+            "row_metadata": 246,
+            "signed_metadata": 246,
+            "suffix": 246
+          },
+          "eligible": 246,
+          "failed": [
+            246,
+            246
+          ],
+          "id": "047b9278c0ab19efe488fdbbfe453f86a967aac300b19650e20a078d0f3d07ee",
+          "repo": "macisamuele__language-formatters-pre-commit-hooks"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 356,
+            "context": 356,
+            "context_history": 356,
+            "l1": 356,
+            "mse": 356,
+            "row_metadata": 356,
+            "signed_metadata": 356,
+            "suffix": 356
+          },
+          "eligible": 356,
+          "failed": [
+            356,
+            356
+          ],
+          "id": "021919354985bf25c22442a3f475e0458400d80f396b516dd0696e5253a7e466",
+          "repo": "melexis__warnings-plugin"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 228,
+            "context": 348,
+            "context_history": 228,
+            "l1": 228,
+            "mse": 228,
+            "row_metadata": 348,
+            "signed_metadata": 348,
+            "suffix": 348
+          },
+          "eligible": 351,
+          "failed": [
+            348,
+            228
+          ],
+          "id": "d939ff3ff9f7b1868ad374b5a3ab154456d81dc5d51574a7b845daac04db8a4f",
+          "repo": "spacetelescope__tweakwcs"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 342,
+            "context": 342,
+            "context_history": 342,
+            "l1": 342,
+            "mse": 342,
+            "row_metadata": 342,
+            "signed_metadata": 342,
+            "suffix": 342
+          },
+          "eligible": 445,
+          "failed": [
+            374,
+            342
+          ],
+          "id": "47b4dd02d68255dea67ba9c94a15323788a15c188492c1203a80b1da1b490009",
+          "repo": "comic__evalutils"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 358,
+            "context": 358,
+            "context_history": 358,
+            "l1": 358,
+            "mse": 358,
+            "row_metadata": 358,
+            "signed_metadata": 358,
+            "suffix": 1234
+          },
+          "eligible": 1277,
+          "failed": [
+            1234,
+            358
+          ],
+          "id": "04cc5118dbc940c0e4b7b329f11792fc88ee4dbb72fcc373087e9e216da9fda4",
+          "repo": "iris-hep__func_adl"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 327,
+            "context": 327,
+            "context_history": 327,
+            "l1": 332,
+            "mse": 332,
+            "row_metadata": 327,
+            "signed_metadata": 327,
+            "suffix": 327
+          },
+          "eligible": 336,
+          "failed": [
+            327,
+            332
+          ],
+          "id": "032c1f0493f06b26ae48fda941b044f161bc896d9204e8c8d4865e53b5deff9b",
+          "repo": "mantidproject__mslice"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1074,
+            "context": 1074,
+            "context_history": 1074,
+            "l1": 1074,
+            "mse": 1074,
+            "row_metadata": 1071,
+            "signed_metadata": 1074,
+            "suffix": 1071
+          },
+          "eligible": 1088,
+          "failed": [
+            1071,
+            1074
+          ],
+          "id": "d51b2f2772d09028328795df14d2cf9dbb837c1ffb18db2baabde895ba0df143",
+          "repo": "pcdshub__pcdsutils"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 588,
+            "context": 588,
+            "context_history": 588,
+            "l1": 588,
+            "mse": 588,
+            "row_metadata": 588,
+            "signed_metadata": 588,
+            "suffix": 588
+          },
+          "eligible": 612,
+          "failed": [
+            571,
+            588
+          ],
+          "id": "0cf6118eeb6617aee7421e2e7c64590185bb939f3d33e933555d73cdf02be01f",
+          "repo": "agronholm__sphinx-autodoc-typehints"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 464,
+            "context": 464,
+            "context_history": 464,
+            "l1": 464,
+            "mse": 464,
+            "row_metadata": 464,
+            "signed_metadata": 464,
+            "suffix": 464
+          },
+          "eligible": 465,
+          "failed": [
+            464,
+            464
+          ],
+          "id": "0190dd6089dea234f19c6d327b6fb645a0d516e1cfe55dd5c24272d126569677",
+          "repo": "smarkets__marge-bot"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 920,
+            "context": 920,
+            "context_history": 920,
+            "l1": 920,
+            "mse": 920,
+            "row_metadata": 920,
+            "signed_metadata": 920,
+            "suffix": 920
+          },
+          "eligible": 1190,
+          "failed": [
+            920,
+            943
+          ],
+          "id": "174eb568d5d2abfb5f11d34952757001b2f1b19082d18d25e3dbca80d2fe9995",
+          "repo": "ambv__retype"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 310,
+            "context": 310,
+            "context_history": 310,
+            "l1": 310,
+            "mse": 310,
+            "row_metadata": 310,
+            "signed_metadata": 310,
+            "suffix": 310
+          },
+          "eligible": 310,
+          "failed": [
+            310,
+            310
+          ],
+          "id": "f7e496b1dee0094b5bf632cfa252938113087561d0e7d70ce464f5b10098891a",
+          "repo": "cloudtools__stacker"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 992,
+            "context": 989,
+            "context_history": 989,
+            "l1": 992,
+            "mse": 992,
+            "row_metadata": 992,
+            "signed_metadata": 992,
+            "suffix": 989
+          },
+          "eligible": 1050,
+          "failed": [
+            989,
+            992
+          ],
+          "id": "1940483434b92e5441950650f772c5de22261919c7f3e2181adfb210b0e32976",
+          "repo": "scikit-hep__particle"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1201,
+            "context": 1201,
+            "context_history": 1201,
+            "l1": 1201,
+            "mse": 1201,
+            "row_metadata": 1199,
+            "signed_metadata": 1201,
+            "suffix": 1199
+          },
+          "eligible": 1207,
+          "failed": [
+            1199,
+            1201
+          ],
+          "id": "046772fed3819cbc9dcf17c2f6a616ffc2881cae068d7e4f5cd5591c83176f34",
+          "repo": "PlasmaPy__PlasmaPy"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 783,
+            "context": 783,
+            "context_history": 783,
+            "l1": 768,
+            "mse": 768,
+            "row_metadata": 768,
+            "signed_metadata": 783,
+            "suffix": 768
+          },
+          "eligible": 1020,
+          "failed": [
+            768,
+            783
+          ],
+          "id": "1e458469da28b1b76294f3aa24c95e078c702769312ba7a85d72c82407cbfc83",
+          "repo": "markusressel__container-app-conf"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 987,
+            "context": 987,
+            "context_history": 999,
+            "l1": 999,
+            "mse": 999,
+            "row_metadata": 999,
+            "signed_metadata": 987,
+            "suffix": 987
+          },
+          "eligible": 1144,
+          "failed": [
+            999,
+            987
+          ],
+          "id": "0b6aafd129ff27d27cf0bf2c1100b929961ec29be01bb4d2bb95245d53e048fb",
+          "repo": "testing-cabal__fixtures"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1026,
+            "context": 1026,
+            "context_history": 1026,
+            "l1": 1026,
+            "mse": 1026,
+            "row_metadata": 1038,
+            "signed_metadata": 1026,
+            "suffix": 1026
+          },
+          "eligible": 1140,
+          "failed": [
+            1026,
+            1038
+          ],
+          "id": "2d21a895664576931411162355ce7696e2222197cec919aaba8af1548ecd5a3f",
+          "repo": "DataBiosphere__newt-transformer"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1159,
+            "context": 1196,
+            "context_history": 1159,
+            "l1": 1159,
+            "mse": 1159,
+            "row_metadata": 1159,
+            "signed_metadata": 1159,
+            "suffix": 1159
+          },
+          "eligible": 1213,
+          "failed": [
+            1159,
+            1196
+          ],
+          "id": "37b57f78044fb07cd85335d5f9c487bf6b722235457f787b3ad672ce902641d9",
+          "repo": "scikit-hep__hist"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1017,
+            "context": 1018,
+            "context_history": 1017,
+            "l1": 1017,
+            "mse": 1017,
+            "row_metadata": 1017,
+            "signed_metadata": 1017,
+            "suffix": 1018
+          },
+          "eligible": 1048,
+          "failed": [
+            1018,
+            1017
+          ],
+          "id": "1b188b7627df365d110ebcc535beafe4c88c88864f118f8eb9373dc3d8f06fea",
+          "repo": "zopefoundation__AccessControl"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 425,
+            "context": 425,
+            "context_history": 425,
+            "l1": 425,
+            "mse": 425,
+            "row_metadata": 473,
+            "signed_metadata": 473,
+            "suffix": 473
+          },
+          "eligible": 675,
+          "failed": [
+            473,
+            425
+          ],
+          "id": "1147539267f6970052fe3ca58a3e3810fe085e107931d8ff1dbb2cae9d1bf8f1",
+          "repo": "pre-commit__pre-commit"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 563,
+            "context": 563,
+            "context_history": 563,
+            "l1": 563,
+            "mse": 563,
+            "row_metadata": 563,
+            "signed_metadata": 563,
+            "suffix": 563
+          },
+          "eligible": 606,
+          "failed": [
+            587,
+            563
+          ],
+          "id": "009d82985fe01e11da5e35d475a416fa58d8e0c1554258272853fed5de95a7ce",
+          "repo": "dbcli__litecli"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 516,
+            "context": 516,
+            "context_history": 516,
+            "l1": 516,
+            "mse": 516,
+            "row_metadata": 516,
+            "signed_metadata": 516,
+            "suffix": 516
+          },
+          "eligible": 516,
+          "failed": [
+            516,
+            516
+          ],
+          "id": "1194a9f43ac5e5e2bd50c561d5133aecbd5bbfdedf72e617455ad30bfcc2869c",
+          "repo": "KIT-IAI__pyWATTS"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 292,
+            "context": 292,
+            "context_history": 292,
+            "l1": 292,
+            "mse": 292,
+            "row_metadata": 292,
+            "signed_metadata": 292,
+            "suffix": 292
+          },
+          "eligible": 292,
+          "failed": [
+            292,
+            292
+          ],
+          "id": "3751c0f007911de5a33d2d1f8be97a2c65c5f7fd67cc27a6ef2ff4e88ddf9aa6",
+          "repo": "multiply-org__multiply-ui"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 562,
+            "context": 562,
+            "context_history": 562,
+            "l1": 562,
+            "mse": 562,
+            "row_metadata": 661,
+            "signed_metadata": 661,
+            "suffix": 661
+          },
+          "eligible": 712,
+          "failed": [
+            661,
+            562
+          ],
+          "id": "61a6298b253ba21ee25338c6e0683422c2fb75531120f5867c2e675a8a4c3663",
+          "repo": "ICB-DCM__pyPESTO"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 390,
+            "context": 390,
+            "context_history": 390,
+            "l1": 390,
+            "mse": 390,
+            "row_metadata": 604,
+            "signed_metadata": 604,
+            "suffix": 390
+          },
+          "eligible": 627,
+          "failed": [
+            390,
+            604
+          ],
+          "id": "1d55d6c37398704a02181a93016cfbea1131585bec9d29a79436f800ad5a3c2a",
+          "repo": "orcasgit__python-nokia"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1265,
+            "context": 906,
+            "context_history": 1265,
+            "l1": 1265,
+            "mse": 1265,
+            "row_metadata": 906,
+            "signed_metadata": 906,
+            "suffix": 1265
+          },
+          "eligible": 1374,
+          "failed": [
+            1265,
+            906
+          ],
+          "id": "1c5050861bd2ca7201bb31152d4cdc74d5e436522a09ebf0dce4ad71dea1d8b7",
+          "repo": "yt-project__unyt"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 526,
+            "context": 526,
+            "context_history": 526,
+            "l1": 526,
+            "mse": 526,
+            "row_metadata": 554,
+            "signed_metadata": 554,
+            "suffix": 554
+          },
+          "eligible": 572,
+          "failed": [
+            526,
+            554
+          ],
+          "id": "2bf5b134e43110e2001d9687700be7350f20fb85a9854a67e95d3c03e30979ce",
+          "repo": "claudep__swiss-qr-bill"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 593,
+            "context": 593,
+            "context_history": 593,
+            "l1": 593,
+            "mse": 593,
+            "row_metadata": 678,
+            "signed_metadata": 678,
+            "suffix": 593
+          },
+          "eligible": 717,
+          "failed": [
+            593,
+            678
+          ],
+          "id": "02c39061e560ef99d9f193288fe575929b76c5e03e38ee29b7362d46b9fd35b7",
+          "repo": "yukinarit__pyserde"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 439,
+            "context": 439,
+            "context_history": 439,
+            "l1": 439,
+            "mse": 439,
+            "row_metadata": 439,
+            "signed_metadata": 439,
+            "suffix": 439
+          },
+          "eligible": 947,
+          "failed": [
+            439,
+            456
+          ],
+          "id": "a0357fae6af75cc0846d5ee4908150a7566a21d0b3f66e7a73e6f16d55d99493",
+          "repo": "zheller__flake8-quotes"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 407,
+            "context": 411,
+            "context_history": 407,
+            "l1": 407,
+            "mse": 407,
+            "row_metadata": 407,
+            "signed_metadata": 411,
+            "suffix": 411
+          },
+          "eligible": 421,
+          "failed": [
+            411,
+            407
+          ],
+          "id": "015a3c66e4c8d1360758e3e26326ec5e51c1d57625b3dd8947b7f3dfdcd60902",
+          "repo": "tryolabs__norfair"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 943,
+            "context": 947,
+            "context_history": 943,
+            "l1": 943,
+            "mse": 943,
+            "row_metadata": 943,
+            "signed_metadata": 947,
+            "suffix": 947
+          },
+          "eligible": 953,
+          "failed": [
+            947,
+            943
+          ],
+          "id": "05a18c192d9ba5b00d4b076defd4c110774a0f4870afb69b22d3bc81890d1a7f",
+          "repo": "sphinx-gallery__sphinx-gallery"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 476,
+            "context": 476,
+            "context_history": 476,
+            "l1": 476,
+            "mse": 476,
+            "row_metadata": 476,
+            "signed_metadata": 476,
+            "suffix": 476
+          },
+          "eligible": 531,
+          "failed": [
+            476,
+            531
+          ],
+          "id": "013da088106304ca8717efa2aaf856a170e5ad2def67a24bcc3f8260d348d49e",
+          "repo": "enowars__enochecker"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1310,
+            "context": 1310,
+            "context_history": 1310,
+            "l1": 1310,
+            "mse": 1310,
+            "row_metadata": 1302,
+            "signed_metadata": 1302,
+            "suffix": 1302
+          },
+          "eligible": 1320,
+          "failed": [
+            1302,
+            1310
+          ],
+          "id": "22454bf8c551f62955def1e4d43676953d29f48d7eb939f8735df781f5159e63",
+          "repo": "PrincetonUniversity__PsyNeuLink"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 362,
+            "context": 362,
+            "context_history": 362,
+            "l1": 362,
+            "mse": 362,
+            "row_metadata": 362,
+            "signed_metadata": 362,
+            "suffix": 362
+          },
+          "eligible": 377,
+          "failed": [
+            362,
+            370
+          ],
+          "id": "99840015b36c566db4020800360b666fbff3c16b716dc64ba620371bf61db82b",
+          "repo": "snowflakedb__snowflake-connector-python"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 556,
+            "context": 560,
+            "context_history": 556,
+            "l1": 556,
+            "mse": 556,
+            "row_metadata": 560,
+            "signed_metadata": 560,
+            "suffix": 560
+          },
+          "eligible": 937,
+          "failed": [
+            556,
+            560
+          ],
+          "id": "03c73bb27a56d7b902c3762e3ff4e5d32997d6c4d94b43f16110651cf7789592",
+          "repo": "google__docker-explorer"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 714,
+            "context": 714,
+            "context_history": 714,
+            "l1": 714,
+            "mse": 714,
+            "row_metadata": 714,
+            "signed_metadata": 714,
+            "suffix": 714
+          },
+          "eligible": 1126,
+          "failed": [
+            714,
+            1001
+          ],
+          "id": "0099fa87e7570eb78778d4625a84ff9e7c0a7463df89e6080e5a3b9aa8629240",
+          "repo": "google__importlab"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 1297,
+            "context": 1184,
+            "context_history": 1297,
+            "l1": 1297,
+            "mse": 1297,
+            "row_metadata": 1184,
+            "signed_metadata": 1184,
+            "suffix": 1184
+          },
+          "eligible": 1424,
+          "failed": [
+            1297,
+            1184
+          ],
+          "id": "49458a6fbd2e3829671ce75330a60ab07de5716b8ff5ece3dd049dfbf8ee964b",
+          "repo": "fair-workflows__nanopub"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 983,
+            "context": 983,
+            "context_history": 983,
+            "l1": 983,
+            "mse": 983,
+            "row_metadata": 983,
+            "signed_metadata": 983,
+            "suffix": 983
+          },
+          "eligible": 991,
+          "failed": [
+            983,
+            984
+          ],
+          "id": "02baf1eb647dc137162c8d233b54655e4de89f8a073c1776a52b7ecf93f4771e",
+          "repo": "fronzbot__blinkpy"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1172,
+            "context": 1060,
+            "context_history": 1172,
+            "l1": 1172,
+            "mse": 1172,
+            "row_metadata": 1060,
+            "signed_metadata": 1060,
+            "suffix": 1060
+          },
+          "eligible": 1239,
+          "failed": [
+            1060,
+            1172
+          ],
+          "id": "04f061b31574b093c3a01d1093a159cac0914339fb3bf5b2260612e080f12dbb",
+          "repo": "abs-tudelft__vhdeps"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 383,
+            "context": 379,
+            "context_history": 383,
+            "l1": 379,
+            "mse": 379,
+            "row_metadata": 379,
+            "signed_metadata": 379,
+            "suffix": 379
+          },
+          "eligible": 438,
+          "failed": [
+            383,
+            379
+          ],
+          "id": "02fe4848500a852b711cf125a1e32dc9a536139bdd20e2601b0579ba018ad0d2",
+          "repo": "walles__px"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1149,
+            "context": 944,
+            "context_history": 944,
+            "l1": 944,
+            "mse": 944,
+            "row_metadata": 944,
+            "signed_metadata": 944,
+            "suffix": 1149
+          },
+          "eligible": 1193,
+          "failed": [
+            1149,
+            944
+          ],
+          "id": "b2e5b13d14b7119329972351c1e61e8fea25f60dbcf864ff71e9ce84c257e577",
+          "repo": "john-kurkowski__tldextract"
+        }
+      ]
+    },
+    "fixed": {
+      "groups": {
+        "full": {
+          "arms": {
+            "carry": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.041666666666666664,
+                  10.104427083333329
+                ],
+                "mean": 4.1875
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.520572916666667,
+                  13.646093749999997
+                ],
+                "mean": 7.34375
+              },
+              "switches": 12,
+              "wins": 9
+            },
+            "context": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -1.1979166666666667,
+                  3.8958333333333335
+                ],
+                "mean": 1.4479166666666667
+              },
+              "losses": 6,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.0208333333333335,
+                  7.864843749999996
+                ],
+                "mean": 4.604166666666667
+              },
+              "switches": 23,
+              "wins": 16
+            },
+            "context_history": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.6247395833333336,
+                  6.41692708333333
+                ],
+                "mean": 3.15625
+              },
+              "switches": 0,
+              "wins": 0
+            },
+            "l1": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.6875,
+                  10.406770833333326
+                ],
+                "mean": 4.552083333333333
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.78125,
+                  14.083333333333334
+                ],
+                "mean": 7.708333333333333
+              },
+              "switches": 12,
+              "wins": 8
+            },
+            "mse": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.6875,
+                  10.406770833333326
+                ],
+                "mean": 4.552083333333333
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  2.78125,
+                  14.083333333333334
+                ],
+                "mean": 7.708333333333333
+              },
+              "switches": 12,
+              "wins": 8
+            },
+            "row_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  2.5104166666666665,
+                  11.864583333333334
+                ],
+                "mean": 7.041666666666667
+              },
+              "losses": 7,
+              "oracle": {
+                "family_bootstrap_95": [
+                  5.75,
+                  15.104166666666666
+                ],
+                "mean": 10.197916666666666
+              },
+              "switches": 33,
+              "wins": 25
+            },
+            "signed_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  2.5934895833333336,
+                  11.864583333333334
+                ],
+                "mean": 7.083333333333333
+              },
+              "losses": 5,
+              "oracle": {
+                "family_bootstrap_95": [
+                  5.8125,
+                  15.177343749999997
+                ],
+                "mean": 10.239583333333334
+              },
+              "switches": 29,
+              "wins": 23
+            },
+            "suffix": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  3.3541666666666665,
+                  19.54192708333333
+                ],
+                "mean": 11.1875
+              },
+              "losses": 10,
+              "oracle": {
+                "family_bootstrap_95": [
+                  7.552083333333333,
+                  21.979166666666668
+                ],
+                "mean": 14.34375
+              },
+              "switches": 38,
+              "wins": 27
+            }
+          },
+          "repositories": 96
+        },
+        "large": {
+          "arms": {
+            "carry": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  1.21875,
+                  29.21875
+                ],
+                "mean": 12.40625
+              },
+              "losses": 1,
+              "oracle": {
+                "family_bootstrap_95": [
+                  6.124218750000001,
+                  37.31328124999999
+                ],
+                "mean": 19.59375
+              },
+              "switches": 6,
+              "wins": 5
+            },
+            "context": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -7.09375,
+                  4.875
+                ],
+                "mean": -0.3125
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.7804687500000007,
+                  14.375781249999989
+                ],
+                "mean": 6.875
+              },
+              "switches": 8,
+              "wins": 5
+            },
+            "context_history": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.9375,
+                  16.15625
+                ],
+                "mean": 7.1875
+              },
+              "switches": 0,
+              "wins": 0
+            },
+            "l1": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  1.21875,
+                  29.21875
+                ],
+                "mean": 12.40625
+              },
+              "losses": 1,
+              "oracle": {
+                "family_bootstrap_95": [
+                  6.124218750000001,
+                  37.31328124999999
+                ],
+                "mean": 19.59375
+              },
+              "switches": 6,
+              "wins": 5
+            },
+            "mse": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  1.21875,
+                  29.21875
+                ],
+                "mean": 12.40625
+              },
+              "losses": 1,
+              "oracle": {
+                "family_bootstrap_95": [
+                  6.124218750000001,
+                  37.31328124999999
+                ],
+                "mean": 19.59375
+              },
+              "switches": 6,
+              "wins": 5
+            },
+            "row_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -7.188281249999999,
+                  4.65625
+                ],
+                "mean": -0.46875
+              },
+              "losses": 4,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.65625,
+                  14.28125
+                ],
+                "mean": 6.71875
+              },
+              "switches": 10,
+              "wins": 6
+            },
+            "signed_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -7.28125,
+                  4.375
+                ],
+                "mean": -0.59375
+              },
+              "losses": 4,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.59375,
+                  13.969531249999989
+                ],
+                "mean": 6.59375
+              },
+              "switches": 8,
+              "wins": 4
+            },
+            "suffix": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -1.78125,
+                  40.31328124999999
+                ],
+                "mean": 17.75
+              },
+              "losses": 7,
+              "oracle": {
+                "family_bootstrap_95": [
+                  8.40625,
+                  45.4375
+                ],
+                "mean": 24.9375
+              },
+              "switches": 18,
+              "wins": 11
+            }
+          },
+          "repositories": 32
+        },
+        "smaller": {
+          "arms": {
+            "carry": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -2.34375,
+                  2.1410156249999943
+                ],
+                "mean": 0.078125
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.1875,
+                  2.796875
+                ],
+                "mean": 1.21875
+              },
+              "switches": 6,
+              "wins": 4
+            },
+            "context": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.359375,
+                  5.015625
+                ],
+                "mean": 2.328125
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  1.0,
+                  6.59375
+                ],
+                "mean": 3.46875
+              },
+              "switches": 15,
+              "wins": 11
+            },
+            "context_history": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "losses": 0,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.015625,
+                  3.09375
+                ],
+                "mean": 1.140625
+              },
+              "switches": 0,
+              "wins": 0
+            },
+            "l1": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.15625,
+                  2.0
+                ],
+                "mean": 0.625
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.109375,
+                  4.234375
+                ],
+                "mean": 1.765625
+              },
+              "switches": 6,
+              "wins": 3
+            },
+            "mse": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  -0.15625,
+                  2.0
+                ],
+                "mean": 0.625
+              },
+              "losses": 2,
+              "oracle": {
+                "family_bootstrap_95": [
+                  0.109375,
+                  4.234375
+                ],
+                "mean": 1.765625
+              },
+              "switches": 6,
+              "wins": 3
+            },
+            "row_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  5.1875,
+                  17.219140624999994
+                ],
+                "mean": 10.796875
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  6.265234375,
+                  18.562890624999994
+                ],
+                "mean": 11.9375
+              },
+              "switches": 23,
+              "wins": 19
+            },
+            "signed_metadata": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  5.34375,
+                  17.328125
+                ],
+                "mean": 10.921875
+              },
+              "losses": 1,
+              "oracle": {
+                "family_bootstrap_95": [
+                  6.40625,
+                  18.672265624999994
+                ],
+                "mean": 12.0625
+              },
+              "switches": 21,
+              "wins": 19
+            },
+            "suffix": {
+              "history_over": {
+                "family_bootstrap_95": [
+                  2.828125,
+                  13.671875
+                ],
+                "mean": 7.90625
+              },
+              "losses": 3,
+              "oracle": {
+                "family_bootstrap_95": [
+                  4.390625,
+                  14.5
+                ],
+                "mean": 9.046875
+              },
+              "switches": 20,
+              "wins": 16
+            }
+          },
+          "repositories": 64
+        }
+      },
+      "rows": [
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 206,
+            "context": 206,
+            "context_history": 206,
+            "l1": 206,
+            "mse": 206,
+            "row_metadata": 206,
+            "signed_metadata": 206,
+            "suffix": 206
+          },
+          "eligible": 974,
+          "failed": [
+            212,
+            206
+          ],
+          "id": "0d931aebebf97097c804923926341268b486a844ff85f9f3bba03eacabb87d70",
+          "repo": "open-dynaMIX__raiseorlaunch"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 46,
+            "context": 46,
+            "context_history": 46,
+            "l1": 46,
+            "mse": 46,
+            "row_metadata": 46,
+            "signed_metadata": 46,
+            "suffix": 46
+          },
+          "eligible": 265,
+          "failed": [
+            46,
+            157
+          ],
+          "id": "0c33dea86c815508b35963e159c6b9bb89d9e520d93df2f51ccd743e4679e94b",
+          "repo": "rosscdh__mkdocs-markdownextradata-plugin"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 87,
+            "context": 87,
+            "context_history": 87,
+            "l1": 87,
+            "mse": 87,
+            "row_metadata": 183,
+            "signed_metadata": 183,
+            "suffix": 87
+          },
+          "eligible": 854,
+          "failed": [
+            87,
+            183
+          ],
+          "id": "0688971edceec22c5284a782a1023277c76dcfaf6f8017ec9825bf21591e5343",
+          "repo": "aio-libs__aioftp"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 63,
+            "context": 67,
+            "context_history": 63,
+            "l1": 63,
+            "mse": 63,
+            "row_metadata": 67,
+            "signed_metadata": 67,
+            "suffix": 63
+          },
+          "eligible": 228,
+          "failed": [
+            63,
+            67
+          ],
+          "id": "03f29d84883ca7adae3eb6acc0b681fc9d585531c72da6ef6a63b7a155d2e260",
+          "repo": "dgasmith__opt_einsum"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 23,
+            "context": 23,
+            "context_history": 23,
+            "l1": 23,
+            "mse": 23,
+            "row_metadata": 23,
+            "signed_metadata": 23,
+            "suffix": 23
+          },
+          "eligible": 422,
+          "failed": [
+            146,
+            23
+          ],
+          "id": "098e46d67bfe758f7aab24f6190a9c67a6bf9d6d21b88e23f911756ad84c1a23",
+          "repo": "aio-libs__yarl"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 42,
+            "context": 42,
+            "context_history": 42,
+            "l1": 42,
+            "mse": 42,
+            "row_metadata": 42,
+            "signed_metadata": 42,
+            "suffix": 42
+          },
+          "eligible": 350,
+          "failed": [
+            81,
+            42
+          ],
+          "id": "0323253f3924d87f3cfeec18371690ae6794836d6e467dd93f7d2c894f511dcb",
+          "repo": "vitalik__django-ninja"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 65,
+            "context": 65,
+            "context_history": 65,
+            "l1": 65,
+            "mse": 65,
+            "row_metadata": 65,
+            "signed_metadata": 65,
+            "suffix": 65
+          },
+          "eligible": 559,
+          "failed": [
+            65,
+            113
+          ],
+          "id": "0476437f311d22ea6273065da8e01af8fc56a58052c23b71071dca0caa0522b1",
+          "repo": "jpetrucciani__hubspot3"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 7,
+            "context": 7,
+            "context_history": 7,
+            "l1": 7,
+            "mse": 7,
+            "row_metadata": 7,
+            "signed_metadata": 7,
+            "suffix": 7
+          },
+          "eligible": 551,
+          "failed": [
+            12,
+            7
+          ],
+          "id": "007ff14234390cb0c1e095e3fc24a762e223d8939ea004df6dd020e704e11aeb",
+          "repo": "pynamodb__PynamoDB"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 76,
+            "context": 76,
+            "context_history": 76,
+            "l1": 76,
+            "mse": 76,
+            "row_metadata": 76,
+            "signed_metadata": 76,
+            "suffix": 125
+          },
+          "eligible": 764,
+          "failed": [
+            125,
+            76
+          ],
+          "id": "0f6a4e8dd11ae50de2a336cc5fb46c44d84711e489664c8a1fedd5464a3c417a",
+          "repo": "carpedm20__emoji"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 24,
+            "context": 24,
+            "context_history": 24,
+            "l1": 24,
+            "mse": 24,
+            "row_metadata": 24,
+            "signed_metadata": 24,
+            "suffix": 24
+          },
+          "eligible": 424,
+          "failed": [
+            99,
+            24
+          ],
+          "id": "07162c05f02af7d012085f93ebcbbe01d54a1f2907eabc2a283f50a24847ab50",
+          "repo": "PyThaiNLP__pythainlp"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 175,
+            "context": 175,
+            "context_history": 175,
+            "l1": 175,
+            "mse": 175,
+            "row_metadata": 179,
+            "signed_metadata": 175,
+            "suffix": 175
+          },
+          "eligible": 973,
+          "failed": [
+            175,
+            179
+          ],
+          "id": "117d91f7ae4269ad6b47ed7b2672cb0631a35df38fba992f11f2cb6c71a51786",
+          "repo": "twu__skjold"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 14,
+            "context": 14,
+            "context_history": 14,
+            "l1": 14,
+            "mse": 14,
+            "row_metadata": 14,
+            "signed_metadata": 14,
+            "suffix": 14
+          },
+          "eligible": 787,
+          "failed": [
+            43,
+            14
+          ],
+          "id": "584af1356c8ef9fd571d3aa9e2548812a772fa86b3a5f155c787f45b67e9b9a0",
+          "repo": "sloria__sphinx-issues"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 2,
+            "context": 47,
+            "context_history": 2,
+            "l1": 2,
+            "mse": 2,
+            "row_metadata": 47,
+            "signed_metadata": 47,
+            "suffix": 47
+          },
+          "eligible": 546,
+          "failed": [
+            47,
+            2
+          ],
+          "id": "014cea6ee298df30500743021bfbafa096887384871616bbeec8467d5eac68fa",
+          "repo": "ImagingDataCommons__highdicom"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 148,
+            "context": 148,
+            "context_history": 148,
+            "l1": 148,
+            "mse": 148,
+            "row_metadata": 151,
+            "signed_metadata": 148,
+            "suffix": 151
+          },
+          "eligible": 1117,
+          "failed": [
+            151,
+            148
+          ],
+          "id": "d5c190056bbde97f1821667bf8fbd9ac9bfacc853228bb323ce72f689bbadee6",
+          "repo": "Parallel-in-Time__pySDC"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 73,
+            "context": 73,
+            "context_history": 73,
+            "l1": 73,
+            "mse": 73,
+            "row_metadata": 171,
+            "signed_metadata": 171,
+            "suffix": 171
+          },
+          "eligible": 770,
+          "failed": [
+            73,
+            171
+          ],
+          "id": "3ae3e3366cc1d2460d462ee7dae3101b3df44e727400580c5885079279ba8d2f",
+          "repo": "AzureAD__microsoft-authentication-library-for-python"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 14,
+            "context": 14,
+            "context_history": 14,
+            "l1": 14,
+            "mse": 14,
+            "row_metadata": 14,
+            "signed_metadata": 14,
+            "suffix": 14
+          },
+          "eligible": 668,
+          "failed": [
+            14,
+            129
+          ],
+          "id": "0ca50f1344b690005db0864a3f7f00e880dd70b5531fc3c1c82c49096b652840",
+          "repo": "python-jsonschema__check-jsonschema"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 73,
+            "context": 73,
+            "context_history": 73,
+            "l1": 73,
+            "mse": 73,
+            "row_metadata": 73,
+            "signed_metadata": 95,
+            "suffix": 95
+          },
+          "eligible": 1151,
+          "failed": [
+            95,
+            73
+          ],
+          "id": "02e855f66fdf83316e1f711936b392a6a5fcffc8e07d74cbfe0e32b59dd77a37",
+          "repo": "springload__draftjs_exporter"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 28,
+            "context": 28,
+            "context_history": 28,
+            "l1": 28,
+            "mse": 28,
+            "row_metadata": 28,
+            "signed_metadata": 28,
+            "suffix": 28
+          },
+          "eligible": 397,
+          "failed": [
+            28,
+            29
+          ],
+          "id": "09d0dbd7a0c309674b837694638de8734beffcf48a2c726aaec635524538aade",
+          "repo": "grabbles__grabbit"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 17,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "eligible": 302,
+          "failed": [
+            0,
+            17
+          ],
+          "id": "04c1d215d78d5f0113de521ef23e86b55044585e17d0c67ee3547927e16f8d52",
+          "repo": "J-CPelletier__webcomix"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 85,
+            "context": 85,
+            "context_history": 85,
+            "l1": 85,
+            "mse": 85,
+            "row_metadata": 85,
+            "signed_metadata": 85,
+            "suffix": 85
+          },
+          "eligible": 261,
+          "failed": [
+            85,
+            149
+          ],
+          "id": "13e01e3614f34aaaa2aef936819556aa334e3595ec11df2c3099ff63cbf7713e",
+          "repo": "mwouts__jupytext"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 132,
+            "context": 110,
+            "context_history": 110,
+            "l1": 132,
+            "mse": 132,
+            "row_metadata": 110,
+            "signed_metadata": 110,
+            "suffix": 132
+          },
+          "eligible": 1162,
+          "failed": [
+            132,
+            110
+          ],
+          "id": "0246302d056832b8b15be1d41411df61666903819224359c2747af9068fd771e",
+          "repo": "typesafehub__conductr-cli"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 52,
+            "context": 52,
+            "context_history": 52,
+            "l1": 52,
+            "mse": 52,
+            "row_metadata": 52,
+            "signed_metadata": 52,
+            "suffix": 52
+          },
+          "eligible": 304,
+          "failed": [
+            97,
+            52
+          ],
+          "id": "4d93869fca086f5449a9cc06592846f66e8e1303d8830b99fa760295820fcb29",
+          "repo": "xarray-contrib__xskillscore"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 108,
+            "context": 108,
+            "context_history": 108,
+            "l1": 108,
+            "mse": 108,
+            "row_metadata": 108,
+            "signed_metadata": 108,
+            "suffix": 108
+          },
+          "eligible": 1335,
+          "failed": [
+            108,
+            204
+          ],
+          "id": "11b7e82f57f756795dd30f8e888930f98aceedb8937114e88a566d7e68cd70f5",
+          "repo": "amplify-education__python-hcl2"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 62,
+            "context": 77,
+            "context_history": 62,
+            "l1": 62,
+            "mse": 62,
+            "row_metadata": 77,
+            "signed_metadata": 77,
+            "suffix": 62
+          },
+          "eligible": 934,
+          "failed": [
+            77,
+            62
+          ],
+          "id": "36bb9882e4fc4d604c348385c08d4de5646e5c88fcbe2f5047939ed01b6341c1",
+          "repo": "globus__globus-sdk-python"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 64,
+            "context": 64,
+            "context_history": 64,
+            "l1": 64,
+            "mse": 64,
+            "row_metadata": 64,
+            "signed_metadata": 64,
+            "suffix": 64
+          },
+          "eligible": 297,
+          "failed": [
+            64,
+            120
+          ],
+          "id": "006d48006cff04ba5c6418f197222741e9ceebc81ef62d02dac663cc6ceb81ae",
+          "repo": "streamlink__streamlink"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 257,
+            "context": 262,
+            "context_history": 262,
+            "l1": 257,
+            "mse": 257,
+            "row_metadata": 262,
+            "signed_metadata": 262,
+            "suffix": 262
+          },
+          "eligible": 1136,
+          "failed": [
+            262,
+            257
+          ],
+          "id": "00efc19dd275e871c35d23bf79ffe8c43f4a6ad25f8439fc2f1e35f9d17251d6",
+          "repo": "Axelrod-Python__Axelrod"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 9,
+            "context": 9,
+            "context_history": 9,
+            "l1": 9,
+            "mse": 9,
+            "row_metadata": 9,
+            "signed_metadata": 9,
+            "suffix": 9
+          },
+          "eligible": 458,
+          "failed": [
+            9,
+            11
+          ],
+          "id": "3c1b316b3ee454ce4768df6b6d64922c73efeed25be1ffc3a3245f82e2aa6fc5",
+          "repo": "SmileyChris__django-countries"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 0,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 26,
+            "context": 26,
+            "context_history": 22,
+            "l1": 26,
+            "mse": 26,
+            "row_metadata": 26,
+            "signed_metadata": 26,
+            "suffix": 22
+          },
+          "eligible": 497,
+          "failed": [
+            22,
+            26
+          ],
+          "id": "185af3fd2b5d9a5a08c8c795a68ecc4c6abbc2cfa72586c11db464f62843ef8d",
+          "repo": "zooba__deck"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 54,
+            "context": 54,
+            "context_history": 38,
+            "l1": 54,
+            "mse": 54,
+            "row_metadata": 38,
+            "signed_metadata": 38,
+            "suffix": 54
+          },
+          "eligible": 1112,
+          "failed": [
+            54,
+            38
+          ],
+          "id": "ab4383b1e82a74e37c1327e240fe2c2f9b712575b4bb879f70f2cdb0a185dbba",
+          "repo": "pycasbin__sqlalchemy-adapter"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 8,
+            "context": 8,
+            "context_history": 8,
+            "l1": 8,
+            "mse": 8,
+            "row_metadata": 8,
+            "signed_metadata": 8,
+            "suffix": 8
+          },
+          "eligible": 772,
+          "failed": [
+            145,
+            8
+          ],
+          "id": "87eaab519e1b249cc5359176ba932df22444803635d5246caeb9d04b42663c7e",
+          "repo": "mopidy__mopidy-spotify"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "eligible": 1292,
+          "failed": [
+            1,
+            42
+          ],
+          "id": "58136fa4a15d25faba7fae66114d1e334320f329451e1b5c78f5c4fb3be64a3c",
+          "repo": "lebedov__msgpack-numpy"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 28,
+            "context": 28,
+            "context_history": 28,
+            "l1": 28,
+            "mse": 28,
+            "row_metadata": 28,
+            "signed_metadata": 28,
+            "suffix": 28
+          },
+          "eligible": 484,
+          "failed": [
+            28,
+            61
+          ],
+          "id": "0d539971ee75fec4a3a38b500424b2b0ac4887fde04143916674b364a9693d09",
+          "repo": "ithaka__apiron"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 37,
+            "context": 37,
+            "context_history": 37,
+            "l1": 37,
+            "mse": 37,
+            "row_metadata": 51,
+            "signed_metadata": 51,
+            "suffix": 51
+          },
+          "eligible": 611,
+          "failed": [
+            51,
+            37
+          ],
+          "id": "07e717e18d0dadc1147c6cf63f3d096c35048ff0dc5a8a2dc82bf6959866d778",
+          "repo": "willnx__iiqtools"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 36,
+            "context": 36,
+            "context_history": 36,
+            "l1": 36,
+            "mse": 36,
+            "row_metadata": 36,
+            "signed_metadata": 36,
+            "suffix": 36
+          },
+          "eligible": 243,
+          "failed": [
+            36,
+            114
+          ],
+          "id": "1cdc0d703c94051456e735bb442d5b38fe8a44e2fd9a2c068d302ec54919d60c",
+          "repo": "pysal__esda"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 31,
+            "context": 31,
+            "context_history": 31,
+            "l1": 31,
+            "mse": 31,
+            "row_metadata": 31,
+            "signed_metadata": 31,
+            "suffix": 31
+          },
+          "eligible": 892,
+          "failed": [
+            31,
+            134
+          ],
+          "id": "20808eafa973dd0bb4c2db2bb371e3989528302e398726dd0cef4f9898a05b52",
+          "repo": "rubik__radon"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 28,
+            "context": 32,
+            "context_history": 28,
+            "l1": 28,
+            "mse": 28,
+            "row_metadata": 32,
+            "signed_metadata": 28,
+            "suffix": 28
+          },
+          "eligible": 1136,
+          "failed": [
+            28,
+            32
+          ],
+          "id": "095cbf7d6e9a90fb320aaec992fc63815fc237643d9bdf6cd62cb28c9736b388",
+          "repo": "PyCQA__isort"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 44,
+            "context": 44,
+            "context_history": 44,
+            "l1": 44,
+            "mse": 44,
+            "row_metadata": 44,
+            "signed_metadata": 44,
+            "suffix": 44
+          },
+          "eligible": 577,
+          "failed": [
+            224,
+            44
+          ],
+          "id": "264ca777e826380eeab716993c7fce193b8179dd31787a1d9ccd3f570e6b9141",
+          "repo": "awisu2__imagenatepy"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 41,
+            "context": 31,
+            "context_history": 41,
+            "l1": 41,
+            "mse": 41,
+            "row_metadata": 31,
+            "signed_metadata": 31,
+            "suffix": 41
+          },
+          "eligible": 731,
+          "failed": [
+            41,
+            31
+          ],
+          "id": "9300913cdb8db70e223059b0c071e849c04f2d38d45bdc7c41718bbc31c37518",
+          "repo": "pypa__twine"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 58,
+            "context": 58,
+            "context_history": 58,
+            "l1": 58,
+            "mse": 58,
+            "row_metadata": 58,
+            "signed_metadata": 58,
+            "suffix": 172
+          },
+          "eligible": 1187,
+          "failed": [
+            172,
+            58
+          ],
+          "id": "07cb64894068670de2cf4ad95ab7122bdd40b21dcea4d9623b1b75ec52c40eb2",
+          "repo": "imageio__imageio"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 26,
+            "context": 26,
+            "context_history": 26,
+            "l1": 26,
+            "mse": 26,
+            "row_metadata": 50,
+            "signed_metadata": 50,
+            "suffix": 26
+          },
+          "eligible": 1073,
+          "failed": [
+            26,
+            50
+          ],
+          "id": "0439440f7763c19a2876d96e027cc68f0b4b96c257b9bfe917a765db025f3807",
+          "repo": "sdss__clu"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 184,
+            "context": 184,
+            "context_history": 184,
+            "l1": 184,
+            "mse": 184,
+            "row_metadata": 184,
+            "signed_metadata": 184,
+            "suffix": 287
+          },
+          "eligible": 1058,
+          "failed": [
+            184,
+            287
+          ],
+          "id": "1cabcc6ea575ec4ec5ea09648f6fb3c0d446d20ab0c2e2412b4140535ea505f0",
+          "repo": "simphony__simphony-remote"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 124,
+            "context": 124,
+            "context_history": 124,
+            "l1": 124,
+            "mse": 124,
+            "row_metadata": 133,
+            "signed_metadata": 133,
+            "suffix": 133
+          },
+          "eligible": 996,
+          "failed": [
+            133,
+            124
+          ],
+          "id": "0e589fb45f1e7be2f1be10beef07c543eed4c037598b3a739f439a0bf8f67666",
+          "repo": "tern-tools__tern"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 159,
+            "context": 159,
+            "context_history": 159,
+            "l1": 159,
+            "mse": 159,
+            "row_metadata": 159,
+            "signed_metadata": 159,
+            "suffix": 56
+          },
+          "eligible": 1041,
+          "failed": [
+            56,
+            159
+          ],
+          "id": "bbf6435112d0fba0a4d6d586fa0ecb86319ea6258c3778aca75bee53da1c761b",
+          "repo": "Clinical-Genomics__scout"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 26,
+            "context": 46,
+            "context_history": 26,
+            "l1": 26,
+            "mse": 26,
+            "row_metadata": 26,
+            "signed_metadata": 26,
+            "suffix": 26
+          },
+          "eligible": 1092,
+          "failed": [
+            26,
+            46
+          ],
+          "id": "01266d1fcacc2388b16251a8b8f4e16a9838fe2d6991c5f36b211203ee434788",
+          "repo": "MicroPyramid__forex-python"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 72,
+            "context": 72,
+            "context_history": 72,
+            "l1": 72,
+            "mse": 72,
+            "row_metadata": 158,
+            "signed_metadata": 158,
+            "suffix": 158
+          },
+          "eligible": 310,
+          "failed": [
+            158,
+            72
+          ],
+          "id": "45c188884940417493a8c8b425324bc801f343f1b49a9321596974dfa1b49e73",
+          "repo": "happyleavesaoc__python-snapcast"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 19,
+            "context": 19,
+            "context_history": 19,
+            "l1": 19,
+            "mse": 19,
+            "row_metadata": 57,
+            "signed_metadata": 57,
+            "suffix": 57
+          },
+          "eligible": 689,
+          "failed": [
+            57,
+            19
+          ],
+          "id": "0947269880b73bc1771ff3704f5957299ceb7185928eeaa6eebfc3abed921b28",
+          "repo": "spyder-ide__qtsass"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 24,
+            "context": 24,
+            "context_history": 24,
+            "l1": 24,
+            "mse": 24,
+            "row_metadata": 24,
+            "signed_metadata": 24,
+            "suffix": 24
+          },
+          "eligible": 510,
+          "failed": [
+            24,
+            72
+          ],
+          "id": "003517c4be75a6c9508f8c6daf95366c26c41860dd0593c5481b8dd3a2ab37f6",
+          "repo": "omni-us__jsonargparse"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 39,
+            "context": 39,
+            "context_history": 39,
+            "l1": 39,
+            "mse": 39,
+            "row_metadata": 39,
+            "signed_metadata": 39,
+            "suffix": 39
+          },
+          "eligible": 1064,
+          "failed": [
+            39,
+            76
+          ],
+          "id": "25fa158fddaa3d22f6a5ad7338b7522c8068ba395ac7d9926becd52d353efda7",
+          "repo": "EdinburghGenomics__pyclarity-lims"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 44,
+            "context": 78,
+            "context_history": 44,
+            "l1": 44,
+            "mse": 44,
+            "row_metadata": 78,
+            "signed_metadata": 44,
+            "suffix": 44
+          },
+          "eligible": 1376,
+          "failed": [
+            44,
+            78
+          ],
+          "id": "10f7b04bcd7b94457cba4429d9f381d2ac2925c12eae5bb269ff389fa46f34c6",
+          "repo": "M0r13n__pyais"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 85,
+            "context": 85,
+            "context_history": 85,
+            "l1": 85,
+            "mse": 85,
+            "row_metadata": 85,
+            "signed_metadata": 85,
+            "suffix": 85
+          },
+          "eligible": 230,
+          "failed": [
+            150,
+            85
+          ],
+          "id": "02b9f67ccc7b659ae4ff5977079106301aafa011fb2e528474b03e00a108cb26",
+          "repo": "wireservice__agate"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 3,
+            "context": 3,
+            "context_history": 3,
+            "l1": 3,
+            "mse": 3,
+            "row_metadata": 26,
+            "signed_metadata": 26,
+            "suffix": 26
+          },
+          "eligible": 1064,
+          "failed": [
+            26,
+            3
+          ],
+          "id": "04a83eaee452ce356f5f5a6a387e17d3ea87c1f6d06c27289405709e591d29cc",
+          "repo": "glotzerlab__signac"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 10,
+            "context": 10,
+            "context_history": 10,
+            "l1": 10,
+            "mse": 10,
+            "row_metadata": 10,
+            "signed_metadata": 10,
+            "suffix": 10
+          },
+          "eligible": 327,
+          "failed": [
+            70,
+            10
+          ],
+          "id": "1b8964fbced439a148678b2721a25fd38df8ad0f1d64fcfbcd4324a1d42cd9da",
+          "repo": "dag-hammarskjold-library__dlx"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 51,
+            "context": 51,
+            "context_history": 52,
+            "l1": 51,
+            "mse": 51,
+            "row_metadata": 51,
+            "signed_metadata": 52,
+            "suffix": 51
+          },
+          "eligible": 979,
+          "failed": [
+            51,
+            52
+          ],
+          "id": "05e7ebf4eed7ceb6b94c955f9a426d8a9733a9a563a3e41b3e8d522f5951c6b0",
+          "repo": "ReviewNB__treon"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 18,
+            "context": 33,
+            "context_history": 18,
+            "l1": 18,
+            "mse": 18,
+            "row_metadata": 18,
+            "signed_metadata": 18,
+            "suffix": 18
+          },
+          "eligible": 597,
+          "failed": [
+            33,
+            18
+          ],
+          "id": "032f6c6687d18828c7f2338b335d1c626d17c864b6f7d49b82a39bd5c10ab02a",
+          "repo": "napalm-automation-community__napalm-s350"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 25,
+            "context": 25,
+            "context_history": 25,
+            "l1": 25,
+            "mse": 25,
+            "row_metadata": 25,
+            "signed_metadata": 25,
+            "suffix": 25
+          },
+          "eligible": 1410,
+          "failed": [
+            86,
+            25
+          ],
+          "id": "02624f8b750f179646f8c2fbcb28ad6ca30ac7c96340e116e76b69e278f9d8e0",
+          "repo": "chrahunt__hlp"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 58,
+            "context": 58,
+            "context_history": 55,
+            "l1": 58,
+            "mse": 58,
+            "row_metadata": 58,
+            "signed_metadata": 58,
+            "suffix": 58
+          },
+          "eligible": 1002,
+          "failed": [
+            58,
+            55
+          ],
+          "id": "06a42e175a221992598139ab956f82d090bc5f06e75f4cbb48d978e60115572c",
+          "repo": "delph-in__pydelphin"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 76,
+            "context": 76,
+            "context_history": 76,
+            "l1": 76,
+            "mse": 76,
+            "row_metadata": 76,
+            "signed_metadata": 76,
+            "suffix": 76
+          },
+          "eligible": 246,
+          "failed": [
+            178,
+            76
+          ],
+          "id": "047b9278c0ab19efe488fdbbfe453f86a967aac300b19650e20a078d0f3d07ee",
+          "repo": "macisamuele__language-formatters-pre-commit-hooks"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 114,
+            "context": 114,
+            "context_history": 114,
+            "l1": 114,
+            "mse": 114,
+            "row_metadata": 153,
+            "signed_metadata": 153,
+            "suffix": 153
+          },
+          "eligible": 356,
+          "failed": [
+            153,
+            114
+          ],
+          "id": "021919354985bf25c22442a3f475e0458400d80f396b516dd0696e5253a7e466",
+          "repo": "melexis__warnings-plugin"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 1,
+            "context": 59,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 59,
+            "signed_metadata": 59,
+            "suffix": 59
+          },
+          "eligible": 351,
+          "failed": [
+            59,
+            1
+          ],
+          "id": "d939ff3ff9f7b1868ad374b5a3ab154456d81dc5d51574a7b845daac04db8a4f",
+          "repo": "spacetelescope__tweakwcs"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 6,
+            "context": 6,
+            "context_history": 6,
+            "l1": 6,
+            "mse": 6,
+            "row_metadata": 6,
+            "signed_metadata": 6,
+            "suffix": 6
+          },
+          "eligible": 445,
+          "failed": [
+            12,
+            6
+          ],
+          "id": "47b4dd02d68255dea67ba9c94a15323788a15c188492c1203a80b1da1b490009",
+          "repo": "comic__evalutils"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 180
+          },
+          "eligible": 1277,
+          "failed": [
+            180,
+            0
+          ],
+          "id": "04cc5118dbc940c0e4b7b329f11792fc88ee4dbb72fcc373087e9e216da9fda4",
+          "repo": "iris-hep__func_adl"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 29,
+            "context": 29,
+            "context_history": 29,
+            "l1": 29,
+            "mse": 29,
+            "row_metadata": 29,
+            "signed_metadata": 29,
+            "suffix": 29
+          },
+          "eligible": 336,
+          "failed": [
+            29,
+            29
+          ],
+          "id": "032c1f0493f06b26ae48fda941b044f161bc896d9204e8c8d4865e53b5deff9b",
+          "repo": "mantidproject__mslice"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 247,
+            "context": 247,
+            "context_history": 247,
+            "l1": 247,
+            "mse": 247,
+            "row_metadata": 244,
+            "signed_metadata": 247,
+            "suffix": 244
+          },
+          "eligible": 1088,
+          "failed": [
+            244,
+            247
+          ],
+          "id": "d51b2f2772d09028328795df14d2cf9dbb837c1ffb18db2baabde895ba0df143",
+          "repo": "pcdshub__pcdsutils"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 85,
+            "context": 86,
+            "context_history": 85,
+            "l1": 85,
+            "mse": 85,
+            "row_metadata": 85,
+            "signed_metadata": 85,
+            "suffix": 85
+          },
+          "eligible": 612,
+          "failed": [
+            86,
+            85
+          ],
+          "id": "0cf6118eeb6617aee7421e2e7c64590185bb939f3d33e933555d73cdf02be01f",
+          "repo": "agronholm__sphinx-autodoc-typehints"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 82,
+            "context": 82,
+            "context_history": 82,
+            "l1": 82,
+            "mse": 82,
+            "row_metadata": 82,
+            "signed_metadata": 82,
+            "suffix": 82
+          },
+          "eligible": 465,
+          "failed": [
+            82,
+            129
+          ],
+          "id": "0190dd6089dea234f19c6d327b6fb645a0d516e1cfe55dd5c24272d126569677",
+          "repo": "smarkets__marge-bot"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 30,
+            "context": 30,
+            "context_history": 30,
+            "l1": 30,
+            "mse": 30,
+            "row_metadata": 30,
+            "signed_metadata": 30,
+            "suffix": 30
+          },
+          "eligible": 1190,
+          "failed": [
+            30,
+            25
+          ],
+          "id": "174eb568d5d2abfb5f11d34952757001b2f1b19082d18d25e3dbca80d2fe9995",
+          "repo": "ambv__retype"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 28,
+            "context": 28,
+            "context_history": 28,
+            "l1": 28,
+            "mse": 28,
+            "row_metadata": 28,
+            "signed_metadata": 28,
+            "suffix": 28
+          },
+          "eligible": 310,
+          "failed": [
+            33,
+            28
+          ],
+          "id": "f7e496b1dee0094b5bf632cfa252938113087561d0e7d70ce464f5b10098891a",
+          "repo": "cloudtools__stacker"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 145,
+            "context": 139,
+            "context_history": 145,
+            "l1": 145,
+            "mse": 145,
+            "row_metadata": 145,
+            "signed_metadata": 139,
+            "suffix": 139
+          },
+          "eligible": 1050,
+          "failed": [
+            139,
+            145
+          ],
+          "id": "1940483434b92e5441950650f772c5de22261919c7f3e2181adfb210b0e32976",
+          "repo": "scikit-hep__particle"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 172,
+            "context": 172,
+            "context_history": 172,
+            "l1": 172,
+            "mse": 172,
+            "row_metadata": 169,
+            "signed_metadata": 172,
+            "suffix": 169
+          },
+          "eligible": 1207,
+          "failed": [
+            169,
+            172
+          ],
+          "id": "046772fed3819cbc9dcf17c2f6a616ffc2881cae068d7e4f5cd5591c83176f34",
+          "repo": "PlasmaPy__PlasmaPy"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 45,
+            "context": 40,
+            "context_history": 45,
+            "l1": 40,
+            "mse": 40,
+            "row_metadata": 40,
+            "signed_metadata": 45,
+            "suffix": 40
+          },
+          "eligible": 1020,
+          "failed": [
+            40,
+            45
+          ],
+          "id": "1e458469da28b1b76294f3aa24c95e078c702769312ba7a85d72c82407cbfc83",
+          "repo": "markusressel__container-app-conf"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 54,
+            "context": 54,
+            "context_history": 54,
+            "l1": 54,
+            "mse": 54,
+            "row_metadata": 54,
+            "signed_metadata": 50,
+            "suffix": 50
+          },
+          "eligible": 1144,
+          "failed": [
+            54,
+            50
+          ],
+          "id": "0b6aafd129ff27d27cf0bf2c1100b929961ec29be01bb4d2bb95245d53e048fb",
+          "repo": "testing-cabal__fixtures"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 76,
+            "context": 76,
+            "context_history": 76,
+            "l1": 76,
+            "mse": 76,
+            "row_metadata": 80,
+            "signed_metadata": 76,
+            "suffix": 76
+          },
+          "eligible": 1140,
+          "failed": [
+            76,
+            80
+          ],
+          "id": "2d21a895664576931411162355ce7696e2222197cec919aaba8af1548ecd5a3f",
+          "repo": "DataBiosphere__newt-transformer"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 159,
+            "context": 182,
+            "context_history": 159,
+            "l1": 159,
+            "mse": 159,
+            "row_metadata": 159,
+            "signed_metadata": 182,
+            "suffix": 159
+          },
+          "eligible": 1213,
+          "failed": [
+            159,
+            182
+          ],
+          "id": "37b57f78044fb07cd85335d5f9c487bf6b722235457f787b3ad672ce902641d9",
+          "repo": "scikit-hep__hist"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 154,
+            "context": 154,
+            "context_history": 154,
+            "l1": 154,
+            "mse": 154,
+            "row_metadata": 154,
+            "signed_metadata": 154,
+            "suffix": 157
+          },
+          "eligible": 1048,
+          "failed": [
+            157,
+            154
+          ],
+          "id": "1b188b7627df365d110ebcc535beafe4c88c88864f118f8eb9373dc3d8f06fea",
+          "repo": "zopefoundation__AccessControl"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 12,
+            "context": 12,
+            "context_history": 12,
+            "l1": 12,
+            "mse": 12,
+            "row_metadata": 12,
+            "signed_metadata": 12,
+            "suffix": 12
+          },
+          "eligible": 675,
+          "failed": [
+            12,
+            12
+          ],
+          "id": "1147539267f6970052fe3ca58a3e3810fe085e107931d8ff1dbb2cae9d1bf8f1",
+          "repo": "pre-commit__pre-commit"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 57,
+            "context": 57,
+            "context_history": 57,
+            "l1": 57,
+            "mse": 57,
+            "row_metadata": 57,
+            "signed_metadata": 57,
+            "suffix": 57
+          },
+          "eligible": 606,
+          "failed": [
+            93,
+            57
+          ],
+          "id": "009d82985fe01e11da5e35d475a416fa58d8e0c1554258272853fed5de95a7ce",
+          "repo": "dbcli__litecli"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 315,
+            "context": 276,
+            "context_history": 276,
+            "l1": 315,
+            "mse": 315,
+            "row_metadata": 276,
+            "signed_metadata": 276,
+            "suffix": 315
+          },
+          "eligible": 516,
+          "failed": [
+            315,
+            276
+          ],
+          "id": "1194a9f43ac5e5e2bd50c561d5133aecbd5bbfdedf72e617455ad30bfcc2869c",
+          "repo": "KIT-IAI__pyWATTS"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 84,
+            "context": 141,
+            "context_history": 141,
+            "l1": 141,
+            "mse": 141,
+            "row_metadata": 141,
+            "signed_metadata": 141,
+            "suffix": 84
+          },
+          "eligible": 292,
+          "failed": [
+            141,
+            84
+          ],
+          "id": "3751c0f007911de5a33d2d1f8be97a2c65c5f7fd67cc27a6ef2ff4e88ddf9aa6",
+          "repo": "multiply-org__multiply-ui"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 36,
+            "context": 36,
+            "context_history": 36,
+            "l1": 36,
+            "mse": 36,
+            "row_metadata": 96,
+            "signed_metadata": 96,
+            "suffix": 96
+          },
+          "eligible": 712,
+          "failed": [
+            96,
+            36
+          ],
+          "id": "61a6298b253ba21ee25338c6e0683422c2fb75531120f5867c2e675a8a4c3663",
+          "repo": "ICB-DCM__pyPESTO"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 7,
+            "context": 7,
+            "context_history": 7,
+            "l1": 7,
+            "mse": 7,
+            "row_metadata": 92,
+            "signed_metadata": 92,
+            "suffix": 7
+          },
+          "eligible": 627,
+          "failed": [
+            7,
+            92
+          ],
+          "id": "1d55d6c37398704a02181a93016cfbea1131585bec9d29a79436f800ad5a3c2a",
+          "repo": "orcasgit__python-nokia"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 250,
+            "context": 24,
+            "context_history": 24,
+            "l1": 250,
+            "mse": 250,
+            "row_metadata": 24,
+            "signed_metadata": 24,
+            "suffix": 250
+          },
+          "eligible": 1374,
+          "failed": [
+            250,
+            24
+          ],
+          "id": "1c5050861bd2ca7201bb31152d4cdc74d5e436522a09ebf0dce4ad71dea1d8b7",
+          "repo": "yt-project__unyt"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 14,
+            "context": 25,
+            "context_history": 14,
+            "l1": 14,
+            "mse": 14,
+            "row_metadata": 25,
+            "signed_metadata": 25,
+            "suffix": 25
+          },
+          "eligible": 572,
+          "failed": [
+            14,
+            25
+          ],
+          "id": "2bf5b134e43110e2001d9687700be7350f20fb85a9854a67e95d3c03e30979ce",
+          "repo": "claudep__swiss-qr-bill"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 34,
+            "context": 34,
+            "context_history": 34,
+            "l1": 34,
+            "mse": 34,
+            "row_metadata": 69,
+            "signed_metadata": 69,
+            "suffix": 34
+          },
+          "eligible": 717,
+          "failed": [
+            34,
+            69
+          ],
+          "id": "02c39061e560ef99d9f193288fe575929b76c5e03e38ee29b7362d46b9fd35b7",
+          "repo": "yukinarit__pyserde"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 14,
+            "context": 14,
+            "context_history": 14,
+            "l1": 14,
+            "mse": 14,
+            "row_metadata": 14,
+            "signed_metadata": 14,
+            "suffix": 14
+          },
+          "eligible": 947,
+          "failed": [
+            14,
+            20
+          ],
+          "id": "a0357fae6af75cc0846d5ee4908150a7566a21d0b3f66e7a73e6f16d55d99493",
+          "repo": "zheller__flake8-quotes"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 75,
+            "context": 75,
+            "context_history": 75,
+            "l1": 75,
+            "mse": 75,
+            "row_metadata": 75,
+            "signed_metadata": 75,
+            "suffix": 86
+          },
+          "eligible": 421,
+          "failed": [
+            86,
+            75
+          ],
+          "id": "015a3c66e4c8d1360758e3e26326ec5e51c1d57625b3dd8947b7f3dfdcd60902",
+          "repo": "tryolabs__norfair"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 200,
+            "context": 206,
+            "context_history": 200,
+            "l1": 200,
+            "mse": 200,
+            "row_metadata": 200,
+            "signed_metadata": 206,
+            "suffix": 206
+          },
+          "eligible": 953,
+          "failed": [
+            206,
+            200
+          ],
+          "id": "05a18c192d9ba5b00d4b076defd4c110774a0f4870afb69b22d3bc81890d1a7f",
+          "repo": "sphinx-gallery__sphinx-gallery"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 8,
+            "context": 8,
+            "context_history": 8,
+            "l1": 8,
+            "mse": 8,
+            "row_metadata": 8,
+            "signed_metadata": 8,
+            "suffix": 8
+          },
+          "eligible": 531,
+          "failed": [
+            8,
+            111
+          ],
+          "id": "013da088106304ca8717efa2aaf856a170e5ad2def67a24bcc3f8260d348d49e",
+          "repo": "enowars__enochecker"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 327,
+            "context": 309,
+            "context_history": 327,
+            "l1": 327,
+            "mse": 327,
+            "row_metadata": 309,
+            "signed_metadata": 309,
+            "suffix": 309
+          },
+          "eligible": 1320,
+          "failed": [
+            309,
+            327
+          ],
+          "id": "22454bf8c551f62955def1e4d43676953d29f48d7eb939f8735df781f5159e63",
+          "repo": "PrincetonUniversity__PsyNeuLink"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 26,
+            "context": 26,
+            "context_history": 26,
+            "l1": 26,
+            "mse": 26,
+            "row_metadata": 26,
+            "signed_metadata": 26,
+            "suffix": 26
+          },
+          "eligible": 377,
+          "failed": [
+            26,
+            46
+          ],
+          "id": "99840015b36c566db4020800360b666fbff3c16b716dc64ba620371bf61db82b",
+          "repo": "snowflakedb__snowflake-connector-python"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 14,
+            "context": 17,
+            "context_history": 14,
+            "l1": 14,
+            "mse": 14,
+            "row_metadata": 17,
+            "signed_metadata": 17,
+            "suffix": 17
+          },
+          "eligible": 937,
+          "failed": [
+            14,
+            17
+          ],
+          "id": "03c73bb27a56d7b902c3762e3ff4e5d32997d6c4d94b43f16110651cf7789592",
+          "repo": "google__docker-explorer"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 29,
+            "context": 29,
+            "context_history": 29,
+            "l1": 29,
+            "mse": 29,
+            "row_metadata": 29,
+            "signed_metadata": 29,
+            "suffix": 29
+          },
+          "eligible": 1126,
+          "failed": [
+            29,
+            125
+          ],
+          "id": "0099fa87e7570eb78778d4625a84ff9e7c0a7463df89e6080e5a3b9aa8629240",
+          "repo": "google__importlab"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 111,
+            "context": 49,
+            "context_history": 49,
+            "l1": 111,
+            "mse": 111,
+            "row_metadata": 49,
+            "signed_metadata": 49,
+            "suffix": 49
+          },
+          "eligible": 1424,
+          "failed": [
+            111,
+            49
+          ],
+          "id": "49458a6fbd2e3829671ce75330a60ab07de5716b8ff5ece3dd049dfbf8ee964b",
+          "repo": "fair-workflows__nanopub"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 0,
+            "context_history": 0,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 195,
+            "context": 195,
+            "context_history": 195,
+            "l1": 195,
+            "mse": 195,
+            "row_metadata": 195,
+            "signed_metadata": 195,
+            "suffix": 195
+          },
+          "eligible": 991,
+          "failed": [
+            195,
+            211
+          ],
+          "id": "02baf1eb647dc137162c8d233b54655e4de89f8a073c1776a52b7ecf93f4771e",
+          "repo": "fronzbot__blinkpy"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 0,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 0,
+            "signed_metadata": 0,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 135,
+            "context": 52,
+            "context_history": 135,
+            "l1": 135,
+            "mse": 135,
+            "row_metadata": 52,
+            "signed_metadata": 52,
+            "suffix": 52
+          },
+          "eligible": 1239,
+          "failed": [
+            52,
+            135
+          ],
+          "id": "04f061b31574b093c3a01d1093a159cac0914339fb3bf5b2260612e080f12dbb",
+          "repo": "abs-tudelft__vhdeps"
+        },
+        {
+          "choices": {
+            "carry": 1,
+            "context": 1,
+            "context_history": 1,
+            "l1": 1,
+            "mse": 1,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 1
+          },
+          "costs": {
+            "carry": 15,
+            "context": 15,
+            "context_history": 15,
+            "l1": 15,
+            "mse": 15,
+            "row_metadata": 15,
+            "signed_metadata": 15,
+            "suffix": 15
+          },
+          "eligible": 438,
+          "failed": [
+            16,
+            15
+          ],
+          "id": "02fe4848500a852b711cf125a1e32dc9a536139bdd20e2601b0579ba018ad0d2",
+          "repo": "walles__px"
+        },
+        {
+          "choices": {
+            "carry": 0,
+            "context": 1,
+            "context_history": 1,
+            "l1": 0,
+            "mse": 0,
+            "row_metadata": 1,
+            "signed_metadata": 1,
+            "suffix": 0
+          },
+          "costs": {
+            "carry": 108,
+            "context": 32,
+            "context_history": 32,
+            "l1": 108,
+            "mse": 108,
+            "row_metadata": 32,
+            "signed_metadata": 32,
+            "suffix": 108
+          },
+          "eligible": 1193,
+          "failed": [
+            108,
+            32
+          ],
+          "id": "b2e5b13d14b7119329972351c1e61e8fea25f60dbcf864ff71e9ce84c257e577",
+          "repo": "john-kurkowski__tldextract"
+        }
+      ]
+    }
+  },
+  "targets": "2d1cca44efc5a8246156046543ef18f5ffa88b7f0e4c4b518062d24b1d76e3aa",
+  "timing_eligible": false
+}

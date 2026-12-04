@@ -1,0 +1,107 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 1,
+        "2": 16
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "iterative__dvc-8152"
+        ],
+        "2": [
+          "iterative__dvc-8152"
+        ]
+      },
+      "funnel": {
+        "arrivals": 9072,
+        "dense_near_full": 3085,
+        "dense_reusable_tokens": 3331440,
+        "eligible_span": 1032,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 768,
+        "two_distinct_nontarget": 18,
+        "two_local_origins": 18
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 9,
+        "1": 32,
+        "2": 194
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-5335",
+          "iterative__dvc-7441",
+          "iterative__dvc-8152",
+          "johnthagen__cppcheck-junit-6"
+        ],
+        "1": [
+          "iterative__dvc-7441",
+          "iterative__dvc-8152",
+          "johnthagen__cppcheck-junit-6"
+        ],
+        "2": [
+          "iterative__dvc-8152",
+          "johnthagen__cppcheck-junit-6"
+        ]
+      },
+      "funnel": {
+        "arrivals": 9072,
+        "dense_near_full": 3085,
+        "dense_reusable_tokens": 3331440,
+        "eligible_span": 1032,
+        "exact_history": 180,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 665,
+        "two_distinct_nontarget": 507,
+        "two_local_origins": 611
+      }
+    }
+  },
+  "families": {
+    "0062cfe2c09cd80538455b8ba797af54cfba3da53d9cfeb6f4b14f1faf2299e0": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8152",
+      "unit": "84a93d375aefaff85e7364fcc8189e5d1e35105c5bb6b66cb59088895162d662"
+    },
+    "008d224cfe2e0b55d6dc36a89b906c35747260059a8f502b1d4b86d86c14be0b": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8152",
+      "unit": "0e1fb42bb6da18d961cc3337b73aab2be85fab2c3cccf1604584d0808bc293a3"
+    },
+    "4059768b8a2a4e1f230913975ae95c96b001a238167e6ba18793ce9684ea2a50": {
+      "prior_count": 2,
+      "repo": "johnthagen__cppcheck-junit",
+      "task": "johnthagen__cppcheck-junit-6",
+      "unit": "c1796a606a892382e5f4d170c55d45276668693e41000a1fcaf75dae34db3152"
+    },
+    "57aec26292d0843cabd37063bd857b4312136bf2fef2575b9cb73180a709b7cc": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-7441",
+      "unit": "aca263013715abbb96fc4557a34cfb3b57431d27489d63de6bec6fd9d689b794"
+    },
+    "86bc4d349135453346f6fb7db3e412a0af0ce27230f0cfe0af71ee6e30487cad": {
+      "prior_count": 1,
+      "repo": "johnthagen__cppcheck-junit",
+      "task": "johnthagen__cppcheck-junit-6",
+      "unit": "c1796a606a892382e5f4d170c55d45276668693e41000a1fcaf75dae34db3152"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "d9c4ade72ab49da3dd1b8cb67d9a53ea455f7e434da443d876757fe1285fc764",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 23,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

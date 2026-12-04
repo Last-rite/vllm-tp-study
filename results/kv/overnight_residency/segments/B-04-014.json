@@ -1,0 +1,104 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7844,
+        "dense_near_full": 1629,
+        "dense_reusable_tokens": 1769632,
+        "eligible_span": 688,
+        "exact_history": 35,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 243,
+        "two_distinct_nontarget": 35,
+        "two_local_origins": 35
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 11,
+        "1": 8,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "elastic__elasticsearch-py-2030",
+          "fairlearn__fairlearn-727",
+          "horejsek__python-fastjsonschema-25",
+          "iris-hep__qastle-45",
+          "iterative__dvc-3315"
+        ],
+        "1": [
+          "fairlearn__fairlearn-727",
+          "iris-hep__qastle-45",
+          "iterative__dvc-3315"
+        ],
+        "2": [
+          "fairlearn__fairlearn-727",
+          "iris-hep__qastle-45"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7844,
+        "dense_near_full": 1629,
+        "dense_reusable_tokens": 1769632,
+        "eligible_span": 688,
+        "exact_history": 48,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 206,
+        "two_distinct_nontarget": 71,
+        "two_local_origins": 121
+      }
+    }
+  },
+  "families": {
+    "13ae588f9a4f07bbfd70bd0ac4a38363c1b56b0667768232069a9254a2097e50": {
+      "prior_count": 1,
+      "repo": "iris-hep__qastle",
+      "task": "iris-hep__qastle-45",
+      "unit": "0f2313151c6e3c110488259292021888a848ef04c0ab22735c595f10fda81298"
+    },
+    "6441829ceec299e4692ebcbc680bc5d389b34c756b01af7bb8570a292e390936": {
+      "prior_count": 2,
+      "repo": "fairlearn__fairlearn",
+      "task": "fairlearn__fairlearn-727",
+      "unit": "5f37beee7f77156c133b02f4ef1602aee08cbbe6288ce4e12992b33647a0ff2f"
+    },
+    "729ad0b0b26dfeb09f296ca5b2091426c233d7340087b81706df59395e393adc": {
+      "prior_count": 2,
+      "repo": "iris-hep__qastle",
+      "task": "iris-hep__qastle-45",
+      "unit": "0f2313151c6e3c110488259292021888a848ef04c0ab22735c595f10fda81298"
+    },
+    "7e5f57d0143858a134ad7f3a688e4b588980b0e63b4eee3c4ab4f3d53ed881eb": {
+      "prior_count": 1,
+      "repo": "fairlearn__fairlearn",
+      "task": "fairlearn__fairlearn-727",
+      "unit": "5f37beee7f77156c133b02f4ef1602aee08cbbe6288ce4e12992b33647a0ff2f"
+    },
+    "af608ed100c5d7d01e99ea638cca894d0f6412bfe2c9a76809e1294a10f0cced": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3315",
+      "unit": "66c10de69e21e5a712a435b820653f526d4dd1f3757ed8ef8b461a782a7e9629"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "e91dbed4625ba4b32551a5f220cb7cea7e9fef408b37ba398562c724a4e7a86a",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 14,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

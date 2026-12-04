@@ -1,0 +1,113 @@
+{
+  "counts": {
+    "agree": 26,
+    "averaged_switches": 1,
+    "close": 8,
+    "close_and_agree": 4,
+    "latest_switches": 2,
+    "reliable_switches": 1,
+    "reliable_vs_averaged_changes": 0,
+    "reliable_vs_latest_changes": 1,
+    "tasks": 40
+  },
+  "estimates": {
+    "available": {
+      "family_bootstrap_95": [
+        0.9,
+        5.95
+      ],
+      "mean": 3.15
+    },
+    "averaged_vs_meta": {
+      "family_bootstrap_95": [
+        0.0,
+        0.45
+      ],
+      "mean": 0.15
+    },
+    "latest_vs_meta": {
+      "family_bootstrap_95": [
+        0.0,
+        2.925
+      ],
+      "mean": 1.025
+    },
+    "reliable_vs_latest": {
+      "family_bootstrap_95": [
+        -2.625,
+        0.0
+      ],
+      "mean": -0.875
+    },
+    "reliable_vs_meta": {
+      "family_bootstrap_95": [
+        0.0,
+        0.45
+      ],
+      "mean": 0.15
+    },
+    "reliable_vs_random": {
+      "family_bootstrap_95": [
+        1.0625,
+        8.0375
+      ],
+      "mean": 4.375
+    },
+    "worker_gap": {
+      "family_bootstrap_95": [
+        9.225,
+        21.2
+      ],
+      "mean": 14.75
+    }
+  },
+  "metadata_excess_rows_by_gate": {
+    "close": 53,
+    "outside": 73
+  },
+  "signs": {
+    "available": {
+      "better": 8,
+      "tie": 32,
+      "worse": 0
+    },
+    "averaged_vs_meta": {
+      "better": 1,
+      "tie": 39,
+      "worse": 0
+    },
+    "latest_vs_meta": {
+      "better": 2,
+      "tie": 38,
+      "worse": 0
+    },
+    "reliable_vs_latest": {
+      "better": 0,
+      "tie": 39,
+      "worse": 1
+    },
+    "reliable_vs_meta": {
+      "better": 1,
+      "tie": 39,
+      "worse": 0
+    },
+    "reliable_vs_random": {
+      "better": 23,
+      "tie": 10,
+      "worse": 7
+    },
+    "worker_gap": {
+      "better": 30,
+      "tie": 10,
+      "worse": 0
+    }
+  },
+  "total_rows": {
+    "averaged": 4736,
+    "latest": 4701,
+    "metadata": 4742,
+    "oracle": 4616,
+    "random": 4911.0,
+    "reliable": 4736
+  }
+}

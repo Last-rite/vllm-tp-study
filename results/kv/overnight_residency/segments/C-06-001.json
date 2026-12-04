@@ -1,0 +1,79 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 7274,
+        "dense_near_full": 2022,
+        "dense_reusable_tokens": 2106400,
+        "eligible_span": 379,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 205,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        20,
+        26
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 12,
+        "two_after_prefix": 28
+      },
+      "funnel": {
+        "arrivals": 7274,
+        "dense_near_full": 2022,
+        "dense_reusable_tokens": 2106400,
+        "eligible_span": 379,
+        "exact_history": 47,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 172,
+        "two_distinct_nontarget": 82,
+        "two_local_origins": 137
+      },
+      "peak_records_per_worker": [
+        17,
+        23
+      ],
+      "tasks": {
+        "changed_multi": [
+          "pydantic__pydantic-2532",
+          "pydantic__pydantic-4012"
+        ],
+        "two_after_prefix": [
+          "moogar0880__PyTrakt-120",
+          "nion-software__niondata-20",
+          "pydantic__pydantic-2532",
+          "pydantic__pydantic-4012"
+        ]
+      }
+    }
+  },
+  "families": {
+    "293cc7386fdca34755dd578ac99d45f414549c9c1c282f7d100fe45a93bada9d": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-4012",
+      "unit": "d4741d064c7837733314a17a78e5f27dbd0725b76f464640e87a0f5f8e6dddf6"
+    },
+    "355f24d8e0c099cb62c1cbbd493625cf93a09f3650698ac908dadc1599387109": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2532",
+      "unit": "c0ca3d7be5c24722f9fb45fc960d87e7c6b72647815012e7d9fbf126356975b3"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "4ce76074dfd86d6a960bc617c35124a3d9b2eb2c2eeefb459208a2e1239fcae3",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 1,
+  "shard": 6,
+  "trace_sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c",
+  "trajectories": 256
+}

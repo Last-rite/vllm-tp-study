@@ -1,0 +1,103 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5827,
+        "dense_near_full": 1630,
+        "dense_reusable_tokens": 1761712,
+        "eligible_span": 492,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 196,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 10,
+        "2": 5
+      },
+      "changed_tasks": {
+        "0": [
+          "Azure__msrest-for-python-189",
+          "ResearchObject__ro-crate-py-161",
+          "ResearchObject__ro-crate-py-163",
+          "zulip__zulip-terminal-1350"
+        ],
+        "1": [
+          "Azure__msrest-for-python-189",
+          "ResearchObject__ro-crate-py-161",
+          "ResearchObject__ro-crate-py-163",
+          "zulip__zulip-terminal-1350"
+        ],
+        "2": [
+          "ResearchObject__ro-crate-py-161"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5827,
+        "dense_near_full": 1630,
+        "dense_reusable_tokens": 1761712,
+        "eligible_span": 492,
+        "exact_history": 45,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 132,
+        "two_distinct_nontarget": 65,
+        "two_local_origins": 133
+      }
+    }
+  },
+  "families": {
+    "085c75b994fa7946227dae63a72d42e929555ed1971613e0713c77827110123f": {
+      "prior_count": 1,
+      "repo": "ResearchObject__ro-crate-py",
+      "task": "ResearchObject__ro-crate-py-161",
+      "unit": "731adcc67b03f9a3750a43dbc4d39fc90dab6ab6411a50196160296acbb5cc28"
+    },
+    "27c5780ea361932e03e464d6007498ac5677ee839ec6d8c58b495b6956167b64": {
+      "prior_count": 2,
+      "repo": "ResearchObject__ro-crate-py",
+      "task": "ResearchObject__ro-crate-py-161",
+      "unit": "731adcc67b03f9a3750a43dbc4d39fc90dab6ab6411a50196160296acbb5cc28"
+    },
+    "28e510c40796c75871aacac0f1dda2f4651ca1eb5c2393b35d5ff08cb22b07d9": {
+      "prior_count": 1,
+      "repo": "ResearchObject__ro-crate-py",
+      "task": "ResearchObject__ro-crate-py-163",
+      "unit": "50539626bdc7d3caaf9fa34d556651f4d7e8e527b7ebd061511d6aca7f4681ae"
+    },
+    "bb640f30a5f48a23c92e8b98c1f75999ebe93ab1757b45f2ed9ea1a5e7b453e5": {
+      "prior_count": 1,
+      "repo": "zulip__zulip-terminal",
+      "task": "zulip__zulip-terminal-1350",
+      "unit": "3399c514d92ca5a2f409bce42eaae2fb8f625402d648ba9003b617678769bf07"
+    },
+    "dc73b065ada4670f1fc495d61863ae71652063ce40f36a308242ea1416e1aed0": {
+      "prior_count": 1,
+      "repo": "Azure__msrest-for-python",
+      "task": "Azure__msrest-for-python-189",
+      "unit": "67d42902d18cb69f50ea9981a0409e19339c045a255556dc36c5c0c838185f96"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "879169bdff30903705a873940e10605bb027195b741412787e27a823441d8925",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 1,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

@@ -1,0 +1,1171 @@
+{
+  "bootstrap_replicates": 5000,
+  "by_span": {
+    "2048": {
+      "accuracy": {
+        "A_plus": {
+          "article95": [
+            0.28856365426879604,
+            0.6146797698178654
+          ],
+          "mean": 0.4651810899440021,
+          "sampling95": [
+            0.3001938482911678,
+            0.6301683315968364
+          ]
+        },
+        "A_star": {
+          "article95": [
+            0.28856365426879604,
+            0.6146797698178654
+          ],
+          "mean": 0.4651810899440021,
+          "sampling95": [
+            0.3001938482911678,
+            0.6301683315968364
+          ]
+        },
+        "B": {
+          "article95": [
+            0.30056445496313705,
+            0.6393247618206807
+          ],
+          "mean": 0.4862454319340809,
+          "sampling95": [
+            0.31932970950320627,
+            0.6531611543649555
+          ]
+        },
+        "C": {
+          "article95": [
+            0.30056445496313705,
+            0.6393247618206807
+          ],
+          "mean": 0.4862454319340809,
+          "sampling95": [
+            0.31932970950320627,
+            0.6531611543649555
+          ]
+        },
+        "Dynamo_ordinary": {
+          "article95": [
+            0.2976158217230628,
+            0.635152563293824
+          ],
+          "mean": 0.4827099573415593,
+          "sampling95": [
+            0.3158356855448705,
+            0.6495842291382481
+          ]
+        }
+      },
+      "effects": {
+        "A_plus_to_B": {
+          "accuracy_change": {
+            "article95": [
+              -0.003477329832073497,
+              0.06394781015208631
+            ],
+            "mean": 0.021064341990078787,
+            "sampling95": [
+              -0.013426246095972875,
+              0.05555493007613045
+            ]
+          },
+          "changed_predictions_card0": 3,
+          "changed_to_correct_card0": 2,
+          "changed_to_wrong_card0": 0,
+          "saved_ms": {
+            "article95": [
+              -1.6769051139034983,
+              -0.2537975039786808
+            ],
+            "mean": -0.9272704257087895,
+            "sampling95": [
+              -1.6356695395896468,
+              -0.2188713118279323
+            ]
+          }
+        },
+        "A_plus_to_C": {
+          "accuracy_change": {
+            "article95": [
+              -0.003477329832073497,
+              0.06394781015208631
+            ],
+            "mean": 0.021064341990078787,
+            "sampling95": [
+              -0.013426246095972875,
+              0.05555493007613045
+            ]
+          },
+          "changed_predictions_card0": 3,
+          "changed_to_correct_card0": 2,
+          "changed_to_wrong_card0": 0,
+          "saved_ms": {
+            "article95": [
+              -1.6769051139034983,
+              -0.2537975039786808
+            ],
+            "mean": -0.9272704257087895,
+            "sampling95": [
+              -1.6356695395896468,
+              -0.2188713118279323
+            ]
+          }
+        },
+        "A_star_to_A_plus": {
+          "accuracy_change": {
+            "article95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sampling95": [
+              0.0,
+              0.0
+            ]
+          },
+          "changed_predictions_card0": 0,
+          "changed_to_correct_card0": 0,
+          "changed_to_wrong_card0": 0,
+          "saved_ms": {
+            "article95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sampling95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A_star_to_C": {
+          "accuracy_change": {
+            "article95": [
+              -0.003477329832073497,
+              0.06394781015208631
+            ],
+            "mean": 0.021064341990078787,
+            "sampling95": [
+              -0.013426246095972875,
+              0.05555493007613045
+            ]
+          },
+          "changed_predictions_card0": 3,
+          "changed_to_correct_card0": 2,
+          "changed_to_wrong_card0": 0,
+          "saved_ms": {
+            "article95": [
+              -1.6769051139034983,
+              -0.2537975039786808
+            ],
+            "mean": -0.9272704257087895,
+            "sampling95": [
+              -1.6356695395896468,
+              -0.2188713118279323
+            ]
+          }
+        },
+        "B_to_C": {
+          "accuracy_change": {
+            "article95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sampling95": [
+              0.0,
+              0.0
+            ]
+          },
+          "changed_predictions_card0": 0,
+          "changed_to_correct_card0": 0,
+          "changed_to_wrong_card0": 0,
+          "saved_ms": {
+            "article95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sampling95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Dynamo_ordinary_to_C": {
+          "accuracy_change": {
+            "article95": [
+              -0.001020835599273457,
+              0.011695184212874812
+            ],
+            "mean": 0.0035354745925215724,
+            "sampling95": [
+              -0.0029071507137413363,
+              0.009978099898784482
+            ]
+          },
+          "changed_predictions_card0": 1,
+          "changed_to_correct_card0": 1,
+          "changed_to_wrong_card0": 0,
+          "saved_ms": {
+            "article95": [
+              -28.494507414679784,
+              -4.218006489192508
+            ],
+            "mean": -15.060125132238342,
+            "sampling95": [
+              -24.741350340390568,
+              -5.378899924086117
+            ]
+          }
+        }
+      },
+      "label_card_disagreements": {
+        "A_plus": 0,
+        "A_star": 0,
+        "B": 0,
+        "C": 0,
+        "Dynamo_ordinary": 0
+      },
+      "sample": 52,
+      "sample_documents": 40,
+      "sampled_predictions": [
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 901
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 1939
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 645
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1315
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 763
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1469
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1056
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 979
+        },
+        {
+          "card0": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "card1": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "i": 1059
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 2028
+        },
+        {
+          "card0": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "card1": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "i": 1039
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 419
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 936
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 731
+        },
+        {
+          "card0": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "card1": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "i": 1848
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1454
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1105
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 2052
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1115
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 511
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 68
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1773
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 203
+        },
+        {
+          "card0": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "card1": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "i": 56
+        },
+        {
+          "card0": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 791
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 722
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1077
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 805
+        },
+        {
+          "card0": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "card1": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "i": 216
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 1785
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 80
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 1047
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 1124
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 917
+        },
+        {
+          "card0": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "card1": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "i": 755
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 255
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1735
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 1438
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 676
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1188
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1142
+        },
+        {
+          "card0": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "card1": {
+            "A_plus": 0,
+            "A_star": 0,
+            "B": 0,
+            "C": 0,
+            "Dynamo_ordinary": 0
+          },
+          "i": 1117
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1057
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1761
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 312
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1656
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1058
+        },
+        {
+          "card0": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "card1": {
+            "A_plus": 2,
+            "A_star": 2,
+            "B": 2,
+            "C": 2,
+            "Dynamo_ordinary": 2
+          },
+          "i": 1950
+        },
+        {
+          "card0": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "card1": {
+            "A_plus": 3,
+            "A_star": 3,
+            "B": 3,
+            "C": 3,
+            "Dynamo_ordinary": 3
+          },
+          "i": 831
+        },
+        {
+          "card0": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "card1": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "i": 1002
+        },
+        {
+          "card0": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "card1": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "i": 1127
+        },
+        {
+          "card0": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "card1": {
+            "A_plus": 1,
+            "A_star": 1,
+            "B": 1,
+            "C": 1,
+            "Dynamo_ordinary": 1
+          },
+          "i": 1286
+        }
+      ],
+      "strata": {
+        "000-same-equal": {
+          "frame": 1126,
+          "observed_mean_saving_Aplus_B": 0.0,
+          "observed_wins_Aplus_B": 0,
+          "population_documents": 115,
+          "sample": 12,
+          "sample_documents": 11
+        },
+        "010-0to1-equal": {
+          "frame": 118,
+          "observed_mean_saving_Aplus_B": -16.41878576562501,
+          "observed_wins_Aplus_B": 3,
+          "population_documents": 86,
+          "sample": 16,
+          "sample_documents": 15
+        },
+        "010-1to1-equal": {
+          "frame": 841,
+          "observed_mean_saving_Aplus_B": -9.320652174106608e-05,
+          "observed_wins_Aplus_B": 10,
+          "population_documents": 115,
+          "sample": 23,
+          "sample_documents": 20
+        },
+        "010-1to1-sacrifice": {
+          "frame": 1,
+          "observed_mean_saving_Aplus_B": 3.2089989999999773,
+          "observed_wins_Aplus_B": 1,
+          "population_documents": 1,
+          "sample": 1,
+          "sample_documents": 1
+        }
+      }
+    }
+  },
+  "document_bootstrap_seed": 41173,
+  "gold_census": {
+    "A": 491,
+    "B": 528,
+    "C": 539,
+    "D": 528
+  },
+  "label_codes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "raw": "73288641a5103d097f67a7add01a19c6b59fe6f016a9ddd0e355c4d111be4e22"
+}

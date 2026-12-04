@@ -1,0 +1,59 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 7840,
+        "dense_near_full": 2066,
+        "dense_reusable_tokens": 2200016,
+        "eligible_span": 495,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 185,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        9,
+        13
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "two_after_prefix": 8
+      },
+      "funnel": {
+        "arrivals": 7840,
+        "dense_near_full": 2066,
+        "dense_reusable_tokens": 2200016,
+        "eligible_span": 495,
+        "exact_history": 9,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 132,
+        "two_distinct_nontarget": 17,
+        "two_local_origins": 123
+      },
+      "peak_records_per_worker": [
+        8,
+        15
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "iterative__dvc-7501",
+          "koxudaxi__datamodel-code-generator-726"
+        ]
+      }
+    }
+  },
+  "families": {},
+  "panel": "C",
+  "private_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 7,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

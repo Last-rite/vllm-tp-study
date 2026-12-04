@@ -1,0 +1,130 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 2,
+        "2": 2
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "hgrecco__pint-877"
+        ],
+        "2": [
+          "hgrecco__pint-877"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8524,
+        "dense_near_full": 2955,
+        "dense_reusable_tokens": 3088928,
+        "eligible_span": 869,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 467,
+        "two_distinct_nontarget": 4,
+        "two_local_origins": 7
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 17,
+        "1": 19,
+        "2": 17
+      },
+      "changed_tasks": {
+        "0": [
+          "hgrecco__pint-877",
+          "iterative__dvc-2353",
+          "iterative__dvc-5263",
+          "lidatong__dataclasses-json-221",
+          "marcosschroh__dataclasses-avroschema-402",
+          "omni-us__jsonargparse-248"
+        ],
+        "1": [
+          "hgrecco__pint-877",
+          "iterative__dvc-2353",
+          "iterative__dvc-5263",
+          "larq__zookeeper-48",
+          "marcosschroh__dataclasses-avroschema-402"
+        ],
+        "2": [
+          "hgrecco__pint-877",
+          "iterative__dvc-2353",
+          "iterative__dvc-5263"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8524,
+        "dense_near_full": 2955,
+        "dense_reusable_tokens": 3088928,
+        "eligible_span": 869,
+        "exact_history": 72,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 389,
+        "two_distinct_nontarget": 133,
+        "two_local_origins": 250
+      }
+    }
+  },
+  "families": {
+    "036f4854119ee3775f7d3bcb4903db1618a3730081c90144b17146655d0ef4ab": {
+      "prior_count": 1,
+      "repo": "marcosschroh__dataclasses-avroschema",
+      "task": "marcosschroh__dataclasses-avroschema-402",
+      "unit": "9b401c46aaccea1c18391a733206eb909f0e778569e9e4300b6fbe162afdf9b8"
+    },
+    "0530f9ac8fd53cc68c0876935ab4900755da7f8e963b3dc8f0d5b458fdd2835c": {
+      "prior_count": 1,
+      "repo": "larq__zookeeper",
+      "task": "larq__zookeeper-48",
+      "unit": "372aa89bd43f9ed59d5d446792c83805c3a4a0b66d81a1e7f0f9a2563fe16003"
+    },
+    "083d67f0f24bb692431ffd1864798a88d13f50b0b7415cbc0d7caed81b7cf093": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5263",
+      "unit": "2b787664919401d8b461de4c2bcf7df75932448d22d4414fb7ee1db08de04d9c"
+    },
+    "0d668b2b9043eec39913f0909aba83e746c16a05fa23f52b336a0c7b090055ee": {
+      "prior_count": 2,
+      "repo": "hgrecco__pint",
+      "task": "hgrecco__pint-877",
+      "unit": "1bb97e63c82c758e3ce2b6a5b2fb6715fade64f4b1b469f1d9a862531247665f"
+    },
+    "4d3bcef7133fed2626edf67a55135e95f24f1f6b072095b60d3c689b00ed97ae": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5263",
+      "unit": "d9cb6bfe0b522cb7dcd58030b1d43854602dc0b08788b782a4fc866a8f963295"
+    },
+    "72ab39926bb2200828950fe83817aa6986e4ce770569e9e6ba9c9a1d3c857b92": {
+      "prior_count": 1,
+      "repo": "hgrecco__pint",
+      "task": "hgrecco__pint-877",
+      "unit": "1bb97e63c82c758e3ce2b6a5b2fb6715fade64f4b1b469f1d9a862531247665f"
+    },
+    "785dd523245e7a088b5db24a0f23f5a1d29cc8909994d1ae719e21eeca377d82": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2353",
+      "unit": "2c0c9f11bab54c44d43c22fef319242364b0ed9233fd1f6a385338ba1fac3488"
+    },
+    "fb5124f10d335c3d964cfc5cb4622c7542924d90ee22c79ec8ee28e922bcbe98": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-2353",
+      "unit": "8b41294aa94f3d28941ced071beb0f900dd4c8062ef36ec8493001b4a3d10694"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "7ca0da5543d5d471eb14fdb0bf870a71619affd5066d03f37dcb976efbdedf4e",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 6,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

@@ -1,0 +1,207 @@
+{
+  "candidates": [
+    {
+      "chunk": 1,
+      "id": "01adb9aa04d9f0a498f4de0be4cafafbb07c51cf991b2f01195f1a89b896922a",
+      "length": 478,
+      "pos": 25,
+      "repo": "sqlfluff__sqlfluff",
+      "row": 313,
+      "shard": 11,
+      "task": "sqlfluff__sqlfluff-4834",
+      "unit": "6362594aaf4844977a1fee25f889b4fed71c77d1e4bd39139b2b02626ca89238"
+    },
+    {
+      "chunk": 1,
+      "id": "0805a2840d9f295fe393f5514b58879173fe6ad5c3fc10baf9a7d9f283c919a5",
+      "length": 1100,
+      "pos": 15,
+      "repo": "zalando-stups__senza",
+      "row": 363,
+      "shard": 11,
+      "task": "zalando-stups__senza-372",
+      "unit": "cf84cc1a59e152768b071131cce0c948306f89d09ea2549dae9d648a16c341f9"
+    },
+    {
+      "chunk": 1,
+      "id": "210da79643be2bea90cc970b9365bbb6e768c16aa99cd4e32809a34f3d1c06e2",
+      "length": 967,
+      "pos": 55,
+      "repo": "zopefoundation__ZODB",
+      "row": 493,
+      "shard": 11,
+      "task": "zopefoundation__ZODB-291",
+      "unit": "2ecf10d6e30e826cf30ec69d5f04067951fa858c76fe7c67b2ef336e02744810"
+    },
+    {
+      "chunk": 1,
+      "id": "2bb621b77d7ef87f99358cc8a70f3c6fb1f78179bdad42d07f3f0ece0a17adc9",
+      "length": 1150,
+      "pos": 19,
+      "repo": "zopefoundation__ZODB",
+      "row": 446,
+      "shard": 11,
+      "task": "zopefoundation__ZODB-291",
+      "unit": "9e9497976eace21c6d2ee4b1e7474567db490e2d646848606140dba7129931ff"
+    },
+    {
+      "chunk": 1,
+      "id": "05956f0c3cbb33f463b7e93374b42d96b1aec2a546fd391bde951d1706587f32",
+      "length": 985,
+      "pos": 37,
+      "repo": "zalando-stups__senza",
+      "row": 435,
+      "shard": 11,
+      "task": "zalando-stups__senza-372",
+      "unit": "17824ae96598a7b0c1d6482746c7abbbfd75587c6cf0db5c63dae79d1a175df1"
+    },
+    {
+      "chunk": 1,
+      "id": "ed6263017f3cefab778a3244b660a3e4ea332b2de5e8dc276d81f3f85cf291c7",
+      "length": 1083,
+      "pos": 23,
+      "repo": "sqlfluff__sqlfluff",
+      "row": 293,
+      "shard": 11,
+      "task": "sqlfluff__sqlfluff-4834",
+      "unit": "0457f2567bc632f160fa1310d9382b3214a05a59f0c828e704fea6476d964493"
+    },
+    {
+      "chunk": 1,
+      "id": "464d7a1b8694a20d07dc419ecc7843d37de294aa23acf7f1a1a0fe9b3f25a24c",
+      "length": 744,
+      "pos": 25,
+      "repo": "scrapinghub__spidermon",
+      "row": 259,
+      "shard": 11,
+      "task": "scrapinghub__spidermon-365",
+      "unit": "45f6532500104bbae6112c1ff118cceebf6d3dfb2ff000311bbd739e319fb0d6"
+    }
+  ],
+  "chunk": 1,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2946,
+        "arrivals": 5578,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 27,
+        "dual_changed": 9,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "zalando-stups__senza-372"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2946,
+        "arrivals": 5578,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 361,
+        "dual_changed": 65,
+        "outside_prefix": 222
+      },
+      "repositories": [
+        "scrapinghub__spidermon",
+        "sqlfluff__sqlfluff",
+        "zalando-stups__senza",
+        "zopefoundation__ZODB"
+      ],
+      "tasks": [
+        "scrapinghub__spidermon-365",
+        "sqlfluff__sqlfluff-4834",
+        "zalando-stups__senza-282",
+        "zalando-stups__senza-372",
+        "zopefoundation__ZODB-291"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2946,
+        "arrivals": 5578,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 18,
+        "dual_changed": 8,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "zalando-stups__senza-372"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2946,
+        "arrivals": 5578,
+        "at_least_1024_rows": 42,
+        "distinct_origins": 416,
+        "dual_changed": 97,
+        "outside_prefix": 291
+      },
+      "repositories": [
+        "scrapinghub__spidermon",
+        "sqlfluff__sqlfluff",
+        "zalando-stups__senza",
+        "zopefoundation__ZODB"
+      ],
+      "tasks": [
+        "scrapinghub__spidermon-365",
+        "sqlfluff__sqlfluff-4834",
+        "zalando-stups__senza-372",
+        "zopefoundation__ZODB-291"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2946,
+        "arrivals": 5578,
+        "at_least_1024_rows": 13,
+        "distinct_origins": 28,
+        "dual_changed": 15,
+        "outside_prefix": 28
+      },
+      "repositories": [
+        "sqlfluff__sqlfluff",
+        "zalando-stups__senza"
+      ],
+      "tasks": [
+        "sqlfluff__sqlfluff-4834",
+        "zalando-stups__senza-372"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2946,
+        "arrivals": 5578,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 315,
+        "dual_changed": 59,
+        "outside_prefix": 202
+      },
+      "repositories": [
+        "scrapinghub__spidermon",
+        "sqlfluff__sqlfluff",
+        "zalando-stups__senza",
+        "zopefoundation__ZODB"
+      ],
+      "tasks": [
+        "scrapinghub__spidermon-365",
+        "sqlfluff__sqlfluff-4834",
+        "zalando-stups__senza-372",
+        "zopefoundation__ZODB-291"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "6d6c6af526d05d8cd2d607ac50d6f991b8daf9e166daf38400c82238b701e490",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8420,
+        "dense_near_full": 1596,
+        "dense_reusable_tokens": 1762832,
+        "eligible_span": 440,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 134,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 15,
+        "2": 11
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-2254",
+          "iterative__dvc-7360",
+          "iterative__dvc-7965"
+        ],
+        "1": [
+          "globocom__m3u8-231",
+          "iterative__dvc-7360",
+          "iterative__dvc-7965",
+          "macbre__sql-metadata-388"
+        ],
+        "2": [
+          "iterative__dvc-7360",
+          "macbre__sql-metadata-388"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8420,
+        "dense_near_full": 1596,
+        "dense_reusable_tokens": 1762832,
+        "eligible_span": 440,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 122,
+        "two_distinct_nontarget": 30,
+        "two_local_origins": 84
+      }
+    }
+  },
+  "families": {
+    "0312312c482814f7228bd0bb232df195689f4f040756a259387cf2e75340c947": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-7360",
+      "unit": "4a68feb2372a1149df5d46de8c4cf3cf5842a2969922d6fc44e4efb3b3ab7055"
+    },
+    "03f6e76e40173d1c3a4614d45d4e63dfadc210bea8a38c9a87d321cb3904b964": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-7965",
+      "unit": "61682fd07de60254eba002ba53d5dd9a9fe4f30c151199af98150cba50561de3"
+    },
+    "79ab2babfddd83045d90eff55c7d7c0fe8d533fcac9ada7ebe8731c2e67f63ba": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-7360",
+      "unit": "4a68feb2372a1149df5d46de8c4cf3cf5842a2969922d6fc44e4efb3b3ab7055"
+    },
+    "a85f17e753de8551123c04caf195a4232515ce23a2cda5b05b0d7ce7762ad670": {
+      "prior_count": 1,
+      "repo": "globocom__m3u8",
+      "task": "globocom__m3u8-231",
+      "unit": "bd4d036b89648eab35bc8b4ec3b8741f84b3e57942454fc1d2ea6cafcf8c8aa3"
+    },
+    "b16189cc2365c1147a72dc12c63321e32c417e0a16f3896a8efd3e9123b0d318": {
+      "prior_count": 2,
+      "repo": "macbre__sql-metadata",
+      "task": "macbre__sql-metadata-388",
+      "unit": "2ef8af2d70948d3b83975864bfe80c2511e7a5ebfb5d4f82b4110b1628d0423f"
+    },
+    "b9acdca3f4c49da94d55aa244b91a21843a53e3514a931015f56cde2213f6ace": {
+      "prior_count": 1,
+      "repo": "macbre__sql-metadata",
+      "task": "macbre__sql-metadata-388",
+      "unit": "2ef8af2d70948d3b83975864bfe80c2511e7a5ebfb5d4f82b4110b1628d0423f"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "2a9173c1bb4e34526b23c049e18561c71be5d158bc1030a8428e9c5da0069b25",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 13,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

@@ -1,0 +1,116 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 2,
+        "2": 8
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "pydantic__pydantic-4884",
+          "reframe-hpc__reframe-2999"
+        ],
+        "2": [
+          "reframe-hpc__reframe-2999"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6500,
+        "dense_near_full": 1397,
+        "dense_reusable_tokens": 1503760,
+        "eligible_span": 528,
+        "exact_history": 3,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 225,
+        "two_distinct_nontarget": 14,
+        "two_local_origins": 14
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 12,
+        "1": 16,
+        "2": 21
+      },
+      "changed_tasks": {
+        "0": [
+          "pydantic__pydantic-2582",
+          "pydantic__pydantic-4884",
+          "pylint-dev__astroid-1616",
+          "python-cmd2__cmd2-681",
+          "reframe-hpc__reframe-2999"
+        ],
+        "1": [
+          "pydantic__pydantic-4884",
+          "pylint-dev__astroid-1616",
+          "python-cmd2__cmd2-681",
+          "reframe-hpc__reframe-2999"
+        ],
+        "2": [
+          "python-cmd2__cmd2-681",
+          "reframe-hpc__reframe-2999"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6500,
+        "dense_near_full": 1397,
+        "dense_reusable_tokens": 1503760,
+        "eligible_span": 528,
+        "exact_history": 3,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 175,
+        "two_distinct_nontarget": 63,
+        "two_local_origins": 156
+      }
+    }
+  },
+  "families": {
+    "0924f5c2e8331e31deadc147fe68eaac50ce2289e2476cc1e9cda741f99d60d5": {
+      "prior_count": 1,
+      "repo": "reframe-hpc__reframe",
+      "task": "reframe-hpc__reframe-2999",
+      "unit": "4dcdcc2e7ce609ee88bc0f0f5ced4c42b39a3506b030a298a18ae584cdfd1231"
+    },
+    "0a97dd1f2b82b997508498976b58c34d2a70fa98853866436120f9485936d6cf": {
+      "prior_count": 2,
+      "repo": "reframe-hpc__reframe",
+      "task": "reframe-hpc__reframe-2999",
+      "unit": "ab78e1cfba642be8a20b58eb3bc1b591819fa2e541f4bb18d56c48484f19818a"
+    },
+    "10c8f284f420dfdf71c2184a528f624d8e723bd97b7555cefab470eb252db5f8": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-4884",
+      "unit": "d2c79a571ee8348ca39039576fd3cc89d45657bf6eda3c4380a54b85e06fc7ce"
+    },
+    "3ef7f11c13ded994a2e5ea151b16f04f2cc0959d693c24d2098c9d60196de137": {
+      "prior_count": 2,
+      "repo": "python-cmd2__cmd2",
+      "task": "python-cmd2__cmd2-681",
+      "unit": "ddd06a7acd941f96a267322cb534fdd4785edc15a23bfcd8a93c0dd923db5aa8"
+    },
+    "c5616d61f01a29b3f194d2fc06b5b699323ebc039fddc394a2df807ff783c8d1": {
+      "prior_count": 1,
+      "repo": "python-cmd2__cmd2",
+      "task": "python-cmd2__cmd2-681",
+      "unit": "ddd06a7acd941f96a267322cb534fdd4785edc15a23bfcd8a93c0dd923db5aa8"
+    },
+    "e7fa1cf0a0a0f2a0daa4eee8d0a6a579154cbd72bff4884d0c995a49b37f114f": {
+      "prior_count": 1,
+      "repo": "pylint-dev__astroid",
+      "task": "pylint-dev__astroid-1616",
+      "unit": "d33e105d1bb3555df2b9239c6384da59eb841965835a9ef36f7515c97d6b68d1"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "19f495fd9b18305912e258091c82f1f0e347aa6965c9f8bd328c85b4e9841084",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 11,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

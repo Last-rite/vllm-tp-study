@@ -1,0 +1,245 @@
+{
+  "candidates": [
+    {
+      "chunk": 3,
+      "id": "05f5114cd3614af3706981dd2a7c6b56177fed93c36880eb9704c3111cde70b4",
+      "length": 984,
+      "pos": 59,
+      "repo": "astropy__pyvo",
+      "row": 1003,
+      "shard": 5,
+      "task": "astropy__pyvo-357",
+      "unit": "c9195e0a78954e52115e2b6ee9071da6f8be07433ab60f3e17063ec43f0bbd0e"
+    },
+    {
+      "chunk": 3,
+      "id": "0bbb9f90b1f1ffed0b8aa607626b5d7705f3d529e6e22d68303fea8e1abfb0cf",
+      "length": 690,
+      "pos": 65,
+      "repo": "TRoboto__Maha",
+      "row": 865,
+      "shard": 5,
+      "task": "TRoboto__Maha-30",
+      "unit": "ed49bd6218d0d065efa035b913446c46e873f6c6e1c9556b6cab2fdd910087c5"
+    },
+    {
+      "chunk": 3,
+      "id": "0b1050c099c2f894fcd73f2bdd6c63cf133f75eeb7435314a6171695459c332a",
+      "length": 351,
+      "pos": 119,
+      "repo": "zopefoundation__DateTime",
+      "row": 787,
+      "shard": 5,
+      "task": "zopefoundation__DateTime-62",
+      "unit": "0f0054e5aa544881c6d25118d135734a5af65e386ea771faa5eabe4a3a90c3c3"
+    },
+    {
+      "chunk": 3,
+      "id": "40dcaade8ec3c78090815a78e2f94c0daed923e59d5e49ae5a1446e1f1814c76",
+      "length": 315,
+      "pos": 301,
+      "repo": "Textualize__textual",
+      "row": 932,
+      "shard": 5,
+      "task": "Textualize__textual-2984",
+      "unit": "f979b05e132e62754a7fa9fbd5cf38c78dfd801fb2f0e16b7724d555cd6b5cbd"
+    },
+    {
+      "chunk": 3,
+      "id": "0c269b2b92b22cb650f178585016ff60b62700714f1f2366a541f79afa8e591f",
+      "length": 584,
+      "pos": 67,
+      "repo": "European-XFEL__EXtra-data",
+      "row": 826,
+      "shard": 5,
+      "task": "European-XFEL__EXtra-data-165",
+      "unit": "5a30a3cd33bb262bc0ff08e3e2cdfba9441399ce0b29e40900626f2afa7d4582"
+    },
+    {
+      "chunk": 3,
+      "id": "436f7788f0d400c8e7ba4e9c83b53721d7a5eb22d03526cb62abe3f1fc988db0",
+      "length": 508,
+      "pos": 89,
+      "repo": "Adyen__adyen-python-api-library",
+      "row": 808,
+      "shard": 5,
+      "task": "Adyen__adyen-python-api-library-102",
+      "unit": "5a1683b04227add439ed91f465c8fa9d6d63247b96df578a57d48594670ce04e"
+    },
+    {
+      "chunk": 3,
+      "id": "05471807d0f459d4de930d114102ad3575a2a9c2033b9694232a7b28539fb53c",
+      "length": 260,
+      "pos": 51,
+      "repo": "Textualize__textual",
+      "row": 882,
+      "shard": 5,
+      "task": "Textualize__textual-2981",
+      "unit": "58754b61e8924a36fb9a15b0972f22f1c4d7ad620ae140a17edca4cb2d318a69"
+    },
+    {
+      "chunk": 3,
+      "id": "44bd1480cddaea6b2470f8bdacd354cba68c52a004dd18f00163d170de431750",
+      "length": 1106,
+      "pos": 25,
+      "repo": "Textualize__textual",
+      "row": 913,
+      "shard": 5,
+      "task": "Textualize__textual-2981",
+      "unit": "ceda6c2ae16d19d94f501cb66cda356f0f2200a8488006432d52d28918cc8c25"
+    },
+    {
+      "chunk": 3,
+      "id": "686bc4394d044875d78892c54e669c60d4d7a72285f23e8ed585f61534d8e267",
+      "length": 615,
+      "pos": 61,
+      "repo": "Backblaze__B2_Command_Line_Tool",
+      "row": 821,
+      "shard": 5,
+      "task": "Backblaze__B2_Command_Line_Tool-643",
+      "unit": "2c6893cd586833a953b885c7d9f36d719b5a1e2115308c65b7029ebffe933a87"
+    }
+  ],
+  "chunk": 3,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2870,
+        "arrivals": 7204,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 25,
+        "dual_changed": 4,
+        "outside_prefix": 23
+      },
+      "repositories": [
+        "Backblaze__B2_Command_Line_Tool",
+        "Textualize__textual"
+      ],
+      "tasks": [
+        "Backblaze__B2_Command_Line_Tool-643",
+        "Textualize__textual-2981"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2870,
+        "arrivals": 7204,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 395,
+        "dual_changed": 65,
+        "outside_prefix": 193
+      },
+      "repositories": [
+        "Adyen__adyen-python-api-library",
+        "Backblaze__B2_Command_Line_Tool",
+        "TRoboto__Maha",
+        "Textualize__textual",
+        "astropy__pyvo",
+        "zopefoundation__DateTime"
+      ],
+      "tasks": [
+        "Adyen__adyen-python-api-library-102",
+        "Backblaze__B2_Command_Line_Tool-643",
+        "TRoboto__Maha-30",
+        "Textualize__textual-2981",
+        "Textualize__textual-2984",
+        "astropy__pyvo-357",
+        "zopefoundation__DateTime-62"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2870,
+        "arrivals": 7204,
+        "distinct_origins": 6,
+        "outside_prefix": 6
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2870,
+        "arrivals": 7204,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 326,
+        "dual_changed": 69,
+        "outside_prefix": 207
+      },
+      "repositories": [
+        "Adyen__adyen-python-api-library",
+        "Backblaze__B2_Command_Line_Tool",
+        "European-XFEL__EXtra-data",
+        "TRoboto__Maha",
+        "Textualize__textual",
+        "astropy__pyvo",
+        "zopefoundation__DateTime"
+      ],
+      "tasks": [
+        "Adyen__adyen-python-api-library-102",
+        "Backblaze__B2_Command_Line_Tool-643",
+        "European-XFEL__EXtra-data-165",
+        "TRoboto__Maha-30",
+        "Textualize__textual-2981",
+        "Textualize__textual-2984",
+        "astropy__pyvo-357",
+        "zopefoundation__DateTime-62"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2870,
+        "arrivals": 7204,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 35,
+        "dual_changed": 9,
+        "outside_prefix": 31
+      },
+      "repositories": [
+        "Textualize__textual",
+        "asottile__add-trailing-comma",
+        "astropy__pyvo"
+      ],
+      "tasks": [
+        "Textualize__textual-2981",
+        "asottile__add-trailing-comma-28",
+        "astropy__pyvo-357"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2870,
+        "arrivals": 7204,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 420,
+        "dual_changed": 87,
+        "outside_prefix": 234
+      },
+      "repositories": [
+        "Adyen__adyen-python-api-library",
+        "Backblaze__B2_Command_Line_Tool",
+        "TRoboto__Maha",
+        "Textualize__textual",
+        "astropy__pyvo",
+        "zopefoundation__AccessControl",
+        "zopefoundation__DateTime"
+      ],
+      "tasks": [
+        "Adyen__adyen-python-api-library-102",
+        "Backblaze__B2_Command_Line_Tool-643",
+        "TRoboto__Maha-30",
+        "Textualize__textual-2981",
+        "Textualize__textual-2984",
+        "astropy__pyvo-357",
+        "zopefoundation__AccessControl-90",
+        "zopefoundation__DateTime-62"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "e46c989ee21049499586a6a6209357dc37b54c0db2ac42ee985cea85dd7c8fbf",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 5,
+  "source": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

@@ -1,0 +1,130 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 4,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "hynek__structlog-594",
+          "mjs__imapclient-244"
+        ],
+        "2": [
+          "mjs__imapclient-244"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7992,
+        "dense_near_full": 2603,
+        "dense_reusable_tokens": 2789664,
+        "eligible_span": 806,
+        "exact_history": 33,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 466,
+        "two_distinct_nontarget": 41,
+        "two_local_origins": 55
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 10,
+        "1": 13,
+        "2": 19
+      },
+      "changed_tasks": {
+        "0": [
+          "hynek__structlog-594",
+          "iterative__dvc-3025",
+          "iterative__dvc-5484",
+          "manicmaniac__sqlalchemy-repr-7",
+          "mjs__imapclient-244"
+        ],
+        "1": [
+          "hynek__structlog-594",
+          "iterative__dvc-3025",
+          "iterative__dvc-5484",
+          "manicmaniac__sqlalchemy-repr-7",
+          "mjs__imapclient-244"
+        ],
+        "2": [
+          "iterative__dvc-5484",
+          "manicmaniac__sqlalchemy-repr-7",
+          "mjs__imapclient-244"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7992,
+        "dense_near_full": 2603,
+        "dense_reusable_tokens": 2789664,
+        "eligible_span": 806,
+        "exact_history": 124,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 374,
+        "two_distinct_nontarget": 176,
+        "two_local_origins": 337
+      }
+    }
+  },
+  "families": {
+    "03f69a347e82fe5c5c81de5eec836786426a763958858f54e0874f61d9eb21c9": {
+      "prior_count": 1,
+      "repo": "hynek__structlog",
+      "task": "hynek__structlog-594",
+      "unit": "df69bd9cab5b7df9edc035e0613becae3e247d882fbd9bd604366466e7ef0d41"
+    },
+    "06114d8ff80e536bbc8b3fa75760061dad504bcfba2e90a226fc99efbad0bc63": {
+      "prior_count": 1,
+      "repo": "manicmaniac__sqlalchemy-repr",
+      "task": "manicmaniac__sqlalchemy-repr-7",
+      "unit": "78c6daa9b0847f8e464bf5947590312cdc473592eb3d58d710403a740397fda3"
+    },
+    "0c8d43d3d3298e9b68321822f0ae0807a195b8940b8e4890ef9137b654d42a86": {
+      "prior_count": 1,
+      "repo": "mjs__imapclient",
+      "task": "mjs__imapclient-244",
+      "unit": "e1c7e09e1afb99204b4003602faed11781f3512e17ecff5038292e3f590a22cb"
+    },
+    "0da7646d92bcfa44e0b2638fc92783b294160dfc512b9302451891fed6ede4fa": {
+      "prior_count": 2,
+      "repo": "mjs__imapclient",
+      "task": "mjs__imapclient-244",
+      "unit": "39bfdf6a76b2c3c5d05765efdeadf9d9a35b51e591e37af5ac415f958e00a583"
+    },
+    "3072f8a0a38649716d7cb4dd821881d6aa1b271afb9a51ea3a866152128f6dbb": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5484",
+      "unit": "a18f4028199470efcccdce9bd7f2457580f8afa4e7626ff6b0fcc96cbf61edce"
+    },
+    "47147263ccafc8f2eae2bf667503458d3fc4fde9198ac584768ee32a7595e3bc": {
+      "prior_count": 2,
+      "repo": "manicmaniac__sqlalchemy-repr",
+      "task": "manicmaniac__sqlalchemy-repr-7",
+      "unit": "78c6daa9b0847f8e464bf5947590312cdc473592eb3d58d710403a740397fda3"
+    },
+    "4d136da16b9cabb50f40264ac6195b4b686bbabde723f1ace5e3512a71656ece": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3025",
+      "unit": "9f56d591857d59769a3607c5c3735a2ffde22a9eaf57824ca7ef23bb0a77ea26"
+    },
+    "6a9d3afdef816f696de4110f8c120885eea8aa9385866e88eb75031b9756b791": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-5484",
+      "unit": "6a6ed625fc9fa4170034b934bc63b057e346061a64890abb45595384d68a3abe"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "fdcf76db15ae7c9fdf55c1c4b3fdcfc1718c1474226f714fd8c47985f270dc19",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 25,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

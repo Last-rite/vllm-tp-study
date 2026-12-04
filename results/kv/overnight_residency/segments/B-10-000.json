@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5760,
+        "dense_near_full": 1319,
+        "dense_reusable_tokens": 1468192,
+        "eligible_span": 563,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 251,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 4,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "omry__omegaconf-83",
+          "pddg__uroboros-37",
+          "pydantic__pydantic-1291"
+        ],
+        "1": [
+          "mwouts__jupytext-368",
+          "omry__omegaconf-83",
+          "pddg__uroboros-37"
+        ],
+        "2": [
+          "mwouts__jupytext-368"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5760,
+        "dense_near_full": 1319,
+        "dense_reusable_tokens": 1468192,
+        "eligible_span": 563,
+        "exact_history": 30,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 185,
+        "two_distinct_nontarget": 43,
+        "two_local_origins": 115
+      }
+    }
+  },
+  "families": {
+    "01599a27c4cc210b9df540c2dc429df813531f091f85ea42640f1d16c43d1bcb": {
+      "prior_count": 1,
+      "repo": "omry__omegaconf",
+      "task": "omry__omegaconf-83",
+      "unit": "60ba9c748b965a14bed6b9bea31ed42ac3c8288250dfeeaba34815564465af01"
+    },
+    "0e9ded869e24f91bc45de342d720ce91035aacab2b7f6ce1465479514aae1d5a": {
+      "prior_count": 2,
+      "repo": "mwouts__jupytext",
+      "task": "mwouts__jupytext-368",
+      "unit": "3403c8ac7f8a8f267a2444e05caa13095fd1edd803aca4cd2e9823aba5564b84"
+    },
+    "2bea8f68e58ac052bd5f5d35eb356b0bd8e3d3eb8babae72658952c607427435": {
+      "prior_count": 1,
+      "repo": "mwouts__jupytext",
+      "task": "mwouts__jupytext-368",
+      "unit": "4ec20ce2adeef5684b3a4aedbd191f45237f54559d76e3b79885ce9242f195cc"
+    },
+    "d1d179b98c6b64bdebde978e0a72d8c247961cea4b9fc9b0ea224981f8971a20": {
+      "prior_count": 1,
+      "repo": "pddg__uroboros",
+      "task": "pddg__uroboros-37",
+      "unit": "386ac98a9f0deb5a2c566fdf1631a7d4312856a8e0205f7f78ff0204257e7f9f"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "b88c17c42e42854f5dcfeb842c51b198fdd09be7b94facf5e0081dd1fd41040c",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 0,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

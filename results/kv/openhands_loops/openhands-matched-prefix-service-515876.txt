@@ -1,0 +1,13 @@
+probe.json.gz: OK
+submit.sbatch: OK
+kv_executor.py: OK
+kv_anchor_attention.py: OK
+kv_packed_prefill.py: OK
+kv_cumulative_prefix.py: OK
+kv_full_prefix_precision.py: OK
+kv_matched_prefix_service.py: OK
+model/config.json: OK
+model/model-00001-of-00005.safetensors: OK
+NVIDIA H100 80GB HBM3, 81559 MiB
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10114.09it/s]
+qualification 4f35e625cd0a 0 stopped {'cache_max': {'prefix_keys': 0.0, 'suffix_keys': 0.0, 'prefix_values': 0.0, 'suffix_values': 0.0}, 'logit_max': [0.0, 0.0, 0.28125, 0.59375], 'passed': False}

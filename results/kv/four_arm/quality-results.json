@@ -1,0 +1,371 @@
+{
+  "accounting": [
+    "516076",
+    "COMPLETED",
+    "0:0",
+    "103",
+    "billing=4,cpu=4,gres/gpu=1,mem=200G,node=1"
+  ],
+  "cases": [
+    {
+      "arms": {
+        "A_plus": {
+          "action_hash": null,
+          "decoded_hash": "323ba08ad9a279a0c03351ebf9f5c3dc3f1ceb7108dee50efe07a4140132f9e0",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "A_star": {
+          "action_hash": null,
+          "decoded_hash": "323ba08ad9a279a0c03351ebf9f5c3dc3f1ceb7108dee50efe07a4140132f9e0",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "B": {
+          "action_hash": null,
+          "decoded_hash": "323ba08ad9a279a0c03351ebf9f5c3dc3f1ceb7108dee50efe07a4140132f9e0",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "C": {
+          "action_hash": null,
+          "decoded_hash": "323ba08ad9a279a0c03351ebf9f5c3dc3f1ceb7108dee50efe07a4140132f9e0",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        }
+      },
+      "issue": "pydantic__pydantic-6043",
+      "ordinary": {
+        "action_hash": null,
+        "decoded_hash": "34a53524dc9a90f5e99f171bf22b8a9a614730718def69571c5ddf2c506e59d2",
+        "match_ordinary": null,
+        "match_recorded": false,
+        "same_tokens_as_ordinary": true,
+        "stop": "cap",
+        "tokens": 256,
+        "tool_names": []
+      },
+      "paths": {
+        "0/prefix": {
+          "action_hash": null,
+          "decoded_hash": "34a53524dc9a90f5e99f171bf22b8a9a614730718def69571c5ddf2c506e59d2",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": true,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "0/verify": {
+          "action_hash": null,
+          "decoded_hash": "323ba08ad9a279a0c03351ebf9f5c3dc3f1ceb7108dee50efe07a4140132f9e0",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "1/prefix": {
+          "action_hash": null,
+          "decoded_hash": "38a66070b00e81d337f6c5a4825a71716be54a02aa61a212a068c8359c271600",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        }
+      }
+    },
+    {
+      "arms": {
+        "A_plus": {
+          "action_hash": null,
+          "decoded_hash": "78dc753f46e7af266f2ef9404503e7fcd21c0fb0b888ef37a0f1417ac0d241c9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "A_star": {
+          "action_hash": null,
+          "decoded_hash": "78dc753f46e7af266f2ef9404503e7fcd21c0fb0b888ef37a0f1417ac0d241c9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "B": {
+          "action_hash": null,
+          "decoded_hash": "78dc753f46e7af266f2ef9404503e7fcd21c0fb0b888ef37a0f1417ac0d241c9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "C": {
+          "action_hash": null,
+          "decoded_hash": "78dc753f46e7af266f2ef9404503e7fcd21c0fb0b888ef37a0f1417ac0d241c9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        }
+      },
+      "issue": "iterative__dvc-4785",
+      "ordinary": {
+        "action_hash": null,
+        "decoded_hash": "0c8e3365a2a4352e3c5a9a00bd20aeac1f20332b3c6d88cc224052bd41bf83cf",
+        "match_ordinary": null,
+        "match_recorded": false,
+        "same_tokens_as_ordinary": true,
+        "stop": "cap",
+        "tokens": 256,
+        "tool_names": []
+      },
+      "paths": {
+        "0/prefix": {
+          "action_hash": null,
+          "decoded_hash": "004c3d6d9f5fce24636b95ddf87ff5ca12c71954df11a1759ea048b1804f6356",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "1/prefix": {
+          "action_hash": null,
+          "decoded_hash": "0c8e3365a2a4352e3c5a9a00bd20aeac1f20332b3c6d88cc224052bd41bf83cf",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": true,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "1/verify": {
+          "action_hash": null,
+          "decoded_hash": "78dc753f46e7af266f2ef9404503e7fcd21c0fb0b888ef37a0f1417ac0d241c9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        }
+      }
+    },
+    {
+      "arms": {
+        "A_plus": {
+          "action_hash": "3666de4426bba4b30971e77dceee27b017b28266dfdd56202f4aa088ad0f98ca",
+          "decoded_hash": "146333d16618f70b4f02d37e925624fe4d8d65cebed1fe0dc2b8be20227a79cf",
+          "match_ordinary": true,
+          "match_recorded": true,
+          "same_tokens_as_ordinary": true,
+          "stop": "action",
+          "tokens": 81,
+          "tool_names": [
+            "str_replace_editor"
+          ]
+        },
+        "A_star": {
+          "action_hash": "3666de4426bba4b30971e77dceee27b017b28266dfdd56202f4aa088ad0f98ca",
+          "decoded_hash": "146333d16618f70b4f02d37e925624fe4d8d65cebed1fe0dc2b8be20227a79cf",
+          "match_ordinary": true,
+          "match_recorded": true,
+          "same_tokens_as_ordinary": true,
+          "stop": "action",
+          "tokens": 81,
+          "tool_names": [
+            "str_replace_editor"
+          ]
+        },
+        "B": {
+          "action_hash": null,
+          "decoded_hash": "f52b6e02a0f869ba91f79c0fa738c7c899f07e2c1b07e0daff89b45a3366cca9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "C": {
+          "action_hash": null,
+          "decoded_hash": "f52b6e02a0f869ba91f79c0fa738c7c899f07e2c1b07e0daff89b45a3366cca9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        }
+      },
+      "issue": "pydantic__pydantic-6283",
+      "ordinary": {
+        "action_hash": "3666de4426bba4b30971e77dceee27b017b28266dfdd56202f4aa088ad0f98ca",
+        "decoded_hash": "146333d16618f70b4f02d37e925624fe4d8d65cebed1fe0dc2b8be20227a79cf",
+        "match_ordinary": true,
+        "match_recorded": true,
+        "same_tokens_as_ordinary": true,
+        "stop": "action",
+        "tokens": 81,
+        "tool_names": [
+          "str_replace_editor"
+        ]
+      },
+      "paths": {
+        "0/prefix": {
+          "action_hash": null,
+          "decoded_hash": "677440f13630a7d602b60c4eeed22b1ffb8ce501b57bd8f0c3c0337ff175a970",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "0/verify": {
+          "action_hash": null,
+          "decoded_hash": "f52b6e02a0f869ba91f79c0fa738c7c899f07e2c1b07e0daff89b45a3366cca9",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "1/prefix": {
+          "action_hash": "3666de4426bba4b30971e77dceee27b017b28266dfdd56202f4aa088ad0f98ca",
+          "decoded_hash": "146333d16618f70b4f02d37e925624fe4d8d65cebed1fe0dc2b8be20227a79cf",
+          "match_ordinary": true,
+          "match_recorded": true,
+          "same_tokens_as_ordinary": true,
+          "stop": "action",
+          "tokens": 81,
+          "tool_names": [
+            "str_replace_editor"
+          ]
+        }
+      }
+    },
+    {
+      "arms": {
+        "A_plus": {
+          "action_hash": null,
+          "decoded_hash": "c05895a66d85ed6b0f512922fe95eaa2b5673d821ceca37a8a90bf56b4379203",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "A_star": {
+          "action_hash": null,
+          "decoded_hash": "c05895a66d85ed6b0f512922fe95eaa2b5673d821ceca37a8a90bf56b4379203",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "B": {
+          "action_hash": null,
+          "decoded_hash": "c05895a66d85ed6b0f512922fe95eaa2b5673d821ceca37a8a90bf56b4379203",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "C": {
+          "action_hash": null,
+          "decoded_hash": "c05895a66d85ed6b0f512922fe95eaa2b5673d821ceca37a8a90bf56b4379203",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        }
+      },
+      "issue": "pydantic__pydantic-8316",
+      "ordinary": {
+        "action_hash": null,
+        "decoded_hash": "d7e4434d45035f6d965641974e58b2a8dd6f953db4e14739465cc7509c089d1e",
+        "match_ordinary": null,
+        "match_recorded": false,
+        "same_tokens_as_ordinary": true,
+        "stop": "cap",
+        "tokens": 256,
+        "tool_names": []
+      },
+      "paths": {
+        "0/prefix": {
+          "action_hash": null,
+          "decoded_hash": "74f1906d14677b457966ee61fd8a598f65c7d27f558782fd77ab78fd57eaf3ff",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "1/prefix": {
+          "action_hash": null,
+          "decoded_hash": "d7e4434d45035f6d965641974e58b2a8dd6f953db4e14739465cc7509c089d1e",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": true,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        },
+        "1/verify": {
+          "action_hash": null,
+          "decoded_hash": "c05895a66d85ed6b0f512922fe95eaa2b5673d821ceca37a8a90bf56b4379203",
+          "match_ordinary": null,
+          "match_recorded": false,
+          "same_tokens_as_ordinary": false,
+          "stop": "cap",
+          "tokens": 256,
+          "tool_names": []
+        }
+      }
+    }
+  ],
+  "inputs": "ae4481d92863a328ce798568c0dd9e9275ace816211d280e4d899b0f87b7547f",
+  "job": "516076",
+  "raw_hash": "b248039ac3fecaa8f1955ad8badacf3dc9d57f3720663ce396e8141ad98da237",
+  "su": 1.4305555555555556
+}

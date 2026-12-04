@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6423,
+        "dense_near_full": 1014,
+        "dense_reusable_tokens": 1220976,
+        "eligible_span": 405,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 174,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 1
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 2,
+        "2": 17
+      },
+      "changed_tasks": {
+        "0": [
+          "planetlabs__planet-client-python-1014",
+          "pydantic__pydantic-1466",
+          "pydantic__pydantic-2075"
+        ],
+        "1": [
+          "pydantic__pydantic-1466",
+          "pydantic__pydantic-2170"
+        ],
+        "2": [
+          "pydantic__pydantic-2170"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6423,
+        "dense_near_full": 1014,
+        "dense_reusable_tokens": 1220976,
+        "eligible_span": 405,
+        "exact_history": 55,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 148,
+        "two_distinct_nontarget": 77,
+        "two_local_origins": 123
+      }
+    }
+  },
+  "families": {
+    "1513b6e0774d3f49701f3b7bbff24e429b5d73cc2ed5ad96969974f950acb4d9": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2170",
+      "unit": "51527d05e8adc64a69e8ccc926b743e234a8b73ba9620d5b5b78379d69b680e7"
+    },
+    "5ff2799130baa062fb81ffcac2ffbbf5aa24c0dc7bc6c5efb27505f92aa6afc6": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2170",
+      "unit": "51527d05e8adc64a69e8ccc926b743e234a8b73ba9620d5b5b78379d69b680e7"
+    },
+    "aa903fb4e47dfa197b8b82762da1bf36d9283c56ad2a273ef951a06b50292f51": {
+      "prior_count": 1,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-1466",
+      "unit": "44de40782b2733e3e153175820841fd1a5f7f4723888984dda64161eae64d32a"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "d108e426b4a13ef9ce4acad64b9b39dc81f2334ef18d0253f0d390d99904f5e5",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 21,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

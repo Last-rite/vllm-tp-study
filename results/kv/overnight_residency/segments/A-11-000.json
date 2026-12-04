@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7374,
+        "dense_near_full": 2015,
+        "dense_reusable_tokens": 2138272,
+        "eligible_span": 509,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 146,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 4,
+        "1": 3,
+        "2": 3
+      },
+      "changed_tasks": {
+        "0": [
+          "pydantic__pydantic-2566",
+          "rigetti__pyquil-1756",
+          "scrapinghub__spidermon-365"
+        ],
+        "1": [
+          "python-tap__tappy-92",
+          "rigetti__pyquil-1756"
+        ],
+        "2": [
+          "python-tap__tappy-92"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7374,
+        "dense_near_full": 2015,
+        "dense_reusable_tokens": 2138272,
+        "eligible_span": 509,
+        "exact_history": 34,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 126,
+        "two_distinct_nontarget": 44,
+        "two_local_origins": 78
+      }
+    }
+  },
+  "families": {
+    "02fa5119f06ffc3643005af0fc9031d1390d2d76e2f1d0947979a61fce823f91": {
+      "prior_count": 2,
+      "repo": "python-tap__tappy",
+      "task": "python-tap__tappy-92",
+      "unit": "e4166ddaaf17a45f7b614e1708336b2e9a5eb8418e5aa828b214db5033bd87c0"
+    },
+    "5189b03557c846a3100fcf7a0b81d3e49a5f18f9a94ed40ecc588feb9abfa78c": {
+      "prior_count": 1,
+      "repo": "rigetti__pyquil",
+      "task": "rigetti__pyquil-1756",
+      "unit": "4415e03594582e7d473f384659f7c90347d64ae8d6f7abf7f2022f848b8bd8e0"
+    },
+    "6ce9edf210a246ef40fa5759c4cb632a55dca8d990963a1712aa3e6bc615571f": {
+      "prior_count": 1,
+      "repo": "python-tap__tappy",
+      "task": "python-tap__tappy-92",
+      "unit": "e4166ddaaf17a45f7b614e1708336b2e9a5eb8418e5aa828b214db5033bd87c0"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "83398e0e63009b8db1b1f8b3d5a449446022101131e5c20e48724ea69a8d6783",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 0,
+  "shard": 11,
+  "trace_sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

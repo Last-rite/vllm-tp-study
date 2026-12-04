@@ -1,0 +1,241 @@
+{
+  "candidates": [
+    {
+      "chunk": 15,
+      "id": "3727d2c5945befb2127b0f8c3160d93a59afbc25b0a4f58c8fe3a0adaf9afc97",
+      "length": 1126,
+      "pos": 7,
+      "repo": "lundberg__respx",
+      "row": 3928,
+      "shard": 8,
+      "task": "lundberg__respx-206",
+      "unit": "22f4e5c877dafdd32981574de9fe3c8344f04379e73cf45bbf4432d3f30cecd3"
+    },
+    {
+      "chunk": 15,
+      "id": "1b7245f346a539eddd2b0c8df2e694df3036cedd0998e4822d04a43c0e026c8d",
+      "length": 1146,
+      "pos": 5,
+      "repo": "melexis__warnings-plugin",
+      "row": 4024,
+      "shard": 8,
+      "task": "melexis__warnings-plugin-28",
+      "unit": "bffef89e021cf450fb077169188bf43dbd36e967f1b63399e845a9fca8e9db0d"
+    },
+    {
+      "chunk": 15,
+      "id": "10b96e514dbca562608a2886ef12976761b7af62ca07d98f54aaf4338a012965",
+      "length": 969,
+      "pos": 7,
+      "repo": "just-work__fffw",
+      "row": 3857,
+      "shard": 8,
+      "task": "just-work__fffw-64",
+      "unit": "420120d77a0f4dba37d401cbd167bf0a4d34afb969ad3ed559bbdafd5ca48008"
+    },
+    {
+      "chunk": 15,
+      "id": "42fa6a93aa939e3c9938bbd2ffc38d7b5e98ba0413412323b3697468cef4447d",
+      "length": 248,
+      "pos": 13,
+      "repo": "meerk40t__svgelements",
+      "row": 3987,
+      "shard": 8,
+      "task": "meerk40t__svgelements-221",
+      "unit": "6752a1a34574c42f27219b82d12003da9f3db526b1212562c8f8888dea74310a"
+    },
+    {
+      "chunk": 15,
+      "id": "0c4f51200a1c447741695fd1043afe2c91bb4b9f169eec2ef40fa5f98e0bfa9b",
+      "length": 1029,
+      "pos": 11,
+      "repo": "just-work__fffw",
+      "row": 3871,
+      "shard": 8,
+      "task": "just-work__fffw-64",
+      "unit": "edd9ae37a58244d70893cc69caf733fe68760a89978de583b7f2bb409fb8a583"
+    },
+    {
+      "chunk": 15,
+      "id": "040dc290fcb23e0d89d99584510f381f4015b376fafe33e1040e45eba8bfd947",
+      "length": 1240,
+      "pos": 21,
+      "repo": "palantir__python-jsonrpc-server",
+      "row": 4082,
+      "shard": 8,
+      "task": "palantir__python-jsonrpc-server-37",
+      "unit": "a92b1f576818ad25e8ba40eea3ed8283eca83c44715f6ebd0cb4feaf31ee7468"
+    },
+    {
+      "chunk": 15,
+      "id": "4b1f832ba3eefabbd75aad3869b59e6b7456d6a31284322e0e46119d2c23414f",
+      "length": 1325,
+      "pos": 55,
+      "repo": "meerk40t__svgelements",
+      "row": 3981,
+      "shard": 8,
+      "task": "meerk40t__svgelements-221",
+      "unit": "7d0215df9e9a7f4ea4946ea85a5423f52c42dae174a45de20d1ec22b72cf6784"
+    },
+    {
+      "chunk": 15,
+      "id": "214ea2c959c00fbfef7462d33fadb88f3dc2e641efc138267d009361df31ad71",
+      "length": 370,
+      "pos": 63,
+      "repo": "mie-lab__trackintel",
+      "row": 4035,
+      "shard": 8,
+      "task": "mie-lab__trackintel-275",
+      "unit": "f0ccf1d169170407a24cfb0dcaeca00372f065582af445a285fcce31228f0b2f"
+    }
+  ],
+  "chunk": 15,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 4903,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 123,
+        "dual_changed": 29,
+        "outside_prefix": 78
+      },
+      "repositories": [
+        "just-work__fffw",
+        "melexis__warnings-plugin",
+        "mie-lab__trackintel"
+      ],
+      "tasks": [
+        "just-work__fffw-64",
+        "melexis__warnings-plugin-28",
+        "mie-lab__trackintel-275"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 4903,
+        "at_least_1024_rows": 43,
+        "distinct_origins": 359,
+        "dual_changed": 86,
+        "outside_prefix": 208
+      },
+      "repositories": [
+        "just-work__fffw",
+        "litl__backoff",
+        "melexis__warnings-plugin",
+        "mie-lab__trackintel",
+        "mkorpela__overrides",
+        "palantir__python-jsonrpc-server"
+      ],
+      "tasks": [
+        "just-work__fffw-64",
+        "litl__backoff-172",
+        "melexis__warnings-plugin-28",
+        "mie-lab__trackintel-275",
+        "mkorpela__overrides-42",
+        "palantir__python-jsonrpc-server-37"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 4903,
+        "at_least_1024_rows": 10,
+        "distinct_origins": 38,
+        "dual_changed": 30,
+        "outside_prefix": 38
+      },
+      "repositories": [
+        "just-work__fffw",
+        "melexis__warnings-plugin"
+      ],
+      "tasks": [
+        "just-work__fffw-64",
+        "melexis__warnings-plugin-28"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 4903,
+        "at_least_1024_rows": 52,
+        "distinct_origins": 381,
+        "dual_changed": 119,
+        "outside_prefix": 260
+      },
+      "repositories": [
+        "just-work__fffw",
+        "lundberg__respx",
+        "meerk40t__svgelements",
+        "melexis__warnings-plugin",
+        "mie-lab__trackintel",
+        "palantir__python-jsonrpc-server"
+      ],
+      "tasks": [
+        "just-work__fffw-64",
+        "lundberg__respx-206",
+        "meerk40t__svgelements-221",
+        "melexis__warnings-plugin-28",
+        "mie-lab__trackintel-275",
+        "palantir__python-jsonrpc-server-37"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 4903,
+        "at_least_1024_rows": 26,
+        "distinct_origins": 109,
+        "dual_changed": 56,
+        "outside_prefix": 90
+      },
+      "repositories": [
+        "just-work__fffw",
+        "lundberg__respx",
+        "melexis__warnings-plugin",
+        "mie-lab__trackintel"
+      ],
+      "tasks": [
+        "just-work__fffw-64",
+        "lundberg__respx-206",
+        "melexis__warnings-plugin-28",
+        "mie-lab__trackintel-275"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2503,
+        "arrivals": 4903,
+        "at_least_1024_rows": 52,
+        "distinct_origins": 349,
+        "dual_changed": 97,
+        "outside_prefix": 222
+      },
+      "repositories": [
+        "just-work__fffw",
+        "lundberg__respx",
+        "meerk40t__svgelements",
+        "melexis__warnings-plugin",
+        "mie-lab__trackintel",
+        "mkorpela__overrides",
+        "palantir__python-jsonrpc-server"
+      ],
+      "tasks": [
+        "just-work__fffw-64",
+        "lundberg__respx-206",
+        "meerk40t__svgelements-221",
+        "melexis__warnings-plugin-28",
+        "mie-lab__trackintel-275",
+        "mkorpela__overrides-42",
+        "palantir__python-jsonrpc-server-37"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "1d3df640c673c4fa3dab23cb07ceee619088c72cb24f99bbc2a4d4c5503a0b32",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

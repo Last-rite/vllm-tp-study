@@ -1,0 +1,158 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 1,
+        "2": 8
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "iterative__dvc-9797"
+        ],
+        "2": [
+          "iterative__dvc-9797"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5762,
+        "dense_near_full": 1011,
+        "dense_reusable_tokens": 1134752,
+        "eligible_span": 591,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 238,
+        "two_distinct_nontarget": 9,
+        "two_local_origins": 9
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 8,
+        "1": 20,
+        "2": 24
+      },
+      "changed_tasks": {
+        "0": [
+          "iterative__dvc-6683",
+          "iterative__dvc-6845",
+          "iterative__dvc-9797",
+          "jriddy__zerial-36",
+          "linkml__linkml-992",
+          "microsoft__torchgeo-675"
+        ],
+        "1": [
+          "iterative__dvc-4120",
+          "iterative__dvc-6845",
+          "iterative__dvc-9797",
+          "jriddy__zerial-36",
+          "linkml__linkml-992",
+          "matchms__matchms-547",
+          "microsoft__torchgeo-675"
+        ],
+        "2": [
+          "iterative__dvc-6845",
+          "iterative__dvc-9797",
+          "jriddy__zerial-36",
+          "matchms__matchms-547",
+          "microsoft__torchgeo-675"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5762,
+        "dense_near_full": 1011,
+        "dense_reusable_tokens": 1134752,
+        "eligible_span": 591,
+        "exact_history": 82,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 203,
+        "two_distinct_nontarget": 134,
+        "two_local_origins": 174
+      }
+    }
+  },
+  "families": {
+    "09ce0c913a7922a4148ef463a5a636da8c1ad07f7809d43c2bbb9d768c515257": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-9797",
+      "unit": "b904cf1672f97d1ebb751982fa30a4c452d070adaf25dccbc59d1aa27613215e"
+    },
+    "0fe549ff6a796a328379a4b2a0c3863a6148b5d78751aefd36e18a2b328d51ba": {
+      "prior_count": 1,
+      "repo": "matchms__matchms",
+      "task": "matchms__matchms-547",
+      "unit": "3d05adcf901ca7fe3549449a8a09325a0689cce09ec1792b1544429cf50c8fc5"
+    },
+    "1e6c39b180f4436ae16948b3cf625d89a78aea17553354c9bbb3b45380b46a0c": {
+      "prior_count": 1,
+      "repo": "jriddy__zerial",
+      "task": "jriddy__zerial-36",
+      "unit": "f5c9b0ef5dd17981615aa37c95b34b78969d1f82760202753baed9eddb800fea"
+    },
+    "231c4ee5e4a5e52db8ca8d21c21085f9e5ccea291d62a2a17096a077839c1e17": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-4120",
+      "unit": "f4aac5da67491f88872cfd145df9ad29e1fa42e470599904e6460ef6e3740838"
+    },
+    "280305f046e2afe1d726fffb84f50b00d78b3f2a873b474c83150220a783e1c5": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-6845",
+      "unit": "981b9d65dfd30e22a712392809eb57a1566da950c605f3652b6f3f3e87023e6d"
+    },
+    "360be1822fc4f6716db738a5d963b7802d74f7e9f4dca82040fc010932bd1d5d": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-9797",
+      "unit": "b904cf1672f97d1ebb751982fa30a4c452d070adaf25dccbc59d1aa27613215e"
+    },
+    "40a75c327541454ca22b0c589b5f9fd8cf17a47825537624bc174ca600be5c4d": {
+      "prior_count": 2,
+      "repo": "matchms__matchms",
+      "task": "matchms__matchms-547",
+      "unit": "3d05adcf901ca7fe3549449a8a09325a0689cce09ec1792b1544429cf50c8fc5"
+    },
+    "50cc26c86cfa14c6d94c68d8b4709a03aa8e8a695d6b8d130867559aae004b1c": {
+      "prior_count": 1,
+      "repo": "linkml__linkml",
+      "task": "linkml__linkml-992",
+      "unit": "b26390b71b94505d4f849407777521c7ae5a3806367e0e657f62d3e9a7b1bc06"
+    },
+    "5a2daa424b186a3dfe83085b89b43743376e4f65915e1818e04bcf652a675fe5": {
+      "prior_count": 1,
+      "repo": "microsoft__torchgeo",
+      "task": "microsoft__torchgeo-675",
+      "unit": "e86c8e1140ba17d96ba473e541ee92a26d8ea800d35cd06df582ba7de2839543"
+    },
+    "611ac7c487f8104f25d59a2ebf8427dc1f535b53c0376ee46693650093d146b3": {
+      "prior_count": 2,
+      "repo": "jriddy__zerial",
+      "task": "jriddy__zerial-36",
+      "unit": "f5c9b0ef5dd17981615aa37c95b34b78969d1f82760202753baed9eddb800fea"
+    },
+    "744cd6cbd9383c41daa8cc4ee2f1a4672a46eb25e7e107d8f18ccab1ab169788": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-6845",
+      "unit": "c37f24a566debf8d227023da0a9d75e263cb4a2a41bc6094d816e44414988c40"
+    },
+    "83fab26abf4ed644cf90b40b679939d4cb9d748197544297444548dd613aba08": {
+      "prior_count": 2,
+      "repo": "microsoft__torchgeo",
+      "task": "microsoft__torchgeo-675",
+      "unit": "e86c8e1140ba17d96ba473e541ee92a26d8ea800d35cd06df582ba7de2839543"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "69f9470db52974651d039b68ee6f149fa80fd543157220bcbe6fe0531a5438ac",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 1,
+  "shard": 5,
+  "trace_sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca",
+  "trajectories": 256
+}

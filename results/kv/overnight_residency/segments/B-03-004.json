@@ -1,0 +1,92 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 1,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "lundberg__respx-260"
+        ],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5610,
+        "dense_near_full": 1228,
+        "dense_reusable_tokens": 1314992,
+        "eligible_span": 461,
+        "exact_history": 8,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 183,
+        "two_distinct_nontarget": 9,
+        "two_local_origins": 17
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 7,
+        "1": 4,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [
+          "jdkandersson__OpenAlchemy-130",
+          "joke2k__faker-764",
+          "jupyterhub__ltiauthenticator-48",
+          "lundberg__respx-260",
+          "oasis-open__cti-python-stix2-393",
+          "omry__omegaconf-57"
+        ],
+        "1": [
+          "jdkandersson__OpenAlchemy-130",
+          "jupyterhub__ltiauthenticator-48",
+          "omry__omegaconf-57"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5610,
+        "dense_near_full": 1228,
+        "dense_reusable_tokens": 1314992,
+        "eligible_span": 461,
+        "exact_history": 16,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 145,
+        "two_distinct_nontarget": 28,
+        "two_local_origins": 112
+      }
+    }
+  },
+  "families": {
+    "7c93b670731cff430e0e640507598dc24e7b3b1f841452752d479b9e4054a218": {
+      "prior_count": 1,
+      "repo": "jupyterhub__ltiauthenticator",
+      "task": "jupyterhub__ltiauthenticator-48",
+      "unit": "e35ddad70ecd8fae0a963ac1ce595b3c41ead58efaf914ef58e74ffdb0542351"
+    },
+    "849c56a10a326c6be9e8484bda6070eb1c28d814b05d5c41eb11b58f92e44a6e": {
+      "prior_count": 1,
+      "repo": "jdkandersson__OpenAlchemy",
+      "task": "jdkandersson__OpenAlchemy-130",
+      "unit": "e816bad63bd75e03b7f95bc8ada9f7a1f763efd9c183baadf0a82b1547ec2e8b"
+    },
+    "ed81ef731b14c268697c5fb63fa80aebd2c6cfc3cc836231867da8c1567d6e86": {
+      "prior_count": 1,
+      "repo": "omry__omegaconf",
+      "task": "omry__omegaconf-57",
+      "unit": "b510c44b3d00774db155dae381d1df8463c4364051dc8e226995845b504b02d2"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "36bc06b26b02c8d3c2992140e1ce31e8f7e64620aabc343b9668e419dea75c49",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 4,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

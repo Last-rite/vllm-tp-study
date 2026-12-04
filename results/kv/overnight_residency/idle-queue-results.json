@@ -1,0 +1,2413 @@
+{
+  "families": 17,
+  "folds": [
+    {
+      "forecast_mae_ms": {
+        "elapsed": 172.73683827256946,
+        "tokens": 59.07214523719004
+      },
+      "heldout": [
+        "a3525dd1c06dd2955af863e77b24953f3ed786d3e8b2a60483faa9c5b885579d",
+        "b1b5413300b542a3daf3d4573101f388b4dd8eb2902f224ab5ae828c3212beb3",
+        "b6af61ca8aabce9c859ad2896fe3c9082c3ffe76f045ab28d474fe3793948f19",
+        "c0960b4766eff3323b78947a41011016492b45fdf7fc545a6ab4d9de36abac00",
+        "d254144847e06f9bcf861f2a76bdc4e6708bd188e1074b83b44a8e55349e1b31",
+        "daa266e8839b845e827f53911fe55a4beacf6f95c60a2485f8ef9bfc99918152",
+        "e0b3a1cfb69a35857f8b7c563cc41ecf1298218085430c5d2d5942cf472b6843",
+        "e5cdde768d845accc25eb3f45fda6d17a3bf7589d555bab25a55dadf9fd30567",
+        "fc2c30f46f98f72ea6bdf770dc27e586597898e30dc6b77b5575b62ddce591ee"
+      ]
+    },
+    {
+      "forecast_mae_ms": {
+        "elapsed": 134.0749643038194,
+        "tokens": 50.64170917769249
+      },
+      "heldout": [
+        "ab23845a8c5c59bc41647dae015b340de7cd60ca02b08e5f8d366f5d92480b39",
+        "b3fe5d95499d1d57f10fa02fc53d4426af1933c6761b8c8f36d6ea95d1e99669",
+        "b87f7cfc8c072dc545aa126e0294963ce09fc45ce3b36913a0dc04362741c478",
+        "c71ebc817325919f14ff04d659e6b6fc8f4deb6d47e9b9557cef4d8a4346636b",
+        "d7e5cea973945d927e8cdd16be2047ed084c4524f343be3024ad2adfa69dc3f6",
+        "e0453063667ba6ba21f0079bf42f246880b2e93e2cfcd688d400c6ef30d68329",
+        "e192f765ccd15c5291d7e3d08ab439b5ac31ef285e0da66bf4a9cd39e2546b24",
+        "e97dce515fb89f20b988fbc470a95b1929b46a210892429a8e30ded37996b60d"
+      ]
+    }
+  ],
+  "idle_protocol": "301ce067a156e9bb8de79206ce749d60506f36f1ecb2242d55a3407d1126365a",
+  "loads": {
+    "0.7": {
+      "folds": [
+        {
+          "means": {
+            "count_mse": {
+              "mean_service_ms": 548.445734126068,
+              "mean_wait_ms": 333.216439414075,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1905.8645210321208,
+              "tie_fraction": 0.465087890625,
+              "two_idle_fraction": 0.15560150146484375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "count_row_metadata": {
+              "mean_service_ms": 548.4617965638961,
+              "mean_wait_ms": 334.5184855471006,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1914.0796665386943,
+              "tie_fraction": 0.46421051025390625,
+              "two_idle_fraction": 0.15503692626953125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "count_signed_metadata": {
+              "mean_service_ms": 548.6126067173728,
+              "mean_wait_ms": 335.2328004858857,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1920.7945841755807,
+              "tie_fraction": 0.4642791748046875,
+              "two_idle_fraction": 0.1547088623046875,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "elapsed_mse": {
+              "mean_service_ms": 548.5115012515525,
+              "mean_wait_ms": 319.4765917347765,
+              "occupied_while_peer_idle_fraction": 0.00841522216796875,
+              "p95_ms": 1882.4198383687203,
+              "tie_fraction": 0.1812286376953125,
+              "two_idle_fraction": 0.16133880615234375,
+              "wait_while_peer_idle_ms_per_arrival": 0.5846875602556161
+            },
+            "elapsed_row_metadata": {
+              "mean_service_ms": 548.523090973877,
+              "mean_wait_ms": 319.35617072579447,
+              "occupied_while_peer_idle_fraction": 0.0088958740234375,
+              "p95_ms": 1882.1945649127435,
+              "tie_fraction": 0.18137359619140625,
+              "two_idle_fraction": 0.16139984130859375,
+              "wait_while_peer_idle_ms_per_arrival": 0.5978101446076314
+            },
+            "elapsed_signed_metadata": {
+              "mean_service_ms": 548.5777795334129,
+              "mean_wait_ms": 319.46743028108347,
+              "occupied_while_peer_idle_fraction": 0.0090789794921875,
+              "p95_ms": 1881.5035077142727,
+              "tie_fraction": 0.181365966796875,
+              "two_idle_fraction": 0.1613006591796875,
+              "wait_while_peer_idle_ms_per_arrival": 0.6183090647192528
+            },
+            "idle_count_mse": {
+              "mean_service_ms": 548.445734126068,
+              "mean_wait_ms": 333.216439414075,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1905.8645210321208,
+              "tie_fraction": 0.465087890625,
+              "two_idle_fraction": 0.15560150146484375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_count_row_metadata": {
+              "mean_service_ms": 548.4617965638961,
+              "mean_wait_ms": 334.5184855471006,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1914.0796665386943,
+              "tie_fraction": 0.46421051025390625,
+              "two_idle_fraction": 0.15503692626953125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_count_signed_metadata": {
+              "mean_service_ms": 548.6126067173728,
+              "mean_wait_ms": 335.2328004858857,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1920.7945841755807,
+              "tie_fraction": 0.4642791748046875,
+              "two_idle_fraction": 0.1547088623046875,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_elapsed_mse": {
+              "mean_service_ms": 548.515265687374,
+              "mean_wait_ms": 318.54042604048726,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1880.2558755369464,
+              "tie_fraction": 0.164031982421875,
+              "two_idle_fraction": 0.1618499755859375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_elapsed_row_metadata": {
+              "mean_service_ms": 548.5262096008072,
+              "mean_wait_ms": 318.3757455175728,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1879.8457073950335,
+              "tie_fraction": 0.1640167236328125,
+              "two_idle_fraction": 0.161895751953125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_elapsed_signed_metadata": {
+              "mean_service_ms": 548.5760474164733,
+              "mean_wait_ms": 318.4667736597522,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1879.4874150538321,
+              "tie_fraction": 0.164154052734375,
+              "two_idle_fraction": 0.16192626953125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_tokens_mse": {
+              "mean_service_ms": 548.5151799306487,
+              "mean_wait_ms": 307.6061214096153,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1846.825451337398,
+              "tie_fraction": 0.16699981689453125,
+              "two_idle_fraction": 0.16693878173828125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_tokens_row_metadata": {
+              "mean_service_ms": 548.5250082416153,
+              "mean_wait_ms": 307.6578185627495,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1846.4471470109725,
+              "tie_fraction": 0.16696929931640625,
+              "two_idle_fraction": 0.16690826416015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_tokens_signed_metadata": {
+              "mean_service_ms": 548.5762634979782,
+              "mean_wait_ms": 307.6779991446187,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 1846.259397812986,
+              "tie_fraction": 0.16692352294921875,
+              "two_idle_fraction": 0.16686248779296875,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "tokens_mse": {
+              "mean_service_ms": 548.5132061036682,
+              "mean_wait_ms": 307.8400359354451,
+              "occupied_while_peer_idle_fraction": 0.00402069091796875,
+              "p95_ms": 1846.9344665803,
+              "tie_fraction": 0.17498779296875,
+              "two_idle_fraction": 0.16680145263671875,
+              "wait_while_peer_idle_ms_per_arrival": 0.11057955906298905
+            },
+            "tokens_row_metadata": {
+              "mean_service_ms": 548.5236605238266,
+              "mean_wait_ms": 307.952105928574,
+              "occupied_while_peer_idle_fraction": 0.00437164306640625,
+              "p95_ms": 1846.0963611532202,
+              "tie_fraction": 0.175018310546875,
+              "two_idle_fraction": 0.16680145263671875,
+              "wait_while_peer_idle_ms_per_arrival": 0.1200644493185149
+            },
+            "tokens_signed_metadata": {
+              "mean_service_ms": 548.5771972741737,
+              "mean_wait_ms": 307.9245979473978,
+              "occupied_while_peer_idle_fraction": 0.0043792724609375,
+              "p95_ms": 1846.0247578938659,
+              "tie_fraction": 0.17486572265625,
+              "two_idle_fraction": 0.1667022705078125,
+              "wait_while_peer_idle_ms_per_arrival": 0.11916474187058007
+            }
+          },
+          "savings": {
+            "count_mse__minus__idle_count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "count_row_metadata__minus__count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.010118829045565204,
+                  0.022102329909786132
+                ],
+                "mean": 0.016062437828050946
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.3619576282277449,
+                  2.970776627487041
+                ],
+                "mean": 1.3020461330256259
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -2.9889787276708346,
+                  19.393785493525154
+                ],
+                "mean": 8.21514550657346
+              }
+            },
+            "count_row_metadata__minus__idle_count_row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "count_signed_metadata__minus__count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.15918823836423757,
+                  0.1744143389007556
+                ],
+                "mean": 0.16687259130478083
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.4837995916230208,
+                  3.5219296024120275
+                ],
+                "mean": 2.0163610718107394
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  2.503248123266212,
+                  27.833769260257682
+                ],
+                "mean": 14.930063143459858
+              }
+            },
+            "count_signed_metadata__minus__elapsed_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.030661468882452782,
+                  0.03910208513983817
+                ],
+                "mean": 0.034827183959960095
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  14.129077970322852,
+                  17.37436449148633
+                ],
+                "mean": 15.765370204802284
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  26.591917974397866,
+                  51.50775349272124
+                ],
+                "mean": 39.29107646130799
+              }
+            },
+            "count_signed_metadata__minus__idle_count_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "count_signed_metadata__minus__tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.030794783935752877,
+                  0.03995861571876351
+                ],
+                "mean": 0.035409443199160506
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  25.720902803772113,
+                  28.91830251888653
+                ],
+                "mean": 27.30820253848794
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  61.17668874859926,
+                  88.18992609486192
+                ],
+                "mean": 74.76982628171478
+              }
+            },
+            "elapsed_mse__minus__idle_elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.005106455208497218,
+                  -0.002410945890997418
+                ],
+                "mean": -0.0037644358215302987
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.720785763626955,
+                  1.1557314195015287
+                ],
+                "mean": 0.9361656942892469
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.24032475976972947,
+                  4.600700893046354
+                ],
+                "mean": 2.1639628317739223
+              }
+            },
+            "elapsed_row_metadata__minus__elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.007715485599987648,
+                  0.015426356573374099
+                ],
+                "mean": 0.011589722324359286
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.49082145124996407,
+                  0.20748432243287596
+                ],
+                "mean": -0.12042100898201369
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.509119795862969,
+                  3.599086291894219
+                ],
+                "mean": -0.22527345597667647
+              }
+            },
+            "elapsed_row_metadata__minus__idle_elapsed_row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.004316996695344822,
+                  -0.0019342267516180736
+                ],
+                "mean": -0.0031186269302416747
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.7970832973070135,
+                  1.1666143437387164
+                ],
+                "mean": 0.9804252082216793
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.2817560410922435,
+                  4.877627381554593
+                ],
+                "mean": 2.3488575177100124
+              }
+            },
+            "elapsed_signed_metadata__minus__elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.06003031013297733,
+                  0.07258817317637253
+                ],
+                "mean": 0.0662782818603489
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.3453034296276004,
+                  0.28986317529504696
+                ],
+                "mean": -0.009161453693036226
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -5.053078263094506,
+                  2.68793369652075
+                ],
+                "mean": -0.9163306544476768
+              }
+            },
+            "elapsed_signed_metadata__minus__idle_elapsed_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0005792891208632689,
+                  0.002899599992657409
+                ],
+                "mean": 0.001732116939544781
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.808315676113634,
+                  1.1945173779261147
+                ],
+                "mean": 1.0006566213312218
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.1863022972174271,
+                  4.322882378375968
+                ],
+                "mean": 2.016092660440446
+              }
+            },
+            "elapsed_signed_metadata__minus__tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.002712233137032305,
+                  0.003851848333261421
+                ],
+                "mean": 0.0005822592392004111
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  10.646364939689398,
+                  12.45404133019508
+                ],
+                "mean": 11.542832333685656
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  24.197845995017126,
+                  46.463048690837276
+                ],
+                "mean": 35.47874982040679
+              }
+            },
+            "idle_count_row_metadata__minus__idle_count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.010118829045565204,
+                  0.022102329909786132
+                ],
+                "mean": 0.016062437828050946
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.3619576282277449,
+                  2.970776627487041
+                ],
+                "mean": 1.3020461330256259
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -2.9889787276708346,
+                  19.393785493525154
+                ],
+                "mean": 8.21514550657346
+              }
+            },
+            "idle_count_signed_metadata__minus__idle_count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.15918823836423757,
+                  0.1744143389007556
+                ],
+                "mean": 0.16687259130478083
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.4837995916230208,
+                  3.5219296024120275
+                ],
+                "mean": 2.0163610718107394
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  2.503248123266212,
+                  27.833769260257682
+                ],
+                "mean": 14.930063143459858
+              }
+            },
+            "idle_count_signed_metadata__minus__idle_elapsed_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.032137647284299534,
+                  0.041043421615595266
+                ],
+                "mean": 0.036559300899504876
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  15.099553322626383,
+                  18.422336903586405
+                ],
+                "mean": 16.766026826133505
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  28.404225977013024,
+                  53.600053997260865
+                ],
+                "mean": 41.30716912174843
+              }
+            },
+            "idle_count_signed_metadata__minus__idle_tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.03152786418822173,
+                  0.04112772503767372
+                ],
+                "mean": 0.03634321939469487
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  25.949546271581006,
+                  29.172465540836683
+                ],
+                "mean": 27.554801341267023
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  61.041102019406225,
+                  87.96423163578655
+                ],
+                "mean": 74.53518636259473
+              }
+            },
+            "idle_elapsed_row_metadata__minus__idle_elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.007134802571968768,
+                  0.014745517327204681
+                ],
+                "mean": 0.010943913433070662
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.4347347236547807,
+                  0.0146454226690763
+                ],
+                "mean": -0.16468052291444613
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -3.794855991538112,
+                  2.273748046861187
+                ],
+                "mean": -0.4101681419127665
+              }
+            },
+            "idle_elapsed_signed_metadata__minus__idle_elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0544061769860988,
+                  0.06733203837423955
+                ],
+                "mean": 0.06078172909927382
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.3398211632630017,
+                  0.09511024268831975
+                ],
+                "mean": -0.07365238073501112
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -4.198225220586468,
+                  1.9084240492427282
+                ],
+                "mean": -0.7684604831142003
+              }
+            },
+            "idle_elapsed_signed_metadata__minus__idle_tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0036981862288392175,
+                  0.0031986034485972136
+                ],
+                "mean": -0.0002160815048100062
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  9.885534965818595,
+                  11.734124594518414
+                ],
+                "mean": 10.788774515133518
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  21.983395780871167,
+                  44.285147188219135
+                ],
+                "mean": 33.228017240846285
+              }
+            },
+            "idle_tokens_row_metadata__minus__idle_tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.006020069910546244,
+                  0.013646198051649438
+                ],
+                "mean": 0.00982831096650294
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.002424333649383939,
+                  0.11159255334301477
+                ],
+                "mean": 0.05169715313418877
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.9331620533851569,
+                  0.10423033332136199
+                ],
+                "mean": -0.3783043264254822
+              }
+            },
+            "idle_tokens_signed_metadata__minus__idle_tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.05575863798981122,
+                  0.06652195606795756
+                ],
+                "mean": 0.06108356732940656
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.028685120607999437,
+                  0.12461891070529846
+                ],
+                "mean": 0.071877735003401
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.3965829762688695,
+                  0.20943818619808988
+                ],
+                "mean": -0.5660535244120162
+              }
+            },
+            "tokens_mse__minus__idle_tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0030302920127636135,
+                  -0.00097871660334894
+                ],
+                "mean": -0.0019738269805742448
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.1913610085486784,
+                  0.28077777268105064
+                ],
+                "mean": 0.23391452582977967
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.6298222347217485,
+                  0.8415425765577269
+                ],
+                "mean": 0.1090152429021316
+              }
+            },
+            "tokens_row_metadata__minus__idle_tokens_row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0023668261482240106,
+                  -0.0002547669799822576
+                ],
+                "mean": -0.0013477177887004643
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.23297544749083834,
+                  0.3590668350277488
+                ],
+                "mean": 0.29428736582449444
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.2212058740961886,
+                  0.45172769116169825
+                ],
+                "mean": -0.3507858577522249
+              }
+            },
+            "tokens_row_metadata__minus__tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.006639567425808535,
+                  0.014391367699408205
+                ],
+                "mean": 0.01045442015837672
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.033047075351633426,
+                  0.19985226228285422
+                ],
+                "mean": 0.11206999312890353
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.6483945391732453,
+                  -0.14970002306084781
+                ],
+                "mean": -0.8381054270798387
+              }
+            },
+            "tokens_signed_metadata__minus__idle_tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -6.392632911835782e-05,
+                  0.002078636845314063
+                ],
+                "mean": 0.0009337761955343638
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.19495405527455276,
+                  0.3013721743818298
+                ],
+                "mean": 0.24659880277908197
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.9271510124573812,
+                  0.4330654662531188
+                ],
+                "mean": -0.23463991912005966
+              }
+            },
+            "tokens_signed_metadata__minus__tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0583621098963623,
+                  0.06981493583507649
+                ],
+                "mean": 0.06399117050551517
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.026059261761394448,
+                  0.14456597711505692
+                ],
+                "mean": 0.0845620119527033
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.898040555962915,
+                  -0.015598309836633668
+                ],
+                "mean": -0.9097086864342074
+              }
+            }
+          }
+        },
+        {
+          "means": {
+            "count_mse": {
+              "mean_service_ms": 625.4609911322098,
+              "mean_wait_ms": 361.97241814028644,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2063.8637587469484,
+              "tie_fraction": 0.47015380859375,
+              "two_idle_fraction": 0.1554107666015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "count_row_metadata": {
+              "mean_service_ms": 625.540550722847,
+              "mean_wait_ms": 361.9877538159345,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2070.0146302238113,
+              "tie_fraction": 0.469573974609375,
+              "two_idle_fraction": 0.15499114990234375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "count_signed_metadata": {
+              "mean_service_ms": 625.6941287416344,
+              "mean_wait_ms": 362.69464589121316,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2068.1692479398207,
+              "tie_fraction": 0.470916748046875,
+              "two_idle_fraction": 0.155120849609375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "elapsed_mse": {
+              "mean_service_ms": 625.4709044434013,
+              "mean_wait_ms": 342.36924991836725,
+              "occupied_while_peer_idle_fraction": 0.019989013671875,
+              "p95_ms": 2021.7040156749829,
+              "tie_fraction": 0.20794677734375,
+              "two_idle_fraction": 0.16187286376953125,
+              "wait_while_peer_idle_ms_per_arrival": 2.2381315536005566
+            },
+            "elapsed_row_metadata": {
+              "mean_service_ms": 625.4984355327682,
+              "mean_wait_ms": 342.7279769320261,
+              "occupied_while_peer_idle_fraction": 0.01981353759765625,
+              "p95_ms": 2023.6837751514363,
+              "tie_fraction": 0.207672119140625,
+              "two_idle_fraction": 0.16219329833984375,
+              "wait_while_peer_idle_ms_per_arrival": 2.2822108460179944
+            },
+            "elapsed_signed_metadata": {
+              "mean_service_ms": 625.579475486164,
+              "mean_wait_ms": 342.5469766028846,
+              "occupied_while_peer_idle_fraction": 0.0200347900390625,
+              "p95_ms": 2023.7680187329072,
+              "tie_fraction": 0.20766448974609375,
+              "two_idle_fraction": 0.16196441650390625,
+              "wait_while_peer_idle_ms_per_arrival": 2.2727913254943637
+            },
+            "idle_count_mse": {
+              "mean_service_ms": 625.4609911322098,
+              "mean_wait_ms": 361.97241814028644,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2063.8637587469484,
+              "tie_fraction": 0.47015380859375,
+              "two_idle_fraction": 0.1554107666015625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_count_row_metadata": {
+              "mean_service_ms": 625.540550722847,
+              "mean_wait_ms": 361.9877538159345,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2070.0146302238113,
+              "tie_fraction": 0.469573974609375,
+              "two_idle_fraction": 0.15499114990234375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_count_signed_metadata": {
+              "mean_service_ms": 625.6941287416344,
+              "mean_wait_ms": 362.69464589121316,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2068.1692479398207,
+              "tie_fraction": 0.470916748046875,
+              "two_idle_fraction": 0.155120849609375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_elapsed_mse": {
+              "mean_service_ms": 625.4723975977821,
+              "mean_wait_ms": 338.4725281048497,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2018.384118808833,
+              "tie_fraction": 0.17159271240234375,
+              "two_idle_fraction": 0.1638336181640625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_elapsed_row_metadata": {
+              "mean_service_ms": 625.4931079121018,
+              "mean_wait_ms": 338.65436057857795,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2019.367332868978,
+              "tie_fraction": 0.1714935302734375,
+              "two_idle_fraction": 0.16391754150390625,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_elapsed_signed_metadata": {
+              "mean_service_ms": 625.560095937294,
+              "mean_wait_ms": 338.46517988465513,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2020.93063487023,
+              "tie_fraction": 0.17154693603515625,
+              "two_idle_fraction": 0.1638641357421875,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_tokens_mse": {
+              "mean_service_ms": 625.4736126983947,
+              "mean_wait_ms": 332.9166621407512,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2001.5358553695196,
+              "tie_fraction": 0.1667022705078125,
+              "two_idle_fraction": 0.16638946533203125,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_tokens_row_metadata": {
+              "mean_service_ms": 625.4935304259795,
+              "mean_wait_ms": 332.9383698426339,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2000.7230325166997,
+              "tie_fraction": 0.16666412353515625,
+              "two_idle_fraction": 0.166351318359375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "idle_tokens_signed_metadata": {
+              "mean_service_ms": 625.5582719516296,
+              "mean_wait_ms": 332.99434224225524,
+              "occupied_while_peer_idle_fraction": 0.0,
+              "p95_ms": 2000.1627545105212,
+              "tie_fraction": 0.16664886474609375,
+              "two_idle_fraction": 0.16634368896484375,
+              "wait_while_peer_idle_ms_per_arrival": 0.0
+            },
+            "tokens_mse": {
+              "mean_service_ms": 625.4728978054313,
+              "mean_wait_ms": 333.66948511282624,
+              "occupied_while_peer_idle_fraction": 0.0060272216796875,
+              "p95_ms": 2003.2785847589662,
+              "tie_fraction": 0.17757415771484375,
+              "two_idle_fraction": 0.16594696044921875,
+              "wait_while_peer_idle_ms_per_arrival": 0.3338157855890429
+            },
+            "tokens_row_metadata": {
+              "mean_service_ms": 625.4960193424034,
+              "mean_wait_ms": 333.57689244912314,
+              "occupied_while_peer_idle_fraction": 0.00565338134765625,
+              "p95_ms": 2001.0432525397746,
+              "tie_fraction": 0.17768096923828125,
+              "two_idle_fraction": 0.1661224365234375,
+              "wait_while_peer_idle_ms_per_arrival": 0.29722453179062097
+            },
+            "tokens_signed_metadata": {
+              "mean_service_ms": 625.5636427973327,
+              "mean_wait_ms": 333.6571349294619,
+              "occupied_while_peer_idle_fraction": 0.0059356689453125,
+              "p95_ms": 2000.628420952432,
+              "tie_fraction": 0.17763519287109375,
+              "two_idle_fraction": 0.1660919189453125,
+              "wait_while_peer_idle_ms_per_arrival": 0.3045422229605925
+            }
+          },
+          "savings": {
+            "count_mse__minus__idle_count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "count_row_metadata__minus__count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.06040133492202693,
+                  0.09907419971770394
+                ],
+                "mean": 0.07955959063720108
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.7746245888631567,
+                  1.832981145268305
+                ],
+                "mean": 0.01533567564813021
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -6.698208982449148,
+                  18.869711332608325
+                ],
+                "mean": 6.1508714768631805
+              }
+            },
+            "count_row_metadata__minus__idle_count_row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "count_signed_metadata__minus__count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.21353069201221322,
+                  0.2525649432215751
+                ],
+                "mean": 0.23313760942459183
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.9492300797230114,
+                  2.4201427775426936
+                ],
+                "mean": 0.7222277509267441
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -9.51712952084682,
+                  19.78930163064552
+                ],
+                "mean": 4.305489192872599
+              }
+            },
+            "count_signed_metadata__minus__elapsed_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.10176683081502773,
+                  0.12706165340480421
+                ],
+                "mean": 0.11465325547027305
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  18.738517572455738,
+                  21.53982723758335
+                ],
+                "mean": 20.147669288328522
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  32.03737788278931,
+                  57.53734238565283
+                ],
+                "mean": 44.40122920691364
+              }
+            },
+            "count_signed_metadata__minus__idle_count_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              }
+            },
+            "count_signed_metadata__minus__tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.11721638078469518,
+                  0.14292745523604977
+                ],
+                "mean": 0.1304859443015971
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  27.554074416566255,
+                  30.577706720853573
+                ],
+                "mean": 29.037510961751252
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  53.826688407159295,
+                  82.1578564620735
+                ],
+                "mean": 67.54082698738885
+              }
+            },
+            "elapsed_mse__minus__idle_elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.00633384459658406,
+                  0.003404863996774974
+                ],
+                "mean": -0.0014931543808103243
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  3.5354134498321983,
+                  4.282411422029399
+                ],
+                "mean": 3.896721813517554
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  1.2895618135764895,
+                  5.684933614801688
+                ],
+                "mean": 3.3198968661498753
+              }
+            },
+            "elapsed_row_metadata__minus__elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.011993107828442895,
+                  0.04327804530717061
+                ],
+                "mean": 0.027531089366926054
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.1192407854202078,
+                  0.8456034118738451
+                ],
+                "mean": 0.3587270136588345
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -2.2593305135817094,
+                  6.606076827020839
+                ],
+                "mean": 1.9797594764535091
+              }
+            },
+            "elapsed_row_metadata__minus__idle_elapsed_row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.0006128954553541899,
+                  0.010085267309005629
+                ],
+                "mean": 0.005327620666507826
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  3.646441757066173,
+                  4.5280812461474085
+                ],
+                "mean": 4.07361635344813
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  1.8357735408069356,
+                  7.266024627178073
+                ],
+                "mean": 4.31644228245818
+              }
+            },
+            "elapsed_signed_metadata__minus__elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.09650114979640159,
+                  0.1205031955790511
+                ],
+                "mean": 0.10857104276276353
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.23916630422817842,
+                  0.6022069231635577
+                ],
+                "mean": 0.17772668451736928
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.1518226985354887,
+                  5.463046962279872
+                ],
+                "mean": 2.0640030579244595
+              }
+            },
+            "elapsed_signed_metadata__minus__idle_elapsed_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.013906952524564975,
+                  0.02496594555139535
+                ],
+                "mean": 0.019379548870084307
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  3.6823017192772785,
+                  4.514357112314173
+                ],
+                "mean": 4.081796718229507
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.22591591173505188,
+                  5.528663480922454
+                ],
+                "mean": 2.8373838626772425
+              }
+            },
+            "elapsed_signed_metadata__minus__tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.008559451317495359,
+                  0.022915290149968248
+                ],
+                "mean": 0.01583268883132405
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  8.119659402800941,
+                  9.658313187923603
+                ],
+                "mean": 8.889841673422735
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  15.713302756006081,
+                  30.318989342565057
+                ],
+                "mean": 23.13959778047522
+              }
+            },
+            "idle_count_row_metadata__minus__idle_count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.06040133492202693,
+                  0.09907419971770394
+                ],
+                "mean": 0.07955959063720108
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.7746245888631567,
+                  1.832981145268305
+                ],
+                "mean": 0.01533567564813021
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -6.698208982449148,
+                  18.869711332608325
+                ],
+                "mean": 6.1508714768631805
+              }
+            },
+            "idle_count_signed_metadata__minus__idle_count_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.21353069201221322,
+                  0.2525649432215751
+                ],
+                "mean": 0.23313760942459183
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.9492300797230114,
+                  2.4201427775426936
+                ],
+                "mean": 0.7222277509267441
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -9.51712952084682,
+                  19.78930163064552
+                ],
+                "mean": 4.305489192872599
+              }
+            },
+            "idle_count_signed_metadata__minus__idle_elapsed_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.11978729980000442,
+                  0.1478725286443609
+                ],
+                "mean": 0.13403280434035736
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  22.92219116172886,
+                  25.571451696201166
+                ],
+                "mean": 24.229466006558027
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  35.15804962108209,
+                  59.78925499896757
+                ],
+                "mean": 47.23861306959088
+              }
+            },
+            "idle_count_signed_metadata__minus__idle_tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.12190832452001703,
+                  0.14905963189782412
+                ],
+                "mean": 0.13585679000472872
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  28.190994297629604,
+                  31.275830083267607
+                ],
+                "mean": 29.700303648957934
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  54.19172915931318,
+                  82.68024378296106
+                ],
+                "mean": 68.00649342929964
+              }
+            },
+            "idle_elapsed_row_metadata__minus__idle_elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.005268452026754124,
+                  0.036268338474748994
+                ],
+                "mean": 0.020710314319607903
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.004163720293736903,
+                  0.3781041137615408
+                ],
+                "mean": 0.18183247372825884
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -2.612345070183013,
+                  5.344186957925432
+                ],
+                "mean": 0.9832140601452046
+              }
+            },
+            "idle_elapsed_signed_metadata__minus__idle_elapsed_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.07632584236288262,
+                  0.09894306684026652
+                ],
+                "mean": 0.0876983395118689
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.2259353415483765,
+                  0.1903637388050354
+                ],
+                "mean": -0.007348220194582922
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.566685720134579,
+                  7.909085829939915
+                ],
+                "mean": 2.5465160613970923
+              }
+            },
+            "idle_elapsed_signed_metadata__minus__idle_tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.005108734218110866,
+                  0.008595842767332319
+                ],
+                "mean": 0.0018239856643713637
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  4.801378098400302,
+                  6.133558660704686
+                ],
+                "mean": 5.470837642399907
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  12.567443760487187,
+                  29.560959134251313
+                ],
+                "mean": 20.767880359708762
+              }
+            },
+            "idle_tokens_row_metadata__minus__idle_tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.005142453870122888,
+                  0.035396113002504094
+                ],
+                "mean": 0.019917727584848777
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.05063337056746584,
+                  0.09630204723681922
+                ],
+                "mean": 0.021707701882693442
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -3.1390753066437767,
+                  1.388812916786645
+                ],
+                "mean": -0.8128228528197887
+              }
+            },
+            "idle_tokens_signed_metadata__minus__idle_tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.07484556146145187,
+                  0.09444709624721356
+                ],
+                "mean": 0.08465925323487333
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.020014408755471336,
+                  0.13763754294384473
+                ],
+                "mean": 0.07768010150400029
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -3.229088329057578,
+                  0.29324498204971916
+                ],
+                "mean": -1.373100858998395
+              }
+            },
+            "tokens_mse__minus__idle_tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.004235982096549629,
+                  0.002846417902205677
+                ],
+                "mean": -0.0007148929633853385
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.5821630757950474,
+                  0.9515770430337115
+                ],
+                "mean": 0.7528229720750104
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.03223846433260174,
+                  4.157939858228472
+                ],
+                "mean": 1.7427293894466303
+              }
+            },
+            "tokens_row_metadata__minus__idle_tokens_row_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.0007254166460085808,
+                  0.005688544761750824
+                ],
+                "mean": 0.0024889164237897887
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.5036741699255138,
+                  0.7927842545019974
+                ],
+                "mean": 0.6385226064891922
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.3766631668586886,
+                  2.148857886323946
+                ],
+                "mean": 0.3202200230747394
+              }
+            },
+            "tokens_row_metadata__minus__tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.007695893864612825,
+                  0.039132449955158445
+                ],
+                "mean": 0.023121536972023904
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.2662169062597242,
+                  0.07264575520243861
+                ],
+                "mean": -0.09259266370312469
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -5.31667954039447,
+                  0.5578093378828207
+                ],
+                "mean": -2.2353322191916796
+              }
+            },
+            "tokens_signed_metadata__minus__idle_tokens_signed_metadata": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.002592735830312343,
+                  0.008134036128048505
+                ],
+                "mean": 0.0053708457031316215
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.533495065208312,
+                  0.8096750946547313
+                ],
+                "mean": 0.6627926872066787
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -1.0494219751935805,
+                  2.243239995273154
+                ],
+                "mean": 0.4656664419107841
+              }
+            },
+            "tokens_signed_metadata__minus__tokens_mse": {
+              "mean_service_ms": {
+                "arrival_seed_bootstrap_95": [
+                  0.07947181865576596,
+                  0.10200949841575384
+                ],
+                "mean": 0.09074499190139029
+              },
+              "mean_wait_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -0.1949270711668902,
+                  0.15321948509822106
+                ],
+                "mean": -0.012350183364331357
+              },
+              "p95_ms": {
+                "arrival_seed_bootstrap_95": [
+                  -5.387190899893354,
+                  -0.32200488719151177
+                ],
+                "mean": -2.650163806534241
+              }
+            }
+          }
+        }
+      ],
+      "pooled": {
+        "means": {
+          "count_mse": {
+            "mean_service_ms": 584.6882080113112,
+            "mean_wait_ms": 346.748664696998,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1980.2171034861572,
+            "tie_fraction": 0.4674718520220588,
+            "two_idle_fraction": 0.15551174388212316,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "count_row_metadata": {
+            "mean_service_ms": 584.7341514622259,
+            "mean_wait_ms": 347.4452000265519,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1987.4608259199258,
+            "tie_fraction": 0.46673449348000917,
+            "two_idle_fraction": 0.1550153844496783,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "count_signed_metadata": {
+            "mean_service_ms": 584.8862641405548,
+            "mean_wait_ms": 348.15602185309865,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1990.1473671234585,
+            "tie_fraction": 0.46740273868336396,
+            "two_idle_fraction": 0.15490273868336396,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "elapsed_mse": {
+            "mean_service_ms": 584.7276909888932,
+            "mean_wait_ms": 330.2496073505839,
+            "occupied_while_peer_idle_fraction": 0.013861712287454043,
+            "p95_ms": 1947.9653335716673,
+            "tie_fraction": 0.1938018798828125,
+            "two_idle_fraction": 0.1615901273839614,
+            "wait_while_peer_idle_ms_per_arrival": 1.3627788512414705
+          },
+          "elapsed_row_metadata": {
+            "mean_service_ms": 584.7467825310023,
+            "mean_wait_ms": 330.35466776402114,
+            "occupied_while_peer_idle_fraction": 0.014033598058363971,
+            "p95_ms": 1948.7777226721284,
+            "tie_fraction": 0.19374937169692097,
+            "two_idle_fraction": 0.1617732328527114,
+            "wait_while_peer_idle_ms_per_arrival": 1.3904692982125082
+          },
+          "elapsed_signed_metadata": {
+            "mean_service_ms": 584.8138717464723,
+            "mean_wait_ms": 330.3283932560487,
+            "occupied_while_peer_idle_fraction": 0.014234655043658088,
+            "p95_ms": 1948.4515128995124,
+            "tie_fraction": 0.19374174230238972,
+            "two_idle_fraction": 0.16161301556755514,
+            "wait_while_peer_idle_ms_per_arrival": 1.3968889521428345
+          },
+          "idle_count_mse": {
+            "mean_service_ms": 584.6882080113112,
+            "mean_wait_ms": 346.748664696998,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1980.2171034861572,
+            "tie_fraction": 0.4674718520220588,
+            "two_idle_fraction": 0.15551174388212316,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_count_row_metadata": {
+            "mean_service_ms": 584.7341514622259,
+            "mean_wait_ms": 347.4452000265519,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1987.4608259199258,
+            "tie_fraction": 0.46673449348000917,
+            "two_idle_fraction": 0.1550153844496783,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_count_signed_metadata": {
+            "mean_service_ms": 584.8862641405548,
+            "mean_wait_ms": 348.15602185309865,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1990.1473671234585,
+            "tie_fraction": 0.46740273868336396,
+            "two_idle_fraction": 0.15490273868336396,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_elapsed_mse": {
+            "mean_service_ms": 584.7303865863896,
+            "mean_wait_ms": 327.9202387766578,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1945.25740178254,
+            "tie_fraction": 0.16758997300091913,
+            "two_idle_fraction": 0.16278345444623163,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_elapsed_row_metadata": {
+            "mean_service_ms": 584.745926453181,
+            "mean_wait_ms": 327.91862319333995,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1945.502942912184,
+            "tie_fraction": 0.16753522087545955,
+            "two_idle_fraction": 0.16284718232996323,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_elapsed_signed_metadata": {
+            "mean_service_ms": 584.8038349556831,
+            "mean_wait_ms": 327.8777883538242,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1946.0489302615488,
+            "tie_fraction": 0.167633056640625,
+            "two_idle_fraction": 0.16283820657169118,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_tokens_mse": {
+            "mean_service_ms": 584.7309129978233,
+            "mean_wait_ms": 319.51696410662043,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1919.630347352514,
+            "tie_fraction": 0.16685979506548712,
+            "two_idle_fraction": 0.16668027990004597,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_tokens_row_metadata": {
+            "mean_service_ms": 584.7454892695514,
+            "mean_wait_ms": 319.55454857681275,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1919.04756371955,
+            "tie_fraction": 0.1668256871840533,
+            "two_idle_fraction": 0.16664617201861212,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "idle_tokens_signed_metadata": {
+            "mean_service_ms": 584.8030910055788,
+            "mean_wait_ms": 319.5915723670359,
+            "occupied_while_peer_idle_fraction": 0.0,
+            "p95_ms": 1918.6845068471202,
+            "tie_fraction": 0.1667942720301011,
+            "two_idle_fraction": 0.16661834716796875,
+            "wait_while_peer_idle_ms_per_arrival": 0.0
+          },
+          "tokens_mse": {
+            "mean_service_ms": 584.7295316103803,
+            "mean_wait_ms": 319.995070842448,
+            "occupied_while_peer_idle_fraction": 0.004964940688189338,
+            "p95_ms": 1920.5081692526135,
+            "tie_fraction": 0.17620490579044118,
+            "two_idle_fraction": 0.16639933866613052,
+            "wait_while_peer_idle_ms_per_arrival": 0.21563190095760262
+          },
+          "tokens_row_metadata": {
+            "mean_service_ms": 584.7459470266863,
+            "mean_wait_ms": 320.0108289970677,
+            "occupied_while_peer_idle_fraction": 0.0049748140222886025,
+            "p95_ms": 1919.0125453351282,
+            "tie_fraction": 0.1762713264016544,
+            "two_idle_fraction": 0.16648191564223347,
+            "wait_while_peer_idle_ms_per_arrival": 0.20343389989362365
+          },
+          "tokens_signed_metadata": {
+            "mean_service_ms": 584.8061128144839,
+            "mean_wait_ms": 320.034027115428,
+            "occupied_while_peer_idle_fraction": 0.0051116943359375,
+            "p95_ms": 1918.7794228626028,
+            "tie_fraction": 0.17616900275735295,
+            "two_idle_fraction": 0.16641504624310663,
+            "wait_while_peer_idle_ms_per_arrival": 0.2064012035599977
+          }
+        },
+        "savings": {
+          "count_mse__minus__idle_count_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            }
+          },
+          "count_row_metadata__minus__count_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0364791600242492,
+                0.05560618024660554
+              ],
+              "mean": 0.04594345091471297
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.593454592557627,
+                1.9612645606502856
+              ],
+              "mean": 0.6965353295538601
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.3272587730353065,
+                15.496310414498883
+              ],
+              "mean": 7.24372243376861
+            }
+          },
+          "count_row_metadata__minus__idle_count_row_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            }
+          },
+          "count_signed_metadata__minus__count_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.1880176335464879,
+                0.20791554024102266
+              ],
+              "mean": 0.1980561292435148
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.25202756630777207,
+                2.5136450436459183
+              ],
+              "mean": 1.4073571561006308
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.29388504528767145,
+                20.973292559866714
+              ],
+              "mean": 9.930263637301145
+            }
+          },
+          "count_signed_metadata__minus__elapsed_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.06607546994148383,
+                0.07858844369778417
+              ],
+              "mean": 0.07239239408245979
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                16.650185052665556,
+                18.964301637777233
+              ],
+              "mean": 17.827628597049937
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                32.46062212582649,
+                51.00512134468697
+              ],
+              "mean": 41.69585422394591
+            }
+          },
+          "count_signed_metadata__minus__idle_count_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            }
+          },
+          "count_signed_metadata__minus__tokens_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.07360922510180776,
+                0.0863289219838034
+              ],
+              "mean": 0.08015132607089548
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                26.96744624038855,
+                29.293677392314862
+              ],
+              "mean": 28.121994737670683
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                60.18539561890537,
+                82.62753922813192
+              ],
+              "mean": 71.36794426085552
+            }
+          },
+          "elapsed_mse__minus__idle_elapsed_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.00496674381831137,
+                -0.0004225998769447086
+              ],
+              "mean": -0.0026955974964799623
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                2.133961746199646,
+                2.5358637954593553
+              ],
+              "mean": 2.3293685739260894
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.2745249237526626,
+                4.372491682621719
+              ],
+              "mean": 2.7079317891273185
+            }
+          },
+          "elapsed_row_metadata__minus__elapsed_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.011492964737033517,
+                0.026639628593124385
+              ],
+              "mean": 0.019091542109089588
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.19458864214824606,
+                0.39623708835446125
+              ],
+              "mean": 0.10506041343721373
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -2.063439889070979,
+                3.7103195793151396
+              ],
+              "mean": 0.8123891004610506
+            }
+          },
+          "elapsed_row_metadata__minus__idle_elapsed_row_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0014845647614529333,
+                0.0032355460397869074
+              ],
+              "mean": 0.0008560778211670339
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                2.219720635550039,
+                2.658400765506533
+              ],
+              "mean": 2.4360445706811906
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                1.6684875089103566,
+                5.066785165473912
+              ],
+              "mean": 3.274779759944476
+            }
+          },
+          "elapsed_signed_metadata__minus__elapsed_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.07986226423320844,
+                0.09236795227348095
+              ],
+              "mean": 0.08618075757912891
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.19842377236040065,
+                0.3501512876224576
+              ],
+              "mean": 0.07878590546479991
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.9444348915005805,
+                2.88735463011021
+              ],
+              "mean": 0.4861793278451252
+            }
+          },
+          "elapsed_signed_metadata__minus__idle_elapsed_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.007475445590876229,
+                0.012678870988265433
+              ],
+              "mean": 0.010036790789218486
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                2.2542076880042274,
+                2.6591849420360094
+              ],
+              "mean": 2.4506049022245318
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.6475715064531455,
+                4.059598523296897
+              ],
+              "mean": 2.4025826379636825
+            }
+          },
+          "elapsed_signed_metadata__minus__tokens_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0038457626786438494,
+                0.01152228149335288
+              ],
+              "mean": 0.007758931988435691
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                9.641321681382822,
+                10.941792767402196
+              ],
+              "mean": 10.294366140620749
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                22.83507343577829,
+                36.26137529146076
+              ],
+              "mean": 29.672090036909626
+            }
+          },
+          "idle_count_row_metadata__minus__idle_count_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0364791600242492,
+                0.05560618024660554
+              ],
+              "mean": 0.04594345091471297
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.593454592557627,
+                1.9612645606502856
+              ],
+              "mean": 0.6965353295538601
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.3272587730353065,
+                15.496310414498883
+              ],
+              "mean": 7.24372243376861
+            }
+          },
+          "idle_count_signed_metadata__minus__idle_count_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.1880176335464879,
+                0.20791554024102266
+              ],
+              "mean": 0.1980561292435148
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.25202756630777207,
+                2.5136450436459183
+              ],
+              "mean": 1.4073571561006308
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.29388504528767145,
+                20.973292559866714
+              ],
+              "mean": 9.930263637301145
+            }
+          },
+          "idle_count_signed_metadata__minus__idle_elapsed_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.07531469905679514,
+                0.08945930459886332
+              ],
+              "mean": 0.08242918487167827
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                19.121393002526087,
+                21.414081714726354
+              ],
+              "mean": 20.278233499274467
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                34.956024218493845,
+                53.06521189299027
+              ],
+              "mean": 44.09843686190959
+            }
+          },
+          "idle_count_signed_metadata__minus__idle_tokens_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0762012806890902,
+                0.08982666963979366
+              ],
+              "mean": 0.0831731349758833
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                27.39453002993637,
+                29.750035902694894
+              ],
+              "mean": 28.564449486062752
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                60.18911421701687,
+                82.75396563087995
+              ],
+              "mean": 71.46286027633819
+            }
+          },
+          "idle_elapsed_row_metadata__minus__idle_elapsed_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.00827162877083958,
+                0.022816322222564755
+              ],
+              "mean": 0.015539866791442591
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.1677353431288835,
+                0.1393661961662776
+              ],
+              "mean": -0.0016155833178874701
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -2.2977004576682147,
+                2.784395987403905
+              ],
+              "mean": 0.24554112964389319
+            }
+          },
+          "idle_elapsed_signed_metadata__minus__idle_elapsed_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.06750538485987993,
+                0.07932869179543624
+              ],
+              "mean": 0.07344836929343046
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.22111802767406513,
+                0.10267972671023518
+              ],
+              "mean": -0.04245042283364242
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.8865493123111188,
+                3.713022504053213
+              ],
+              "mean": 0.7915284790087611
+            }
+          },
+          "idle_elapsed_signed_metadata__minus__idle_tokens_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0031375327837455114,
+                0.004429181744031041
+              ],
+              "mean": 0.0007439501042050267
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                7.66786060899836,
+                8.915729635064457
+              ],
+              "mean": 8.286215986788285
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                20.15273398641805,
+                34.38614334160628
+              ],
+              "mean": 27.3644234144286
+            }
+          },
+          "idle_tokens_row_metadata__minus__idle_tokens_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.007688102584540602,
+                0.02158677749978226
+              ],
+              "mean": 0.014576271728087065
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.002382477201974641,
+                0.08517350447845384
+              ],
+              "mean": 0.03758447019230848
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.7365869266462413,
+                0.5312257978251814
+              ],
+              "mean": -0.5827836329639382
+            }
+          },
+          "idle_tokens_signed_metadata__minus__idle_tokens_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.06730106557683002,
+                0.0769526958333282
+              ],
+              "mean": 0.07217800775551986
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.04049262345267659,
+                0.1133244803132505
+              ],
+              "mean": 0.07460826041544832
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -1.9229277107054912,
+                -0.07015433792587492
+              ],
+              "mean": -0.9458405053938037
+            }
+          },
+          "tokens_mse__minus__idle_tokens_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0031298320749917783,
+                0.00039737358250970726
+              ],
+              "mean": -0.0013813874430539386
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.3889844231332111,
+                0.5790390741619258
+              ],
+              "mean": 0.47810673582753305
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.07106665694489231,
+                2.0874789084479404
+              ],
+              "mean": 0.8778219000995371
+            }
+          },
+          "tokens_row_metadata__minus__idle_tokens_row_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.0011833870283138649,
+                0.002060985548529359
+              ],
+              "mean": 0.0004577571348374221
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.38520433681995164,
+                0.534346069484977
+              ],
+              "mean": 0.4562804202549424
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.9901280561377449,
+                0.9779565629576636
+              ],
+              "mean": -0.03501838442188543
+            }
+          },
+          "tokens_row_metadata__minus__tokens_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.009172535055385556,
+                0.023865163303142582
+              ],
+              "mean": 0.016415416305978425
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.07643037111483983,
+                0.10425301613138323
+              ],
+              "mean": 0.015758154619717857
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -2.9125921935878574,
+                -0.17052133787602555
+              ],
+              "mean": -1.4956239174853607
+            }
+          },
+          "tokens_signed_metadata__minus__idle_tokens_signed_metadata": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0016258788894345066,
+                0.004361706255078612
+              ],
+              "mean": 0.0030218089049878216
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.37710765271868973,
+                0.5136581844893189
+              ],
+              "mean": 0.44245474839206755
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.7406422543720232,
+                1.0083054017759927
+              ],
+              "mean": 0.09491601548265649
+            }
+          },
+          "tokens_signed_metadata__minus__tokens_mse": {
+            "mean_service_ms": {
+              "arrival_seed_bootstrap_95": [
+                0.0707060141347025,
+                0.08227624538723455
+              ],
+              "mean": 0.07658120410356162
+            },
+            "mean_wait_ms": {
+              "arrival_seed_bootstrap_95": [
+                -0.04731312333129251,
+                0.11866847476398952
+              ],
+              "mean": 0.03895627297998283
+            },
+            "p95_ms": {
+              "arrival_seed_bootstrap_95": [
+                -3.060339788127753,
+                -0.5764445061586616
+              ],
+              "mean": -1.7287463900106843
+            }
+          }
+        }
+      }
+    }
+  },
+  "protocol": "23870384fd9ada3726633d81deb365b5079dbb9b0b061bc4127f5b5140038e53"
+}

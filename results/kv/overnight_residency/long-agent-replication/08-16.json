@@ -1,0 +1,218 @@
+{
+  "candidates": [
+    {
+      "chunk": 16,
+      "id": "01a3848723bf70f530f78b8c0c0322ffecb4147873d5dac105efadb002eda24c",
+      "length": 427,
+      "pos": 7,
+      "repo": "pydantic__pydantic",
+      "row": 4312,
+      "shard": 8,
+      "task": "pydantic__pydantic-3819",
+      "unit": "b82a92e0c2e11f048a5e5cee104dc62a4a4a386e2169f5694710367d37a8a9f6"
+    },
+    {
+      "chunk": 16,
+      "id": "2eddd8a52c642b15d4c428f2f5598ed874bbda4bedb8441ae719be84bc5edf11",
+      "length": 331,
+      "pos": 43,
+      "repo": "planetlabs__planet-client-python",
+      "row": 4161,
+      "shard": 8,
+      "task": "planetlabs__planet-client-python-713",
+      "unit": "cb7d381cc11c838dd98d9742101857399a36fe6d97de0de1524ecc00cf277e8c"
+    },
+    {
+      "chunk": 16,
+      "id": "4d2f15b6ddbe7bcf4d33c03430b8b63a8c1362902f424ce0c52488eed8f275bd",
+      "length": 1657,
+      "pos": 25,
+      "repo": "pydantic__pydantic",
+      "row": 4211,
+      "shard": 8,
+      "task": "pydantic__pydantic-1562",
+      "unit": "d064e8e9e64ee7925893e330e87b7908d0fa311d823494e54a642624975b9f8f"
+    },
+    {
+      "chunk": 16,
+      "id": "06c98bbadd503fb6c789771289743ab43f804c61be4b109d183192b16c23f41f",
+      "length": 738,
+      "pos": 33,
+      "repo": "planetlabs__planet-client-python",
+      "row": 4112,
+      "shard": 8,
+      "task": "planetlabs__planet-client-python-695",
+      "unit": "df89247cd6afff1502c2212353f4654f80e7a9ce84587f87b9117b660adc460e"
+    },
+    {
+      "chunk": 16,
+      "id": "0154d2349f87cf55422497ce7c4157374ec6812c1a6b2523668424714df5dee8",
+      "length": 1397,
+      "pos": 33,
+      "repo": "pydantic__pydantic",
+      "row": 4283,
+      "shard": 8,
+      "task": "pydantic__pydantic-3819",
+      "unit": "2facba8bad4c485d4e877bd34ad2f152779646122370dd052d6a228a2f175e02"
+    },
+    {
+      "chunk": 16,
+      "id": "7858b3cfdbfea3cd77ea4e7a2289d2d118b9ecb1d54e587ae8886f0c4ba00d19",
+      "length": 909,
+      "pos": 15,
+      "repo": "pydantic__pydantic",
+      "row": 4252,
+      "shard": 8,
+      "task": "pydantic__pydantic-2282",
+      "unit": "f98693a09eb23120d88c2a58fdf72774dd50fa5620e06b86d07939aece697bcc"
+    },
+    {
+      "chunk": 16,
+      "id": "31d0b32630c91f6603a459fd644e7ee5eb3317854e0a24a1536016ae2b6ca353",
+      "length": 236,
+      "pos": 93,
+      "repo": "pydantic__pydantic",
+      "row": 4178,
+      "shard": 8,
+      "task": "pydantic__pydantic-1321",
+      "unit": "2e3c7f6ce380cc654d7ff0391fe713f1ac0be0338ac9311d4079a5394eb9fae6"
+    },
+    {
+      "chunk": 16,
+      "id": "02f9f7b4eed13c95e25de7fa504d45db075549955ac7e206480bff317f3bbf34",
+      "length": 1333,
+      "pos": 91,
+      "repo": "pydantic__pydantic",
+      "row": 4254,
+      "shard": 8,
+      "task": "pydantic__pydantic-2282",
+      "unit": "b6752c4cffc22d8f882e8124222a9d0ce87827e7b73dcaffe8c35be31bc8ea43"
+    },
+    {
+      "chunk": 16,
+      "id": "565bd05f9960cab5f82dbfff5dc4aea21f52aed80de95fb04855ba675c436566",
+      "length": 1104,
+      "pos": 7,
+      "repo": "pypa__build",
+      "row": 4342,
+      "shard": 8,
+      "task": "pypa__build-318",
+      "unit": "0c4c2b364ab5944429a6a6facedac470f74149dabb922bb0e402dcfc1085a4b2"
+    }
+  ],
+  "chunk": 16,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2692,
+        "arrivals": 5752,
+        "distinct_origins": 28,
+        "outside_prefix": 28
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2692,
+        "arrivals": 5752,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 392,
+        "dual_changed": 55,
+        "outside_prefix": 185
+      },
+      "repositories": [
+        "planetlabs__planet-client-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "planetlabs__planet-client-python-695",
+        "planetlabs__planet-client-python-713",
+        "pydantic__pydantic-1321",
+        "pydantic__pydantic-1562",
+        "pydantic__pydantic-2282",
+        "pydantic__pydantic-3819"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2692,
+        "arrivals": 5752,
+        "distinct_origins": 6,
+        "outside_prefix": 6
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2692,
+        "arrivals": 5752,
+        "at_least_1024_rows": 26,
+        "distinct_origins": 398,
+        "dual_changed": 77,
+        "outside_prefix": 242
+      },
+      "repositories": [
+        "planetlabs__planet-client-python",
+        "pydantic__pydantic",
+        "pypa__build"
+      ],
+      "tasks": [
+        "planetlabs__planet-client-python-695",
+        "planetlabs__planet-client-python-713",
+        "pydantic__pydantic-1321",
+        "pydantic__pydantic-1562",
+        "pydantic__pydantic-2282",
+        "pydantic__pydantic-3819",
+        "pypa__build-318"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2692,
+        "arrivals": 5752,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 22,
+        "dual_changed": 2,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "planetlabs__planet-client-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "planetlabs__planet-client-python-713",
+        "pydantic__pydantic-1562"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2692,
+        "arrivals": 5752,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 265,
+        "dual_changed": 33,
+        "outside_prefix": 140
+      },
+      "repositories": [
+        "planetlabs__planet-client-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "planetlabs__planet-client-python-695",
+        "planetlabs__planet-client-python-713",
+        "pydantic__pydantic-1321",
+        "pydantic__pydantic-1562",
+        "pydantic__pydantic-2282",
+        "pydantic__pydantic-3819"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "f06e91da9e369adfe9c9a486265cba88a5f33f1d3f7888ccc0d7b05f2610c391",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

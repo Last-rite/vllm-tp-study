@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 1
+      },
+      "funnel": {
+        "arrivals": 5723,
+        "dense_near_full": 1274,
+        "dense_reusable_tokens": 1431744,
+        "eligible_span": 404,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 155,
+        "two_distinct_nontarget": 1,
+        "two_local_origins": 1
+      },
+      "peak_records_per_worker": [
+        7,
+        28
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "sdss__sdsstools-14"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 8,
+        "two_after_prefix": 29
+      },
+      "funnel": {
+        "arrivals": 5723,
+        "dense_near_full": 1274,
+        "dense_reusable_tokens": 1431744,
+        "eligible_span": 404,
+        "exact_history": 44,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 114,
+        "two_distinct_nontarget": 73,
+        "two_local_origins": 112
+      },
+      "peak_records_per_worker": [
+        12,
+        12
+      ],
+      "tasks": {
+        "changed_multi": [
+          "pydantic__pydantic-904",
+          "pytorch__ignite-1044"
+        ],
+        "two_after_prefix": [
+          "pydantic__pydantic-904",
+          "pytorch__ignite-1044",
+          "sdss__sdsstools-14",
+          "sec-edgar__sec-edgar-254",
+          "sunpy__sunpy-soar-24"
+        ]
+      }
+    }
+  },
+  "families": {
+    "4cede8744ab85bca2525f38dc23465ad72335f2255c1beae3198b2340539a7a8": {
+      "prior_count": 2,
+      "repo": "pytorch__ignite",
+      "task": "pytorch__ignite-1044",
+      "unit": "b642a706865cb329e315d80db0966f65e9ffd38e22524aff2d49b68da7687f0c"
+    },
+    "f3a9abefd74eace06791dd561cdc83ab2c5eca10c262bf646d21fbb7d39d51b8": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-904",
+      "unit": "c3b6f55bc915ea91cc9922c133bad59d1af97c35c0988a29a86cd44b8c5d8d17"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "2232ecfcfb8df95abb0e59b83d5c2e580edc40252d4dd1f38ff3dcc0c8558b46",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 15,
+  "shard": 7,
+  "trace_sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb",
+  "trajectories": 256
+}

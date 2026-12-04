@@ -1,0 +1,118 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 9012,
+        "dense_near_full": 2978,
+        "dense_reusable_tokens": 3111472,
+        "eligible_span": 1052,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 560,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 10,
+        "1": 12,
+        "2": 24
+      },
+      "changed_tasks": {
+        "0": [
+          "cunla__fakeredis-py-214",
+          "dapr__python-sdk-272",
+          "elcaminoreal__elcaminoreal-10",
+          "feature-engine__feature_engine-614",
+          "iris-hep__qastle-52"
+        ],
+        "1": [
+          "cunla__fakeredis-py-214",
+          "dapr__python-sdk-272",
+          "feature-engine__feature_engine-614",
+          "googleapis__google-resumable-media-python-343"
+        ],
+        "2": [
+          "cunla__fakeredis-py-214",
+          "dapr__python-sdk-272",
+          "feature-engine__feature_engine-614"
+        ]
+      },
+      "funnel": {
+        "arrivals": 9012,
+        "dense_near_full": 2978,
+        "dense_reusable_tokens": 3111472,
+        "eligible_span": 1052,
+        "exact_history": 173,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 419,
+        "two_distinct_nontarget": 226,
+        "two_local_origins": 440
+      }
+    }
+  },
+  "families": {
+    "02f896c7f34b2b5e960c87d448731876f3394f2ea86ca271e2ec916f41a1152b": {
+      "prior_count": 2,
+      "repo": "feature-engine__feature_engine",
+      "task": "feature-engine__feature_engine-614",
+      "unit": "666ae4b11ec0666b9edde335fe891e85c26d271126608c6ceb7481eb283680db"
+    },
+    "177929fe263de2b8b10b87b8ba9ed4a9f52c118d5824cda30ec52a367bb49fc0": {
+      "prior_count": 1,
+      "repo": "dapr__python-sdk",
+      "task": "dapr__python-sdk-272",
+      "unit": "a0cf4d93458ceb53e78e9d16621bcd7e559bc178480f4b744100a41e2b287269"
+    },
+    "1da9e4341730d0315f7093b105ebcfcda8ed5a045a34223c0db29210225bfea0": {
+      "prior_count": 2,
+      "repo": "cunla__fakeredis-py",
+      "task": "cunla__fakeredis-py-214",
+      "unit": "feffa02c976415ae6eabe6419ba50fec0ad5cdbf75bb174284195669c5ad2011"
+    },
+    "3e73a0af38df6da2dcaef727bacfcd7054609291d2375fc855c40dbc2993a42f": {
+      "prior_count": 1,
+      "repo": "feature-engine__feature_engine",
+      "task": "feature-engine__feature_engine-614",
+      "unit": "666ae4b11ec0666b9edde335fe891e85c26d271126608c6ceb7481eb283680db"
+    },
+    "9c44530ab22ced27b6eff18b9fec42b6b5109ee3884b4e0d5306ec167c6f2318": {
+      "prior_count": 2,
+      "repo": "dapr__python-sdk",
+      "task": "dapr__python-sdk-272",
+      "unit": "a0cf4d93458ceb53e78e9d16621bcd7e559bc178480f4b744100a41e2b287269"
+    },
+    "aa6baa4244b0cc0cdf67ea4899a4243eb3ed1455cc60b076242e06dc3d9f6dc6": {
+      "prior_count": 1,
+      "repo": "googleapis__google-resumable-media-python",
+      "task": "googleapis__google-resumable-media-python-343",
+      "unit": "01539310825d759ea4dc093759c4808498c139ad10ff00389594fcb04f0cff8b"
+    },
+    "f41cd1df914d01aee2eb3064dbee38eb61f79aab67d5b8cfd3a46d23da7d749a": {
+      "prior_count": 1,
+      "repo": "cunla__fakeredis-py",
+      "task": "cunla__fakeredis-py-214",
+      "unit": "feffa02c976415ae6eabe6419ba50fec0ad5cdbf75bb174284195669c5ad2011"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "99905ae4091122d6d881e4c3b5cf1b492c1d9ddd2f5ad180eea7c7667849b73d",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 13,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

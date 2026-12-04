@@ -1,0 +1,102 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8527,
+        "dense_near_full": 1653,
+        "dense_reusable_tokens": 1884320,
+        "eligible_span": 458,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 196,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 5,
+        "1": 11,
+        "2": 37
+      },
+      "changed_tasks": {
+        "0": [
+          "getsentry__responses-643",
+          "google__docker-explorer-57",
+          "horejsek__python-fastjsonschema-144"
+        ],
+        "1": [
+          "google__docker-explorer-57",
+          "horejsek__python-fastjsonschema-144",
+          "iterative__dvc-3524"
+        ],
+        "2": [
+          "horejsek__python-fastjsonschema-144",
+          "iterative__dvc-3524"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8527,
+        "dense_near_full": 1653,
+        "dense_reusable_tokens": 1884320,
+        "eligible_span": 458,
+        "exact_history": 57,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 166,
+        "two_distinct_nontarget": 131,
+        "two_local_origins": 148
+      }
+    }
+  },
+  "families": {
+    "04e1348c6ce5a96f0ed596268bc301a323171ed847d1b1c782c0d518f6e82f38": {
+      "prior_count": 2,
+      "repo": "horejsek__python-fastjsonschema",
+      "task": "horejsek__python-fastjsonschema-144",
+      "unit": "8de0aac68370f01ad17d10eb1ac7f1e0259dcb51485fa1a8ba5c019e79da280e"
+    },
+    "146c28767f8ea59e7892e07437ce7c2b3616c06b8362226cc3f1c66a99e924c7": {
+      "prior_count": 1,
+      "repo": "horejsek__python-fastjsonschema",
+      "task": "horejsek__python-fastjsonschema-144",
+      "unit": "8de0aac68370f01ad17d10eb1ac7f1e0259dcb51485fa1a8ba5c019e79da280e"
+    },
+    "16f8185c86427954b82049b36d2271ca64145adb5a688d0c6503ae8770c4432b": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3524",
+      "unit": "8cd631cc45cba46827e37ad94af7b113e4ec106b76b9842a863b1f2401e13f1c"
+    },
+    "5a1e80960de6da8cd3eb426560e2b7c93efc706a5bddab37cf8720c4f77318b4": {
+      "prior_count": 1,
+      "repo": "google__docker-explorer",
+      "task": "google__docker-explorer-57",
+      "unit": "69a294ace6bba0c998df7025ffe6cd7b4a499ab2d90fed9de78dc1903a787cf1"
+    },
+    "835e014aa42a60d99d9b8d8a6231b2043373d01c12b964021c4744273422ab25": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3524",
+      "unit": "8cd631cc45cba46827e37ad94af7b113e4ec106b76b9842a863b1f2401e13f1c"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "262362d2da21327586ba9c1955e812840dc11e1188e2a1fe8c899e581efdacf7",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 25,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

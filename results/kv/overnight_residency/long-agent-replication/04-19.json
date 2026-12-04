@@ -1,0 +1,222 @@
+{
+  "candidates": [
+    {
+      "chunk": 19,
+      "id": "005dff1071346211d0f29a78bb4ccaef10ba9d947910085b05778478bdb0cb4b",
+      "length": 856,
+      "pos": 23,
+      "repo": "dotmesh-io__dotscience-python",
+      "row": 5051,
+      "shard": 4,
+      "task": "dotmesh-io__dotscience-python-37",
+      "unit": "40696571e9df5393dcbdb91b601ec24de71f99f8682c55d0102c11f89e27c9a7"
+    },
+    {
+      "chunk": 19,
+      "id": "210c823058fbfd1b3cebd396dbd97584cfbd910e50cddd2fe1383feb4e3b764f",
+      "length": 1379,
+      "pos": 9,
+      "repo": "dotmesh-io__dotscience-python",
+      "row": 5040,
+      "shard": 4,
+      "task": "dotmesh-io__dotscience-python-37",
+      "unit": "3e819fccc977dc71a071a60c6ffc63287822ebafb070645e66bc2408dc4f593c"
+    },
+    {
+      "chunk": 19,
+      "id": "0151e8ba83f950a8dfa9a584eb34c8c3acf00d4b3b155141f4e18a4082eea6ec",
+      "length": 1185,
+      "pos": 7,
+      "repo": "aequitas__python-rflink",
+      "row": 4926,
+      "shard": 4,
+      "task": "aequitas__python-rflink-39",
+      "unit": "834a4ae1a73053ec5ed65975e310ff4a16cb63ff333288b818d68744c71c61b2"
+    },
+    {
+      "chunk": 19,
+      "id": "003b744f15984e71ce6f8d0581a956b2da41785b17cffa2ffc01909606d926d9",
+      "length": 612,
+      "pos": 205,
+      "repo": "eigenein__protobuf",
+      "row": 5105,
+      "shard": 4,
+      "task": "eigenein__protobuf-37",
+      "unit": "9bc2347113503eefeac0c9334d729aca51c67c9e38c54ab5cb7276626761689d"
+    },
+    {
+      "chunk": 19,
+      "id": "1cf6b4bab15ce0f78d27c2bb8c9725463b4b4f39c6beb6038768d659691a97c3",
+      "length": 886,
+      "pos": 9,
+      "repo": "adamchainz__time-machine",
+      "row": 4869,
+      "shard": 4,
+      "task": "adamchainz__time-machine-298",
+      "unit": "73b03ac7df51085365334a3dd09b48545948c1de4096fdce88caae6dee50726e"
+    },
+    {
+      "chunk": 19,
+      "id": "69214e9724e6df310735f309192a673086e5cee820dbefccbb42365ca8e828e3",
+      "length": 557,
+      "pos": 43,
+      "repo": "codingedward__flask-sieve",
+      "row": 5000,
+      "shard": 4,
+      "task": "codingedward__flask-sieve-31",
+      "unit": "35378452e2f814191225df88abb569958c95513049d55af90e265d0a10ce1ad8"
+    },
+    {
+      "chunk": 19,
+      "id": "a875f1fa84fa246f95b274907b1794020b3c5e4337d1066978c0eb9296e9fa73",
+      "length": 391,
+      "pos": 69,
+      "repo": "encode__uvicorn",
+      "row": 5117,
+      "shard": 4,
+      "task": "encode__uvicorn-114",
+      "unit": "570033628cfa8380bd9469e3ea6a8b57593e6aff598c046c5dacd1483c645f0f"
+    }
+  ],
+  "chunk": 19,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3025,
+        "arrivals": 6024,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 92,
+        "dual_changed": 44,
+        "outside_prefix": 89
+      },
+      "repositories": [
+        "dotmesh-io__dotscience-python"
+      ],
+      "tasks": [
+        "dotmesh-io__dotscience-python-37"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3025,
+        "arrivals": 6024,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 1015,
+        "dual_changed": 181,
+        "outside_prefix": 413
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "aequitas__python-rflink",
+        "codingedward__flask-sieve",
+        "dotmesh-io__dotscience-python",
+        "eigenein__protobuf"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-298",
+        "aequitas__python-rflink-39",
+        "codingedward__flask-sieve-31",
+        "dotmesh-io__dotscience-python-37",
+        "eigenein__protobuf-37"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3025,
+        "arrivals": 6024,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 28,
+        "dual_changed": 13,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "codingedward__flask-sieve",
+        "dotmesh-io__dotscience-python"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-298",
+        "codingedward__flask-sieve-31",
+        "dotmesh-io__dotscience-python-37"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3025,
+        "arrivals": 6024,
+        "at_least_1024_rows": 30,
+        "distinct_origins": 909,
+        "dual_changed": 173,
+        "outside_prefix": 412
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "aequitas__python-rflink",
+        "codingedward__flask-sieve",
+        "dotmesh-io__dotscience-python",
+        "eigenein__protobuf",
+        "encode__uvicorn"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-298",
+        "aequitas__python-rflink-39",
+        "codingedward__flask-sieve-31",
+        "dotmesh-io__dotscience-python-37",
+        "eigenein__protobuf-37",
+        "encode__uvicorn-114"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3025,
+        "arrivals": 6024,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 52,
+        "dual_changed": 18,
+        "outside_prefix": 52
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "aequitas__python-rflink",
+        "dotmesh-io__dotscience-python"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-54",
+        "aequitas__python-rflink-39",
+        "dotmesh-io__dotscience-python-37"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3025,
+        "arrivals": 6024,
+        "at_least_1024_rows": 29,
+        "distinct_origins": 741,
+        "dual_changed": 160,
+        "outside_prefix": 344
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "aequitas__python-rflink",
+        "agronholm__anyio",
+        "codingedward__flask-sieve",
+        "dotmesh-io__dotscience-python",
+        "eigenein__protobuf"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-298",
+        "aequitas__python-rflink-39",
+        "agronholm__anyio-703",
+        "codingedward__flask-sieve-31",
+        "dotmesh-io__dotscience-python-37",
+        "eigenein__protobuf-37"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "4e4f9e8db9032ac2ad16026b781d360392fc717e6b23579f9cc380d84602e6d8",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 4,
+  "source": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

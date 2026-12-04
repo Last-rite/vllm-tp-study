@@ -1,0 +1,163 @@
+{
+  "checks": 28032,
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "flags": [
+    "-O3",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "inputs": "deaf14698e8baf2b0196782e93ee131c0c34671b5dbe94997f7a06cc5ce33f80",
+  "machine": "x86_64",
+  "methods": {
+    "build_incoming_on_demand/certified_geometry": {
+      "fraction_no_lexical": 0.0,
+      "mean_lexical_terms": 5.397260273972603,
+      "mean_us": 792.2136529680365,
+      "p50_us": 474.533,
+      "p95_us": 2152.9616499999997,
+      "samples": 3504
+    },
+    "build_incoming_on_demand/full": {
+      "fraction_no_lexical": 0.0,
+      "mean_lexical_terms": 6.0,
+      "mean_us": 833.9254260844749,
+      "p50_us": 501.077,
+      "p95_us": 2255.7898999999998,
+      "samples": 3504
+    },
+    "build_incoming_on_demand/geometry_cascade": {
+      "fraction_no_lexical": 0.17123287671232876,
+      "mean_lexical_terms": 4.972602739726027,
+      "mean_us": 686.8928364726028,
+      "p50_us": 444.2705,
+      "p95_us": 2171.41875,
+      "samples": 3504
+    },
+    "build_incoming_on_demand/history_cascade": {
+      "fraction_no_lexical": 0.0,
+      "mean_lexical_terms": 6.0,
+      "mean_us": 832.2578567351597,
+      "p50_us": 501.297,
+      "p95_us": 2260.6542,
+      "samples": 3504
+    },
+    "existing_incoming_summary/certified_geometry": {
+      "fraction_no_lexical": 0.0,
+      "mean_lexical_terms": 5.397260273972603,
+      "mean_us": 200.66929651826484,
+      "p50_us": 135.0845,
+      "p95_us": 566.6672999999998,
+      "samples": 3504
+    },
+    "existing_incoming_summary/full": {
+      "fraction_no_lexical": 0.0,
+      "mean_lexical_terms": 6.0,
+      "mean_us": 240.89616866438357,
+      "p50_us": 163.7305,
+      "p95_us": 676.43305,
+      "samples": 3504
+    },
+    "existing_incoming_summary/geometry_cascade": {
+      "fraction_no_lexical": 0.17123287671232876,
+      "mean_lexical_terms": 4.972602739726027,
+      "mean_us": 192.40532334474884,
+      "p50_us": 125.9335,
+      "p95_us": 627.1750999999999,
+      "samples": 3504
+    },
+    "existing_incoming_summary/history_cascade": {
+      "fraction_no_lexical": 0.0,
+      "mean_lexical_terms": 6.0,
+      "mean_us": 236.66720234018266,
+      "p50_us": 159.638,
+      "p95_us": 676.7642999999999,
+      "samples": 3504
+    }
+  },
+  "order": "eight-arm Williams design, three cycles per request",
+  "pairs": {
+    "build_incoming_on_demand/certified_geometry-over-full": {
+      "block_05_95_us": [
+        19.048565068493144,
+        98.25185513698631
+      ],
+      "faster_blocks": 24,
+      "mean_us": 41.71177311643837,
+      "median_block_us": 25.70879452054797
+    },
+    "build_incoming_on_demand/geometry_cascade-over-full": {
+      "block_05_95_us": [
+        69.36488184931508,
+        360.03794931506866
+      ],
+      "faster_blocks": 24,
+      "mean_us": 147.03258961187217,
+      "median_block_us": 84.81835958904114
+    },
+    "build_incoming_on_demand/history_cascade-over-full": {
+      "block_05_95_us": [
+        -1.125743150684943,
+        4.986824999999958
+      ],
+      "faster_blocks": 18,
+      "mean_us": 1.667569349315066,
+      "median_block_us": 1.3807705479452466
+    },
+    "build_incoming_on_demand/history_cascade-over-geometry_cascade": {
+      "block_05_95_us": [
+        -360.3660078767125,
+        -67.94131986301373
+      ],
+      "faster_blocks": 0,
+      "mean_us": -145.36502026255712,
+      "median_block_us": -83.98004109589041
+    },
+    "existing_incoming_summary/certified_geometry-over-full": {
+      "block_05_95_us": [
+        18.74497876712329,
+        96.08773869863009
+      ],
+      "faster_blocks": 24,
+      "mean_us": 40.22687214611872,
+      "median_block_us": 26.171273972602748
+    },
+    "existing_incoming_summary/geometry_cascade-over-full": {
+      "block_05_95_us": [
+        25.20420787671233,
+        111.17396506849319
+      ],
+      "faster_blocks": 24,
+      "mean_us": 48.4908453196347,
+      "median_block_us": 31.536500000000004
+    },
+    "existing_incoming_summary/history_cascade-over-full": {
+      "block_05_95_us": [
+        0.8919999999999931,
+        8.107832876712338
+      ],
+      "faster_blocks": 24,
+      "mean_us": 4.2289663242009174,
+      "median_block_us": 4.159969178082193
+    },
+    "existing_incoming_summary/history_cascade-over-geometry_cascade": {
+      "block_05_95_us": [
+        -105.13209109589037,
+        -20.8203205479452
+      ],
+      "faster_blocks": 0,
+      "mean_us": -44.26187899543379,
+      "median_block_us": -26.74921575342465
+    }
+  },
+  "policy": "d56c163622fda12f38cd5d73599bf65a38bf9857970ee78059fa37d1d0d3a594",
+  "raw": "693110e407f36ee3024c879ebf97e7527808da2098f64bbeac9f842b4a7d210a",
+  "requested_core": 11,
+  "rounds": 24,
+  "source": "9828573eab5753eef532791245427b568a63b330c2a8cf1b6921810ebfbe6563",
+  "timer": "std::chrono::steady_clock",
+  "unit": "microseconds",
+  "warmup_rounds": 1
+}

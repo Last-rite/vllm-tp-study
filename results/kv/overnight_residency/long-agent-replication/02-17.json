@@ -1,0 +1,231 @@
+{
+  "candidates": [
+    {
+      "chunk": 17,
+      "id": "08b896f1c65219c51234c8e30f377e85de27496be83f1a49c1628b309f90b2f3",
+      "length": 1514,
+      "pos": 21,
+      "repo": "tobymao__sqlglot",
+      "row": 4436,
+      "shard": 2,
+      "task": "tobymao__sqlglot-2040",
+      "unit": "481a0c8b1059815971fda3002b18ad4d6b3fb7931b43d2f595f2b5628a57893c"
+    },
+    {
+      "chunk": 17,
+      "id": "0792e7c0f6570a4b740f3425a1284b96eb63cdef87962956099cf8ad198fcf8a",
+      "length": 447,
+      "pos": 15,
+      "repo": "stan-dev__pystan",
+      "row": 4380,
+      "shard": 2,
+      "task": "stan-dev__pystan-257",
+      "unit": "d634a2ffe4bc4f5997ec59f052c875875a8366a7b9d8f58ba5de0b13346d4b1d"
+    },
+    {
+      "chunk": 17,
+      "id": "3b86820de04fdfc1d38cc2a96087bb8b2e0b67875dd628fe7edde766c1cd2a48",
+      "length": 1177,
+      "pos": 27,
+      "repo": "zimeon__ocfl-py",
+      "row": 4589,
+      "shard": 2,
+      "task": "zimeon__ocfl-py-60",
+      "unit": "9b57758ebc66868b1dfc0f5fcad1f0492d24408fec315ab933d2abd28fb1c9d6"
+    },
+    {
+      "chunk": 17,
+      "id": "423591f433fe77d01b3826e3806528e90a15dbfb8dec6de0ba236f6128d63d77",
+      "length": 273,
+      "pos": 53,
+      "repo": "tobymao__sqlglot",
+      "row": 4512,
+      "shard": 2,
+      "task": "tobymao__sqlglot-3326",
+      "unit": "908dc4a7a1037c42333e48d6aff324b9382d6992b12fd8f6221f783a925b4911"
+    },
+    {
+      "chunk": 17,
+      "id": "e61f8ab1059a9dc20aef90d5c2b3360e19437f36c9106c538dc5448fd184b426",
+      "length": 1080,
+      "pos": 13,
+      "repo": "stan-dev__pystan",
+      "row": 4384,
+      "shard": 2,
+      "task": "stan-dev__pystan-257",
+      "unit": "ce8a8ea98a5c41abd387435d05df6819f3a8dcbf4bfacd6c94056bf9aa71394b"
+    },
+    {
+      "chunk": 17,
+      "id": "10ec60417e794f17e2eefd81c89b62d86f5295022a88648b75df6edf988c0901",
+      "length": 793,
+      "pos": 45,
+      "repo": "warpnet__salt-lint",
+      "row": 4530,
+      "shard": 2,
+      "task": "warpnet__salt-lint-231",
+      "unit": "78e58b1296f673cd478746784b97de264eaf3fa6e129dcbf2535c689bdf88a3f"
+    },
+    {
+      "chunk": 17,
+      "id": "05605006bed58e9fe9e7f44bedd024d22c8933c2a8861ee54f5bcbd648798817",
+      "length": 399,
+      "pos": 89,
+      "repo": "xCDAT__xcdat",
+      "row": 4537,
+      "shard": 2,
+      "task": "xCDAT__xcdat-241",
+      "unit": "45df2773ea4ca8cba2dc47ae60f7c76cfd4280117975ee76246d20c8da824df0"
+    },
+    {
+      "chunk": 17,
+      "id": "08127a181206f158682f2caf01b0356a8029a62664c2cfd7c5274eb3249c0f0f",
+      "length": 582,
+      "pos": 53,
+      "repo": "tonioo__sievelib",
+      "row": 4523,
+      "shard": 2,
+      "task": "tonioo__sievelib-97",
+      "unit": "864bac177f408c39c9d0f962c34e111e757961eade2017a2bce7f292125a2f8d"
+    }
+  ],
+  "chunk": 17,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3072,
+        "arrivals": 6501,
+        "at_least_1024_rows": 13,
+        "distinct_origins": 44,
+        "dual_changed": 14,
+        "outside_prefix": 38
+      },
+      "repositories": [
+        "stan-dev__pystan",
+        "tobymao__sqlglot",
+        "zimeon__ocfl-py"
+      ],
+      "tasks": [
+        "stan-dev__pystan-257",
+        "tobymao__sqlglot-2040",
+        "zimeon__ocfl-py-60"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3072,
+        "arrivals": 6501,
+        "at_least_1024_rows": 34,
+        "distinct_origins": 360,
+        "dual_changed": 59,
+        "outside_prefix": 197
+      },
+      "repositories": [
+        "stan-dev__pystan",
+        "tobymao__sqlglot",
+        "tonioo__sievelib",
+        "warpnet__salt-lint",
+        "xCDAT__xcdat",
+        "zimeon__ocfl-py"
+      ],
+      "tasks": [
+        "stan-dev__pystan-257",
+        "tobymao__sqlglot-2040",
+        "tobymao__sqlglot-3326",
+        "tonioo__sievelib-97",
+        "warpnet__salt-lint-231",
+        "xCDAT__xcdat-241",
+        "zimeon__ocfl-py-60"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3072,
+        "arrivals": 6501,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 11,
+        "dual_changed": 2,
+        "outside_prefix": 11
+      },
+      "repositories": [
+        "tobymao__sqlglot"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2040"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3072,
+        "arrivals": 6501,
+        "at_least_1024_rows": 33,
+        "distinct_origins": 280,
+        "dual_changed": 59,
+        "outside_prefix": 209
+      },
+      "repositories": [
+        "stan-dev__pystan",
+        "tobymao__sqlglot",
+        "tonioo__sievelib",
+        "warpnet__salt-lint",
+        "xCDAT__xcdat",
+        "zimeon__ocfl-py"
+      ],
+      "tasks": [
+        "stan-dev__pystan-257",
+        "tobymao__sqlglot-2040",
+        "tobymao__sqlglot-3326",
+        "tonioo__sievelib-97",
+        "warpnet__salt-lint-231",
+        "xCDAT__xcdat-241",
+        "zimeon__ocfl-py-60"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3072,
+        "arrivals": 6501,
+        "at_least_1024_rows": 7,
+        "distinct_origins": 36,
+        "dual_changed": 7,
+        "outside_prefix": 36
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "zimeon__ocfl-py"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2040",
+        "zimeon__ocfl-py-60"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3072,
+        "arrivals": 6501,
+        "at_least_1024_rows": 36,
+        "distinct_origins": 327,
+        "dual_changed": 50,
+        "outside_prefix": 179
+      },
+      "repositories": [
+        "tobymao__sqlglot",
+        "tonioo__sievelib",
+        "xCDAT__xcdat",
+        "zimeon__ocfl-py"
+      ],
+      "tasks": [
+        "tobymao__sqlglot-2040",
+        "tonioo__sievelib-97",
+        "xCDAT__xcdat-241",
+        "zimeon__ocfl-py-60"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "e3f2c4a1aa7e830d2b1a8665613b293376db53dfa0c34b25b20ec3e3481c7d2a",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 2,
+  "source": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

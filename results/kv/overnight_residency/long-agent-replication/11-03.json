@@ -1,0 +1,238 @@
+{
+  "candidates": [
+    {
+      "chunk": 3,
+      "id": "0f8277f228fcec176965d5d330ec78e7b6d5283d305f6903f002df5dac1d04e3",
+      "length": 885,
+      "pos": 15,
+      "repo": "adamchainz__time-machine",
+      "row": 846,
+      "shard": 11,
+      "task": "adamchainz__time-machine-433",
+      "unit": "076223e28a30969725cd61c5b79df1a9b3115b1ad6c5fc6e57354a66bdfe02a7"
+    },
+    {
+      "chunk": 3,
+      "id": "02199babba8f661291a47a72d37db7ef4f99126e5478bf09442eecd757c8aaed",
+      "length": 1205,
+      "pos": 71,
+      "repo": "adamchainz__time-machine",
+      "row": 787,
+      "shard": 11,
+      "task": "adamchainz__time-machine-433",
+      "unit": "eb19db6ba6cc0b47de9a78fc9fbf41a68f0a79595d683ce44259431ed3d12fe8"
+    },
+    {
+      "chunk": 3,
+      "id": "264ca777e826380eeab716993c7fce193b8179dd31787a1d9ccd3f570e6b9141",
+      "length": 577,
+      "pos": 69,
+      "repo": "awisu2__imagenatepy",
+      "row": 963,
+      "shard": 11,
+      "task": "awisu2__imagenatepy-3",
+      "unit": "e6ca7f31300e366e2e1f0b7f1f49dca2b6696b718e1d9fb3e422d52d8487ca1b"
+    },
+    {
+      "chunk": 3,
+      "id": "1518da7486f762c587e8cad8ad5431272ccc286519e42caede19b39b5bc284d5",
+      "length": 1111,
+      "pos": 5,
+      "repo": "bihealth__biomedsheets",
+      "row": 1002,
+      "shard": 11,
+      "task": "bihealth__biomedsheets-27",
+      "unit": "a86583cc8deccb7da800c778ebc79eb8d0fbb5e66f2328cb6b97c58bf72af92b"
+    },
+    {
+      "chunk": 3,
+      "id": "fbd44cf9c3d22ea98c90b8f204c4e7c6508e6d72357d28c837d0e4530d1daeef",
+      "length": 1040,
+      "pos": 15,
+      "repo": "adamchainz__apig-wsgi",
+      "row": 772,
+      "shard": 11,
+      "task": "adamchainz__apig-wsgi-93",
+      "unit": "e66f4e1b3ee11d044d677a507e45a2911048189c08ed024f1c1b3db12362c800"
+    },
+    {
+      "chunk": 3,
+      "id": "72ec33f504fc1092d835a6db6a1ec76b01831b1b353751f262bcf9dc716b4e2f",
+      "length": 1080,
+      "pos": 9,
+      "repo": "ateliedocodigo__py-healthcheck",
+      "row": 918,
+      "shard": 11,
+      "task": "ateliedocodigo__py-healthcheck-35",
+      "unit": "34bcdf489c8cf051c51c50e85e6569f1c06a9c2de68e219da7e155ed654938d2"
+    },
+    {
+      "chunk": 3,
+      "id": "3155b0be42d8ba55d98453ed28eb4f6e78d29ea6424df2bc93f7c17d6549a8b6",
+      "length": 914,
+      "pos": 15,
+      "repo": "ambv__retype",
+      "row": 880,
+      "shard": 11,
+      "task": "ambv__retype-3",
+      "unit": "7b04215d8bacd6f4653306b3a48cbe7cc4d10d26859658b7f638803087d6bc11"
+    },
+    {
+      "chunk": 3,
+      "id": "174eb568d5d2abfb5f11d34952757001b2f1b19082d18d25e3dbca80d2fe9995",
+      "length": 1190,
+      "pos": 23,
+      "repo": "ambv__retype",
+      "row": 891,
+      "shard": 11,
+      "task": "ambv__retype-3",
+      "unit": "e80577928ff012e89ef871a435dd36c056e85974f554fb362d27525d2882aa78"
+    },
+    {
+      "chunk": 3,
+      "id": "80f31964d4d01947f3a04aa15c3425e8bfc211ee01b35e9f7c98a7bb09436c53",
+      "length": 781,
+      "pos": 21,
+      "repo": "bihealth__biomedsheets",
+      "row": 1019,
+      "shard": 11,
+      "task": "bihealth__biomedsheets-27",
+      "unit": "aae59cf54acdc6caf9d71fcb5b53d7b5f157585319590404497c97bd25ef4d70"
+    }
+  ],
+  "chunk": 3,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 1958,
+        "arrivals": 6895,
+        "at_least_1024_rows": 25,
+        "distinct_origins": 121,
+        "dual_changed": 58,
+        "outside_prefix": 110
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "bihealth__biomedsheets"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-433",
+        "bihealth__biomedsheets-27"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 1958,
+        "arrivals": 6895,
+        "at_least_1024_rows": 42,
+        "distinct_origins": 289,
+        "dual_changed": 98,
+        "outside_prefix": 198
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "ambv__retype",
+        "awisu2__imagenatepy",
+        "bihealth__biomedsheets"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-433",
+        "ambv__retype-3",
+        "awisu2__imagenatepy-3",
+        "bihealth__biomedsheets-27"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 1958,
+        "arrivals": 6895,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 31,
+        "dual_changed": 4,
+        "outside_prefix": 22
+      },
+      "repositories": [
+        "awisu2__imagenatepy",
+        "bihealth__biomedsheets"
+      ],
+      "tasks": [
+        "awisu2__imagenatepy-3",
+        "bihealth__biomedsheets-27"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 1958,
+        "arrivals": 6895,
+        "at_least_1024_rows": 37,
+        "distinct_origins": 377,
+        "dual_changed": 98,
+        "outside_prefix": 233
+      },
+      "repositories": [
+        "adamchainz__apig-wsgi",
+        "adamchainz__time-machine",
+        "ambv__retype",
+        "ateliedocodigo__py-healthcheck",
+        "awisu2__imagenatepy",
+        "bihealth__biomedsheets"
+      ],
+      "tasks": [
+        "adamchainz__apig-wsgi-93",
+        "adamchainz__time-machine-433",
+        "ambv__retype-3",
+        "ateliedocodigo__py-healthcheck-35",
+        "awisu2__imagenatepy-3",
+        "bihealth__biomedsheets-27"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 1958,
+        "arrivals": 6895,
+        "at_least_1024_rows": 18,
+        "distinct_origins": 77,
+        "dual_changed": 37,
+        "outside_prefix": 77
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "ambv__retype",
+        "bihealth__biomedsheets"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-433",
+        "ambv__retype-3",
+        "bihealth__biomedsheets-27"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 1958,
+        "arrivals": 6895,
+        "at_least_1024_rows": 24,
+        "distinct_origins": 283,
+        "dual_changed": 88,
+        "outside_prefix": 179
+      },
+      "repositories": [
+        "adamchainz__time-machine",
+        "ambv__retype",
+        "awisu2__imagenatepy",
+        "bihealth__biomedsheets"
+      ],
+      "tasks": [
+        "adamchainz__time-machine-433",
+        "ambv__retype-3",
+        "awisu2__imagenatepy-3",
+        "bihealth__biomedsheets-27"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "f769b9992e26c614de2a8051df5296c28a9b3bd23771aa24b868a6b755d3677c",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

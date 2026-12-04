@@ -1,0 +1,119 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 1
+      },
+      "funnel": {
+        "arrivals": 5576,
+        "dense_near_full": 1168,
+        "dense_reusable_tokens": 1255488,
+        "eligible_span": 322,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 95,
+        "two_distinct_nontarget": 1,
+        "two_local_origins": 17
+      },
+      "peak_records_per_worker": [
+        12,
+        22
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "pydantic__pydantic-2567"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 1,
+        "K1-any": 1,
+        "K16-1": 1,
+        "K16-any": 1,
+        "K2-1": 1,
+        "K2-any": 1,
+        "K4-1": 1,
+        "K4-any": 1,
+        "K8-1": 1,
+        "K8-any": 1,
+        "changed_multi": 5,
+        "two_after_prefix": 24
+      },
+      "funnel": {
+        "arrivals": 5576,
+        "dense_near_full": 1168,
+        "dense_reusable_tokens": 1255488,
+        "eligible_span": 322,
+        "exact_history": 7,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 87,
+        "two_distinct_nontarget": 30,
+        "two_local_origins": 79
+      },
+      "peak_records_per_worker": [
+        9,
+        18
+      ],
+      "tasks": {
+        "K1-1": [
+          "mirumee__ariadne-266"
+        ],
+        "K1-any": [
+          "mirumee__ariadne-266"
+        ],
+        "K16-1": [
+          "mirumee__ariadne-266"
+        ],
+        "K16-any": [
+          "mirumee__ariadne-266"
+        ],
+        "K2-1": [
+          "mirumee__ariadne-266"
+        ],
+        "K2-any": [
+          "mirumee__ariadne-266"
+        ],
+        "K4-1": [
+          "mirumee__ariadne-266"
+        ],
+        "K4-any": [
+          "mirumee__ariadne-266"
+        ],
+        "K8-1": [
+          "mirumee__ariadne-266"
+        ],
+        "K8-any": [
+          "mirumee__ariadne-266"
+        ],
+        "changed_multi": [
+          "mgcth__mysgen-49"
+        ],
+        "two_after_prefix": [
+          "mgcth__mysgen-49",
+          "mirumee__ariadne-266",
+          "onesuper__pandasticsearch-30",
+          "palantir__python-language-server-146",
+          "pre-commit__pre-commit-1299"
+        ]
+      }
+    }
+  },
+  "families": {
+    "29f3eac33ad69b78423ac5b478dd992de6d6929e9c2ad85f5bda659d98ff2fe6": {
+      "prior_count": 2,
+      "repo": "mgcth__mysgen",
+      "task": "mgcth__mysgen-49",
+      "unit": "7692e9201e77862bc446673ae1ea595710bffc6243f11d05127cd23254a1c949"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "379326de7dd0a625d8b85b13ee6c2e621957a808b1f188769e8314f0d8f8ee96",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 10,
+  "shard": 8,
+  "trace_sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

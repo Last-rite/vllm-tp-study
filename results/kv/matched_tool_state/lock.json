@@ -1,0 +1,984 @@
+{
+  "batches": [
+    {
+      "name": "batch1.json.gz",
+      "sha": "204a54351a4522ca1969942af24e520f62b1626fbefdca1d894f469ac43c61cc",
+      "tasks": [
+        "MicroPyramid__forex-python-27/exact",
+        "MicroPyramid__forex-python-27/changed_A",
+        "MicroPyramid__forex-python-27/changed_B",
+        "MicroPyramid__forex-python-27/stable",
+        "MicroPyramid__forex-python-27/short",
+        "nose-devs__nose2-410/changed_B",
+        "nose-devs__nose2-410/exact",
+        "nose-devs__nose2-410/short",
+        "nose-devs__nose2-410/changed_A",
+        "nose-devs__nose2-410/stable",
+        "pylint-dev__astroid-1616/stable",
+        "pylint-dev__astroid-1616/changed_B",
+        "pylint-dev__astroid-1616/exact",
+        "pylint-dev__astroid-1616/short",
+        "pylint-dev__astroid-1616/changed_A"
+      ]
+    },
+    {
+      "name": "batch2.json.gz",
+      "sha": "56d416aa09032e65787f64081307549e9803cb3eee00a2cd624b2dc00567184b",
+      "tasks": [
+        "testing-cabal__systemfixtures-9/exact",
+        "testing-cabal__systemfixtures-9/short",
+        "testing-cabal__systemfixtures-9/changed_B",
+        "testing-cabal__systemfixtures-9/changed_A",
+        "testing-cabal__systemfixtures-9/stable",
+        "spdx__tools-python-467/short",
+        "spdx__tools-python-467/exact",
+        "spdx__tools-python-467/stable",
+        "spdx__tools-python-467/changed_B",
+        "spdx__tools-python-467/changed_A",
+        "akolar__ogn-lib-18/exact",
+        "akolar__ogn-lib-18/short",
+        "akolar__ogn-lib-18/stable",
+        "akolar__ogn-lib-18/changed_A",
+        "akolar__ogn-lib-18/changed_B"
+      ]
+    }
+  ],
+  "cohort": "b678fc059e1b201385163130e545e42873411d93c943587705bef6679e3e9961",
+  "curve": "2e37a3a25cd7a672a3932254df7de9392e95a835bef9b9dd229d85a19aa7f86c",
+  "fit": "e5c902ebeefd7eec5873497293d410cfc1783e3945e770ee3e445783f5646f1f",
+  "priors": "068b6a1a9398688227f41466735604cd1bd2754ea580ac052e055837e9414451",
+  "protocol": "381f9c99133f18951c11d5a5f530c23f746fe76b4219c15141a06a244775a24d",
+  "rows": [
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "forecast": {
+        "carry": [
+          46.52654839583332,
+          46.52654839583332
+        ],
+        "history": [
+          46.33895984375,
+          46.33895984375
+        ],
+        "metadata": [
+          44.976639218749995,
+          44.976639218749995
+        ]
+      },
+      "prior_fraction": [
+        0.15709969788519637,
+        0.15709969788519637
+      ],
+      "task": "MicroPyramid__forex-python-27/exact"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "forecast": {
+        "carry": [
+          46.76928126041667,
+          46.52654839583332
+        ],
+        "history": [
+          46.88383490104166,
+          46.33895984375
+        ],
+        "metadata": [
+          47.753066848958326,
+          44.976639218749995
+        ]
+      },
+      "prior_fraction": [
+        0.18429003021148035,
+        0.15709969788519637
+      ],
+      "task": "MicroPyramid__forex-python-27/changed_A"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "forecast": {
+        "carry": [
+          46.52654839583332,
+          46.76928126041667
+        ],
+        "history": [
+          46.33895984375,
+          46.88383490104166
+        ],
+        "metadata": [
+          44.976639218749995,
+          47.753066848958326
+        ]
+      },
+      "prior_fraction": [
+        0.15709969788519637,
+        0.18429003021148035
+      ],
+      "task": "MicroPyramid__forex-python-27/changed_B"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "forecast": {
+        "carry": [
+          46.52654839583332,
+          46.52654839583332
+        ],
+        "history": [
+          46.33895984375,
+          46.33895984375
+        ],
+        "metadata": [
+          44.976639218749995,
+          44.976639218749995
+        ]
+      },
+      "prior_fraction": [
+        0.15709969788519637,
+        0.15709969788519637
+      ],
+      "task": "MicroPyramid__forex-python-27/stable"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "MicroPyramid__forex-python-27",
+      "forecast": {
+        "carry": [
+          55.40081488020834,
+          55.40081488020834
+        ],
+        "history": [
+          55.40273239583333,
+          55.36902956770833
+        ],
+        "metadata": [
+          55.33237766145834,
+          54.90626904166667
+        ]
+      },
+      "prior_fraction": [
+        0.609375,
+        0.609375
+      ],
+      "task": "MicroPyramid__forex-python-27/short"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "forecast": {
+        "carry": [
+          46.69467731770834,
+          47.11723325
+        ],
+        "history": [
+          46.63119978125,
+          47.505774531250005
+        ],
+        "metadata": [
+          46.31018386458333,
+          49.38351328645833
+        ]
+      },
+      "prior_fraction": [
+        0.10423452768729642,
+        0.15960912052117263
+      ],
+      "task": "nose-devs__nose2-410/changed_B"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "forecast": {
+        "carry": [
+          46.69467731770834,
+          46.69467731770834
+        ],
+        "history": [
+          46.63119978125,
+          46.63119978125
+        ],
+        "metadata": [
+          46.31018386458333,
+          46.31018386458333
+        ]
+      },
+      "prior_fraction": [
+        0.10423452768729642,
+        0.10423452768729642
+      ],
+      "task": "nose-devs__nose2-410/exact"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "nose-devs__nose2-410",
+      "forecast": {
+        "carry": [
+          54.38296061458332,
+          54.80711958854167
+        ],
+        "history": [
+          54.46137438541666,
+          54.58943776041667
+        ],
+        "metadata": [
+          54.90626904166667,
+          55.464746328124996
+        ]
+      },
+      "prior_fraction": [
+        0.140625,
+        0.25
+      ],
+      "task": "nose-devs__nose2-410/short"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "forecast": {
+        "carry": [
+          47.11723325,
+          46.69467731770834
+        ],
+        "history": [
+          47.505774531250005,
+          46.63119978125
+        ],
+        "metadata": [
+          49.38351328645833,
+          46.31018386458333
+        ]
+      },
+      "prior_fraction": [
+        0.15960912052117263,
+        0.10423452768729642
+      ],
+      "task": "nose-devs__nose2-410/changed_A"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "forecast": {
+        "carry": [
+          46.69467731770834,
+          46.69467731770834
+        ],
+        "history": [
+          46.63119978125,
+          46.63119978125
+        ],
+        "metadata": [
+          46.31018386458333,
+          46.31018386458333
+        ]
+      },
+      "prior_fraction": [
+        0.10423452768729642,
+        0.10423452768729642
+      ],
+      "task": "nose-devs__nose2-410/stable"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "forecast": {
+        "carry": [
+          47.077567442708336,
+          47.077567442708336
+        ],
+        "history": [
+          47.4023026875,
+          47.4023026875
+        ],
+        "metadata": [
+          47.639872265625,
+          47.639872265625
+        ]
+      },
+      "prior_fraction": [
+        0.03345724907063197,
+        0.03345724907063197
+      ],
+      "task": "pylint-dev__astroid-1616/stable"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "forecast": {
+        "carry": [
+          47.077567442708336,
+          47.94085502604167
+        ],
+        "history": [
+          47.4023026875,
+          48.287518734375
+        ],
+        "metadata": [
+          47.639872265625,
+          50.366591166666666
+        ]
+      },
+      "prior_fraction": [
+        0.03345724907063197,
+        0.11524163568773234
+      ],
+      "task": "pylint-dev__astroid-1616/changed_B"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "forecast": {
+        "carry": [
+          47.077567442708336,
+          47.077567442708336
+        ],
+        "history": [
+          47.4023026875,
+          47.4023026875
+        ],
+        "metadata": [
+          47.639872265625,
+          47.639872265625
+        ]
+      },
+      "prior_fraction": [
+        0.03345724907063197,
+        0.03345724907063197
+      ],
+      "task": "pylint-dev__astroid-1616/exact"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "pylint-dev__astroid-1616",
+      "forecast": {
+        "carry": [
+          54.431244265625,
+          54.34216383333333
+        ],
+        "history": [
+          54.59335712499999,
+          54.406464437500006
+        ],
+        "metadata": [
+          55.39212638020833,
+          54.90626904166667
+        ]
+      },
+      "prior_fraction": [
+        0.1875,
+        0.109375
+      ],
+      "task": "pylint-dev__astroid-1616/short"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "forecast": {
+        "carry": [
+          47.94085502604167,
+          47.077567442708336
+        ],
+        "history": [
+          48.287518734375,
+          47.4023026875
+        ],
+        "metadata": [
+          50.366591166666666,
+          47.639872265625
+        ]
+      },
+      "prior_fraction": [
+        0.11524163568773234,
+        0.03345724907063197
+      ],
+      "task": "pylint-dev__astroid-1616/changed_A"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "forecast": {
+        "carry": [
+          46.816514000000005,
+          46.816514000000005
+        ],
+        "history": [
+          46.77375710416666,
+          46.77375710416666
+        ],
+        "metadata": [
+          46.36662702604167,
+          46.36662702604167
+        ]
+      },
+      "prior_fraction": [
+        0.11475409836065574,
+        0.11475409836065574
+      ],
+      "task": "testing-cabal__systemfixtures-9/exact"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "testing-cabal__systemfixtures-9",
+      "forecast": {
+        "carry": [
+          54.57282048958333,
+          54.80711958854167
+        ],
+        "history": [
+          54.58376121354166,
+          54.5801354375
+        ],
+        "metadata": [
+          54.90626904166667,
+          55.23165730208333
+        ]
+      },
+      "prior_fraction": [
+        0.265625,
+        0.25
+      ],
+      "task": "testing-cabal__systemfixtures-9/short"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "forecast": {
+        "carry": [
+          46.816514000000005,
+          46.777748546874996
+        ],
+        "history": [
+          46.77375710416666,
+          46.94754383333333
+        ],
+        "metadata": [
+          46.36662702604167,
+          48.35134056770833
+        ]
+      },
+      "prior_fraction": [
+        0.11475409836065574,
+        0.11147540983606558
+      ],
+      "task": "testing-cabal__systemfixtures-9/changed_B"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "forecast": {
+        "carry": [
+          46.777748546874996,
+          46.816514000000005
+        ],
+        "history": [
+          46.94754383333333,
+          46.77375710416666
+        ],
+        "metadata": [
+          48.35134056770833,
+          46.36662702604167
+        ]
+      },
+      "prior_fraction": [
+        0.11147540983606558,
+        0.11475409836065574
+      ],
+      "task": "testing-cabal__systemfixtures-9/changed_A"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "forecast": {
+        "carry": [
+          46.816514000000005,
+          46.816514000000005
+        ],
+        "history": [
+          46.77375710416666,
+          46.77375710416666
+        ],
+        "metadata": [
+          46.36662702604167,
+          46.36662702604167
+        ]
+      },
+      "prior_fraction": [
+        0.11475409836065574,
+        0.11475409836065574
+      ],
+      "task": "testing-cabal__systemfixtures-9/stable"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "spdx__tools-python-467",
+      "forecast": {
+        "carry": [
+          55.492278921875,
+          55.46461728645832
+        ],
+        "history": [
+          55.47121587499999,
+          55.43084778645832
+        ],
+        "metadata": [
+          55.400297619791665,
+          54.90626904166667
+        ]
+      },
+      "prior_fraction": [
+        0.671875,
+        0.65625
+      ],
+      "task": "spdx__tools-python-467/short"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "forecast": {
+        "carry": [
+          46.96783709895834,
+          46.96783709895834
+        ],
+        "history": [
+          46.60207273437499,
+          46.60207273437499
+        ],
+        "metadata": [
+          44.329344734375006,
+          44.329344734375006
+        ]
+      },
+      "prior_fraction": [
+        0.25142857142857145,
+        0.25142857142857145
+      ],
+      "task": "spdx__tools-python-467/exact"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "forecast": {
+        "carry": [
+          46.96783709895834,
+          46.96783709895834
+        ],
+        "history": [
+          46.60207273437499,
+          46.60207273437499
+        ],
+        "metadata": [
+          44.329344734375006,
+          44.329344734375006
+        ]
+      },
+      "prior_fraction": [
+        0.25142857142857145,
+        0.25142857142857145
+      ],
+      "task": "spdx__tools-python-467/stable"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "forecast": {
+        "carry": [
+          46.96783709895834,
+          47.93485363020833
+        ],
+        "history": [
+          46.60207273437499,
+          47.818992421875
+        ],
+        "metadata": [
+          44.329344734375006,
+          47.415505713541656
+        ]
+      },
+      "prior_fraction": [
+        0.25142857142857145,
+        0.32
+      ],
+      "task": "spdx__tools-python-467/changed_B"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "forecast": {
+        "carry": [
+          47.93485363020833,
+          46.96783709895834
+        ],
+        "history": [
+          47.818992421875,
+          46.60207273437499
+        ],
+        "metadata": [
+          47.415505713541656,
+          44.329344734375006
+        ]
+      },
+      "prior_fraction": [
+        0.32,
+        0.25142857142857145
+      ],
+      "task": "spdx__tools-python-467/changed_A"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "forecast": {
+        "carry": [
+          46.64461375,
+          46.64461375
+        ],
+        "history": [
+          46.47133916666667,
+          46.47133916666667
+        ],
+        "metadata": [
+          45.04333750520832,
+          45.04333750520832
+        ]
+      },
+      "prior_fraction": [
+        0.16463414634146342,
+        0.16463414634146342
+      ],
+      "task": "akolar__ogn-lib-18/exact"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "akolar__ogn-lib-18",
+      "forecast": {
+        "carry": [
+          54.431244265625,
+          54.45796179166666
+        ],
+        "history": [
+          54.53528896354167,
+          54.60356840625
+        ],
+        "metadata": [
+          54.90626904166667,
+          55.26633235416667
+        ]
+      },
+      "prior_fraction": [
+        0.1875,
+        0.203125
+      ],
+      "task": "akolar__ogn-lib-18/short"
+    },
+    {
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "forecast": {
+        "carry": [
+          46.64461375,
+          46.64461375
+        ],
+        "history": [
+          46.47133916666667,
+          46.47133916666667
+        ],
+        "metadata": [
+          45.04333750520832,
+          45.04333750520832
+        ]
+      },
+      "prior_fraction": [
+        0.16463414634146342,
+        0.16463414634146342
+      ],
+      "task": "akolar__ogn-lib-18/stable"
+    },
+    {
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "forecast": {
+        "carry": [
+          46.71623825520834,
+          46.64461375
+        ],
+        "history": [
+          46.71993489583334,
+          46.47133916666667
+        ],
+        "metadata": [
+          47.45271047395833,
+          45.04333750520832
+        ]
+      },
+      "prior_fraction": [
+        0.17378048780487804,
+        0.16463414634146342
+      ],
+      "task": "akolar__ogn-lib-18/changed_A"
+    },
+    {
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "forecast": {
+        "carry": [
+          46.64461375,
+          46.71623825520834
+        ],
+        "history": [
+          46.47133916666667,
+          46.71993489583334
+        ],
+        "metadata": [
+          45.04333750520832,
+          47.45271047395833
+        ]
+      },
+      "prior_fraction": [
+        0.16463414634146342,
+        0.17378048780487804
+      ],
+      "task": "akolar__ogn-lib-18/changed_B"
+    }
+  ],
+  "tau": 0.0005460154497995973
+}

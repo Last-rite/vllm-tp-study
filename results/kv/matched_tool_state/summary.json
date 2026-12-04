@@ -1,0 +1,1581 @@
+{
+  "aa_ms": 0.029145083333333172,
+  "changed_minus_stable_ms": {
+    "family_bootstrap_95": [
+      0.2342308750000015,
+      0.8544506666666667
+    ],
+    "loo_min": 0.4138491000000009,
+    "mean": 0.5316495208333342
+  },
+  "conditions": {
+    "changed_A": {
+      "aa_ms": 0.029025083333333274,
+      "abs_gap_ms": 0.5356942708333344,
+      "n": 6,
+      "oracle_ms": {
+        "family_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "signed_changed_minus_stable_ms": 0.5356942708333344
+    },
+    "changed_B": {
+      "aa_ms": 0.02926508333333307,
+      "abs_gap_ms": 0.5276047708333339,
+      "n": 6,
+      "oracle_ms": {
+        "family_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "signed_changed_minus_stable_ms": 0.5276047708333339
+    },
+    "exact": {
+      "aa_ms": 0.022607333333333795,
+      "abs_gap_ms": 0.012712791666667536,
+      "n": 6,
+      "oracle_ms": {
+        "family_bootstrap_95": [
+          -0.007879122916667099,
+          0.016605416666666557
+        ],
+        "mean": 0.0034399374999998975
+      },
+      "signed_changed_minus_stable_ms": null
+    },
+    "short": {
+      "aa_ms": 0.026324000000000087,
+      "abs_gap_ms": 0.06623014583333386,
+      "n": 6,
+      "oracle_ms": {
+        "family_bootstrap_95": [
+          -0.00807172916666632,
+          0.0
+        ],
+        "mean": -0.0032751041666666167
+      },
+      "signed_changed_minus_stable_ms": 0.06089118749999874
+    },
+    "stable": {
+      "aa_ms": 0.03139616666666593,
+      "abs_gap_ms": 0.008312937499998915,
+      "n": 6,
+      "oracle_ms": {
+        "family_bootstrap_95": [
+          -0.007784958333333296,
+          0.011285312500001421
+        ],
+        "mean": 0.00107927083333396
+      },
+      "signed_changed_minus_stable_ms": null
+    }
+  },
+  "dense_first": 60,
+  "dense_greedy": 41,
+  "families": [
+    {
+      "aa_ms": 0.03459050000000019,
+      "active_changed": 752,
+      "active_stable": 741,
+      "changed_minus_stable_ms": 0.1591218750000003,
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "oracle_ms": 0.0,
+      "same_direction": true,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "suffix_oracle_ms": 0.0,
+      "two_changed_minus_stable_ms": [
+        0.17738387499999675,
+        0.14085987500000385
+      ]
+    },
+    {
+      "aa_ms": 0.026445749999998824,
+      "active_changed": 717,
+      "active_stable": 708,
+      "changed_minus_stable_ms": 0.215966875000003,
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "oracle_ms": 0.0,
+      "same_direction": true,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "suffix_oracle_ms": 0.0,
+      "two_changed_minus_stable_ms": [
+        0.21362462500000134,
+        0.21830912500000466
+      ]
+    },
+    {
+      "aa_ms": 0.04099874999999997,
+      "active_changed": 753,
+      "active_stable": 721,
+      "changed_minus_stable_ms": 0.6941156249999985,
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "oracle_ms": 0.0,
+      "same_direction": true,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "suffix_oracle_ms": 0.0,
+      "two_changed_minus_stable_ms": [
+        0.7142575000000022,
+        0.6739737499999947
+      ]
+    },
+    {
+      "aa_ms": 0.016449999999998965,
+      "active_changed": 783,
+      "active_stable": 763,
+      "changed_minus_stable_ms": 0.9115116249999993,
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "oracle_ms": 0.0,
+      "same_direction": true,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "suffix_oracle_ms": 0.0,
+      "two_changed_minus_stable_ms": [
+        0.9454907499999976,
+        0.8775325000000009
+      ]
+    },
+    {
+      "aa_ms": 0.025559499999999957,
+      "active_changed": 772,
+      "active_stable": 741,
+      "changed_minus_stable_ms": 1.1206516250000007,
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "oracle_ms": 0.0,
+      "same_direction": true,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "suffix_oracle_ms": 0.0,
+      "two_changed_minus_stable_ms": [
+        1.087472125000005,
+        1.1538311249999964
+      ]
+    },
+    {
+      "aa_ms": 0.03082600000000113,
+      "active_changed": 742,
+      "active_stable": 739,
+      "changed_minus_stable_ms": 0.08852950000000348,
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "oracle_ms": 0.0,
+      "same_direction": true,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "suffix_oracle_ms": 0.0,
+      "two_changed_minus_stable_ms": [
+        0.07593675000000388,
+        0.10112225000000308
+      ]
+    }
+  ],
+  "headroom_gate": false,
+  "lock": "9ae07ea210eaf37a11097db486fcb4b50fa817e7eb6213d916cc7d5c5681bee9",
+  "long_saved_ms": {
+    "carry": {
+      "family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "history": {
+      "family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "metadata": {
+      "family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "suffix": {
+      "family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    }
+  },
+  "max_logit_error": 0.0,
+  "primary": {
+    "family_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "loo_min": 0.0,
+    "mean": 0.0
+  },
+  "ref_greedy": 60,
+  "rows": [
+    {
+      "aa_ms": 0.021456000000000586,
+      "active": [
+        693,
+        693
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.013853250000000372,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        44.504079374999996,
+        44.509924874999996
+      ],
+      "suffix_oracle_ms": -0.013853250000000372,
+      "task": "MicroPyramid__forex-python-27/exact"
+    },
+    {
+      "aa_ms": 0.05410800000000293,
+      "active": [
+        752,
+        741
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.676205124999996,
+        46.49882125
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "MicroPyramid__forex-python-27/changed_A"
+    },
+    {
+      "aa_ms": 0.01507299999999745,
+      "active": [
+        741,
+        752
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.495915624999995,
+        46.6367755
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "MicroPyramid__forex-python-27/changed_B"
+    },
+    {
+      "aa_ms": 0.026352500000001555,
+      "active": [
+        741,
+        741
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 331,
+      "family": "MicroPyramid__forex-python-27",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.013161999999999452,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.503390624999994,
+        46.500555
+      ],
+      "suffix_oracle_ms": -0.013161999999999452,
+      "task": "MicroPyramid__forex-python-27/stable"
+    },
+    {
+      "aa_ms": 0.022275999999997964,
+      "active": [
+        998,
+        996
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "MicroPyramid__forex-python-27",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        55.6269025,
+        55.547099625
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "MicroPyramid__forex-python-27/short"
+    },
+    {
+      "aa_ms": 0.04918400000000034,
+      "active": [
+        721,
+        753
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.07279175,
+        46.746765499999995
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "nose-devs__nose2-410/changed_B"
+    },
+    {
+      "aa_ms": 0.03425800000000123,
+      "active": [
+        717,
+        717
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.027409500000000087,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        45.97742125,
+        45.950011749999994
+      ],
+      "suffix_oracle_ms": 0.027409500000000087,
+      "task": "nose-devs__nose2-410/exact"
+    },
+    {
+      "aa_ms": 0.032552499999997764,
+      "active": [
+        962,
+        971
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "nose-devs__nose2-410",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        54.372562124999995,
+        54.544520999999996
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "nose-devs__nose2-410/short"
+    },
+    {
+      "aa_ms": 0.03281349999999961,
+      "active": [
+        753,
+        721
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.81845575,
+        46.104198249999996
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "nose-devs__nose2-410/changed_A"
+    },
+    {
+      "aa_ms": 0.025349000000002064,
+      "active": [
+        721,
+        721
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 307,
+      "family": "nose-devs__nose2-410",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.006420375000000256,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.068336374999994,
+        46.060152625
+      ],
+      "suffix_oracle_ms": -0.006420375000000256,
+      "task": "nose-devs__nose2-410/stable"
+    },
+    {
+      "aa_ms": 0.027811499999998546,
+      "active": [
+        763,
+        763
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.003982249999999965,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.961927124999995,
+        46.95800575
+      ],
+      "suffix_oracle_ms": -0.003982249999999965,
+      "task": "pylint-dev__astroid-1616/stable"
+    },
+    {
+      "aa_ms": 0.01967600000000047,
+      "active": [
+        763,
+        783
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.944894624999996,
+        47.822427125
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "pylint-dev__astroid-1616/changed_B"
+    },
+    {
+      "aa_ms": 0.011245999999999867,
+      "active": [
+        755,
+        755
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.01074537499999817,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.816374875,
+        46.8250065
+      ],
+      "suffix_oracle_ms": -0.01074537499999817,
+      "task": "pylint-dev__astroid-1616/exact"
+    },
+    {
+      "aa_ms": 0.02088799999999935,
+      "active": [
+        971,
+        966
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "pylint-dev__astroid-1616",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        54.519166,
+        54.436880125
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "pylint-dev__astroid-1616/short"
+    },
+    {
+      "aa_ms": 0.01322399999999746,
+      "active": [
+        783,
+        763
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 269,
+      "family": "pylint-dev__astroid-1616",
+      "job": "513631",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        47.923583625,
+        46.978092875
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "pylint-dev__astroid-1616/changed_A"
+    },
+    {
+      "aa_ms": 0.020809000000003408,
+      "active": [
+        719,
+        719
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.010670875000000635,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.082542124999996,
+        46.076651625
+      ],
+      "suffix_oracle_ms": -0.010670875000000635,
+      "task": "testing-cabal__systemfixtures-9/exact"
+    },
+    {
+      "aa_ms": 0.018472500000001446,
+      "active": [
+        972,
+        974
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "testing-cabal__systemfixtures-9",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.005260750000000591,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        54.640862,
+        54.64581225
+      ],
+      "suffix_oracle_ms": -0.005260750000000591,
+      "task": "testing-cabal__systemfixtures-9/short"
+    },
+    {
+      "aa_ms": 0.03348500000000243,
+      "active": [
+        739,
+        742
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.5755705,
+        46.67669275
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "testing-cabal__systemfixtures-9/changed_B"
+    },
+    {
+      "aa_ms": 0.02816699999999983,
+      "active": [
+        742,
+        739
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.6264165,
+        46.550479749999994
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "testing-cabal__systemfixtures-9/changed_A"
+    },
+    {
+      "aa_ms": 0.04949049999999744,
+      "active": [
+        739,
+        739
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 305,
+      "family": "testing-cabal__systemfixtures-9",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.004655125000000204,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.55875975,
+        46.55851825
+      ],
+      "suffix_oracle_ms": -0.004655125000000204,
+      "task": "testing-cabal__systemfixtures-9/stable"
+    },
+    {
+      "aa_ms": 0.03633150000000285,
+      "active": [
+        1001,
+        999
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "spdx__tools-python-467",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        55.739335749999995,
+        55.696969624999994
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "spdx__tools-python-467/short"
+    },
+    {
+      "aa_ms": 0.012289499999997844,
+      "active": [
+        674,
+        674
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.01562862499999973,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        44.27175375,
+        44.256125125
+      ],
+      "suffix_oracle_ms": 0.01562862499999973,
+      "task": "spdx__tools-python-467/exact"
+    },
+    {
+      "aa_ms": 0.04019749999999789,
+      "active": [
+        741,
+        741
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.013313125000001591,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.661583625,
+        46.648270499999995
+      ],
+      "suffix_oracle_ms": 0.013313125000001591,
+      "task": "spdx__tools-python-467/stable"
+    },
+    {
+      "aa_ms": 0.03457400000000277,
+      "active": [
+        741,
+        772
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        false
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        46.584390375,
+        47.738221499999995
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "spdx__tools-python-467/changed_B"
+    },
+    {
+      "aa_ms": 0.016544999999997145,
+      "active": [
+        772,
+        741
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 350,
+      "family": "spdx__tools-python-467",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        false,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        47.761313875,
+        46.673841749999994
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "spdx__tools-python-467/changed_A"
+    },
+    {
+      "aa_ms": 0.035585499999999826,
+      "active": [
+        696,
+        696
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "exact",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.012870999999998745,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        44.541705875,
+        44.528834875
+      ],
+      "suffix_oracle_ms": 0.012870999999998745,
+      "task": "akolar__ogn-lib-18/exact"
+    },
+    {
+      "aa_ms": 0.027423500000001155,
+      "active": [
+        966,
+        968
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "short",
+      "eligible": 64,
+      "family": "akolar__ogn-lib-18",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": -0.014389874999999108,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        54.509224875,
+        54.493207999999996
+      ],
+      "suffix_oracle_ms": -0.014389874999999108,
+      "task": "akolar__ogn-lib-18/short"
+    },
+    {
+      "aa_ms": 0.019175999999998083,
+      "active": [
+        708,
+        708
+      ],
+      "changed": null,
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "stable",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.021382250000002045,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        45.817167874999996,
+        45.79578562499999
+      ],
+      "suffix_oracle_ms": 0.021382250000002045,
+      "task": "akolar__ogn-lib-18/stable"
+    },
+    {
+      "aa_ms": 0.029293000000002678,
+      "active": [
+        717,
+        708
+      ],
+      "changed": "A",
+      "choices": {
+        "carry": 1,
+        "history": 1,
+        "metadata": 1,
+        "suffix": 1
+      },
+      "condition": "changed_A",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        45.98352525,
+        45.769900625
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "akolar__ogn-lib-18/changed_A"
+    },
+    {
+      "aa_ms": 0.02359849999999497,
+      "active": [
+        708,
+        717
+      ],
+      "changed": "B",
+      "choices": {
+        "carry": 0,
+        "history": 0,
+        "metadata": 0,
+        "suffix": 0
+      },
+      "condition": "changed_B",
+      "eligible": 328,
+      "family": "akolar__ogn-lib-18",
+      "job": "513634",
+      "matched_dense_first": [
+        true,
+        true
+      ],
+      "matched_dense_greedy": [
+        true,
+        true
+      ],
+      "matched_ref_greedy": [
+        true,
+        true
+      ],
+      "max_logit_error": 0.0,
+      "oracle_ms": 0.0,
+      "saved_ms": {
+        "carry": 0.0,
+        "history": 0.0,
+        "metadata": 0.0,
+        "suffix": 0.0
+      },
+      "service_ms": [
+        45.805054625,
+        46.02336375
+      ],
+      "suffix_oracle_ms": 0.0,
+      "task": "akolar__ogn-lib-18/changed_B"
+    }
+  ],
+  "same_direction": 6,
+  "suffix_oracle": {
+    "family_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "loo_min": 0.0,
+    "mean": 0.0
+  }
+}

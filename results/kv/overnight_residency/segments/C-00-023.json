@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 1
+      },
+      "funnel": {
+        "arrivals": 4699,
+        "dense_near_full": 958,
+        "dense_reusable_tokens": 1017792,
+        "eligible_span": 309,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 174,
+        "two_distinct_nontarget": 1,
+        "two_local_origins": 1
+      },
+      "peak_records_per_worker": [
+        20,
+        31
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "pydantic__pydantic-4399"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "K1-1": 2,
+        "K1-any": 2,
+        "K16-1": 5,
+        "K16-2": 1,
+        "K16-any": 6,
+        "K2-1": 4,
+        "K2-any": 4,
+        "K4-1": 4,
+        "K4-any": 4,
+        "K8-1": 4,
+        "K8-2": 1,
+        "K8-any": 5,
+        "changed_multi": 26,
+        "new_exact": 2,
+        "two_after_prefix": 42
+      },
+      "funnel": {
+        "arrivals": 4699,
+        "dense_near_full": 958,
+        "dense_reusable_tokens": 1017792,
+        "eligible_span": 309,
+        "exact_history": 42,
+        "exact_history_dense_miss": 2,
+        "residual": 2,
+        "sparse": 140,
+        "two_distinct_nontarget": 82,
+        "two_local_origins": 130
+      },
+      "peak_records_per_worker": [
+        16,
+        34
+      ],
+      "tasks": {
+        "K1-1": [
+          "numpy__numpy-financial-54"
+        ],
+        "K1-any": [
+          "numpy__numpy-financial-54"
+        ],
+        "K16-1": [
+          "numpy__numpy-financial-54"
+        ],
+        "K16-2": [
+          "numpy__numpy-financial-54"
+        ],
+        "K16-any": [
+          "numpy__numpy-financial-54"
+        ],
+        "K2-1": [
+          "numpy__numpy-financial-54"
+        ],
+        "K2-any": [
+          "numpy__numpy-financial-54"
+        ],
+        "K4-1": [
+          "numpy__numpy-financial-54"
+        ],
+        "K4-any": [
+          "numpy__numpy-financial-54"
+        ],
+        "K8-1": [
+          "numpy__numpy-financial-54"
+        ],
+        "K8-2": [
+          "numpy__numpy-financial-54"
+        ],
+        "K8-any": [
+          "numpy__numpy-financial-54"
+        ],
+        "changed_multi": [
+          "numpy__numpy-financial-54"
+        ],
+        "new_exact": [
+          "numpy__numpy-financial-54"
+        ],
+        "two_after_prefix": [
+          "mplanchard__pydecor-20",
+          "numpy__numpy-financial-54",
+          "pydantic__pydantic-4399"
+        ]
+      }
+    }
+  },
+  "families": {
+    "042799b7f59af5cf7d1de12400129a6b6d9595aa6923a91842d6493b42886adc": {
+      "prior_count": 2,
+      "repo": "numpy__numpy-financial",
+      "task": "numpy__numpy-financial-54",
+      "unit": "9cbf2f14e6ab7683933472fc6c290730540e5f442584a3d128147237a307eaef"
+    },
+    "7516ae85496a840772a0ea563d8d5787b3bed2dc97b3cc6ef44bc02157805f68": {
+      "prior_count": 2,
+      "repo": "numpy__numpy-financial",
+      "task": "numpy__numpy-financial-54",
+      "unit": "9cbf2f14e6ab7683933472fc6c290730540e5f442584a3d128147237a307eaef"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "3f4845bb34925fdccfa1d37aae0fbb8a009073e7575ccb3c42470034de903dc8",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 23,
+  "shard": 0,
+  "trace_sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+  "trajectories": 256
+}

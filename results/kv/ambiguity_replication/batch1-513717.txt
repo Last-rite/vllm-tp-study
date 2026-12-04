@@ -1,0 +1,31 @@
+kv_executor.py: OK
+kv_packed_prefill.py: OK
+kv_paired_run.py: OK
+paired_executor.sbatch: OK
+cases.json.gz: OK
+kv_handoff.json: OK
+model/config.json: OK
+model/generation_config.json: OK
+model/model-00001-of-00005.safetensors: OK
+model/model-00002-of-00005.safetensors: OK
+model/model-00003-of-00005.safetensors: OK
+model/model-00004-of-00005.safetensors: OK
+model/model-00005-of-00005.safetensors: OK
+model/model.safetensors.index.json: OK
+model/tokenizer.json: OK
+model/tokenizer_config.json: OK
+NVIDIA H100 80GB HBM3, 81559 MiB, 33, 345 MHz
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10275.30it/s]
+checked 0 target-01 rows [2, 4] pass True
+checked 1 influxdata__influxdb-client-python-502 rows [829, 829] pass True
+checked 2 iterative__dvc-5265 rows [657, 655] pass True
+checked 3 joke2k__faker-1991 rows [726, 692] pass True
+checked 4 PyCQA__flake8-bugbear-209 rows [709, 694] pass True
+checked 5 Textualize__textual-2580 rows [775, 725] pass True
+checked 6 pydantic__pydantic-4335 rows [812, 753] pass True
+checked 7 ilevkivskyi__typing_inspect-26 rows [797, 798] pass True
+checked 8 Parquery__pyicontract-lint-35 rows [839, 835] pass True
+checked 9 sqlfluff__sqlfluff-880 rows [734, 718] pass True
+checked 10 dlce-eva__python-nexus-27 rows [784, 807] pass True
+checked 11 level12__keg-elements-132 rows [905, 797] pass True
+checked 12 tobymao__sqlglot-2873 rows [852, 829] pass True

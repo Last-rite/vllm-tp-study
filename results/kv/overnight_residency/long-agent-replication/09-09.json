@@ -1,0 +1,273 @@
+{
+  "candidates": [
+    {
+      "chunk": 9,
+      "id": "342b1b0b7eb1cb487284e117b2b67be70c5f1ade72a0c720e282e9aab84425c7",
+      "length": 1052,
+      "pos": 19,
+      "repo": "bird-house__birdy",
+      "row": 2384,
+      "shard": 9,
+      "task": "bird-house__birdy-173",
+      "unit": "543bd970b558d80b4d9f97b7e59cba42bf1d3a9ed507d1d6957cbae7e58a9af6"
+    },
+    {
+      "chunk": 9,
+      "id": "016397296e178ec12179ac5a651d8275000585101919b0f365b0972695e3a2e0",
+      "length": 975,
+      "pos": 39,
+      "repo": "bird-house__birdy",
+      "row": 2387,
+      "shard": 9,
+      "task": "bird-house__birdy-173",
+      "unit": "33447b32068d9b5709f9e71373b74e22f2d7ab15edff7f613dbe2813ce8bbd82"
+    },
+    {
+      "chunk": 9,
+      "id": "1fe42318604d3873be084a4aa0516d79f28a5c1b0dc818ab53669e83855dd08b",
+      "length": 1050,
+      "pos": 31,
+      "repo": "ikamensh__flynt",
+      "row": 2530,
+      "shard": 9,
+      "task": "ikamensh__flynt-163",
+      "unit": "7c393f3d53998f842e2a1913deb711e08860549c3e2a85205725c94f2f823668"
+    },
+    {
+      "chunk": 9,
+      "id": "029658e5d792c21defeb4fb51d772a270a4d94c6088de405415b6ef0e64023e0",
+      "length": 919,
+      "pos": 31,
+      "repo": "ikamensh__flynt",
+      "row": 2557,
+      "shard": 9,
+      "task": "ikamensh__flynt-163",
+      "unit": "7a7084fdc885d1beee7647fd2814ab6f6a68f451448708a7883b90e40ca22a56"
+    },
+    {
+      "chunk": 9,
+      "id": "03f29d84883ca7adae3eb6acc0b681fc9d585531c72da6ef6a63b7a155d2e260",
+      "length": 228,
+      "pos": 55,
+      "repo": "dgasmith__opt_einsum",
+      "row": 2427,
+      "shard": 9,
+      "task": "dgasmith__opt_einsum-11",
+      "unit": "0cdd8b3291324cfa2989b6bed9d8092081b3386c5340b5ee5ffe3941d5ff3029"
+    },
+    {
+      "chunk": 9,
+      "id": "2de63e3dac56dc19686773d4b951f0fb81cca5440e71a5afad334fba174a8f95",
+      "length": 249,
+      "pos": 107,
+      "repo": "asphalt-framework__asphalt",
+      "row": 2314,
+      "shard": 9,
+      "task": "asphalt-framework__asphalt-50",
+      "unit": "8ac9cbb1765a3729c234ab8931642b929925ae8fbae3adc27a98df7ab5c6919e"
+    },
+    {
+      "chunk": 9,
+      "id": "d6eb8118a309a097676d35fc898be50180faca0e4c6f9ce33c2aa86a1a92ba2b",
+      "length": 853,
+      "pos": 71,
+      "repo": "collective__zpretty",
+      "row": 2419,
+      "shard": 9,
+      "task": "collective__zpretty-132",
+      "unit": "d9782e82a9e12e86be6c263892a5b6070763e2c6dec403d0101b807c5f786ed3"
+    },
+    {
+      "chunk": 9,
+      "id": "08c3879ce9904e33b48f0a8af9f081de80ef5d8e0cb55f71a3f0186040775d5f",
+      "length": 382,
+      "pos": 81,
+      "repo": "beetbox__beets",
+      "row": 2327,
+      "shard": 9,
+      "task": "beetbox__beets-2270",
+      "unit": "f2ace936346655aca3f5a710159dff52a9bf2339521cdd8b8f26434fa7e6fb27"
+    },
+    {
+      "chunk": 9,
+      "id": "415880f3e83049f31df340bc125095565aec65b41ea93128e7a49e12874f67ca",
+      "length": 316,
+      "pos": 99,
+      "repo": "facelessuser__pymdown-extensions",
+      "row": 2496,
+      "shard": 9,
+      "task": "facelessuser__pymdown-extensions-2245",
+      "unit": "79d124d8fec4bffc40ba86017816a34d97e59a33e0ed0b9dd82225220ecbc946"
+    },
+    {
+      "chunk": 9,
+      "id": "d78132a34142ff845594733635416f518549a22d848d9e678beab17bea380c20",
+      "length": 1247,
+      "pos": 25,
+      "repo": "collective__zpretty",
+      "row": 2408,
+      "shard": 9,
+      "task": "collective__zpretty-132",
+      "unit": "6ee1b14d8e7da8e4c895dc57472b23fe96e8c84cbf43412f7d71a3e31f4acfc7"
+    }
+  ],
+  "chunk": 9,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3506,
+        "arrivals": 7218,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 61,
+        "dual_changed": 24,
+        "outside_prefix": 40
+      },
+      "repositories": [
+        "bird-house__birdy",
+        "collective__zpretty",
+        "ikamensh__flynt"
+      ],
+      "tasks": [
+        "bird-house__birdy-173",
+        "collective__zpretty-132",
+        "ikamensh__flynt-163"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3506,
+        "arrivals": 7218,
+        "at_least_1024_rows": 26,
+        "distinct_origins": 716,
+        "dual_changed": 150,
+        "outside_prefix": 332
+      },
+      "repositories": [
+        "asphalt-framework__asphalt",
+        "beetbox__beets",
+        "bird-house__birdy",
+        "blairconrad__dicognito",
+        "collective__zpretty",
+        "dgasmith__opt_einsum",
+        "elastic__elasticsearch-dsl-py",
+        "ethereum__py_ecc",
+        "facelessuser__pymdown-extensions",
+        "ikamensh__flynt"
+      ],
+      "tasks": [
+        "asphalt-framework__asphalt-50",
+        "beetbox__beets-2270",
+        "bird-house__birdy-173",
+        "blairconrad__dicognito-65",
+        "collective__zpretty-132",
+        "dgasmith__opt_einsum-11",
+        "elastic__elasticsearch-dsl-py-759",
+        "ethereum__py_ecc-6",
+        "facelessuser__pymdown-extensions-2245",
+        "ikamensh__flynt-163"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3506,
+        "arrivals": 7218,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 31,
+        "dual_changed": 14,
+        "outside_prefix": 31
+      },
+      "repositories": [
+        "bird-house__birdy",
+        "ikamensh__flynt"
+      ],
+      "tasks": [
+        "bird-house__birdy-173",
+        "ikamensh__flynt-163"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3506,
+        "arrivals": 7218,
+        "at_least_1024_rows": 15,
+        "distinct_origins": 664,
+        "dual_changed": 133,
+        "outside_prefix": 359
+      },
+      "repositories": [
+        "asphalt-framework__asphalt",
+        "beetbox__beets",
+        "bird-house__birdy",
+        "collective__zpretty",
+        "dgasmith__opt_einsum",
+        "facelessuser__pymdown-extensions",
+        "ikamensh__flynt"
+      ],
+      "tasks": [
+        "asphalt-framework__asphalt-50",
+        "beetbox__beets-2270",
+        "bird-house__birdy-173",
+        "collective__zpretty-132",
+        "dgasmith__opt_einsum-11",
+        "facelessuser__pymdown-extensions-2245",
+        "ikamensh__flynt-163"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3506,
+        "arrivals": 7218,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 33,
+        "dual_changed": 13,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "ikamensh__flynt"
+      ],
+      "tasks": [
+        "ikamensh__flynt-163"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3506,
+        "arrivals": 7218,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 672,
+        "dual_changed": 128,
+        "outside_prefix": 308
+      },
+      "repositories": [
+        "asphalt-framework__asphalt",
+        "beetbox__beets",
+        "bird-house__birdy",
+        "blairconrad__dicognito",
+        "collective__zpretty",
+        "dgasmith__opt_einsum",
+        "elastic__elasticsearch-dsl-py",
+        "ethereum__py_ecc",
+        "facelessuser__pymdown-extensions",
+        "ikamensh__flynt"
+      ],
+      "tasks": [
+        "asphalt-framework__asphalt-50",
+        "beetbox__beets-2270",
+        "bird-house__birdy-173",
+        "blairconrad__dicognito-65",
+        "collective__zpretty-132",
+        "dgasmith__opt_einsum-11",
+        "elastic__elasticsearch-dsl-py-759",
+        "ethereum__py_ecc-6",
+        "facelessuser__pymdown-extensions-2245",
+        "ikamensh__flynt-163"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "c8e672cf945b940b4ac68f9d0d5dbcdeb16e44dad440ef6e69d3773e337a64df",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

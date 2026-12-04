@@ -1,0 +1,251 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "05074530a25162e57e248d9cfb6bf92c16bac26f8486e0173b89dcbdb2dcd5ec",
+      "length": 1055,
+      "pos": 5,
+      "repo": "numpy__numpydoc",
+      "row": 5221,
+      "shard": 9,
+      "task": "numpy__numpydoc-433",
+      "unit": "13e35c371f6e45704a6e80063b8b0c6ef370837e0cdcac3c912262818d749e76"
+    },
+    {
+      "chunk": 20,
+      "id": "03a5bbe0ce107a9a4d22b3723fe0ea04d38bf924d5ee824cb8e5b8cd40e2dc22",
+      "length": 402,
+      "pos": 15,
+      "repo": "numpy__numpydoc",
+      "row": 5226,
+      "shard": 9,
+      "task": "numpy__numpydoc-433",
+      "unit": "f0c3b43cb70ad388df031d105877a9ba0733a6ed42ba90cb7a2019e6dea43128"
+    },
+    {
+      "chunk": 20,
+      "id": "00f8d0c839d57ccfaa1ea2c154fc56644c6b1cf5e0f7481fe6e40951ed4b708f",
+      "length": 1244,
+      "pos": 15,
+      "repo": "litl__backoff",
+      "row": 5158,
+      "shard": 9,
+      "task": "litl__backoff-161",
+      "unit": "ccaf30b3bc49a0d50383b0740c7492a97a9ee4f2c5135e42b36e6d5b4aaef010"
+    },
+    {
+      "chunk": 20,
+      "id": "019f3c7a625af5b222378f7913d57323e9d1d474983b3905245e0fba2d18799b",
+      "length": 1387,
+      "pos": 17,
+      "repo": "pydantic__pydantic",
+      "row": 5352,
+      "shard": 9,
+      "task": "pydantic__pydantic-2794",
+      "unit": "8774faf010d57479fdc54083fe06f13a859b4923bbb2b41508e286772ffc66a7"
+    },
+    {
+      "chunk": 20,
+      "id": "0f475cf6255d91599dea67e66971ecdb783bc8110981d364d68e0417af05b722",
+      "length": 583,
+      "pos": 57,
+      "repo": "pydantic__pydantic",
+      "row": 5373,
+      "shard": 9,
+      "task": "pydantic__pydantic-3594",
+      "unit": "2e889b691bcea4951a0330e1d77a3ef9c189082fa0cab8b6a3209c87acd71e3e"
+    },
+    {
+      "chunk": 20,
+      "id": "197786bea2f4d707e64fe7f88f2126a6165d7abc70fac3713744dd4d7a0fa8a9",
+      "length": 691,
+      "pos": 29,
+      "repo": "pydantic__pydantic",
+      "row": 5333,
+      "shard": 9,
+      "task": "pydantic__pydantic-2794",
+      "unit": "a8db75118e992c9a2c58cec8f8484c561d4918efb91a788485ae529175d2aa57"
+    },
+    {
+      "chunk": 20,
+      "id": "530c7d8ea973f0dfa9950446fece7916f1fd3d6385f3dab1146b584943e226cd",
+      "length": 756,
+      "pos": 81,
+      "repo": "pvlib__pvlib-python",
+      "row": 5304,
+      "shard": 9,
+      "task": "pvlib__pvlib-python-1176",
+      "unit": "48f6dec3def8d51fb192ebb90e3d4cb0c8d8d20c4c4acaba570f143a703dca02"
+    },
+    {
+      "chunk": 20,
+      "id": "3730171a910ae9df147358806b6506b1133662d27333892bde7dff5a2a0c0acc",
+      "length": 822,
+      "pos": 43,
+      "repo": "matthewwithanm__python-markdownify",
+      "row": 5171,
+      "shard": 9,
+      "task": "matthewwithanm__python-markdownify-117",
+      "unit": "13a4a749d3b507ebd598364f11e36445c5db8ad6c16ca30ae7e6a94a101d2067"
+    },
+    {
+      "chunk": 20,
+      "id": "edf19a6c0693b06e1d132429e6eb135791ec87e347046718e6a4d8b79885ab19",
+      "length": 1179,
+      "pos": 43,
+      "repo": "mozilla__bleach",
+      "row": 5186,
+      "shard": 9,
+      "task": "mozilla__bleach-667",
+      "unit": "c9624ef7e4e586d1dbad9e913295639bd0d01b712d308715e705419f2664550a"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3130,
+        "arrivals": 5936,
+        "at_least_1024_rows": 39,
+        "distinct_origins": 128,
+        "dual_changed": 57,
+        "outside_prefix": 128
+      },
+      "repositories": [
+        "litl__backoff",
+        "mozilla__bleach",
+        "numpy__numpydoc",
+        "pvlib__pvlib-python"
+      ],
+      "tasks": [
+        "litl__backoff-161",
+        "mozilla__bleach-667",
+        "numpy__numpydoc-433",
+        "pvlib__pvlib-python-1176"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3130,
+        "arrivals": 5936,
+        "at_least_1024_rows": 79,
+        "distinct_origins": 860,
+        "dual_changed": 200,
+        "outside_prefix": 376
+      },
+      "repositories": [
+        "litl__backoff",
+        "matthewwithanm__python-markdownify",
+        "mozilla__bleach",
+        "numpy__numpydoc",
+        "pvlib__pvlib-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "litl__backoff-161",
+        "matthewwithanm__python-markdownify-117",
+        "mozilla__bleach-667",
+        "numpy__numpydoc-433",
+        "pvlib__pvlib-python-1176",
+        "pydantic__pydantic-2794",
+        "pydantic__pydantic-3594"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3130,
+        "arrivals": 5936,
+        "at_least_1024_rows": 2,
+        "distinct_origins": 7,
+        "dual_changed": 4,
+        "outside_prefix": 7
+      },
+      "repositories": [
+        "litl__backoff",
+        "pvlib__pvlib-python"
+      ],
+      "tasks": [
+        "litl__backoff-161",
+        "pvlib__pvlib-python-1176"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3130,
+        "arrivals": 5936,
+        "at_least_1024_rows": 92,
+        "distinct_origins": 883,
+        "dual_changed": 205,
+        "outside_prefix": 470
+      },
+      "repositories": [
+        "litl__backoff",
+        "matthewwithanm__python-markdownify",
+        "mozilla__bleach",
+        "numpy__numpydoc",
+        "pvlib__pvlib-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "litl__backoff-161",
+        "matthewwithanm__python-markdownify-117",
+        "mozilla__bleach-667",
+        "numpy__numpydoc-433",
+        "pvlib__pvlib-python-1176",
+        "pydantic__pydantic-2794",
+        "pydantic__pydantic-3594"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3130,
+        "arrivals": 5936,
+        "at_least_1024_rows": 38,
+        "distinct_origins": 121,
+        "dual_changed": 63,
+        "outside_prefix": 121
+      },
+      "repositories": [
+        "litl__backoff",
+        "mozilla__bleach",
+        "numpy__numpydoc"
+      ],
+      "tasks": [
+        "litl__backoff-161",
+        "mozilla__bleach-667",
+        "numpy__numpydoc-433"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3130,
+        "arrivals": 5936,
+        "at_least_1024_rows": 91,
+        "distinct_origins": 782,
+        "dual_changed": 185,
+        "outside_prefix": 385
+      },
+      "repositories": [
+        "litl__backoff",
+        "matthewwithanm__python-markdownify",
+        "mozilla__bleach",
+        "numpy__numpydoc",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "litl__backoff-161",
+        "matthewwithanm__python-markdownify-117",
+        "mozilla__bleach-667",
+        "numpy__numpydoc-433",
+        "pydantic__pydantic-2794",
+        "pydantic__pydantic-3594"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "41044b9f76d660913ca1ff641b77a2100bb98c5631b9b49b61004cfa97533120",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

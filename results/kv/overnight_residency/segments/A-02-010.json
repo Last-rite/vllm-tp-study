@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5403,
+        "dense_near_full": 1249,
+        "dense_reusable_tokens": 1410608,
+        "eligible_span": 356,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 67,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 6,
+        "2": 4
+      },
+      "changed_tasks": {
+        "0": [
+          "mgxd__etelemetry-client-4",
+          "miurahr__aqtinstall-510"
+        ],
+        "1": [
+          "mgxd__etelemetry-client-4",
+          "miurahr__aqtinstall-510"
+        ],
+        "2": [
+          "mgxd__etelemetry-client-4"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5403,
+        "dense_near_full": 1249,
+        "dense_reusable_tokens": 1410608,
+        "eligible_span": 356,
+        "exact_history": 8,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 47,
+        "two_distinct_nontarget": 21,
+        "two_local_origins": 34
+      }
+    }
+  },
+  "families": {
+    "3d0fef0853f61e6d5de8a00b1bdb9842964ea1d4fe1d7280e5354a72dbfeeeea": {
+      "prior_count": 2,
+      "repo": "mgxd__etelemetry-client",
+      "task": "mgxd__etelemetry-client-4",
+      "unit": "eb4ab243ce32deb57f723f2f04a8507e148b180d39708379d3fbd14e5d911ca0"
+    },
+    "58343c06dbe19210eff5ff435275a23472be8887621e4d5ef7391f044be51636": {
+      "prior_count": 1,
+      "repo": "mgxd__etelemetry-client",
+      "task": "mgxd__etelemetry-client-4",
+      "unit": "eb4ab243ce32deb57f723f2f04a8507e148b180d39708379d3fbd14e5d911ca0"
+    },
+    "666ef3f08808a72914a0d917305557242d218f3abedb63feab9138dd7d3716e3": {
+      "prior_count": 1,
+      "repo": "miurahr__aqtinstall",
+      "task": "miurahr__aqtinstall-510",
+      "unit": "536325a60f30ab89d569c4967cd87d08824d9f218c8d5349196526e9189bd680"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "4a6467016a5248797233ef2381f007c1673f463e1117ec527eb59210b422bb78",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 10,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 8812,
+        "dense_near_full": 2219,
+        "dense_reusable_tokens": 2377136,
+        "eligible_span": 589,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 329,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        27,
+        11
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 9,
+        "two_after_prefix": 29
+      },
+      "funnel": {
+        "arrivals": 8812,
+        "dense_near_full": 2219,
+        "dense_reusable_tokens": 2377136,
+        "eligible_span": 589,
+        "exact_history": 45,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 240,
+        "two_distinct_nontarget": 93,
+        "two_local_origins": 247
+      },
+      "peak_records_per_worker": [
+        20,
+        13
+      ],
+      "tasks": {
+        "changed_multi": [
+          "ikamensh__flynt-163"
+        ],
+        "two_after_prefix": [
+          "ikamensh__flynt-163",
+          "iterative__dvc-5064",
+          "marshmallow-code__apispec-672",
+          "pydantic__pydantic-3194",
+          "pydantic__pydantic-3907"
+        ]
+      }
+    }
+  },
+  "families": {
+    "01852313c510464537bdf286dde972c22d92e533756a160471ac2b3f81022e5f": {
+      "prior_count": 2,
+      "repo": "ikamensh__flynt",
+      "task": "ikamensh__flynt-163",
+      "unit": "83b5f099b077d72935507f6056656c53c46689c6372d2092250f41d2096982c0"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "1e514cea6b058aca90c8d729409ab7fbf89f0884a2272e90e8fbc42e42ba2891",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 10,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

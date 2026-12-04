@@ -1,0 +1,254 @@
+{
+  "interpretation": "Counterfactual convex mix at equal waits, distribution of deployment workloads unknown",
+  "paper_pairs": 32,
+  "policies": {
+    "carry_over_context_only": {
+      "points": {
+        "0": {
+          "mean_ms": -24.112929031249998,
+          "paper_interval_95_ms": [
+            -25.966415325781245,
+            -22.354717675000003
+          ]
+        },
+        "25": {
+          "mean_ms": -18.0846967734375,
+          "paper_interval_95_ms": [
+            -19.474811494335935,
+            -16.766038256250003
+          ]
+        },
+        "50": {
+          "mean_ms": -12.056464515624999,
+          "paper_interval_95_ms": [
+            -12.983207662890623,
+            -11.177358837500002
+          ]
+        },
+        "75": {
+          "mean_ms": -6.028232257812499,
+          "paper_interval_95_ms": [
+            -6.491603831445311,
+            -5.588679418750001
+          ]
+        },
+        "100": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "threshold": null
+    },
+    "carry_over_metadata": {
+      "points": {
+        "0": {
+          "mean_ms": -12.6185,
+          "paper_interval_95_ms": [
+            -17.309541439843752,
+            -8.035826294921876
+          ]
+        },
+        "25": {
+          "mean_ms": -6.36805817578125,
+          "paper_interval_95_ms": [
+            -8.82186658076172,
+            -3.9963155921875
+          ]
+        },
+        "50": {
+          "mean_ms": -0.11761635156250017,
+          "paper_interval_95_ms": [
+            -0.7652998425781257,
+            0.4567134697265617
+          ]
+        },
+        "75": {
+          "mean_ms": 6.132825472656249,
+          "paper_interval_95_ms": [
+            3.9523783125976557,
+            8.412954043261717
+          ]
+        },
+        "100": {
+          "mean_ms": 12.383267296874997,
+          "paper_interval_95_ms": [
+            8.040426618359374,
+            16.865074194140625
+          ]
+        }
+      },
+      "threshold": {
+        "conditional_interval_95": [
+          0.4804228176960315,
+          0.5302108515764613
+        ],
+        "share_bootstrap_with_matching_crossing": 1.0,
+        "stable_fraction_at_zero": 0.5047043215051923
+      }
+    },
+    "context_only_over_context_only": {
+      "points": {
+        "0": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "25": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "50": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "75": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "100": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "threshold": null
+    },
+    "context_only_over_metadata": {
+      "points": {
+        "0": {
+          "mean_ms": 11.49442903125,
+          "paper_interval_95_ms": [
+            7.347005862890625,
+            15.608599450781247
+          ]
+        },
+        "25": {
+          "mean_ms": 11.71663859765625,
+          "paper_interval_95_ms": [
+            9.640066154003904,
+            13.791003213183592
+          ]
+        },
+        "50": {
+          "mean_ms": 11.938848164062499,
+          "paper_interval_95_ms": [
+            11.204955303320311,
+            12.700997373828125
+          ]
+        },
+        "75": {
+          "mean_ms": 12.16105773046875,
+          "paper_interval_95_ms": [
+            9.861011012402342,
+            14.586997268554686
+          ]
+        },
+        "100": {
+          "mean_ms": 12.383267296874997,
+          "paper_interval_95_ms": [
+            8.040426618359374,
+            16.865074194140625
+          ]
+        }
+      },
+      "threshold": null
+    },
+    "selective_history_over_context_only": {
+      "points": {
+        "0": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "25": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "50": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "75": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        },
+        "100": {
+          "mean_ms": 0.0,
+          "paper_interval_95_ms": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "threshold": null
+    },
+    "selective_history_over_metadata": {
+      "points": {
+        "0": {
+          "mean_ms": 11.49442903125,
+          "paper_interval_95_ms": [
+            7.347005862890625,
+            15.608599450781247
+          ]
+        },
+        "25": {
+          "mean_ms": 11.71663859765625,
+          "paper_interval_95_ms": [
+            9.640066154003904,
+            13.791003213183592
+          ]
+        },
+        "50": {
+          "mean_ms": 11.938848164062499,
+          "paper_interval_95_ms": [
+            11.204955303320311,
+            12.700997373828125
+          ]
+        },
+        "75": {
+          "mean_ms": 12.16105773046875,
+          "paper_interval_95_ms": [
+            9.861011012402342,
+            14.586997268554686
+          ]
+        },
+        "100": {
+          "mean_ms": 12.383267296874997,
+          "paper_interval_95_ms": [
+            8.040426618359374,
+            16.865074194140625
+          ]
+        }
+      },
+      "threshold": null
+    }
+  },
+  "source": "fa1ca20345ada4418811043c85bd01a2eb45537a7183bc3f7958bc118f99df8f"
+}

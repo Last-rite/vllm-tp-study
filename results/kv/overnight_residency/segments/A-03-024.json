@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 5332,
+        "dense_near_full": 1050,
+        "dense_reusable_tokens": 1170224,
+        "eligible_span": 283,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 142,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 2,
+        "2": 2
+      },
+      "changed_tasks": {
+        "0": [
+          "smarie__python-makefun-97"
+        ],
+        "1": [
+          "spacetelescope__tweakwcs-136",
+          "stfc__PSyclone-1138"
+        ],
+        "2": [
+          "stfc__PSyclone-1138"
+        ]
+      },
+      "funnel": {
+        "arrivals": 5332,
+        "dense_near_full": 1050,
+        "dense_reusable_tokens": 1170224,
+        "eligible_span": 283,
+        "exact_history": 6,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 74,
+        "two_distinct_nontarget": 11,
+        "two_local_origins": 68
+      }
+    }
+  },
+  "families": {
+    "33d25954c3fc7a7318b7a28ee2b6ff3f4ec612f73bbe30ddad029e70439b627a": {
+      "prior_count": 2,
+      "repo": "stfc__PSyclone",
+      "task": "stfc__PSyclone-1138",
+      "unit": "2f4f61c47610bc579166005729f2d0e03e81777ce3c0bd3305c883cabcc10956"
+    },
+    "48071e4ba9aaf70ef29bc257d603e50897783233d2c240684d0e31224caa0955": {
+      "prior_count": 1,
+      "repo": "stfc__PSyclone",
+      "task": "stfc__PSyclone-1138",
+      "unit": "2f4f61c47610bc579166005729f2d0e03e81777ce3c0bd3305c883cabcc10956"
+    },
+    "718bd1d146af31c301c9d02e23d7a200d4789f24aa1ba051d7d55af76d06784c": {
+      "prior_count": 1,
+      "repo": "spacetelescope__tweakwcs",
+      "task": "spacetelescope__tweakwcs-136",
+      "unit": "03b6e78c57d066a857527c86010dc6bf956126a51502ab71c0a6511a9cd85cd6"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "11f4433fd23eccd5a80f3821b8f050eadc21a1953b59820044a11ec6db2d53f1",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 24,
+  "shard": 3,
+  "trace_sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

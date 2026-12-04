@@ -1,0 +1,102 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 8535,
+        "dense_near_full": 2555,
+        "dense_reusable_tokens": 2749248,
+        "eligible_span": 485,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 194,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 10,
+        "2": 25
+      },
+      "changed_tasks": {
+        "0": [
+          "4degrees__clique-26",
+          "tobymao__sqlglot-2873",
+          "tryolabs__norfair-198"
+        ],
+        "1": [
+          "4degrees__clique-26",
+          "tobymao__sqlglot-2873",
+          "wireservice__agate-excel-25"
+        ],
+        "2": [
+          "tobymao__sqlglot-2873",
+          "wireservice__agate-excel-25"
+        ]
+      },
+      "funnel": {
+        "arrivals": 8535,
+        "dense_near_full": 2555,
+        "dense_reusable_tokens": 2749248,
+        "eligible_span": 485,
+        "exact_history": 19,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 151,
+        "two_distinct_nontarget": 59,
+        "two_local_origins": 119
+      }
+    }
+  },
+  "families": {
+    "038a47d058789f500fbe633ff8a2a17dca495d9d3ffeffb44420de69c7934725": {
+      "prior_count": 2,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-2873",
+      "unit": "0ddf10ad28e9faf896415304a347ee12a67896be060d177cf534dd49efe0cafc"
+    },
+    "1435ae5a990439b10b350a8774e7e937f0ad972734f317ec932b2b311ba77da4": {
+      "prior_count": 1,
+      "repo": "tobymao__sqlglot",
+      "task": "tobymao__sqlglot-2873",
+      "unit": "02e434bc64890882b1303351c0520a246a1cdb9b7a9d9d36ab9252aafd1f94ad"
+    },
+    "18c2f2f5a30cb7cd0afa8aa024fa42aa6236a96a0883d410eb2331e26c18928a": {
+      "prior_count": 1,
+      "repo": "wireservice__agate-excel",
+      "task": "wireservice__agate-excel-25",
+      "unit": "2dd585d3b13d3fde8441c2b0c1007991c1a8680eec54b3571ca7980646a43839"
+    },
+    "905eafc54cef4a1c5a2304de815e23cfac9ee9ede0932a1b5394a59cba072378": {
+      "prior_count": 2,
+      "repo": "wireservice__agate-excel",
+      "task": "wireservice__agate-excel-25",
+      "unit": "2dd585d3b13d3fde8441c2b0c1007991c1a8680eec54b3571ca7980646a43839"
+    },
+    "dfbc3f73693784fce9740684150068ac2605ace51a47c8494892386da87ae0ff": {
+      "prior_count": 1,
+      "repo": "4degrees__clique",
+      "task": "4degrees__clique-26",
+      "unit": "678a9416eae105b9c3f9695718f921f908cecb55933c61855c4be41b4a290461"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "691bc2bdedf6b56833ec4ba0be392cf6f1c0731a5fe20ea60250eb57df21857e",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 18,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

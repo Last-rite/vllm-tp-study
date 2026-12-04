@@ -1,0 +1,401 @@
+{
+  "fixed_placement_mode": {
+    "missing": 5,
+    "missing_mean_saving_for_full_mean_zero_ms": -4.049098599999999,
+    "observed_sum_ms": 20.245492999999996,
+    "picked_longer_wait": 0,
+    "requests": 26,
+    "savings_ms": null,
+    "unpriced": [
+      {
+        "issue": "pydantic__pydantic-9214",
+        "route_id": "199dcdd676114bbd672d7d22c65f39e7619a0aee83307004297f42ecfaf0d9e4",
+        "worker": 0
+      },
+      {
+        "issue": "getmoto__moto-5124",
+        "route_id": "bc4dcb003582540ea27e50b78fe1407099507d848bd7d8cee154c98ed386bc7b",
+        "worker": 0
+      },
+      {
+        "issue": "getmoto__moto-5699",
+        "route_id": "04cfe02c5841cc01af5e283f20a7a42a95f726443f4a2ce9daaf6e2cb593e6ac",
+        "worker": 0
+      },
+      {
+        "issue": "getmoto__moto-5737",
+        "route_id": "372766b59cabfccddbcce7f2eb01bdb35a9f5e1dd42242f57351b5532328127f",
+        "worker": 1
+      },
+      {
+        "issue": "iterative__dvc-4066",
+        "route_id": "636428af6b4e95edd8d6a9d57d358540bbb32331730e04a3fdfa5a865d38306d",
+        "worker": 0
+      }
+    ],
+    "verified": 19
+  },
+  "inputs": {
+    "full-census.json": "fb42f79e8c563d3fd9adf165a7a28616d1ea3d8874ace0b8948463e9891c05d1",
+    "history-ablation-choices.json": "bf10a02e63dba514688dbc7b843e48f25063528a0a151cb21b1d3f6db49de27e",
+    "natural-ordered-frame.json": "3373f34a500db592cb68b8f347c07b87420cd1befca5c31a67ec27f39bccab9e",
+    "openhands-ablation-replay-packet.json": "8ccb4bd07ad85df865133dd449c40f85fa8d20cd7e29af6ae9cc6b650912882e",
+    "openhands-cumulative-prefix-design.json": "ab5ff6a6d5d2fc306546c78beab4b6411f9a6a13bd439eebbe9372bdf8730237",
+    "openhands-stock-decode-repeat-design.json": "1d5e21582f1099617d7c96eb605822a9a4aec03e8951559c12ecb541e31053e1",
+    "openhands-stock-decode-repeat-results.json": "74bb148d662aac07961c1bc5e496ec20b8fdfac70edbac26441437e01281cc09",
+    "replication-choices.json": "3c97a8e4564704fc31499d287f553043b4923313005261a65f4ab1c1a861eb48",
+    "rereads.json": "8966dcc1d46b6192a27eac1a3c52ea46baabdeb5f6c7fcc8d77af4f957bb54ab"
+  },
+  "inventory": {
+    "any_ready": 1135,
+    "candidate_span": 2048,
+    "development_roster": [
+      {
+        "issue": "Project-MONAI__MONAI-2061",
+        "prefix_gap": 192,
+        "repo": "Project-MONAI__MONAI",
+        "source_row": 1602,
+        "tool": "execute_bash",
+        "turn": 5,
+        "wait_gap_ms": -6
+      },
+      {
+        "issue": "Project-MONAI__MONAI-2061",
+        "prefix_gap": 112,
+        "repo": "Project-MONAI__MONAI",
+        "source_row": 1794,
+        "tool": "execute_bash",
+        "turn": 1,
+        "wait_gap_ms": 20
+      },
+      {
+        "issue": "Project-MONAI__MONAI-3547",
+        "prefix_gap": 224,
+        "repo": "Project-MONAI__MONAI",
+        "source_row": 2996,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": 83
+      },
+      {
+        "issue": "conan-io__conan-11594",
+        "prefix_gap": 448,
+        "repo": "conan-io__conan",
+        "source_row": 4163,
+        "tool": "editor.view",
+        "turn": 4,
+        "wait_gap_ms": 68
+      },
+      {
+        "issue": "conan-io__conan-13610",
+        "prefix_gap": 112,
+        "repo": "conan-io__conan",
+        "source_row": 1805,
+        "tool": "execute_bash",
+        "turn": 1,
+        "wait_gap_ms": 144
+      },
+      {
+        "issue": "getmoto__moto-5134",
+        "prefix_gap": 320,
+        "repo": "getmoto__moto",
+        "source_row": 3824,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-5417",
+        "prefix_gap": 192,
+        "repo": "getmoto__moto",
+        "source_row": 3844,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-5417",
+        "prefix_gap": 320,
+        "repo": "getmoto__moto",
+        "source_row": 3353,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 48
+      },
+      {
+        "issue": "getmoto__moto-5478",
+        "prefix_gap": 304,
+        "repo": "getmoto__moto",
+        "source_row": 3391,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-5478",
+        "prefix_gap": 384,
+        "repo": "getmoto__moto",
+        "source_row": 3750,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-5545",
+        "prefix_gap": 176,
+        "repo": "getmoto__moto",
+        "source_row": 3498,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": -125
+      },
+      {
+        "issue": "getmoto__moto-5545",
+        "prefix_gap": 192,
+        "repo": "getmoto__moto",
+        "source_row": 3747,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-5899",
+        "prefix_gap": 320,
+        "repo": "getmoto__moto",
+        "source_row": 3330,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-5960",
+        "prefix_gap": 304,
+        "repo": "getmoto__moto",
+        "source_row": 3534,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 97
+      },
+      {
+        "issue": "getmoto__moto-6308",
+        "prefix_gap": 128,
+        "repo": "getmoto__moto",
+        "source_row": 1114,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 151
+      },
+      {
+        "issue": "getmoto__moto-6387",
+        "prefix_gap": 464,
+        "repo": "getmoto__moto",
+        "source_row": 1281,
+        "tool": "editor.view",
+        "turn": 4,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-6387",
+        "prefix_gap": 448,
+        "repo": "getmoto__moto",
+        "source_row": 3848,
+        "tool": "editor.view",
+        "turn": 4,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-6508",
+        "prefix_gap": 288,
+        "repo": "getmoto__moto",
+        "source_row": 1539,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 44
+      },
+      {
+        "issue": "getmoto__moto-6508",
+        "prefix_gap": 352,
+        "repo": "getmoto__moto",
+        "source_row": 3478,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": 40
+      },
+      {
+        "issue": "getmoto__moto-6508",
+        "prefix_gap": 400,
+        "repo": "getmoto__moto",
+        "source_row": 3775,
+        "tool": "editor.view",
+        "turn": 3,
+        "wait_gap_ms": -10
+      },
+      {
+        "issue": "getmoto__moto-7105",
+        "prefix_gap": 224,
+        "repo": "getmoto__moto",
+        "source_row": 2574,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": 1
+      },
+      {
+        "issue": "getmoto__moto-7105",
+        "prefix_gap": 176,
+        "repo": "getmoto__moto",
+        "source_row": 4114,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "getmoto__moto-7348",
+        "prefix_gap": 208,
+        "repo": "getmoto__moto",
+        "source_row": 3950,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": 0
+      },
+      {
+        "issue": "python__mypy-10401",
+        "prefix_gap": 176,
+        "repo": "python__mypy",
+        "source_row": 4329,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": 41
+      },
+      {
+        "issue": "python__mypy-10401",
+        "prefix_gap": 176,
+        "repo": "python__mypy",
+        "source_row": 2613,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": -18
+      },
+      {
+        "issue": "python__mypy-11567",
+        "prefix_gap": 192,
+        "repo": "python__mypy",
+        "source_row": 3616,
+        "tool": "editor.view",
+        "turn": 2,
+        "wait_gap_ms": -36
+      }
+    ],
+    "distinct_dual": 295,
+    "historical_length_limit": 12288,
+    "original_arrivals": 114461,
+    "ready_without_distinct_dual": 840,
+    "screens": [
+      {
+        "arrivals": 5,
+        "arrivals_by_repo": {
+          "getmoto__moto": 5
+        },
+        "issues": 4,
+        "max_abs_wait_ms": 4,
+        "max_prefix_gap": 256
+      },
+      {
+        "arrivals": 8,
+        "arrivals_by_repo": {
+          "Project-MONAI__MONAI": 2,
+          "getmoto__moto": 5,
+          "python__mypy": 1
+        },
+        "issues": 6,
+        "max_abs_wait_ms": 20,
+        "max_prefix_gap": 256
+      },
+      {
+        "arrivals": 14,
+        "arrivals_by_repo": {
+          "Project-MONAI__MONAI": 3,
+          "conan-io__conan": 1,
+          "getmoto__moto": 7,
+          "python__mypy": 3
+        },
+        "issues": 10,
+        "max_abs_wait_ms": null,
+        "max_prefix_gap": 256
+      },
+      {
+        "arrivals": 11,
+        "arrivals_by_repo": {
+          "getmoto__moto": 11
+        },
+        "issues": 8,
+        "max_abs_wait_ms": 4,
+        "max_prefix_gap": 512
+      },
+      {
+        "arrivals": 15,
+        "arrivals_by_repo": {
+          "Project-MONAI__MONAI": 2,
+          "getmoto__moto": 12,
+          "python__mypy": 1
+        },
+        "issues": 11,
+        "max_abs_wait_ms": 20,
+        "max_prefix_gap": 512
+      },
+      {
+        "arrivals": 26,
+        "arrivals_by_repo": {
+          "Project-MONAI__MONAI": 3,
+          "conan-io__conan": 2,
+          "getmoto__moto": 18,
+          "python__mypy": 3
+        },
+        "issues": 17,
+        "max_abs_wait_ms": null,
+        "max_prefix_gap": 512
+      }
+    ]
+  },
+  "retrospective_wait_breakpoints": [
+    {
+      "break_even_extra_wait_on_longer_prefix_worker_ms": {
+        "prefix": 116.65691700000002,
+        "verified": 113.78182300000003
+      },
+      "issue": "dask__dask-8792",
+      "longer_prefix_worker": 0,
+      "prefix_gap": 1936,
+      "shorter_prefix_worker": 1
+    },
+    {
+      "break_even_extra_wait_on_longer_prefix_worker_ms": {
+        "prefix": 21.542329499999994,
+        "verified": 11.437443499999972
+      },
+      "issue": "conan-io__conan-13230",
+      "longer_prefix_worker": 1,
+      "prefix_gap": 480,
+      "shorter_prefix_worker": 0
+    },
+    {
+      "break_even_extra_wait_on_longer_prefix_worker_ms": {
+        "prefix": 98.53840000000002,
+        "verified": 81.97284050000002
+      },
+      "issue": "pydantic__pydantic-5662",
+      "longer_prefix_worker": 0,
+      "prefix_gap": 1920,
+      "shorter_prefix_worker": 1
+    },
+    {
+      "break_even_extra_wait_on_longer_prefix_worker_ms": {
+        "prefix": 51.115800000000036,
+        "verified": 24.815487999999988
+      },
+      "issue": "Project-MONAI__MONAI-4775",
+      "longer_prefix_worker": 0,
+      "prefix_gap": 1088,
+      "shorter_prefix_worker": 1
+    }
+  ]
+}

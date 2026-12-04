@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 7591,
+        "dense_near_full": 1855,
+        "dense_reusable_tokens": 1970480,
+        "eligible_span": 464,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 157,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 4,
+        "2": 7
+      },
+      "changed_tasks": {
+        "0": [
+          "goodmami__wn-173",
+          "isi-vista__adam-463",
+          "linw1995__data_extractor-18"
+        ],
+        "1": [
+          "iterative__dvc-3994",
+          "linw1995__data_extractor-18"
+        ],
+        "2": [
+          "linw1995__data_extractor-18"
+        ]
+      },
+      "funnel": {
+        "arrivals": 7591,
+        "dense_near_full": 1855,
+        "dense_reusable_tokens": 1970480,
+        "eligible_span": 464,
+        "exact_history": 37,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 135,
+        "two_distinct_nontarget": 66,
+        "two_local_origins": 87
+      }
+    }
+  },
+  "families": {
+    "068258002029659dd2f018810f4da7129359b7d395255324263c8aca39d7d837": {
+      "prior_count": 2,
+      "repo": "linw1995__data_extractor",
+      "task": "linw1995__data_extractor-18",
+      "unit": "4ce85760f18dfdd9f50076b02adf3b73785519d78efd2216cc8ad5b56f98f040"
+    },
+    "187c1d173bad2f67391f115c7cf99d1f58c68c73df56c5338b3cfd7f1cba3505": {
+      "prior_count": 1,
+      "repo": "linw1995__data_extractor",
+      "task": "linw1995__data_extractor-18",
+      "unit": "4ce85760f18dfdd9f50076b02adf3b73785519d78efd2216cc8ad5b56f98f040"
+    },
+    "61194b52fcb46540d3b844d47b6edf1582fc1d1e2bafdb17112ed48c6a54b86d": {
+      "prior_count": 1,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-3994",
+      "unit": "6e673180af21d917ac41b57516cd98da274ea1bf0de614eb3eecea884b3d03fb"
+    }
+  },
+  "panel": "B",
+  "private_sha256": "5aa56aa395f01c167e84cd6b111640e543e780c57ed720583d94da9053805246",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 19,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

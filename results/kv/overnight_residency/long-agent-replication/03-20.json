@@ -1,0 +1,242 @@
+{
+  "candidates": [
+    {
+      "chunk": 20,
+      "id": "1ba36bd660b718395ca2334176542d5231baf25fe9871dad491b44c7692cf92c",
+      "length": 259,
+      "pos": 41,
+      "repo": "rachmadaniHaryono__we-get",
+      "row": 5209,
+      "shard": 3,
+      "task": "rachmadaniHaryono__we-get-11",
+      "unit": "bb7a6dad22c1912908a2308d7e4c6f1c0d74e001ced607e909dcbe967d0a72a2"
+    },
+    {
+      "chunk": 20,
+      "id": "02e855f66fdf83316e1f711936b392a6a5fcffc8e07d74cbfe0e32b59dd77a37",
+      "length": 1151,
+      "pos": 55,
+      "repo": "springload__draftjs_exporter",
+      "row": 5318,
+      "shard": 3,
+      "task": "springload__draftjs_exporter-57",
+      "unit": "178f5d66ea89dc3fe07d7e03bbfd8787a50da5027951de3cc090f6310798e3d1"
+    },
+    {
+      "chunk": 20,
+      "id": "8da959eed238ca86a5a65d420486d4abb546b02bba3d155568b931b708b45908",
+      "length": 720,
+      "pos": 55,
+      "repo": "spdx__tools-python",
+      "row": 5248,
+      "shard": 3,
+      "task": "spdx__tools-python-481",
+      "unit": "dfab208a7168cc4da10b7d11356c25eee3ff63885cbb201fc5b9c381a98e743d"
+    },
+    {
+      "chunk": 20,
+      "id": "010559da2c9e770b154f55bf968a23a85708efeb04f1e1c685d97e22b8683f0b",
+      "length": 1122,
+      "pos": 33,
+      "repo": "Azure__msrestazure-for-python",
+      "row": 5331,
+      "shard": 3,
+      "task": "Azure__msrestazure-for-python-55",
+      "unit": "b4de71253ec55306a93732e42a7752ce929e8caf610bea602275964db79ede59"
+    },
+    {
+      "chunk": 20,
+      "id": "1c0c6ca9f46b739e61d6b369978a7de0fcdd05b1bb4f548731ab78c6e60a1090",
+      "length": 777,
+      "pos": 21,
+      "repo": "pydantic__pydantic",
+      "row": 5164,
+      "shard": 3,
+      "task": "pydantic__pydantic-4383",
+      "unit": "b163dc592640f4c535c008a0d730de0905c7fc0fa5e4e8c1d934dcb67f004bd6"
+    },
+    {
+      "chunk": 20,
+      "id": "23b8745bac335aa8d22cc9cac9dc2c89c1211d7db65f5e6afadf1dcf946e78c5",
+      "length": 1043,
+      "pos": 17,
+      "repo": "pydantic__pydantic",
+      "row": 5175,
+      "shard": 3,
+      "task": "pydantic__pydantic-4383",
+      "unit": "13f389480cb76f61831e77808d1df110ff969341dbeb3fd0347d63e5263c0e3f"
+    },
+    {
+      "chunk": 20,
+      "id": "496fa61066cd2c000dda54ace9c1e886b694bb01976d5a237c81eb5a09fb1f7a",
+      "length": 1197,
+      "pos": 15,
+      "repo": "PEtab-dev__libpetab-python",
+      "row": 5370,
+      "shard": 3,
+      "task": "PEtab-dev__libpetab-python-235",
+      "unit": "146e8a5d2dd5b17a4a679591ce6cc4ba034242b9b15f338c83809e92a9ba4c69"
+    },
+    {
+      "chunk": 20,
+      "id": "1f5cca43096c000dd5e6b9d4699670a516f13785b6df7e96af0667e43d035b4c",
+      "length": 496,
+      "pos": 51,
+      "repo": "springload__draftjs_exporter",
+      "row": 5312,
+      "shard": 3,
+      "task": "springload__draftjs_exporter-57",
+      "unit": "4ed6d8e2e3cc28172c906525029b82f191ea7f7952ba94d3493abe1089181318"
+    },
+    {
+      "chunk": 20,
+      "id": "26f668df756d863af660a7574ab73bf411690c1163b1e38e4710898592bf9b83",
+      "length": 835,
+      "pos": 7,
+      "repo": "PEtab-dev__libpetab-python",
+      "row": 5372,
+      "shard": 3,
+      "task": "PEtab-dev__libpetab-python-235",
+      "unit": "045aab9eee885e7c0bfe8d6115b504943d1f12407f8cac8ad6169f3cc77d3646"
+    }
+  ],
+  "chunk": 20,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3268,
+        "arrivals": 7254,
+        "at_least_1024_rows": 1,
+        "distinct_origins": 27,
+        "dual_changed": 7,
+        "outside_prefix": 26
+      },
+      "repositories": [
+        "PEtab-dev__libpetab-python",
+        "pydantic__pydantic",
+        "springload__draftjs_exporter"
+      ],
+      "tasks": [
+        "PEtab-dev__libpetab-python-235",
+        "pydantic__pydantic-4383",
+        "springload__draftjs_exporter-57"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3268,
+        "arrivals": 7254,
+        "at_least_1024_rows": 32,
+        "distinct_origins": 424,
+        "dual_changed": 100,
+        "outside_prefix": 249
+      },
+      "repositories": [
+        "Azure__msrestazure-for-python",
+        "PEtab-dev__libpetab-python",
+        "pydantic__pydantic",
+        "rachmadaniHaryono__we-get",
+        "rorodata__firefly",
+        "spdx__tools-python",
+        "springload__draftjs_exporter"
+      ],
+      "tasks": [
+        "Azure__msrestazure-for-python-55",
+        "PEtab-dev__libpetab-python-235",
+        "pydantic__pydantic-4383",
+        "rachmadaniHaryono__we-get-11",
+        "rorodata__firefly-12",
+        "spdx__tools-python-481",
+        "springload__draftjs_exporter-57"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3268,
+        "arrivals": 7254,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 12,
+        "dual_changed": 5,
+        "outside_prefix": 12
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4383"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3268,
+        "arrivals": 7254,
+        "at_least_1024_rows": 34,
+        "distinct_origins": 377,
+        "dual_changed": 84,
+        "outside_prefix": 263
+      },
+      "repositories": [
+        "Azure__msrestazure-for-python",
+        "PEtab-dev__libpetab-python",
+        "pydantic__pydantic",
+        "rachmadaniHaryono__we-get",
+        "spdx__tools-python",
+        "springload__draftjs_exporter"
+      ],
+      "tasks": [
+        "Azure__msrestazure-for-python-55",
+        "PEtab-dev__libpetab-python-235",
+        "pydantic__pydantic-4383",
+        "rachmadaniHaryono__we-get-11",
+        "spdx__tools-python-481",
+        "springload__draftjs_exporter-57"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3268,
+        "arrivals": 7254,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 27,
+        "dual_changed": 5,
+        "outside_prefix": 27
+      },
+      "repositories": [
+        "pydantic__pydantic",
+        "springload__draftjs_exporter"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4383",
+        "springload__draftjs_exporter-57"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3268,
+        "arrivals": 7254,
+        "at_least_1024_rows": 29,
+        "distinct_origins": 269,
+        "dual_changed": 69,
+        "outside_prefix": 189
+      },
+      "repositories": [
+        "Azure__msrestazure-for-python",
+        "pydantic__pydantic",
+        "rachmadaniHaryono__we-get",
+        "springload__draftjs_exporter"
+      ],
+      "tasks": [
+        "Azure__msrestazure-for-python-55",
+        "pydantic__pydantic-4383",
+        "rachmadaniHaryono__we-get-11",
+        "springload__draftjs_exporter-57"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "7669b1d8d33c0e2047ccf8241ce7cbca16450b2cd54090f03f7830758ccd8107",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 3,
+  "source": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5",
+  "trajectories": 256
+}

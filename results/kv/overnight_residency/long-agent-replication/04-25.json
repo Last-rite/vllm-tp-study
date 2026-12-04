@@ -1,0 +1,205 @@
+{
+  "candidates": [
+    {
+      "chunk": 25,
+      "id": "00398fddd40c8f0383999f1b2c9abb2b497c57a71d66da797df5fa0c715941f1",
+      "length": 1035,
+      "pos": 65,
+      "repo": "barrust__pyspellchecker",
+      "row": 6484,
+      "shard": 4,
+      "task": "barrust__pyspellchecker-87",
+      "unit": "fd2cc33243698a3e001e9daa08436a71ed684781f20287e368b4369b16fd8a25"
+    },
+    {
+      "chunk": 25,
+      "id": "0d60e257dd7357185dc03bd25a965ca9f2302e9708b0f8868dd74659f11a17b3",
+      "length": 738,
+      "pos": 83,
+      "repo": "barrust__pyspellchecker",
+      "row": 6496,
+      "shard": 4,
+      "task": "barrust__pyspellchecker-87",
+      "unit": "405703d2dad5df8e10a7a1a6226e95aa8bc031dff27653d8776c0e8cf2d8e15a"
+    },
+    {
+      "chunk": 25,
+      "id": "feec4d9f6436985022597b7fc2bd28a178636e3afba36b1680ea753e70e6311f",
+      "length": 871,
+      "pos": 63,
+      "repo": "biolink__biolinkml",
+      "row": 6540,
+      "shard": 4,
+      "task": "biolink__biolinkml-369",
+      "unit": "ae57425a6f740f0c69c00f626805a2da8b85994399d37c4cdf438a809f19c40d"
+    },
+    {
+      "chunk": 25,
+      "id": "4092268eb76b8622dbb5dbb150e1f112a397e639da5599d9aef46313bbcbb02e",
+      "length": 1288,
+      "pos": 7,
+      "repo": "celery__py-amqp",
+      "row": 6586,
+      "shard": 4,
+      "task": "celery__py-amqp-344",
+      "unit": "7ba3add61932203e95bfe8ae3382985a35b4f8fb904bc14bf00315ae4c4dd44e"
+    },
+    {
+      "chunk": 25,
+      "id": "3574670690e8be921843b3097db5d92b6b2f0ca36b594677d5aee98deaa54600",
+      "length": 1328,
+      "pos": 25,
+      "repo": "biolink__biolinkml",
+      "row": 6536,
+      "shard": 4,
+      "task": "biolink__biolinkml-369",
+      "unit": "5b1e06c7fef3a8351aad9acb01f50ed0eab3663f2b1bba9a73b47ced067ca781"
+    },
+    {
+      "chunk": 25,
+      "id": "1ba12794f7c3c5997e8499381c1569337eeecb2902d89c699c974c74bb4965ca",
+      "length": 864,
+      "pos": 15,
+      "repo": "auth0__auth0-python",
+      "row": 6431,
+      "shard": 4,
+      "task": "auth0__auth0-python-354",
+      "unit": "630a04658a1c5219ec3816b6ee70a15163e489daa95b39a3a7b7152b44121641"
+    }
+  ],
+  "chunk": 25,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2267,
+        "arrivals": 5259,
+        "at_least_1024_rows": 89,
+        "distinct_origins": 195,
+        "dual_changed": 107,
+        "outside_prefix": 146
+      },
+      "repositories": [
+        "auth0__auth0-python",
+        "barrust__pyspellchecker",
+        "celery__py-amqp",
+        "dask__zict"
+      ],
+      "tasks": [
+        "auth0__auth0-python-354",
+        "barrust__pyspellchecker-87",
+        "celery__py-amqp-344",
+        "dask__zict-13"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2267,
+        "arrivals": 5259,
+        "at_least_1024_rows": 138,
+        "distinct_origins": 571,
+        "dual_changed": 185,
+        "outside_prefix": 324
+      },
+      "repositories": [
+        "auth0__auth0-python",
+        "barrust__pyspellchecker",
+        "biolink__biolinkml"
+      ],
+      "tasks": [
+        "auth0__auth0-python-354",
+        "barrust__pyspellchecker-87",
+        "biolink__biolinkml-369"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2267,
+        "arrivals": 5259,
+        "at_least_1024_rows": 60,
+        "distinct_origins": 82,
+        "dual_changed": 68,
+        "outside_prefix": 82
+      },
+      "repositories": [
+        "auth0__auth0-python",
+        "barrust__pyspellchecker",
+        "biolink__biolinkml"
+      ],
+      "tasks": [
+        "auth0__auth0-python-354",
+        "barrust__pyspellchecker-87",
+        "biolink__biolinkml-369"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2267,
+        "arrivals": 5259,
+        "at_least_1024_rows": 172,
+        "distinct_origins": 628,
+        "dual_changed": 241,
+        "outside_prefix": 431
+      },
+      "repositories": [
+        "auth0__auth0-python",
+        "barrust__pyspellchecker",
+        "biolink__biolinkml",
+        "celery__py-amqp",
+        "dask__zict"
+      ],
+      "tasks": [
+        "auth0__auth0-python-354",
+        "barrust__pyspellchecker-87",
+        "biolink__biolinkml-369",
+        "celery__py-amqp-344",
+        "dask__zict-13"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2267,
+        "arrivals": 5259,
+        "at_least_1024_rows": 77,
+        "distinct_origins": 168,
+        "dual_changed": 88,
+        "outside_prefix": 119
+      },
+      "repositories": [
+        "barrust__pyspellchecker",
+        "biolink__biolinkml"
+      ],
+      "tasks": [
+        "barrust__pyspellchecker-87",
+        "biolink__biolinkml-369"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2267,
+        "arrivals": 5259,
+        "at_least_1024_rows": 149,
+        "distinct_origins": 516,
+        "dual_changed": 195,
+        "outside_prefix": 338
+      },
+      "repositories": [
+        "auth0__auth0-python",
+        "barrust__pyspellchecker",
+        "biolink__biolinkml",
+        "dask__zict"
+      ],
+      "tasks": [
+        "auth0__auth0-python-354",
+        "barrust__pyspellchecker-87",
+        "biolink__biolinkml-369",
+        "dask__zict-13"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "9f6a2255db0075a376aa10f31c93198e4b297d0f2db6e47b620d8106ba669884",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 4,
+  "source": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

@@ -1,0 +1,83 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6267,
+        "dense_near_full": 1728,
+        "dense_reusable_tokens": 1801200,
+        "eligible_span": 418,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 179,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 4
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 0,
+        "1": 5,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [
+          "pypiserver__pypiserver-215",
+          "python-adaptive__adaptive-229",
+          "reframe-hpc__reframe-2931"
+        ],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6267,
+        "dense_near_full": 1728,
+        "dense_reusable_tokens": 1801200,
+        "eligible_span": 418,
+        "exact_history": 57,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 135,
+        "two_distinct_nontarget": 62,
+        "two_local_origins": 90
+      }
+    }
+  },
+  "families": {
+    "1623158603eb6b1a116041b1d0d898dcf3a27900885236c86ccac95a38002fe7": {
+      "prior_count": 1,
+      "repo": "reframe-hpc__reframe",
+      "task": "reframe-hpc__reframe-2931",
+      "unit": "ef3fa93ceb9e33aef4700e5ece5af40467bf5c14b10d25116311370d64ea8e07"
+    },
+    "17f395026a6dfac44e9ccfa2edcb4fa074c40e006c3f1b72c2b9b37706d43df9": {
+      "prior_count": 1,
+      "repo": "pypiserver__pypiserver",
+      "task": "pypiserver__pypiserver-215",
+      "unit": "8fd9611ad79c7b23ddae1d93c7a60f034669da92ca02447044cc3ba43a8c64ce"
+    },
+    "bb118957e7ec1e960e290d23084b41ab90c56663cc9e11d95c60aa1d7d9fa964": {
+      "prior_count": 1,
+      "repo": "python-adaptive__adaptive",
+      "task": "python-adaptive__adaptive-229",
+      "unit": "851cff1b2a37207c07d8ee8a5798d78feb9dec8caf65e1b461be25d6335efa53"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "2d58b01519d201a9ba4b8f295c55a3bfb82cc187aa6d1d36ac25d9d2b99514a8",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 6,
+  "shard": 2,
+  "trace_sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7",
+  "trajectories": 256
+}

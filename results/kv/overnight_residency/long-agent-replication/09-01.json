@@ -1,0 +1,230 @@
+{
+  "candidates": [
+    {
+      "chunk": 1,
+      "id": "04e61fabc4bbcef8e2cf2ad6af036119ba766dab09cdb64d15f1a1fa5a37661a",
+      "length": 397,
+      "pos": 53,
+      "repo": "pydantic__pydantic",
+      "row": 466,
+      "shard": 9,
+      "task": "pydantic__pydantic-3681",
+      "unit": "1ac869ae8da836fe797397278b864ed4b6d2975c1af89a11211291721d5f4515"
+    },
+    {
+      "chunk": 1,
+      "id": "04ab2cc60154cde5dc9c83e36f836f53db465f2015ab6021b8718290654e6710",
+      "length": 773,
+      "pos": 43,
+      "repo": "pydantic__pydantic",
+      "row": 403,
+      "shard": 9,
+      "task": "pydantic__pydantic-2179",
+      "unit": "8eb8f4c5503820566bd7c22d9f80317b382c0320ca63dfb164d54248c1474919"
+    },
+    {
+      "chunk": 1,
+      "id": "2269b7483c61d907d9875c5a39750142bdb37409dedbe61e807ad4cae8759385",
+      "length": 1080,
+      "pos": 79,
+      "repo": "pydantic__pydantic",
+      "row": 420,
+      "shard": 9,
+      "task": "pydantic__pydantic-2196",
+      "unit": "953c28b40090a85fdcb1c6ee4ec3d28c7f44411d100907be58008e4997cdac54"
+    },
+    {
+      "chunk": 1,
+      "id": "0dd29ed329e78f7ebaf094f51b3e0b6e7b47a3120aec29300dec70cacd5472c1",
+      "length": 404,
+      "pos": 89,
+      "repo": "omni-us__jsonargparse",
+      "row": 327,
+      "shard": 9,
+      "task": "omni-us__jsonargparse-212",
+      "unit": "72e478aa51d6182ac76e33e480f0beced2911deef06ac8f5d766d2b8f1d14d74"
+    },
+    {
+      "chunk": 1,
+      "id": "01f61a52c3c13db50baaccbbe99a624b0107143c89647773b6e08f22847be433",
+      "length": 1473,
+      "pos": 9,
+      "repo": "mozman__svgwrite",
+      "row": 277,
+      "shard": 9,
+      "task": "mozman__svgwrite-109",
+      "unit": "897a329fb0880a08c8e606bf0edea4dbff5f880b03772f9da22da4ad9dbeda42"
+    },
+    {
+      "chunk": 1,
+      "id": "432639b1655a67e8f6809c2eb7181595c70de7effe12b8efe52e669f20455cd5",
+      "length": 864,
+      "pos": 73,
+      "repo": "mozilla__bleach",
+      "row": 265,
+      "shard": 9,
+      "task": "mozilla__bleach-423",
+      "unit": "cc0d198e24b46800e4b22b2a3c36768edad0ae3333eb4e37500ce0cbce2abcae"
+    },
+    {
+      "chunk": 1,
+      "id": "0b5735f30f9021dbaa9f88949ca60a2e0f7ecea0cf568eff5d6db3444924371a",
+      "length": 1376,
+      "pos": 11,
+      "repo": "pydantic__pydantic",
+      "row": 484,
+      "shard": 9,
+      "task": "pydantic__pydantic-4482",
+      "unit": "7d40ca5dfce3df574b77bfdc8dc295b735b81172fb9a1daffa3e252a36198bf5"
+    },
+    {
+      "chunk": 1,
+      "id": "2d2bd6ebb217065377c67fe53e4559ba49b80883ee7e0a2d3ebd252290468afa",
+      "length": 1177,
+      "pos": 37,
+      "repo": "omni-us__jsonargparse",
+      "row": 340,
+      "shard": 9,
+      "task": "omni-us__jsonargparse-90",
+      "unit": "d0d226f9941d7b8b3369af7e573a2158f5998d55314be1ddd35eea98e2fa9efa"
+    },
+    {
+      "chunk": 1,
+      "id": "b4756dd66e80104791a2e90f75ad19440584343fb576e92ca6fdc4b13a5d287f",
+      "length": 1333,
+      "pos": 39,
+      "repo": "omni-us__jsonargparse",
+      "row": 329,
+      "shard": 9,
+      "task": "omni-us__jsonargparse-212",
+      "unit": "b251d3f7bd268d465084b854f22baf5b6ec20d0dc2c75c5a92a82fde53cd2abf"
+    }
+  ],
+  "chunk": 1,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2975,
+        "arrivals": 6560,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 18,
+        "dual_changed": 4,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "mozman__svgwrite",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mozman__svgwrite-109",
+        "pydantic__pydantic-4482"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2975,
+        "arrivals": 6560,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 481,
+        "dual_changed": 94,
+        "outside_prefix": 219
+      },
+      "repositories": [
+        "mozman__svgwrite",
+        "oasis-open__cti-python-stix2",
+        "omni-us__jsonargparse",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mozman__svgwrite-109",
+        "oasis-open__cti-python-stix2-133",
+        "omni-us__jsonargparse-212",
+        "pydantic__pydantic-2179",
+        "pydantic__pydantic-2196",
+        "pydantic__pydantic-3681",
+        "pydantic__pydantic-4482"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2975,
+        "arrivals": 6560
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2975,
+        "arrivals": 6560,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 486,
+        "dual_changed": 115,
+        "outside_prefix": 259
+      },
+      "repositories": [
+        "mozilla__bleach",
+        "mozman__svgwrite",
+        "omni-us__jsonargparse",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mozilla__bleach-423",
+        "mozman__svgwrite-109",
+        "omni-us__jsonargparse-212",
+        "omni-us__jsonargparse-90",
+        "pydantic__pydantic-2179",
+        "pydantic__pydantic-2196",
+        "pydantic__pydantic-3681",
+        "pydantic__pydantic-4482"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2975,
+        "arrivals": 6560,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 18,
+        "dual_changed": 4,
+        "outside_prefix": 18
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-4482"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2975,
+        "arrivals": 6560,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 469,
+        "dual_changed": 74,
+        "outside_prefix": 198
+      },
+      "repositories": [
+        "mozilla__bleach",
+        "mozman__svgwrite",
+        "omni-us__jsonargparse",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mozilla__bleach-423",
+        "mozman__svgwrite-109",
+        "omni-us__jsonargparse-212",
+        "omni-us__jsonargparse-90",
+        "pydantic__pydantic-2179",
+        "pydantic__pydantic-3681",
+        "pydantic__pydantic-4482"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "b0e104e2a49110ea8e0e62e394f7adcdbb49545e9a284b62da583711fba75d9e",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 9,
+  "source": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}

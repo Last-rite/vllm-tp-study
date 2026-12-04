@@ -1,0 +1,123 @@
+{
+  "admitted_documents": 150,
+  "admitted_requests": 2523,
+  "dataset": "quality",
+  "excluded_ids": [],
+  "fit_sha256": "136828ab6adba824f56d1d5d4fb3fdd4c56a86c140d68b58c4776c95909ef54d",
+  "margin_ms": 3.1611453306701565,
+  "max_tokens": 8902,
+  "median_tokens": 6821,
+  "orders": {
+    "eight_documents": {
+      "512": {
+        "changed": 1163,
+        "counts": {
+          "donor_opportunities": 2373,
+          "joint_changes_local": 1163,
+          "joint_moves_to_only_donor_on_prefix_tie": 150,
+          "joint_moves_verify_to_other_on_prefix_tie": 1162,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 2523,
+          "prefix_covers_block": 1794
+        },
+        "fits": 2523,
+        "history_endpoint_diagnostic": {
+          "docs_with_marginal_prior": 0,
+          "varies_with_failed_fraction": 0,
+          "veto_possible": 0,
+          "veto_regardless_of_fraction": 0
+        },
+        "largest_document_switches": 14,
+        "median_block_fraction_changed": 0.07473361553057947,
+        "median_prompt_changed": 6851,
+        "ordinary_to_verify": 150,
+        "prefix_given_up": 1,
+        "switch_documents": 150,
+        "verify_to_verify": 1013
+      },
+      "2048": {
+        "changed": 1168,
+        "counts": {
+          "donor_opportunities": 2373,
+          "joint_changes_local": 1168,
+          "joint_moves_to_only_donor_on_prefix_tie": 150,
+          "joint_moves_verify_to_other_on_prefix_tie": 1168,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 2523,
+          "prefix_covers_block": 1639
+        },
+        "fits": 2523,
+        "largest_document_switches": 14,
+        "median_block_fraction_changed": 0.29897810856152396,
+        "median_prompt_changed": 6850.0,
+        "ordinary_to_verify": 150,
+        "prefix_given_up": 0,
+        "switch_documents": 150,
+        "verify_to_verify": 1018
+      }
+    },
+    "release": {
+      "512": {
+        "changed": 1320,
+        "counts": {
+          "donor_opportunities": 2373,
+          "joint_changes_local": 1320,
+          "joint_moves_to_only_donor_on_prefix_tie": 150,
+          "joint_moves_verify_to_other_on_prefix_tie": 1320,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 2523,
+          "prefix_covers_block": 2264
+        },
+        "fits": 2523,
+        "history_endpoint_diagnostic": {
+          "docs_with_marginal_prior": 0,
+          "varies_with_failed_fraction": 0,
+          "veto_possible": 0,
+          "veto_regardless_of_fraction": 0
+        },
+        "largest_document_switches": 14,
+        "median_block_fraction_changed": 0.07498535442296426,
+        "median_prompt_changed": 6828.0,
+        "ordinary_to_verify": 150,
+        "prefix_given_up": 0,
+        "switch_documents": 150,
+        "verify_to_verify": 1170
+      },
+      "2048": {
+        "changed": 1306,
+        "counts": {
+          "donor_opportunities": 2291,
+          "joint_changes_local": 1306,
+          "joint_moves_to_only_donor_on_prefix_tie": 232,
+          "joint_moves_verify_to_other_on_prefix_tie": 1306,
+          "positive_cost_ties_with_both_priors": 0
+        },
+        "doc_first": {
+          "eligible": 2523,
+          "prefix_covers_block": 2260
+        },
+        "fits": 2523,
+        "largest_document_switches": 13,
+        "median_block_fraction_changed": 0.29941523027728445,
+        "median_prompt_changed": 6840.0,
+        "ordinary_to_verify": 232,
+        "prefix_given_up": 0,
+        "switch_documents": 150,
+        "verify_to_verify": 1074
+      }
+    }
+  },
+  "p90_tokens": 7951,
+  "reference_sha256": "e4a0aef1c5140563a8af8247cb5a4fef7ee38fb3e3271a3c693de87ef7c7204b",
+  "source_documents": 150,
+  "source_requests": 2523,
+  "source_revision": "927b875150ac8f02262ddd3b078d33a9debc935b",
+  "source_sha256": "3bb71203206d60db4da2af517ed29f433798a0fb34dbdeb95088cd61527c2cce",
+  "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+}

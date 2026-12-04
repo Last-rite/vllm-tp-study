@@ -1,0 +1,260 @@
+{
+  "candidates": [
+    {
+      "chunk": 12,
+      "id": "05863cca2999d1de3a7c87842c42e65d43fef501f730457426e915f16bd987e3",
+      "length": 1216,
+      "pos": 17,
+      "repo": "Unidata__MetPy",
+      "row": 3295,
+      "shard": 8,
+      "task": "Unidata__MetPy-3188",
+      "unit": "631422a91b2199c1f445b50b5370fc40d6f46b87fcf3c01457c5702d14cd816c"
+    },
+    {
+      "chunk": 12,
+      "id": "42c7a4c619ba8844b0b3911a3e8efbb8820ba408b7159f607bd5985b843162cb",
+      "length": 624,
+      "pos": 37,
+      "repo": "QualiSystems__cloudshell-networking-juniper",
+      "row": 3238,
+      "shard": 8,
+      "task": "QualiSystems__cloudshell-networking-juniper-48",
+      "unit": "fdee598d3b1b0154fbf290905122d081f454fbdccb5832a97d182c3780ec05bb"
+    },
+    {
+      "chunk": 12,
+      "id": "0868b8b4781d91a5ec0c48b4a4a9300eea37d7dd284306ee2f05311bae32f456",
+      "length": 464,
+      "pos": 81,
+      "repo": "Stranger6667__pyanyapi",
+      "row": 3264,
+      "shard": 8,
+      "task": "Stranger6667__pyanyapi-42",
+      "unit": "1971634520f63284f16800ab248f10f8a72a9ffea3998e0f78821a5fd688d092"
+    },
+    {
+      "chunk": 12,
+      "id": "02fe4848500a852b711cf125a1e32dc9a536139bdd20e2601b0579ba018ad0d2",
+      "length": 438,
+      "pos": 41,
+      "repo": "walles__px",
+      "row": 3085,
+      "shard": 8,
+      "task": "walles__px-50",
+      "unit": "3e3eccaef6612aaf792e96658f1a99d1d5d27eb38c879fa425f43235ffcb6202"
+    },
+    {
+      "chunk": 12,
+      "id": "0c589fea1d0bd20f554b329ffa0ce63a869a1a3bbbfb7a8786b539a9ece4dead",
+      "length": 1139,
+      "pos": 19,
+      "repo": "wireservice__csvkit",
+      "row": 3125,
+      "shard": 8,
+      "task": "wireservice__csvkit-770",
+      "unit": "0cc35067091eed84fa42e250d7340ff2d5436c754570517585f0645c530f5ac4"
+    },
+    {
+      "chunk": 12,
+      "id": "827afa97aa75a6d472184cae36292e95b60984b65f95331eabd9d512c1a19fb6",
+      "length": 1522,
+      "pos": 43,
+      "repo": "StellarCN__py-stellar-base",
+      "row": 3249,
+      "shard": 8,
+      "task": "StellarCN__py-stellar-base-817",
+      "unit": "e77b5ccc5382a680c2691f9bfa6f89e487e368547e19ec63a4f8b9805df1169e"
+    },
+    {
+      "chunk": 12,
+      "id": "1dd9e2bc4411ad137fc6ac94d6ac1798032f15739e669de331ebe9474bc637e6",
+      "length": 607,
+      "pos": 51,
+      "repo": "wireservice__csvkit",
+      "row": 3104,
+      "shard": 8,
+      "task": "wireservice__csvkit-770",
+      "unit": "16394c16eb9e3436421dfb38e76f2dd93541a57fbfa4b5a946eb2d84df0c538b"
+    },
+    {
+      "chunk": 12,
+      "id": "df3716b5e0fc28c8b4defd9210d1de0593fcd3cc981030ab4bb0091ca72cfcf0",
+      "length": 1070,
+      "pos": 45,
+      "repo": "PyCQA__pyflakes",
+      "row": 3233,
+      "shard": 8,
+      "task": "PyCQA__pyflakes-765",
+      "unit": "765a9274570ef5172f4e2bb75e8f3e2a8005691285c9766763da82944c0833b4"
+    },
+    {
+      "chunk": 12,
+      "id": "07339bbd4b277c8d06b735ce0d537276e947a30f246a6ca41069a9e88fd51e54",
+      "length": 434,
+      "pos": 49,
+      "repo": "JelleZijlstra__ast_decompiler",
+      "row": 3206,
+      "shard": 8,
+      "task": "JelleZijlstra__ast_decompiler-34",
+      "unit": "ebbc35e5a85ccf044f671cf6cd8b5081d29c28b52769cd8ab2c91091979f63c4"
+    }
+  ],
+  "chunk": 12,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 3094,
+        "arrivals": 7356,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 38,
+        "dual_changed": 11,
+        "outside_prefix": 32
+      },
+      "repositories": [
+        "Unidata__MetPy"
+      ],
+      "tasks": [
+        "Unidata__MetPy-3188"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 3094,
+        "arrivals": 7356,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 595,
+        "dual_changed": 113,
+        "outside_prefix": 276
+      },
+      "repositories": [
+        "BlueBrain__NeuroM",
+        "DataDog__datadogpy",
+        "JelleZijlstra__ast_decompiler",
+        "PyCQA__pyflakes",
+        "QualiSystems__cloudshell-networking-juniper",
+        "StellarCN__py-stellar-base",
+        "Stranger6667__pyanyapi",
+        "Unidata__MetPy",
+        "walles__px",
+        "wireservice__csvkit"
+      ],
+      "tasks": [
+        "BlueBrain__NeuroM-1064",
+        "DataDog__datadogpy-382",
+        "JelleZijlstra__ast_decompiler-34",
+        "PyCQA__pyflakes-765",
+        "QualiSystems__cloudshell-networking-juniper-48",
+        "StellarCN__py-stellar-base-817",
+        "Stranger6667__pyanyapi-42",
+        "Unidata__MetPy-3188",
+        "walles__px-50",
+        "wireservice__csvkit-770"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 3094,
+        "arrivals": 7356,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 17,
+        "dual_changed": 9,
+        "outside_prefix": 17
+      },
+      "repositories": [
+        "Stranger6667__pyanyapi",
+        "Unidata__MetPy"
+      ],
+      "tasks": [
+        "Stranger6667__pyanyapi-42",
+        "Unidata__MetPy-3188"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 3094,
+        "arrivals": 7356,
+        "at_least_1024_rows": 58,
+        "distinct_origins": 521,
+        "dual_changed": 121,
+        "outside_prefix": 290
+      },
+      "repositories": [
+        "JelleZijlstra__ast_decompiler",
+        "PyCQA__pyflakes",
+        "QualiSystems__cloudshell-networking-juniper",
+        "StellarCN__py-stellar-base",
+        "Stranger6667__pyanyapi",
+        "Unidata__MetPy",
+        "walles__px",
+        "wireservice__csvkit"
+      ],
+      "tasks": [
+        "JelleZijlstra__ast_decompiler-34",
+        "PyCQA__pyflakes-765",
+        "QualiSystems__cloudshell-networking-juniper-48",
+        "StellarCN__py-stellar-base-817",
+        "Stranger6667__pyanyapi-42",
+        "Unidata__MetPy-3188",
+        "walles__px-50",
+        "wireservice__csvkit-770"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 3094,
+        "arrivals": 7356,
+        "at_least_1024_rows": 17,
+        "distinct_origins": 34,
+        "dual_changed": 17,
+        "outside_prefix": 29
+      },
+      "repositories": [
+        "Unidata__MetPy",
+        "wireservice__csvkit"
+      ],
+      "tasks": [
+        "Unidata__MetPy-3188",
+        "wireservice__csvkit-770"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 3094,
+        "arrivals": 7356,
+        "at_least_1024_rows": 34,
+        "distinct_origins": 444,
+        "dual_changed": 82,
+        "outside_prefix": 234
+      },
+      "repositories": [
+        "BlueBrain__NeuroM",
+        "DataDog__datadogpy",
+        "JelleZijlstra__ast_decompiler",
+        "QualiSystems__cloudshell-networking-juniper",
+        "StellarCN__py-stellar-base",
+        "Stranger6667__pyanyapi",
+        "Unidata__MetPy",
+        "walles__px",
+        "wireservice__csvkit"
+      ],
+      "tasks": [
+        "BlueBrain__NeuroM-1064",
+        "DataDog__datadogpy-382",
+        "JelleZijlstra__ast_decompiler-34",
+        "QualiSystems__cloudshell-networking-juniper-48",
+        "StellarCN__py-stellar-base-817",
+        "Stranger6667__pyanyapi-42",
+        "Unidata__MetPy-3188",
+        "walles__px-50",
+        "wireservice__csvkit-770"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "c41a45db2dce4cd9d5961c0063050d5d0517aa77693e41d35e4ba87e3677749c",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

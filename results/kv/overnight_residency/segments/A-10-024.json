@@ -1,0 +1,100 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6522,
+        "dense_near_full": 1887,
+        "dense_reusable_tokens": 2001264,
+        "eligible_span": 392,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 208,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 3,
+        "1": 7,
+        "2": 1
+      },
+      "changed_tasks": {
+        "0": [
+          "peopledoc__vault-cli-111"
+        ],
+        "1": [
+          "lepture__mistune-277",
+          "numpy__numpydoc-283",
+          "pckroon__pysmiles-13",
+          "peopledoc__vault-cli-111"
+        ],
+        "2": [
+          "pckroon__pysmiles-13"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6522,
+        "dense_near_full": 1887,
+        "dense_reusable_tokens": 2001264,
+        "eligible_span": 392,
+        "exact_history": 88,
+        "exact_history_dense_miss": 1,
+        "residual": 1,
+        "sparse": 177,
+        "two_distinct_nontarget": 99,
+        "two_local_origins": 156
+      }
+    }
+  },
+  "families": {
+    "2b8aaec3ad3e852e1f726f53b0f3e3151e1b3a101ef38daecda77485cac8515b": {
+      "prior_count": 1,
+      "repo": "peopledoc__vault-cli",
+      "task": "peopledoc__vault-cli-111",
+      "unit": "e2d8edadf36643add94b4ea614473cb6d114586dc57668519e4fb832c3542522"
+    },
+    "69440a7f0b2e5b0c535455bf39df7eb9e30f2dcb11a17ea86cafa33a4ccb40c8": {
+      "prior_count": 1,
+      "repo": "pckroon__pysmiles",
+      "task": "pckroon__pysmiles-13",
+      "unit": "b185a6eee004a6df715e6444d0a4bf0065f396697abeeab909f81772ee42af8b"
+    },
+    "88315abc1f46e5a488b6a70332b8ddbad74cf24462686938904ec23961613bc8": {
+      "prior_count": 1,
+      "repo": "lepture__mistune",
+      "task": "lepture__mistune-277",
+      "unit": "dbda8d198dd2aa4c74a0ca4b502f2a408ab6123abbb88de5f78250c48c707d19"
+    },
+    "8f5e499b319f4137c709298b0287a4e4f9ad7ea0425727fb7670ef76150d5c77": {
+      "prior_count": 2,
+      "repo": "pckroon__pysmiles",
+      "task": "pckroon__pysmiles-13",
+      "unit": "b185a6eee004a6df715e6444d0a4bf0065f396697abeeab909f81772ee42af8b"
+    },
+    "c36ea421345d07beb4129215904411cfaed42ac3df4238e1cb421bebcdc7e551": {
+      "prior_count": 1,
+      "repo": "numpy__numpydoc",
+      "task": "numpy__numpydoc-283",
+      "unit": "399b0c488a6213c931c9aa14db0a1091f962102ab6db131ab3244f208f5cc3a0"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "c0c82c985fb1dc9223fdb5be011109b3d4370d151673be4b291f082c565b9c7b",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 24,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

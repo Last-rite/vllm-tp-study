@@ -1,0 +1,121 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6109,
+        "dense_near_full": 1359,
+        "dense_reusable_tokens": 1521104,
+        "eligible_span": 484,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 140,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 1,
+        "1": 7,
+        "2": 9
+      },
+      "changed_tasks": {
+        "0": [
+          "sanic-org__sanic-2615"
+        ],
+        "1": [
+          "python-metar__python-metar-125",
+          "reata__sqllineage-63",
+          "repobee__repobee-457",
+          "seequent__pure_interface-48"
+        ],
+        "2": [
+          "python-metar__python-metar-125",
+          "reata__sqllineage-63",
+          "repobee__repobee-457",
+          "seequent__pure_interface-48"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6109,
+        "dense_near_full": 1359,
+        "dense_reusable_tokens": 1521104,
+        "eligible_span": 484,
+        "exact_history": 2,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 108,
+        "two_distinct_nontarget": 21,
+        "two_local_origins": 77
+      }
+    }
+  },
+  "families": {
+    "109a0208531a09f4195d0f5788df363cd3b87701168539a9d17bf7328bc53735": {
+      "prior_count": 1,
+      "repo": "repobee__repobee",
+      "task": "repobee__repobee-457",
+      "unit": "0b43efd0f060f10b1961296fd3b8b631bfec16765254ad08ebad7f4d53b1b7c4"
+    },
+    "2166fb54ee283c8403fe0b593f5d661b7f11acc4bc0917f1a9a56e9c2c9deedd": {
+      "prior_count": 2,
+      "repo": "reata__sqllineage",
+      "task": "reata__sqllineage-63",
+      "unit": "5a288cc9cdf2c9a5a4d2a1e042f417e06bba586bd5c8c73f00b3624b59173892"
+    },
+    "2d7a3358840cf7953a1416c470f26c594e52f015dd31f57de0a2a09b8d0c522f": {
+      "prior_count": 2,
+      "repo": "python-metar__python-metar",
+      "task": "python-metar__python-metar-125",
+      "unit": "d750912e8e06b1c5f90a87c8c528d35a72c368885b20057d046e76d674a3c74d"
+    },
+    "2de54ad235b918f572cab6ad8c62883718efbe085c29796d34966e066b27c56c": {
+      "prior_count": 1,
+      "repo": "reata__sqllineage",
+      "task": "reata__sqllineage-63",
+      "unit": "5a288cc9cdf2c9a5a4d2a1e042f417e06bba586bd5c8c73f00b3624b59173892"
+    },
+    "58c303359d921e5b48c199083243ea4481bbacbda6aa2b0cdb0fa5c6467cbca9": {
+      "prior_count": 2,
+      "repo": "seequent__pure_interface",
+      "task": "seequent__pure_interface-48",
+      "unit": "677be6abbd7723c09ff7c33ffb4eac582b246dd9faf0734e9e8696fff35354b2"
+    },
+    "67232fdb57db55fc71ed2cf0b558cd1b39aab2943639915ce20f3a6925ab58b1": {
+      "prior_count": 1,
+      "repo": "seequent__pure_interface",
+      "task": "seequent__pure_interface-48",
+      "unit": "677be6abbd7723c09ff7c33ffb4eac582b246dd9faf0734e9e8696fff35354b2"
+    },
+    "83da7d0c7979e8bc47de8c1042cfc9f09d361daab82ecf45da8c830b4fbb6b46": {
+      "prior_count": 2,
+      "repo": "repobee__repobee",
+      "task": "repobee__repobee-457",
+      "unit": "0b43efd0f060f10b1961296fd3b8b631bfec16765254ad08ebad7f4d53b1b7c4"
+    },
+    "9e0c9574dade1c3b5d7e24fe3f11cb430f250cf7651648598af8e693cea0c2ef": {
+      "prior_count": 1,
+      "repo": "python-metar__python-metar",
+      "task": "python-metar__python-metar-125",
+      "unit": "d750912e8e06b1c5f90a87c8c528d35a72c368885b20057d046e76d674a3c74d"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "7b5f35e794defaf06cbdddd512177b3e1e8db6e2d1d6bbb5a3318038a96d371f",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 2,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

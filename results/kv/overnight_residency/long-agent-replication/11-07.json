@@ -1,0 +1,206 @@
+{
+  "candidates": [
+    {
+      "chunk": 7,
+      "id": "034b933dee3903fb4e3485d727063076199268408c80914ad404a2d3f31ce317",
+      "length": 1305,
+      "pos": 11,
+      "repo": "pydantic__pydantic",
+      "row": 1911,
+      "shard": 11,
+      "task": "pydantic__pydantic-2169",
+      "unit": "56d5234d6c7b52a2e92860d7a6f725ef6cb34fe9e5751cfd2f7c430c9d7dc278"
+    },
+    {
+      "chunk": 7,
+      "id": "10f1b0714219b0a9e8ba69294239c40579c88c81e68ec08c11d901b763b67a38",
+      "length": 660,
+      "pos": 69,
+      "repo": "pydantic__pydantic",
+      "row": 1965,
+      "shard": 11,
+      "task": "pydantic__pydantic-4781",
+      "unit": "7a82e70df0a861e9eae63d5f6202835f400003bd138369faa8a0f29f6ed12732"
+    },
+    {
+      "chunk": 7,
+      "id": "9f1cf0b4abebf1ac4f0711e8286c3a8dbd4dbb38cdd5b909101e25e5dfcd6a83",
+      "length": 1179,
+      "pos": 35,
+      "repo": "petrobras__ross",
+      "row": 1843,
+      "shard": 11,
+      "task": "petrobras__ross-966",
+      "unit": "c2ec6dc9652b44b81584a39cc55e11718439286780050dea93b2ecddf87de1a4"
+    },
+    {
+      "chunk": 7,
+      "id": "1e912d6d1805dc9868c8386da11ffa756433aa1dd83715df03ac5921f99c6f5c",
+      "length": 243,
+      "pos": 71,
+      "repo": "pydantic__pydantic",
+      "row": 1876,
+      "shard": 11,
+      "task": "pydantic__pydantic-2119",
+      "unit": "691559e849153cb7d8d4c97e165b8fcff10c4fabdfc394d46f4181b94b96ab50"
+    },
+    {
+      "chunk": 7,
+      "id": "116ac086f67f136084d16a712fefc598cf84977ae2cb3c85056c04530690b3f8",
+      "length": 1474,
+      "pos": 31,
+      "repo": "pydantic__pydantic",
+      "row": 1878,
+      "shard": 11,
+      "task": "pydantic__pydantic-2119",
+      "unit": "83e4e7c6668327e73c82a6f30ff980bcd0f6e66ac4ed3e52b50ac48db907f5a1"
+    },
+    {
+      "chunk": 7,
+      "id": "3640203bf4efcab1a4eed29a3ca9eaadd4aa27ebb670cbe8427b2bf5282c8951",
+      "length": 1334,
+      "pos": 39,
+      "repo": "pydantic__pydantic",
+      "row": 1970,
+      "shard": 11,
+      "task": "pydantic__pydantic-4781",
+      "unit": "b30fd05f5d5dcf34cce77e564cce7535013f284e5da211f697e35ea59b8cefcb"
+    },
+    {
+      "chunk": 7,
+      "id": "1f2ac8dfe31d7c9ab0934f26259deccc6b65300ab70c0e1a3fde7d83b8d78998",
+      "length": 375,
+      "pos": 61,
+      "repo": "pypa__auditwheel",
+      "row": 2008,
+      "shard": 11,
+      "task": "pypa__auditwheel-424",
+      "unit": "2eabb5655b1c41b20b6ef1f9a479860627068b43a9f243551b6c19f57c06d6d1"
+    }
+  ],
+  "chunk": 7,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2180,
+        "arrivals": 7621,
+        "at_least_1024_rows": 3,
+        "distinct_origins": 33,
+        "dual_changed": 15,
+        "outside_prefix": 24
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2169",
+        "pydantic__pydantic-4781"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2180,
+        "arrivals": 7621,
+        "at_least_1024_rows": 20,
+        "distinct_origins": 327,
+        "dual_changed": 63,
+        "outside_prefix": 142
+      },
+      "repositories": [
+        "oxan__djangorestframework-dataclasses",
+        "petrobras__ross",
+        "pydantic__pydantic",
+        "pypa__auditwheel"
+      ],
+      "tasks": [
+        "oxan__djangorestframework-dataclasses-53",
+        "petrobras__ross-966",
+        "pydantic__pydantic-2119",
+        "pydantic__pydantic-2169",
+        "pydantic__pydantic-4781",
+        "pypa__auditwheel-424"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2180,
+        "arrivals": 7621,
+        "at_least_1024_rows": 8,
+        "distinct_origins": 18,
+        "dual_changed": 8,
+        "outside_prefix": 13
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2169"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2180,
+        "arrivals": 7621,
+        "at_least_1024_rows": 38,
+        "distinct_origins": 311,
+        "dual_changed": 75,
+        "outside_prefix": 178
+      },
+      "repositories": [
+        "petrobras__ross",
+        "pydantic__pydantic",
+        "pypa__auditwheel"
+      ],
+      "tasks": [
+        "petrobras__ross-966",
+        "pydantic__pydantic-2119",
+        "pydantic__pydantic-2169",
+        "pydantic__pydantic-4781",
+        "pypa__auditwheel-424"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2180,
+        "arrivals": 7621,
+        "at_least_1024_rows": 12,
+        "distinct_origins": 23,
+        "dual_changed": 12,
+        "outside_prefix": 23
+      },
+      "repositories": [
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "pydantic__pydantic-2169"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2180,
+        "arrivals": 7621,
+        "at_least_1024_rows": 27,
+        "distinct_origins": 268,
+        "dual_changed": 41,
+        "outside_prefix": 137
+      },
+      "repositories": [
+        "petrobras__ross",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "petrobras__ross-966",
+        "pydantic__pydantic-2119",
+        "pydantic__pydantic-2169",
+        "pydantic__pydantic-4781",
+        "pydantic__pydantic-898"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "ef8a3a4ad79234a8cbe970b04eb4d28a339779851b0ab49957156a3c1aee5a73",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 11,
+  "source": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492",
+  "trajectories": 256
+}

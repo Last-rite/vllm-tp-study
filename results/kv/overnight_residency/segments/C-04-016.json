@@ -1,0 +1,84 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {
+        "two_after_prefix": 6
+      },
+      "funnel": {
+        "arrivals": 6760,
+        "dense_near_full": 2142,
+        "dense_reusable_tokens": 2264864,
+        "eligible_span": 556,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 311,
+        "two_distinct_nontarget": 6,
+        "two_local_origins": 6
+      },
+      "peak_records_per_worker": [
+        23,
+        22
+      ],
+      "tasks": {
+        "two_after_prefix": [
+          "pydantic__pydantic-6194"
+        ]
+      }
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 3,
+        "two_after_prefix": 26
+      },
+      "funnel": {
+        "arrivals": 6760,
+        "dense_near_full": 2142,
+        "dense_reusable_tokens": 2264864,
+        "eligible_span": 556,
+        "exact_history": 27,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 269,
+        "two_distinct_nontarget": 54,
+        "two_local_origins": 228
+      },
+      "peak_records_per_worker": [
+        17,
+        12
+      ],
+      "tasks": {
+        "changed_multi": [
+          "pydantic__pydantic-2176",
+          "pypa__setuptools_scm-186"
+        ],
+        "two_after_prefix": [
+          "pydantic__pydantic-2176",
+          "pydantic__pydantic-6194",
+          "pypa__setuptools_scm-186"
+        ]
+      }
+    }
+  },
+  "families": {
+    "3c0d016c787e4ca0bf669922092d598ddf501d482cc20e13d70d329b2d8e444b": {
+      "prior_count": 2,
+      "repo": "pypa__setuptools_scm",
+      "task": "pypa__setuptools_scm-186",
+      "unit": "e0cd49fbf79fef79538e29eb7a5f8f0a62c01de4f4c0b304f22ff92b3015ad7d"
+    },
+    "3d7719a72fa48921322a05b292d81997dc23e7cd5e7bd38024dd7a68d1502e47": {
+      "prior_count": 2,
+      "repo": "pydantic__pydantic",
+      "task": "pydantic__pydantic-2176",
+      "unit": "8ceb950639ae7cade4dffc5efeac1fd3371f6fa126d5ec93753b6cda7d715cbe"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "7855c0ba4c2e1fadbf7ff87f634a6bb183af33a45e3f0c5bce104d484b216651",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 16,
+  "shard": 4,
+  "trace_sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5",
+  "trajectories": 256
+}

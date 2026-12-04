@@ -1,0 +1,233 @@
+{
+  "candidates": [
+    {
+      "chunk": 0,
+      "id": "8b2e26fe1f9163d7366e69ee39f252b0d3154c879ba75be04d2958eb11ecd269",
+      "length": 242,
+      "pos": 73,
+      "repo": "mit-ll-responsible-ai__hydra-zen",
+      "row": 7,
+      "shard": 10,
+      "task": "mit-ll-responsible-ai__hydra-zen-367",
+      "unit": "d07179998e89a46679cd817e95d6d110d6382f990446dceaf2c7496a70fa630e"
+    },
+    {
+      "chunk": 0,
+      "id": "13e01e3614f34aaaa2aef936819556aa334e3595ec11df2c3099ff63cbf7713e",
+      "length": 261,
+      "pos": 115,
+      "repo": "mwouts__jupytext",
+      "row": 27,
+      "shard": 10,
+      "task": "mwouts__jupytext-368",
+      "unit": "3403c8ac7f8a8f267a2444e05caa13095fd1edd803aca4cd2e9823aba5564b84"
+    },
+    {
+      "chunk": 0,
+      "id": "0cefd3af823c99177e87aea5fd59f27dafac6f0c6da7d96e13921dc0d7ba4111",
+      "length": 415,
+      "pos": 45,
+      "repo": "pydantic__pydantic",
+      "row": 253,
+      "shard": 10,
+      "task": "pydantic__pydantic-1291",
+      "unit": "28802563120e569b72743dfc4fb5d38d0fe73eb965e94a933ea149b284eb8c0a"
+    },
+    {
+      "chunk": 0,
+      "id": "0dd5b11bae44d440dfc6165a2d2f1a956c2e517a1bda5b24d876bdaa834ff852",
+      "length": 626,
+      "pos": 35,
+      "repo": "pvlib__pvlib-python",
+      "row": 236,
+      "shard": 10,
+      "task": "pvlib__pvlib-python-1193",
+      "unit": "16c43d42ed83a122d591a3373e8b1d60c6cdb5ed8cc478e581e17c4e228c3c5d"
+    },
+    {
+      "chunk": 0,
+      "id": "091ddc21fb6dc7090a2b22e2e20ab6119e989d43486c1ab039f4676aa091a06d",
+      "length": 646,
+      "pos": 113,
+      "repo": "mosquito__aiohttp-xmlrpc",
+      "row": 23,
+      "shard": 10,
+      "task": "mosquito__aiohttp-xmlrpc-38",
+      "unit": "e367c1462f658bca72b1da31227672fc4414448117edd1ce9d9713fa12b372f5"
+    },
+    {
+      "chunk": 0,
+      "id": "247c8fb5290984a6d73acbb14042d912a1b04c2b2f6992e24262e4f4ad0fa7b2",
+      "length": 374,
+      "pos": 109,
+      "repo": "omry__omegaconf",
+      "row": 100,
+      "shard": 10,
+      "task": "omry__omegaconf-83",
+      "unit": "d5956cf45ba87d98473c0f269438306ca483ed798d3e127d4944f61ea4f71a10"
+    },
+    {
+      "chunk": 0,
+      "id": "0e6d17cf57e645b049f949735997a9ffce618c59700c4a48f974ee5d8c082d6d",
+      "length": 1066,
+      "pos": 11,
+      "repo": "pddg__uroboros",
+      "row": 138,
+      "shard": 10,
+      "task": "pddg__uroboros-37",
+      "unit": "b2f7fc4935bbf942b7800f39bccb975053b48b3cda5ddb3131e79101b31d00ce"
+    },
+    {
+      "chunk": 0,
+      "id": "0253dc60646c3db0160df35f98b50f1c4d33937a6031363a49423e80bff11e6b",
+      "length": 1366,
+      "pos": 37,
+      "repo": "ppizarror__pygame-menu",
+      "row": 198,
+      "shard": 10,
+      "task": "ppizarror__pygame-menu-401",
+      "unit": "2ea597f13a2e2abe5ba6a055cb6e639cdf2e8a82f5a6fe711bf6771f87b747b6"
+    }
+  ],
+  "chunk": 0,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2606,
+        "arrivals": 5760,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 30,
+        "dual_changed": 2,
+        "outside_prefix": 7
+      },
+      "repositories": [
+        "mwouts__jupytext"
+      ],
+      "tasks": [
+        "mwouts__jupytext-368"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2606,
+        "arrivals": 5760,
+        "at_least_1024_rows": 9,
+        "distinct_origins": 315,
+        "dual_changed": 68,
+        "outside_prefix": 161
+      },
+      "repositories": [
+        "mit-ll-responsible-ai__hydra-zen",
+        "mosquito__aiohttp-xmlrpc",
+        "mwouts__jupytext",
+        "omry__omegaconf",
+        "pddg__uroboros",
+        "pvlib__pvlib-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mit-ll-responsible-ai__hydra-zen-367",
+        "mosquito__aiohttp-xmlrpc-38",
+        "mwouts__jupytext-368",
+        "omry__omegaconf-83",
+        "pddg__uroboros-37",
+        "pvlib__pvlib-python-1193",
+        "pydantic__pydantic-1291"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2606,
+        "arrivals": 5760,
+        "distinct_origins": 1,
+        "outside_prefix": 1
+      },
+      "repositories": [],
+      "tasks": []
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2606,
+        "arrivals": 5760,
+        "at_least_1024_rows": 26,
+        "distinct_origins": 429,
+        "dual_changed": 106,
+        "outside_prefix": 248
+      },
+      "repositories": [
+        "mit-ll-responsible-ai__hydra-zen",
+        "mosquito__aiohttp-xmlrpc",
+        "mwouts__jupytext",
+        "oasis-open__cti-python-stix2",
+        "omry__omegaconf",
+        "pddg__uroboros",
+        "ppizarror__pygame-menu",
+        "pvlib__pvlib-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mit-ll-responsible-ai__hydra-zen-367",
+        "mosquito__aiohttp-xmlrpc-38",
+        "mwouts__jupytext-368",
+        "oasis-open__cti-python-stix2-27",
+        "omry__omegaconf-83",
+        "pddg__uroboros-37",
+        "ppizarror__pygame-menu-401",
+        "pvlib__pvlib-python-1193",
+        "pydantic__pydantic-1291"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2606,
+        "arrivals": 5760,
+        "at_least_1024_rows": 0,
+        "distinct_origins": 9,
+        "dual_changed": 2,
+        "outside_prefix": 9
+      },
+      "repositories": [
+        "mosquito__aiohttp-xmlrpc",
+        "mwouts__jupytext"
+      ],
+      "tasks": [
+        "mosquito__aiohttp-xmlrpc-38",
+        "mwouts__jupytext-368"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2606,
+        "arrivals": 5760,
+        "at_least_1024_rows": 11,
+        "distinct_origins": 303,
+        "dual_changed": 48,
+        "outside_prefix": 161
+      },
+      "repositories": [
+        "mit-ll-responsible-ai__hydra-zen",
+        "mosquito__aiohttp-xmlrpc",
+        "mwouts__jupytext",
+        "omry__omegaconf",
+        "pddg__uroboros",
+        "pvlib__pvlib-python",
+        "pydantic__pydantic"
+      ],
+      "tasks": [
+        "mit-ll-responsible-ai__hydra-zen-367",
+        "mosquito__aiohttp-xmlrpc-38",
+        "mwouts__jupytext-368",
+        "omry__omegaconf-83",
+        "pddg__uroboros-37",
+        "pvlib__pvlib-python-1193",
+        "pydantic__pydantic-1291"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "435577a414c93383f421e48bcb1bd9a67fe701767ccc2ada037e8786b30ed542",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 10,
+  "source": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

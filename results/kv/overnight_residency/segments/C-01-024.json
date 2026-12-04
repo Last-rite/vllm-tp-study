@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 8505,
+        "dense_near_full": 1663,
+        "dense_reusable_tokens": 1878624,
+        "eligible_span": 774,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 307,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        14,
+        18
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 4,
+        "two_after_prefix": 29
+      },
+      "funnel": {
+        "arrivals": 8505,
+        "dense_near_full": 1663,
+        "dense_reusable_tokens": 1878624,
+        "eligible_span": 774,
+        "exact_history": 92,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 248,
+        "two_distinct_nontarget": 124,
+        "two_local_origins": 202
+      },
+      "peak_records_per_worker": [
+        11,
+        15
+      ],
+      "tasks": {
+        "changed_multi": [
+          "iterative__dvc-8360"
+        ],
+        "two_after_prefix": [
+          "iterative__dvc-2304",
+          "iterative__dvc-5264",
+          "iterative__dvc-8360",
+          "iterative__dvc-8690",
+          "joanvila__aioredlock-77"
+        ]
+      }
+    }
+  },
+  "families": {
+    "5b13cdf5ac9d9781e80a54bca38de4ea5bef10e7269ab4aee69de5d03ac2d92b": {
+      "prior_count": 2,
+      "repo": "iterative__dvc",
+      "task": "iterative__dvc-8360",
+      "unit": "a12cbce1cf5dc651cd710f8401191c4953a073f6e7abe619053fe4f2fd6be5ca"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "37aa2bb29edab0a24d80c923bae70895adb2ee0e2f89409ce1662c155e6c1c1b",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 24,
+  "shard": 1,
+  "trace_sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882",
+  "trajectories": 256
+}

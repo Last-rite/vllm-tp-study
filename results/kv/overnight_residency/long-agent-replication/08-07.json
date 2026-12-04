@@ -1,0 +1,201 @@
+{
+  "candidates": [
+    {
+      "chunk": 7,
+      "id": "0412ddde1553fa7b52cf3e8997460bf8f0530203b316f89458da40dfd38d17f9",
+      "length": 907,
+      "pos": 41,
+      "repo": "google__importlab",
+      "row": 1834,
+      "shard": 8,
+      "task": "google__importlab-13",
+      "unit": "628e66cbcb1522229ff81cc959e0742ed3b0dd66a5fb8ccb6c3d5787edf8e74a"
+    },
+    {
+      "chunk": 7,
+      "id": "0099fa87e7570eb78778d4625a84ff9e7c0a7463df89e6080e5a3b9aa8629240",
+      "length": 1126,
+      "pos": 31,
+      "repo": "google__importlab",
+      "row": 1908,
+      "shard": 8,
+      "task": "google__importlab-13",
+      "unit": "e1503895ca350e36a44474fb0b6134eca7213202f8be8bac420e0aa25aa2d934"
+    },
+    {
+      "chunk": 7,
+      "id": "60d42b2d47bbc31b2ab4261c5a37da479cebab1e88a7d261a0db22701ebfebda",
+      "length": 304,
+      "pos": 157,
+      "repo": "fsspec__filesystem_spec",
+      "row": 1807,
+      "shard": 8,
+      "task": "fsspec__filesystem_spec-1465",
+      "unit": "00604065c56086253c21c0ab82cbdab95315ee0a7fcadfe4370512720e86ed45"
+    },
+    {
+      "chunk": 7,
+      "id": "498aede1d485dbc58ec8af4ff8a47e31a6636086b653a17adc958cf36be85757",
+      "length": 1206,
+      "pos": 9,
+      "repo": "gouline__dbt-metabase",
+      "row": 1934,
+      "shard": 8,
+      "task": "gouline__dbt-metabase-224",
+      "unit": "d917f17d54e222a5a30bbe59552e5db87190af8b7d5f389a8f6bc73acaaf0397"
+    },
+    {
+      "chunk": 7,
+      "id": "0e4bf019bcceebf5132c074bad8cd3a00792ee578014d2b5f3c4067ed06c024b",
+      "length": 874,
+      "pos": 55,
+      "repo": "hgrecco__pint",
+      "row": 2016,
+      "shard": 8,
+      "task": "hgrecco__pint-527",
+      "unit": "ee96ab1a4413b65a036a25ffe75b0090d23646857b7be1c5591856e42ccb82a4"
+    },
+    {
+      "chunk": 7,
+      "id": "369d7dcb61e07f95b33a2d65a58b76247b89992543a6ec515ff6a182b615a102",
+      "length": 1026,
+      "pos": 11,
+      "repo": "hgrecco__pint",
+      "row": 1998,
+      "shard": 8,
+      "task": "hgrecco__pint-527",
+      "unit": "04af5fa082a72832e2042a91c29916d95d1ec879d1d8f3be6366efcd4c3921c8"
+    }
+  ],
+  "chunk": 7,
+  "conditions": {
+    "1/affinity": {
+      "counts": {
+        "accepted_size": 2735,
+        "arrivals": 7744,
+        "at_least_1024_rows": 5,
+        "distinct_origins": 104,
+        "dual_changed": 15,
+        "outside_prefix": 58
+      },
+      "repositories": [
+        "google__importlab",
+        "hgrecco__pint"
+      ],
+      "tasks": [
+        "google__importlab-13",
+        "hgrecco__pint-527"
+      ]
+    },
+    "1/round_robin": {
+      "counts": {
+        "accepted_size": 2735,
+        "arrivals": 7744,
+        "at_least_1024_rows": 21,
+        "distinct_origins": 648,
+        "dual_changed": 119,
+        "outside_prefix": 293
+      },
+      "repositories": [
+        "fsspec__filesystem_spec",
+        "google__importlab",
+        "gouline__dbt-metabase",
+        "hgrecco__pint",
+        "hkraal__ssht"
+      ],
+      "tasks": [
+        "fsspec__filesystem_spec-1465",
+        "google__importlab-13",
+        "gouline__dbt-metabase-224",
+        "hgrecco__pint-527",
+        "hkraal__ssht-11"
+      ]
+    },
+    "32/affinity": {
+      "counts": {
+        "accepted_size": 2735,
+        "arrivals": 7744,
+        "at_least_1024_rows": 4,
+        "distinct_origins": 80,
+        "dual_changed": 33,
+        "outside_prefix": 63
+      },
+      "repositories": [
+        "google__importlab",
+        "hgrecco__pint"
+      ],
+      "tasks": [
+        "google__importlab-13",
+        "hgrecco__pint-527"
+      ]
+    },
+    "32/round_robin": {
+      "counts": {
+        "accepted_size": 2735,
+        "arrivals": 7744,
+        "at_least_1024_rows": 19,
+        "distinct_origins": 623,
+        "dual_changed": 122,
+        "outside_prefix": 314
+      },
+      "repositories": [
+        "fsspec__filesystem_spec",
+        "google__importlab",
+        "gouline__dbt-metabase",
+        "hgrecco__pint"
+      ],
+      "tasks": [
+        "fsspec__filesystem_spec-1465",
+        "google__importlab-13",
+        "gouline__dbt-metabase-224",
+        "hgrecco__pint-527"
+      ]
+    },
+    "8/affinity": {
+      "counts": {
+        "accepted_size": 2735,
+        "arrivals": 7744,
+        "at_least_1024_rows": 6,
+        "distinct_origins": 65,
+        "dual_changed": 12,
+        "outside_prefix": 38
+      },
+      "repositories": [
+        "fsspec__filesystem_spec",
+        "google__importlab"
+      ],
+      "tasks": [
+        "fsspec__filesystem_spec-1465",
+        "google__importlab-13"
+      ]
+    },
+    "8/round_robin": {
+      "counts": {
+        "accepted_size": 2735,
+        "arrivals": 7744,
+        "at_least_1024_rows": 23,
+        "distinct_origins": 561,
+        "dual_changed": 99,
+        "outside_prefix": 279
+      },
+      "repositories": [
+        "fsspec__filesystem_spec",
+        "google__importlab",
+        "gouline__dbt-metabase",
+        "hgrecco__pint"
+      ],
+      "tasks": [
+        "fsspec__filesystem_spec-1465",
+        "google__importlab-13",
+        "gouline__dbt-metabase-224",
+        "hgrecco__pint-527"
+      ]
+    }
+  },
+  "control": "e0189f6436a2886c0a9306f1a9714b77acaa5d7e0b233897b267bbbdfe9b7326",
+  "private": "9ddf6c8c8a73bca859a8a363df15b27ea1f792afe1dc9c2ef14fb1b4ed65eb28",
+  "protocol": "88ca1cf36b81a962587a07e127b39efea7fe85f61806d2407895d6eaef09418d",
+  "shard": 8,
+  "source": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027",
+  "trajectories": 256
+}

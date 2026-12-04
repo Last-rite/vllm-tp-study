@@ -1,0 +1,87 @@
+{
+  "arms": {
+    "affinity": {
+      "counts": {},
+      "funnel": {
+        "arrivals": 6435,
+        "dense_near_full": 1382,
+        "dense_reusable_tokens": 1490240,
+        "eligible_span": 820,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 334,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      },
+      "peak_records_per_worker": [
+        30,
+        40
+      ],
+      "tasks": {}
+    },
+    "round_robin": {
+      "counts": {
+        "changed_multi": 22,
+        "two_after_prefix": 72
+      },
+      "funnel": {
+        "arrivals": 6435,
+        "dense_near_full": 1382,
+        "dense_reusable_tokens": 1490240,
+        "eligible_span": 820,
+        "exact_history": 8,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 268,
+        "two_distinct_nontarget": 98,
+        "two_local_origins": 144
+      },
+      "peak_records_per_worker": [
+        45,
+        16
+      ],
+      "tasks": {
+        "changed_multi": [
+          "hynek__structlog-586",
+          "jaraco__zipp-59",
+          "linkedin__shiv-94"
+        ],
+        "two_after_prefix": [
+          "hynek__structlog-586",
+          "ikalchev__HAP-python-335",
+          "jaraco__zipp-59",
+          "linkedin__shiv-94",
+          "locustio__locust-1380"
+        ]
+      }
+    }
+  },
+  "families": {
+    "07c24323c5c6568b6f4447dc8891bb1498beed8ec221f60240be4b2d8121c4b7": {
+      "prior_count": 2,
+      "repo": "hynek__structlog",
+      "task": "hynek__structlog-586",
+      "unit": "6c108273e529326eb03a86e2c6c97e7137125c77797dc5aaf60bb930277f6630"
+    },
+    "26879965761df2e0814edd69718a78580e9caa8c7586f60b7fda963e7a67d6a0": {
+      "prior_count": 2,
+      "repo": "jaraco__zipp",
+      "task": "jaraco__zipp-59",
+      "unit": "0988a144abb3935a1e29a12cc6fc975e25a91f8eb401fe307c408efdac1b2180"
+    },
+    "607ef2e9045b31f2e87abb1ebda688a7fa5e74c2a8bf08d8d1a812322fa29812": {
+      "prior_count": 2,
+      "repo": "linkedin__shiv",
+      "task": "linkedin__shiv-94",
+      "unit": "05e89f758f3a9ca78c40a655931eac4ddc0ce3844b42dd3fa99d0f289da9ea77"
+    }
+  },
+  "panel": "C",
+  "private_sha256": "1da6fc730c51af54776d8ea971819f64d83bcb956bf538b3cd0f602cf3f06580",
+  "protocol": "e68c958798c315b120753ff9b5b8a416406542b1b00dfba0eba56789d2a6aa86",
+  "segment": 5,
+  "shard": 10,
+  "trace_sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12",
+  "trajectories": 256
+}

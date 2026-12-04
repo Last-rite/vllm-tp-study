@@ -1,0 +1,93 @@
+{
+  "arms": {
+    "affinity": {
+      "changed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "changed_tasks": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "funnel": {
+        "arrivals": 6228,
+        "dense_near_full": 1351,
+        "dense_reusable_tokens": 1489136,
+        "eligible_span": 440,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 172,
+        "two_distinct_nontarget": 0,
+        "two_local_origins": 0
+      }
+    },
+    "round_robin": {
+      "changed": {
+        "0": 2,
+        "1": 6,
+        "2": 17
+      },
+      "changed_tasks": {
+        "0": [
+          "asottile__pyupgrade-656"
+        ],
+        "1": [
+          "asottile__pyupgrade-656",
+          "encode__starlette-105"
+        ],
+        "2": [
+          "asottile__pyupgrade-656",
+          "encode__starlette-105"
+        ]
+      },
+      "funnel": {
+        "arrivals": 6228,
+        "dense_near_full": 1351,
+        "dense_reusable_tokens": 1489136,
+        "eligible_span": 440,
+        "exact_history": 0,
+        "exact_history_dense_miss": 0,
+        "residual": 0,
+        "sparse": 131,
+        "two_distinct_nontarget": 25,
+        "two_local_origins": 54
+      }
+    }
+  },
+  "families": {
+    "07cade6012de772f875d329f720b0af3ce291e53b328e5ae92e90d9d241245ae": {
+      "prior_count": 2,
+      "repo": "encode__starlette",
+      "task": "encode__starlette-105",
+      "unit": "405a78404ad73493e436fd6c5a87195301e77e78248a449150f8ffa48ffc3833"
+    },
+    "34ac12c689e2e0903f334013fb3b4056460c8ce6abbea3b98f85507b37a7f2d9": {
+      "prior_count": 1,
+      "repo": "encode__starlette",
+      "task": "encode__starlette-105",
+      "unit": "405a78404ad73493e436fd6c5a87195301e77e78248a449150f8ffa48ffc3833"
+    },
+    "47a7f3184fa5b5c002d77018c9eac55643f10128bbb776e33e2373e218a42e37": {
+      "prior_count": 1,
+      "repo": "asottile__pyupgrade",
+      "task": "asottile__pyupgrade-656",
+      "unit": "abb50890e33975bebfc482036e84314954f6a76ddd7c6b1fbaee8c2f0faec55e"
+    },
+    "5392e6c5ffa48697f58aef2e6f2166942d1240476cefdeb62c9d814a703c9867": {
+      "prior_count": 2,
+      "repo": "asottile__pyupgrade",
+      "task": "asottile__pyupgrade-656",
+      "unit": "abb50890e33975bebfc482036e84314954f6a76ddd7c6b1fbaee8c2f0faec55e"
+    }
+  },
+  "panel": "A",
+  "private_sha256": "58c8fa6fc8e67f75c4942fa8e91c0b0daa505fa4dd4d0e40105579cd217cf788",
+  "protocol": "b642d4a5acd6557860825eba9fd204d701c585b59a6ef69119eac8d4031b6547",
+  "segment": 4,
+  "shard": 9,
+  "trace_sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09",
+  "trajectories": 256
+}
