@@ -2,7 +2,7 @@
 
 All plots share one style: the ACM template's sans font (Linux Biolinum) at
 caption size, drawn at the exact column width so LaTeX never rescales them.
-The dispatch diagram is TikZ in the paper source (kvreuse.tex); the decision
+The dispatch diagram is TikZ (paper/figures/scheduler_dispatch.tex); the decision
 summary is emitted as a LaTeX table (scheduler_transitions.tex).
 """
 import argparse
@@ -73,67 +73,47 @@ def save(fig, path):
         tmp.replace(path)
 
 
-def examples(root, path):
-    """Fig. 1: stay or move on two recorded agent turns."""
+def decisions(root, path):
+    """Fig. 1: what moving saved on every timed agent stay/move decision.
+
+    Each point is one OpenHands turn where both staying (ordinary prefill on the
+    native replica) and moving (verified prefill on the donor replica) were timed on
+    both H100s: the 23 Joint-vs-Fallback stays (census) and the 24 sampled shared
+    moves. Left: against the exact-prefix tokens the move gives up. Right: against
+    the donor rows that passed verification.
+    """
     timing = read(root / "openhands_final/timing.json")
-    dvc = next(r for r in timing["rows"] if r["id"] == "1293/4")
-    dp = next(r for r in read(root / "openhands_final/panel.json")["rows"] if r["id"] == dvc["id"])
-    issue = "pydantic__pydantic-6283"
-    py = next(r for r in read(root / "four_arm/results.json")["issues"] if r["issue"] == issue)
-    pp = next(r for r in read(root / "four_arm/decisions.json")["rows"] if r["issue"] == issue)
-    assert dvc["issue"] == "iterative__dvc-4961" and dp["native"] == 0
-    assert pp["donor_worker"] == 0 and pp["native"]["worker"] == 1
-    cases = [
-        ("DVC 4961", [s["prefix"] for s in dp["states"]],
-         [dvc["arm_ms"][a] for a in ("A_plus", "fallback")]),
-        ("Pydantic 6283", list(reversed(pp["prefixes"])),
-         [mean(py["ms_by_mapping"][a]) for a in ("A_plus", "B")]),
-    ]
-    fig, axes = plt.subplots(2, 1, figsize=(COLUMN, 1.42), sharex=True,
-                             gridspec_kw={"hspace": .75})
-    for ax, (name, prefixes, times) in zip(axes, cases, strict=True):
-        best = min(times)
-        winner = "staying" if times[0] < times[1] else "moving"
-        labels = [f"Stay: ordinary, {prefixes[0]:,}-token prefix",
-                  f"Move: verify, {prefixes[1]:,}-token prefix"]
-        for y, (ms, label) in enumerate(zip(times, labels, strict=True)):
-            ax.barh(y, ms, height=.62, color=TEAL if ms == best else LIGHTGREY)
-            ax.text(ms + 1.5, y, f"{ms:.2f}", va="center", fontsize=7.5,
-                    weight="bold" if ms == best else "normal")
-        ax.set_yticks([0, 1], labels)
-        ax.set_ylim(1.55, -.55)
-        ax.tick_params(axis="y", length=0, pad=3)
-        ax.spines["left"].set_visible(False)
-        ax.set_title(f"{name}: {winner} saves {abs(times[0] - times[1]):.2f} ms",
-                     loc="left", fontsize=8, weight="bold", pad=3)
-    axes[-1].set_xlim(0, 125)
-    axes[-1].set_xticks([0, 25, 50, 75, 100, 125])
-    axes[-1].set_xlabel("Measured prefill (ms)", labelpad=1)
-    save(fig, path)
-
-
-def threshold(root, path):
-    """Fig. 3: the break-even line between moving and staying."""
-    rows = read(root / "four_arm/decisions.json")["rows"]
-    rec = next(r for r in rows if r["issue"] == "pydantic__pydantic-6283")
-    penalty = rec["ordinary_ms"][rec["donor_worker"]] - min(rec["ordinary_ms"])
-    gain = rec["text_gain"]
-    fig, ax = plt.subplots(figsize=(COLUMN, 1.72))
-    ax.fill_between([0, 60], [0, 60], 60, color=LIGHT, lw=0)
-    ax.fill_between([0, 60], 0, [0, 60], color=PALE, lw=0)
-    ax.plot([0, 60], [0, 60], c=GREY, lw=.9)
-    ax.text(44, 39, "break-even $g_w = d_w$", rotation=30, color=GREY, fontsize=7.5,
-            ha="center", va="top", rotation_mode="anchor")
-    ax.plot(penalty, gain, "o", ms=5, color=TEAL, zorder=3)
-    ax.annotate(f"Pydantic 6283 ({penalty:.2f}, {gain:.2f})",
-                xy=(penalty, gain), xytext=(14, 52), fontsize=7.5, va="center",
-                arrowprops=dict(arrowstyle="-", color=GREY, lw=.6))
-    ax.text(3, 28, "Verify on the donor\ncan win", color=TEAL, weight="bold", fontsize=7.5)
-    ax.text(57, 6, "Staying on the prefix\ncosts less", color=RUST, weight="bold",
-            fontsize=7.5, ha="right")
-    ax.set(xlim=(0, 60), ylim=(0, 60), xticks=[0, 20, 40, 60], yticks=[0, 20, 40, 60],
-           xlabel="Cost of giving up the prefix, $d_w$ (ms)",
-           ylabel="Local verifier saving, $g_w$ (ms)")
+    panel = {r["id"]: r for r in read(root / "openhands_final/panel.json")["rows"]}
+    pts = []
+    for r in timing["rows"]:
+        q = panel[r["id"]]
+        pre = [s["prefix"] for s in q["states"]]
+        if r["stratum"] == "stay":
+            move, benefit = r["actions"]["fallback"], -r["comparisons"]["fallback"]["saving"]
+        elif r["stratum"] == "shared_move":
+            move, benefit = r["actions"]["B"], r["comparisons"]["A_plus"]["saving"]
+        else:
+            continue
+        assert move % 2 == 1 and move // 2 != q["native"]
+        pts.append((pre[q["native"]] - pre[move // 2], r["accepted"][str(move)], benefit))
+    assert len(pts) == 47
+    fig, axes = plt.subplots(1, 2, figsize=(COLUMN, 1.75), sharey=True,
+                             gridspec_kw={"wspace": .12})
+    for ax, idx, label in [(axes[0], 0, "Prefix given up (tokens)"),
+                           (axes[1], 1, "Accepted donor rows")]:
+        ax.axhline(0, color=GREY, lw=.6)
+        for p in pts:
+            ax.plot(p[idx], p[2], "o" if p[2] > 0 else "D", ms=3.2, alpha=.85,
+                    color=TEAL if p[2] > 0 else RUST, mec="none")
+        ax.set_xlabel(label, labelpad=1)
+    axes[0].axvline(2048, color=INK, lw=.7, ls=(0, (3, 2)))
+    axes[0].text(2250, 110, "donor\nlength", fontsize=7.5, va="top", color=INK)
+    axes[0].set(xlim=(-200, 8000), xticks=[0, 2000, 4000, 6000, 8000],
+                xticklabels=["0", "2K", "4K", "6K", "8K"])
+    axes[1].set(xlim=(0, 2100), xticks=[0, 500, 1000, 1500, 2000],
+                xticklabels=["0", "500", "1K", "1.5K", "2K"])
+    axes[0].set_ylabel("Moving saved (ms)", labelpad=1)
+    axes[0].set_ylim(-360, 130)
     save(fig, path)
 
 
@@ -187,38 +167,6 @@ def history(root, path):
     save(fig, path)
 
 
-def hardware(root, path):
-    """Fig. 7: where the GPU time goes for the Pydantic request."""
-    prof = read(root / "four_arm/profile-results.json")["arms"]
-    modes = ["router_ordinary", "donor_ordinary", "joint_verify"]
-    phases = [("upper", "Upper layers", TEAL), ("lower", "Early layers", "#9bb3c3"),
-              ("other", "Other kernels", "#d59760")]
-    fig, ax = plt.subplots(figsize=(COLUMN, 1.3))
-    for i, mode in enumerate(modes):
-        r = prof[mode]
-        phase = r["phase_kernel_ms"]
-        start = 0
-        for key, label, color in phases:
-            value = phase[key] if key != "other" else sum(
-                v for k, v in phase.items() if k not in ("upper", "lower"))
-            ax.barh(i, value, left=start, height=.58, color=color,
-                    label=label if i == 0 else None)
-            if key == "upper":
-                ax.text(value / 2, i, f"{value:.2f}", va="center", ha="center",
-                        color="white", weight="bold", fontsize=7.5)
-            start += value
-        assert abs(start - r["mean_kernel_ms"]) < 1e-6
-        ax.text(start + 1.5, i, f"{start:.1f} total", va="center", fontsize=7.5, color=GREY)
-    ax.set_yticks([0, 1, 2], ["Native, ordinary", "Donor, ordinary", "Donor, verified"])
-    ax.set(xlim=(0, 128), ylim=(2.5, -.5), xticks=[0, 25, 50, 75, 100, 125],
-           xlabel="Summed GPU kernel time (ms)")
-    ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0, pad=3)
-    ax.legend(loc="lower center", bbox_to_anchor=(.45, 1.0), ncol=3, frameon=False,
-              handlelength=.9, columnspacing=1, handletextpad=.4, borderaxespad=.1)
-    save(fig, path)
-
-
 def transitions_table(root, path):
     """Table: which decisions paid, as booktabs rows (replaces the old dot figure)."""
     groups = contract_pairs(root) + agent_pairs(root)
@@ -255,8 +203,8 @@ def main():
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     style()
-    for name, draw in [("examples", examples), ("threshold", threshold), ("workloads", workload),
-                       ("kernels", hardware), ("history", history)]:
+    for name, draw in [("decisions", decisions), ("workloads", workload),
+                       ("history", history)]:
         draw(args.results, args.output_dir / f"scheduler_{name}.pdf")
     transitions_table(args.results, args.output_dir / "scheduler_transitions.tex")
 

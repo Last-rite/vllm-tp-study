@@ -128,8 +128,8 @@ on different GPUs, and an exact-prefix router cannot see the donor.
 Following a donor discards the native replica's prefix. On the 23 agent turns where a policy
 that always follows a sole donor would have moved and our dispatcher stayed, staying was
 faster on 22 and saved a mean 116.19\,ms. On 20 of them the move would have forfeited at least
-as many prefix tokens as the donor contained. Figure~\ref{fig:examples} shows the same tension
-on single requests: the turn with more passing rows was the one not to move.
+as many prefix tokens as the donor contained. Figure~\ref{fig:decisions} generalizes the
+pattern: the benefit of moving tracks the prefix given up, not the rows reused.
 
 \begin{insight}
 A router must weigh the verified saving on the donor's replica against the exact-prefix work

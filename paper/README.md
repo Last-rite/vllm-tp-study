@@ -10,12 +10,10 @@ main.tex                  主檔：模式切換、會議資訊、作者、摘要
 sections/                 各章節內容（主要在這裡寫）
   abstract.tex
   introduction.tex
-  background.tex
-  kvreuse.tex               排程器、成本模型與驗證式 prefill
-  scheduler_evaluation.tex  實驗設計、消融與實測結果
-  evaluation_extensions.tex 長脈絡 OpenHands、Retail 與 mini-SWE-agent 實驗結果
-  tp.tex                    背景中的 TP 與雙副本部署實測摘要
-  discussion.tex            輸出品質與限制
+  background.tex            背景與動機：四個 Insight（TP 與雙副本、內部重用價值、donor 位置、移動成本）
+  kvreuse.tex               排程器設計：donor 目錄、break-even 定價、一行規則、驗證歷史、實作
+  scheduler_evaluation.tex  評估：OpenHands 平行嘗試、一行規則、文件 QA 遷移、適用條件、消融
+  discussion.tex            其他情境的遷移、KV 傳輸、部署選擇、量測注意事項、範圍
   related.tex
   conclusion.tex
 figures/                  圖檔（建議 PDF 向量圖）
@@ -33,9 +31,9 @@ latexmkrc, Makefile       編譯設定
 
 ## Scheduler figures
 
-The five plots and the decision table (`scheduler_transitions.tex`) use the frozen research commit
+The three plots and the decision table (`scheduler_transitions.tex`) use the frozen research commit
 `844c5ae` on the `kv/ian-fresh-time-routing` branch. The dispatch diagram (Fig. 2) is TikZ in
-`sections/background.tex`. From the repository root,
+`figures/scheduler_dispatch.tex`. From the repository root,
 the following commands create a detached evidence checkout, regenerate the plots and the
 table with Python and Matplotlib, and build the paper.
 
@@ -51,10 +49,10 @@ python analysis/kv_scheduler_figures.py ../kv-paper-evidence/results/kv
 (cd paper && latexmk -pdf main.tex)
 ```
 
-The two-agent-turn illustration reads the OpenHands timing panel and four-arm integration
-pilot. The decision boundary follows the score in Section 3. The other
-figures read the donor forecast diagnostic, the three workload estimates, the paired
-request timings, and the Nsight Systems kernel summary. The plotted figures under
+Figure 1 plots every OpenHands turn timed both ways (the 23 Joint–Fallback stays and the
+24 sampled shared moves) from the timing panel. The other plots read the donor forecast
+diagnostic and the three workload estimates, and the decision table reads the paired
+request timings. The plotted figures under
 `paper/figures/` are sufficient to compile the manuscript on their own.
 
 ## Reproducing the review of the scheduler measurements

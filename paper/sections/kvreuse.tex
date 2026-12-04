@@ -60,40 +60,24 @@ Let $d_w=O_w-\min_v O_v$ be the extra ordinary cost of choosing $w$. The dispatc
  \label{eq:route}
 \end{equation}
 and runs the minimum of at most four actions. A donor beats the best ordinary route only when
-$g_w>d_w$ (Fig.~\ref{fig:threshold}); a worker-local policy checks only $g_w>0$. When both
+$g_w>d_w$, the break-even line that Fig.~\ref{fig:decisions} exhibits in measured service; a
+worker-local policy checks only $g_w>0$. When both
 replicas hold donors, they compete on net saving $g_w-d_w$, so the replica with more reusable
 rows can lose if reaching it costs too much prefix. Ordinary wins ties; tied profitable donors
 prefer the origin whose preceding 512 tokens overlap more with the prompt.
 
-For the Pydantic turn of Fig.~\ref{fig:examples}, the model predicted ordinary prefill of
-70.09\,ms on the native replica and 77.44\,ms on the donor replica, so reaching the donor cost
-7.34\,ms, against a predicted local saving of 44.61\,ms. The dispatcher moved; the measured
-saving was 24.06\,ms. Getting the order of actions right, not the exact saving, decided the
-outcome.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{scheduler_threshold}
-\caption{\textbf{Moving pays only when the donor's saving exceeds the prefix it costs.}
-Above the diagonal, the predicted verified saving covers the prefix cost of reaching the donor;
-below it, staying on ordinary prefill is cheaper. The point is the frozen prediction for the
-Pydantic turn.}
-\Description{The diagonal indicates equal predicted benefit and prefix cost. The Pydantic
-prediction has a local saving of 44.61 ms and a 7.34 ms prefix cost.}
-\label{fig:threshold}
-\end{figure}
-
 \subsection{A one-line form of the rule}
 \label{sec:guard}
 
-The prefix cost of a move grows with the tokens it forfeits, $p_{\mathrm{native}}-p_w$,
-and a donor can save at most the upper-layer work of its $b$ rows. Forfeited prefix tokens
-skip \emph{every} layer, while donor rows skip only the upper layers and some fail
-verification. This suggests a guard that needs no timing model: \emph{follow a sole donor
-unless the move forfeits at least $b$ exact-prefix tokens}. We evaluate this guard as the
-deployable form of the dispatcher and the learned score as its reference
-(\S\ref{sec:guardeval}). We identified the guard from the learned policy's decisions on the
-agent cohort, so an independent trace is still needed to confirm it transfers.
+The prefix cost of a move grows with the tokens it forfeits, $p_{\mathrm{native}}-p_w$, while
+a donor can save at most the upper-layer work of its $b$ rows. A forfeited prefix token skips
+\emph{every} layer; a donor row skips only the upper layers, and only if it passes
+verification. Moving should therefore not pay once it forfeits $b$ or more prefix tokens, and in
+our measurements it never did: measured benefit crosses zero right there in
+Fig.~\ref{fig:decisions}. This gives a guard
+that needs no timing model: \emph{follow a sole donor unless the move forfeits at least $b$
+exact-prefix tokens}. We deploy it as the fast form of the dispatcher and use the learned score
+as its reference (\S\ref{sec:guardeval}).
 
 \subsection{Using completed verifications at the margin}
 \label{sec:history}

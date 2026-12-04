@@ -13,59 +13,68 @@ files, but each reads them after its own conversation. A file therefore reappear
 
 Selective-recomputation techniques can reuse such an \emph{interior} span: a verifier checks
 which cached rows still fit the new context and recomputes the rest
-\cite{yao2025cacheblend,yang2025kvshare}. On a replicated deployment, however, the two
-opportunities are usually in different places. One GPU holds the arriving attempt's own
+\cite{yao2025cacheblend,yang2025kvshare}. On a replicated deployment, however, the two kinds
+of reuse usually live in different places. One GPU holds the arriving attempt's own
 conversation prefix; another holds the file's KV from a sibling attempt. In our replay of
 recorded OpenHands attempts, 309 of the 310 turns with a reusable interior donor could draw
-it only from a sibling. An exact-prefix router never sees that donor. A router that simply
-follows it can lose more than it gains, because moving discards the prefix the native
-replica had already computed.
+it only from a sibling. An exact-prefix router never sees that donor, and a router that simply
+follows it can lose more than it gains, because moving discards the prefix the native replica
+has already computed.
 
-Figure~\ref{fig:examples} shows two such decisions. On DVC issue 4961 the native replica had
-already computed 5,936 of 5,938 prompt tokens. Moving to the only donor would have given up
-3,824 of them; even though 2,034 donor rows later passed verification, staying was
-80.25\,ms faster. On Pydantic issue 6283, moving gave up only 160 prefix tokens. Just 796
-donor rows passed, yet moving saved 24.06\,ms. Counting reusable rows ranks these two
-opportunities in the wrong order. What decides them is the \emph{difference} between the
-work a donor saves and the prefix work a move forfeits.
+Figure~\ref{fig:decisions} shows that this trade-off has a simple structure. Across every agent
+decision we timed both ways on H100s, the benefit of moving falls almost linearly with the
+exact-prefix tokens the move gives up and crosses zero near the donor's own length: moving won
+24 of the 27 decisions that gave up fewer tokens than the donor contained, and none of the 20
+that gave up at least as many. The number of donor rows that passed verification, the quantity
+reuse-oriented systems optimize, does not separate the two cases.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{scheduler_examples}
-\caption{\textbf{Reused rows alone do not decide where to run.} Two recorded agent turns,
-each timed both ways on H100s: ordinary prefill on the replica holding the native prefix
-(stay) and verified prefill on the replica holding a sibling attempt's donor (move).
-Labels give each replica's exact prefix length.}
-\Description{DVC took 25.17 ms when staying and 105.42 ms when moving.
-Pydantic took 108.21 ms when staying and 84.15 ms when moving.}
-\label{fig:examples}
+\includegraphics[width=\columnwidth]{scheduler_decisions}
+\caption{\textbf{The prefix a move gives up, not the rows it reuses, decides whether moving
+pays.} Each point is one OpenHands turn timed both ways on two H100s: ordinary prefill on the
+replica holding the turn's prefix (stay) versus verified prefill on the replica holding a
+sibling attempt's 2,048-token donor (move). Moving pays when the forfeited prefix is shorter
+than the donor (left); accepted donor rows do not predict the outcome (right).}
+\Description{Left: moving saves up to about 105 ms when it gives up few prefix tokens and
+loses more than 300 ms as the forfeited prefix grows well past 2,048 tokens. Right: wins and losses are mixed
+across all accepted-row counts.}
+\label{fig:decisions}
 \end{figure}
 
-We present a \emph{donor-aware dispatcher} that makes this difference visible before a
-request runs. Each replica advertises its exact-prefix length and any eligible interior
-donor. For every replica the dispatcher prices ordinary prefill and, where a donor exists,
-verified prefill, in a common unit: milliseconds of GPU prefill. It then runs the cheapest
-of at most four actions. A donor wins only when its predicted saving exceeds the prefix
-cost of reaching it. This break-even rule has a one-line form, \emph{stay if moving would
-forfeit at least the donor's length in prefix tokens}, a token comparison that is nearly
-free to evaluate. The learned cost model serves as its reference, and completed
-verifications refine marginal decisions.
+We present a \emph{donor-aware dispatcher} built on this observation. Each replica advertises
+its exact-prefix length and any eligible interior donor. For every replica the dispatcher
+prices ordinary prefill and, where a donor exists, verified prefill, in a common unit:
+milliseconds of GPU prefill. It then runs the cheapest of at most four actions, so a donor
+wins exactly when its verified saving exceeds the prefix cost of reaching it. The rule also
+has a one-line form, \emph{stay if moving would forfeit at least the donor's length in prefix
+tokens}, that matches the learned cost model on agent traffic and is essentially free to
+evaluate.
+
+On an interleaved replay of 41,148 recorded OpenHands turns on two H100 replicas, the
+dispatcher saved 71\,ms on each turn it moved to a sibling's donor and 116\,ms on each turn
+where it declined a costly move, winning 45 of 47 timed decisions. It runs at a median
+15\,$\mu$s of CPU per arrival and leaves the 99.2\% of turns without any donor on Dynamo's
+fast path.
+The same machinery unlocked 23.5\,ms of reuse per affected request on question-first contract
+review, a workload in which an exact-prefix router cannot see the document at all.
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \textbf{The setting and why it matters} (\S\ref{sec:motivation}). We show when two GPUs
-should run as independent replicas rather than one tensor-parallel instance, that interior
-reuse can remove a large share of prefill, and that in replicated serving the reusable donor
-and the exact prefix usually live on different GPUs.
-\item \textbf{A donor-aware dispatcher} (\S\ref{sec:design}). It adds a directory of
-interior donors to NVIDIA Dynamo's placement, prices the stay-or-move trade-off at dispatch, and
-reduces to a deployable one-line rule.
-\item \textbf{A paired evaluation on H100s} (\S\ref{sec:eval}). Decisions are sealed before
-timing and replayed on identical cache snapshots on both GPUs. Following a donor saved 71\,ms
-per moved agent turn and protecting a long prefix saved 116\,ms per decision. Opportunities
-are rare, so the saving is 0.244\,ms per admitted turn. We identify three conditions under
-which routing for reuse stops paying.
-\item \textbf{A measurement lesson} (\S\ref{sec:discussion}). In a Hugging Face Transformers
-receiver, a 16-token cached prefix made ordinary prefill up to 96\,ms slower. We report every
-affected result with and without this effect.
+\item \textbf{A scheduler that jointly chooses a replica and a prefill mode}
+(\S\ref{sec:design}). Before dispatch it prices, in milliseconds, the verified saving available
+on each replica against the exact-prefix work a move gives up. It adds a directory of interior
+donors to NVIDIA Dynamo's placement and reduces to a deployable one-line rule that protects the
+native prefix.
+\item \textbf{The setting and why it matters} (\S\ref{sec:motivation}). We characterize when
+two GPUs should run as independent replicas rather than one tensor-parallel instance, show that
+interior reuse removes a large share of prefill, and show that donors come from sibling attempts
+and usually live on a different GPU from the request's prefix.
+\item \textbf{An evaluation on H100s} (\S\ref{sec:eval}) across agent, document-QA and
+tool-calling workloads. Decisions are sealed before timing, replayed on identical cache snapshots
+on both GPUs, and reuse is measured with a same-replica control that separates its benefit from
+receiver timing effects.
+\item \textbf{Where routing for reuse pays} (\S\ref{sec:extensions}, \S\ref{sec:discussion}).
+Donor availability and span coverage, both visible before dispatch, and verifier acceptance
+predict the benefit, which grows with the number of parallel attempts per task.
 \end{itemize}

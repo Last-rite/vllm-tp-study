@@ -1,18 +1,17 @@
-Serving systems increasingly run several attempts at the same task: retries, best-of-$n$
-samples and parallel agent rollouts. Sibling attempts reread the same files under different
-conversation histories, so on a replicated deployment the keys and values (KV) for a file
-often sit on one GPU while the arriving attempt's exact prefix sits on another. Exact-prefix
-routers such as NVIDIA Dynamo cannot see these \emph{interior donors}, and naively
-following them can forfeit more prefix work than verified reuse saves. We present a
-donor-aware dispatcher that exposes interior donors at dispatch and moves a request only
-when the predicted verified saving exceeds the exact-prefix work the move gives up.
-On two H100 replicas of Qwen3-8B serving an interleaved replay of 41,148 recorded OpenHands
-turns, following a sibling's donor saved 71\,ms per moved turn (23 of 24 faster), and
-declining a costly move saved 116\,ms per decision (22 of 23). Because only 0.36\% of turns
-changed placement, the dispatcher saved 0.244\,ms per admitted turn over native Dynamo
-placement, at a median 15\,$\mu$s of CPU per admitted turn. A one-line form of the break-even rule came
-within 1.26\,$\mu$s per arrival of the learned cost model. On question-first contracts,
-the dispatcher made reuse reachable and saved 23.5\,ms per unlocked request. We also
-characterize when the setting arises, with replicas rather than tensor parallelism, and
-when routing for reuse stops paying: low span coverage, low verifier acceptance, or
-single-attempt traffic.
+Serving systems increasingly run several attempts at the same task, such as retries, best-of-$n$
+samples and parallel agent rollouts. Sibling attempts reread the same files after different
+conversations, so on a replicated deployment the keys and values (KV) for a file often sit on
+one GPU while the arriving attempt's exact prefix sits on another. Exact-prefix routers cannot
+see these \emph{interior donors}, and following them blindly can discard more prefix work than
+reuse saves. We design and evaluate a scheduler that jointly chooses a replica and a prefill
+mode. Before dispatch, it estimates how much GPU time verified reuse would save on each replica
+and how much exact-prefix work the request would give up to reach it, so it knows when to follow
+a cached passage and when to keep the prefix it already has. The rule also has a one-line form,
+stay if a move forfeits at least the donor's length, that matches the learned scheduler.
+On two H100 replicas of Qwen3-8B serving interleaved OpenHands attempts, the scheduler saved
+71\,ms on each turn it moved to a sibling's donor and 116\,ms on each costly move it declined,
+winning 45 of 47 timed decisions at a median 15\,$\mu$s of CPU per arrival. On question-first
+document QA it unlocked 23.5\,ms of reuse per affected request that a prefix router cannot see.
+We further show when two GPUs should be replicas rather than a tensor-parallel instance, and
+that donor availability, span coverage and verifier acceptance predict where routing for reuse
+pays.

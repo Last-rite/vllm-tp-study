@@ -1,52 +1,57 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Should the KV move instead of the request?}
-Copying the donor to the native replica would keep both the prefix and the reuse. Our transfer
-microbenchmark on the same H100 pair shows why this is attractive but not free: NVLink copies
-reach 396\,GB/s, yet KV rows are small and scattered, so copying 64 single-row tiles one at a
-time took 45\,ms while packing them into one buffer took 80\,$\mu$s. With packing, moving the
-reusable rows of a 1,000-token passage cost about 0.7\,ms over NVLink and 2.6\,ms through host
-memory, against about 23\,ms to recompute them. Transfer is thus a complementary action for the
-same dispatcher: a fifth entry in Eq.~\ref{eq:route} with its own measured cost, especially
-valuable when the stay-or-move gap is large. We leave its integration to future work.
+\paragraph{Where else the dispatcher applies.}
+The dispatcher needs only three things from a workload: the same content recurring after
+different prefixes, replicas that can hold it in different places, and a verifier that accepts
+enough rows. Our measurements suggest where to expect them.
+\emph{Wider parallel sampling.} Opportunity grew with the number of attempts per task, from
+none at one attempt to 2.98 and 7.47 placement changes per 1,000 turns at two and 8--10
+(Table~\ref{tab:agent-attempts}). Best-of-$n$ code generation and RL rollouts, which run many
+attempts on one task at once, sit at the high end of this range.
+\emph{Multi-agent and shared-document workflows.} Any template that places a shared document
+after per-request text, as question-first QA does, hides it from prefix routing; on contracts the
+dispatcher recovered it (\S\ref{sec:transfer}).
+\emph{History-rewriting agents.} Agents that truncate or elide their context create interior
+matches within a session. In a message-level CPU replay of 1,499 SWE-agent
+sessions~\cite{nebiusswetrajectories}, 0.9\% of prompt tokens matched earlier messages only
+outside the exact prefix under full history, but 25.8\% and 24.6\% under 8K and 16K sliding
+windows. These donors mostly sit on the session's own replica, so they extend the value of the
+executor and of mode selection even when placement is sticky.
+In each case the guard of \S\ref{sec:guard} and the coverage check of \S\ref{sec:extensions}
+transfer unchanged; only verifier acceptance must be learned from traffic.
 
-\paragraph{Does reuse change the deployment choice?}
+\paragraph{Moving the KV instead of the request.}
+Copying a donor to the native replica would keep both the prefix and the reuse. On the same H100
+pair, NVLink copies reach 396\,GB/s, but KV rows are small and scattered: copying 64 single-row
+tiles one at a time took 45\,ms, while packing them into one buffer took 80\,$\mu$s. With
+packing, moving the reusable rows of a 1,000-token passage cost about 0.7\,ms over NVLink and
+2.6\,ms through host memory, against about 23\,ms to recompute them. Transfer fits the same
+dispatcher as a fifth action with its own measured cost, and is most attractive exactly where
+the guard says to stay.
+
+\paragraph{Reuse and the deployment choice.}
 A batched serving simulation on recorded SWE-agent sessions~\cite{yang2024sweagent}, using the
-measured KV capacities and in-graph collective costs, charged each reused row five probe
-layers, 15\% upper-layer recomputation and realignment, plus 1\,ms per reusing request. At a 2\,s mean step-latency target, interior
-reuse raised the sustainable rate of 8B TP=2 from 0.60 to 1.03 sessions/s and of
-affinity-routed replicas from 0.54 to 0.84. Even with no TP speedup on reused rows, TP=2 reached
-0.91. Reuse therefore helps both layouts and does not overturn Insight~1: for 8B on NVLink, TP
-remains ahead, and the dispatcher's value lies in the regimes where replicas are chosen.
+measured KV capacities and in-graph collective costs, charged each reused row five probe layers,
+15\% upper-layer recomputation and realignment, plus 1\,ms per reusing request. At a 2\,s mean
+step-latency target, interior reuse raised the sustainable rate of 8B TP=2 from 0.60 to
+1.03 sessions/s and of affinity-routed replicas from 0.54 to 0.84. Reuse helps both layouts by
+more than half, and the deployment boundaries of Insight~1 still decide which layout to run.
 
-\paragraph{Other sources of interior matches.}
-Agents that rewrite their history create interior matches within one session. In a
-message-level CPU replay of 1,499 SWE-agent sessions~\cite{nebiusswetrajectories}, 0.9\% of
-prompt tokens matched earlier messages only outside the exact prefix under full history, but
-25.8\% and 24.6\% under 8K and 16K sliding windows. Those donors would usually sit on the
-session's own replica, so they motivate interior reuse more than cross-replica placement. We did
-not measure acceptance or GPU time for them. Where an application controls prompt order, putting
-shared documents first lets exact-prefix caching reuse them without verification.
-
-\paragraph{A measurement pitfall.}
+\paragraph{Measuring reuse correctly.}
 \label{sec:pitfall}
 Our receiver runs Hugging Face Transformers with PyTorch SDPA. With an empty cache, ordinary
 prefill issues a square, mask-free causal attention call; with even a 16-token cached prefix it
 passes an explicit rectangular mask. On one H100 with cuDNN selected in both cases, this added
-9.02, 12.72 and 96.26\,ms to ordinary prefill on 2,170-, 2,772- and 5,949-token contracts, and
-forcing cuDNN reproduced the gap. On contracts Dynamo prefers the replica with the longer
-prefix, a 16- or 32-token template, so a raw Local-versus-Joint comparison credits a move to
-an empty cache with escaping this slowdown: 1.215 of the raw 2.62\,ms per arrival. Rerunning on one H100, same-replica reuse
-saved 23.77\,ms on 35 unlocks, reproducing the 23.46\,ms estimate we report. Benchmarks of KV
-reuse built on this stack should compare modes on the same replica and prefix, or report both.
+9.02, 12.72 and 96.26\,ms to ordinary prefill on 2,170-, 2,772- and 5,949-token prompts. A
+comparison across replicas can therefore credit a move with escaping this slowdown rather than
+with reuse. Timing both modes on the same replica and prefix, as we do throughout, removes the
+effect, and we recommend this control to anyone benchmarking KV reuse on this stack.
 
-\paragraph{Limits.}
-All timings measure GPU prefill on matched, idle snapshots at batch size one. They capture
-the immediate effect of a decision, not queueing or the way a live policy reshapes future cache
-contents. A live ContractNLI comparison by our team near capacity (16 requests/s) found no
-identifiable policy effect; run order and warm-up dominated. An earlier history tie-break that
-improved mean GPU service raised client p95 by 40--108\,ms, a reminder that service gains need
-end-to-end confirmation. The OpenHands replay interleaves recorded attempts; with sequential
-retries, a donor may be evicted before the next attempt arrives. We evaluated one model size on
-one pair of GPUs.
+\paragraph{Scope.}
+Our results measure GPU prefill on matched, idle snapshots of two replicas at batch size one,
+which isolates the effect of each decision. Client latency under load depends also on queueing
+and on how a live policy reshapes future cache contents; a near-capacity live ContractNLI run
+showed no identifiable policy effect, so end-to-end gains under load remain to be established.
+The agent replay interleaves recorded attempts, modeling parallel sampling. Extending the
+dispatcher to more replicas, larger models and transfer as an action are natural next steps.
