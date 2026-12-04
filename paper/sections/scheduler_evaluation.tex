@@ -5,7 +5,7 @@
 % Verifier and controls: openhands_loops/history-ablation-fit.json; docqa_scale/results.json;
 % contract_validation/validation-inference.json; openhands_final/numerical-controls.json.
 % Attribution: four_arm/profile-results.json; openhands_final/cpu-overhead.json.
-% Cross-domain rows: docs/KV_CROSS_DOMAIN_RESULTS.md at 7330346 (kv/executor).
+% Longer-context OpenHands rows: docs/KV_CROSS_DOMAIN_RESULTS.md at 7330346 (kv/executor).
 % Remote-donor counts (196 / 114 / 164 / 32): issue #11, comment 7414265890.
 \section{Evaluation}
 \label{sec:eval}
@@ -22,8 +22,8 @@ one-line guard came within 1.26\,$\mu$s per turn of the learned score (\S\ref{se
 \item \textbf{A same-replica control separates reuse from timing artifacts.} On question-first
 contracts it attributes 1.199\,ms per arrival to reuse and 1.215\,ms to the receiver
 (\S\ref{sec:transfer}).
-\item \textbf{Three properties bound the benefit.} Donor availability and span coverage are
-visible before dispatch; verifier acceptance is observed afterwards (\S\ref{sec:extensions}).
+\item \textbf{Two properties bound the benefit.} Donor availability and span coverage are both
+visible before dispatch (\S\ref{sec:extensions}).
 \end{itemize}
 
 \subsection{Setup}
@@ -67,10 +67,8 @@ held-out recorded OpenHands trajectories~\cite{pan2025swegym,swegymdata}; 41,148
 interleaving up to two attempt streams per issue, four issues at a time; a donor becomes
 visible only after its source turn completes. \emph{Document QA.} ContractNLI
 \cite{koreeda2021contractnli} (1,037 questions on 61 held-out contracts, question before
-document) and QuALITY~\cite{pang2022quality} (2,086 questions on 115 articles). \emph{Tool
-calling.} $\tau$-bench Retail~\cite{yao2024taubench} (1,598 requests from 115 tasks), whose
-customers share public catalog records. Policies, span and executor stay frozen across
-workloads.
+document) and QuALITY~\cite{pang2022quality} (2,086 questions on 115 articles). Policies,
+span and executor stay frozen across workloads.
 
 \paragraph{Methodology.}
 Every action is sealed before timing. For each selected request we materialize its prefixes
@@ -100,14 +98,22 @@ donor; per admitted turn, finding donors dominates, because moves to a sole dono
 as frequent as protected stays (141 versus 23).
 
 \begin{table}[t]
-\caption{\textbf{Both halves of the decision pay: moving to a donor and protecting a long
-prefix.} Mean milliseconds saved per timed request, and requests strictly faster. Contract
-unlocks compare verified and ordinary prefill on the same replica (\S\ref{sec:transfer}); other
-rows compare Joint with the named policy.}
+\caption{\textbf{What each kind of decision saved.} Each row is one class of request on which
+Joint, our dispatcher, chose a different action from a baseline policy (Table~\ref{tab:policies}).
+\emph{Sole donor}: the only resident 2,048-token interior span eligible for verified reuse, held by
+the replica Dynamo did not choose. \emph{Stay}: run on Dynamo's replica. \emph{Verify}: verified
+prefill that reuses the donor; \emph{ordinary}: prefill from the exact prefix only.
+\emph{Timed/all}: requests timed on both H100s out of all requests in the class; the 24 OpenHands
+moves are a prespecified hash sample, every other class is complete. \emph{Faster}: timed
+requests on which Joint's action took less GPU prefill time. \emph{Saved}: mean of baseline minus
+Joint prefill time per timed request; positive means Joint was faster.
+$^\dagger$Compared on the same donor replica, which removes the receiver's ordinary-path gap
+(\S\ref{sec:transfer}); Local would run ordinary prefill on Dynamo's replica.
+$^\ddagger$With donors on both replicas, Fallback also keeps Dynamo's donor.}
 \label{tab:transitions}
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \maybetab{scheduler_transitions}
 \end{table}
 
@@ -128,10 +134,15 @@ on the common turns at the same 12,288-token limit, and 0.231\,ms with the limit
 \begin{figure}[t]
 \centering
 \input{figures/fig_workloads}
-\caption{Placement saves time wherever donors are reachable. GPU prefill saved per admitted
-arrival by Joint over Local. Whiskers are 95\% intervals from resampling contracts or articles;
-for OpenHands, the finite-population interval for sampling 24 of the 141 timed moves.
-``Gap removed'' credits contracts with same-replica reuse only (\S\ref{sec:transfer}).}
+\caption{\textbf{Workload-level saving of the dispatcher.} Mean GPU prefill time saved per
+request by Joint (choose replica and mode) over Local (Dynamo's replica, same estimator and
+executor), averaged over \emph{all} requests of the workload, including the many on which the
+two agree and save nothing. Positive values mean Joint was faster; the dashed line marks no
+difference. ContractNLI appears twice: \emph{raw} is the direct comparison across replicas;
+\emph{reuse only} keeps only the reuse that the same-replica control attributes to
+verification and drops the 1.215\,ms receiver timing gap (\S\ref{sec:transfer}). Whiskers are
+95\% intervals from resampling contracts or articles; for OpenHands, the finite-population
+interval for sampling 24 of the 141 timed moves.}
 \Description{Milliseconds saved per arrival: 2.62 raw and 1.41 gap-removed on contracts,
 0.244 on OpenHands, and minus 0.93 on QuALITY.}
 \label{fig:workloads}
@@ -219,8 +230,8 @@ gap was 23.43\,ms.
 \subsection{What determines the benefit}
 \label{sec:extensions}
 
-Table~\ref{tab:cross-domain} summarizes the extended workloads. Three properties, two of them
-visible before dispatch, explain where routing for reuse paid on these workloads.
+Table~\ref{tab:cross-domain} summarizes the longer-context OpenHands replays. Two properties,
+both visible before dispatch, explain where routing for reuse paid on these workloads.
 
 \emph{Donor availability.} Without sibling attempts there are almost no donors: first attempts
 alone gave 19 eligible OpenHands turns among 32,070 at the longer limit, and a single-attempt
@@ -235,28 +246,22 @@ moves, lowering the raw estimate from 2.620 to 1.938\,ms per arrival and the gap
 estimate from 1.406 to 1.262\,ms. Coverage is known at dispatch, but the rule needs an
 independent trace before it can be recommended.
 
-\emph{Verifier acceptance.} On Retail, customers share catalog records, but the verifier
-accepted a median of 2 rows from each 512-token match and the upper-layer saving was only
-4.4\,ms; with a balanced cache history Joint added 0.457\,ms per request. Acceptance is observed
-after verification, so a deployment can learn it per workload and disable cross-replica moves
-where it is low.
-
 \begin{table}[t]
-\caption{Joint versus Local on the extended workloads. Changed/timed counts disagreements and
-how many were timed; ms saved is per arrival.}
+\caption{Joint versus Local on a second OpenHands panel of held-out issues. \emph{Common}:
+turns admitted at both context limits; \emph{new}: turns admitted only at 24,576 tokens.
+Changed/timed counts Joint--Local disagreements and how many were timed; ms saved is per
+admitted arrival.}
 \label{tab:cross-domain}
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Evaluation frame & Arrivals & Changed/timed & ms saved \\
+Limit, turns & Arrivals & Changed/timed & ms saved \\
 \midrule
-OpenHands, 12K common & 33,003 & 87/41 & $+0.239$ \\
-OpenHands, 24K common & 33,003 & 96/34 & $+0.231$ \\
-OpenHands, 24K new    & 22,331 & 19/6  & $+0.060$ \\
-Retail, sticky history & 1,598  & 0/0   & $0$ \\
-Retail, balanced history & 1,598 & 30/30 & $-0.457$ \\
+12,288, common & 33,003 & 87/41 & $+0.239$ \\
+24,576, common & 33,003 & 96/34 & $+0.231$ \\
+24,576, new    & 22,331 & 19/6  & $+0.060$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -283,14 +288,13 @@ therefore applies history only as a conservative veto at the margin.
 \label{sec:limits}
 
 Forcing every row fresh isolates cache assembly from the reuse approximation; these controls
-passed on every panel (422/422 contracts, 73/73 QuALITY, 118/118 and 103/103 OpenHands, 89/89
-and 84/84 Retail), and both GPUs agreed on every accepted-row count. They do not test the
+passed on every panel (422/422 contracts, 73/73 QuALITY, 118/118 and 103/103
+OpenHands), and both GPUs agreed on every accepted-row count. They do not test the
 approximation itself. For that we decoded greedily from both prefill paths. On 41 timed moves in
 the longer-context OpenHands panel (12,288-token common turns), Joint's verified prefill and
 ordinary prefill on Dynamo's replica produced the same first token on 40 and the same tool
 action on 35; at 24,576 tokens the counts were 33 and 27 of 34 common turns and 5 and 5 of 6
-new ones. On balanced Retail the first token matched on 88 of 89 cases and all 64 generated
-tokens on 77. The earlier check on the 29 Joint--Fallback disagreements (24 of 25 identical tool
+new ones. The earlier check on the 29 Joint--Fallback disagreements (24 of 25 identical tool
 calls) mostly compares ordinary prefill with itself, because Joint stays on 23 of them. The
 answer readouts are weak: QuALITY's four-choice answers shifted by $+2.11$ points
 [$-0.35$, $+6.39$], and contract accuracy was below uniform three-way guessing under both

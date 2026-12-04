@@ -92,10 +92,8 @@ forecasting credit.
 \item \textbf{Where routing for reuse pays} (\S\ref{sec:motivation}, \S\ref{sec:extensions}). On
 309 of the 310 eligible OpenHands turns, only a sibling attempt supplied a donor. Repetition
 alone was not enough elsewhere: on QuALITY the candidate span covered a median 29\% of the
-sampled prompt, versus 69\% on contracts, and on balanced Retail a 512-token match yielded a
-median of two accepted rows and the scheduler added 0.457\,ms per request. A deployer can inspect
-remote availability and span coverage before dispatch and measure realized acceptance on
-representative traffic.
+sampled prompt, versus 69\% on contracts, and the scheduler added 0.93\,ms per request. A
+deployer can inspect remote availability and span coverage before dispatch.
 \end{itemize}
 The headline endpoint is matched GPU prefill service on two idle H100 replicas. Client latency
 under load and scaling beyond two replicas are separate questions (\S\ref{sec:discussion}).

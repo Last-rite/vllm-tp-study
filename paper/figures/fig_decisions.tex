@@ -3,7 +3,7 @@
 \begin{groupplot}[kv, group style={group size=2 by 1, horizontal sep=12pt, yticklabels at=edge left},
   xlabel style={text height=1.6ex, text depth=.4ex},
   height=2.7cm, ymin=-360, ymax=130, ytick={-300,-200,-100,0,100}, ymajorgrids]
-\nextgroupplot[width=.47\columnwidth, xmin=-250, xmax=8000, xtick={0,2048,4000,6000},
+\nextgroupplot[width=.44\columnwidth, xmin=-250, xmax=8000, xtick={0,2048,4000,6000},
   xticklabels={0,2{,}048,4K,6K}, xlabel={Prefix given up (tokens)},
   ylabel={Moving saved (ms)}, clip=false]
 \draw[black!60, line width=.4pt] (axis cs:-250,0) -- (axis cs:8000,0);
@@ -11,7 +11,7 @@
   node[pos=.97, anchor=north west, font=\scriptsize, align=left] {donor\\length};
 \addplot[only marks, mark=*, mark size=1.3pt, black] table[x=loss, y=benefit, discard if not={result}{win}] {figures/data/decisions.dat};
 \addplot[only marks, mark=diamond, mark size=1.7pt, black!65] table[x=loss, y=benefit, discard if not={result}{loss}] {figures/data/decisions.dat};
-\nextgroupplot[width=.37\columnwidth, xmin=0, xmax=2150, xtick={0,1000,2000},
+\nextgroupplot[width=.33\columnwidth, xmin=0, xmax=2150, xtick={0,1000,2000},
   xticklabels={0,1K,2K}, xlabel={Accepted donor rows},
   legend style={at={(.03,.03)}, anchor=south west, fill=white, fill opacity=.9, text opacity=1}]
 \draw[black!60, line width=.4pt] (axis cs:0,0) -- (axis cs:2150,0);
