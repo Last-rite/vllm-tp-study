@@ -7,6 +7,7 @@ fingerprint("cross-domain-v1/breakdown", source, id):
 One 6-minute dual-H100 job (harness/kv_breakdown_receiver.py), reported as service attribution.
 
   python3 -m analysis.kv_breakdown build
+  python3 -m analysis.kv_breakdown report   # after the job: results.json (per-stage CUDA-event ms)
 """
 import gzip
 import json
@@ -66,5 +67,70 @@ def build():
     print(len(cases), "cases;", [(c["source"], len(c["tokens"])) for c in cases])
 
 
+def report():
+    import shutil
+    import statistics as st
+    from collections import defaultdict
+
+    out = Path("../kv-exec-work/breakdown/out")
+    raw = PUB / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    for f in ("breakdown-0.json", "breakdown-1.json", "slurm-516997.log", "checksums"):
+        shutil.copy(out / f, raw / f)
+    for f in ("receipt.json", "spec.json"):
+        shutil.copy(out.parent / f, raw / f)
+    panel = {(r["source"], r["id"]) for r in read(PUB / "panel.json")["rows"]}
+    cards = [read(raw / f"breakdown-{c}.json") for c in (0, 1)]
+    assert all(c["design"] == digest(PUB / "panel.json") for c in cards)
+    merged = defaultdict(lambda: defaultdict(list))
+    meta, accepted = {}, {}
+    for c in cards:
+        for r in c["rows"]:
+            k = (r["source"], r["id"])
+            meta[k] = r
+            accepted.setdefault(k, {}).update(r["accepted"])
+            for path, rounds in r["rounds"].items():
+                merged[k][path] += rounds
+    assert set(merged) == panel
+    mean = lambda rs, s: st.mean(x[s] for x in rs)  # noqa: E731
+    pairs = []
+    for k, paths in merged.items():
+        for path in paths:
+            if not path.startswith("verified-"):
+                continue
+            w = path.split("-")[1]
+            v, o = paths[path], paths[f"ordinary-{w}"]
+            pairs.append(dict(
+                source=k[0], id=k[1], worker=int(w), length=meta[k]["length"], span=meta[k]["span"],
+                prefix=meta[k]["prefixes"][int(w)], accepted=accepted[k][path],
+                ordinary=dict(lower=mean(o, "lower"), upper=mean(o, "upper"), total=mean(o, "total")),
+                verified={s: mean(v, s) for s in ("rerotate", "lower", "verify_select", "upper", "total")}))
+    for p in pairs:
+        o, v = p["ordinary"], p["verified"]
+        p["attribution_ms"] = dict(upper_saved=o["upper"] - v["upper"], rerotate_cost=v["rerotate"],
+                                   verify_select_cost=v["verify_select"], lower_diff=v["lower"] - o["lower"],
+                                   net_saved=o["total"] - v["total"])
+    summary = {}
+    for src in sorted({p["source"] for p in pairs}):
+        ps = [p for p in pairs if p["source"] == src]
+        summary[src] = dict(
+            pairs=len(ps), cases=len({p["id"] for p in ps}),
+            length_median=st.median(p["length"] for p in ps),
+            accepted_rows_median=st.median(p["accepted"] for p in ps), span=ps[0]["span"],
+            ordinary_ms_mean={s: st.mean(p["ordinary"][s] for p in ps) for s in ("lower", "upper", "total")},
+            verified_ms_mean={s: st.mean(p["verified"][s] for p in ps)
+                              for s in ("rerotate", "lower", "verify_select", "upper", "total")},
+            attribution_ms_mean={s: st.mean(p["attribution_ms"][s] for p in ps) for s in pairs[0]["attribution_ms"]},
+            net_saved_ms_range=[min(p["attribution_ms"]["net_saved"] for p in ps),
+                                max(p["attribution_ms"]["net_saved"] for p in ps)])
+    atomic_json(PUB / "results.json", dict(
+        note="service attribution, not a causal estimate; 6 rounds per path (3 per card, both cards), "
+             "CUDA events; verified and ordinary paired on the same worker and cached prefix",
+        job="516997", su=read(raw / "receipt.json")["su"], uuids=[c["uuid"] for c in cards],
+        summary=summary, pairs=pairs))
+    print(json.dumps(summary, indent=1))
+
+
 if __name__ == "__main__":
-    build()
+    import sys
+    {"build": build, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "build"]()
