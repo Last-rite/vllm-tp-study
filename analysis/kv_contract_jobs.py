@@ -5,7 +5,7 @@ import shutil
 import sys
 
 from analysis.kv_cache_residency import digest, read
-from analysis.kv_contract_four_arm import WORK, PUB, SPLIT
+from analysis.kv_contract_four_arm import WORK, PUB, SPLIT, QUALITY
 from analysis.kv_ide_pilot import BASE
 from analysis.kv_long_agent_external import keep
 from analysis.kv_overnight_device import scp, ssh
@@ -25,8 +25,8 @@ def submit(mode):
     gpus = 1 if mode == "control" else 2
     if mode == "control":
         used += read(PUB / "service-cost.json")["su"]
-    budget = 14 if SPLIT == "validation" else 20
-    if SPLIT == "validation":
+    budget = 12 if QUALITY else 14 if SPLIT == "validation" else 20
+    if QUALITY or SPLIT == "validation":
         assert mode in ("past", "service")
         limit = (
             120

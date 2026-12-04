@@ -33,19 +33,44 @@ SIZES = (512, 2048)
 TAG = "scrolls/contract_nli"
 
 SPLIT = os.environ.get("KV_CONTRACT_SPLIT", "train")
-if SPLIT not in ("train", "validation"):
+QUALITY = SPLIT == "quality_validation"
+if SPLIT not in ("train", "validation", "quality_validation"):
     raise ValueError("Unknown contract split")
 if SPLIT == "validation":
     PUB = Path("results/kv/contract_validation")
     WORK = Path("../kv-four-arm-work/contract-validation")
     PROTOCOL = Path("docs/KV_CONTRACT_VALIDATION_PROTOCOL.md")
+if QUALITY:
+    PUB = Path("results/kv/quality_validation")
+    WORK = Path("../kv-four-arm-work/quality-validation")
+    PROTOCOL = Path("docs/KV_QUALITY_VALIDATION_PROTOCOL.md")
+    SIZES = (2048,)
+    TAG = "scrolls/quality"
 
 
 def frame():
     WORK.mkdir(exist_ok=True)
     PUB.mkdir(exist_ok=True)
-    records, exclusions, ndocs = prepare("contract_nli", SPLIT)
-    if SPLIT == "validation":
+    dataset = TAG.split("/")[1]
+    records, exclusions, ndocs = prepare(dataset, "validation" if QUALITY else SPLIT)
+    if QUALITY:
+        from analysis.kv_quality_articles import audit_split
+
+        excluded_docs, audit = audit_split()
+        assert ndocs == audit["validation_articles"]
+        assert len(records) + len(exclusions) == audit["validation_requests"]
+        records = [r for r in records if r["doc"] not in excluded_docs]
+        ndocs = len({r["doc"] for r in records})
+        keep(
+            PUB / "document-overlap.json",
+            dict(
+                **audit,
+                over_context_ids=exclusions,
+                admitted_documents=ndocs,
+                admitted_requests=len(records),
+            ),
+        )
+    elif SPLIT == "validation":
         from analysis.kv_overnight_screen import private_rows
 
         discovery = private_rows(
@@ -70,7 +95,8 @@ def frame():
 
             def receive(n, hits, w, donors):
                 assert hits == pre
-                banks[str(n)] = donors
+                if n in SIZES:
+                    banks[str(n)] = donors
 
             before = sim.placed[1]
             sim.record(
@@ -105,7 +131,7 @@ def frame():
             for r in rows
         ],
     )
-    census = read(SCREEN / "contract_nli.json")["orders"]["release"]
+    census = read(SCREEN / (dataset + ".json"))["orders"]["release"]
     for n in SIZES if SPLIT == "train" else ():
         assert (
             sum(any(r["banks"][str(n)]) for r in rows)
@@ -120,7 +146,7 @@ def frame():
             frame=digest(WORK / "frame.json"),
             tokens=digest(WORK / "tokens.bin"),
             protocol=digest(PROTOCOL),
-            screen=digest(SCREEN / "contract_nli.json"),
+            screen=digest(SCREEN / (dataset + ".json")),
             models=digest(LOCK),
         ),
     )
@@ -291,17 +317,23 @@ def packet(mode, tasks, seal, rows, ids):
     needed.update(o for t in tasks for o in t["orig"] if o is not None)
     views = {i: dict(tokens=ids(i), start=rows[i]["start"]) for i in sorted(needed)}
     readout = {}
-    if SPLIT == "validation" and mode == "service":
+    if (QUALITY or SPLIT == "validation") and mode == "service":
         from tokenizers import Tokenizer
         from analysis.kv_ide_screen import TOKENIZER
 
         tokenizer = Tokenizer.from_file(str(TOKENIZER))
         cue = "I will classify the statement at the beginning using the contract that follows it. A means the contract entails the statement, B means the contract contradicts it, and C means the contract does not mention it. The correct option is"
+        alphabet = "ABC"
+        if QUALITY:
+            cue = "The letter of the correct answer to the multiple-choice question at the beginning of the prompt is"
+            alphabet = "ABCD"
         letters = [
             tokenizer.encode(" " + letter, add_special_tokens=False).ids
-            for letter in "ABC"
+            for letter in alphabet
         ]
-        assert all(len(v) == 1 for v in letters) and len({v[0] for v in letters}) == 3
+        assert all(len(v) == 1 for v in letters) and len(
+            {v[0] for v in letters}
+        ) == len(alphabet)
         readout["label_readout"] = dict(
             cue=tokenizer.encode(cue, add_special_tokens=False).ids,
             letters=[v[0] for v in letters],
@@ -317,6 +349,27 @@ def packet(mode, tasks, seal, rows, ids):
             **readout,
         ),
     )
+
+
+def quality_caps(strata):
+    caps = {}
+    for category, limit in (("0to1", 16), ("1to1", 24), ("other", 12)):
+
+        def bucket(key):
+            transition = key[1].split("-")[1]
+            return transition if transition in ("0to1", "1to1") else "other"
+
+        sizes = {k: len(v) for k, v in strata.items() if bucket(k) == category}
+        slots = {k: min(2, h) for k, h in sizes.items()}
+        assert sum(slots.values()) <= limit
+        for _ in range(min(sum(sizes.values()), limit) - sum(slots.values())):
+            k = min(
+                (k for k in slots if slots[k] < sizes[k]),
+                key=lambda k: (slots[k] / sizes[k], k),
+            )
+            slots[k] += 1
+        caps.update(slots)
+    return caps
 
 
 def decisions(mode):
@@ -361,10 +414,14 @@ def decisions(mode):
         group = "".join(
             str(int(choices[a] != choices[b])) for a, b in zip(ARMS, ARMS[1:])
         )
-        if SPLIT == "validation" and n == 2048:
+        if (QUALITY or SPLIT == "validation") and n == 2048:
             local, joint = choices["A_plus"], choices["B"]
             transition = "same" if local == joint else f"{local % 2}to{joint % 2}"
             group += "-" + transition
+            if QUALITY:
+                debt = r["pre"][local // 2] - r["pre"][joint // 2]
+                assert debt >= 0
+                group += "-sacrifice" if debt else "-equal"
         entry = dict(i=i, n=n, choices=choices, group=group)
         all_choices.append(entry)
         strata[n, group].append(entry)
@@ -385,6 +442,15 @@ def decisions(mode):
                 tasks=tasks,
             ),
         )
+        if QUALITY and not tasks:
+            keep(
+                PUB / "past-raw.json",
+                dict(
+                    cards=[],
+                    reason="No historical observation requested by the frozen rule",
+                ),
+            )
+            keep(PUB / "past-cost.json", dict(su=0.0, job=None))
     else:
         assert required == set(measured)
         decision_file = PUB / "decisions.json.gz"
@@ -392,6 +458,7 @@ def decisions(mode):
         seal = PUB / "service-panel.json"
         tasks = []
         counts = {}
+        caps = quality_caps(strata) if QUALITY else {}
         for (n, group), population in sorted(strata.items()):
             cap = 24 if group == "000" else 20
             if SPLIT == "validation":
@@ -405,6 +472,8 @@ def decisions(mode):
                     )
                 else:
                     cap = 14 if group == "000" else 12 if group.endswith("1") else 8
+            if QUALITY:
+                cap = caps[n, group]
             sample = sorted(
                 population,
                 key=lambda t: fingerprint(
