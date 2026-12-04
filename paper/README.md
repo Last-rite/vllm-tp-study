@@ -31,7 +31,7 @@ latexmkrc, Makefile       編譯設定
 
 ## Scheduler figures
 
-The three plots and the decision table (`scheduler_transitions.tex`) use the frozen research commit
+The two plots and the decision table (`scheduler_transitions.tex`) use the frozen research commit
 `844c5ae` on the `kv/ian-fresh-time-routing` branch. The dispatch diagram (Fig. 2) is TikZ in
 `figures/scheduler_dispatch.tex`. From the repository root,
 the following commands create a detached evidence checkout, regenerate the plots and the
@@ -50,8 +50,7 @@ python analysis/kv_scheduler_figures.py ../kv-paper-evidence/results/kv
 ```
 
 Figure 1 plots every OpenHands turn timed both ways (the 23 Joint–Fallback stays and the
-24 sampled shared moves) from the timing panel. The other plots read the donor forecast
-diagnostic and the three workload estimates, and the decision table reads the paired
+24 sampled shared moves) from the timing panel. Figure 3 reads the three workload estimates, and the decision table reads the paired
 request timings. The plotted figures under
 `paper/figures/` are sufficient to compile the manuscript on their own.
 

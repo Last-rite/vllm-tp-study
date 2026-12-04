@@ -248,23 +248,13 @@ create marginal cases, and there the extra machinery helps. At 512 tokens on Con
 avoided 22 unprofitable verifications (0.075\,ms per arrival over Fixed) and Feedback vetoed
 17 marginal ones (0.045\,ms). On 4,219 Doc2Dial support turns~\cite{feng2020doc2dial},
 Feedback vetoed 82 marginal verifications, every one of which saved time (3.80\,ms each).
-History is most useful as a forecast: the last failed fraction cut failed-row forecast error by
-24.6\% on 146 held-out software tasks (Fig.~\ref{fig:history}). Ranking two close donors by that
-forecast, however, increased regret, which is why the dispatcher applies history only as a
-conservative veto at the margin.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{scheduler_history}
-\caption{\textbf{History sharpens forecasts; the dispatcher uses it at the margin.} On 146
-held-out software tasks with two donors, adding the donor's last failed fraction to the
-context features (a) lowers failed-row forecast error, but (b) ranking close donors by that
-forecast increases placement regret, the extra rows repaired relative to the better donor.
-Error bars are 95\% bootstrap intervals; lower is better.}
-\Description{Forecast error falls from 55.95 to 42.19 rows per donor; regret rises from 1.13
-to 6.81 rows per request.}
-\label{fig:history}
-\end{figure}
+History is most useful as a forecast. On 146 held-out software tasks with two candidate donors,
+adding the donor's last failed fraction to the context features cut the mean failed-row forecast
+error from 55.95 to 42.19 rows per donor, a 24.6\% reduction (13.76 fewer rows, paired 95\%
+interval 4.96--22.86). Ranking two close donors by that sharper forecast, however, raised
+placement regret, the extra rows repaired relative to the better donor, from 1.13 to 6.81 rows per
+request: a small shift in two close estimates is enough to reverse their order. The dispatcher
+therefore applies history only as a conservative veto at the margin.
 
 \subsection{Output fidelity}
 \label{sec:fidelity}
