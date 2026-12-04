@@ -474,5 +474,83 @@ def report():
     print(json.dumps(out, indent=1))
 
 
+
+def scenario_group(job):
+    """kv_openhands_fresh_cpu.clock_group keeping only the first `keep` recorded attempts per issue."""
+    from analysis.kv_cache_residency import Event
+    from analysis.kv_openhands_inputs import WORK as INPUT
+    from analysis.kv_openhands_replay import Turn, simulate
+    from analysis.kv_sibling_opportunities import least_requests
+
+    group, keep = job
+    streams = []
+    for issue in group:
+        with np.load(INPUT / "issues" / (issue + ".npz"), allow_pickle=False) as archive:
+            meta = json.loads(str(archive["meta"]))
+        runs = []
+        for m in meta[:keep]:
+            turns = []
+            for j in range(len(m["tools"])):
+                ev = Event(issue, "clock", 1, (), (m["record"], j), None, 0, True)
+                turns.append(Turn(ev, ev, (), 0, 0))
+            runs.append((m["record"], turns))
+        streams.append((issue, runs))
+    events = []
+    tools = {}
+
+    def capture(record, t, pre, w, free, now, arms, ix):
+        events.append(dict(record=record, turn=t.e.prompt[1], issue=t.e.task, w=w, t=now,
+                           done=max(free[w], now) + 140, tool="scenario"))
+
+    simulate(streams, 2, observe=capture, specs=(), placement=least_requests)
+    return events
+
+
+def scenario_replay(job):
+    import analysis.kv_openhands_fresh_cpu as cpu
+
+    limit, inner = job
+    cpu.VIEWS = VIEWS if limit == LIMIT else Path("../kv-four-arm-work/openhands-fresh-cpu/views")
+    real = cpu.read
+    cpu.read = lambda p: dict(real(p), rows=[]) if Path(p) == cpu.OLD / "snapshots.json" else real(p)
+    return asyncio.run(cpu.replay(inner))
+
+
+def scenarios():
+    """CPU coverage rows: first recorded attempt per issue, and up to two attempts, at both limits."""
+    from collections import Counter
+    import analysis.kv_openhands_fresh_cpu as cpu
+    from analysis.kv_cache_residency import read
+
+    issues = read(cpu.FULL)["issues"]
+    groups = [issues[j: j + 4] for j in range(0, len(issues), 4)]
+    out = {}
+    for name, keep in (("first_attempt", 1), ("two_attempts", 2)):
+        with ProcessPoolExecutor(max_workers=3) as pool:
+            clocks = list(pool.map(scenario_group, [(g, keep) for g in groups]))
+        for limit in (12288, LIMIT):
+            totals, rows = {}, []
+            with ProcessPoolExecutor(max_workers=3) as pool:
+                for res in pool.map(scenario_replay, [(limit, (i, c, {})) for i, c in enumerate(clocks)]):
+                    totals.update(res["totals"])
+                    rows.extend(res["rows"])
+            c = Counter()
+            for r in rows:
+                a = arms(r)
+                c["A_plus!=B"] += a["A_plus"] != a["B"]
+                c["B!=F"] += a["B"] != a["F"]
+                c["B!=G"] += a["B"] != a["G"]
+                c["C!=B"] += a["C"] is not None and a["C"] != a["B"]
+                c["C_unresolved"] += a["C"] is None
+            arrivals = sum(v["arrivals"] for v in totals.values())
+            admitted = sum(v.get("admitted", 0) for v in totals.values())
+            out[f"{name}/{limit}"] = dict(arrivals=arrivals, admitted=admitted, donor_eligible=len(rows),
+                                          issues_with_donor=len({r["issue"] for r in rows}), **c,
+                                          per_1000_admitted={k: round(1000 * v / admitted, 3) for k, v in c.items()})
+            print(name, limit, json.dumps(out[f"{name}/{limit}"]), flush=True)
+    atomic_json(PUB / "scenarios.json", out)
+
+
 if __name__ == "__main__":
-    {"render": render, "check": check, "screen": screen, "panel": panel, "report": report}[sys.argv[1]]()
+    {"render": render, "check": check, "screen": screen, "panel": panel, "report": report,
+     "scenarios": scenarios}[sys.argv[1]]()
