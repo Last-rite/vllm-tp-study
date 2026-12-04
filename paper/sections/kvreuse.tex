@@ -242,6 +242,18 @@ losses among ten changed placements.
 History does improve the forecast of each copy's \emph{absolute} row count (mean error 19.8 to 5.6
 rows on SWE tasks), but placement depends on the sign of the A$-$B difference, which it predicts no
 better (gap error 13.4 against 10.3 rows).
+The two results are consistent: repair cost behaves as a stable property of a cached copy rather than
+of the request.
+Carrying a copy's last failure fraction forward predicts its next active-row count within 5.0 rows,
+and the swap shows the timing gap following the copy across devices.
+Metadata already explains why two copies differ; history captures each copy's own level.
+That level makes repair cost \emph{predictable} rather than cheaper: with history, sealed 80\%
+prediction intervals for a copy's active rows are 3.4$\times$ narrower (16.9 against 56.7 rows)
+at the same coverage (38 against 37 of 48 copies).
+Tighter forecasts are worth less headroom wherever cost must be known before execution, such as
+latency targets, admission and capacity planning, but at 20--36\,$\mu$s per row the 14-row gain is
+worth only 0.3--0.5\,ms per request, and in our serving simulation a load-aware router gained nothing
+from it (\S\ref{sec:where}).
 The opportunity also rarely exists: in a RAGPulse~\cite{wang2025ragpulse} cache replay the same
 observed passage was resident on both workers for only 5.81\% (16K tokens per worker) to 38.69\%
 (64K) of arrivals, and a cache-aware router leaves almost no request with usable history on both.
@@ -264,8 +276,12 @@ from 44--48\,$\mu$s per passage at $N=2$ to 120--142\,$\mu$s at $N=16$; a metada
 \subsection{Lessons: Implementation Effects Exceed Routing}
 \label{sec:lessons}
 
-Four effects, each found by the paired protocol, were 20--300 times larger than the routing
-headroom.
+Five effects, each found by the paired protocol, were each at least 20 times larger than the
+routing headroom.
+\emph{A first-call warm-up.} In the first timing run, the first repeat of every episode was a cold
+call (about 70\,ms against 29\,ms warm, over 1.5$\times$ the warm median in 64--99\% of episodes);
+left in, it made the split-half oracle look worse than a random choice ($-0.58$\,ms).
+One untimed warm-up per episode removed it, after which repeats agree within 0.05\,ms.
 \emph{A per-row synchronization.} Building the list of reused rows with one Boolean read per row
 forced a GPU-to-host synchronization per matched row (11.3\,$\mu$s each): 2.0\,ms of assembly at 640
 tokens and 45\,ms at 4{,}096, enough to make reuse 0.48\,ms slower than all-fresh.
@@ -277,9 +293,17 @@ used the current device's stream, so work on GPU~1 was timed by GPU~0's idle str
 \emph{Shape steps.} Upper-block time is not linear in active rows (Fig.~\ref{fig:kv}b): counts
 513--520 cost about 2\,ms more than 512, and 544, 576, 672 and 704 are single slow counts, on all
 four prompts; on 1{,}024-token prompts 832 rows cost 4.5\,ms more than 831.
+The same steps appear in our executor (832 rows $+$3.9\,ms and 896 rows $+$1.6\,ms on a
+1{,}145-token prompt) and in a table that times one upper block's matrix multiplications alone
+(106\,$\mu$s extra at 832 rows, 3.3\,ms over 31 blocks), so they come from the GEMM kernels chosen
+for those row counts, not from attention.
 These steps are as large as the whole donor gap, so a router should use a measured rows-to-time
 table rather than a row count; padding the active set to a multiple of 8 rows made things worse
 (+0.14\,ms), because some slow counts are multiples of 8.
+Padding instead to the cheapest count within 8 rows, chosen from the GEMM table, saved
+0.002\,ms [$-$0.018, 0.020] per request on 64 long-passage episodes, whose active counts (136--302
+rows) lie below the large steps; on 1{,}024-token prompts, where active counts cross them, the
+measured sweep implies 0.11\,ms on average and up to 3.8\,ms.
 \emph{The executor.} A second packed implementation, with eager attention and per-layer assembly,
 was about 10\,ms slower per request on the same requests and disagreed on the faster copy in 6 of 24
 (partly because it used a different $\tau$).
@@ -309,6 +333,21 @@ Part~I.
     with reuse reaches 1.27, 1.56 and 1.71 times the baseline at 1.7B, 4B and 8B.}
   \label{fig:where}
 \end{figure*}
+
+\paragraph{Recurrence in public workloads.}
+We first measured, in five public datasets, how often a text unit (a retrieved chunk, a code
+snippet, a tool output or a chat message) reappears in a later prompt and what precedes it.
+Retrieval and agent workloads repeat often, and almost always after different text: with BM25
+retrieval of six chunks per query, 82\% of chunk occurrences in MultiHop-RAG~\cite{tang2024multihoprag}
+and 75\% in QuALITY~\cite{pang2022quality} repeat an earlier chunk, 89\% and 87\% of them after
+different preceding text, and 52\% of SWE-agent tool outputs recur, 99.9\% after different text.
+Code completion on RepoBench~\cite{liu2024repobench} repeats less (29\%), and 59\% of its repeats
+keep an identical prefix.
+In WildChat only 2.9\% of messages recur, and two thirds of those open a conversation, where prefix
+caching already serves them.
+The recurring units are short, however (on average 265 tokens for retrieved chunks and 560 for
+tool outputs), below the length from which reuse pays on its own; long spans arise when a whole
+history moves, which the following replay measures.
 
 \paragraph{Context-window replay.}
 We replay 1{,}500 SWE-agent trajectories (39{,}725 generation steps) and 59{,}857 WildChat

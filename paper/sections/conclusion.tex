@@ -25,6 +25,11 @@ Where reuse matters, in agent sessions whose history is rewritten to fit a conte
 calibrated simulation suggests that it raises the sustainable session rate by up to 72\%, that it
 widens TP=2's lead rather than favoring replicas, and that session affinity is the only routing
 replicas need.
+Verifier history, useless for choosing a copy, still describes each copy's stable repair cost; we
+see three untested uses for it: valuing cached copies for eviction and replication (a copy that
+mostly fails verification occupies KV memory without saving work), detecting stale copies from a
+sudden rise in their failure fraction, and quoting the cost or price of a reusing request before it
+runs.
 
 \paragraph{Limitations.}
 All measurements use one H100 pair with NVLink, one engine version, and offline batches or Poisson arrivals from one client; the
