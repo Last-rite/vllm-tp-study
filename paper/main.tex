@@ -60,13 +60,33 @@
 \usepackage{xspace}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-% Figure palette shared with analysis/kv_scheduler_figures.py
-\definecolor{kvink}{HTML}{1E3039}
-\definecolor{kvteal}{HTML}{176B68}
-\definecolor{kvrust}{HTML}{A74723}
-\definecolor{kvgrey}{HTML}{64737A}
-\definecolor{kvlight}{HTML}{E9F3F1}
-\definecolor{kvpale}{HTML}{F5EBE5}
+% Grayscale figure palette (Figs. 1--3). The names are kept so the TikZ and
+% pgfplots sources need no edits if a colour version is wanted again.
+\colorlet{kvink}{black!90}
+\colorlet{kvteal}{black!80}
+\colorlet{kvrust}{black!55}
+\colorlet{kvgrey}{black!55}
+\colorlet{kvlight}{black!7}
+\colorlet{kvpale}{black!20}
+% Plots are pgfplots sources in figures/fig_*.tex; their numbers come from
+% figures/data/*.dat, written by analysis/kv_paper_pgf_data.py.
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{
+  kv/.style={scale only axis, font=\footnotesize, tick label style={font=\scriptsize},
+    label style={font=\footnotesize}, title style={font=\footnotesize},
+    axis line style={line width=.4pt, black!80}, tick style={line width=.4pt, black!80},
+    major tick length=2pt, tick align=inside,
+    grid style={line width=.3pt, black!15, dashed},
+    legend style={draw=none, fill=none, font=\scriptsize},
+    legend cell align=left,
+    xticklabel style={/pgf/number format/1000 sep={,}},
+    yticklabel style={/pgf/number format/1000 sep={,}}},
+  discard if not/.style 2 args={x filter/.append code={%
+    \edef\kvtempa{\thisrow{#1}}\edef\kvtempb{#2}%
+    \ifx\kvtempa\kvtempb\else\def\pgfmathresult{inf}\fi}},
+}
 \graphicspath{{figures/}}
 \emergencystretch=1.5em   % avoid small overfull lines in the two-column layout
 
@@ -83,13 +103,6 @@
 %% 自訂巨集
 \newcommand{\vllm}{vLLM\xspace}
 \newcommand{\nvl}{NVLink\xspace}
-%% Numbered motivation insights: a teal rule, bold label, italic statement.
-\newcounter{insightctr}
-\newenvironment{insight}{\par\smallskip\refstepcounter{insightctr}%
-  \noindent\begin{minipage}{\columnwidth}\color{kvink}%
-  {\color{kvteal}\rule[-.2ex]{1.2pt}{1em}}\hspace{.45em}%
-  \textbf{Insight~\theinsightctr.}\ \itshape}%
-  {\end{minipage}\par\smallskip}
 %% TODO 標記：投稿前請確認 PDF 中已沒有紅字
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 %% 待實驗填入的數字（紅字）。全部填完後 PDF 中不應再出現 [TBD]
@@ -107,7 +120,7 @@
 
 \begin{document}
 
-\title[Seeing Interior KV at Dispatch]{Seeing Interior KV at Dispatch: When Routing for Verified Reuse Pays Across Replicas}
+\title[Donor-Aware Dispatch]{Donor-Aware Dispatch for Joint Replica Selection and Verified KV Reuse in LLM Serving}
 
 %% ---------------- 作者資訊 ----------------
 %% 投稿版中 anonymous 選項會自動隱藏作者，但仍請填寫正確資訊，

@@ -21,60 +21,81 @@ it only from a sibling. An exact-prefix router never sees that donor, and a rout
 follows it can lose more than it gains, because moving discards the prefix the native replica
 has already computed.
 
-Figure~\ref{fig:decisions} shows that this trade-off has a simple structure. Across every agent
-decision we timed both ways on H100s, the benefit of moving falls almost linearly with the
-exact-prefix tokens the move gives up and crosses zero near the donor's own length: moving won
-24 of the 27 decisions that gave up fewer tokens than the donor contained, and none of the 20
-that gave up at least as many. The number of donor rows that passed verification, the quantity
-reuse-oriented systems optimize, does not separate the two cases.
+Figure~\ref{fig:decisions} shows the structure of this trade-off. Across the 47 agent turns
+we timed both ways on H100s, moving won 24 of the 27 that gave up fewer exact-prefix tokens
+than the donor contained and none of the 20 that gave up at least as many, and its benefit fell
+steadily with the prefix given up (Pearson $r=-0.97$). The number of donor rows that passed
+verification, the quantity reuse-oriented systems optimize, does not separate the two cases.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{scheduler_decisions}
-\caption{\textbf{The prefix a move gives up, not the rows it reuses, decides whether moving
-pays.} Each point is one OpenHands turn timed both ways on two H100s: ordinary prefill on the
-replica holding the turn's prefix (stay) versus verified prefill on the replica holding a
-sibling attempt's 2,048-token donor (move). Moving pays when the forfeited prefix is shorter
-than the donor (left); accepted donor rows do not predict the outcome (right).}
+\input{figures/fig_decisions}
+\caption{The prefix a move gives up, not the rows it reuses, decides whether moving pays.
+Each point is one OpenHands turn timed both ways on two H100s: ordinary prefill on the replica
+holding the turn's prefix (stay) versus verified prefill on the replica holding a sibling
+attempt's 2,048-token donor (move). The 23 stays are a census and the 24 moves a prespecified
+sample of 141. Moving won 23 of 24 turns that forfeited at most 368 tokens, 1 of 3 between 1,648
+and 1,952 tokens, and none of the 20 that forfeited the donor's length or more; no timed turn
+fell between 368 and 1,648 tokens (left). Accepted donor rows do not separate wins from losses
+(right).}
 \Description{Left: moving saves up to about 105 ms when it gives up few prefix tokens and
 loses more than 300 ms as the forfeited prefix grows well past 2,048 tokens. Right: wins and losses are mixed
 across all accepted-row counts.}
 \label{fig:decisions}
 \end{figure}
 
-We present a \emph{donor-aware dispatcher} built on this observation. Each replica advertises
-its exact-prefix length and any eligible interior donor. For every replica the dispatcher
-prices ordinary prefill and, where a donor exists, verified prefill, in a common unit:
-milliseconds of GPU prefill. It then runs the cheapest of at most four actions, so a donor
-wins exactly when its verified saving exceeds the prefix cost of reaching it. The rule also
-has a one-line form, \emph{stay if moving would forfeit at least the donor's length in prefix
-tokens}, that matches the learned cost model on agent traffic and is essentially free to
-evaluate.
+We design and evaluate a scheduler that jointly chooses a replica and a prefill mode. Before
+dispatch, it estimates how much GPU time verified reuse would save on each replica and how much
+exact-prefix work the request would give up to reach it. This lets the scheduler decide when to
+follow a cached passage and when to keep the prefix it already has.
 
-On an interleaved replay of 41,148 recorded OpenHands turns on two H100 replicas, the
-dispatcher saved 71\,ms on each turn it moved to a sibling's donor and 116\,ms on each turn
-where it declined a costly move, winning 45 of 47 timed decisions. It runs at a median
-15\,$\mu$s of CPU per arrival and leaves the 99.2\% of turns without any donor on Dynamo's
-fast path.
-The same machinery unlocked 23.5\,ms of reuse per affected request on question-first contract
-review, a workload in which an exact-prefix router cannot see the document at all.
+Suppose GPU~0 holds the conversation so far, while GPU~1 holds a file that appears later in the
+new prompt. Both GPUs run the same model and support ordinary prefill and verified reuse. Our
+scheduler compares two quantities in milliseconds: the predicted saving from verifying the file
+on GPU~1, and the extra ordinary-prefill cost of choosing GPU~1 over the best ordinary route.
+Following the file pays when the first exceeds the second. Only the chosen GPU executes the
+request, using its resident KV; no KV moves between GPUs.
+
+That specificity is what is new. CacheBlend and KVShare established selective reuse of cached
+text~\cite{yao2025cacheblend,yang2025kvshare}, and Nebula already uses position-independent
+cache information in distributed placement~\cite{liu2026nebula}. Our contribution is how to
+price the choice between a resident donor and a competing exact prefix, and how to measure the
+value of making that choice before dispatch. Mode selection is part of this design; its
+independent benefit can be credited only where fixed-mode and selective-mode policies actually
+choose different actions.
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \textbf{A scheduler that jointly chooses a replica and a prefill mode}
-(\S\ref{sec:design}). Before dispatch it prices, in milliseconds, the verified saving available
-on each replica against the exact-prefix work a move gives up. It adds a directory of interior
-donors to NVIDIA Dynamo's placement and reduces to a deployable one-line rule that protects the
-native prefix.
-\item \textbf{The setting and why it matters} (\S\ref{sec:motivation}). We characterize when
-two GPUs should run as independent replicas rather than one tensor-parallel instance, show that
-interior reuse removes a large share of prefill, and show that donors come from sibling attempts
-and usually live on a different GPU from the request's prefix.
-\item \textbf{An evaluation on H100s} (\S\ref{sec:eval}) across agent, document-QA and
-tool-calling workloads. Decisions are sealed before timing, replayed on identical cache snapshots
-on both GPUs, and reuse is measured with a same-replica control that separates its benefit from
-receiver timing effects.
-\item \textbf{Where routing for reuse pays} (\S\ref{sec:extensions}, \S\ref{sec:discussion}).
-Donor availability and span coverage, both visible before dispatch, and verifier acceptance
-predict the benefit, which grows with the number of parallel attempts per task.
+\item \textbf{Seeing donors across replicas improves placement} (\S\ref{sec:design},
+\S\ref{sec:agents}). The scheduler adds a directory of interior donors to NVIDIA Dynamo's
+placement~\cite{dynamo160} and prices every feasible replica and mode. Across 41,148 admitted
+OpenHands turns, it saved an estimated 0.244\,ms of GPU prefill per turn over native Dynamo
+placement with the same local estimator and executor. Only 196 turns had a remote donor and 147
+changed replica; almost all of the aggregate gain came from discovering a sole donor.
+\item \textbf{Protecting the exact prefix matters as much per decision as finding the donor}
+(\S\ref{sec:agents}, \S\ref{sec:guardeval}). On all 23 turns where the scheduler stayed and an
+availability-only policy would have moved, staying won 22 times and saved 116.19\,ms per stay,
+against 71.27\,ms per sampled move to a sole donor. A simple rule derived on this cohort, keep the
+prefix if moving would forfeit at least the donor's length, came within 1.26\,$\mu$s per
+admitted turn of the learned policy, and we give it equal billing.
+\item \textbf{A same-replica control identifies what reuse actually saved}
+(\S\ref{sec:transfer}). On question-first ContractNLI we timed ordinary and verified prefill on
+the same donor GPU. Newly accessible reuse saved 1.199\,ms per admitted request; a separate
+1.215\,ms of the apparent gain came from how our receiver timed ordinary prefill with short
+prefixes. The control is a reproducible measurement method for KV-reuse benchmarks.
+\item \textbf{Completed verifier history improves prediction and can inform a conservative
+veto} (\S\ref{sec:ablation}). On 146 held-out software tasks, history reduced failed-row
+forecast error by 24.6\%. At 2,048-token spans it changed no decision on the three primary
+workloads. At 512 tokens, vetoing marginal verifications saved time on ContractNLI and Doc2Dial,
+and the mere presence of a qualified prior reproduced those vetoes; the numerical signal earns
+forecasting credit.
+\item \textbf{Where routing for reuse pays} (\S\ref{sec:motivation}, \S\ref{sec:extensions}). On
+309 of the 310 eligible OpenHands turns, only a sibling attempt supplied a donor. Repetition
+alone was not enough elsewhere: on QuALITY the candidate span covered a median 29\% of the
+sampled prompt, versus 69\% on contracts, and on balanced Retail a 512-token match yielded a
+median of two accepted rows and the scheduler added 0.457\,ms per request. A deployer can inspect
+remote availability and span coverage before dispatch and measure realized acceptance on
+representative traffic.
 \end{itemize}
+The headline endpoint is matched GPU prefill service on two idle H100 replicas. Client latency
+under load and scaling beyond two replicas are separate questions (\S\ref{sec:discussion}).

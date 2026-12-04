@@ -60,7 +60,7 @@ Let $d_w=O_w-\min_v O_v$ be the extra ordinary cost of choosing $w$. The dispatc
  \label{eq:route}
 \end{equation}
 and runs the minimum of at most four actions. A donor beats the best ordinary route only when
-$g_w>d_w$, the break-even line that Fig.~\ref{fig:decisions} exhibits in measured service; a
+$g_w>d_w$, the break-even test that Fig.~\ref{fig:decisions} examines in measured service; a
 worker-local policy checks only $g_w>0$. When both
 replicas hold donors, they compete on net saving $g_w-d_w$, so the replica with more reusable
 rows can lose if reaching it costs too much prefix. Ordinary wins ties; tied profitable donors
@@ -72,12 +72,14 @@ prefer the origin whose preceding 512 tokens overlap more with the prompt.
 The prefix cost of a move grows with the tokens it forfeits, $p_{\mathrm{native}}-p_w$, while
 a donor can save at most the upper-layer work of its $b$ rows. A forfeited prefix token skips
 \emph{every} layer; a donor row skips only the upper layers, and only if it passes
-verification. Moving should therefore not pay once it forfeits $b$ or more prefix tokens, and in
-our measurements it never did: measured benefit crosses zero right there in
-Fig.~\ref{fig:decisions}. This gives a guard
-that needs no timing model: \emph{follow a sole donor unless the move forfeits at least $b$
-exact-prefix tokens}. We deploy it as the fast form of the dispatcher and use the learned score
-as its reference (\S\ref{sec:guardeval}).
+verification. Moving therefore cannot pay once it forfeits $b$ or more prefix tokens, and in
+our measurements it never did (Fig.~\ref{fig:decisions}). This gives a guard that needs no
+timing model: \emph{follow a sole donor unless the move forfeits at least $b$ exact-prefix
+tokens}. The same argument places the true break-even point below $b$, because a donor row saves
+nothing in the early blocks and only part of its rows pass. Moving lost 51 and 34\,ms at 1,648
+and 1,952 forfeited tokens and won by 5\,ms at 1,744, so between that point and $b$ the guard errs toward moving while the
+learned score can still stay. We use the guard as the fast form of the dispatcher and the
+learned score as its reference (\S\ref{sec:guardeval}).
 
 \subsection{Using completed verifications at the margin}
 \label{sec:history}

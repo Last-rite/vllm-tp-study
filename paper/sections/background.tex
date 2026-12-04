@@ -39,8 +39,8 @@ over NVLink), 1.03--1.08$\times$ (host memory) and 0.50--1.02$\times$ (network).
 graphs, kernel launches rather than the GPUs set the step time and TP=2 became 15--23\%
 \emph{slower} than one GPU. A roofline step model with all-reduce costs timed inside a CUDA
 graph, plus one per-collective constant, predicted TP=2 decode within 2.5--7.1\% on three of
-the four paths. It also yields a rule of thumb: a TP=2 step costs about half a TP=1 step plus
-1.0--1.2\,ms.
+the four paths. The model also explains why TP=2 falls short of $2\times$: 72 small all-reduces
+per decode step add a nearly constant 1.2--1.5\,ms to half of the TP=1 step.
 
 \paragraph{Replicas win for smaller models, slower links and larger working sets.}
 At matched total batch on NVLink, TP=2 gave 8B 1.33--1.41$\times$ the decode throughput of two
@@ -51,6 +51,13 @@ replicas were 1.3--2.2$\times$ faster. Table~\ref{tab:tp-prefix} adds prefix cac
 Poisson arrivals. TP=2 led at 8B, but at 1.7B, once shared documents overflowed the caches,
 replicas that route each document to a fixed replica (affinity) cut median time to first
 token by up to 1.46$\times$. Random routing never won: it cached popular documents twice.
+Two GPUs are therefore better run as replicas for smaller models, slower interconnects and
+working sets that overflow the pooled cache. There each replica's cache is a separate placement
+option, and \emph{where} a request runs decides what it can reuse. Our placement experiments
+(\S\ref{sec:eval}) nevertheless use Qwen3-8B on NVLink, where TP=2 has the higher decode
+throughput, because our executor and timing receivers are calibrated for that model. The
+placement decision depends on which replica holds which cache, not on model size, but we did not
+repeat it at 1.7B.
 
 \begin{table}[t]
 \caption{\textbf{Replicas need cache-aware routing to compete with TP.} Exact-prefix serving
@@ -79,11 +86,6 @@ Model & $D$ & Hit & TTFT & Hit & TTFT & Hit & TTFT\\
 \end{tabular}
 \end{table}
 
-\begin{insight}
-Two GPUs are better run as replicas for smaller models, slower interconnects and working
-sets that overflow the pooled cache. There, each replica's cache is a separate placement
-option, and \emph{where} a request runs decides what it can reuse.
-\end{insight}
 
 \subsection{Interior reuse is worth routing toward}
 
@@ -95,20 +97,18 @@ realignment and assembly still run, and kernel cost depends on the packed matrix
 an H100 calibration, a measured time curve predicted 36 held-out changes in active rows with
 0.048\,ms mean absolute error, against 0.555\,ms for a linear row-count model.
 
-\begin{insight}
-Verified interior reuse can remove a large share of prefill, but its value must be priced in
-time, not in rows.
-\end{insight}
 
-\subsection{The donor is usually on the other replica}
+\subsection{The donor is often on the other replica}
 
 Where does the reusable span live? We replayed recorded OpenHands trajectories~\cite{swegymdata}
 on two replicas, interleaving up to two attempts per issue as a parallel-sampling deployment
 would (\S\ref{sec:setup}). Of 310 turns with an eligible 2,048-token donor, 309 could draw it
 only from a sibling attempt. Replaying only the first attempt of each issue left no eligible
 donor at a 12,288-token context limit, and an independent single-attempt mini-SWE-agent
-trace~\cite{minisweagent} had none either. Within one session, a reread file is already part
-of the exact prefix; an interior donor appears when another trajectory read it.
+trace~\cite{minisweagent} had none either. With full history, a file reread within one attempt
+is usually already part of that attempt's exact prefix; only one of the 310 eligible turns drew
+on its own attempt. The sibling's donor sat on the replica that Dynamo did not choose on 196 of
+the 310 turns.
 
 Document workloads show the same effect for a different reason. A controlled replay of
 1,629 QASPER questions~\cite{dasigi2021qasper} exposed a resident donor not shadowed by an
@@ -116,22 +116,18 @@ exact prefix on 523--553 arrivals across three schedules when the question came 
 none when the paper came first, because ordinary prefix hits already covered it. With
 question-first contracts (\S\ref{sec:setup}), Dynamo's choice held an eligible donor on only
 37.0\% of arrivals where it picked by prefix length, against 63.5\% on ties: matching the
-question prefix often pointed to a replica that had seen a different contract.
+question prefix often pointed to a replica that had seen a different contract. In both
+workloads the arriving request's exact prefix and its interior donor often sit on different
+GPUs, and an exact-prefix router cannot see the donor.
 
-\begin{insight}
-In replicated serving, the arriving request's exact prefix and its interior donor usually sit
-on different GPUs, and an exact-prefix router cannot see the donor.
-\end{insight}
 
 \subsection{Moving is not free}
 
 Following a donor discards the native replica's prefix. On the 23 agent turns where a policy
 that always follows a sole donor would have moved and our dispatcher stayed, staying was
 faster on 22 and saved a mean 116.19\,ms. On 20 of them the move would have forfeited at least
-as many prefix tokens as the donor contained. Figure~\ref{fig:decisions} generalizes the
-pattern: the benefit of moving tracks the prefix given up, not the rows reused.
+as many prefix tokens as the donor contained. Figure~\ref{fig:decisions} shows the same pattern
+across all 47 timed agent decisions: the benefit of moving tracks the prefix given up, not the
+rows reused. A router must therefore weigh the verified saving on the donor's replica against the
+exact-prefix work a move gives up.
 
-\begin{insight}
-A router must weigh the verified saving on the donor's replica against the exact-prefix work
-a move gives up. Neither donor availability nor reused-row counts alone decide it.
-\end{insight}

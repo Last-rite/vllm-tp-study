@@ -1,0 +1,21 @@
+% Fig. 3. Data: figures/data/workloads.dat. Whiskers: 95% intervals.
+\begin{tikzpicture}
+\begin{axis}[kv, width=.6\columnwidth, height=2.0cm, xmin=-2, xmax=5.4, xtick={-2,-1,0,1,2,3,4,5},
+  ymin=-.5, ymax=3.5, ytick={0,1,2,3},
+  yticklabels={QuALITY, OpenHands, {Contracts, gap removed}, {Contracts, raw}},
+  ytick style={draw=none}, xmajorgrids,
+  xlabel={GPU prefill saved per admitted arrival (ms)},
+  error bars/x dir=both, error bars/x explicit,
+  error bars/error bar style={line width=.6pt},
+  error bars/error mark options={rotate=90, mark size=2pt, line width=.6pt}, clip=false]
+\draw[black!60, dashed, line width=.4pt] (axis cs:0,-.5) -- (axis cs:0,3.5);
+\addplot[only marks, mark=*, mark size=1.6pt, black]
+  table[x=mean, y=y, x error minus=lo, x error plus=hi, restrict expr to domain={\thisrow{mean}}{0:10}] {figures/data/workloads.dat};
+\addplot[only marks, mark=diamond*, mark size=2pt, black!55, error bars/error bar style={black!55}]
+  table[x=mean, y=y, x error minus=lo, x error plus=hi, restrict expr to domain={\thisrow{mean}}{-10:0}] {figures/data/workloads.dat};
+\addplot[only marks, mark=none, nodes near coords, point meta=explicit,
+  every node near coord/.append style={anchor=west, xshift=3pt, font=\scriptsize,
+    /pgf/number format/fixed, /pgf/number format/precision=3, /pgf/number format/fixed zerofill, /pgf/number format/showpos}]
+  table[x=labx, y=y, meta=mean] {figures/data/workloads.dat};
+\end{axis}
+\end{tikzpicture}

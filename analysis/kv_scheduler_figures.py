@@ -181,9 +181,8 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path("paper/figures"))
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    style()
-    for name, draw in [("decisions", decisions), ("workloads", workload)]:
-        draw(args.results, args.output_dir / f"scheduler_{name}.pdf")
+    # Figs. 1 and 3 are now grayscale pgfplots sources (paper/figures/fig_*.tex) fed by
+    # analysis/kv_paper_pgf_data.py; only the decision table is still written here.
     transitions_table(args.results, args.output_dir / "scheduler_transitions.tex")
 
 

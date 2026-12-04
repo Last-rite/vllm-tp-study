@@ -5,13 +5,17 @@ one GPU while the arriving attempt's exact prefix sits on another. Exact-prefix 
 see these \emph{interior donors}, and following them blindly can discard more prefix work than
 reuse saves. We design and evaluate a scheduler that jointly chooses a replica and a prefill
 mode. Before dispatch, it estimates how much GPU time verified reuse would save on each replica
-and how much exact-prefix work the request would give up to reach it, so it knows when to follow
-a cached passage and when to keep the prefix it already has. The rule also has a one-line form,
-stay if a move forfeits at least the donor's length, that matches the learned scheduler.
-On two H100 replicas of Qwen3-8B serving interleaved OpenHands attempts, the scheduler saved
-71\,ms on each turn it moved to a sibling's donor and 116\,ms on each costly move it declined,
-winning 45 of 47 timed decisions at a median 15\,$\mu$s of CPU per arrival. On question-first
-document QA it unlocked 23.5\,ms of reuse per affected request that a prefix router cannot see.
-We further show when two GPUs should be replicas rather than a tensor-parallel instance, and
-that donor availability, span coverage and verifier acceptance predict where routing for reuse
-pays.
+and how much exact-prefix work the request would give up to reach it. This lets the scheduler
+decide when to follow a cached passage and when to keep the prefix it already has. On an
+interleaved replay of 41,148 recorded OpenHands turns on two H100 replicas of Qwen3-8B, it
+saved an estimated 0.244\,ms of GPU prefill per admitted turn (95\% sampling interval
+0.212--0.275\,ms) over native Dynamo placement with the same local estimator and executor. The
+gain comes from the 147 turns whose replica changed. Moving to a sibling's donor saved 71\,ms
+per sampled move against that baseline, and keeping a long prefix saved 116\,ms per decision
+against a policy that always follows a sole donor. A one-line guard derived on this cohort,
+keep the prefix if moving would forfeit at least the donor's length, came within 1.26\,$\mu$s
+per admitted turn of the learned policy. On question-first contracts, timing both modes on the
+same replica attributes 1.199\,ms per arrival to reuse and isolates a separate 1.215\,ms
+receiver timing effect. Verifier history cut failed-row forecast error by 24.6\% but changed
+no decision at 2,048-token spans. Donor availability, span coverage and verifier acceptance
+bound where the scheduler pays. All results are matched GPU prefill on idle replicas.

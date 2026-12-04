@@ -31,28 +31,26 @@ latexmkrc, Makefile       編譯設定
 
 ## Scheduler figures
 
-The two plots and the decision table (`scheduler_transitions.tex`) use the frozen research commit
-`844c5ae` on the `kv/ian-fresh-time-routing` branch. The dispatch diagram (Fig. 2) is TikZ in
-`figures/scheduler_dispatch.tex`. From the repository root,
-the following commands create a detached evidence checkout, regenerate the plots and the
-table with Python and Matplotlib, and build the paper.
-
-The plots share one style: Linux Biolinum at caption size (the template's sans font), drawn at
-the exact column width so LaTeX does not rescale them. The script registers the Libertine
-fonts from `/usr/share/fonts/opentype/linux-libertine` or TeX Live and falls back to DejaVu if
-neither is installed. When Ghostscript is available it re-embeds the fonts as CFF subsets,
-because Matplotlib's Type 42 embedding of these OpenType fonts trips font-type checks.
+Figures 1--3 are grayscale and typeset by LaTeX in the paper's own fonts. Figures 1 and 3 are
+pgfplots sources (`figures/fig_decisions.tex`, `figures/fig_workloads.tex`) with one shared axis
+style `kv` in `main.tex`; Figure 2 is TikZ in `figures/scheduler_dispatch.tex`. The palette
+names (`kvink`, `kvteal`, ...) are defined as gray levels in `main.tex`. The plotted numbers are
+small tables in `figures/data/*.dat`, written by `analysis/kv_paper_pgf_data.py` from the frozen
+research commit `844c5ae` (`kv/ian-fresh-time-routing`); the decision table
+(`scheduler_transitions.tex`) still comes from `analysis/kv_scheduler_figures.py`.
 
 ```bash
 git worktree add --detach ../kv-paper-evidence 844c5ae33628b6382c6fbb68e1f3e013f1e0e045
-python analysis/kv_scheduler_figures.py ../kv-paper-evidence/results/kv
+python3 analysis/kv_paper_pgf_data.py ../kv-paper-evidence/results/kv
+python3 analysis/kv_scheduler_figures.py ../kv-paper-evidence/results/kv   # table only
 (cd paper && latexmk -pdf main.tex)
 ```
 
-Figure 1 plots every OpenHands turn timed both ways (the 23 Joint–Fallback stays and the
-24 sampled shared moves) from the timing panel. Figure 3 reads the three workload estimates, and the decision table reads the paired
-request timings. The plotted figures under
-`paper/figures/` are sufficient to compile the manuscript on their own.
+Figure 1 plots every OpenHands turn timed both ways (the 23 Joint--Fallback stays and the 24
+sampled shared moves) from `openhands_final/{timing,panel}.json`. Figure 3 reads
+`contract_census/results.json`, `openhands_final/timing.json`,
+`quality_validation/validation-inference.json` and `paper/evidence/issue7/decomposition.json`.
+The `.dat` files are committed, so the paper compiles without the research checkout.
 
 ## Reproducing the review of the scheduler measurements
 

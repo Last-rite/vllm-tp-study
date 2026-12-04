@@ -8,7 +8,7 @@ donor-aware dispatcher prices the two at dispatch and moves a request only when 
 saving exceeds the prefix it forfeits. On two H100 replicas, this saved 71\,ms per moved agent
 turn and 116\,ms per protected stay, and unlocked 23.5\,ms of reuse per question-first contract
 request that a prefix router missed. Because such decisions are rare, the workload saving is
-0.244\,ms per admitted agent turn, at a median 15\,$\mu$s of CPU per arrival, and a one-line form of
-the rule captures it. The benefit appears where replicas are the right deployment and sibling
+0.244\,ms [0.212, 0.275] per admitted agent turn, and a one-line guard derived on the same cohort
+came within 1.26\,$\mu$s of it. The benefit appears where replicas are the right deployment and sibling
 attempts run side by side; it fades when a donor covers little of the prompt, when few rows pass
 verification, or when there is no sibling at all.

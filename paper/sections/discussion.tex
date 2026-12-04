@@ -7,8 +7,9 @@ different prefixes, replicas that can hold it in different places, and a verifie
 enough rows. Our measurements suggest where to expect them.
 \emph{Wider parallel sampling.} Opportunity grew with the number of attempts per task, from
 none at one attempt to 2.98 and 7.47 placement changes per 1,000 turns at two and 8--10
-(Table~\ref{tab:agent-attempts}). Best-of-$n$ code generation and RL rollouts, which run many
-attempts on one task at once, sit at the high end of this range.
+(Table~\ref{tab:agent-attempts}). Best-of-$n$ code generation and RL rollouts run many attempts
+on one task at once; our replay ran at most two concurrently, so how far the trend extends is
+untested.
 \emph{Multi-agent and shared-document workflows.} Any template that places a shared document
 after per-request text, as question-first QA does, hides it from prefix routing; on contracts the
 dispatcher recovered it (\S\ref{sec:transfer}).
@@ -17,10 +18,15 @@ matches within a session. In a message-level CPU replay of 1,499 SWE-agent
 sessions~\cite{nebiusswetrajectories}, 0.9\% of prompt tokens matched earlier messages only
 outside the exact prefix under full history, but 25.8\% and 24.6\% under 8K and 16K sliding
 windows. These donors mostly sit on the session's own replica, so they extend the value of the
-executor and of mode selection even when placement is sticky.
+executor and of mode selection even when placement is sticky. These shares count prompt tokens, not
+turns with an eligible 2,048-token donor, and come from a different agent trace, so they are not
+comparable with the 0.75\% of OpenHands turns in our replay.
 In each case the guard of \S\ref{sec:guard} and the coverage check of \S\ref{sec:extensions}
-transfer unchanged; only verifier acceptance must be learned from traffic.
+can be applied unchanged, but both were derived on our traces and should be confirmed on new
+ones; verifier acceptance must be learned from traffic.
 
+% Source: reports/2026-12-01_overnight_results.tex (hengliao/p1-p3-routing-results),
+% harness/kv_transfer_bench.py.
 \paragraph{Moving the KV instead of the request.}
 Copying a donor to the native replica would keep both the prefix and the reuse. On the same H100
 pair, NVLink copies reach 396\,GB/s, but KV rows are small and scattered: copying 64 single-row
@@ -31,12 +37,16 @@ dispatcher as a fifth action with its own measured cost, and is most attractive 
 the guard says to stay.
 
 \paragraph{Reuse and the deployment choice.}
-A batched serving simulation on recorded SWE-agent sessions~\cite{yang2024sweagent}, using the
+A batched serving simulation on the same 1,500 recorded SWE-agent~\cite{yang2024sweagent}
+sessions~\cite{nebiusswetrajectories}, using the
 measured KV capacities and in-graph collective costs, charged each reused row five probe layers,
 15\% upper-layer recomputation and realignment, plus 1\,ms per reusing request. At a 2\,s mean
 step-latency target, interior reuse raised the sustainable rate of 8B TP=2 from 0.60 to
 1.03 sessions/s and of affinity-routed replicas from 0.54 to 0.84. Reuse helps both layouts by
-more than half, and the deployment boundaries of Insight~1 still decide which layout to run.
+more than half, but TP=2 kept its lead at 8B and at 4B (1.29 versus 1.14), and the layouts tied
+at 1.7B (2.16). Reuse therefore narrows, rather than widens, the range in which replicas and a
+placement choice are the better deployment. Our 8B placement results measure the value of the
+decision, not a recommendation to run 8B as replicas on NVLink.
 
 \paragraph{Measuring reuse correctly.}
 \label{sec:pitfall}
@@ -53,5 +63,8 @@ Our results measure GPU prefill on matched, idle snapshots of two replicas at ba
 which isolates the effect of each decision. Client latency under load depends also on queueing
 and on how a live policy reshapes future cache contents; a near-capacity live ContractNLI run
 showed no identifiable policy effect, so end-to-end gains under load remain to be established.
-The agent replay interleaves recorded attempts, modeling parallel sampling. Extending the
-dispatcher to more replicas, larger models and transfer as an action are natural next steps.
+The agent replay interleaves recorded attempts with at most two concurrent attempts per issue,
+four issues at a time, and a 16-entry interior budget per replica; it does not model idle time
+between retries or unrelated traffic in the same cache, both of which would evict more donors.
+The guard and the coverage rule were derived on the traces we report. Extending the dispatcher
+to more replicas, larger models and transfer as an action are natural next steps.
