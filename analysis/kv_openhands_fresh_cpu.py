@@ -167,7 +167,7 @@ def mode_key(a, b):
     )
 
 
-async def replay(job):
+async def replay(job, observe_donor=None):
     group_number, events, saved_draws = job
     sources = render_group(events, VIEWS)
     old_snap = read(OLD / "snapshots.json")
@@ -273,6 +273,8 @@ async def replay(job):
                         options=opts,
                     )
                 )
+                if observe_donor is not None:
+                    observe_donor(rows[-1], t, lo, workers)
         # With no eligible donor, the frozen fresh cost decreases with prefix length.
         # Both routers therefore use the same longest-prefix worker, including ties.
         if span:
