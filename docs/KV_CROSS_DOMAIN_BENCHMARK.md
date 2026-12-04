@@ -60,13 +60,12 @@ Stage and validate the adapters, input manifests and approved offline environmen
 
 ## Workstation setup and expected output
 
-A teammate can leave their existing branch untouched. For the review handoff, put the supplied `kv-cross-domain-plan.bundle` in the current directory and run:
+Clone the research branch into a new directory, then create your own experiment branch.
 
 ```bash
 git clone --branch kv/ian-fresh-time-routing https://github.com/Last-rite/vllm-tp-study.git kv-cross-domain
-git -C kv-cross-domain fetch "$PWD/kv-cross-domain-plan.bundle" refs/heads/kv/ian-fresh-time-routing
-git -C kv-cross-domain switch -c teammate/cross-domain FETCH_HEAD
 cd kv-cross-domain
+git switch -c teammate/cross-domain
 python3.11 -m venv ../kv-cross-domain-env
 py="$PWD/../kv-cross-domain-env/bin/python"
 "$py" -m pip install 'transformers==4.57.3' 'tokenizers==0.22.2' 'jinja2>=3.1,<4'
