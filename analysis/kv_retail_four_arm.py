@@ -51,7 +51,7 @@ def views():
     return census, ids
 
 
-FRAME = sys.argv[2] if len(sys.argv) > 2 else "sticky"
+FRAME = sys.argv[2] if __name__ == "__main__" and len(sys.argv) > 2 else "sticky"
 assert FRAME in ("sticky", "balanced")
 OUTW, OUTP = WORK / FRAME, PUB / FRAME
 

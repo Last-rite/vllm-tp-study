@@ -85,6 +85,49 @@ def build(rate=0.045):
     print(json.dumps(plan, indent=1))
 
 
+def rechunk(rate, done_packets):
+    """Redraw job boundaries for the panel tasks not yet timed (same order, one frame per job)."""
+    import gzip
+    done = set()
+    for f in done_packets:
+        with gzip.open(f, "rt") as z:
+            done.update((t["frame"], t["i"]) for t in json.load(z)["tasks"])
+    census, ids = views()
+    panel = read(PUB / "panel.json")
+    jobs = []
+    for frame in FRAMES:
+        fr = read(WORK / frame / "frame.json")
+        index = {x["id"]: x["i"] for x in fr}
+        order = sorted((r for r in panel["rows"] if r["frame"] == frame and (frame, index[r["id"]]) not in done),
+                       key=lambda r: fingerprint("cross-domain-v1/retail-panel", frame, r["id"]))
+        cur, used = [], 0.0
+        for r in order:
+            t = dict(frame=frame, i=index[r["id"]], n=SPAN, pre=r["pre"], w=r["native"], orig=r["orig"],
+                     choices=r["actions"])
+            c = cost(t, r["length"], rate)
+            if cur and used + c > BUDGET_S:
+                jobs.append((cur, fr))
+                cur, used = [], 0.0
+            cur.append((t, r["length"]))
+            used += c
+        if cur:
+            jobs.append((cur, fr))
+    plan = []
+    for k, (job, fr) in enumerate(jobs):
+        need = {}
+        for t, _ in job:
+            for ix in [t["i"], *[o for o in t["orig"] if o is not None]]:
+                need[str(ix)] = dict(tokens=ids[fr[ix]["id"]].tolist(), start=fr[ix]["start"])
+        packet = JOBS / f"service-v2-{k}.json.gz"
+        atomic_json(packet, dict(views=need, tasks=[t for t, _ in job], tau=TAU, seal=digest(PUB / "panel.json"),
+                                 check_empty_prefix=True))
+        plan.append(dict(job=k, frame=job[0][0]["frame"], tasks=len(job),
+                         predicted_card_s=round(sum(cost(t, n, rate) for t, n in job), 1), packet=digest(packet)))
+    keep(PUB / "jobs-v2.json", dict(panel=digest(PUB / "panel.json"), rate_s_per_ktok_pass=rate, budget_s=BUDGET_S,
+                                    after=[str(f) for f in done_packets], timed_before=len(done), jobs=plan))
+    print(json.dumps(plan, indent=1))
+
+
 def answer_cost(task, length, rate, decode_s=0.03):
     """Card seconds for answer mode: setup, one prefill per distinct action, 64 decode steps each."""
     acts = set(task["choices"].values())
@@ -139,5 +182,7 @@ def answers(rate=0.045):
 if __name__ == "__main__":
     if sys.argv[1] == "answers":
         answers()
+    elif sys.argv[1] == "rechunk":
+        rechunk(float(sys.argv[2]), sys.argv[3:])
     else:
         build(float(sys.argv[2]) if len(sys.argv) > 2 else 0.045)
