@@ -1,16 +1,14 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-A replica that holds a matching passage is worth reaching when the verified work it
-saves exceeds the ordinary prefix work a move gives up. Exposing both quantities at
-dispatch made that decision measurable. In the OpenHands replay, discovering a sole
-donor accounted for the gain over native placement. A one-line prefix-loss guard
-protected all 20 threshold-crossing stays and came within 1.26\,$\mu$s per admitted
-arrival of the learned policy. On contracts, a same-worker comparison attributed
-1.20\,ms per arrival to making reuse accessible. Choosing between donors added
-0.05--0.21\,ms, depending on which prefix comparisons were credited.
-
-Only sibling attempts supplied a donor on 309 of the 310 eligible OpenHands turns.
-QuALITY and Retail illustrate two further constraints. A deployer can inspect how
-much of the prompt a donor covers before dispatch, then measure on representative
-requests how much work verification actually removes.
+When several attempts at the same task share a replicated deployment, the KV a request could
+reuse is often on a different GPU from the prefix it has already computed. Exact-prefix routers
+cannot see that donor, and following it blindly can waste more work than it saves. Our
+donor-aware dispatcher prices the two at dispatch and moves a request only when the verified
+saving exceeds the prefix it forfeits. On two H100 replicas, this saved 71\,ms per moved agent
+turn and 116\,ms per protected stay, and unlocked 23.5\,ms of reuse per question-first contract
+request that a prefix router missed. Because such decisions are rare, the workload saving is
+0.244\,ms per admitted agent turn, at a median 15\,$\mu$s of CPU per arrival, and a one-line form of
+the rule captures it. The benefit appears where replicas are the right deployment and sibling
+attempts run side by side; it fades when a donor covers little of the prompt, when few rows pass
+verification, or when there is no sibling at all.

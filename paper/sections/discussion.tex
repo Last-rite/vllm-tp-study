@@ -1,51 +1,52 @@
-\section{Output Quality and Limits}
-\label{sec:limits}
+\section{Discussion}
+\label{sec:discussion}
 
-\paragraph{Numerical controls and application outputs.}
-Forcing every row fresh isolates the correctness of cache assembly from the approximation used
-by verified reuse. The comparisons passed 422/422 forced-fresh checks on ContractNLI,
-73/73 on QuALITY and 118/118 on OpenHands. Both cards agreed on accepted-row counts. The extended OpenHands panel passed
-103/103 forced-fresh checks, and the Retail balanced and sticky panels passed 89/89 and 84/84.
+\paragraph{Should the KV move instead of the request?}
+Copying the donor to the native replica would keep both the prefix and the reuse. Our transfer
+microbenchmark on the same H100 pair shows why this is attractive but not free: NVLink copies
+reach 396\,GB/s, yet KV rows are small and scattered, so copying 64 single-row tiles one at a
+time took 45\,ms while packing them into one buffer took 80\,$\mu$s. With packing, moving the
+reusable rows of a 1,000-token passage cost about 0.7\,ms over NVLink and 2.6\,ms through host
+memory, against about 23\,ms to recompute them. Transfer is thus a complementary action for the
+same dispatcher: a fifth entry in Eq.~\ref{eq:route} with its own measured cost, especially
+valuable when the stay-or-move gap is large. We leave its integration to future work.
 
-The contract three-choice readout is too weak to support a legal-accuracy claim.
-Of 28 predictions that changed between Local and Joint, ten became correct, twelve became
-wrong and six moved between wrong options. Both absolute estimates were below uniform
-three-way guessing and the majority-label rate. QuALITY's four-choice readout yielded a weighted
-difference of $+2.11$ points [$-0.35,+6.39$].
+\paragraph{Does reuse change the deployment choice?}
+A batched serving simulation on recorded SWE-agent sessions~\cite{yang2024sweagent}, using the
+measured KV capacities and in-graph collective costs, charged each reused row five probe
+layers, 15\% upper-layer recomputation and realignment, plus 1\,ms per reusing request. At a 2\,s mean step-latency target, interior
+reuse raised the sustainable rate of 8B TP=2 from 0.60 to 1.03 sessions/s and of
+affinity-routed replicas from 0.54 to 0.84. Even with no TP speedup on reused rows, TP=2 reached
+0.91. Reuse therefore helps both layouts and does not overturn Insight~1: for 8B on NVLink, TP
+remains ahead, and the dispatcher's value lies in the regimes where replicas are chosen.
 
-On the 29 OpenHands disagreements with Fallback, greedy decoding produced 25 complete,
-schema-valid tool calls under Joint, 26 under Fallback, and 25 under ordinary prefill on
-Dynamo's worker within a common 256-token limit. Joint and ordinary prefill produced identical full calls on 24 of the 25 turns
-where both completed. Joint and Fallback chose the same tool names
-on all 25 requests where both completed and identical arguments on 20. Each matched the
-recorded historical action exactly twice. We evaluated the generated calls without executing
-them. An interactive run would be needed to measure agent task completion.
+\paragraph{Other sources of interior matches.}
+Agents that rewrite their history create interior matches within one session. In a
+message-level CPU replay of 1,499 SWE-agent sessions~\cite{nebiusswetrajectories}, 0.9\% of
+prompt tokens matched earlier messages only outside the exact prefix under full history, but
+25.8\% and 24.6\% under 8K and 16K sliding windows. Those donors would usually sit on the
+session's own replica, so they motivate interior reuse more than cross-replica placement. We did
+not measure acceptance or GPU time for them. Where an application controls prompt order, putting
+shared documents first lets exact-prefix caching reuse them without verification.
 
-\paragraph{What the timing estimates cover.}
-Matched snapshots identify the immediate service effect of choosing a different action.
-Client time to first token also includes routing, queueing and dispatch, and a live policy
-changes future cache contents. An earlier count-based history tie-break on 17 fixed articles
-improved mean GPU service by 0.18--0.43\,ms but raised client p95 by 39.97--107.69\,ms
-across three schedules. That policy and workload differ from the joint scheduler measured
-here. A companion live ContractNLI comparison reported by our team near capacity at 16 requests/s found no
-identifiable policy effect. Run order and warm-up dominated the observed differences.
-The matched service results therefore give no client-latency or throughput guarantee.
+\paragraph{A measurement pitfall.}
+\label{sec:pitfall}
+Our receiver runs Hugging Face Transformers with PyTorch SDPA. With an empty cache, ordinary
+prefill issues a square, mask-free causal attention call; with even a 16-token cached prefix it
+passes an explicit rectangular mask. On one H100 with cuDNN selected in both cases, this added
+9.02, 12.72 and 96.26\,ms to ordinary prefill on 2,170-, 2,772- and 5,949-token contracts, and
+forcing cuDNN reproduced the gap. On contracts Dynamo prefers the replica with the longer
+prefix, a 16- or 32-token template, so a raw Local-versus-Joint comparison credits a move to
+an empty cache with escaping this slowdown: 1.215 of the raw 2.62\,ms per arrival. Rerunning on one H100, same-replica reuse
+saved 23.77\,ms on 35 unlocks, reproducing the 23.46\,ms estimate we report. Benchmarks of KV
+reuse built on this stack should compare modes on the same replica and prefix, or report both.
 
-Our OpenHands estimate covers interleaved attempts. In sequential retries, a donor may
-be evicted between attempts.
-
-\paragraph{Within-session context management.}
-Rewriting a conversation can expose interior matches within a single attempt.
-In a separate message-level CPU replay of 1,499 SWE-agent sessions~\cite{nebiusswetrajectories},
-0.9\% of prompt tokens matched earlier messages only outside the exact prefix under full
-history. Sliding windows of 8K and 16K tokens raised this share to 25.8\% and 24.6\%.
-The CPU replay counted matching text. Verifier acceptance and GPU service time under
-these policies remain unmeasured. A session pinned to one worker could use its
-donors locally.
-
-\paragraph{Deployment alternatives.}
-Contract affinity could colocate all 17 questions. Copying a donor over NVLink could
-preserve the native prefix at the cost of transfer and assembly. TP=2 pools the cache
-(\S\ref{sec:tp}). Each changes the cache state or execution paths in our comparison.
-Distinguishing Guard from Joint requires traffic on which they disagree. Only three
-newly admitted turns in the longer OpenHands replay met that condition.
+\paragraph{Limits.}
+All timings measure GPU prefill on matched, idle snapshots at batch size one. They capture
+the immediate effect of a decision, not queueing or the way a live policy reshapes future cache
+contents. A live ContractNLI comparison by our team near capacity (16 requests/s) found no
+identifiable policy effect; run order and warm-up dominated. An earlier history tie-break that
+improved mean GPU service raised client p95 by 40--108\,ms, a reminder that service gains need
+end-to-end confirmation. The OpenHands replay interleaves recorded attempts; with sequential
+retries, a donor may be evicted before the next attempt arrives. We evaluated one model size on
+one pair of GPUs.

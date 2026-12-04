@@ -1,31 +1,30 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Where to send a request.}
-PagedAttention and RadixAttention make exact-prefix residency useful to serving engines
-~\cite{kwon2023pagedattention,zheng2024sglang}. Preble combines distributed prompt affinity
-with load balancing and evaluates client latency under arrival processes~\cite{srivatsa2025preble}.
-Dynamo's KV-aware router supplies the upstream decision in our experiments~\cite{dynamo160}.
-Nebula explicitly integrates position-independent segments with distributed placement, including
-remote reuse and parallel prefill~\cite{liu2026nebula}. Our policy addresses the case where
-the data stay in place and the incoming request can take a different \emph{execution mode}
-on each replica. Our incremental comparison equips Dynamo's chosen worker with the same
-two modes and measures the value of seeing the alternatives before dispatch.
+\paragraph{Prefix-aware placement.}
+PagedAttention and RadixAttention make exact-prefix residency useful inside a serving
+engine~\cite{kwon2023pagedattention,zheng2024sglang}. Preble balances prompt affinity against
+load across replicas~\cite{srivatsa2025preble}, and Dynamo's KV-aware router supplies the
+placement we build on~\cite{dynamo160}. These systems see only exact prefixes. Our dispatcher
+adds interior donors and prices the prefix a move gives up. Nebula integrates
+position-independent segments with distributed placement, remote reuse and parallel
+prefill~\cite{liu2026nebula}; we study the complementary case in which data stay in place and
+each replica offers a different execution mode.
 
-\paragraph{What to reuse.}
-Prompt Cache organizes KV for reusable prompt modules~\cite{gim2024promptcache}.
-CacheBlend selectively recomputes positions when combining cached text
-chunks~\cite{yao2025cacheblend}. KVShare uses attention and value deviations to identify
-important rows and also schedules batches~\cite{yang2025kvshare}. JanusQuant addresses
-a separate constraint by compressing resident KV for long-context
-inference~\cite{sun2026janusquant}. Our executor uses earlier selective-repair ideas. Our
-contribution is a dispatch-time estimate of both the local repair benefit and the prefix
-cost of reaching that copy, with experiments separating the contributions of donor
-availability, donor ranking and completed feedback.
+\paragraph{Reusing non-prefix KV.}
+Prompt Cache reuses KV for declared prompt modules~\cite{gim2024promptcache}. CacheBlend
+selectively recomputes tokens when combining cached chunks~\cite{yao2025cacheblend}, KVShare
+selects rows by attention-weighted value deviation~\cite{yang2025kvshare}, and LMCache moves and
+stores KV across engines~\cite{liu2025lmcache}. Our executor builds on these repair ideas. Our
+contribution is deciding \emph{where} to run, given that reuse is available on one replica and
+an exact prefix on another.
 
-\paragraph{How to use two GPUs.}
-Orca and Sarathi-Serve schedule work across decoding iterations and prefill chunks
-~\cite{yu2022orca,agrawal2024sarathi}, and DistServe separates prefill and decode resources
-~\cite{zhong2024distserve}. Megatron-style TP partitions operations within a layer
-~\cite{shoeybi2019megatron}. In a replicated deployment, each worker can execute the entire request and cache a different
-prefix or donor. That independent state is the input to our placement decision.
+\paragraph{Parallelism for inference.}
+Orca and Sarathi-Serve schedule work across iterations and prefill
+chunks~\cite{yu2022orca,agrawal2024sarathi}, and DistServe separates prefill and decode
+resources~\cite{zhong2024distserve}. Megatron-style tensor parallelism partitions each
+layer~\cite{shoeybi2019megatron}, and analytical models combine compute, memory and
+communication costs to choose inference layouts~\cite{pope2023efficiently,williams2009roofline,
+hockney1994communication,thakur2005optimization}. Our deployment study calibrates collectives as
+the engine issues them inside CUDA graphs, and uses the result to identify when independent
+replicas, and hence a placement choice, exist.

@@ -82,6 +82,13 @@
 %% 自訂巨集
 \newcommand{\vllm}{vLLM\xspace}
 \newcommand{\nvl}{NVLink\xspace}
+%% Numbered motivation insights: a teal rule, bold label, italic statement.
+\newcounter{insightctr}
+\newenvironment{insight}{\par\smallskip\refstepcounter{insightctr}%
+  \noindent\begin{minipage}{\columnwidth}\color{kvink}%
+  {\color{kvteal}\rule[-.2ex]{1.2pt}{1em}}\hspace{.45em}%
+  \textbf{Insight~\theinsightctr.}\ \itshape}%
+  {\end{minipage}\par\smallskip}
 %% TODO 標記：投稿前請確認 PDF 中已沒有紅字
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 %% 待實驗填入的數字（紅字）。全部填完後 PDF 中不應再出現 [TBD]

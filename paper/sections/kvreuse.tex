@@ -1,158 +1,146 @@
-\section{Joint Replica and Prefill Scheduling}
+\section{Donor-Aware Dispatch}
+\label{sec:design}
 \label{sec:kv}
 
-For each arrival, the router sends the prompt to one replica with either an ordinary or a
-verified prefill instruction. Both replicas hold the complete model. Only the chosen worker
-runs the prompt, and it uses KV already in its own memory. Figure~\ref{fig:dispatch} shows the
-information available on each side of dispatch.
+The dispatcher sits where an exact-prefix router already decides placement. For each arrival
+it sends the prompt to one replica with one of two instructions: \emph{ordinary} prefill from
+that replica's exact prefix, or \emph{verified} prefill that also reuses a resident interior
+donor. Both replicas hold the full model, only the chosen replica runs the prompt, and no KV
+moves between GPUs. Figure~\ref{fig:dispatch} summarizes one decision.
 
-\subsection{What a worker advertises}
+\begin{figure*}[t]
+\centering
+\input{figures/scheduler_dispatch.tex}
+\caption{\textbf{The dispatcher weighs the prefix a move gives up against the reuse it gains.}
+One decision on a two-replica snapshot. The CPU scores ordinary prefill on both GPUs; a
+verified action (*) exists only for a locally eligible donor. $d_w$ is the cost of reaching
+replica $w$ relative to the best ordinary action and $g_w$ is the predicted saving from
+verifying there, both in milliseconds. The dashed path feeds completed verifications back
+to marginal decisions.}
+\Description{The arriving prompt has a conversation prefix, a file span and new text. The
+router reads both replicas' prefix lengths and eligible donors, scores up to four actions, and
+dispatches one. GPU 0 holds a long exact prefix; GPU 1 holds a short prefix and the file's KV
+from another context.}
+\label{fig:dispatch}
+\end{figure*}
+
+\subsection{What each replica advertises}
 \label{sec:directory}
 
-For a prompt of $n$ tokens the prefix index gives $p_w$, the length of the usable exact prefix
-on worker $w$. The interior directory identifies a token-identical span in a resident donor
-of length $b$. Eligibility requires the span to lie outside the usable prefix and leave room
-for the final anchor tokens. This prevents counting the same rows twice. A donor also records
-where the span started and the text context in which its state was created. If the donor has
-served another request, its most recent completed use supplies a second context. On a first
-encounter, the origin is the only prior context. A history entry is tied to the worker, resident
-donor generation and span. Evicting and re-creating a donor invalidates the old association.
+For a prompt of $n$ tokens, the prefix index gives $p_w$, the usable exact prefix on replica
+$w$. An \emph{interior directory} beside it records, for each resident donor, its token span,
+where the span started and the text that preceded it when its KV was computed. A span of length
+$b$ is \emph{eligible} if it matches the prompt token for token, lies entirely after the usable
+prefix (so no row is counted twice) and leaves room for the final anchor tokens the verifier
+needs. Each donor also keeps its most recent completed use, which supplies a second context and
+a measured outcome. Evicting and re-creating a donor clears this history.
 
-Eligibility and profitability answer different questions. With an eligible span on only one GPU,
-the router can choose whether to use it and what prefix it would lose by moving. When both GPUs
-have one, the router can exercise the same verification algorithm on two different sets of
-cached values. Keeping ordinary execution in the candidate set also lets it decline both donors.
-
-\subsection{Pricing the exact prefix and the local donor}
+\subsection{Pricing stay and move in milliseconds}
 \label{sec:score}
 
-We estimate ordinary prefill cost on worker $w$ as
+We estimate ordinary prefill on replica $w$ as
 \begin{equation}
  O_w=\beta_0+\beta_1\frac{n-p_w}{10^3}
         +\beta_2\frac{(n-p_w)(n+p_w)}{10^6}.
  \label{eq:ordinary}
 \end{equation}
-The first variable counts suffix positions that need new projections and feed-forward work.
-The product is $n^2-p_w^2$, proportional to the growth in causal attention pairs when extending
-a prefix from $p_w$ to $n$. We fit the three coefficients from 16 ordinary development timings.
-Only differences between workers enter the decision, so a request-wide fixed overhead cancels.
+The first term counts suffix positions that need projections and feed-forward work; the
+product equals $n^2-p_w^2$, the growth in causal attention pairs. Three coefficients are fit
+on 16 ordinary development timings; only differences between replicas matter, so fixed
+overheads cancel. For each eligible donor, a ridge regression predicts $g_w$, the milliseconds
+saved by verifying it on replica $w$, from span position, request length, overlap between the
+incoming context and the donor's origin and last use, and cached and uncached lengths. Its labels are
+paired differences between ordinary and verified service at the \emph{same} prefix, on 16
+development examples.
 
-For each eligible donor, a ridge regression predicts $g_w$, the saving in milliseconds from
-using it on worker $w$. The training label is the median paired difference between ordinary
-and verified service at the \emph{same} prefix. Model inputs include span position, request
-length, preceding context overlap with the origin and last use, and cached and uncached lengths
-on the current and previous uses. We standardize features using development means and scales.
-Both local fits use 16 labeled development examples. A negative estimate means that
-verification adds service time on the worker that owns the donor.
-Dispatch requires one evaluation of the frozen coefficients per eligible donor.
-
-Let $d_w=O_w-\min_v O_v$ be the extra cost of choosing $w$ for ordinary prefill.
-We score the feasible actions by
+Let $d_w=O_w-\min_v O_v$ be the extra ordinary cost of choosing $w$. The dispatcher scores
 \begin{equation}
  S(w,\mathrm{ordinary})=d_w,\qquad
- S(w,\mathrm{verify})=d_w-g_w .
+ S(w,\mathrm{verify})=d_w-g_w ,
  \label{eq:route}
 \end{equation}
-The second action exists only for an eligible donor. The minimum wins. In particular, a donor
-can beat the best ordinary route only when $g_w>d_w$. A worker-local decision checks just
-$g_w>0$. The difference is exactly what the controlled worker-placement comparison measures.
-When both replicas have donors, the comparison is between their \emph{net} savings $g_w-d_w$.
-A worker with more predicted reusable rows can lose this comparison because reaching it
-sacrifices too much exact-prefix work.
+and runs the minimum of at most four actions. A donor beats the best ordinary route only when
+$g_w>d_w$ (Fig.~\ref{fig:threshold}); a worker-local policy checks only $g_w>0$. When both
+replicas hold donors, they compete on net saving $g_w-d_w$, so the replica with more reusable
+rows can lose if reaching it costs too much prefix. Ordinary wins ties; tied profitable donors
+prefer the origin whose preceding 512 tokens overlap more with the prompt.
+
+For the Pydantic turn of Fig.~\ref{fig:examples}, the model predicted ordinary prefill of
+70.09\,ms on the native replica and 77.44\,ms on the donor replica, so reaching the donor cost
+7.34\,ms, against a predicted local saving of 44.61\,ms. The dispatcher moved; the measured
+saving was 24.06\,ms. Getting the order of actions right, not the exact saving, decided the
+outcome.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{scheduler_threshold}
 \caption{\textbf{Moving pays only when the donor's saving exceeds the prefix it costs.}
-When an eligible donor beats the best ordinary route. Above the diagonal,
-local verifier savings cover the prefix cost of reaching that donor. Below it,
-ordinary prefill is faster in the model. When two donors clear the line, Joint chooses
-the larger vertical surplus. The point is the frozen prediction for the Pydantic turn.}
-\Description{The diagonal indicates equal predicted benefit and prefix cost. The
-observed dispatch input has a predicted local saving of 44.61 ms and a 7.34 ms prefix cost.}
+Above the diagonal, the predicted verified saving covers the prefix cost of reaching the donor;
+below it, staying on ordinary prefill is cheaper. The point is the frozen prediction for the
+Pydantic turn.}
+\Description{The diagonal indicates equal predicted benefit and prefix cost. The Pydantic
+prediction has a local saving of 44.61 ms and a 7.34 ms prefix cost.}
 \label{fig:threshold}
 \end{figure}
 
-For Pydantic in Fig.~\ref{fig:threshold}, the predicted ordinary times were
-70.09\,ms on the native replica and 77.44\,ms on the donor replica. Using the
-unrounded estimates, reaching the donor cost 7.34\,ms. The model predicted a local
-saving of 44.61\,ms, so Joint moved with a predicted surplus of 37.27\,ms.
-The observed saving of 24.06\,ms in Fig.~\ref{fig:examples} was measured after dispatch.
-An accurate ordering of actions was sufficient for this decision.
+\subsection{A one-line form of the rule}
+\label{sec:guard}
 
-\paragraph{Fast path and ties.}
-On OpenHands, a request with no eligible donor on either replica returns immediately
-to Dynamo's worker for ordinary prefill. Otherwise the CPU enumerates the feasible
-entries of Fig.~\ref{fig:dispatch}, at most four regardless of cache capacity.
-Ordinary wins an ordinary/verified tie. For tied profitable donors, prefer the origin with
-greater Jaccard similarity of token four-grams in the 512 positions before the span. If
-overlap also ties, use the native worker preference. The selected worker receives its mode
-with the request, so it does not repeat the router's comparison.
+The prefix cost of a move grows with the tokens it forfeits, $p_{\mathrm{native}}-p_w$,
+and a donor can save at most the upper-layer work of its $b$ rows. Forfeited prefix tokens
+skip \emph{every} layer, while donor rows skip only the upper layers and some fail
+verification. This suggests a guard that needs no timing model: \emph{follow a sole donor
+unless the move forfeits at least $b$ exact-prefix tokens}. We evaluate this guard as the
+deployable form of the dispatcher and the learned score as its reference
+(\S\ref{sec:guardeval}). We identified the guard from the learned policy's decisions on the
+agent cohort, so an independent trace is still needed to confirm it transfers.
 
-\subsection{Using completed verifier feedback}
+\subsection{Using completed verifications at the margin}
 \label{sec:history}
 
-A previous use of a donor supplies its failed fraction $f_w$, the number of eligible rows
-rejected on that use divided by $b$. This number describes a comparison between that
-request's fresh values and the resident donor's original values. A high fraction can warn that
-verification will repair much of the span. Its relevance depends on whether the context before
-the span has changed again. Our two-donor diagnostic shows why using the number on every request can be
-counterproductive (Fig.~\ref{fig:history}). Given the same two candidates, we first
-forecast each donor's failed-row count, then route to the one predicted to require fewer
-repairs. Adding history reduced the absolute forecast error but increased the number of
-unnecessary repairs made by this placement rule. A small change in a predicted difference can reverse the ordering of two close candidates. We therefore use history to reconsider a marginal verification
-or break a profitable donor tie.
+A completed use of a donor reveals its failed fraction $f_w$, the share of eligible rows
+the verifier rejected. Using it on every request can hurt: a better forecast of each donor
+can still reverse the order of two close candidates (\S\ref{sec:ablation}). The dispatcher
+therefore uses history only at the margin. If the winning action is a verification with
+$0<g_w-d_w\le m$, a second fit that includes the last qualified $f_w$ may veto it when its
+estimate puts verification behind ordinary by the full margin $m=3.16$\,ms, the development
+leave-one-out error. History also breaks exact ties between two profitable donors. A prior
+counts only if it passed its control check, belongs to the same resident donor and completed
+before dispatch.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{scheduler_history}
-\caption{\textbf{A better forecast is not a better choice between close donors.}
-On 146 held-out software tasks with two donors,
-adding the last failed fraction to context features improves the count forecast (left).
-Choosing the donor with the lower forecast nevertheless incurs more placement regret
-(right), the extra rows repaired relative to the better donor on the same request.
-Lower is better in each panel. The axes have different units and scales.}
-\Description{Mean absolute failed-row error falls from 55.95 to 42.19 per donor.
-Mean excess rows repaired when selecting a donor rise from 1.13 to 6.81 per request.}
-\label{fig:history}
-\end{figure}
-
-For the veto, take the raw winner of Eq.~\ref{eq:route} before the text-overlap tie-break.
-If it is a verified action with $0<g_w-d_w\le m$, use a second fit that includes the donor's
-last qualified $f_w$. Choose the best ordinary path if this augmented estimate gives
-$g^H_w-d_w\le -m$. The margin $m=3.16$\,ms is the development leave-one-out prediction error.
-The second prediction must put verification behind ordinary by a full margin before the router
-vetoes it. If both profitable verified options tie within $10^{-9}$\,ms and both previous
-contexts pass the development similarity cutoff (0.2374), prefer the larger previous accepted
-fraction, $1-f_w$. Otherwise use the base policy's tie-break. A prior must have passed its
-control check, belong to the same resident donor, and have completed before dispatch.
-The incoming request's eventual row scores enter neither policy.
-
-\subsection{Verified execution on the selected replica}
+\subsection{Implementation}
+\label{sec:impl}
 \label{sec:kvexec}
 
-The executor builds on the attention-weighted value deviation in KVShare~\cite{yang2025kvshare}.
-At zero-indexed transformer block 4, the last 32 prompt positions act as anchors. For matched
-position $i$, query head $h$ supplies mean anchor attention $a_{ih}$ and uses KV head $k(h)$.
-The GPU calculates
+\paragraph{Placement.}
+We run the native NVIDIA Dynamo 1.6.0 selector~\cite{dynamo160} with its KV-event index at
+16-token blocks; its choice is the \emph{native} replica. The dispatcher adds the interior
+directory and the score, and the selected replica receives its mode with the request. On
+41,148 OpenHands arrivals, a common fast path returned the native replica for the 40,838
+without any eligible donor. Over the whole stream, the learned dispatcher took a median
+15.42\,$\mu$s of CPU per admitted arrival, the worker-local policy 6.29\,$\mu$s and the
+availability-only policy 0.04\,$\mu$s.
+
+\paragraph{Verified prefill.}
+The executor builds on the attention-weighted value deviation of KVShare~\cite{yang2025kvshare}.
+At transformer block 4 (zero-indexed), the last 32 prompt positions act as anchors. For matched
+position $i$, query head $h$ supplies mean anchor attention $a_{ih}$ and uses KV head $k(h)$:
 \begin{equation}
  s_i=\frac{1}{H}\sum_{h=1}^{H}a_{ih}
  \bigl\lVert V^{\rm current}_{i,k(h)}-V^{\rm origin}_{i,k(h)}\bigr\rVert_1 .
  \label{eq:score}
 \end{equation}
-The two values refer to the same text under its incoming and original causal contexts.
-A score at most $\tau$ accepts the row. The primary routing workload uses a frozen
-$\tau=1.565\times10^{-5}$ calibrated on software development inputs. The early blocks process
-the uncached suffix. The executor realigns the donor's rotary keys to their new positions and
-gathers the active hidden states. In blocks 5--35, queries for rejected, unmatched and required
-final positions attend causally over the assembled keys. Accepted rows retain their cached upper
-KV. The selected worker thus pays for the probe, alignment, verification and assembly as well
-as the remaining upper-layer computation.
+A row with $s_i\le\tau$ is accepted; we freeze $\tau=1.565\times10^{-5}$, calibrated on
+software development inputs. The early blocks process the uncached suffix; the executor then
+realigns the donor's rotary keys to their new positions and packs the active rows. In blocks
+5--35, rejected, unmatched and final positions attend causally over the assembled keys, while
+accepted rows keep their cached upper-layer KV.
 
-\paragraph{Implementation checks.}
-A full-shape reference computes all rows before substituting reused state. Under forced
-masks, packed execution matched its active positions and visible keys within
-$4\times10^{-5}$ in FP32. We also sharded the verifier across two GPUs, combining local
-head scores with one all-reduce. Its logits agreed with single-GPU execution within
-$3\times10^{-5}$ in FP32. The following policy comparisons execute one whole
-replica per request.
+\paragraph{Correctness checks.}
+A full-shape reference computes every row before substituting reused state. Under forced
+masks, packed execution matched it within $4\times10^{-5}$ in FP32, and forcing every row fresh
+passed the comparison with ordinary prefill on every panel we timed (\S\ref{sec:fidelity}).
+We also sharded the verifier across both GPUs with one extra all-reduce; its logits matched
+single-GPU execution within $3\times10^{-5}$. Sharding saved 16--68\% of fresh prefill from
+1,024 tokens but cost 10\% at 512, where the collective outweighs the remaining work, so the
+dispatcher runs each request on one whole replica.

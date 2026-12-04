@@ -5,109 +5,81 @@
 % Verifier and controls: openhands_loops/history-ablation-fit.json; docqa_scale/results.json;
 % contract_validation/validation-inference.json; openhands_final/numerical-controls.json.
 % Attribution: four_arm/profile-results.json; openhands_final/cpu-overhead.json.
-\section{Scheduler Evaluation}
+% Cross-domain rows: docs/KV_CROSS_DOMAIN_RESULTS.md at 7330346 (kv/executor).
+\section{Evaluation}
 \label{sec:eval}
 
-We compare placement with the local execution choices held fixed, then isolate donor discovery, ranking and feedback.
-The key findings are:
+We ask four questions. What is a single stay-or-move decision worth (\S\ref{sec:decisions})?
+How much does that add up to over a workload (\S\ref{sec:workload})? Is the one-line rule
+enough (\S\ref{sec:guardeval})? And when does routing for reuse stop paying
+(\S\ref{sec:extensions})? The key findings are:
 \begin{itemize}
-\item \textbf{Seeing donors is what pays.} On the OpenHands replay, Joint saved
-0.244\,ms per admitted turn over Local. Moves to a sole donor contributed $+0.2442$\,ms
-and donor changes $-0.0007$\,ms (\S\ref{sec:contract}).
-\item \textbf{Protecting a long prefix matters, and one rule captures it.} Staying
-saved 116.19\,ms per decision where an availability-only policy moved; a one-line
-guard came within 1.26\,$\mu$s per arrival of the learned score.
-\item \textbf{Unlocking reuse pays where a prefix router is blind.} On question-first
-contracts, same-worker reuse saved 23.46\,ms per newly accessible donor (51 of 53),
-or 1.25--1.41\,ms per arrival.
-\item \textbf{Two pre-dispatch checks and one observed limit bound the benefit.} The
-router can see donor availability and span coverage before dispatch. Single-attempt
-mini-SWE-agent traces supplied no donors and first-attempt OpenHands only 19 of 32,070
-turns; low coverage of the remaining prompt cost 0.93\,ms per arrival on QuALITY.
-Low verifier acceptance, observed only after verification, cost 0.457\,ms per
-request on Retail (\S\ref{sec:extensions}).
-\item \textbf{Feedback helps forecasts, not long-span decisions.} The last failed
-fraction cut forecast error by 24.6\% but changed no 2,048-token decision (\S\ref{sec:ablation}).
-\item \textbf{A benchmarking pitfall.} In the Hugging Face receiver, a 16-token cached
-prefix made ordinary prefill 9.02--96.26\,ms slower; we report results with and without it.
+\item \textbf{Each affected decision is worth tens of milliseconds.} Following a sibling's
+donor saved 71.27\,ms per moved agent turn, and keeping a long native prefix saved
+116.19\,ms per decision.
+\item \textbf{Opportunities are rare, so the workload saving is small but nearly free.}
+The dispatcher saved 0.244\,ms per admitted OpenHands turn over Dynamo placement; moves to a
+sole donor contributed $+0.2442$\,ms and donor changes $-0.0007$\,ms.
+\item \textbf{The one-line rule is enough on agent traffic.} It came within 1.26\,$\mu$s per
+arrival of the learned score.
+\item \textbf{Donor visibility unlocks reuse that prefix routing misses.} On question-first
+contracts, each unlocked request saved 23.46\,ms (51 of 53).
+\item \textbf{Three conditions bound the benefit.} Low span coverage (QuALITY) and missing
+donors are visible before dispatch; low verifier acceptance (Retail) appears only after it.
 \end{itemize}
 
-\subsection{Policies, workloads and measurement}
+\subsection{Setup}
+\label{sec:setup}
 \label{sec:evalsetup}
 
-\paragraph{A controlled baseline.}
-We invoke the native NVIDIA Dynamo 1.6.0 CPU selection service, populate its KV-event index
-using 16-token blocks, and record its worker choice on each idle two-worker snapshot.
-Upstream Dynamo samples uniformly among equal minimum-cost workers at its default zero temperature. All arms reuse the recorded native choice. Exact-prefix lengths tied on 285 of 1,037
-contract arrivals (27.5\%). Dynamo selected workers 0 and 1 on 154 and 131 ties,
-respectively, and selected the longer prefix on all 752 unequal pairs. The native worker had an eligible 2,048-token donor on 63.5\% of tied arrivals
-and 37.0\% of unequal ones. Among the 48 unequal-prefix arrivals whose sole eligible
-donor was on the other worker, the native prefix overlapped the span on 22, making
-that side ineligible. Dynamo observes the question prefix and load. The interior document directory is supplied by
-our router. Load is equal in these idle snapshots. A prefix-hit audit reproduced the replayed
-lengths on both workers. A controlled worker reservation reversed the selector's locality
-preference on the integration fixture. The native decision thus comes from upstream software,
-while our common backend makes an ordinary and a verified path available for comparison.
-
-Table~\ref{tab:policies} lists the policies. Joint and Local differ in placement and share
-their estimator and executor. Ordinary versus Joint measures the
-combined effect of enabling verified reuse and routing to it. Fallback tests how much a directory
-can achieve with donor availability alone. Feedback tests what numerical observations add.
+\paragraph{Hardware and baseline.}
+Two H100 80\,GB GPUs each run one Qwen3-8B replica in BF16, using a Hugging Face Transformers
+receiver with PyTorch scaled dot-product attention (SDPA). Each replica has a 32,768-token
+exact-prefix cache and a separate 32,768-token interior budget (16 donors at the primary
+2,048-token span). The native replica is the recorded choice of Dynamo's selector on each idle
+two-replica snapshot; it samples uniformly among equal-cost replicas, and every policy reuses
+the same draw. Table~\ref{tab:policies} lists the policies. Local is the strongest baseline: it
+keeps Dynamo's placement and gives that replica our estimator and executor, so Joint and Local
+differ \emph{only} in placement.
 
 \begin{table}[t]
-\caption{Policies on the same two replicas. Each has ordinary exact-prefix prefill.
-The identifiers in parentheses match the recorded decisions.}
+\caption{Policies on the same two replicas. Every policy keeps ordinary exact-prefix
+prefill; identifiers in parentheses match the recorded decisions.}
 \label{tab:policies}
 \small
-\begin{tabular}{@{}lp{.65\columnwidth}@{}}
+\begin{tabular}{@{}lp{.68\columnwidth}@{}}
 \toprule
-Policy & Worker and execution decision \\
+Policy & Replica and execution decision \\
 \midrule
-Ordinary (D0) & Native worker, ordinary prefill.\\
-Fixed (A*) & Native worker, verify if eligible.\\
-Local (A+) & Native worker, verify if $g_w>0$.\\
-Fallback (F) & Move only if the other worker has the sole donor. Verify whenever eligible on the chosen worker.\\
-Guard & Fallback, but keep the native prefix when moving to the sole donor would give up at least its span length in prefix tokens.\\
-Joint (B) & Compare both workers and modes by Eq.~\ref{eq:route}.\\
-Feedback (C) & Joint with the historical veto and donor tie rule.\\
+Ordinary (D0) & Native replica, ordinary prefill.\\
+Fixed (A*) & Native replica, verify if a donor is eligible.\\
+Local (A+) & Native replica, verify if $g_w>0$.\\
+Fallback (F) & Move only if the other replica has the sole donor; verify whenever eligible.\\
+Guard & Fallback, but stay if the move forfeits at least the donor's length in prefix tokens.\\
+Joint (B) & Our dispatcher: both replicas and modes by Eq.~\ref{eq:route}.\\
+Feedback (C) & Joint with the margin veto and history tie-break.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Workload construction.}
-For ContractNLI~\cite{koreeda2021contractnli} each request pairs one of 17 hypotheses with a
-released contract. Our controlled prompt places the hypothesis first. Each of 61 validation contracts
-contributes 17 consecutive arrivals, giving 1,037 requests in 61 contiguous runs.
-The neutral replay begins cold and acquires state under a longest-prefix writer with
-a deterministic tie-break. Its choice differs from the recorded native decision on
-152 tied arrivals. All measured policies see that common state. No exact
-contract body or ID overlaps discovery. For QuALITY~\cite{pang2022quality} we use all 2,086
-validation questions on 115 articles. The article texts, IDs and questions are disjoint from
-discovery. The policy, span length and executor stay frozen across the two domains.
-
-For OpenHands we reconstruct the conversation and tool definitions before each assistant
-call and withhold the target reply~\cite{swegymdata}. Of 92,114 held-out turns, 41,148
-(44.7\%) fit the 12,288-token limit with full history. These turns cover 4,965 recorded
-attempts on 2,309 issues from 11 repositories represented in earlier experiments.
-The release preserves turn order within an attempt but supplies no timestamps for
-overlap between attempts. We model parallel sampling by grouping four issues and
-interleaving up to two active attempt streams per issue, even when the issue has ten
-recorded attempts. A donor becomes visible only after its source turn completes
-on the replay clock.
-
-Table~\ref{tab:agent-attempts} shows how opportunity varies with the number of
-recorded attempts. Issues with 8--10 attempts supplied 21.8\% of admitted turns
-and 171 of 310 donor-eligible turns. They accounted for 67 of 147 placement changes.
-Moves occurred on 2.98 per 1,000 admitted turns from two-attempt issues and 7.47
-per 1,000 from issues with 8--10 attempts. All 80 moves in the two-attempt group
-came from distinct issues. Single-attempt issues offered no eligible donor in
-this replay.
-Of the 287 turns on which Joint selected verified execution, 286 used a sibling donor.
+\paragraph{Workloads.}
+\emph{OpenHands}: we reconstruct the prompt before each assistant call in held-out recorded
+trajectories~\cite{swegymdata}. Of 92,114 turns, 41,148 fit a 12,288-token limit with full
+history; they come from 4,965 recorded attempts on 2,309 issues. The release gives turn order
+within an attempt but no timestamps across attempts, so we model parallel sampling: four issues
+at a time, with up to two attempt streams active per issue. A donor becomes visible only after
+its source turn completes on the replay clock. Table~\ref{tab:agent-attempts} breaks the replay
+down by attempts per issue. \emph{ContractNLI}~\cite{koreeda2021contractnli}: 17 hypotheses for
+each of 61 held-out contracts (1,037 requests), with the hypothesis before the contract, as a
+stress test in which a prefix router cannot see the document. \emph{QuALITY}~\cite{pang2022quality}:
+2,086 questions on 115 articles. We add $\tau$-bench Retail~\cite{yao2024taubench} and
+mini-SWE-agent~\cite{minisweagent} in \S\ref{sec:extensions}. Policies, span and executor stay
+frozen across workloads.
 
 \begin{table}[t]
-\caption{Primary OpenHands replay by recorded attempts per issue. Eligible counts turns
-with at least one usable interior donor. Moves count turns where Joint placed the
-request on a different worker from Local. Each turn is counted once.}
+\caption{\textbf{Donors come from sibling attempts.} OpenHands replay by recorded attempts per
+issue. Eligible: turns with a usable interior donor. Moves: turns Joint placed on a different
+replica than Local.}
 \label{tab:agent-attempts}
 \centering
 \small
@@ -117,130 +89,42 @@ Attempts/issue & Issues & Admitted turns & Eligible & Moves \\
 \midrule
 1 & 622 & 5,351 & 0 & 0 \\
 2 & 1,564 & 26,831 & 139 & 80 \\
-8 & 1 & 54 & 2 & 1 \\
-9 & 13 & 980 & 14 & 7 \\
-10 & 109 & 7,932 & 155 & 59 \\
+8--10 & 123 & 8,966 & 171 & 67 \\
 \midrule
 Total & 2,309 & 41,148 & 310 & 147 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Paired hardware timings.}
-The routing timings use a Hugging Face Transformers receiver with PyTorch scaled
-dot-product attention (SDPA). The deployment comparison in \S\ref{sec:background} uses \vllm.
-We use two H100 80\,GB GPUs with Qwen3-8B in BF16, one replica per card. Each logical worker
-has a 32,768-token exact-prefix cache and a separate 32,768-token interior budget, equivalent
-to 16 entries at the primary span of 2,048 tokens. All arms see the same resident state at each
-dispatch. We seal each action before the focal timing and output readout. For a selected request,
-we materialize each needed prefix and donor, warm up the distinct actions, and time each one on
-both physical cards. The document experiments use two timed repetitions per action and card.
-OpenHands uses four, with order counterbalanced across repetitions, cases and cards.
-For each request we average the two within-card differences of median service times. An
-identical action on an identical snapshot contributes exactly zero to the paired difference.
+\paragraph{Paired timing.}
+Every policy's action is sealed before timing. For each selected request we materialize the
+prefixes and donors, warm up each distinct action and time it on \emph{both} GPUs: two
+repetitions per action and card for the document workloads, four with counterbalanced order
+for OpenHands. A request's paired saving averages the two within-card differences of median
+service times; identical actions on identical snapshots contribute exactly zero. We timed all
+234 changed contract placements, 52 QuALITY questions, and 53 OpenHands turns: all 29
+disagreements with Fallback plus a prespecified hash sample of 24 of the 141 moves Joint and
+Fallback share. Workload estimates weight each stratum's mean by its frequency,
+$\sum_k (N_k/N)\bar\Delta_k$, and report milliseconds per \emph{admitted arrival}.
 
-We report milliseconds of GPU prefill saved per \emph{admitted arrival}. If stratum $k$ contains
-$N_k$ arrivals and its mean paired saving on the timed sample is $\bar\Delta_k$, the workload
-estimate is $\sum_k (N_k/N)\bar\Delta_k$. This weights a rare, large improvement by its actual
-frequency. Timing includes verification, position adjustment, assembly and prefill. Output
-readout and CPU routing are measured separately. Intervals for the two document workloads
-resample contracts or articles 5,000 times. For OpenHands we distinguish sampling uncertainty
-in a subset of switches from variation across whole issues. Logical worker swaps and repeated
-GPU timings test sensitivity to hardware and run order. They do not increase the number of
-independent requests.
-
-\begin{table}[t]
-\caption{Coverage of the 2,048-token placement comparison. Changes count every
-Joint--Local disagreement. Timed counts distinct arrivals with hardware measurements
-and include agreements or comparisons with Fallback. On contracts, 20 timed agreements
-represent 803 when estimating absolute times. Paired differences on agreements are zero.}
-\label{tab:primary}
-\centering
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Workload & Arrivals & Changes & Timed \\
-\midrule
-ContractNLI & 1,037 & 234 & 254 \\
-OpenHands & 41,148 & 147 & 53 \\
-QuALITY & 2,086 & 960 & 52 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{scheduler_workloads}
-\caption{\textbf{Placement saves time where donors exist and costs a little where they cover
-little of the prompt.} Placement effect across all admitted arrivals. The raw points estimate Local minus Joint GPU service. The additional
-contract point removes the measured ordinary-worker gap on newly accessible donors. Whiskers show 95\% intervals from resampling contracts or
-articles. The OpenHands interval captures switch sampling conditional on its frozen
-stream. The dashed line marks equal service.}
-\Description{Milliseconds saved per arrival are 2.62 raw and 1.41 gap-removed on contracts,
-0.244 on OpenHands, and minus 0.93 on QuALITY.}
-\label{fig:workloads}
-\end{figure}
-
-\subsection{What changes when both workers are visible?}
+\subsection{What a single decision is worth}
+\label{sec:decisions}
 \label{sec:contract}
 
-\paragraph{Contract review as a donor-visibility test.}
-The contract begins at token 12--32 (median 18) of a median 2,169-token prompt.
-The longest exact prefix is 0, 16 or 32 tokens on 285, 721 and 31 arrivals, respectively.
-Across 234 changed placements, Joint gives up at most 32 prefix tokens. The stress test
-isolates access to an interior donor. An application free to place the contract first
-could instead exploit ordinary prefix caching, as the QASPER ordering control illustrates
-(\S\ref{sec:background}).
-
-Figure~\ref{fig:workloads} distinguishes the raw receiver result, 2.62\,ms saved per arrival,
-from a sensitivity that holds the ordinary worker fixed for the 53 newly accessible donors.
-For an ordinary-to-verified move from $i$ to $j$, the measured saving is
-$(O_i-O_j)+(O_j-V_j)$, where $O$ and $V$ here denote measured service on the same
-prompt and physical card. The first term averaged 23.76\,ms, despite the native worker
-having at most a 32-token prefix advantage. The second averaged 23.46\,ms and was
-positive on 51 of 53 requests (Table~\ref{tab:transitions}). The raw mean of 47.23\,ms
-contains both terms. A 16-token exact match could make ordinary prefill slower than
-an empty cache on this receiver.
-
-Across all 1,037 arrivals, the ordinary-worker gap contributed 1.215\,ms, same-worker
-reuse contributed 1.199\,ms, and the 181 donor changes contributed 0.207\,ms.
-Removing only the first term gives 1.406\,ms [0.911, 1.959], resampling 61 contracts.
-This sensitivity retains the measured verified paths. It does not predict the latency
-of a different attention backend. On donor changes, Joint won 119 of 181 and saved
-1.18\,ms per change on average. Of the ranking contribution, 0.050\,ms per arrival came from 88 comparisons at
-identical zero prefixes. The remaining 0.157\,ms came from 93 moves from a 16-token
-prefix to an empty one. Counting only equal-prefix ranking gives 1.249\,ms per
-arrival overall. Counting all ranking gives 1.406\,ms. The two values show sensitivity to which ranking comparisons are credited.
-Fallback captures the sole-donor moves,
-or about 85\% of the gap-removed estimate. We introduced it after an initial partial
-panel and froze it before timing the remaining 172 changed placements.
-
-\paragraph{Does a cached prefix switch the attention backend?}
-We reran the original BF16 receiver on one H100. On three eligible contracts
-(2,170, 2,772 and 5,949 tokens), we held the prompt and donor fixed and traced ordinary
-and verified execution at prefix lengths zero and 16. PyTorch selected cuDNN SDPA in
-all 36 layers for every action. Ordinary prefill changed from mask-free causal attention
-to an explicit rectangular mask. Giving it a 16-token prefix added 9.02, 12.72 and
-96.26\,ms respectively. On the verified path, the corresponding gaps were 0.27,
-0.44 and about 10.5\,ms. The accepted rows could change with the split, so these gaps
-do not isolate a pure mask cost. The traces identify the PyTorch operator. They do not distinguish
-execution plans inside cuDNN or isolate the cost of constructing the mask.
-
-We then forced cuDNN on the original worker prefixes and donor states. The time cap
-allowed 35 of 53 planned unlocks and 18 of 24 sampled donor changes, in prespecified
-order. The mean ordinary-worker gap on unlocks was 23.07\,ms with default dispatch
-and 23.43\,ms with forced cuDNN. Same-worker reuse saved 23.77 and 23.69\,ms,
-respectively. Donor changes saved 2.25 and 2.24\,ms per timed request.
-Both settings produced the same 71 verifier masks and 141 next-token choices across
-the completed paired actions. Thus a single SDPA backend still exhibits the prefix
-timing gap. We retain the two full-stream attribution estimates above.
+Table~\ref{tab:transitions} lists every kind of decision on which the dispatcher differed from
+a baseline. On agents, \emph{moving} to a sibling's donor when Dynamo's replica had none saved
+71.27\,ms per turn and won 23 of 24 times. \emph{Staying} where Fallback would have followed the
+sole donor saved 116.19\,ms and won 22 of 23; on these turns the move would have forfeited a
+median 3,360 extra prefix tokens. Across all 29 disagreements with Fallback, the dispatcher cut
+mean prefill from 297.53 to 206.37\,ms (30.6\%). Choosing between two donors mattered little:
+2 of 6 switches won on agents, at $-4.78$\,ms.
 
 \begin{table}[t]
 \caption{\textbf{Unlocking a donor and protecting a long prefix pay; switching donors barely
-matters.} Mean milliseconds saved per timed request on two H100s, and how many requests
-were strictly faster. The contract unlock row compares verified and ordinary execution on
-the donor replica, removing the ordinary-worker gap. Other rows compare Joint with the
-named policy. All changed contract routes and all Joint--Fallback disagreements on agents
-were timed. The 24 agent moves against Local are a prespecified sample of 141 shared moves.}
+matters.} Mean milliseconds saved per timed request and the number strictly faster. The contract
+unlock row compares verified and ordinary execution on the donor replica (\S\ref{sec:pitfall});
+other rows compare Joint with the named policy. The 24 agent moves are a prespecified sample of
+141.}
 \label{tab:transitions}
 \centering
 \small
@@ -248,112 +132,162 @@ were timed. The 24 agent moves against Local are a prespecified sample of 141 sh
 \maybetab{scheduler_transitions}
 \end{table}
 
-\paragraph{Software-agent turns.}
-On OpenHands, Joint saved an estimated 0.244\,ms per admitted arrival against Local. Only 310 arrivals (0.75\%) had an eligible donor, and 147 (0.36\%) changed
-placement across 137 issues. Both compared actions had nonempty prefixes on all 53 timed
-turns. Weighting the sample by switch stratum gives 315.00\,ms for Local and 246.84\,ms
-for Joint on the 147 changed placements. The 41,001 unchanged placements have no representative absolute-time sample. We timed 23 of them because Fallback disagreed. A full-stream percentage is therefore unidentified. On 141 of the 147 changed placements, Joint and Fallback moved to the same sole donor. A prespecified hash sample of 24 of these moves yielded
-23 wins, averaging 71.27\,ms per move. We timed the other six changes of donor exhaustively.
-Those six cost Joint 4.78\,ms per switch relative to keeping the native donor.
-The shared moves contribute $+0.2442$\,ms per admitted arrival and donor changes
-$-0.0007$\,ms. Local also stays whenever Joint protects the native prefix.
+On contracts the native replica held at most 32 prefix tokens, so moving was nearly free, and
+the question is whether the dispatcher finds the document at all. In 53 requests Dynamo's
+replica could only run ordinary prefill while the other held the contract; there, verified
+prefill on the donor replica saved 23.46\,ms over ordinary prefill on that same replica, and was
+faster on 51 of 53. Comparing against the \emph{same} replica isolates the reuse benefit from a
+timing effect of our receiver, discussed in \S\ref{sec:pitfall}. Switching between two
+contract donors saved 1.18\,ms and won 119 of 181.
 
-The comparison with Fallback reveals a second contribution that a census of switches away from
-Dynamo would miss: deciding to \emph{stay}. On 23 requests Fallback moved to the only donor and
-Joint kept the native prefix. Joint won 22, saving 116.19\,ms per stay. On 20 of these requests, moving sacrificed at least as many prefix tokens as the
-donor contained. Staying won on all 20. Fallback has no check for this cost.
-Together with the six donor changes, these are all 29 Joint--Fallback disagreements on 28 issues.
-Joint won 24 and reduced mean prefill on those turns from 297.53 to 206.37\,ms,
-a 30.6\% reduction. The corresponding saving over the full stream is 0.0642\,ms per arrival
-[0.0338, 0.0978] by whole-issue resampling. The first denominator captures the cost of a bad move and the second its frequency.
+\subsection{What it adds up to over a workload}
+\label{sec:workload}
 
-\paragraph{A simple competitor for the learned score.}
-As a retrospective check, we added one guard to Fallback: keep the native ordinary route if
-moving to its sole alternative donor would give up at least the entire donor length in exact
-prefix tokens. Only nine decisions then differed from Joint. Joint won four and saved a net
-1.26\,$\mu$s per admitted arrival. None of the 141 shared moves crossed the
-prefix-loss threshold. In a separate output check, Joint matched ordinary prefill's full
-tool call on 24 of 25 mutually completed turns (\S\ref{sec:limits}). The guard supplies a cheap approximation for software
-traffic and a stronger comparison for independent traces. The 0.244\,ms saving over Local
-measures the complete joint decision, including the many moves both rules can discover.
+Figure~\ref{fig:workloads} converts decisions into savings per admitted arrival. On OpenHands,
+147 of 41,148 turns (0.36\%) changed placement, and the dispatcher saved 0.244\,ms per admitted
+turn over Local. On the changed turns themselves, weighted mean prefill fell from 315.00 to
+246.84\,ms. Against Fallback, the 29 stays and donor changes are worth 0.0642\,ms per arrival
+[0.0338, 0.0978] by whole-issue resampling. Raising the context limit to 24,576 tokens and
+rebuilding the cache history kept the saving on the common turns (Table~\ref{tab:cross-domain}).
+Opportunities concentrate in heavily sampled issues: placement changed on 2.98 of every 1,000
+turns from two-attempt issues and 7.47 from issues with 8--10 attempts, yet the 80 two-attempt
+moves came from 80 distinct issues.
 
-\paragraph{Transfer to QuALITY.}
-On QuALITY mean service rose from 218.12 to 219.05\,ms, a 0.43\% increase. The 52 timed questions from 40 articles
-included 12 agreements, 16 of 118 ordinary-to-verified switches and 24 of 842 donor changes.
-Moves that unlocked verification occurred nearly as often as on contracts (5.7\% versus 5.1\%)
-and accounted for essentially the whole penalty. Before dispatch, the 2,048-token span covered a median 29\% of the
-prompt on sampled QuALITY transitions, versus 69\% on contracts. A median 4,840 tokens
-followed the QuALITY span, versus 894 on contracts. After verification, QuALITY had
-more accepted rows per transition (median 1,705 versus 1,563), yet their median
-share of the prompt was only 24\% versus 50\%. The frozen scorer overvalued
-verification on these long suffixes. In a retrospective rule derived on QuALITY, we reverted ordinary-to-verified moves
-when the suffix following the span exceeded the span length. The rule vetoed 92 of
-118 such moves (13 of 16 timed). Applying the original stratum weights to their measured
-ordinary alternatives changed the QuALITY point estimate from $-0.927$ to $+0.051$\,ms
-per arrival. On contracts the same rule vetoed 11 moves, nine of which saved time
-in the same-worker comparison (mean 13.52\,ms). On that basis the rule cost 0.143\,ms
-per arrival, reducing the 1.406\,ms estimate to 1.262\,ms. Testing the rule on an
-independent trace would establish whether this trade-off transfers.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scheduler_workloads}
+\caption{\textbf{Placement saves time where donors exist and costs a little where they cover
+little of the prompt.} Joint versus Local, GPU prefill saved per admitted arrival with 95\%
+intervals (contracts and articles resampled; OpenHands: switch sampling on the frozen
+stream). ``Gap removed'' credits contracts with same-replica reuse only (\S\ref{sec:pitfall}).}
+\Description{Milliseconds saved per arrival: 2.62 raw and 1.41 gap-removed on contracts,
+0.244 on OpenHands, and minus 0.93 on QuALITY.}
+\label{fig:workloads}
+\end{figure}
 
-\subsection{What do mode selection and verifier feedback add?}
-\label{sec:ablation}
+On contracts, crediting only same-replica reuse and equal-prefix donor changes gives
+1.249\,ms per arrival; crediting all donor changes gives 1.406\,ms [0.911, 1.959]. The raw
+comparison, 2.62\,ms, also contains the receiver effect of \S\ref{sec:pitfall}. Following
+sole donors alone (Fallback) captures about 85\% of the gap-removed estimate.
 
-At 2,048 tokens Fixed chose the same actions as Local, and Joint chose the same actions as
-Feedback, across all three primary workloads. The worker-local selector and numerical feedback
-can earn independent credit only where those actions differ. A shorter span creates such
-decisions. At 512 tokens on the same ContractNLI validation set, Local avoided 22 verifications
-on Dynamo's worker, saving 0.075\,ms per arrival over Fixed [0.014, 0.168]. Feedback vetoed
-17 of Joint's marginal verifications, adding 0.045\,ms [0.013, 0.086] per arrival.
+\subsection{Is the one-line rule enough?}
+\label{sec:guardeval}
 
-On the held-out software tasks in Fig.~\ref{fig:history}, the 24.6\% reduction in
-mean absolute failed-row error corresponds to 13.76 fewer rows of error per donor
-(paired 95\% interval 4.96--22.86). On 4,219 Doc2Dial support turns
-~\cite{feng2020doc2dial} at 512 tokens, Feedback vetoed 82 marginal verifications. All 82 saved
-time, averaging 3.80\,ms per change and 0.074\,ms per arrival over Joint. On both short-span
-workloads a rule triggered by the presence of any qualified prior reproduced the observed vetoes.
-The ablation supports using a conservative veto at the margin. The exact numerical fraction
-earns a forecasting gain, while availability of feedback suffices for these observed decisions.
-
-\input{sections/evaluation_extensions}
+On the OpenHands replay the guard protected all 20 stays whose move would forfeit at least the
+donor's length, and allowed all 141 shared moves, none of which crossed that threshold. Only
+nine of 41,148 decisions differed from the learned dispatcher; the learned score won four and
+was ahead by a net 1.26\,$\mu$s per admitted arrival. At the 24,576-token limit, the dispatcher
+saved 1.58\,ms per newly admitted arrival over unguarded Fallback, but only three actions
+differed from the guard. On this traffic the break-even rule's one-line form is sufficient;
+the learned score's value is to confirm that little is left on the table.
 
 \subsection{Where the GPU time goes}
 \label{sec:profile}
 
-A 4,251-token Pydantic request provides the hardware counterpart to the DVC example.
-Dynamo chose the worker with a 2,096-token prefix. Joint gave up 160 prefix tokens to reach
-a 2,048-token donor. The verifier accepted 796 rows, cutting upper-layer active positions on
-the donor worker from 2,315 to 1,519. We captured two warmed Nsight Systems repetitions per
-path, alternating order and attributing GPU kernels to host NVTX ranges by launch correlation.
-Figure~\ref{fig:kernels} separates the cost of moving from the upper-layer work that verification removes. Ordinary prefill on the native worker accumulated 89.59\,ms of upper-layer kernels.
-Verified prefill on the donor worker accumulated 61.78\,ms, despite increasing total launches
-from 2,225 to 2,771. Key realignment cost 2.05\,ms. Independent unprofiled service timings
-favored the move by 24.60 and 23.52\,ms on the two card assignments. This isolates the
-mechanism: a short forfeited prefix bought a larger reduction in upper-layer work.
+Figure~\ref{fig:kernels} profiles the Pydantic turn, where Dynamo chose a 2,096-token prefix and
+the dispatcher gave up 160 tokens to reach a 2,048-token donor. The verifier accepted 796 rows,
+reducing the active upper-layer positions from 2,315 to 1,519. Upper-layer kernels fell from
+89.59\,ms on the native replica to 61.78\,ms with verification, although launches rose from
+2,225 to 2,771 and key realignment cost 2.05\,ms. Unprofiled timings favored the move by
+24.60 and 23.52\,ms on the two card assignments. Same-replica comparisons on 18 more requests
+show why agents and catalogs differ: verification removed 98.4--134.0\,ms of upper-layer work
+on OpenHands rereads but only 4.4\,ms on Retail, against about 2.9\,ms of realignment.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{scheduler_kernels}
-\caption{\textbf{A short forfeited prefix buys a larger cut in upper-layer work.}
-Three executions of the Pydantic request on one H100 under Nsight Systems.
-Moving alone increases upper-layer work. Verifying at the same donor reduces it by
-32.62\,ms versus ordinary there. Labels inside bars give upper-layer kernel sums; totals at the right include early
-layers and other kernels, including key realignment.}
-\Description{Upper-layer kernels took 89.59 ms on the native ordinary route, 94.40 ms
-on the donor ordinary route and 61.78 ms on the donor verified route. These are summed
-kernel times on the profiled GPU.}
+\caption{\textbf{A short forfeited prefix buys a larger cut in upper-layer work.} Summed kernel
+time for the Pydantic turn on one H100 (Nsight Systems). Moving alone adds work; verifying at
+the donor removes 32.62\,ms of upper-layer kernels relative to ordinary prefill there. Totals
+include early layers and key realignment.}
+\Description{Upper-layer kernels took 89.59 ms on the native ordinary route, 94.40 ms on the
+donor ordinary route and 61.78 ms on the donor verified route.}
 \label{fig:kernels}
 \end{figure}
 
-We repeated the same-worker, same-prefix comparison with CUDA events on 18 additional
-requests, six rounds per path. Across four requests in each OpenHands row of
-Table~\ref{tab:cross-domain}, verifying saved a mean 98.4, 116.9 and 134.0\,ms
-in upper layers, in table order. On six Retail requests (seven worker pairs),
-the corresponding saving was 4.4\,ms. Key realignment alone took about 2.9\,ms
-in all four groups. These measurements explain why an agent file reread can pay
-for verification while a repeated catalog record yields little benefit.
+\subsection{What feedback and donor ranking add}
+\label{sec:ablation}
 
-The CPU decision also consumes time. Across six full passes over the OpenHands stream on an
-i5-13420H, Joint took a median 15.42\,$\mu$s per admitted arrival, Local 6.29\,$\mu$s,
-and Fallback 0.04\,$\mu$s after common cache lookup and upstream selection. The ordinary
-fast path was available on 40,838 of 41,148 arrivals. We report router CPU cost separately
-from device service because these measurements used different hosts.
+At the 2,048-token span, Fixed and Local chose identical actions, as did Joint and Feedback, on
+all three primary workloads: when a donor covers 2,048 tokens, its predicted saving is rarely
+marginal. Shorter spans create marginal cases. At 512 tokens on ContractNLI, Local avoided 22
+verifications on Dynamo's replica (0.075\,ms per arrival over Fixed [0.014, 0.168]) and Feedback
+vetoed 17 of Joint's marginal verifications (0.045\,ms [0.013, 0.086]). On 4,219 Doc2Dial support
+turns~\cite{feng2020doc2dial}, Feedback vetoed 82 marginal verifications, all of which saved time
+(3.80\,ms each, 0.074\,ms per arrival). Figure~\ref{fig:history} shows why history should not
+drive every decision: the last failed fraction cut forecast error by 24.6\% (13.76 fewer rows
+per donor, paired 95\% interval 4.96--22.86), yet ranking two close donors by that forecast
+raised regret from 1.13 to 6.81 rows per request.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scheduler_history}
+\caption{\textbf{A better forecast is not a better choice between close donors.} On 146
+held-out software tasks with two donors, adding the last failed fraction improves the
+failed-row forecast (left) but increases placement regret, the extra rows repaired relative to
+the better donor (right). Lower is better.}
+\Description{Forecast error falls from 55.95 to 42.19 rows per donor; regret rises from 1.13
+to 6.81 rows per request.}
+\label{fig:history}
+\end{figure}
+
+\subsection{When routing for reuse stops paying}
+\label{sec:extensions}
+
+\paragraph{Low coverage.}
+On QuALITY, Joint added 0.93\,ms per arrival (0.43\%). Unlocking moves were about as frequent
+as on contracts (5.7\% versus 5.1\%), but the 2,048-token span covered a median 29\% of the
+prompt before dispatch, against 69\% on contracts, and a median 4,840 tokens followed it, against
+894. The frozen score overvalued verification on these long suffixes. A rule derived
+retrospectively on QuALITY, \emph{do not move to verify when the suffix after the span exceeds
+the span}, turned the estimate to $+0.051$\,ms but cost contracts 0.143\,ms per arrival; it needs
+an independent trace before adoption. Coverage is known at dispatch.
+
+\paragraph{Low acceptance.}
+On the first trials of 115 $\tau$-bench Retail tasks (1,598 requests), customers can share
+public catalog records. A prefix-sticky history concentrated arrivals on one replica, where
+Joint never differed from Local. With the history balanced across replicas, Joint moved 30 times
+and added 0.457\,ms per request (95\% task-bootstrap interval 0.246--0.696\,ms): the verifier
+accepted a median of 2 rows from each 512-token match. Acceptance is only known after
+verification, so this boundary must be learned from representative traffic.
+
+\paragraph{No sibling, no donor.}
+At the 24,576-token limit, first attempts alone produced 19 eligible OpenHands turns among
+32,070 (0.059\%), against 283 among 62,045 (0.456\%) with up to two attempts. The independent
+mini-SWE-agent trace, 500 SWE-bench Verified issues with one attempt each, had no eligible donor
+among 6,899 or 8,647 admitted turns at the two limits. Without parallel attempts, the dispatcher
+simply keeps Dynamo's choice.
+
+\begin{table}[t]
+\caption{Joint versus Local on the extended workloads. Changed/timed counts placement or mode
+disagreements and how many were timed; ms saved is per arrival.}
+\label{tab:cross-domain}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Evaluation frame & Arrivals & Changed/timed & ms saved \\
+\midrule
+OpenHands, 12K common & 33,003 & 87/41 & $+0.239$ \\
+OpenHands, 24K common & 33,003 & 96/34 & $+0.231$ \\
+OpenHands, 24K new    & 22,331 & 19/6  & $+0.060$ \\
+Retail, sticky history & 1,598  & 0/0   & $0$ \\
+Retail, balanced history & 1,598 & 30/30 & $-0.457$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Output fidelity}
+\label{sec:fidelity}
+\label{sec:limits}
+
+Forcing every row fresh isolates cache assembly from approximation; these controls passed on
+every panel (422/422 contracts, 73/73 QuALITY, 118/118 and 103/103 OpenHands, 89/89 and 84/84
+Retail), and both cards agreed on every accepted-row count. On the 29 OpenHands disagreements
+with Fallback, greedy decoding within 256 tokens produced complete, schema-valid tool calls on
+25 turns under Joint, 26 under Fallback and 25 under ordinary prefill; Joint and ordinary prefill
+produced identical full calls on 24 of the 25 turns where both completed. We did not execute the
+calls, so agent task success remains unmeasured. QuALITY's four-choice readout changed by
+$+2.11$ points [$-0.35$, $+6.39$]. The contract three-choice readout scored below chance under
+every policy and supports no accuracy claim.

@@ -1,19 +1,18 @@
-An exact-prefix router can overlook a replica that holds a reusable file or passage
-inside the prompt. We expose these interior donors at dispatch. Moving pays when the
-work verification saves on the donor replica exceeds the cost of giving up the best
-ordinary prefix. In an interleaved replay of recorded OpenHands attempts on two H100
-replicas of Qwen3-8B, donor-aware placement saved an estimated 0.244\,ms of prefill per
-admitted turn over native Dynamo placement with the same local executor. A simple
-guard that keeps the native prefix when a move would forfeit at least the donor's
-length came within 1.26\,$\mu$s per arrival of the learned policy on this cohort.
-On question-first contracts, timing both modes on the donor replica attributed
-1.199\,ms per arrival to newly accessible reuse. A separate 1.215\,ms arose from
-short-prefix timing in our Transformers receiver. Completed verifier feedback reduced failed-row
-forecast error by 24.6\% on held-out software tasks. It changed no decision on the
-three primary workloads at a 2,048-token span. The router can see donor availability
-and span coverage before dispatch. At a 24,576-token context limit, first-attempt
-OpenHands supplied 19 eligible turns out of 32,070 and single-attempt mini-SWE-agent
-supplied none. Verification reveals how much work a match removes. On retail tool
-calls, a median of two accepted rows per 512-token donor left the policy slower
-under balanced placement. The routing estimates measure matched prefill service
-on idle replicas.
+Serving systems increasingly run several attempts at the same task: retries, best-of-$n$
+samples and parallel agent rollouts. Sibling attempts reread the same files under different
+conversation histories, so on a replicated deployment the keys and values (KV) for a file
+often sit on one GPU while the arriving attempt's exact prefix sits on another. Exact-prefix
+routers such as NVIDIA Dynamo cannot see these \emph{interior donors}, and naively
+following them can forfeit more prefix work than verified reuse saves. We present a
+donor-aware dispatcher that exposes interior donors at dispatch and moves a request only
+when the predicted verified saving exceeds the exact-prefix work the move gives up.
+On two H100 replicas of Qwen3-8B serving an interleaved replay of 41,148 recorded OpenHands
+turns, following a sibling's donor saved 71\,ms per moved turn (23 of 24 faster), and
+declining a costly move saved 116\,ms per decision (22 of 23). Because only 0.36\% of turns
+changed placement, the dispatcher saved 0.244\,ms per admitted turn over native Dynamo
+placement, at a median 15\,$\mu$s of CPU per admitted turn. A one-line form of the break-even rule came
+within 1.26\,$\mu$s per arrival of the learned cost model. On question-first contracts,
+the dispatcher made reuse reachable and saved 23.5\,ms per unlocked request. We also
+characterize when the setting arises, with replicas rather than tensor parallelism, and
+when routing for reuse stops paying: low span coverage, low verifier acceptance, or
+single-attempt traffic.

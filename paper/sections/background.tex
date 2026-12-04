@@ -1,102 +1,137 @@
-\section{Two Forms of Cache Locality}
+\section{Background and Motivation}
+\label{sec:motivation}
 \label{sec:background}
 
-During \emph{prefill}, a causal decoder computes the attention keys and values for each prompt
-position at every layer. During \emph{decode}, later tokens attend to that state. Exact-prefix
-caching serves a common leading token sequence from memory and starts new computation at the
-first differing position. Appending text cannot change the earlier causal context.
-Paged caches and radix trees make this primitive practical across requests
-~\cite{kwon2023pagedattention,zheng2024sglang}. With two full replicas, each GPU's resident
-prefix is a separate opportunity to skip work.
+\subsection{Exact-prefix and interior reuse}
 
-% Placed here so the full-width float lands on the page where Section 3 starts.
-\begin{figure*}[t]
+During \emph{prefill}, a decoder computes attention keys and values for every prompt position
+at every layer; during \emph{decode}, later tokens attend to that state. Exact-prefix caching
+serves a leading token sequence from memory and starts computation at the first differing
+position. Because appending text cannot change earlier causal context, the reuse is exact.
+Paged caches and radix trees make it practical across requests
+\cite{kwon2023pagedattention,zheng2024sglang}, and KV-aware routers such as NVIDIA Dynamo
+send each request to the replica with the longest cached prefix~\cite{dynamo160}.
+
+An \emph{interior donor} is cached KV for a token span that reappears after a different
+prefix. The text matches, but the cached values were computed under another context, so
+some rows differ. A verifier compares the two contexts, keeps rows that still fit and
+recomputes the rest~\cite{yao2025cacheblend,yang2025kvshare}. Reuse is therefore
+approximate, and its benefit depends on how many rows pass.
+
+This paper asks what a serving system should do when these two forms of reuse sit on
+different GPUs. We first establish when that situation arises and why it matters. The
+measurements in this section use two H100 SXM 80\,GB GPUs connected by NVLink, Qwen3
+models in BF16~\cite{qwen3}, and either \vllm~0.32 (deployment study) or our verification
+executor (\S\ref{sec:impl}).
+
+\subsection{Two GPUs: one sharded model or two replicas?}
+\label{sec:tp}
+
+Two GPUs can run one tensor-parallel (TP) instance, which shards every layer and adds two
+all-reduces per layer~\cite{shoeybi2019megatron}, or two independent replicas. Only replicas
+give a router a placement choice, so we first ask when they are the right deployment.
+
+\paragraph{TP speedup depends on the interconnect and on CUDA graphs.}
+Over NVLink with \vllm's custom all-reduce, TP=2 decoded Qwen3-8B 1.38--1.49$\times$ faster
+than one GPU at batch sizes 1--64, a parallel efficiency of 69--74\%. Holding the GPUs fixed
+and changing only the collective's transport moved this speedup to 1.31--1.38$\times$ (NCCL
+over NVLink), 1.03--1.08$\times$ (host memory) and 0.50--1.02$\times$ (network). Without CUDA
+graphs, kernel launches rather than the GPUs set the step time and TP=2 became 15--23\%
+\emph{slower} than one GPU. A roofline step model with all-reduce costs timed inside a CUDA
+graph, plus one per-collective constant, predicted TP=2 decode within 2.5--7.1\% on three of
+the four paths. It also yields a rule of thumb: a TP=2 step costs about half a TP=1 step plus
+1.0--1.2\,ms.
+
+\paragraph{Replicas win for smaller models, slower links and larger working sets.}
+At matched total batch on NVLink, TP=2 gave 8B 1.33--1.41$\times$ the decode throughput of two
+replicas, and its pooled cache held 907K tokens against 392K per replica. As the model shrinks,
+the fixed per-step cost dominates: two replicas reached 71--75\%, 80--84\% and 95--102\% of
+TP=2's throughput at 8B, 4B and 1.7B. Over host memory the layouts tied, and over the network
+replicas were 1.3--2.2$\times$ faster. Table~\ref{tab:tp-prefix} adds prefix caching under
+Poisson arrivals. TP=2 led at 8B, but at 1.7B, once shared documents overflowed the caches,
+replicas that route each document to a fixed replica (affinity) cut median time to first
+token by up to 1.46$\times$. Random routing never won: it cached popular documents twice.
+
+\begin{table}[t]
+\caption{\textbf{Replicas need cache-aware routing to compete with TP.} Exact-prefix serving
+of 768 Poisson arrivals, each one of $D$ shared 1{,}024-token documents (Zipf 1.0) plus a
+unique suffix. Hit is the share of prompt tokens served from cache; TTFT is median client
+time to first token in ms, including queueing. Load: 70 req/s (8B), 140 req/s (1.7B).
+Caches capped at 32.8K tokens per replica and 75.7K (8B) or 67.6K (1.7B) for TP.}
+\label{tab:tp-prefix}
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,>={Stealth[length=2.2mm]},
-  seg/.style={draw=kvgrey,line width=.4pt,minimum height=.42cm,inner sep=0pt,anchor=west},
-  pre/.style={seg,fill=kvlight}, don/.style={seg,fill=kvpale,draw=kvrust},
-  new/.style={seg,fill=white},
-  panel/.style={draw=kvgrey!70,line width=.5pt,rounded corners=2pt,fill=white},
-  head/.style={font=\sffamily\footnotesize\bfseries,anchor=west,text=kvink},
-  lab/.style={font=\sffamily\scriptsize,text=kvink},
-  flow/.style={->,line width=.8pt,draw=kvink}]
-% --- arriving request
-\node[head] at (0,1.62) {Arriving prompt ($n$ tokens)};
-\node[pre,minimum width=2.15cm] (rp) at (0,1.05) {};
-\node[don,minimum width=1.35cm] (rd) at (2.15,1.05) {};
-\node[new,minimum width=.75cm] (rs) at (3.5,1.05) {};
-\node[lab] at (rp.center) {conversation};
-\node[lab,text=kvrust] at (rd.center) {file span};
-\node[lab] at (rs.center) {new};
-\node[lab,align=left,anchor=north west,text=kvgrey] at (0,.7)
-  {Exact prefix is matched from token 0;\\the file span recurs inside the prompt.};
-% --- router
-\node[panel,minimum width=5.6cm,minimum height=2.9cm,anchor=north west] (router) at (5.0,1.92) {};
-\node[head] at (5.12,1.66) {Router (CPU): score up to four actions};
-\node[lab,anchor=west,text=kvgrey] at (5.12,1.25) {Inputs: prefix lengths $p_0,p_1$ (Dynamo index)};
-\node[lab,anchor=west,text=kvgrey] at (5.12,.95) {\phantom{Inputs: }eligible donors (interior directory)};
-\node[lab,anchor=west,font=\sffamily\scriptsize\bfseries] at (5.12,.52) {Replica};
-\node[lab,font=\sffamily\scriptsize\bfseries] at (7.55,.52) {Ordinary};
-\node[lab,font=\sffamily\scriptsize\bfseries] at (9.55,.52) {Verify\,*};
-\draw[kvgrey!60,line width=.3pt] (5.12,.36) -- (10.45,.36);
-\node[lab,anchor=west] at (5.12,.16) {GPU 0}; \node[lab] at (7.55,.16) {$d_0$}; \node[lab] at (9.55,.16) {$d_0-g_0$};
-\node[lab,anchor=west] at (5.12,-.18) {GPU 1}; \node[lab] at (7.55,-.18) {$d_1$}; \node[lab] at (9.55,-.18) {$d_1-g_1$};
-\node[lab,anchor=west,text=kvteal,font=\sffamily\scriptsize\bfseries] at (5.12,-.62) {Dispatch the minimum; a donor wins only if $g_w>d_w$.};
-% --- replicas
-\node[panel,minimum width=5.35cm,minimum height=1.08cm,anchor=north west] (g0) at (12.35,1.92) {};
-\node[head] at (12.45,1.66) {GPU 0 \textmd{(long exact prefix $p_0$)}};
-\node[pre,minimum width=3.55cm] at (12.5,1.08) {};
-\node[lab] at (14.27,1.08) {this conversation's KV};
-\node[new,minimum width=1.5cm] at (16.05,1.08) {};
-\node[panel,minimum width=5.35cm,minimum height=1.08cm,anchor=north west] (g1) at (12.35,.6) {};
-\node[head] at (12.45,.34) {GPU 1 \textmd{(short prefix $p_1$, holds the donor)}};
-\node[pre,minimum width=.95cm] at (12.5,-.24) {};
-\node[don,minimum width=2.5cm] at (13.45,-.24) {};
-\node[lab,text=kvrust] at (14.7,-.24) {file KV, other context};
-\node[new,minimum width=1.6cm] at (15.95,-.24) {};
-% --- flows
-\draw[flow] (4.35,1.05) -- (5.0,1.05);
-\draw[flow] (10.6,1.3) -- node[above,lab,pos=.5]{stay: ordinary} (12.35,1.3);
-\draw[flow] (10.6,0) -- node[above,lab,pos=.5]{move: verify} (12.35,0);
-\draw[->,dashed,line width=.6pt,draw=kvteal] (15.0,-.48) -- (15.0,-1.22) -- (7.8,-1.22)
-  node[pos=.5,below,lab,text=kvteal]{a completed verification updates this donor's history (feedback variant)}
-  -- (7.8,-.98);
-\end{tikzpicture}
-\caption{\textbf{The router weighs the prefix a move gives up against the reuse it gains.}
-One dispatch on a two-replica snapshot. The CPU scores ordinary prefill on
-both GPUs. A verified action (*) exists only for a locally eligible donor.
-$d_w$ is the cost of reaching replica $w$ relative to the best ordinary action and $g_w$
-is the predicted saving from verifying on that replica. Both are in milliseconds.
-The dashed path supplies earlier observations to the feedback variant.}
-\Description{The CPU reads both workers' exact prefixes and eligible donors, compares a
-two-by-two set of worker and mode choices, and dispatches one request. Completed verifier
-outcomes can inform later requests.}
-\label{fig:dispatch}
-\end{figure*}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{TP=2} & \multicolumn{2}{c}{Affinity} & \multicolumn{2}{c}{Random}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Model & $D$ & Hit & TTFT & Hit & TTFT & Hit & TTFT\\
+\midrule
+8B & 32 & 0.90 & \textbf{15.7} & 0.90 & 20.8 & 0.82 & 21.4\\
+8B & 128 & 0.74 & \textbf{17.8} & 0.72 & 22.9 & 0.58 & 35.8\\
+8B & 512 & 0.54 & \textbf{38.3} & 0.52 & 39.6 & 0.40 & 48.4\\
+\addlinespace
+1.7B & 32 & 0.90 & \textbf{13.4} & 0.90 & 14.0 & 0.82 & 14.4\\
+1.7B & 128 & 0.72 & 17.5 & 0.72 & \textbf{15.3} & 0.58 & 17.5\\
+1.7B & 512 & 0.52 & 26.4 & 0.52 & \textbf{18.1} & 0.40 & 19.0\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-An \emph{interior donor} is cached KV for a token span that reappears after a different prefix.
-The text matches exactly. Its values can nevertheless differ because each hidden state depends
-on earlier tokens. A verifier compares the incoming context with the context that created the
-donor. It decides which upper-layer rows can be reused and which must be recomputed.
-Different replicas can hold the same token span under different contexts, making both the
-ordinary prefix and the cost of verifying that span worker-specific.
+\begin{insight}
+Two GPUs are better run as replicas for smaller models, slower interconnects and working
+sets that overflow the pooled cache. There, each replica's cache is a separate placement
+option, and \emph{where} a request runs decides what it can reuse.
+\end{insight}
 
-\paragraph{Which inputs create a choice?}
-Ordering matters even when the document, questions and cache capacity are fixed. In a controlled
-replay of 1,629 questions on 557 long QASPER papers~\cite{dasigi2021qasper}, three schedules
-interleaved 16 papers at a time. Presenting the changing question first exposed a resident donor
-with completed verifier feedback, unshadowed by an exact prefix, on 523--553 arrivals. Putting
-the paper first reduced that count to zero: ordinary prefix hits already covered the document.
-Only 26--31 question-first arrivals offered two distinct donors. Finding a donor, choosing between
-two donors, and exploiting their numerical histories therefore have different opportunity rates.
+\subsection{Interior reuse is worth routing toward}
 
-\paragraph{Why forecast time?}
-Saving a KV row affects the upper transformer blocks. The early probe, key realignment, assembly
-and the computation for other prompt positions still have to run. Kernel costs also depend on
-the dimensions of the packed matrices. In a controlled H100 calibration across two software
-requests, a measured time curve predicted 36 held-out changes in active-row count with
-0.048\,ms mean absolute error, compared with 0.555\,ms for a linear row-count model at
-the same dimensions. We train the dispatch score on paired \emph{time} differences and keep
-row acceptance as an explanatory measurement.
+On a single GPU, our verified executor (\S\ref{sec:impl}) saved 24--77\% of fresh prefill
+on reusable passages of 512--4,096 tokens. On chat-format SQuAD~\cite{rajpurkar2016squad}
+with one reusable passage, reusing the whole passage reproduced the full-recompute answer in
+55 of 55 episodes. The saving is not proportional to reused rows: the early probe, key
+realignment and assembly still run, and kernel cost depends on the packed matrix shapes. In
+an H100 calibration, a measured time curve predicted 36 held-out changes in active rows with
+0.048\,ms mean absolute error, against 0.555\,ms for a linear row-count model.
 
-\input{sections/tp}
+\begin{insight}
+Verified interior reuse can remove a large share of prefill, but its value must be priced in
+time, not in rows.
+\end{insight}
+
+\subsection{The donor is usually on the other replica}
+
+Where does the reusable span live? We replayed recorded OpenHands trajectories~\cite{swegymdata}
+on two replicas, interleaving up to two attempts per issue as a parallel-sampling deployment
+would (\S\ref{sec:setup}). Of 310 turns with an eligible 2,048-token donor, 309 could draw it
+only from a sibling attempt. Replaying only the first attempt of each issue left no eligible
+donor at a 12,288-token context limit, and an independent single-attempt mini-SWE-agent
+trace~\cite{minisweagent} had none either. Within one session, a reread file is already part
+of the exact prefix; an interior donor appears when another trajectory read it.
+
+Document workloads show the same effect for a different reason. A controlled replay of
+1,629 QASPER questions~\cite{dasigi2021qasper} exposed a resident donor not shadowed by an
+exact prefix on 523--553 arrivals across three schedules when the question came first, and on
+none when the paper came first, because ordinary prefix hits already covered it. With
+question-first contracts (\S\ref{sec:setup}), Dynamo's choice held an eligible donor on only
+37.0\% of arrivals where it picked by prefix length, against 63.5\% on ties: matching the
+question prefix often pointed to a replica that had seen a different contract.
+
+\begin{insight}
+In replicated serving, the arriving request's exact prefix and its interior donor usually sit
+on different GPUs, and an exact-prefix router cannot see the donor.
+\end{insight}
+
+\subsection{Moving is not free}
+
+Following a donor discards the native replica's prefix. On the 23 agent turns where a policy
+that always follows a sole donor would have moved and our dispatcher stayed, staying was
+faster on 22 and saved a mean 116.19\,ms. On 20 of them the move would have forfeited at least
+as many prefix tokens as the donor contained. Figure~\ref{fig:examples} shows the same tension
+on single requests: the turn with more passing rows was the one not to move.
+
+\begin{insight}
+A router must weigh the verified saving on the donor's replica against the exact-prefix work
+a move gives up. Neither donor availability nor reused-row counts alone decide it.
+\end{insight}
