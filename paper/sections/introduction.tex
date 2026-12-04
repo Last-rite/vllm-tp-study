@@ -11,64 +11,59 @@ Megatron-style tensor parallelism (TP)~\cite{shoeybi2019megatron}.
 An operator with two GPUs therefore faces a basic choice: run one TP=2 instance, or run two
 independent replicas.
 
-TP halves the weights each GPU reads, which promises close to a 2$\times$ faster decode, but it
-adds two all-reduces per layer to the critical path of every step.
-Whether that trade pays depends on the path the all-reduces take, and practitioners rarely know
-how much.
-Replicas never communicate, but each keeps its own KV cache.
-With prefix caching~\cite{kwon2023pagedattention,zheng2024sglang} a replica reuses KV only for an
-exact prefix, yet the same retrieved passage or tool output often reappears after
-\emph{different} preceding text.
-Position-independent reuse with selective recomputation, as in
-CacheBlend~\cite{yao2025cacheblend} and KVShare~\cite{yang2025kvshare}, can serve such text: it
-runs the first layers fresh, scores how much each cached row deviates, and recomputes only the
-rows above a threshold.
-If both replicas hold a copy of the passage, made after different contexts, the copies need
-different amounts of repair, and a router could send each request to the cheaper one.
+TP halves the weights each GPU reads but adds two all-reduces per layer to every step, and whether
+that pays depends on the path the all-reduces take.
+Replicas never communicate, but each keeps its own KV cache, and prefix
+caching~\cite{kwon2023pagedattention,zheng2024sglang} reuses KV only for an exact prefix, although
+retrieved passages and tool outputs often reappear after \emph{different} preceding text.
+Position-independent reuse with selective recomputation, as in CacheBlend~\cite{yao2025cacheblend}
+and KVShare~\cite{yang2025kvshare}, can serve such text, and if both replicas hold a copy made after
+different contexts, a router could send each request to the copy that needs less repair.
 
-This paper reports a two-part study on one H100 pair in which the second question grew out of the
-first.
-\textbf{Part I (\S\ref{sec:tp})} asks how TP in \vllm scales and how its benefit depends on the
-communication path, and whether a simple model can predict it.
-We keep the GPUs fixed and route the all-reduces over NVLink, host memory and the network.
+This paper studies both sides on one H100 pair, in two parts.
+\textbf{Part I (\S\ref{sec:tp})} characterizes the serving environment.
+It measures how TP in \vllm scales when the all-reduces are routed over NVLink, host memory or the
+network, explains the result with a latency--bandwidth model, and compares TP=2 with two replicas,
+with and without prefix caching and with the routing techniques that serving systems already use
+(cache affinity and random placement).
 TP=2 speeds up decode by only 1.38--1.49$\times$ even over NVLink, because a decode step's 72
-all-reduces are small and latency bound; over the slower paths the gain disappears.
-Over NVLink TP=2 still beats two replicas by 1.33--1.41$\times$ in throughput and pools a
-2.3$\times$ larger KV cache, and replicas only catch up near 1.7B parameters.
-\textbf{Part II (\S\ref{sec:kv})} then takes the replica side seriously and asks:
-(Q1) can a GPU executor turn rows skipped by selective reuse into measured time,
-(Q2) how much does the choice between two cached copies matter, and can a dispatcher predict the
-better copy from metadata or from the copies' verifier history, and
-(Q3) where does non-prefix reuse pay at all?
+all-reduces are small and latency bound, and over slower paths the gain disappears.
+Over NVLink TP=2 still beats two replicas by 1.33--1.41$\times$ in throughput, and its pooled cache
+serves at least as many tokens as two affinity-routed ones; replicas catch up only near 1.7B
+parameters, and only with cache-aware routing.
+
+\textbf{Part II (\S\ref{sec:kv})} presents our techniques for the replica side: position-independent
+KV reuse across replicas, and \emph{history-based routing}, which sends a request to the cached copy
+whose earlier verifier outcomes promise the least repair.
 We built a packed sparse executor with the verifier inside the timed path, evaluated routers with
 decisions sealed before outcomes, and timed both copies of every request with paired, alternating
 runs and identical-copy controls.
-
-The answers are mostly sobering for routing and encouraging for reuse.
-The executor is exact against a full-shape reference and saves 0.56--1.56\,ms (2.2--5.7\%) on
-640-token SQuAD prompts; on 512--4{,}096-token reusable passages it saves 24--77\%, and reuse
-left all 55 answers of a long-passage QA test unchanged.
-But the best possible choice between two copies is worth only 0.03--0.08\,ms per request beyond a
-metadata router, and verifier history does not capture even that, in nine row-level studies and
-four timed cohorts.
-Engineering details matter far more: a per-row host synchronization, a timing stream bound to the
-wrong GPU, GEMM shape steps and the choice of executor each moved results by 1--10\,ms.
+Long non-prefix spans arise naturally when agent sessions rewrite their history to fit a context
+window, and there reuse saves 24--77\% of prefill time with answers unchanged.
+Metadata already captures the reproducible headroom between copies, and history does not improve
+placement; it captures a different quantity, each copy's stable repair cost, and makes that cost
+3.4$\times$ more predictable.
+In a serving model calibrated on Part~I, reuse raises the sustainable rate of agent sessions by up to
+72\% and widens rather than overturns TP=2's lead at 8B.
 
 This paper makes the following contributions:
 \begin{itemize}
-  \item A controlled measurement of TP in \vllm on one GPU pair under four communication paths,
-        with prefill/decode separation, a comparison with replicas with and without prefix caching
-        under Poisson arrivals, an ablation of CUDA graphs, and a latency--bandwidth model that must time all-reduces inside a CUDA graph to rank the paths
-        (\S\ref{sec:tp}).
-  \item A packed sparse executor for selective KV reuse that times verifier, assembly, sparse layers
-        and feedback separately, with correctness checks against a full-shape reference, a
-        tensor-parallel variant, and a documented set of pitfalls that each exceeded the effect being measured (\S\ref{sec:kvexec},
-        \S\ref{sec:lessons}).
-  \item A sealed, paired evaluation of copy routing in rows and in measured time, including a
-        physical donor swap across the two GPUs, which bounds the routing opportunity and finds no
-        gain from verifier history (\S\ref{sec:route}).
-  \item Evidence on where non-prefix reuse pays: long reusable spans, which context-window
-        rewriting in agent sessions produces naturally (a quarter of all prompt tokens under a
-        sliding window), and a calibrated simulation of TP versus replicas with reuse, in which reuse
-        raises the sustainable session rate by up to 72\% (\S\ref{sec:where}).
+  \item \emph{Environment (Part I).} A controlled measurement of TP in \vllm on one GPU pair under four
+        communication paths, with prefill/decode separation, an ablation of CUDA graphs and a
+        latency--bandwidth model that must time all-reduces inside a CUDA graph to rank the paths
+        (\S\ref{sec:tpmethod}--\S\ref{sec:tpresults}).
+  \item \emph{Deployment and routing baseline (Part I).} A comparison of TP=2 with two replicas across
+        model sizes and under prefix caching with Poisson arrivals, including affinity and random
+        routing (\S\ref{sec:tpresults}, \S\ref{sec:p1}).
+  \item \emph{Where reuse arises.} Measurements of text recurrence in five public workloads and a
+        replay of agent and chat sessions under context limits (\S\ref{sec:where}).
+  \item \emph{Reuse mechanism.} A packed sparse executor with an in-path verifier, a tensor-parallel
+        variant, correctness checks against a full-shape reference, and a documented set of
+        implementation effects that each exceeded the routing headroom (\S\ref{sec:kvexec},
+        \S\ref{sec:kvtime}, \S\ref{sec:lessons}).
+  \item \emph{History-based routing.} A sealed, paired evaluation of metadata and history routers in
+        rows and in measured time, including a physical donor swap, showing that history leaves
+        placement unchanged but makes per-copy repair cost predictable (\S\ref{sec:route},
+        \S\ref{sec:history}).
+  \item \emph{System view.} A calibrated serving simulation that joins both parts (\S\ref{sec:sim}).
 \end{itemize}

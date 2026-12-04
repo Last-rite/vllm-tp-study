@@ -1,40 +1,25 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-On one H100 pair, the first decision is how to use the two GPUs.
-TP=2 does not halve decode even over NVLink, because 72 small all-reduces per step are latency
-bound, and over host memory or the network it barely helps; but over NVLink it beats two replicas
-by 1.33--1.41$\times$ in throughput and pools a 2.3$\times$ larger KV cache, and replicas only catch
-up near 1.7B parameters.
-With prefix caching the pooled cache keeps TP=2 ahead at 8B, while affinity-routed replicas win at
-1.7B once the shared documents exceed the cache.
-A step model predicts TP decode within 2.5--7.1\% on three paths once all-reduces are timed inside
-a CUDA graph.
+On our environment, TP=2 does not halve decode even over NVLink, because 72 small all-reduces per
+step are latency bound, yet it beats two replicas by 1.33--1.41$\times$ and its pooled cache keeps
+it ahead at 8B under prefix caching; affinity-routed replicas win only at 1.7B, once the shared
+documents exceed the cache.
 
-For replicas, position-independent KV reuse works and can pay: a packed sparse executor with the
-verifier inside the clock is exact against a full-shape reference, saves 2.2--5.7\% on 640-token
-SQuAD prompts and 24--77\% on 512--4{,}096-token reusable passages; it also runs split over the two
-GPUs, where at batch 1 it gains little from the second one because the reuse path is latency
-bound.
-Choosing \emph{which} replica's copy to reuse, however, is worth at most 0.03--0.08\,ms per request
-beyond a metadata router, the gap follows the donor rather than the device, and verifier history
-does not recover it in nine row-level studies and four timed cohorts.
-Implementation details (a per-row synchronization, a mis-bound timing stream, GEMM shape steps, the
-executor itself) moved results by 1--10\,ms and deserve more attention than the router.
-Where reuse matters, in agent sessions whose history is rewritten to fit a context window, a
-calibrated simulation suggests that it raises the sustainable session rate by up to 72\%, that it
-widens TP=2's lead rather than favoring replicas, and that session affinity is the only routing
-replicas need.
-Verifier history, useless for choosing a copy, still describes each copy's stable repair cost; we
-see three untested uses for it: valuing cached copies for eviction and replication (a copy that
-mostly fails verification occupies KV memory without saving work), detecting stale copies from a
-sudden rise in their failure fraction, and quoting the cost or price of a reusing request before it
-runs.
+Position-independent KV reuse pays where long spans miss the prefix cache, as in agent sessions
+that rewrite their history, and an exact packed executor saves 24--77\% there; split over two GPUs
+it gains little at batch 1 because the reuse path is latency bound.
+Routing by verifier history leaves placement unchanged, since metadata already captures a headroom
+of at most 0.03--0.08\,ms, but it makes each copy's stable repair cost 3.4$\times$ more
+predictable; using that cost for verification, eviction and staleness decisions is the natural next
+step.
+Implementation details moved results by 1--10\,ms and deserve more attention than the router, and
+in a calibrated simulation reuse raises the sustainable session rate by up to 72\% and widens
+TP=2's lead.
 
 \paragraph{Limitations.}
-All measurements use one H100 pair with NVLink, one engine version, and offline batches or Poisson arrivals from one client; the
-host-memory and network paths emulate slower links on fast GPUs, and the cluster allowed at most two
-GPUs per six-minute job.
+All measurements use one H100 pair, one engine version, and offline batches or Poisson arrivals
+from one client; the host-memory and network paths emulate slower links on fast GPUs.
 The KV-reuse executor is a batch-1 Hugging Face implementation, not part of \vllm, and its
 all-fresh baseline is the same code rather than an optimized engine or exact prefix caching; the
 serving results for reuse are simulated, and whether a batched implementation recovers the TP

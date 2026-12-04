@@ -1,29 +1,26 @@
 % 摘要：100--400 字。問題 → 方法 → 主要結果（具體數字）→ 意義。
 Two GPUs can serve a large language model as one tensor-parallel (TP) instance or as two
 independent replicas.
-We study this choice on one NVIDIA H100 pair, first for TP itself and then for a question that
-only replicas raise: each replica keeps its own KV cache, so the same text may be cached on both
-GPUs after different preceding context, and a router could send a request to the copy that needs
-the least repair.
-For TP in vLLM with Qwen3-8B, TP=2 speeds up decode by only 1.38--1.49$\times$ over NVLink,
-because 72 small all-reduces per step are latency bound; over host memory and the network the gain
-falls to 1.03--1.08$\times$ and below 1.
-Over NVLink TP=2 still delivers 1.33--1.41$\times$ the throughput of two replicas and a 2.3$\times$
-larger pooled KV cache; replicas only catch up near 1.7B parameters.
-A latency--bandwidth model predicts TP decode within 2.5--7.1\% on three of four paths once
+We study this choice on one NVIDIA H100 pair in two parts.
+Part~I characterizes the serving environment.
+For Qwen3-8B in vLLM, TP=2 speeds up decode by only 1.38--1.49$\times$ over NVLink, because 72 small
+all-reduces per step are latency bound, and by 1.03--1.08$\times$ or less over host memory and the
+network; a latency--bandwidth model predicts it within 2.5--7.1\% on three of four paths once
 all-reduces are timed inside a CUDA graph.
-For replicas we built a packed sparse executor that runs a CacheBlend-style verifier at layer 5 and
-recomputes only failing rows in layers 6--36.
-It matches a full-shape reference, and with the verifier inside the clock it is 0.56\,ms (2.2\%)
-faster than an all-fresh run at the threshold calibrated for our SQuAD workload, and 1.56\,ms
-(5.7\%) at a looser one; on 512--4{,}096-token reusable passages it saves 24--77\% (16--68\% from 1{,}024 tokens when split
-over both GPUs, where the reuse path is latency bound), and reuse
-left all 55 answers of a long-passage QA test unchanged.
-The routing opportunity, however, is small: across nine row-level studies and four timed cohorts,
-the best possible copy choice saves at most 0.03--0.08\,ms per request over a metadata router,
-and verifier history adds nothing measurable.
-A two-GPU swap shows that the donor timing gap follows the donor, not the device ($r=0.99$).
-Implementation effects are larger than routing: a per-row host synchronization cost 1.7\,ms,
-and GEMM shape steps add up to 4.5\,ms at specific row counts.
-A calibrated serving simulation suggests that non-prefix reuse raises the sustainable agent
-session rate by up to 72\%, which widens rather than overturns TP=2's lead at 8B.
+Over NVLink TP=2 delivers 1.33--1.41$\times$ the throughput of two replicas and a 2.3$\times$ larger
+pooled KV cache, which under prefix caching serves at least as many tokens as two affinity-routed
+caches; replicas catch up only near 1.7B parameters.
+Part~II presents our techniques for replicas: position-independent KV reuse across replicas, with a
+packed sparse executor that runs a CacheBlend-style verifier at layer 5 and recomputes only failing
+rows, and history-based routing among cached copies.
+The executor matches a full-shape reference and saves 2.2--5.7\% on 640-token prompts and 24--77\%
+on 512--4{,}096-token reusable passages (16--68\% from 1{,}024 tokens when split over both GPUs),
+and reuse left all 55 answers of a long-passage QA test unchanged.
+Such spans arise naturally: under an 8K or 16K context window, a quarter of agent prompt tokens are
+reusable only by non-prefix reuse.
+Routing by verifier history does not improve placement over a metadata router in nine row-level
+studies and four timed cohorts, where the best possible choice is worth only 0.03--0.08\,ms; instead,
+history captures each copy's stable repair cost and narrows 80\% prediction intervals of that cost
+3.4$\times$.
+A calibrated serving simulation suggests that reuse raises the sustainable agent session rate by up
+to 72\%, more than any deployment or routing choice, and widens TP=2's lead at 8B.
