@@ -10,6 +10,6 @@ local mode selector. All 53 switches that unlocked verification won. On 41,148 a
 turns the policy saved 0.244\,ms per arrival against that baseline. Against an availability-only
 fallback it saved 91.16\,ms where their decisions differed, or 0.064\,ms per arrival.
 On QuALITY it added 0.93\,ms per arrival as the reusable span covered less of the prompt.
-The paired measurements distinguish the value of finding a donor, protecting a longer prefix,
-and ranking donors. A separate tensor-parallel deployment study explains when the two GPUs
-benefit from running as independent scheduling targets.
+A fallback that only discovers donors captures 92.1\% of the contract placement gain.
+On agent turns, the benefit of looking across workers also comes from declining moves
+that would discard a longer prefix.

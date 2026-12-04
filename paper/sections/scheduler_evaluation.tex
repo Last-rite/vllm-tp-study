@@ -84,28 +84,42 @@ in a subset of switches from variation across whole issues. Logical worker swaps
 GPU timings test sensitivity to hardware and run order. They do not increase the number of
 independent requests.
 
-\begin{table*}[t]
-\caption{Held-out comparison with identical local execution choices. Positive savings mean
-Joint completed prefill sooner than Local. Absolute document means weight sampled agreements.
-The OpenHands interval conditions on the frozen stream and represents sampling of shared moves.}
+\begin{table}[t]
+\caption{Coverage of the 2,048-token placement comparison. Changes count every
+Joint--Local disagreement. Timed counts distinct arrivals with hardware measurements
+and can include sampled agreements or comparisons with Fallback.}
 \label{tab:primary}
 \centering
-\begin{tabular}{@{}lrrrrrl@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Workload & Admitted & Changes & GPU-timed & Local (ms) & Joint (ms) & Saved per arrival, ms [95\% interval] \\
+Workload & Arrivals & Changes & Timed \\
 \midrule
-ContractNLI & 1,037 & 234 & 254 & 79.56 & 76.94 & $+2.62$ \;[$+1.70,+3.66$]\\
-OpenHands & 41,148 & 147 & 53 & --- & --- & $+0.244$ \;[$+0.212,+0.275$]\\
-QuALITY & 2,086 & 960 & 52 & 218.12 & 219.05 & $-0.93$ \;[$-1.68,-0.25$]\\
+ContractNLI & 1,037 & 234 & 254 \\
+OpenHands & 41,148 & 147 & 53 \\
+QuALITY & 2,086 & 960 & 52 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scheduler_workloads}
+\caption{Placement effect across all admitted arrivals. Each point estimates Local
+minus Joint GPU service. Whiskers show 95\% intervals from resampling contracts or
+articles. The OpenHands interval captures switch sampling conditional on its frozen
+stream. The dashed line marks equal service.}
+\Description{Milliseconds saved per arrival are 2.62 on ContractNLI, 0.244 on OpenHands
+and minus 0.93 on QuALITY. The intervals are 1.70 to 3.66, 0.212 to 0.275, and
+minus 1.68 to minus 0.25 respectively.}
+\label{fig:workloads}
+\end{figure}
 
 \subsection{What changes when both workers are visible?}
 \label{sec:contract}
 
 \paragraph{Contract review.}
-Joint reduced mean prefill by 3.29\% against Local (Table~\ref{tab:primary}).
+Joint reduced mean prefill from 79.56 to 76.94\,ms against Local, a 3.29\% reduction
+(Fig.~\ref{fig:workloads}). Table~\ref{tab:primary} gives the denominator for each workload.
 We timed all 234 changes and sampled 20 of the 803 agreements to
 estimate absolute costs. Joint improved aggregate service on every one of the 32 contracts
 where it changed a route. Dropping any one contract leaves a saving of 2.38--2.66\,ms
@@ -126,13 +140,14 @@ to each side isolates the 2.62\,ms specifically attributable to placement.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{scheduler_transitions}
-\caption{Paired H100 prefill savings on individual requests. A dot is one request; the diamond
-is its group's mean. On contracts, Joint and Local differ in whether verification becomes
-possible or which donor is used. On OpenHands the first two rows compare Joint with Fallback,
-and the last compares their shared move with Local. The 24 shared moves represent 141 arrivals.
-Table~\ref{tab:primary} uses the full arrival denominator.}
-\Description{Dot plots with a vertical zero line. All 53 contract moves that unlock verification
-are positive. On OpenHands 22 of 23 stays and 23 of 24 sampled shared moves are positive.}
+\caption{Which decisions paid on two H100s? Each row compares Joint with the policy
+named in the second column. The point and signed number give mean milliseconds saved per
+timed request in that row. The final column counts strictly faster requests. All changed
+contract routes and all Joint--Fallback disagreements on agents were timed. The 24 agent
+moves against Local are a prespecified sample of 141 shared moves.}
+\Description{Unlocking a sole donor saved 47.23 ms on contracts and 71.27 ms on sampled
+agent moves. Keeping the native prefix saved 116.19 ms on agent stays. Switching between
+two donors saved 1.18 ms on contracts and cost 4.78 ms on agents.}
 \label{fig:transitions}
 \end{figure*}
 
@@ -162,7 +177,7 @@ traffic and a stronger comparison for independent traces. The 0.244\,ms saving o
 measures the complete joint decision, including the many moves both rules can discover.
 
 \paragraph{Transfer to QuALITY.}
-Joint added 0.93\,ms per arrival on QuALITY (0.43\%). The 52 timed questions from 40 articles
+On QuALITY mean service rose from 218.12 to 219.05\,ms, a 0.43\% increase. The 52 timed questions from 40 articles
 included 12 agreements, 16 of 118 ordinary-to-verified switches and 24 of 842 donor changes.
 Moves that unlocked verification occurred nearly as often as on contracts (5.7\% versus 5.1\%)
 and accounted for essentially the whole penalty. In the sampled transitions, the verifier
@@ -182,10 +197,9 @@ decisions. At 512 tokens on the same ContractNLI validation set, Local avoided 2
 on Dynamo's worker, saving 0.075\,ms per arrival over Fixed [0.014, 0.168]. Feedback vetoed
 17 of Joint's marginal verifications, adding 0.045\,ms [0.013, 0.086] per arrival.
 
-The numerical signal itself predicts repair work. On 146 software tasks
-from held-out repositories, each with two measured donors, adding the previous failed fraction to the same text features
-reduced mean absolute failed-row error from 55.95 to 42.19 rows per donor, a reduction of
-24.6\% (paired 95\% interval 4.96--22.86 fewer rows). On 4,219 Doc2Dial support turns
+On the held-out software tasks in Fig.~\ref{fig:history}, the 24.6\% reduction in
+mean absolute failed-row error corresponds to 13.76 fewer rows of error per donor
+(paired 95\% interval 4.96--22.86). On 4,219 Doc2Dial support turns
 ~\cite{feng2020doc2dial} at 512 tokens, Feedback vetoed 82 marginal verifications. All 82 saved
 time, averaging 3.80\,ms per change and 0.074\,ms per arrival over Joint. On both short-span
 workloads a rule triggered by the presence of any qualified prior reproduced the observed vetoes.
@@ -200,11 +214,24 @@ Dynamo chose the worker with a 2,096-token prefix. Joint gave up 160 prefix toke
 a 2,048-token donor. The verifier accepted 796 rows, cutting upper-layer active positions on
 the donor worker from 2,315 to 1,519. We captured two warmed Nsight Systems repetitions per
 path, alternating order and attributing GPU kernels to host NVTX ranges by launch correlation.
-Ordinary prefill on the native worker accumulated 89.59\,ms of upper-layer kernels.
+Figure~\ref{fig:kernels} separates the cost of moving from the upper-layer work that verification removes. Ordinary prefill on the native worker accumulated 89.59\,ms of upper-layer kernels.
 Verified prefill on the donor worker accumulated 61.78\,ms, despite increasing total launches
 from 2,225 to 2,771. Key realignment cost 2.05\,ms. Independent unprofiled service timings
 favored the move by 24.60 and 23.52\,ms on the two card assignments. This isolates the
 mechanism: a short forfeited prefix bought a larger reduction in upper-layer work.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scheduler_kernels}
+\caption{Three executions of the Pydantic request on one H100 under Nsight Systems.
+Moving alone increases upper-layer work. Verifying at the same donor reduces it by
+32.62\,ms versus ordinary there. Labels inside bars give upper-layer kernel sums.
+Full bar lengths include early layers and other kernels, including key realignment.}
+\Description{Upper-layer kernels took 89.59 ms on the native ordinary route, 94.40 ms
+on the donor ordinary route and 61.78 ms on the donor verified route. These are summed
+kernel times on the profiled GPU.}
+\label{fig:kernels}
+\end{figure}
 
 The CPU decision also consumes time. Across six full passes over the OpenHands stream on an
 i5-13420H, Joint took a median 15.42\,$\mu$s per admitted arrival, Local 6.29\,$\mu$s,

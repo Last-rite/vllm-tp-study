@@ -14,7 +14,7 @@ sections/                 各章節內容（主要在這裡寫）
   kvreuse.tex               排程器、成本模型與驗證式 prefill
   scheduler_evaluation.tex  實驗設計、消融與實測結果
   evaluation_extensions.tex 隊友實驗預留位置（優先順序 1–3）
-  tp.tex                    雙 GPU 部署與 tensor parallelism 分析
+  tp.tex                    背景中的 TP 與雙副本部署實測摘要
   discussion.tex            輸出品質與限制
   related.tex
   conclusion.tex
@@ -30,6 +30,25 @@ latexmkrc, Makefile       編譯設定
 **Overleaf（推薦）**：New Project → Upload Project → 選這個 zip。編譯器使用預設的 pdfLaTeX，主檔是 `main.tex`。
 
 **本機**：需要 TeX Live 2023 以上或 MacTeX，在資料夾內執行 `make`（或 `latexmk -pdf main.tex`）。
+
+## Scheduler figures
+
+The seven vector figures use the frozen research commit
+`844c5ae` on the `kv/ian-fresh-time-routing` branch. From the repository root,
+the following commands create a detached evidence checkout, regenerate the illustrations
+and plots with Python and Matplotlib, and build the paper.
+
+```bash
+git worktree add --detach ../kv-paper-evidence 844c5ae33628b6382c6fbb68e1f3e013f1e0e045
+python analysis/kv_scheduler_figures.py ../kv-paper-evidence/results/kv
+(cd paper && latexmk -pdf main.tex)
+```
+
+The two-agent-turn illustration reads the OpenHands timing panel and four-arm integration
+pilot. The dispatch diagram and decision boundary follow the score in Section 3. The other
+figures read the donor forecast diagnostic, the three workload estimates, the paired
+request timings, and the Nsight Systems kernel summary. The plotted figures under
+`paper/figures/` are sufficient to compile the manuscript on their own.
 
 ## 投稿版與最終版
 

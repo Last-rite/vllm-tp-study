@@ -8,15 +8,28 @@ prefix. The other has keys and values (KV) for the file under an earlier context
 dispatcher can find the first hit. A position-independent cache can find the second. Which GPU
 should execute the request, and should it attempt interior reuse at all?
 
-Consider a 5,938-token OpenHands turn from DVC issue 4961. The native worker could serve 5,936
-tokens from its exact prefix. The other held a 2,112-token prefix and the only cached copy of a
-2,048-token file span. Verification on the second worker ultimately accepted 2,034 of those rows,
-yet prefill took 105.42\,ms. Staying on the first worker took 25.17\,ms. The dispatcher could see
-that a move would relinquish 3,824 prefix tokens before it knew how many rows would pass.
-This is the median saving among the measured agent decisions where our policy stayed and an
-availability-only policy moved. The reverse decision also occurs in practice: in our held-out
-contract workload, \emph{every} one of the 53 switches from ordinary prefill to verification
-on the other worker reduced service time.
+Two observed agent turns illustrate why the decision can go either way
+(Fig.~\ref{fig:examples}). On DVC issue 4961, the native worker had already computed
+5,936 of the 5,938 prompt tokens. Moving would give up 3,824 exact-prefix tokens to
+reach the only 2,048-token donor. Even though 2,034 of its rows ultimately passed
+verification, staying saved 80.25\,ms. This was the median saving among the agent
+turns where our scheduler stayed and an availability-only policy moved. On Pydantic
+issue 6283, moving gave up only 160 prefix tokens. Just 796 donor rows passed, yet
+moving saved 24.06\,ms. A dispatcher counting accepted rows alone would value these
+opportunities in the opposite order.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scheduler_examples}
+\caption{Stay or move on two recorded agent turns. Each pair compares ordinary prefill
+on Dynamo's worker with verified prefill on the donor replica. The DVC turn comes from
+the held-out stream and the Pydantic turn from the integration pilot. Numbers beside the mode
+give the exact prefix available there. Bars show measured service on a common linear
+scale. The shorter bar is the faster action.}
+\Description{DVC took 25.17 ms on the native worker and 105.42 ms on the donor.
+Pydantic took 108.21 ms and 84.15 ms respectively.}
+\label{fig:examples}
+\end{figure}
 
 Existing techniques address parts of this decision. SGLang and Preble exploit prompt affinity
 when scheduling computation~\cite{zheng2024sglang,srivatsa2025preble}. CacheBlend and KVShare
@@ -37,14 +50,14 @@ the same donor's last completed verification. We freeze both variants before pri
 requests on GPUs.
 
 \paragraph{Contributions.}
-First, we describe and implement joint replica and mode selection with a prefix cost model,
-a per-donor service estimator, and a selective feedback rule (\S\ref{sec:kv}).
-The same executor and ordinary prefix path are available on both workers.
-Second, we isolate the benefit of each decision with native NVIDIA Dynamo
-placement~\cite{dynamo160} and matched two-H100 comparisons
-(\S\ref{sec:eval}). We measure every changed placement on held-out contracts,
-estimate the effect over 41,148 admitted agent turns, and identify a workload
-boundary on long reading-comprehension prompts. Third, our deployment characterization
-(\S\ref{sec:tp}) compares replicas with one tensor-parallel instance across communication
-paths, model sizes and cache pressure. It identifies when two independent cache locations
-are a meaningful scheduling choice.
+We make three scheduler contributions. First, we formulate a joint replica and mode
+decision and implement it above a worker-local verifier. Its break-even condition prices
+the exact prefix forfeited to reach each donor (\S\ref{sec:score}). Second, we use only
+completed verifications to reconsider marginal predictions, and isolate the predictive
+value of the numerical history from the value of its mere availability
+(\S\ref{sec:history}, \S\ref{sec:ablation}). Third, we separate the service gains of
+discovering a donor, ranking two donors, and declining an expensive move. The paired
+experiments preserve ordinary prefill, verifier implementation and resident state across
+policies. We use native NVIDIA Dynamo placement~\cite{dynamo160}, measure every changed
+placement on held-out contracts, estimate the effect over 41,148 admitted agent turns,
+and report the transfer boundary on long reading-comprehension prompts (\S\ref{sec:eval}).

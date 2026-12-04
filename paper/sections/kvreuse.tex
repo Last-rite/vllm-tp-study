@@ -6,29 +6,19 @@ verified prefill instruction. Both replicas hold the complete model. Only the ch
 runs the prompt, and it uses KV already in its own memory. Figure~\ref{fig:dispatch} shows the
 information available on each side of dispatch.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
- box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=3.5pt},
- line/.style={->,thick}]
-\node[box,text width=2.97cm] (prefix) at (-1.82,0) {Exact-prefix lengths\\on GPUs 0 and 1};
-\node[box,text width=3.21cm] (donor) at (1.70,0) {Resident donors and\\their earlier contexts};
-\node[box,fill=black!6,text width=6.2cm] (route) at (0,-1.12)
- {CPU compares ordinary and eligible verified\\prefill on both replicas};
-\node[box,text width=2.97cm] (g0) at (-1.82,-2.34) {GPU 0\\one local mode};
-\node[box,text width=3.21cm] (g1) at (1.70,-2.34) {GPU 1\\one local mode};
-\draw[line] (prefix.south) -- (prefix.south |- route.north);
-\draw[line] (donor.south) -- (donor.south |- route.north);
-\draw[line] (g0.north |- route.south) -- (g0.north);
-\draw[line] (g1.north |- route.south) -- (g1.north);
-\end{tikzpicture}
-\caption{The CPU sends one request to one GPU. Ordinary prefill uses its exact prefix.
-Verified prefill can also use a local interior donor. Only a completed verification can supply
-a failed-row fraction for a later arrival.}
-\Description{Two cache indexes feed a CPU decision. Two outgoing arrows denote alternative
-GPU destinations. The KV stays on its resident GPU.}
+\includegraphics[width=\textwidth]{scheduler_dispatch}
+\caption{One dispatch on a two-replica snapshot. The CPU scores ordinary prefill on
+both GPUs. A verified action (*) exists only for a locally eligible donor.
+$d_w$ is the cost of reaching replica $w$ relative to the best ordinary action and $g_w$
+is the predicted saving from verifying on that replica. Both are in milliseconds.
+The dashed path supplies earlier observations to the feedback variant.}
+\Description{The CPU reads both workers' exact prefixes and eligible donors, compares a
+two-by-two set of worker and mode choices, and dispatches one request. Completed verifier
+outcomes can inform later requests.}
 \label{fig:dispatch}
-\end{figure}
+\end{figure*}
 
 \subsection{What a worker advertises}
 \label{sec:directory}
@@ -84,20 +74,29 @@ When both replicas have donors, the comparison is between their \emph{net} savin
 A worker with more predicted reusable rows can lose this comparison because reaching it
 sacrifices too much exact-prefix work.
 
-\paragraph{Dispatch algorithm.}
-The following procedure implements the base policy for an incoming request $x$ and the
-native placement $j$. It compares at most four actions, irrespective of cache capacity.
-\begin{tabbing}
-\quad\=\quad\=\quad\=\kill
-1.\>Read $p_0,p_1$ and each worker's eligible donor for $x$.\\
-2.\>On the OpenHands fast path, if neither has a donor,\\
-  \>\>return $(j,\mathrm{ordinary})$.\\
-3.\>Compute $O_0,O_1$ and initialize the action set.\\
-4.\>For each worker $w$:\\
-  \>\>Offer $(w,\mathrm{ordinary})$ at cost $d_w$.\\
-  \>\>If a donor is eligible, offer $(w,\mathrm{verify})$ at $d_w-g_w$.\\
-5.\>Select the minimum-cost action and dispatch it.
-\end{tabbing}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scheduler_threshold}
+\caption{When an eligible donor beats the best ordinary route. Above the diagonal,
+local verifier savings cover the prefix cost of reaching that donor. Below it,
+ordinary prefill is faster in the model. When two donors clear the line, Joint chooses
+the larger vertical surplus. The point is the frozen prediction for the Pydantic turn.}
+\Description{The diagonal indicates equal predicted benefit and prefix cost. The
+observed dispatch input has a predicted local saving of 44.61 ms and a 7.34 ms prefix cost.}
+\label{fig:threshold}
+\end{figure}
+
+For Pydantic in Fig.~\ref{fig:threshold}, the predicted ordinary times were
+70.09\,ms on the native replica and 77.44\,ms on the donor replica. Using the
+unrounded estimates, reaching the donor cost 7.34\,ms. The model predicted a local
+saving of 44.61\,ms, so Joint moved with a predicted surplus of 37.27\,ms.
+The observed saving of 24.06\,ms in Fig.~\ref{fig:examples} was measured after dispatch.
+An accurate ordering of actions was sufficient for this decision.
+
+\paragraph{Fast path and ties.}
+On OpenHands, a request with no eligible donor on either replica returns immediately
+to Dynamo's worker for ordinary prefill. Otherwise the CPU enumerates the feasible
+entries of Fig.~\ref{fig:dispatch}, at most four regardless of cache capacity.
 Ordinary wins an ordinary/verified tie. For tied profitable donors, prefer the origin with
 greater Jaccard similarity of token four-grams in the 512 positions before the span. If
 overlap also ties, use the native worker preference. The selected worker receives its mode
@@ -110,8 +109,25 @@ A previous use of a donor supplies its failed fraction $f_w$, the number of elig
 rejected on that use divided by $b$. This number describes a comparison between that
 request's fresh values and the resident donor's original values. A high fraction can warn that
 verification will repair much of the span. Its relevance depends on whether the context before
-the span has changed again. We therefore evaluate a selective variant that can veto a marginal
-verification and resolve a profitable donor tie.
+the span has changed again. Our two-donor diagnostic shows why using the number on every request can be
+counterproductive (Fig.~\ref{fig:history}). Given the same two candidates, we first
+forecast each donor's failed-row count, then route to the one predicted to require fewer
+repairs. Adding history reduced the absolute forecast error but increased the number of
+unnecessary repairs made by this placement rule. A small change in a predicted difference can reverse the ordering of two close candidates. We therefore use history to reconsider a marginal verification
+or break a profitable donor tie.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scheduler_history}
+\caption{Why feedback is selective. On 146 held-out software tasks with two donors,
+adding the last failed fraction to context features improves the count forecast (left).
+Choosing the donor with the lower forecast nevertheless incurs more placement regret
+(right), the extra rows repaired relative to the better donor on the same request.
+Lower is better in each panel. The axes have different units and scales.}
+\Description{Mean absolute failed-row error falls from 55.95 to 42.19 per donor.
+Mean excess rows repaired when selecting a donor rise from 1.13 to 6.81 per request.}
+\label{fig:history}
+\end{figure}
 
 For the veto, take the raw winner of Eq.~\ref{eq:route} before the text-overlap tie-break.
 If it is a verified action with $0<g_w-d_w\le m$, use a second fit that includes the donor's
@@ -145,15 +161,10 @@ final positions attend causally over the assembled keys. Accepted rows retain th
 KV. The selected worker thus pays for the probe, alignment, verification and assembly as well
 as the remaining upper-layer computation.
 
-\paragraph{Implementation checks and tensor-parallel execution.}
-A full-shape reference computes all rows before substituting the reused state. On forced masks,
-the packed path matched its active positions and visible keys, and differed by at most
-$4\times10^{-5}$ in FP32 in the executor study. We also implemented a TP variant that shards
-the 32 query heads and eight KV heads across two cards. Each card scores its local heads, then
-one additional all-reduce combines the row scores so both choose identical active rows.
-The TP and single-GPU logits agreed within $3\times10^{-5}$ in FP32. On a separate controlled
-long-passage test, the single-GPU executor saved 24--77\% of its all-fresh prefill across
-512--4,096-token passages. Splitting the sparse work across both cards saved 16--68\% from
-1,024 tokens, but cost 10\% at 512. With few active rows the collective latency can exceed
-the work saved by splitting a layer. The following policy comparisons execute one whole
+\paragraph{Implementation checks.}
+A full-shape reference computes all rows before substituting reused state. Under forced
+masks, packed execution matched its active positions and visible keys within
+$4\times10^{-5}$ in FP32. We also sharded the verifier across two GPUs, combining local
+head scores with one all-reduce. Its logits agreed with single-GPU execution within
+$3\times10^{-5}$ in FP32. The following policy comparisons execute one whole
 replica per request.

@@ -10,7 +10,6 @@ from statistics import mean, median
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 
 
 def read(path):
@@ -46,21 +45,44 @@ def agent_pairs(root):
                                        ("shared_move", "A_plus"))]
 
 
-def panel(axis, groups, labels, title, expected_wins):
-    rng = np.random.default_rng(42)
-    axis.axvline(0, color="#555555", linewidth=0.8, linestyle="--", zorder=1)
-    for pos, (values, wins) in enumerate(zip(groups, expected_wins, strict=True)):
-        assert sum(v > 0 for v in values) == wins
-        axis.scatter(values, pos + rng.uniform(-0.16, 0.16, len(values)), s=8,
-                     color="#2c6e93", alpha=0.55, linewidths=0, zorder=2)
-        axis.scatter(mean(values), pos, s=29, marker="D", facecolor="#a4430c",
-                     edgecolor="white", linewidth=0.6, zorder=3)
-    axis.set(yticks=range(len(labels)), yticklabels=labels, xlabel="GPU prefill saved (ms)")
-    axis.set_ylim(len(labels) - 0.55, -0.5)
-    axis.set_title(title, loc="left", fontweight="bold")
-    axis.grid(axis="x", color="0.90", linewidth=0.5)
-    axis.spines[["top", "right", "left"]].set_visible(False)
-    axis.tick_params(axis="y", length=0)
+def transitions(root, output):
+    contracts = contract_pairs(root)
+    agents = agent_pairs(root)
+    groups = contracts + agents
+    assert [len(v) for v in groups] == [53, 181, 23, 6, 24]
+    wins = [sum(t > 0 for t in values) for values in groups]
+    assert wins == [53, 119, 22, 2, 23]
+    fig = plt.figure(figsize=(7, 2.38))
+    ax = fig.add_axes([.47, .22, .22, .64])
+    labels = ["Unlock sole donor", "Switch donors", "Keep native prefix",
+              "Switch donors", "Unlock sole donor"]
+    baselines = ["Local", "Local", "Fallback", "Fallback", "Local"]
+    ys = [4.6, 3.6, 2.15, 1.15, .15]
+    ax.set(ylim=(-.44, 5.2), xlim=(-18, 124), yticks=[], xticks=[0, 50, 100])
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_color("#798489")
+    ax.axvline(0, color="#626d72", linewidth=.85)
+    for x in [50, 100]:
+        ax.axvline(x, color="#dbe0e1", lw=.6, zorder=0)
+    ax.set_xlabel("Mean saving (ms)", fontsize=9, labelpad=1)
+    for title, x in [("Decision by Joint", .01), ("Against", .338),
+                     ("Saving", .805), ("Faster / timed", .98)]:
+        fig.text(x, .91, title, ha="right" if x > .8 else "left", weight="bold")
+    for i, (values, y) in enumerate(zip(groups, ys, strict=True)):
+        frac = fig.transFigure.inverted().transform(ax.transData.transform((0, y)))[1]
+        delta = mean(values)
+        color = "#176b68" if delta > 0 else "#a74723"
+        prefix = "ContractNLI" if i == 0 else "OpenHands" if i == 2 else ""
+        if prefix:
+            fig.text(.01, frac, prefix, color="#35464d", weight="bold", va="center")
+        fig.text(.145, frac, labels[i], fontsize=8.7, va="center")
+        fig.text(.338, frac, baselines[i], va="center")
+        ax.hlines(y, min(0, delta), max(0, delta), color=color, lw=2)
+        ax.plot(delta, y, marker="o" if delta > 0 else "D", color=color, ms=5)
+        fig.text(.805, frac, f"{delta:+.2f}", ha="right", va="center", weight="bold")
+        fig.text(.97, frac, f"{wins[i]} / {len(values)}", ha="right", va="center")
+    fig.savefig(output, metadata={"CreationDate": None})
+    plt.close(fig)
 
 
 def main():
@@ -68,14 +90,8 @@ def main():
     parser.add_argument("results", type=Path)
     parser.add_argument("--output", type=Path, default=Path("paper/figures/scheduler_transitions.pdf"))
     args = parser.parse_args()
-    plt.rcParams.update({"font.size": 8.5, "axes.titlesize": 9, "pdf.fonttype": 42})
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 1.74), layout="constrained")
-    contracts, agents = contract_pairs(args.results), agent_pairs(args.results)
-    assert [len(g) for g in contracts + agents] == [53, 181, 23, 6, 24]
-    panel(axes[0], contracts, ["Unlock (53)", "Rank (181)"], "(a) ContractNLI", [53, 119])
-    panel(axes[1], agents, ["Stay (23)", "Rank (6)", "Unlock (24)"], "(b) OpenHands", [22, 2, 23])
-    fig.savefig(args.output, metadata={"CreationDate": None})
-    plt.close(fig)
+    plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42})
+    transitions(args.results, args.output)
 
 
 if __name__ == "__main__":

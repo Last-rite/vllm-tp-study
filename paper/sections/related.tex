@@ -27,8 +27,5 @@ availability, donor ranking and completed feedback.
 Orca and Sarathi-Serve schedule work across decoding iterations and prefill chunks
 ~\cite{yu2022orca,agrawal2024sarathi}, and DistServe separates prefill and decode resources
 ~\cite{zhong2024distserve}. Megatron-style TP partitions operations within a layer
-~\cite{shoeybi2019megatron}. Prior models combine compute, bandwidth and communication
-costs to select inference layouts~\cite{pope2023efficiently,williams2009roofline,
-hockney1994communication,thakur2005optimization}. Our deployment study calibrates collectives
-as the engine issues them inside a CUDA graph, then measures how the resulting layout changes
-prefix capacity and client timing. Our scheduling study holds that deployment choice fixed.
+~\cite{shoeybi2019megatron}. In a replicated deployment, each worker can execute the entire request and cache a different
+prefix or donor. That independent state is the input to our placement decision.

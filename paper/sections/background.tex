@@ -34,10 +34,4 @@ requests, a measured time curve predicted 36 held-out changes in active-row coun
 the same dimensions. We train the dispatch score on paired \emph{time} differences and keep
 row acceptance as an explanatory measurement.
 
-\paragraph{Deployment scope.}
-Tensor parallelism (TP) partitions the weights and attention heads of each layer across GPUs
-and introduces two all-reduces per layer~\cite{shoeybi2019megatron}. Replication instead gives
-each worker an independently usable model and local KV cache. Our scheduler targets the second
-layout. Section~\ref{sec:tp} measures both layouts under a common serving engine, including
-prefix affinity, so that the decision to deploy replicas can be evaluated separately from the
-decision to place a request on one of them.
+\input{sections/tp}
