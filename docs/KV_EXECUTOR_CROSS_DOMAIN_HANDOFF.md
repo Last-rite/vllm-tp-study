@@ -24,7 +24,7 @@ owner's share stands and the rules for continuing it on the workstation (WSL).
 | Work 0, workstation preflight (`kv_cross_domain_preflight.sh`) | All PASS: pinned packages, CPU torch, ContractNLI evidence (1037 / 61 / 234 / 2.62 ms), source fetch, tokenizer, cross-domain screen byte-identical, three OpenHands shards, CPU FP32 fixture |
 | Inputs on the workstation | `~/cross-domain-inputs` (471 MB), `~/cross-domain-tokenizer` (11 MB), env `~/kv-cross-domain-env`, worktree `~/kv-cross-domain` |
 
-## Pending before any GPU job
+## Pending before any GPU job (all done 2026-12-04)
 
 1. nano5 reference environment `$STORE/venv-ref`: torch 2.8.0+cu128, transformers 4.57.3,
    tokenizers 0.22.2 (Ian's receivers need the 4.57 API).
@@ -42,15 +42,18 @@ owner's share stands and the rules for continuing it on the workstation (WSL).
 
 | # | Work | Dual-H100 min | SU cap | Status |
 |---|---|---:|---:|---|
-| 1 | Device, memory, correctness and rate calibration: longest 24,576-token shape, ordinary and forced-fresh logits, memory high-water, both card orientations; wall seconds per request to size panels | 6 | 10.0 | needs the 24,576 panel builder |
-| 2 | Long OpenHands loops (12,288 replication, 24,576 extension) | 37 | 61.7 | builder adapts `kv_openhands_fresh_cpu` (12,288 is fixed in `report`) |
-| 3 | tau-bench Retail cross-task catalog reuse | 28 | 46.7 | adapter not written |
-| 4 | mini-SWE-agent independent coding population | 14 | 23.3 | adapter not written |
-| 5 | Retail live crossover or ordinary/verified breakdown | 9 | 15.0 | live runner belongs to the ContractNLI owner |
+| 1 | Device, memory, correctness and rate calibration: longest 24,576-token shape, ordinary and forced-fresh logits, memory high-water, both card orientations; wall seconds per request to size panels | 6 | 10.0 | done: job 516876, 2.694 SU |
+| 2 | Long OpenHands loops (12,288 replication, 24,576 extension) | 37 | 61.7 | done: 8 jobs, 30.944 SU |
+| 3 | tau-bench Retail cross-task catalog reuse | 28 | 46.7 | done: 8 jobs, 26.554 SU (balanced frame) |
+| 4 | mini-SWE-agent independent coding population | 14 | 23.3 | done on CPU: zero 2,048 donors, no GPU panel, 0 SU |
+| 5 | Retail live crossover or ordinary/verified breakdown | 9 | 15.0 | fallback breakdown done: job 516997, 2.833 SU |
 | 6 | Nsight trace | 2 | 3.3 | dropped (keeps 30 SU reserve) |
 
 With 6-minute jobs, a dual-H100 job is at most 10 SU; panel sizes in the plan assume Ian's 7-minute
 cap and shrink proportionally (decide by the predeclared hash order, before outcomes).
+
+Results, receipts and exclusions: [KV_CROSS_DOMAIN_RESULTS.md](KV_CROSS_DOMAIN_RESULTS.md). Total spent
+63.025 SU in 18 jobs.
 
 ## Running a job
 
