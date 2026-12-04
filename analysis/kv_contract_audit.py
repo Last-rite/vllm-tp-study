@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 import numpy as np
 from analysis.kv_cache_residency import digest, read
-from analysis.kv_contract_four_arm import PUB, WORK, SCREEN, SIZES, load, score
+from analysis.kv_contract_four_arm import PUB, WORK, SCREEN, SIZES, SPLIT, load, score
 from analysis.kv_joint_finish import choose
 from analysis.kv_local_mode_transfer import LOCK
 from analysis.kv_long_agent_external import keep
@@ -56,14 +56,17 @@ def audit():
     assert priors_used == set(labels)
     out = {}
     for n in SIZES:
-        expected = {
-            v["request"]: (v["local"], v["joint"])
-            for v in read(SCREEN / f"contract_nli-release-{n}-switches.json")
-        }
-        assert expected == same_states[n]
+        compared = {}
+        if SPLIT == "train":
+            expected = {
+                v["request"]: (v["local"], v["joint"])
+                for v in read(SCREEN / f"contract_nli-release-{n}-switches.json")
+            }
+            assert expected == same_states[n]
+            compared["reproduced_screen_switches"] = len(expected)
         rates = split_rates[n]
         out[str(n)] = dict(
-            reproduced_screen_switches=len(expected),
+            **compared,
             baseline_tie_draws_different=sum(r["w"] != draws[r["i"]] for r in rows),
             margin_or_tie_with_prior=any_prior[n],
             presence_matches_C=presence_equal[n],

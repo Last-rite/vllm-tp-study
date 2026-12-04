@@ -112,7 +112,7 @@ def report():
         history_sample = [
             r
             for (span, g), rs in observed.items()
-            if span == n and g[-1] == "1"
+            if span == n and g.split("-")[0][-1] == "1"
             for r in rs
         ]
         splits = Counter(

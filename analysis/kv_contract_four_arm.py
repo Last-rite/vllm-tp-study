@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 import sys
+import os
 
 import numpy as np
 
@@ -31,12 +32,30 @@ PROTOCOL = Path("docs/KV_CONTRACT_FOUR_ARM_PROTOCOL.md")
 SIZES = (512, 2048)
 TAG = "scrolls/contract_nli"
 
+SPLIT = os.environ.get("KV_CONTRACT_SPLIT", "train")
+if SPLIT not in ("train", "validation"):
+    raise ValueError("Unknown contract split")
+if SPLIT == "validation":
+    PUB = Path("results/kv/contract_validation")
+    WORK = Path("../kv-four-arm-work/contract-validation")
+    PROTOCOL = Path("docs/KV_CONTRACT_VALIDATION_PROTOCOL.md")
+
 
 def frame():
     WORK.mkdir(exist_ok=True)
     PUB.mkdir(exist_ok=True)
-    records, exclusions, ndocs = prepare("contract_nli")
-    assert not exclusions and len(records) == 7191 and ndocs == 423
+    records, exclusions, ndocs = prepare("contract_nli", SPLIT)
+    if SPLIT == "validation":
+        from analysis.kv_overnight_screen import private_rows
+
+        discovery = private_rows(
+            Path("results/kv/contract_four_arm/request-index.json.gz")
+        )
+        assert not {r["doc"] for r in records} & {r["doc"] for r in discovery}
+        assert not {r["id"] for r in records} & {r["id"] for r in discovery}
+        assert not exclusions and (len(records), ndocs) == (1037, 61)
+    else:
+        assert not exclusions and len(records) == 7191 and ndocs == 423
     rows, index, offset = [], {}, 0
     sim = Replay(True)
     with (WORK / "tokens.bin").open("wb") as f:
@@ -87,7 +106,7 @@ def frame():
         ],
     )
     census = read(SCREEN / "contract_nli.json")["orders"]["release"]
-    for n in SIZES:
+    for n in SIZES if SPLIT == "train" else ():
         assert (
             sum(any(r["banks"][str(n)]) for r in rows)
             == census[str(n)]["counts"]["donor_opportunities"]
@@ -271,6 +290,22 @@ def packet(mode, tasks, seal, rows, ids):
     needed = {t["i"] for t in tasks}
     needed.update(o for t in tasks for o in t["orig"] if o is not None)
     views = {i: dict(tokens=ids(i), start=rows[i]["start"]) for i in sorted(needed)}
+    readout = {}
+    if SPLIT == "validation" and mode == "service":
+        from tokenizers import Tokenizer
+        from analysis.kv_ide_screen import TOKENIZER
+
+        tokenizer = Tokenizer.from_file(str(TOKENIZER))
+        cue = "I will classify the statement at the beginning using the contract that follows it. A means the contract entails the statement, B means the contract contradicts it, and C means the contract does not mention it. The correct option is"
+        letters = [
+            tokenizer.encode(" " + letter, add_special_tokens=False).ids
+            for letter in "ABC"
+        ]
+        assert all(len(v) == 1 for v in letters) and len({v[0] for v in letters}) == 3
+        readout["label_readout"] = dict(
+            cue=tokenizer.encode(cue, add_special_tokens=False).ids,
+            letters=[v[0] for v in letters],
+        )
     atomic_json(
         WORK / (mode + ".json.gz"),
         dict(
@@ -279,6 +314,7 @@ def packet(mode, tasks, seal, rows, ids):
             tau=TAU,
             seal=digest(seal),
             check_empty_prefix=True,
+            **readout,
         ),
     )
 
@@ -325,6 +361,10 @@ def decisions(mode):
         group = "".join(
             str(int(choices[a] != choices[b])) for a, b in zip(ARMS, ARMS[1:])
         )
+        if SPLIT == "validation" and n == 2048:
+            local, joint = choices["A_plus"], choices["B"]
+            transition = "same" if local == joint else f"{local % 2}to{joint % 2}"
+            group += "-" + transition
         entry = dict(i=i, n=n, choices=choices, group=group)
         all_choices.append(entry)
         strata[n, group].append(entry)
@@ -353,12 +393,24 @@ def decisions(mode):
         tasks = []
         counts = {}
         for (n, group), population in sorted(strata.items()):
+            cap = 24 if group == "000" else 20
+            if SPLIT == "validation":
+                if n == 2048:
+                    cap = (
+                        30
+                        if group.endswith("0to1")
+                        else 32
+                        if group.endswith("1to1")
+                        else 20
+                    )
+                else:
+                    cap = 14 if group == "000" else 12 if group.endswith("1") else 8
             sample = sorted(
                 population,
                 key=lambda t: fingerprint(
                     "contract-four-panel-1", n, rows[t["i"]]["id"]
                 ),
-            )[: 24 if group == "000" else 20]
+            )[:cap]
             counts[f"{n}/{group}"] = [len(population), len(sample)]
             for t in sample:
                 r = rows[t["i"]]

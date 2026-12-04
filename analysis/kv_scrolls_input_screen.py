@@ -51,7 +51,8 @@ def split_source(name, rec):
     return doc_id, start
 
 
-def prepare(name):
+def prepare(name, split="train"):
+    assert split in ("train", "validation")
     WORK.mkdir(exist_ok=True)
     path = WORK / (name + ".zip")
     if not path.exists():
@@ -76,14 +77,14 @@ def prepare(name):
     # for the same source article and verify it against every input verbatim.
     bodies = {}
     if name == "quality":
-        with zipfile.ZipFile(path) as z, z.open(f"{name}/train.jsonl") as f:
+        with zipfile.ZipFile(path) as z, z.open(f"{name}/{split}.jsonl") as f:
             for line in f:
                 src = json.loads(line)
                 doc, s = split_source(name, src)
                 candidate = src["input"][s:]
                 if doc not in bodies or len(candidate) < len(bodies[doc]):
                     bodies[doc] = candidate
-    with zipfile.ZipFile(path) as z, z.open(f"{name}/train.jsonl") as f:
+    with zipfile.ZipFile(path) as z, z.open(f"{name}/{split}.jsonl") as f:
         for line in f:
             src = json.loads(line)
             doc, s = split_source(name, src)

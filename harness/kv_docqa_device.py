@@ -147,6 +147,7 @@ def measure(rank, mode):
                     )
                     del cache
             timed = sorted(set(acts) | {2 * (a // 2) for a in acts})
+            answers = {}
             tops = {}
             times = {a: [] for a in timed}
             for rep in range(-1, 2):
@@ -159,10 +160,18 @@ def measure(rank, mode):
                     assert cache.get_seq_length() == len(e["tokens"])
                     if rep == -1:
                         tops[a] = int(lg.argmax())
+                        if "label_readout" in packet:
+                            readout = packet["label_readout"]
+                            logits, _label_cache = forward(model, readout["cue"], cache)
+                            selected = logits[readout["letters"]]
+                            assert torch.isfinite(selected).all()
+                            answers[a] = int(selected.argmax().item())
+                            del logits, _label_cache
                     if rep >= 0:
                         times[a].append(elapsed)
                     del lg, cache
             row.update(
+                **({"labels": answers} if answers else {}),
                 ms={a: times[a] for a in acts},
                 ordinary_ms={w: times[2 * w] for w in states},
                 same_C={

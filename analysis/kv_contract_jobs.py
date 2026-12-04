@@ -5,7 +5,7 @@ import shutil
 import sys
 
 from analysis.kv_cache_residency import digest, read
-from analysis.kv_contract_four_arm import WORK, PUB
+from analysis.kv_contract_four_arm import WORK, PUB, SPLIT
 from analysis.kv_ide_pilot import BASE
 from analysis.kv_long_agent_external import keep
 from analysis.kv_overnight_device import scp, ssh
@@ -25,11 +25,20 @@ def submit(mode):
     gpus = 1 if mode == "control" else 2
     if mode == "control":
         used += read(PUB / "service-cost.json")["su"]
-    assert used + limit * gpus / 72 <= 20 and len(panel["tasks"]) > 0
+    budget = 14 if SPLIT == "validation" else 20
+    if SPLIT == "validation":
+        assert mode in ("past", "service")
+        limit = (
+            120
+            if mode == "past"
+            else min(480, 60 * int(((budget - used) * 72 / gpus - 5) // 60))
+        )
+    assert 0 < limit and used + limit * gpus / 72 <= budget and len(panel["tasks"]) > 0
+    wall = f"00:{limit // 60:02}:{limit % 60:02}"
     script = (
         (BASE / "submit.sbatch")
         .read_text()
-        .replace("--time=00:01:00", f"--time=00:{MINUTES[mode]:02}:00")
+        .replace("--time=00:01:00", f"--time={wall}")
         .replace("gpus-per-node=1", f"gpus-per-node={gpus}")
         .replace("cpus-per-task=4", f"cpus-per-task={4 * gpus}")
         .replace("kv-docqa-replicate", f"kv-contract-{mode}")
@@ -40,7 +49,7 @@ def submit(mode):
     assert (
         "--partition=dev" in script
         and f"--gpus-per-node={gpus}" in script
-        and f"--time=00:{MINUTES[mode]:02}:00" in script
+        and f"--time={wall}" in script
     )
     (dst / "submit.sbatch").write_text(script)
     files = []
