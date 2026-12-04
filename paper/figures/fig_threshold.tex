@@ -1,0 +1,20 @@
+% Fig. 3. Data: data/threshold.dat (integration-pilot dispatch inputs).
+\begin{tikzpicture}
+\begin{axis}[kv, width=.72\columnwidth, height=3.2cm, xmin=-2, xmax=60, ymin=0, ymax=60,
+  xtick={0,20,40,60}, ytick={0,20,40,60},
+  xlabel={Prefix cost of reaching the donor, $d_w$ (ms)},
+  ylabel={Predicted saving, $g_w$ (ms)}, clip=false]
+\fill[kvlight] (axis cs:0,0) -- (axis cs:60,60) -- (axis cs:0,60) -- cycle;
+\fill[kvpale] (axis cs:0,0) -- (axis cs:60,60) -- (axis cs:60,0) -- cycle;
+\draw[black!60, line width=.5pt] (axis cs:0,0) -- (axis cs:60,60)
+  node[pos=.62, sloped, below, font=\scriptsize, text=black!70] {break-even $g_w=d_w$};
+\node[anchor=west, align=left, font=\scriptsize, text=kvteal] at (axis cs:2,30) {verify on\\the donor};
+\node[anchor=south east, align=right, font=\scriptsize, text=kvrust] at (axis cs:59,2) {keep the\\ordinary prefix};
+\addplot[only marks, mark=*, mark size=1.6pt, kvink]
+  table[x=d, y=g, discard if not={issue}{pydantic6283}] {figures/data/threshold.dat};
+\addplot[only marks, mark=o, mark size=1.6pt, kvgrey, x filter/.expression={x>0 ? nan : x}]
+  table[x=d, y=g] {figures/data/threshold.dat};
+\node[anchor=west, font=\scriptsize] at (axis cs:8.5,44.6) {Pydantic 6283};
+\node[anchor=west, font=\scriptsize, text=kvgrey] at (axis cs:1.5,55) {donor on Dynamo's worker};
+\end{axis}
+\end{tikzpicture}

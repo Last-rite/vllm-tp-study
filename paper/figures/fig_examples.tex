@@ -1,0 +1,16 @@
+% Fig. 1. Data: data/examples.dat (analysis/kv_paper_pgf_data.py).
+\begin{tikzpicture}
+\begin{axis}[kv, width=.5\columnwidth, height=2.3cm, xbar, bar width=6.5pt, bar shift=0pt,
+  enlarge y limits={abs=.6}, xmin=0, xmax=128, xtick={0,25,50,75,100,125}, xmajorgrids,
+  ytick={1,2,4,5}, y dir=reverse, ytick style={draw=none},
+  yticklabels={{Stay, 5{,}936-token prefix}, {Move, 2{,}112-token prefix},
+    {Stay, 2{,}096-token prefix}, {Move, 1{,}936-token prefix}},
+  xlabel={Measured prefill time (ms)},
+  nodes near coords, nodes near coords align={horizontal},
+  every node near coord/.append style={anchor=west, xshift=-1pt}, clip=false]
+\addplot[fill=kvteal, draw=none] table[x=ms, y=y, discard if not={result}{win}] {figures/data/examples.dat};
+\addplot[fill=kvgrey!45, draw=none] table[x=ms, y=y, discard if not={result}{lose}] {figures/data/examples.dat};
+\node[anchor=south east, font=\scriptsize\itshape, inner sep=1pt] at (rel axis cs:1,1) {(a) DVC 4961};
+\node[anchor=north east, font=\scriptsize\itshape, inner sep=1pt] at (axis cs:128,3.0) {(b) Pydantic 6283};
+\end{axis}
+\end{tikzpicture}

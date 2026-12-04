@@ -1,0 +1,21 @@
+% Fig. 4. Data: data/history_*.dat. Whiskers: 95% family-bootstrap intervals.
+\begin{tikzpicture}
+\begin{groupplot}[kv, group style={group size=2 by 1, horizontal sep=12pt, yticklabels at=edge left},
+  width=.33\columnwidth, height=1.15cm, xmin=0,
+  ytick={0,1}, yticklabels={+ history, Context}, ytick style={draw=none},
+  enlarge y limits={abs=.55}, xmajorgrids, clip=false,
+  error bars/x dir=both, error bars/x explicit, error bars/error bar style={line width=.5pt, black!70},
+  error bars/error mark options={rotate=90, mark size=1.5pt, line width=.5pt}]
+\nextgroupplot[xbar, bar width=7pt, bar shift=0pt, xmax=80, xtick={0,20,40,60,80}, title={(a) Forecast error},
+  xlabel={rows per donor}]
+\addplot[fill=kvgrey!45, draw=none] table[x=mean, y=y, x error minus=lo, x error plus=hi,
+  discard if not={model}{metadata}] {figures/data/history_donor_error.dat};
+\addplot[fill=kvteal, draw=none] table[x=mean, y=y, x error minus=lo, x error plus=hi,
+  discard if not={model}{history}] {figures/data/history_donor_error.dat};
+\nextgroupplot[xbar, bar width=7pt, bar shift=0pt, xmax=14, xtick={0,4,8,12}, title={(b) Placement regret}, xlabel={rows per request}]
+\addplot[fill=kvgrey!45, draw=none] table[x=mean, y=y, x error minus=lo, x error plus=hi,
+  discard if not={model}{metadata}] {figures/data/history_regret.dat};
+\addplot[fill=kvrust, draw=none] table[x=mean, y=y, x error minus=lo, x error plus=hi,
+  discard if not={model}{history}] {figures/data/history_regret.dat};
+\end{groupplot}
+\end{tikzpicture}

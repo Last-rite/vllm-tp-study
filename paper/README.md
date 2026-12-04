@@ -33,29 +33,31 @@ latexmkrc, Makefile       編譯設定
 
 ## Scheduler figures
 
-The five plots and the decision table (`scheduler_transitions.tex`) use the frozen research commit
-`844c5ae` on the `kv/ian-fresh-time-routing` branch. The dispatch diagram (Fig. 2) is TikZ in
-`sections/background.tex`. From the repository root,
-the following commands create a detached evidence checkout, regenerate the plots and the
-table with Python and Matplotlib, and build the paper.
-
-The plots share one style: Linux Biolinum at caption size (the template's sans font), drawn at
-the exact column width so LaTeX does not rescale them. The script registers the Libertine
-fonts from `/usr/share/fonts/opentype/linux-libertine` or TeX Live and falls back to DejaVu if
-neither is installed. When Ghostscript is available it re-embeds the fonts as CFF subsets,
-because Matplotlib's Type 42 embedding of these OpenType fonts trips font-type checks.
+All plots are pgfplots sources in `figures/fig_*.tex`, typeset with the paper's own fonts and
+line widths; the shared axis style `kv` and the palette are defined in `main.tex`. The numbers
+come from small whitespace tables in `figures/data/*.dat`, written by
+`analysis/kv_paper_pgf_data.py` from a research checkout that contains `844c5ae`
+(`kv/ian-fresh-time-routing`) and the executor's cross-domain results (`kv/executor`, `7330346`).
+The dispatch diagram (Fig. 2) is TikZ in `sections/background.tex`. The decision table
+(`scheduler_transitions.tex`) still comes from `analysis/kv_scheduler_figures.py`.
 
 ```bash
-git worktree add --detach ../kv-paper-evidence 844c5ae33628b6382c6fbb68e1f3e013f1e0e045
-python analysis/kv_scheduler_figures.py ../kv-paper-evidence/results/kv
+git worktree add --detach ../kv-paper-evidence 7330346
+python3 analysis/kv_paper_pgf_data.py ../kv-paper-evidence/results/kv
 (cd paper && latexmk -pdf main.tex)
 ```
 
-The two-agent-turn illustration reads the OpenHands timing panel and four-arm integration
-pilot. The decision boundary follows the score in Section 3. The other
-figures read the donor forecast diagnostic, the three workload estimates, the paired
-request timings, and the Nsight Systems kernel summary. The plotted figures under
-`paper/figures/` are sufficient to compile the manuscript on their own.
+| Figure | Source in `results/kv` |
+|---|---|
+| 1 Stay or move on two turns | `openhands_final/{timing,panel}.json`, `four_arm/{results,decisions}.json` |
+| 3 Break-even test | `four_arm/decisions.json` |
+| 4 Forecast versus regret | `overnight_residency/natural-count-primary.json` |
+| 5 Donors by attempts per issue | `paper/evidence/issue8/summary.json`, `openhands_long/scenarios.json` |
+| 6 Placement effect and contract decomposition | `contract_census/results.json`, `openhands_final/timing.json`, `quality_validation/validation-inference.json`, `paper/evidence/issue7/decomposition.json` |
+| 7 Forfeited prefix versus saving | `openhands_final/{panel,timing}.json` |
+| 8 Kernel time and same-worker breakdown | `four_arm/profile-results.json`, `breakdown/results.json` |
+
+The `.dat` files are committed, so the paper compiles without the research checkout.
 
 ## Reproducing the review of the scheduler measurements
 

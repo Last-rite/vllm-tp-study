@@ -1,0 +1,28 @@
+% Fig. 5. Data: data/attempts_share.dat (paper/evidence/issue8/summary.json) and
+% data/attempts_rate.dat (openhands_long/scenarios.json plus the primary replay).
+\begin{tikzpicture}
+\begin{axis}[kv, name=share, width=.56\columnwidth, height=2.0cm, ybar, bar width=5pt, ymin=0, ymax=80,
+  ytick={0,20,40,60,80}, ymajorgrids, xtick=data, xtick style={draw=none},
+  enlarge x limits=.25, bar width=4pt, xticklabels from table={figures/data/attempts_share.dat}{group},
+  xlabel={Recorded attempts per issue}, ylabel={Share (\%)},
+  title={(a) Where donors come from}, area legend,
+  legend style={at={(1,1)}, anchor=south east, yshift=15pt, legend columns=2}]
+\addplot[fill=kvgrey!35, draw=none] table[x=x, y=issues] {figures/data/attempts_share.dat};
+\addplot[fill=kvgrey, draw=none] table[x=x, y=turns] {figures/data/attempts_share.dat};
+\addplot[fill=kvteal, draw=none] table[x=x, y=eligible] {figures/data/attempts_share.dat};
+\addplot[fill=kvrust, draw=none] table[x=x, y=moves] {figures/data/attempts_share.dat};
+\legend{Issues, Admitted turns, Eligible turns, Moves}
+\end{axis}
+\begin{axis}[kv, at={(share.south west)}, anchor=north west, yshift=-44pt, width=.56\columnwidth, height=2.6cm,
+  xbar, bar width=5.5pt, bar shift=0pt, xmin=0, xmax=4.4, xtick={0,1,2,3,4},
+  ymin=-.6, ymax=5.6, ytick={0,...,5}, ytick style={draw=none}, xmajorgrids,
+  yticklabels={{First attempt}, {First two attempts}, {First attempt}, {First two attempts},
+    {Primary, 1--2 attempts}, {Primary, all issues}},
+  xlabel={Placement changes per 1,000 admitted turns}, title={(b) Attempt schedule},
+  nodes near coords, every node near coord/.append style={anchor=west, /pgf/number format/precision=2, /pgf/number format/fixed zerofill=false},
+  area legend, legend style={at={(1,0)}, anchor=north east, yshift=-24pt, legend columns=2}]
+\addplot[fill=kvrust, draw=none] table[x=rate, y=y, discard if not={limit}{12}] {figures/data/attempts_rate.dat};
+\addplot[fill=kvrust!40, draw=none] table[x=rate, y=y, discard if not={limit}{24}] {figures/data/attempts_rate.dat};
+\legend{{12{,}288-token limit}, {24{,}576-token limit}}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% Fig. 8. Data: data/kernels.dat (Nsight Systems, Pydantic 6283) and
+% data/breakdown.dat (same-worker CUDA-event breakdown, job 516997).
+\begin{tikzpicture}
+\pgfplotsset{kvk/.style={kv, width=.6\columnwidth, height=1.6cm, xmin=0, xmax=128,
+  ymin=-.6, ymax=2.6}}
+\begin{axis}[kvk, name=nsys, xbar stacked, bar width=7pt,
+  xtick={0,25,50,75,100,125}, ytick={0,1,2},
+  yticklabels={{Donor, verified}, {Donor, ordinary}, {Native, ordinary}}, ytick style={draw=none},
+  xmajorgrids, xlabel={Summed GPU kernel time (ms)}, title={(a) Pydantic 6283, Nsight Systems},
+  area legend, legend style={at={(1,0)}, anchor=north east, yshift=-24pt, legend columns=3}]
+\addplot[fill=kvteal, draw=none] table[x=upper, y=y] {figures/data/kernels.dat};
+\addplot[fill=kvteal!35, draw=none] table[x=lower, y=y] {figures/data/kernels.dat};
+\addplot[fill=kvrust!70, draw=none] table[x=other, y=y] {figures/data/kernels.dat};
+\legend{Upper layers, Early layers, Other}
+\end{axis}
+\begin{axis}[kvk, at={(nsys.south west)}, anchor=south west, hide axis, clip=false]
+\addplot[only marks, mark=none, nodes near coords, point meta=explicit,
+  every node near coord/.append style={anchor=west, /pgf/number format/precision=1}]
+  table[x=total, y=y, meta=total] {figures/data/kernels.dat};
+\end{axis}
+\begin{axis}[kv, at={(nsys.south west)}, anchor=north west, yshift=-72pt,
+  width=.6\columnwidth, height=2.1cm,
+  xbar, bar width=4.5pt, xmin=-10, xmax=160, xtick={0,50,100,150},
+  ymin=-.6, ymax=3.6, ytick={0,1,2,3}, ytick style={draw=none},
+  yticklabels={Retail (512), {OpenHands 24K, new}, OpenHands 24K, OpenHands 12K},
+  xmajorgrids, xlabel={Verified vs.\ ordinary prefill (ms)},
+  title={(b) Same-worker breakdown}, area legend,
+  legend style={at={(1,0)}, anchor=north east, yshift=-24pt, legend columns=2}, clip=false]
+\draw[black!50, line width=.4pt] (axis cs:0,-.6) -- (axis cs:0,3.6);
+\addplot[fill=kvteal, draw=none, bar shift=2.5pt] table[x=upper, y=y] {figures/data/breakdown.dat};
+\addplot[fill=kvrust, draw=none, bar shift=-2.5pt] table[x expr=-\thisrow{cost}, y=y] {figures/data/breakdown.dat};
+\legend{Upper-layer work removed, Alignment and verification}
+\addplot[only marks, mark=none, nodes near coords, point meta=explicit,
+  every node near coord/.append style={anchor=west, xshift=2pt, /pgf/number format/precision=1}]
+  table[x=upper, y=y, meta=net] {figures/data/breakdown.dat};
+\end{axis}
+\end{tikzpicture}

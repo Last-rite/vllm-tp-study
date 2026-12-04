@@ -1,0 +1,18 @@
+% Fig. 7. Data: data/guard_*.dat (openhands_final panel and paired timings).
+\begin{tikzpicture}
+\begin{axis}[kv, width=.84\columnwidth, height=3.3cm, xmin=-200, xmax=8000, ymin=-40, ymax=350,
+  xtick={0,2048,4000,6000,8000}, xticklabels={0,2048,4000,6000,8000},
+  ytick={0,100,200,300}, xmajorgrids, ymajorgrids,
+  xlabel={Exact-prefix tokens forfeited by moving to the donor},
+  ylabel={Saved by Joint's choice (ms)},
+  legend style={at={(.5,0)}, anchor=north, yshift=-24pt, legend columns=1}]
+\fill[kvlight] (axis cs:2048,-40) rectangle (axis cs:8000,350);
+\draw[black!70, dashed, line width=.5pt] (axis cs:2048,-40) -- (axis cs:2048,350)
+  node[pos=.97, anchor=north west, font=\scriptsize, align=left, text=black!75] {guard keeps the\\native prefix};
+\draw[black!40, line width=.4pt] (axis cs:-200,0) -- (axis cs:8000,0);
+\addplot[only marks, mark=triangle*, mark size=2pt, kvteal] table[x=loss, y=saved] {figures/data/guard_stay.dat};
+\addplot[only marks, mark=*, mark size=1.4pt, kvrust] table[x=loss, y=saved] {figures/data/guard_shared_move.dat};
+\addplot[only marks, mark=square, mark size=1.4pt, kvink] table[x=loss, y=saved] {figures/data/guard_other_donor.dat};
+\legend{Stay (vs.\ Fallback; 23), Follow sole donor (vs.\ Local; 24 of 141), Switch donors (vs.\ Local; 6)}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% Fig. 6. Data: data/workloads.dat and data/decomposition.dat.
+\begin{tikzpicture}
+\begin{axis}[kv, name=effect, width=.6\columnwidth, height=2.1cm, xmin=-2, xmax=4.8, xtick={-2,-1,0,1,2,3,4},
+  ymin=-.5, ymax=3.5, ytick={0,1,2,3},
+  yticklabels={QuALITY, OpenHands, {Contracts, gap removed}, {Contracts, raw}},
+  ytick style={draw=none}, xmajorgrids,
+  xlabel={Prefill saved per admitted arrival (ms)}, title={(a) Joint versus Local},
+  error bars/x dir=both, error bars/x explicit,
+  error bars/error bar style={line width=.6pt},
+  error bars/error mark options={rotate=90, mark size=2pt, line width=.6pt}]
+\draw[black!60, dashed, line width=.4pt] (axis cs:0,-.5) -- (axis cs:0,3.5);
+\addplot[only marks, mark=*, mark size=1.6pt, kvteal, error bars/error bar style={kvteal}]
+  table[x=mean, y=y, x error minus=lo, x error plus=hi, restrict expr to domain={\thisrow{mean}}{0:10}] {figures/data/workloads.dat};
+\addplot[only marks, mark=diamond*, mark size=2pt, kvrust, error bars/error bar style={kvrust}]
+  table[x=mean, y=y, x error minus=lo, x error plus=hi, restrict expr to domain={\thisrow{mean}}{-10:0}] {figures/data/workloads.dat};
+\addplot[only marks, mark=none, nodes near coords, point meta=explicit,
+  every node near coord/.append style={anchor=west, xshift=3pt, /pgf/number format/precision=3},
+  restrict expr to domain={\thisrow{mean}}{0:10}]
+  table[x=labx, y=y, meta=mean] {figures/data/workloads.dat};
+\addplot[only marks, mark=none, nodes near coords, point meta=explicit,
+  every node near coord/.append style={anchor=west, xshift=3pt, /pgf/number format/precision=3},
+  restrict expr to domain={\thisrow{mean}}{-10:0}]
+  table[x=labx, y=y, meta=mean] {figures/data/workloads.dat};
+\end{axis}
+\begin{axis}[kv, at={(effect.south west)}, anchor=north west, yshift=-46pt, width=.6\columnwidth, height=.45cm,
+  xbar stacked, bar width=8pt, xmin=0, xmax=2.8, xtick={0,.5,1,1.5,2,2.5},
+  ymin=-.6, ymax=.6, ytick={0}, yticklabels={{Contracts, raw}}, ytick style={draw=none},
+  xlabel={Contribution per arrival (ms)}, title={(b) Contract decomposition}, area legend,
+  legend style={at={(1,0)}, anchor=north east, yshift=-24pt, legend columns=2}, clip=false,
+  xticklabel style={/pgf/number format/fixed}]
+\addplot[fill=kvgrey!45, draw=none] table[x=ms, y expr=0, discard if not={part}{gap}] {figures/data/decomposition.dat};
+\addplot[fill=kvteal, draw=none] table[x=ms, y expr=0, discard if not={part}{reuse}] {figures/data/decomposition.dat};
+\addplot[fill=kvink!70, draw=none] table[x=ms, y expr=0, discard if not={part}{rankeq}] {figures/data/decomposition.dat};
+\addplot[fill=kvrust!60, draw=none] table[x=ms, y expr=0, discard if not={part}{rankuneq}] {figures/data/decomposition.dat};
+\legend{Ordinary gap, Same-worker reuse, {Ranking, equal}, {Ranking, unequal}}
+\end{axis}
+\end{tikzpicture}

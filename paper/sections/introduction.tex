@@ -25,13 +25,13 @@ opportunities in the opposite order.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{scheduler_examples}
-\caption{\textbf{Reused rows alone do not decide where to run.} Stay or move on two
-recorded agent turns. Each pair compares ordinary prefill
-on Dynamo's worker with verified prefill on the donor replica. In both cases the donor came
-from a sibling attempt whose source turn had already completed in the replay. Staying won
-on DVC (held-out stream) and moving won on Pydantic (integration pilot). Labels give
-each worker's exact prefix length.}
+\input{figures/fig_examples}
+\caption{Reused rows alone do not decide where to run. Measured prefill for two recorded
+agent turns, comparing ordinary prefill on Dynamo's worker with verified prefill on the
+donor replica; the faster action is shaded. (a) DVC 4961 (held-out stream): staying keeps
+a 5,936-token prefix and saves 80.25\,ms even though 2,034 donor rows pass. (b) Pydantic
+6283 (integration pilot): moving forfeits 160 prefix tokens and saves 24.06\,ms with only
+796 rows passing. Both donors came from sibling attempts.}
 \Description{DVC took 25.17 ms on the native worker and 105.42 ms on the donor.
 Pydantic took 108.21 ms and 84.15 ms respectively.}
 \label{fig:examples}

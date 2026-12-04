@@ -96,7 +96,7 @@ interleaving up to two active attempt streams per issue, even when the issue has
 recorded attempts. A donor becomes visible only after its source turn completes
 on the replay clock.
 
-Table~\ref{tab:agent-attempts} shows how opportunity varies with the number of
+Figure~\ref{fig:attempts}(a) shows how opportunity varies with the number of
 recorded attempts. Issues with 8--10 attempts supplied 21.8\% of admitted turns
 and 171 of 310 donor-eligible turns. They accounted for 67 of 147 placement changes.
 Moves occurred on 2.98 per 1,000 admitted turns from two-attempt issues and 7.47
@@ -111,31 +111,26 @@ supplied 32,182 admitted turns and 80 moves, or 2.49 per 1,000. On issues with
 earlier attempt of the same issue has finished. A separate CPU replay of the full
 issue roster kept only the first two recorded attempts of each issue. At the same
 12,288-token limit it admitted 36,308 turns, and 88 of them (2.42 per 1,000) changed
-placement, compared with 3.57 per 1,000 in the primary replay. These moves were not
+placement, compared with 3.57 per 1,000 in the primary replay (Fig.~\ref{fig:attempts}(b)). These moves were not
 timed. If they saved the primary mean of 68.16\,ms per changed placement, the
 two-attempt replay would save about 0.17\,ms per admitted turn.
 
-\begin{table}[t]
-\caption{Primary OpenHands replay by recorded attempts per issue. Eligible counts turns
-with at least one usable interior donor. Moves count turns where Joint placed the
-request on a different worker from Local. Each turn is counted once.}
-\label{tab:agent-attempts}
+\begin{figure}[t]
 \centering
-\small
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-Attempts/issue & Issues & Admitted turns & Eligible & Moves \\
-\midrule
-1 & 622 & 5,351 & 0 & 0 \\
-2 & 1,564 & 26,831 & 139 & 80 \\
-8 & 1 & 54 & 2 & 1 \\
-9 & 13 & 980 & 14 & 7 \\
-10 & 109 & 7,932 & 155 & 59 \\
-\midrule
-Total & 2,309 & 41,148 & 310 & 147 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{figures/fig_attempts}
+\caption{Sibling attempts supply the donors. (a) Share of the 2,309 issues, 41,148
+admitted turns, 310 donor-eligible turns and 147 placement changes in the primary
+12,288-token replay, by recorded attempts per issue (622, 1,564 and 123 issues). The
+123 issues with 8--10 attempts hold 21.8\% of turns but 55\% of eligible turns.
+(b) Placement changes per 1,000 admitted turns: the primary replay overall and on
+issues with one or two attempts, and separate CPU replays of the full roster that keep
+the first two or only the first recorded attempt of each issue at both context limits.}
+\Description{Single-attempt issues supply no eligible turns. Two-attempt issues hold 65\%
+of turns, 45\% of eligible turns and 54\% of moves. Moves per 1,000 turns are 3.57 in the
+primary replay, 2.49 on issues with one or two attempts, 2.42 and 0 for the two-attempt and
+first-attempt replays at 12,288 tokens, and 1.63 and 0.09 at 24,576 tokens.}
+\label{fig:attempts}
+\end{figure}
 
 \paragraph{Paired hardware timings.}
 The routing timings use a Hugging Face Transformers receiver with PyTorch scaled
@@ -180,15 +175,17 @@ QuALITY & 2,086 & 960 & 52 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{scheduler_workloads}
-\caption{\textbf{Placement saves time where donors exist and costs a little where they cover
-little of the prompt.} Placement effect across all admitted arrivals. The raw points estimate Local minus Joint GPU service. The additional
-contract point removes the measured ordinary-worker gap on newly accessible donors. Whiskers show 95\% intervals from resampling contracts or
-articles. The OpenHands whisker, 0.212--0.275\,ms, is the finite-population interval for
-sampling 24 of the 141 shared moves, conditional on the frozen stream. The dashed line
-marks equal service.}
+\input{figures/fig_workloads}
+\caption{Placement saves time where donors exist and costs a little where they cover
+little of the prompt. (a) Local minus Joint GPU prefill per admitted arrival. Whiskers are
+95\% intervals from resampling contracts or articles; for OpenHands, the finite-population
+interval (0.212--0.275\,ms) for sampling 24 of the 141 shared moves on the frozen stream.
+The gap-removed contract point drops the measured ordinary-worker gap on newly accessible
+donors. (b) The raw contract saving of 2.62\,ms split into that gap (1.215), same-worker
+reuse (1.199) and donor ranking at equal (0.050) and unequal (0.157) prefixes.}
 \Description{Milliseconds saved per arrival are 2.62 raw and 1.41 gap-removed on contracts,
-0.244 on OpenHands, and minus 0.93 on QuALITY.}
+0.244 on OpenHands, and minus 0.93 on QuALITY. The raw contract value splits into 1.215 ms
+of ordinary-path gap, 1.199 ms of same-worker reuse and 0.207 ms of donor ranking.}
 \label{fig:workloads}
 \end{figure}
 
@@ -285,10 +282,24 @@ Joint won 24 and reduced mean prefill on those turns from 297.53 to 206.37\,ms,
 a 30.6\% reduction. The corresponding saving over the full stream is 0.0642\,ms per arrival
 [0.0338, 0.0978] by whole-issue resampling. The first denominator captures the cost of a bad move and the second its frequency.
 
+\begin{figure}[t]
+\centering
+\input{figures/fig_guard}
+\caption{Every timed OpenHands placement change, by the exact-prefix tokens a move to the
+donor would forfeit. Stays are compared with Fallback, which follows the sole donor; the
+other changes with Local. All 141 shared moves forfeit fewer tokens than the 2,048-token
+donor span, while 20 of 23 stays forfeit more, and staying won on all 20. The shaded region
+is where the one-line guard keeps the native prefix.}
+\Description{Stays lie between 1,648 and 7,616 forfeited tokens and save up to 334 ms;
+sampled moves forfeit at most 368 tokens and save about 30 to 106 ms with one small loss;
+donor switches lie near zero on both axes.}
+\label{fig:guard}
+\end{figure}
+
 \paragraph{A simple competitor for the learned score.}
 As a retrospective check, we added one guard to Fallback: keep the native ordinary route if
 moving to its sole alternative donor would give up at least the entire donor length in exact
-prefix tokens. Only nine decisions then differed from Joint. Joint won four and saved a net
+prefix tokens (Fig.~\ref{fig:guard}). Only nine decisions then differed from Joint. Joint won four and saved a net
 1.26\,$\mu$s per admitted arrival. None of the 141 shared moves crossed the
 prefix-loss threshold. The guard supplies a cheap approximation for software
 traffic and a stronger comparison for independent traces. The 0.244\,ms saving over Local
@@ -350,12 +361,13 @@ mechanism: a short forfeited prefix bought a larger reduction in upper-layer wor
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{scheduler_kernels}
-\caption{\textbf{A short forfeited prefix buys a larger cut in upper-layer work.}
-Three executions of the Pydantic request on one H100 under Nsight Systems.
-Moving alone increases upper-layer work. Verifying at the same donor reduces it by
-32.62\,ms versus ordinary there. Labels inside bars give upper-layer kernel sums; totals at the right include early
-layers and other kernels, including key realignment.}
+\input{figures/fig_kernels}
+\caption{Where verified prefill saves GPU time. (a) Summed kernel time for the Pydantic
+request on one H100 under Nsight Systems, with totals at the right. Moving alone increases
+upper-layer work; verifying on the donor cuts it by 32.62\,ms relative to ordinary prefill
+there. (b) Same-worker comparison with CUDA events on 18 further requests: upper-layer
+work removed by verification and the cost of key realignment, verification and the early
+layers, with the mean net saving at the right of each bar.}
 \Description{Upper-layer kernels took 89.59 ms on the native ordinary route, 94.40 ms
 on the donor ordinary route and 61.78 ms on the donor verified route. These are summed
 kernel times on the profiled GPU.}
@@ -363,7 +375,7 @@ kernel times on the profiled GPU.}
 \end{figure}
 
 We repeated the same-worker, same-prefix comparison with CUDA events on 18 additional
-requests, six rounds per path. Across four requests in each OpenHands row of
+requests, six rounds per path (Fig.~\ref{fig:kernels}(b)). Across four requests in each OpenHands row of
 Table~\ref{tab:cross-domain}, verifying saved a mean 98.4, 116.9 and 134.0\,ms
 in upper layers, in table order. On six Retail requests (seven worker pairs),
 the corresponding saving was 4.4\,ms. Key realignment alone took about 2.9\,ms

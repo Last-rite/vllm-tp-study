@@ -62,12 +62,12 @@ sacrifices too much exact-prefix work.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{scheduler_threshold}
-\caption{\textbf{Moving pays only when the donor's saving exceeds the prefix it costs.}
-When an eligible donor beats the best ordinary route. Above the diagonal,
-local verifier savings cover the prefix cost of reaching that donor. Below it,
-ordinary prefill is faster in the model. When two donors clear the line, Joint chooses
-the larger vertical surplus. The point is the frozen prediction for the Pydantic turn.}
+\input{figures/fig_threshold}
+\caption{The break-even test of Eq.~\ref{eq:route}. Above the diagonal the predicted
+verifier saving $g_w$ covers the prefix cost $d_w$ of reaching the donor; below it,
+ordinary prefill is faster in the model. When two donors clear the line, Joint picks the
+larger surplus $g_w-d_w$. Points are the frozen predictions for the four integration-pilot
+turns; the filled point is the Pydantic turn of Fig.~\ref{fig:examples}(b).}
 \Description{The diagonal indicates equal predicted benefit and prefix cost. The
 observed dispatch input has a predicted local saving of 44.61 ms and a 7.34 ms prefix cost.}
 \label{fig:threshold}
@@ -105,13 +105,12 @@ or break a profitable donor tie.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{scheduler_history}
-\caption{\textbf{A better forecast is not a better choice between close donors.}
-On 146 held-out software tasks with two donors,
-adding the last failed fraction to context features improves the count forecast (left).
-Choosing the donor with the lower forecast nevertheless incurs more placement regret
-(right), the extra rows repaired relative to the better donor on the same request.
-Lower is better in each panel. The axes have different units and scales.}
+\input{figures/fig_history}
+\caption{A better forecast is not a better choice between close donors. On 146 held-out
+software tasks with two donors, adding the last failed fraction to the context features
+(a) lowers the failed-row forecast error, but (b) choosing the donor with the lower
+forecast repairs more rows than the better donor would have. Lower is better in both
+panels; whiskers are 95\% family-bootstrap intervals.}
 \Description{Mean absolute failed-row error falls from 55.95 to 42.19 per donor.
 Mean excess rows repaired when selecting a donor rise from 1.13 to 6.81 per request.}
 \label{fig:history}
