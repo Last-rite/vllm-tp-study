@@ -110,3 +110,27 @@ The replication requested 60 seconds. Accounting recorded 64 seconds, so its mea
 For the paper, this workload supports a narrow claim about skipping low-value verification on marginal short requests. A presence-only rule deserves a baseline row in a new study. Keep worker placement fixed while comparing the text gate, the presence-only gate and numerical feedback. Select new guides or real sessions before measuring latency, and record how often weak and strong historical failure rates both occur among marginal decisions. That contrast would tell us whether the numerical value improves routing beyond a single flag.
 
 The receiver now checkpoints each card after every 16 completed cases for future runs. The archived input checksums identify the receiver used for each reported allocation.
+
+## Why the support turns and coding-agent rereads produced different routing results
+
+The OpenHands study selected one real file-reread turn per issue. A repeated tool result could appear inside a long history, with later conversation or tool output following the matching text. Doc2Dial includes every user turn. Its prompt consists of the conversation through the new question, the full designated guide, and the assistant cue. In a continuing dialogue, ordinary prefix caching can reuse the opening conversation, while the repeated guide is a separate candidate for interior reuse. Matching the guide's tokens identifies a candidate. The verifier then measures which token positions can reuse their cached model state in the current context.
+
+| Frame | Median prompt tokens | Eligible interior donor on either worker | Of those, donor already on Dynamo's choice | Median rows accepted on an observed B verification |
+|---|---:|---:|---:|---:|
+| OpenHands rereads, 2,048-token span | 8,138 | 25/36 (69.4%) | 24/25 | 1,983/2,048, all 25 selections |
+| Doc2Dial, same 2,048-token span | 1,012 | 262/4,219 (6.2%) | 259/262 | 785/2,048, 134 observed selections |
+| Doc2Dial, 512-token span | 1,012 | 2,736/4,219 (64.9%) | 2,689/2,736 | 46/512, 1,281 observed selections |
+
+For Doc2Dial, the last column uses only turns where the neutral GPU replay happened to verify the worker and span B selected. It is descriptive of this subset. Across all 2,479 neutral 512-token verifications, the median was 35 accepted rows. Both workloads often had a donor on Dynamo's worker already. The difference is how much a change of worker could buy. On the coding frame, one switch acquired 1,995 usable rows in exchange for 32 fewer exact-prefix tokens and supplied 75% of the total gain. At 512 on Doc2Dial, B switched workers on 1,189 turns and gave up a strictly longer prefix 997 times. The median prefix given up across all switches was 32 tokens. Shortening the span provided many more text matches, but typically few accepted rows.
+
+To quantify the trade, let O be measured ordinary prefill time on the worker a policy chose, T its measured service time, and G = O − T the verification saving on that worker. The saving of policy Y over X equals (O_X − O_Y) + (G_Y − G_X). The means below use the original sampling weights over all 4,219 support turns. Positive numbers are milliseconds saved per arrival.
+
+| Contrast on Doc2Dial, 512 | Change due to worker choice with ordinary prefill | Change in verification saving on chosen worker | Net |
+|---|---:|---:|---:|
+| B over A+, changing placement while retaining the text estimator | −0.438 | −0.028 | −0.466 |
+| C over B, adding history | +0.007 | +0.067 | +0.074 |
+| C over A*, full policy against fixed eligible verification on Dynamo's worker | −0.431 | +0.221 | −0.210 |
+
+The ordinary control measures the consequence of the worker choice at its actual prefix split. It does not estimate a fixed price per lost prefix token. The history rule helped on support by skipping low-value verification, but its decision changed only 82 times. In the coding frame, the rule never changed an action and the measured gain came entirely from placement. These results concern immediate prefill service under matched idle cache states. The coding cohort was selected for rereads and its issue-bootstrap interval included zero. Prompt length, layout, domain, and selection differ between the studies, so this comparison cannot establish which one caused the difference in verifier acceptance.
+
+To reproduce the counts and timing decomposition from the repository root, run `python -m analysis.kv_docqa_pattern`. It reads only the existing decision records, verifier results, and population-weighted timing summaries. [Analysis](../analysis/kv_docqa_pattern.py) · [OpenHands issue-level results](KV_FOUR_ARM_SCALE.md)
