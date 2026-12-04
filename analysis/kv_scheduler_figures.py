@@ -146,24 +146,39 @@ def workload(root, path):
 
 
 def history(root, path):
-    """Fig. 4: forecast error improves, placement regret does not."""
+    """Fig. 4: forecast error improves, placement regret does not.
+
+    Classic systems-paper bar style: two panels (one per metric, since units
+    differ), black-outlined bars, hatching for the history model, 95% family
+    bootstrap intervals as capped error bars, and a shared legend on top.
+    """
     models = read(root / "overnight_residency/natural-count-primary.json")["groups"]
-    fig, axes = plt.subplots(1, 2, figsize=(COLUMN, 1.12), sharey=True,
-                             gridspec_kw={"wspace": .35})
-    for ax, metric, title, end, ticks, unit in [
-        (axes[0], "donor_error", "Donor forecast error", 74, [0, 30, 60], "rows / donor"),
-        (axes[1], "regret", "Placement regret", 9.4, [0, 4, 8], "rows / request"),
+    variants = [("metadata", "Context features", "#c9d3d6", None),
+                ("history", "+ last failed fraction", TEAL, "////")]
+    fig, axes = plt.subplots(1, 2, figsize=(COLUMN, 1.75), gridspec_kw={"wspace": .45})
+    for ax, metric, title, top, ticks in [
+        (axes[0], "donor_error", "(a) Forecast error\n(rows per donor)", 80, [0, 20, 40, 60, 80]),
+        (axes[1], "regret", "(b) Placement regret\n(rows per request)", 15, [0, 5, 10, 15]),
     ]:
-        for y, model, color in [(0, "metadata", "#81969c"), (1, "history", TEAL)]:
-            value = models[model][metric]["rows"]["mean"]
-            ax.barh(y, value, color=color, height=.55)
-            ax.text(value + end * .02, y, f"{value:.2f}", va="center", fontsize=7.5)
-        ax.set(ylim=(1.5, -.5), xlim=(0, end), xticks=ticks)
-        ax.set_xlabel(unit, labelpad=1)
-        ax.set_title(title, fontsize=8, weight="bold", pad=3, loc="left")
-        ax.spines["left"].set_visible(False)
-        ax.tick_params(axis="y", length=0, pad=3)
-    axes[0].set_yticks([0, 1], ["Context", "+ history"])
+        for x, (model, label, color, hatch) in enumerate(variants):
+            r = models[model][metric]["rows"]
+            lo, hi = r["family_bootstrap_95"]
+            ax.bar(x, r["mean"], width=.62, color=color, edgecolor=INK, linewidth=.7,
+                   hatch=hatch, label=label, zorder=2)
+            ax.errorbar(x, r["mean"], yerr=[[r["mean"] - lo], [hi - r["mean"]]], fmt="none",
+                        ecolor=INK, elinewidth=.8, capsize=2.5, capthick=.8, zorder=3)
+            ax.text(x, hi + top * .03, f"{r['mean']:.2f}", ha="center", va="bottom",
+                    fontsize=7.5, color=INK)
+        ax.set(xlim=(-.6, 1.6), ylim=(0, top), yticks=ticks, xticks=[])
+        ax.set_xlabel(title, fontsize=8, labelpad=3)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(True)
+        ax.tick_params(axis="y", direction="in", length=2.5)
+        ax.yaxis.grid(True, color="#d9dee0", lw=.5, zorder=0)
+        ax.set_axisbelow(True)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(.5, 1.06), ncol=2,
+               frameon=False, handlelength=1.6, handleheight=.9, columnspacing=1.4)
     save(fig, path)
 
 

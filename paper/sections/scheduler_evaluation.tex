@@ -257,9 +257,10 @@ conservative veto at the margin.
 \centering
 \includegraphics[width=\columnwidth]{scheduler_history}
 \caption{\textbf{History sharpens forecasts; the dispatcher uses it at the margin.} On 146
-held-out software tasks with two donors, adding the last failed fraction improves the
-failed-row forecast (left), while ranking close donors by it increases placement regret
-(right). Lower is better.}
+held-out software tasks with two donors, adding the donor's last failed fraction to the
+context features (a) lowers failed-row forecast error, but (b) ranking close donors by that
+forecast increases placement regret, the extra rows repaired relative to the better donor.
+Error bars are 95\% bootstrap intervals; lower is better.}
 \Description{Forecast error falls from 55.95 to 42.19 rows per donor; regret rises from 1.13
 to 6.81 rows per request.}
 \label{fig:history}
