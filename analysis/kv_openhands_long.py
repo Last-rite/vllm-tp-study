@@ -170,5 +170,205 @@ def screen():
     print("screened", len(rows), "donor-eligible arrivals at 24,576")
 
 
+SALT = "cross-domain-v1/openhands-long"
+CHANGED_CAP, DISAGREE_CAP, AGREE = 80, 20, 12
+BUDGET_CARD_S = 6 * 220          # six 6-minute jobs, both cards run every case
+
+
+def fresh_ms(n):                 # calibration job 516876: full fresh prefill, about linear
+    return 0.052 * n
+
+
+def verified_ms(n):              # calibration: verified prefill grows about quadratically
+    return 5.2e-6 * n * n
+
+
+def case_cost(n, acts):
+    """Card seconds of kv_scale_receiver.focal (service): qualify and setup, then five rounds."""
+    verify = sum(a % 2 for a in acts)
+    ordinary = len(acts) - verify
+    return (4 * fresh_ms(n) + verify * fresh_ms(n) + 5 * (ordinary * 0.5 * fresh_ms(n) + verify * verified_ms(n))) / 1000
+
+
+def quality_cost(n, acts):
+    """kv_scale_receiver quality mode: each action prefilled and decoded up to 256 tokens on one card."""
+    return len(acts) * (fresh_ms(n) / 1000 + 256 * 0.025) / 2
+
+
+def arms(r):
+    import analysis.kv_openhands_fresh_cpu as cpu
+
+    o = cpu.chosen(r)
+    n, F, pre = r["native"], o["fallback"], r["prefixes"]
+    G = 2 * n if F // 2 != n and pre[n] - pre[F // 2] >= 2048 else F
+    return dict(D0=2 * n, A_star=o["A_star"], A_plus=o["A_plus"], B=o["B"], C=o["C"], F=F, G=G)
+
+
+def population():
+    from hashlib import sha256
+    import analysis.kv_openhands_fresh_cpu as cpu
+    from analysis.kv_cache_residency import read
+
+    seen, _ = cpu.exclusion_sets()
+    issues = read(cpu.FULL)["issues"]
+    dev = set(sorted(issues, key=lambda i: sha256(f"cross-domain-v1/openhands/{i}".encode()).digest())
+              [: len(issues) // 5])
+    timed = {r["id"] for r in read(Path("results/kv/openhands_final/panel.json"))["rows"]}
+    out = {}
+    for limit, path in ((12288, cpu.PUB / "donor-decisions.json.gz"), (LIMIT, PUB / "donor-decisions-24576.json.gz")):
+        rows = private_rows(path)
+        out[limit] = (rows, [r for r in rows if r["issue"] not in dev | seen
+                             and f"{r['record']}/{r['turn']}" not in timed])
+    return out, dev, seen, timed
+
+
+def select(pool, shrink=1.0):
+    """Protocol classes and quotas (KV_OPENHANDS_LONG_PROTOCOL.md), lowest salted hash first with
+    at most one arrival per issue before any second; every quota multiplied by `shrink`."""
+    from collections import defaultdict
+    import analysis.kv_openhands_fresh_cpu as cpu
+    from analysis.kv_overnight_screen import fingerprint
+
+    def order(rs):
+        rs = sorted(rs, key=lambda r: fingerprint(SALT, r["record"], r["turn"]))
+        first, rest, seen = [], [], set()
+        for r in rs:
+            (rest if r["issue"] in seen else first).append(r)
+            seen.add(r["issue"])
+        return first + rest
+
+    classes = defaultdict(list)
+    for r in pool:
+        a = arms(r)
+        row = "common" if r["tokens"] <= 12288 else "new"
+        if a["A_plus"] != a["B"]:
+            classes["changed", row, cpu.mode_key(a["A_plus"], a["B"])].append(r)
+        if a["B"] != a["F"]:
+            classes["B!=F", row].append(r)
+        if a["B"] != a["G"]:
+            classes["B!=G", row].append(r)
+        if len({a[k] for k in ("A_star", "A_plus", "B", "F", "G")}) == 1:
+            classes["agree", row].append(r)
+    changed = {k: v for k, v in classes.items() if k[0] == "changed"}
+    total = sum(map(len, changed.values()))
+    quota = {}
+    for k, v in changed.items():
+        quota[k] = len(v) if total <= CHANGED_CAP else max(1, round(CHANGED_CAP * len(v) / total))
+    for name, cap in (("B!=F", DISAGREE_CAP), ("B!=G", DISAGREE_CAP), ("agree", AGREE)):
+        ks = [k for k in classes if k[0] == name]
+        n = sum(len(classes[k]) for k in ks)
+        for k in ks:
+            quota[k] = len(classes[k]) if n <= cap else max(1, round(cap * len(classes[k]) / n))
+    picked, members = {}, []
+    for k in sorted(classes):
+        take = min(len(classes[k]), max(1, int(quota[k] * shrink)))
+        chosen = order(classes[k])[:take]
+        members.append(dict(cls="/".join(k), size=len(classes[k]), taken=take, probability=take / len(classes[k])))
+        for r in chosen:
+            picked.setdefault((r["record"], r["turn"]), (r, []))[1].append("/".join(k))
+    return picked, members
+
+
+def panel():
+    import analysis.kv_openhands_fresh_cpu as cpu
+    from analysis.kv_long_agent_external import keep
+    from analysis.kv_selective_work import TAU
+    from analysis.kv_recurrence_inputs import token_hash
+
+    pops, dev, seen, timed = population()
+    # Uniform shrink, decided from lengths and action counts only.
+    shrink = 1.0
+    while True:
+        sel = {lim: select(pool, shrink) for lim, (_, pool) in pops.items()}
+        cost = 0.0
+        for picked, _ in sel.values():
+            for r, cls in picked.values():
+                acts = set(v for v in arms(r).values() if v is not None)
+                cost += case_cost(r["tokens"], acts)
+                if any(c.startswith("changed") for c in cls):
+                    cost += quality_cost(r["tokens"], acts)
+        if cost <= BUDGET_CARD_S or shrink < 0.05:
+            break
+        shrink *= 0.95
+    rows, packets = [], {}
+    for lim, (picked, members) in sel.items():
+        rows_all, _ = pops[lim]
+        draws = {(r["record"], r["turn"]): r["native"] for r in rows_all}
+        want = set(picked)
+        cases = {}
+
+        def capture(row, tokens, start, workers):
+            k = (row["record"], row["turn"])
+            if k in want:
+                assert picked[k][0] == row, k
+                a = {n: v for n, v in arms(row).items() if v is not None}
+                cases[k] = dict(id=f"{k[0]}/{k[1]}", native=row["native"], actions=a, tokens=tokens, start=start,
+                                length=2048, primary=any(c.startswith("changed") for c in picked[k][1]),
+                                workers=[dict(prefix=w["prefix"], origin=w["origin"]) for w in workers])
+
+        groups = private_rows(cpu.WORK / "clock.json.gz")
+        cpu.VIEWS = VIEWS if lim == LIMIT else Path("../kv-four-arm-work/openhands-fresh-cpu/views")
+        # Every native comes from the sealed draws; the 36 original controls (exact float equality,
+        # checked separately by kv_openhands_packet_rebuild) are not re-asserted here.
+        real = cpu.read
+        cpu.read = lambda p: dict(real(p), rows=[]) if Path(p) == cpu.OLD / "snapshots.json" else real(p)
+        for j, events in enumerate(groups):
+            if any((e["record"], e["turn"]) in want for e in events):
+                asyncio.run(cpu.replay((j, events, draws), capture))
+        cpu.read = real
+        assert set(cases) == want, (lim, len(cases), len(want))
+        packets[lim] = [cases[k] for k in sorted(want, key=lambda k: picked[k][0]["tokens"])]
+        for k in sorted(want):
+            r, cls = picked[k]
+            c = cases[k]
+            rows.append(dict(limit=lim, id=c["id"], issue=r["issue"], tool=r["tool"], tokens=r["tokens"],
+                             row="common" if r["tokens"] <= 12288 else "new", classes=cls, native=r["native"],
+                             actions=c["actions"], prefixes=r["prefixes"], target=token_hash(c["tokens"]),
+                             cost_card_s=round(case_cost(r["tokens"], set(c["actions"].values())), 2)))
+        rows.append(dict(limit=lim, strata=members))
+    seal = PUB / "panel.json"
+    keep(seal, dict(protocol=digest(Path("docs/KV_OPENHANDS_LONG_PROTOCOL.md")), shrink=round(shrink, 4),
+                    predicted_card_s=round(cost, 1), budget_card_s=BUDGET_CARD_S,
+                    development_issues=len(dev), excluded_issues=len(seen), previously_timed=len(timed),
+                    rows=rows))
+    # Jobs: cases in increasing length, cut when a job's predicted card time reaches 220 s.
+    jobs, cur, used = [], [], 0.0
+    for lim in sorted(packets):
+        for c in packets[lim]:
+            t = case_cost(len(c["tokens"]), set(c["actions"].values()))
+            if cur and (used + t > 220 or cur[0][0] != lim):
+                jobs.append(cur)
+                cur, used = [], 0.0
+            cur.append((lim, c))
+            used += t
+    jobs.append(cur)
+    plan = []
+    for k, job in enumerate(jobs):
+        f = WORK / "jobs" / f"service-{k}.json.gz"
+        atomic_json(f, dict(cases=[c for _, c in job], design=digest(seal), tau=TAU))
+        plan.append(dict(job=k, limit=job[0][0], cases=len(job), max_tokens=max(len(c["tokens"]) for _, c in job),
+                         predicted_card_s=round(sum(case_cost(len(c["tokens"]), set(c["actions"].values()))
+                                                    for _, c in job), 1), packet=digest(f)))
+    quality = [c for lim in sorted(packets) for c in packets[lim] if c["primary"]]
+    qjobs, cur, used = [], [], 0.0
+    for c in quality:
+        t = quality_cost(len(c["tokens"]), set(c["actions"].values()))
+        if cur and used + t > 220:
+            qjobs.append(cur)
+            cur, used = [], 0.0
+        cur.append(c)
+        used += t
+    if cur:
+        qjobs.append(cur)
+    for k, job in enumerate(qjobs):
+        f = WORK / "jobs" / f"quality-{k}.json.gz"
+        atomic_json(f, dict(cases=job, design=digest(seal), tau=TAU))
+        plan.append(dict(job=f"quality-{k}", cases=len(job), packet=digest(f),
+                         predicted_card_s=round(sum(quality_cost(len(c["tokens"]), set(c["actions"].values()))
+                                                    for c in job), 1)))
+    keep(PUB / "jobs.json", dict(panel=digest(seal), jobs=plan))
+    print(json.dumps(dict(shrink=shrink, predicted_card_s=cost, jobs=plan), indent=1))
+
+
 if __name__ == "__main__":
-    {"render": render, "check": check, "screen": screen}[sys.argv[1]]()
+    {"render": render, "check": check, "screen": screen, "panel": panel}[sys.argv[1]]()
