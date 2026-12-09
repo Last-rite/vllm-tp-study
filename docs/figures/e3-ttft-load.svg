@@ -20,67 +20,69 @@
 <text x="210.0" y="360" font-size="12" fill="#191919" text-anchor="middle">75%</text>
 <text x="210.0" y="375" font-size="10" fill="#666666" text-anchor="middle">1 seed</text>
 <text x="330.0" y="360" font-size="12" fill="#191919" text-anchor="middle">90%</text>
-<text x="330.0" y="375" font-size="10" fill="#666666" text-anchor="middle">4 seeds</text>
+<text x="330.0" y="375" font-size="10" fill="#666666" text-anchor="middle">8 seeds</text>
 <text x="210.0" y="394" font-size="11" fill="#666666" text-anchor="middle">Offered load (share of Local capacity)</text>
-<polyline points="90.0,234.4 210.0,216.1 330.0,117.2" fill="none" stroke="#257de0" stroke-width="2"/>
+<polyline points="90.0,234.4 210.0,216.1 330.0,85.2" fill="none" stroke="#257de0" stroke-width="2"/>
 <circle cx="90.0" cy="234.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 50% load: p50 98 ms</title></circle>
 <circle cx="210.0" cy="216.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 75% load: p50 115 ms</title></circle>
-<circle cx="330.0" cy="117.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 90% load: p50 206 ms</title></circle>
-<polyline points="90.0,243.9 210.0,222.3 330.0,150.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="330.0" cy="85.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 90% load: p50 236 ms</title></circle>
+<polyline points="90.0,243.9 210.0,222.3 330.0,132.5" fill="none" stroke="#f47230" stroke-width="2"/>
 <circle cx="90.0" cy="243.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 50% load: p50 89 ms</title></circle>
 <circle cx="210.0" cy="222.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 75% load: p50 109 ms</title></circle>
-<circle cx="330.0" cy="150.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 90% load: p50 175 ms</title></circle>
-<polyline points="90.0,244.4 210.0,225.1 330.0,129.0" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="330.0" cy="132.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 90% load: p50 192 ms</title></circle>
+<polyline points="90.0,244.4 210.0,225.1 330.0,100.8" fill="none" stroke="#00b894" stroke-width="2"/>
 <circle cx="90.0" cy="244.4" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 50% load: p50 89 ms</title></circle>
 <circle cx="210.0" cy="225.1" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 75% load: p50 106 ms</title></circle>
-<circle cx="330.0" cy="129.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 90% load: p50 195 ms</title></circle>
-<polyline points="90.0,242.9 210.0,218.5 330.0,120.7" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="330.0" cy="100.8" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 90% load: p50 221 ms</title></circle>
+<polyline points="90.0,242.9 210.0,218.5 330.0,93.7" fill="none" stroke="#f2a600" stroke-width="2"/>
 <circle cx="90.0" cy="242.9" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 50% load: p50 90 ms</title></circle>
 <circle cx="210.0" cy="218.5" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 75% load: p50 113 ms</title></circle>
-<circle cx="330.0" cy="120.7" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 90% load: p50 203 ms</title></circle>
-<text x="340.0" y="121.2" font-size="11" fill="#191919">206 <tspan fill="#666666">Local</tspan></text>
-<text x="340.0" y="135.2" font-size="11" fill="#191919">203 <tspan fill="#666666">Queue-aware ordinary</tspan></text>
-<text x="340.0" y="149.2" font-size="11" fill="#191919">195 <tspan fill="#666666">Queue-aware Joint</tspan></text>
-<text x="340.0" y="163.2" font-size="11" fill="#191919">175 <tspan fill="#666666">Joint</tspan></text>
+<circle cx="330.0" cy="93.7" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 90% load: p50 228 ms</title></circle>
+<text x="340.0" y="89.2" font-size="11" fill="#191919">236 <tspan fill="#666666">Local</tspan></text>
+<text x="340.0" y="103.2" font-size="11" fill="#191919">228 <tspan fill="#666666">Queue-aware ordinary</tspan></text>
+<text x="340.0" y="117.2" font-size="11" fill="#191919">221 <tspan fill="#666666">Queue-aware Joint</tspan></text>
+<text x="340.0" y="136.5" font-size="11" fill="#191919">192 <tspan fill="#666666">Joint</tspan></text>
 <text x="540" y="54" font-size="14" fill="#191919">Tail TTFT (p99)</text>
 <line x1="540" x2="840" y1="340.0" y2="340.0" stroke="#e7e7e7" stroke-width="1"/>
 <text x="532" y="344.0" font-size="11" fill="#666666" text-anchor="end">0</text>
-<line x1="540" x2="840" y1="272.5" y2="272.5" stroke="#e7e7e7" stroke-width="1"/>
-<text x="532" y="276.5" font-size="11" fill="#666666" text-anchor="end">200</text>
-<line x1="540" x2="840" y1="205.0" y2="205.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="532" y="209.0" font-size="11" fill="#666666" text-anchor="end">400</text>
-<line x1="540" x2="840" y1="137.5" y2="137.5" stroke="#e7e7e7" stroke-width="1"/>
-<text x="532" y="141.5" font-size="11" fill="#666666" text-anchor="end">600</text>
+<line x1="540" x2="840" y1="286.0" y2="286.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="532" y="290.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="540" x2="840" y1="232.0" y2="232.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="532" y="236.0" font-size="11" fill="#666666" text-anchor="end">400</text>
+<line x1="540" x2="840" y1="178.0" y2="178.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="532" y="182.0" font-size="11" fill="#666666" text-anchor="end">600</text>
+<line x1="540" x2="840" y1="124.0" y2="124.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="532" y="128.0" font-size="11" fill="#666666" text-anchor="end">800</text>
 <line x1="540" x2="840" y1="70.0" y2="70.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="532" y="74.0" font-size="11" fill="#666666" text-anchor="end">800</text>
+<text x="532" y="74.0" font-size="11" fill="#666666" text-anchor="end">1000</text>
 <text x="496" y="205.0" font-size="11" fill="#666666" transform="rotate(-90 496 205.0)" text-anchor="middle">ms</text>
 <text x="570.0" y="360" font-size="12" fill="#191919" text-anchor="middle">50%</text>
 <text x="570.0" y="375" font-size="10" fill="#666666" text-anchor="middle">1 seed</text>
 <text x="690.0" y="360" font-size="12" fill="#191919" text-anchor="middle">75%</text>
 <text x="690.0" y="375" font-size="10" fill="#666666" text-anchor="middle">1 seed</text>
 <text x="810.0" y="360" font-size="12" fill="#191919" text-anchor="middle">90%</text>
-<text x="810.0" y="375" font-size="10" fill="#666666" text-anchor="middle">4 seeds</text>
+<text x="810.0" y="375" font-size="10" fill="#666666" text-anchor="middle">8 seeds</text>
 <text x="690.0" y="394" font-size="11" fill="#666666" text-anchor="middle">Offered load (share of Local capacity)</text>
-<polyline points="570.0,233.2 690.0,159.7 810.0,76.0" fill="none" stroke="#257de0" stroke-width="2"/>
-<circle cx="570.0" cy="233.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 50% load: p99 317 ms</title></circle>
-<circle cx="690.0" cy="159.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 75% load: p99 534 ms</title></circle>
-<circle cx="810.0" cy="76.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 90% load: p99 782 ms</title></circle>
-<polyline points="570.0,218.1 690.0,140.9 810.0,74.1" fill="none" stroke="#f47230" stroke-width="2"/>
-<circle cx="570.0" cy="218.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 50% load: p99 361 ms</title></circle>
-<circle cx="690.0" cy="140.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 75% load: p99 590 ms</title></circle>
-<circle cx="810.0" cy="74.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 90% load: p99 788 ms</title></circle>
-<polyline points="570.0,230.1 690.0,147.5 810.0,106.0" fill="none" stroke="#00b894" stroke-width="2"/>
-<circle cx="570.0" cy="230.1" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 50% load: p99 326 ms</title></circle>
-<circle cx="690.0" cy="147.5" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 75% load: p99 571 ms</title></circle>
-<circle cx="810.0" cy="106.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 90% load: p99 693 ms</title></circle>
-<polyline points="570.0,235.8 690.0,149.8 810.0,89.4" fill="none" stroke="#f2a600" stroke-width="2"/>
-<circle cx="570.0" cy="235.8" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 50% load: p99 309 ms</title></circle>
-<circle cx="690.0" cy="149.8" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 75% load: p99 563 ms</title></circle>
-<circle cx="810.0" cy="89.4" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 90% load: p99 742 ms</title></circle>
-<text x="820.0" y="78.1" font-size="11" fill="#191919">788 <tspan fill="#666666">Joint</tspan></text>
-<text x="820.0" y="92.1" font-size="11" fill="#191919">782 <tspan fill="#666666">Local</tspan></text>
-<text x="820.0" y="106.1" font-size="11" fill="#191919">742 <tspan fill="#666666">Queue-aware ordinary</tspan></text>
-<text x="820.0" y="120.1" font-size="11" fill="#191919">693 <tspan fill="#666666">Queue-aware Joint</tspan></text>
+<polyline points="570.0,254.5 690.0,195.8 810.0,99.3" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="570.0" cy="254.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 50% load: p99 317 ms</title></circle>
+<circle cx="690.0" cy="195.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 75% load: p99 534 ms</title></circle>
+<circle cx="810.0" cy="99.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Local (Dynamo), 90% load: p99 891 ms</title></circle>
+<polyline points="570.0,242.5 690.0,180.7 810.0,107.4" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="570.0" cy="242.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 50% load: p99 361 ms</title></circle>
+<circle cx="690.0" cy="180.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 75% load: p99 590 ms</title></circle>
+<circle cx="810.0" cy="107.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Joint (submitted), 90% load: p99 861 ms</title></circle>
+<polyline points="570.0,252.1 690.0,186.0 810.0,118.0" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="570.0" cy="252.1" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 50% load: p99 326 ms</title></circle>
+<circle cx="690.0" cy="186.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 75% load: p99 571 ms</title></circle>
+<circle cx="810.0" cy="118.0" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Queue-aware Joint, 90% load: p99 822 ms</title></circle>
+<polyline points="570.0,256.6 690.0,187.9 810.0,106.7" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="570.0" cy="256.6" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 50% load: p99 309 ms</title></circle>
+<circle cx="690.0" cy="187.9" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 75% load: p99 563 ms</title></circle>
+<circle cx="810.0" cy="106.7" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Queue-aware ordinary, 90% load: p99 864 ms</title></circle>
+<text x="820.0" y="103.3" font-size="11" fill="#191919">891 <tspan fill="#666666">Local</tspan></text>
+<text x="820.0" y="117.3" font-size="11" fill="#191919">864 <tspan fill="#666666">Queue-aware ordinary</tspan></text>
+<text x="820.0" y="131.3" font-size="11" fill="#191919">861 <tspan fill="#666666">Joint</tspan></text>
+<text x="820.0" y="145.3" font-size="11" fill="#191919">822 <tspan fill="#666666">Queue-aware Joint</tspan></text>
 <line x1="16" x2="34" y1="416" y2="416" stroke="#257de0" stroke-width="3"/>
 <text x="40" y="420" font-size="12" fill="#191919">Local (Dynamo)</text>
 <line x1="150.8" x2="168.8" y1="416" y2="416" stroke="#f47230" stroke-width="3"/>

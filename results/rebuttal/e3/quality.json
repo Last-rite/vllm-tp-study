@@ -1,0 +1,50 @@
+{
+ "targets": 512,
+ "contracts": 32,
+ "dense_accuracy_targets": 0.44921875,
+ "verified_accuracy": 0.408203125,
+ "accuracy_difference": -0.041015625,
+ "discordant": {
+  "dense_right_verified_wrong": 45,
+  "verified_right_dense_wrong": 24,
+  "mcnemar_exact_p": 0.015432297453701269
+ },
+ "label_agreement": {
+  "k": 416,
+  "n": 512,
+  "rate": 0.8125,
+  "ci95": [
+   0.7759450497750124,
+   0.8453991422876429
+  ]
+ },
+ "first_token_agreement": {
+  "k": 439,
+  "n": 512,
+  "rate": 0.857421875,
+  "ci95": [
+   0.8240974859915124,
+   0.8865477013999451
+  ]
+ },
+ "first_token_disagreement_label_kept": 60,
+ "dense_accuracy_all": 0.4485294117647059,
+ "dense_requests": 544,
+ "accepted_rows": {
+  "median": 1540.0,
+  "p10": 1266.1
+ },
+ "gold_counts": [
+  289,
+  45,
+  178
+ ],
+ "jobs": [
+  "523703",
+  "523703"
+ ],
+ "devices": [
+  "5261d5b4-46b0-b8b4-f168-5354706fe212",
+  "63deefe3-683c-debd-1dfc-626bc9f09464"
+ ]
+}

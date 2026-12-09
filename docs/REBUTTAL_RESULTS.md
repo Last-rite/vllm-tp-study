@@ -8,7 +8,7 @@ timing.
 |---|---|---:|
 | E1 | Done: 3 baseline jobs plus 1 same-stack numerator retime | 17.055 |
 | E2 | CPU census done. Below the sealed GPU threshold, so the negative census is the result | 0 |
-| E3 | Labeled pilot done: calibration + M1–M5 on 2 H100s ([protocol](REBUTTAL_E3_PROTOCOL.md)); 1 failed job (OOM) | 30.805 |
+| E3 | Labeled pilot done: calibration + M1–M9 on 2 H100s, plus quality check ([protocol](REBUTTAL_E3_PROTOCOL.md)); 1 failed job (OOM) | 56.472 |
 | E4 | CPU sweep done; GPU job 523432 (250 s) done | 6.944 |
 | E5 | Feasibility finding: no common model, 3-GPU topology ([details](REBUTTAL_E5_FEASIBILITY.md)) | 0 |
 
@@ -68,6 +68,8 @@ This supports the workload-specific reading in the plan's first decision row.
 
 ## E3: client latency under load (two-H100 pilot)
 
+![Client TTFT p50 and p99 by arm against offered load](figures/e3-ttft-load.svg)
+
 **What ran.** Code: [runner](../harness/rebuttal_e3_live.py), [report](../analysis/rebuttal_e3_report.py),
 [report.json](../results/rebuttal/e3/report.json).
 - **System.** One Slurm job with 2 H100s, an open-loop Poisson client, and Dynamo 1.6.0
@@ -76,59 +78,98 @@ This supports the workload-specific reading in the plan's first decision row.
 - **Traffic.** All 1,037 question-first ContractNLI validation requests (61 contracts). Calibration
   used disjoint contracts: Local capacity 23.95 rps (job 523506).
 - **Jobs.**
-  - 90% load: 4 seeds × 4 arms in a Latin square (jobs 523513, 523523, 523530, 523534).
-  - 50% and 75%: one seed, 300 requests (job 523538).
+  - 90% load: **8 seeds** in two complete 4 × 4 Latin squares. Square 1 is M1–M4 (jobs
+    523513–523534) on one GPU pair. Square 2 is M6–M9 (jobs 523575–523697) on three other GPU pairs.
+    Square 2 was added after square 1 was seen ([protocol deviation 3](REBUTTAL_E3_PROTOCOL.md)).
+  - 50% and 75%: one seed with 300 requests (job 523538).
 - **Integrity.** Every block completed every request, and no block was skipped.
   - Release lateness p99 was at most 1.8 ms, and router plus decision p99 was at most 1.0 ms.
-  - About 11 observations per 90% block lie above the block's p99, so p99 is a pilot-level
-    statistic.
+  - About 11 observations per 90% block lie above the block's p99.
 
-**Client TTFT at 90% load (ms; mean over 4 seeds of each block's percentile).**
+**Client TTFT at 90% load (ms; mean over 8 seeds of each block's statistic).**
 
-| Arm | p50 | p95 | p99 | Mean | Verified share |
-|---|---:|---:|---:|---:|---:|
-| Local (Dynamo) | 206 | 642 | 782 | 256 | 0.23 |
-| Joint (submitted) | 175 | 526 | 788 | 218 | 0.49 |
-| Queue-aware Joint | 195 | 573 | 693 | 237 | 0.31 |
-| Queue-aware ordinary | 203 | 619 | 743 | 246 | 0.24 |
+| Arm | p50 | p95 | p99 | Mean | Mean queue wait | Mean service | Verified share |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Local (Dynamo) | 236 | 752 | 891 | 304 | 218 | 83.7 | 0.23 |
+| Joint (submitted) | **192** | **606** | 861 | **244** | **163** | **79.8** | 0.49 |
+| Queue-aware Joint | 221 | 679 | 822 | 279 | 194 | 82.7 | 0.30 |
+| Queue-aware ordinary | 228 | 730 | 864 | 291 | 206 | 83.5 | 0.23 |
 
-**Seed-paired differences at 90% (ms; t interval over 4 seeds).**
+**Seed-paired differences at 90% (ms).** Each cell gives the mean over 8 seeds, then the t interval
+in parentheses, then the number of seeds in which the first arm was lower.
 
-| Contrast | p50 | p95 | p99 | p99 per seed |
-|---|---:|---:|---:|---|
-| Joint − Local | **−31** (−51, −12) | −117 (−315, 81) | +6 (−206, 217) | −160, −38, +144, +76 |
-| Queue Joint − Joint | +20 (−9, 49) | +48 (−21, 116) | **−95** (−158, −31) | −36, −104, −115, −123 |
-| Queue Joint − queue ordinary | −8 (−20, 5) | −46 (−160, 67) | −49 (−171, 72) | −85, −71, +63, −105 |
+| Contrast | p50 | p95 | p99 | Mean |
+|---|---|---|---|---|
+| Joint − Local | **−44** (−58, −29) 8/8 | **−147** (−269, −24) 8/8 | −30 (−175, 115) 4/8 | **−59** (−95, −23) 8/8 |
+| Queue Joint − Joint | +29 (5, 54) 0/8 | +73 (−7, 154) 1/8 | −39 (−151, 73) 6/8 | +34 (10, 58) 0/8 |
+| Queue Joint − queue ordinary | −7 (−21, 8) 6/8 | −51 (−121, 19) 6/8 | −42 (−101, 17) 6/8 | −13 (−36, 10) 6/8 |
+| Queue Joint − Local | −14 (−34, 6) 6/8 | −73 (−146, −1) 6/8 | −69 (−141, 3) 6/8 | −25 (−55, 5) 7/8 |
+
+An 8/8 sign count has an exact two-sided p of 0.008. A 6/8 count has 0.29.
 
 **What this answers.**
-- **The submitted Joint rule lowers the median, not the tail.** At 90% load it lowers median TTFT
-  by 31 ms and mean TTFT by 38 ms, consistently across all 4 seeds. Its p99 is not distinguishable
-  from Local: 2 seeds are better and 2 worse. At 50% and 75% (one seed), Joint's p95 and p99 are
-  35–56 ms worse than Local's.
-- **The rule needs a queue term at high load.** Adding the queue term trades median for tail. It
-  lowers p99 relative to Joint in all 4 seeds (−95 ms) and raises p50 by about 20 ms (interval
-  includes 0). Against ordinary placement with the same queue estimates, queue-aware Joint is lower
-  in 3 of 4 seeds at p95 and p99, but the interval includes 0.
-- **Verified service is much smaller than predicted on this workload.** Paired by request against
-  ordinary runs of the same request in the same job (3,545 verified runs):
-  - the actual saving is 14.1 ms on average (median 19.7; 10th/90th percentile −2.5 / 27.1);
-  - the frozen scorer's predicted saving is 34.0 ms;
-  - prediction and outcome correlate at −0.73;
-  - 12.6% of verified runs were slower than ordinary.
+- **A busy donor does not attract excess work.** Joint sent 49–51% of requests to each worker.
+  Mean per-GPU occupancy was 0.85 against Local's 0.89, and the two GPUs differed by 0.02 on
+  average.
+- **Joint improves the body of the distribution under load, robustly.** At 90% load the submitted
+  Joint lowers p50 by 44 ms, p95 by 147 ms and mean TTFT by 59 ms, in all 8 seeds.
+  - The mechanism is queueing amplification. Mean service fell only 3.9 ms (4.7%), but at 89%
+    occupancy mean queue wait fell 55 ms (218 → 163).
+  - So a small per-request saving (E1: 0.45% of Local prefill on the OpenHands workload) becomes a
+    visible latency gain near saturation on a donor-dense workload.
+- **p99 is not resolved at this pilot size, and the square-1 queue result did not replicate.**
+  - Joint vs Local at p99 splits 4/8.
+  - In square 1, queue-aware Joint lowered p99 against Joint in 4 of 4 seeds (−95 ms). In square 2
+    it did so in 2 of 4. Pooled, the difference is −39 ms (−151, 73).
+  - The queue term costs median latency (+29 ms, 0/8 lower), because it verifies less.
+  - Against Local, queue-aware Joint is lower at p95 and p99 in 6 of 8 seeds, with intervals
+    reaching 0.
+  - We therefore do **not** claim a p99 gain for either rule. Seed 73107's arrival schedule alone
+    gives every arm a p99 of 1.1–1.4 s, which shows how much a single schedule moves the tail.
+- **The scorer is miscalibrated here** (square 1, 3,545 verified runs paired with ordinary runs of
+  the same request).
+  - The actual saving is 14.1 ms on average (median 19.7), against a predicted 34.0 ms.
+  - Prediction and outcome correlate at −0.73, and 12.6% of verified runs were slower.
+  - The cost model fitted on agent traces does not transfer to prefix-free question-first documents.
+    The decision rule still helps the median because most verified runs do save time.
+- **Eviction.** Local, queue-aware Joint and queue-aware ordinary each had 93–101 verify decisions
+  (over 8 blocks) whose donor was evicted before the request ran, so those requests ran ordinary.
+  Joint had none.
 
-  The scorer was fitted on agent traces with prefix context. It is miscalibrated for question-first
-  documents with no prefix, which helps explain why verifying about half of the requests (Joint)
-  did not cut the tail.
-- **First token.** The first token of a verified run matched the ordinary first token of the same
-  request in 80–85% of cases per block. This is a sanity count, not a task-quality metric.
-- **Eviction.** Local and queue-aware ordinary had 7–16 verify decisions per block whose donor was
-  evicted before the request ran. Joint had none.
+**Quality check: verified reuse costs task accuracy here** (job 523703, 2.528 SU;
+[quality.json](../results/rebuttal/e3/quality.json)).
+- **Population.** 512 targets in the 32 span-bearing contracts. Each target's donor is a sibling
+  request of the same contract. The executor, tau and span are those of the live runs. The A/B/C
+  label is read out with the frozen cue and scored against the SCROLLS gold label.
+
+| | Dense | Verified |
+|---|---:|---:|
+| Label accuracy (512 targets) | 44.9% | 40.8% |
+| Paired: dense right, verified wrong / reverse | 45 | 24 |
+
+- **Accuracy and agreement.**
+  - Verified reuse lowers accuracy by 4.1 points (McNemar exact p = 0.015).
+  - Labels agree in 81.3% of targets (95% CI 77.6–84.5%), and first tokens in 85.7% (82.4–88.7%).
+  - Accepted rows have a median of 1,540 of 2,048.
+- **The flips are symmetric.** The predicted label distribution is unchanged (277/76/159 dense vs
+  274/78/160 verified), and agreement does not depend on the accepted-row count. Agreement per
+  contract ranges from 0.44 to 1.0 (median 0.84).
+- **Caveat on the baseline.** Dense accuracy is itself low: the majority class is 56%, so the
+  zero-shot readout is weak.
+- **Likely cause.** In question-first prompts, the donor's document KV was computed after a
+  *different* hypothesis. The verifier accepts most rows even though they carry the wrong question
+  context. This is the known failure mode of position-independent reuse when the preceding text
+  differs.
+- **Consequence for the rebuttal.** The E3 latency gains on this workload come with a measurable
+  quality cost. A deployment would need a stricter tau or a hypothesis-aware check, which would
+  shrink the verified share and the latency gain. The paper's OpenHands setting reuses tool outputs
+  whose preceding context matches more closely. Its quality there was established separately; it
+  is not tested by this workload.
 
 **Limits.**
 - Two GPUs with a batch size of 1 and a single output token.
-- The workload is not the paper's OpenHands traces; it was chosen because it has dense in-request
-  donors.
-- 4 seeds at 90% and 1 seed at the lower loads.
+- The workload is ContractNLI rather than the paper's OpenHands traces.
+- 8 seeds at 90% and 1 seed at the lower loads.
 - No four- or eight-GPU tails.
 
 ## E4: span length and cache capacity
