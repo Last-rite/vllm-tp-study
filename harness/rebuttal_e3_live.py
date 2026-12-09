@@ -67,70 +67,73 @@ def worker(rank, inbox, outbox, sim):
             empty = lambda: DynamicCache(config=model.config)  # noqa: E731
         bank = OrderedDict()   # key -> dict(kv, probe, origin, last)
         uuid = None if sim else str(torch.cuda.get_device_properties(0).uuid)
-        outbox.put(dict(type="ready", rank=rank, uuid=uuid))
-        while True:
-            msg = inbox.get()
-            if msg is None:
-                break
-            if msg[0] == "reset":
-                bank.clear()
-                if not sim:
-                    torch.cuda.empty_cache()
-                outbox.put(dict(type="reset", rank=rank))
-                continue
-            _, tag, rid, verify = msg
-            r = reqs[rid]
-            begin = now_ns()
-            entry = bank.get(r["key"]) if verify else None
-            evicted_before_run = bool(verify and entry is None)
-            accepted = None
-            if sim:
-                time.sleep(service(r, entry is not None) / 1000)
-                token = 0
-                cache = None
-            elif entry is not None:
-                e = dict(tokens=r["tokens"], start=r["start"], length=n_span)
-                origin = dict(start=entry["origin_start"])
-                lg, cache, scores = verified(model, e, origin, (entry["kv"], entry["probe"]), empty(), tau)
-                token = int(lg.argmax())
-                torch.cuda.synchronize()
-                accepted = int((scores <= tau).sum())
-            else:
-                lg, cache = forward(model, r["tokens"])
-                token = int(lg.argmax())
-                torch.cuda.synchronize()
-            end = now_ns()
-            outbox.put(dict(type="finish", rank=rank, tag=tag, rid=rid, start=begin, end=end, token=token,
-                            verified=entry is not None, evicted_before_run=evicted_before_run, accepted=accepted))
-            # completion-visible donor bank update (after the first token is returned)
-            update = None
-            if r["key"] is not None:
-                if entry is not None:
-                    entry["last"] = rid
-                    bank.move_to_end(r["key"])
-                    update = dict(op="use", key=r["key"], last=rid)
-                elif r["key"] in bank:
-                    bank.move_to_end(r["key"])
-                    update = dict(op="touch", key=r["key"])
+        # Same as the E1 receiver (card_work is @torch.inference_mode): no autograd state.
+        import contextlib
+        with contextlib.nullcontext() if sim else torch.inference_mode():
+            outbox.put(dict(type="ready", rank=rank, uuid=uuid))
+            while True:
+                msg = inbox.get()
+                if msg is None:
+                    break
+                if msg[0] == "reset":
+                    bank.clear()
+                    if not sim:
+                        torch.cuda.empty_cache()
+                    outbox.put(dict(type="reset", rank=rank))
+                    continue
+                _, tag, rid, verify = msg
+                r = reqs[rid]
+                begin = now_ns()
+                entry = bank.get(r["key"]) if verify else None
+                evicted_before_run = bool(verify and entry is None)
+                accepted = None
+                if sim:
+                    time.sleep(service(r, entry is not None) / 1000)
+                    token = 0
+                    cache = None
+                elif entry is not None:
+                    e = dict(tokens=r["tokens"], start=r["start"], length=n_span)
+                    origin = dict(start=entry["origin_start"])
+                    lg, cache, scores = verified(model, e, origin, (entry["kv"], entry["probe"]), empty(), tau)
+                    token = int(lg.argmax())
+                    torch.cuda.synchronize()
+                    accepted = int((scores <= tau).sum())
                 else:
-                    s = r["start"]
-                    if sim:
-                        kv = probe = None
+                    lg, cache = forward(model, r["tokens"])
+                    token = int(lg.argmax())
+                    torch.cuda.synchronize()
+                end = now_ns()
+                outbox.put(dict(type="finish", rank=rank, tag=tag, rid=rid, start=begin, end=end, token=token,
+                                verified=entry is not None, evicted_before_run=evicted_before_run, accepted=accepted))
+                # completion-visible donor bank update (after the first token is returned)
+                update = None
+                if r["key"] is not None:
+                    if entry is not None:
+                        entry["last"] = rid
+                        bank.move_to_end(r["key"])
+                        update = dict(op="use", key=r["key"], last=rid)
+                    elif r["key"] in bank:
+                        bank.move_to_end(r["key"])
+                        update = dict(op="touch", key=r["key"])
                     else:
-                        span = slice(s, s + n_span)
-                        kv = {}
-                        for i in range(FIRST_UPPER, len(model.model.layers)):
-                            k, v = layer_kv(cache, i)
-                            kv[i] = k[0, :, span, :].clone(), v[0, :, span, :].clone()
-                        _, pv = layer_kv(cache, FIRST_UPPER - 1)
-                        probe = pv[0, :, span, :].float().clone()
-                    bank[r["key"]] = dict(kv=kv, probe=probe, origin=rid, origin_start=s, last=None)
-                    gone = None
-                    if len(bank) > SLOTS:
-                        gone, _ = bank.popitem(last=False)
-                    update = dict(op="insert", key=r["key"], origin=rid, evicted=gone)
-            del cache
-            outbox.put(dict(type="bank", rank=rank, tag=tag, rid=rid, update=update, done=now_ns()))
+                        s = r["start"]
+                        if sim:
+                            kv = probe = None
+                        else:
+                            span = slice(s, s + n_span)
+                            kv = {}
+                            for i in range(FIRST_UPPER, len(model.model.layers)):
+                                k, v = layer_kv(cache, i)
+                                kv[i] = k[0, :, span, :].clone(), v[0, :, span, :].clone()
+                            _, pv = layer_kv(cache, FIRST_UPPER - 1)
+                            probe = pv[0, :, span, :].float().clone()
+                        bank[r["key"]] = dict(kv=kv, probe=probe, origin=rid, origin_start=s, last=None)
+                        gone = None
+                        if len(bank) > SLOTS:
+                            gone, _ = bank.popitem(last=False)
+                        update = dict(op="insert", key=r["key"], origin=rid, evicted=gone)
+                del cache
+                outbox.put(dict(type="bank", rank=rank, tag=tag, rid=rid, update=update, done=now_ns()))
     except BaseException:
         outbox.put(dict(type="error", rank=rank, detail=traceback.format_exc()))
         raise

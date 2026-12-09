@@ -96,3 +96,12 @@ block, compared within seed. Contrasts are 2 vs 1, 3 vs 2 and 3 vs 4.
 Intervals are run-paired across the four seeds. The number of observations above the 99th
 percentile is stated, about 10 per block. The pilot cannot establish p99 differences smaller than
 the between-seed spread.
+
+## Deviations
+
+1. **Calibration job 523498 (0.5 SU, 18 s): FAILED, CUDA OOM on the first ordinary prefill.**
+   - Cause: the worker loop ran without `torch.inference_mode`, which the E1 receiver applies to
+     `card_work`.
+   - Fix: the loop now runs under `torch.inference_mode` and is otherwise unchanged. No timing was
+     produced, so no design value changed.
+   - Confirmed in that run: Dynamo loaded on nano5, and the workers ran on distinct GPUs.
