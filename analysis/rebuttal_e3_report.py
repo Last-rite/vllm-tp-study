@@ -51,7 +51,7 @@ def main():
     raw = PUB / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     blocks, jobs, skipped = [], [], []
-    for j in range(1, 6):
+    for j in range(1, 10):
         d = JOBS / f"rebuttal-e3-m{j}"
         f = d / "out" / "live-result.json"
         if not f.exists():

@@ -121,3 +121,9 @@ the between-seed spread.
    - **Verified service.** In this run it was only about 10–14 ms below O(n), against the
      frozen-predicted 14–20 ms (5 steady-state requests). In the capacity runs, all arrivals were at
      t = 0, so almost no donor was visible at decision time (verified share 1.2% and 0.2%).
+3. **Extension, decided after M1–M5 and before any further timing.**
+   - **What was added.** A second complete Latin square at 90% load: seeds 73106–73109, jobs M6–M9.
+     Each job reuses M1–M4's design, runner, calibration and warm-up unchanged.
+   - **Why.** To narrow the seed-paired intervals.
+   - **How it is reported.** All eight 90% seeds are pooled. The four-seed result from M1–M4 is also
+     reported as first observed, so the extension cannot hide it.

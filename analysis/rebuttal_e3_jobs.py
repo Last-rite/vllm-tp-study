@@ -22,6 +22,7 @@ ARMS = ("local", "joint", "qjoint", "qord")
 LATIN = (("local", "joint", "qjoint", "qord"), ("joint", "qord", "local", "qjoint"),
          ("qjoint", "local", "qord", "joint"), ("qord", "qjoint", "joint", "local"))
 SEEDS = (73101, 73102, 73103, 73104)
+EXTRA_SEEDS = (73106, 73107, 73108, 73109)   # second complete Latin square at 90% (M6-M9)
 BUDGET_S = 285
 
 
@@ -140,14 +141,15 @@ def fit():
     print(json.dumps(out, indent=1))
 
 
-def measure():
+def measure(extend=False):
     from analysis.kv_cache_residency import digest
     cal = json.loads((PUB / "calibration.json").read_text())
     src = inputs()["measure"]
     cap = cal["capacity_mean_rps"]
     design = digest(PUB / "calibration.json")
     n = len(src["requests"])
-    for j, (seed, order) in enumerate(zip(SEEDS, LATIN)):
+    seeds, first = (EXTRA_SEEDS, 6) if extend else (SEEDS, 1)
+    for j, (seed, order) in enumerate(zip(seeds, LATIN)):
         p = base(src)
         add_warm(p)
         p["service_fit"] = cal["service_fit"]
@@ -158,7 +160,9 @@ def measure():
         est = arr[-1] / 1e9 + 8
         p["blocks"] = [dict(label=f"s{seed}-90-{a}", arm=a, seed=seed, load=0.9, rate=rate, stream=stream,
                             arrival_ns=arr, drain_s=40, estimate_s=est) for a in order]
-        write(f"rebuttal-e3-m{j + 1}", p, design)
+        write(f"rebuttal-e3-m{j + first}", p, design)
+    if extend:
+        return
     p = base(src)
     add_warm(p)
     p["service_fit"] = cal["service_fit"]
@@ -176,4 +180,5 @@ def measure():
 
 
 if __name__ == "__main__":
-    {"calibrate": calibrate, "fit": fit, "measure": measure}[sys.argv[1]]()
+    {"calibrate": calibrate, "fit": fit, "measure": measure,
+     "extend": lambda: measure(extend=True)}[sys.argv[1]]()
