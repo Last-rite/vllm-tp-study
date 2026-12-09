@@ -1,0 +1,25 @@
+{
+ "name": "rebuttal-e4",
+ "gpus": 2,
+ "minutes": 6,
+ "timeout_s": 340,
+ "files": {
+  "kv_anchor_attention.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_anchor_attention.py",
+  "kv_cumulative_prefix.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_cumulative_prefix.py",
+  "kv_executor.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_executor.py",
+  "kv_four_arm_quality.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_four_arm_quality.py",
+  "kv_full_prefix_precision.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_full_prefix_precision.py",
+  "kv_matched_prefix_service.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_matched_prefix_service.py",
+  "kv_packed_prefill.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_packed_prefill.py",
+  "kv_scale_receiver.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_scale_receiver.py",
+  "kv_stock_decode_repeat.py": "/home/nasalin/kv-exec-work/calibration-24k/src/kv_stock_decode_repeat.py",
+  "kv_breakdown_receiver.py": "/home/nasalin/kv-exec-work/rebuttal-e4/kv_breakdown_receiver.py",
+  "breakdown.json.gz": "/home/nasalin/kv-exec-work/rebuttal-e4/breakdown.json.gz"
+ },
+ "entry": "kv_breakdown_receiver.py",
+ "outputs": [
+  "breakdown-0.json",
+  "breakdown-1.json"
+ ],
+ "max_su": 10.0
+}

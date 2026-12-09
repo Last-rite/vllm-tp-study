@@ -1,0 +1,85 @@
+# Rebuttal experiments: results so far (2026-12-09)
+
+Plan: [REBUTTAL_EXPERIMENT_PLAN.md](../REBUTTAL_EXPERIMENT_PLAN.md). Execution plan and rules:
+[REBUTTAL_EXECUTION_PLAN.md](REBUTTAL_EXECUTION_PLAN.md). Every panel was sealed in Git before its
+timing.
+
+| Exp | Status | SU |
+|---|---|---:|
+| E1 | Blocked: the frozen 192-turn panel and its sampler are not in the repository ([issue draft](REBUTTAL_ISSUE_DRAFT.md)) | 0 |
+| E2 | CPU census done. Below the sealed GPU threshold, so the negative census is the result | 0 |
+| E3 | Not started: scope question open (pilot only under the 6-minute rule) | 0 |
+| E4 | CPU sweep done; GPU job 523432 (250 s) done | 6.944 |
+| E5 | Feasibility finding: no common model, 3-GPU topology ([details](REBUTTAL_E5_FEASIBILITY.md)) | 0 |
+
+## E2: independent sibling attempts (Nebius SWE-agent)
+
+[Protocol](REBUTTAL_E2_PROTOCOL.md) · `results/rebuttal/e2/`
+
+- Census: 80,036 trajectories and 3,591 issues. 382 issues were excluded (truncation study 282,
+  OpenHands 107). That leaves 641 development issues and 2,568 held-out issues; 3,004 held-out
+  issue × configuration pairs have 2 or more attempts.
+- Screened sample: 600 pairs (584 issues, 1,197 trajectories). Of 34,925 arrivals, 18,888 are
+  admitted at 12,288. Only **59** turns hold a 2,048-token observation window. The 512-token
+  discovery count is 4,838.
+
+| Scenario | Admitted | Donor-eligible (issues) | Joint ≠ Local | Joint ≠ Guard | Guard ≠ Local | Remote-only donors |
+|---|---:|---:|---:|---:|---:|---:|
+| First attempt | 9,544 | 0 (0) | 0 | 0 | 0 | 0 |
+| Two attempts | 18,888 | 3 (3) | 1 (0.05 per 1,000) | 1 | 2 | 2 |
+
+The sealed rule needed at least 30 Joint ≠ Local disagreements across at least 15 issues, so no
+GPU panel was drawn. The SWE-agent observations in this release rarely reach 2,048 tokens. The
+result is a negative census, and per the plan no enriched replay is presented as this workload.
+This supports the workload-specific reading in the plan's first decision row.
+
+## E4: span length and cache capacity
+
+Code: [sweep](../analysis/rebuttal_e4_sweep.py), [report](../analysis/rebuttal_e4_report.py),
+[panel](../analysis/rebuttal_e4_panel.py) and [GPU report](../analysis/rebuttal_e4_gpu.py). Data:
+`results/rebuttal/e4/`.
+
+**CPU over all 41,148 admitted turns.** The setting of 2,048 tokens with 32,768 + 32,768 reproduces
+the archived 310 donor rows and decisions exactly. A tool-response start is now kept whenever
+span + 32 tokens fit; the original renderer kept one only when 2,080 fit.
+
+| Setting | Span candidates | Donor rows | Joint ≠ Local (issues) | Joint ≠ Guard | Joint ≠ F | Change vs submitted |
+|---|---:|---:|---:|---:|---:|---|
+| 512, 64 slots | 5,807 | 542 | 205 (184) | 31 | 73 | +232 donor rows, +58 disagreements, none lost or flipped |
+| 1,024, 32 slots | 3,661 | 394 | 164 (151) | 8 | 43 | +84 donor rows, +17 disagreements |
+| **2,048, 16 slots (submitted)** | 2,854 | 310 | 147 (137) | 9 | 29 | — |
+| 4,096, 8 slots | 1,741 | 190 | 91 (85) | 9 | 14 | −120 donor rows, −56 disagreements |
+| 2,048 at 192,000 + 192,000 (93 slots) | 2,854 | 309 | 147 (137) | 9 | 28 | 0 actions changed; 8 geometry changes, 1 donor lost |
+| 2,048 at 192,000 prefix + 32,768 interior | 2,854 | 309 | 147 (137) | 9 | 28 | same as the row above |
+| 2,048 at 32,768 prefix + 192,000 interior | 2,854 | 310 | 147 (137) | 9 | 29 | identical to submitted |
+
+- The fixed 16-slot supplement differs by at most 2 disagreements at any span.
+- No 2,048 disagreement changes direction at any setting.
+- Of the 53 timed OpenHands-final snapshots, 49 keep their geometry and actions under the large
+  cache.
+
+**GPU, job 523432.** This is service attribution with mean CUDA-event ms over 6 rounds (both cards).
+Move − stay is verified prefill on the donor worker minus ordinary prefill on the native worker. A
+positive value means moving is slower.
+
+| Span | Local donor (no loss) | Forfeit / span ≤ 0.5 | Larger forfeit | Largest forfeit |
+|---|---|---|---|---|
+| 512 | −29, −26 | −28 (0.00), −24 (0.19) | +87 (2.72), +94 (3.41) | +287 (7.38), +140 (4.44) |
+| 1,024 | −64, −55 | −60 (0.00), −52 (0.09) | +53 (1.36), +64 (1.70) | +255 (3.69), +110 (2.22) |
+| 2,048 | −119, −111 | −119 (0.00), −107 (0.05) | −8 (0.68), +3 (0.85) | +195 (1.84), +46 (1.11) |
+| 4,096 | −249, −213 | −230 (0.00), −217 (0.02) | −134 (0.34), −111 (0.43) | +99 (0.92), −76 (0.56) |
+
+The same 8 requests appear at every span. The forfeited prefix divided by span is in parentheses.
+
+- The verified saving scales with span: about 27, 58, 114 and 230 ms when nothing is forfeited.
+- Across all four spans, moving switches from a gain to a loss when the forfeited prefix is close
+  to one span length (0.7–0.9 × span at 2,048 and 4,096). That is the Guard's rule.
+- There are 2 requests per cell, so this is a descriptive curve, not a fitted threshold. The region
+  just above 1 × span is covered only at 2,048 (1.11).
+
+**Large-cache rows.** The 8 donor rows whose geometry changes under 192,000 + 192,000 were retimed
+with the new geometry. The 3 that are Joint ≠ Local disagreements still save 122, 112 and 103 ms
+against Local. The other 5 are agreements, with 0 difference. Their absolute times come from the
+breakdown receiver, not the archived timing protocol. The per-admitted-turn mean at 192,000 needs
+the original estimator's weights (`replay_evidence.py`, not available), so it is not recomputed
+here. The action table is unchanged, so only these 3 rows' timings move.
