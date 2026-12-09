@@ -352,6 +352,35 @@ async def serial_service(packet, inboxes, outbox, spec):
     return dict(label=spec["label"], kind="serial", rows=rows)
 
 
+async def acks(outbox):
+    got = 0
+    while got < 2:
+        m = outbox.get(timeout=60)
+        if m["type"] == "error":
+            raise RuntimeError(m["detail"])
+        got += m["type"] == "reset"
+
+
+async def warm(steps, inboxes, outbox):
+    """Untimed warm-up on calibration-contract requests through the measured code path: per worker,
+    ordinary prefills (which fill the donor bank) followed by verified prefills from that bank.
+    The parent sends each step only after the previous step's bank update, so donors are visible."""
+    rows = []
+    for rid, verify in steps:
+        for w in (0, 1):
+            inboxes[w].put(("run", "warm", rid, verify))
+        got = 0
+        while got < 4:
+            m = outbox.get(timeout=60)
+            if m["type"] == "error":
+                raise RuntimeError(m["detail"])
+            if m["type"] == "finish":
+                assert m["verified"] == bool(verify), m
+                rows.append(dict(rid=rid, worker=m["rank"], verified=m["verified"], ms=(m["end"] - m["start"]) / 1e6))
+            got += 1
+    return rows
+
+
 async def parent(sim):
     packet = load_packet()
     if Path("dynamo.tgz").exists() and not Path("dynamo").exists():
@@ -383,6 +412,11 @@ async def parent(sim):
                 raise RuntimeError(m)
             result["workers"].append(m)
         result["load_s"] = time.monotonic() - t_start
+        if packet.get("warm"):
+            result["warm"] = await warm(packet["warm"], inboxes, outbox)
+            for q in inboxes:
+                q.put(("reset",))
+            await acks(outbox)
         for spec in packet["blocks"]:
             if time.monotonic() - t_start + spec["estimate_s"] > budget:
                 result["skipped"].append(spec["label"])
@@ -400,12 +434,7 @@ async def parent(sim):
             svc.shutdown()
             for q in inboxes:
                 q.put(("reset",))
-            acks = 0
-            while acks < 2:
-                m = outbox.get(timeout=60)
-                if m["type"] == "error":
-                    raise RuntimeError(m["detail"])
-                acks += m["type"] == "reset"
+            await acks(outbox)
             result["blocks"].append(res)
             save(result)
             print("block", spec["label"], res.get("completed", len(res["rows"])), f"{res['wall_s']:.1f}s", flush=True)

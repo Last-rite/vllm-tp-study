@@ -105,3 +105,19 @@ the between-seed spread.
    - Fix: the loop now runs under `torch.inference_mode` and is otherwise unchanged. No timing was
      produced, so no design value changed.
    - Confirmed in that run: Dynamo loaded on nano5, and the workers ran on distinct GPUs.
+2. **Calibration job 523506 (1.694 SU, 61 s): completed.**
+   - Serial ordinary: medians of 72.4 and 75.3 ms. Local capacity: 24.0 and 23.9 rps, mean 23.95.
+   - **Warm-up deviation.** The first request on each worker carried CUDA warm-up (about 220 ms
+     extra). The first verified request did as well (171 and 150 ms, against about 75–79 ms at
+     steady state).
+     - The fit therefore drops the first serial request per worker: n = 178, RMSE 4.4 ms instead of
+       24 ms.
+     - The capacity runs keep these two requests, which understates capacity by about 2%. Nominal
+       loads are therefore slightly conservative.
+   - **Missing warm requests.** The runner did not perform the warm requests this protocol
+     promised. The measurement jobs now run an untimed warm-up on one calibration contract before
+     the first block, through the measured code path: two ordinary prefills of different lengths,
+     one span origin, and three verified targets. The banks are then cleared.
+   - **Verified service.** In this run it was only about 10–14 ms below O(n), against the
+     frozen-predicted 14–20 ms (5 steady-state requests). In the capacity runs, all arrivals were at
+     t = 0, so almost no donor was visible at decision time (verified share 1.2% and 0.2%).

@@ -42,6 +42,25 @@ def base(part):
                 tau=TAU, span=2048, budget_s=BUDGET_S)
 
 
+def add_warm(p):
+    """Append untimed warm-up requests from one calibration contract (disjoint from the measured
+    contracts): a long and a short ordinary prefill, then one span origin and three verified targets."""
+    from analysis.kv_overnight_screen import fingerprint
+    cal = inputs()["calibrate"]["requests"]
+    by = {}
+    for r in cal:
+        if r["key"]:
+            by.setdefault(r["key"], []).append(r)
+    key = min((k for k, v in by.items() if len(v) >= 4), key=lambda k: fingerprint("rebuttal-v1/e3-warm", k))
+    group = by[key][:4]
+    plain = sorted((r for r in cal if r["key"] is None), key=lambda r: len(r["tokens"]))
+    extra = [plain[-1], plain[len(plain) // 2]]
+    base_i = len(p["requests"])
+    for r in extra + group:
+        p["requests"].append(dict(tokens=r["tokens"], start=r["start"], key=r["key"], doc=r["doc"], id=r["id"]))
+    p["warm"] = [[base_i, 0], [base_i + 1, 0], [base_i + 2, 0], [base_i + 3, 1], [base_i + 4, 1], [base_i + 5, 1]]
+
+
 def poisson(rate, n, seed):
     gaps = np.random.default_rng(seed).exponential(1.0 / rate, n)
     return (np.cumsum(gaps) - gaps[0]).tolist()
@@ -96,7 +115,12 @@ def fit():
     from scipy.optimize import nnls
     res = json.loads((JOBS / "rebuttal-e3-calibrate" / "out" / "live-result.json").read_text())
     blocks = {b["label"]: b for b in res["blocks"]}
-    rows = blocks["serial"]["rows"]
+    # Deviation (protocol): the first request on each worker carries CUDA warm-up (~220 ms); drop it.
+    seen, rows = set(), []
+    for r in blocks["serial"]["rows"]:
+        if r["worker"] in seen:
+            rows.append(r)
+        seen.add(r["worker"])
     n = np.array([r["tokens"] for r in rows], float)
     y = np.array([r["ms"] for r in rows])
     A = np.c_[np.ones_like(n), n, n * n]
@@ -125,6 +149,7 @@ def measure():
     n = len(src["requests"])
     for j, (seed, order) in enumerate(zip(SEEDS, LATIN)):
         p = base(src)
+        add_warm(p)
         p["service_fit"] = cal["service_fit"]
         rng = np.random.default_rng(seed)
         stream = rng.permutation(n).tolist()
@@ -135,6 +160,7 @@ def measure():
                             arrival_ns=arr, drain_s=40, estimate_s=est) for a in order]
         write(f"rebuttal-e3-m{j + 1}", p, design)
     p = base(src)
+    add_warm(p)
     p["service_fit"] = cal["service_fit"]
     seed = 73105
     stream = np.random.default_rng(seed).permutation(n).tolist()[:300]
