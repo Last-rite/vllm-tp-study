@@ -6,11 +6,44 @@ timing.
 
 | Exp | Status | SU |
 |---|---|---:|
-| E1 | Blocked: the frozen 192-turn panel and its sampler are not in the repository ([issue draft](REBUTTAL_ISSUE_DRAFT.md)) | 0 |
+| E1 | Done: 3 baseline jobs plus 1 same-stack numerator retime | 17.055 |
 | E2 | CPU census done. Below the sealed GPU threshold, so the negative census is the result | 0 |
 | E3 | Not started: scope question open (pilot only under the 6-minute rule) | 0 |
 | E4 | CPU sweep done; GPU job 523432 (250 s) done | 6.944 |
 | E5 | Feasibility finding: no common model, 3-GPU topology ([details](REBUTTAL_E5_FEASIBILITY.md)) | 0 |
+
+## E1: what fraction of baseline service is the saving?
+
+Inputs: the frozen handoff in `dad-rebuttal/` (from `kv/ian-fresh-time-routing` @ 3096ef5). The
+rebuilt packet matches SHA-256 `c16d90d2…`. Code: [split/merge](../analysis/rebuttal_e1.py),
+[numerator](../analysis/rebuttal_e1_numerator.py). Data: `results/rebuttal/e1/`.
+
+- **Baseline (Local).** All 192 frozen requests ran in jobs 523444, 523448 and 523454 (8.833 SU).
+  Each action was timed on both cards with 4 repetitions per card.
+  - Every `summarize_e1.py` check passed: forced-fresh controls, accepted rows identical across
+    cards, and two distinct H100s.
+  - Deviation: the 6-minute course rule forced three allocations instead of one. Each allocation
+    has its own pair of distinct H100s.
+- **Stack drift found and fixed.** The two bridge requests were 15% and 43% slower than in the
+  original allocation.
+  - One of them ran on the same physical GPU as before. The receiver and packet hashes were
+    identical, so the cause is the software environment.
+  - The 53-request numerator panel was therefore retimed on this stack (job 523463, 8.222 SU,
+    118 forced-fresh controls passed).
+  - After the retime, the bridge requests agree within 0.4% (423.5 vs 422.9 ms; 157.3 vs 157.9 ms).
+
+| Over 41,148 admitted requests | Same stack (primary) | Mixed stacks (archived numerator) |
+|---|---:|---:|
+| Mean Local prefill per request, stratum-weighted | **68.24 ms** (97.5%: 63.5–73.0) | 68.24 ms |
+| Joint saving vs Local per request | **0.308 ms** (sampling 95%: 0.268–0.348) | 0.2435 ms |
+| Saving as % of Local prefill | **0.45%** (approx. joint 95%: 0.36–0.56%) | 0.36% (0.28–0.44%) |
+
+- The retimed panel reproduces the original pattern: stays save 161.5 ms (originally 116.2),
+  shared moves save 90.2 ms (originally 71.3), and other-donor switches lose 5.6 ms (originally
+  −4.8).
+- Absolute times on this stack are about 1.35× the archived ones, but the ratio is stable.
+- The conditional gains are large. Averaged over every admitted turn, the saving is about half
+  a percent of baseline prefill, next to the reproduced 84.47% token-weighted prefix hit rate.
 
 ## E2: independent sibling attempts (Nebius SWE-agent)
 

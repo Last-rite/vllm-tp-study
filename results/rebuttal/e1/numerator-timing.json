@@ -1,0 +1,2573 @@
+{
+  "all_arrival_saved_ms": {
+    "A_plus": 0.3081285478987436,
+    "fallback": 0.08947235812797705
+  },
+  "controls": 118,
+  "leave_one_informative_issue_ms": {
+    "A_plus": {
+      "Project-MONAI__MONAI-2166": 0.30828588248443844,
+      "Project-MONAI__MONAI-2621": 0.30945286822931867,
+      "Project-MONAI__MONAI-3619": 0.30826339627856797,
+      "Project-MONAI__MONAI-458": 0.2996509870200022,
+      "Project-MONAI__MONAI-506": 0.30826339627856797,
+      "Project-MONAI__MONAI-5433": 0.29530161199784793,
+      "Project-MONAI__MONAI-5686": 0.2931352021674664,
+      "Project-MONAI__MONAI-648": 0.29519013484246587,
+      "Project-MONAI__MONAI-763": 0.30875233223828363,
+      "facebookresearch__hydra-893": 0.30902977208095694,
+      "getmoto__moto-4956": 0.2923261382113327,
+      "getmoto__moto-4990": 0.3085409556113572,
+      "getmoto__moto-5020": 0.2911589641834116,
+      "getmoto__moto-5991": 0.29327663209615945,
+      "getmoto__moto-6106": 0.2924973904194329,
+      "getmoto__moto-7335": 0.2915540931163279,
+      "getmoto__moto-7484": 0.30908219116027313,
+      "getmoto__moto-7495": 0.29567773049984175,
+      "iterative__dvc-2141": 0.3086085456366834,
+      "iterative__dvc-2254": 0.2990941571861985,
+      "iterative__dvc-3665": 0.30875885176644996,
+      "iterative__dvc-4185": 0.304288069545964,
+      "iterative__dvc-4670": 0.2973931812015209,
+      "iterative__dvc-4961": 0.3086761652814973,
+      "iterative__dvc-5004": 0.3086034919895202,
+      "iterative__dvc-5336": 0.30855597305827315,
+      "iterative__dvc-6600": 0.2958233973681972,
+      "iterative__dvc-6982": 0.2948159719463422,
+      "modin-project__modin-6292": 0.30827089131604224,
+      "pandas-dev__pandas-49333": 0.29527376787440424,
+      "pandas-dev__pandas-51605": 0.2941808749764053,
+      "pandas-dev__pandas-56849": 0.30851346507853944,
+      "pandas-dev__pandas-58085": 0.29537223391468154,
+      "pydantic__pydantic-9134": 0.3086911958935919,
+      "python__mypy-10478": 0.3087212615095936,
+      "python__mypy-11247": 0.30832336678511507,
+      "python__mypy-11966": 0.3088114935075018,
+      "python__mypy-12741": 0.30878893056350465,
+      "python__mypy-15042": 0.30820344909663816,
+      "python__mypy-15184": 0.2914171641697498,
+      "python__mypy-15208": 0.2911821901534597,
+      "python__mypy-15395": 0.3083308647391236,
+      "python__mypy-15845": 0.3082259265573721,
+      "python__mypy-16215": 0.29894451060209504,
+      "python__mypy-16303": 0.2942182329976419,
+      "python__mypy-9625": 0.29250764968250254,
+      "python__mypy-9903": 0.3081959573382314
+    },
+    "fallback": {
+      "Project-MONAI__MONAI-2166": 0.08098223223794587,
+      "Project-MONAI__MONAI-2621": 0.08952457426928313,
+      "Project-MONAI__MONAI-3619": 0.0847637288110868,
+      "Project-MONAI__MONAI-458": 0.089504986075657,
+      "Project-MONAI__MONAI-506": 0.08757786942620957,
+      "Project-MONAI__MONAI-5433": 0.08952675126449917,
+      "Project-MONAI__MONAI-5686": 0.08853351689156273,
+      "Project-MONAI__MONAI-648": 0.08952022059645966,
+      "Project-MONAI__MONAI-763": 0.08970753864881315,
+      "facebookresearch__hydra-893": 0.07949569214317051,
+      "getmoto__moto-4956": 0.08953328288545719,
+      "getmoto__moto-4990": 0.08348969788650135,
+      "getmoto__moto-5020": 0.08956159759286739,
+      "getmoto__moto-5991": 0.08951804391883676,
+      "getmoto__moto-6106": 0.08953110557257848,
+      "getmoto__moto-7335": 0.08962046232351509,
+      "getmoto__moto-7484": 0.09008005166979041,
+      "getmoto__moto-7495": 0.08961391797702212,
+      "iterative__dvc-2141": 0.07779285947084022,
+      "iterative__dvc-2254": 0.08967066741968482,
+      "iterative__dvc-3665": 0.08734872290205532,
+      "iterative__dvc-4185": 0.08970125459274418,
+      "iterative__dvc-4670": 0.08728101823055974,
+      "iterative__dvc-4961": 0.08691391392574559,
+      "iterative__dvc-5004": 0.08958002752622994,
+      "iterative__dvc-5336": 0.08886023183908885,
+      "iterative__dvc-6600": 0.08948758154274324,
+      "iterative__dvc-6982": 0.08950933826675743,
+      "modin-project__modin-6292": 0.08944610272557077,
+      "pandas-dev__pandas-49333": 0.08952892836559505,
+      "pandas-dev__pandas-51605": 0.08438064931316673,
+      "pandas-dev__pandas-56849": 0.08956994785735144,
+      "pandas-dev__pandas-58085": 0.08948975673918327,
+      "pydantic__pydantic-9134": 0.08343940088987899,
+      "python__mypy-10478": 0.08825700706737442,
+      "python__mypy-11247": 0.08434362110913865,
+      "python__mypy-11966": 0.0873804437489344,
+      "python__mypy-12741": 0.08733870412201655,
+      "python__mypy-15042": 0.08647186084641936,
+      "python__mypy-15184": 0.08715314698544445,
+      "python__mypy-15208": 0.08957249263417838,
+      "python__mypy-15395": 0.08555163621385667,
+      "python__mypy-15845": 0.08830884646286617,
+      "python__mypy-16215": 0.08953110557257848,
+      "python__mypy-16303": 0.0895028101388146,
+      "python__mypy-9625": 0.089815426520702,
+      "python__mypy-9903": 0.08512214931694985
+    }
+  },
+  "leave_one_repo_ms": {
+    "A_plus": {
+      "Project-MONAI__MONAI": 0.3176394045260484,
+      "bokeh__bokeh": 0.31247993811306224,
+      "conan-io__conan": 0.32286410717946273,
+      "dask__dask": 0.3196327801179192,
+      "facebookresearch__hydra": 0.3198343546979845,
+      "getmoto__moto": 0.252941222256447,
+      "iterative__dvc": 0.291818089323398,
+      "modin-project__modin": 0.322494556503561,
+      "pandas-dev__pandas": 0.3319600885432365,
+      "pydantic__pydantic": 0.31949585447378037,
+      "python__mypy": 0.27190354027895336
+    },
+    "fallback": {
+      "Project-MONAI__MONAI": 0.08977143776264418,
+      "bokeh__bokeh": 0.09073588643869376,
+      "conan-io__conan": 0.09375117372676342,
+      "dask__dask": 0.0928128820493105,
+      "facebookresearch__hydra": 0.08227509351823822,
+      "getmoto__moto": 0.09885364830229226,
+      "iterative__dvc": 0.0790490949766903,
+      "modin-project__modin": 0.09357315932850058,
+      "pandas-dev__pandas": 0.1043968757761167,
+      "pydantic__pydantic": 0.08635990607675637,
+      "python__mypy": 0.07370274942163915
+    }
+  },
+  "primary": {
+    "baseline_ms": 411.09216412931033,
+    "issue_bootstrap_ms": [
+      83.72322531383928,
+      176.4228240165179
+    ],
+    "joint_ms": 284.14014370689654,
+    "losses": 4,
+    "mean_ms": 126.9520204224138,
+    "median_ms": 94.72063499999999,
+    "n": 29,
+    "range_ms": [
+      -19.1501705,
+      485.56675375
+    ],
+    "swapped_mapping_means_ms": [
+      127.1514799827586,
+      126.75256086206898
+    ],
+    "wins": 25,
+    "within_card_means_ms": [
+      127.20462062068965,
+      126.69942022413792
+    ],
+    "workload_issue_bootstrap_ms": [
+      0.04725254068317793,
+      0.13554721496215025
+    ]
+  },
+  "rows": [
+    {
+      "accepted": {
+        "1": 242
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 222.2873035,
+        "B": 222.2873035,
+        "fallback": 707.85405725
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            485.898429,
+            485.23507849999993
+          ],
+          "saving": 485.56675375,
+          "within": [
+            485.82210100000003,
+            485.3114064999999
+          ]
+        }
+      },
+      "id": "762/8",
+      "issue": "iterative__dvc-2141",
+      "repo": "iterative__dvc",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1336
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 241.52114575,
+        "B": 241.52114575,
+        "fallback": 335.550859
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            94.53511099999997,
+            93.52431550000006
+          ],
+          "saving": 94.02971325000001,
+          "within": [
+            93.75337049999996,
+            94.30605600000007
+          ]
+        }
+      },
+      "id": "795/5",
+      "issue": "python__mypy-11966",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1281
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 395.02582225000003,
+        "B": 395.02582225000003,
+        "fallback": 489.74645725
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            93.60311799999994,
+            95.83815200000004
+          ],
+          "saving": 94.72063499999999,
+          "within": [
+            94.9623115,
+            94.47895849999998
+          ]
+        }
+      },
+      "id": "1098/5",
+      "issue": "iterative__dvc-3665",
+      "repo": "iterative__dvc",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1841
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 519.754507,
+        "B": 519.754507,
+        "fallback": 566.53102975
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            48.08934099999988,
+            45.46370450000006
+          ],
+          "saving": 46.77652274999997,
+          "within": [
+            47.12770999999998,
+            46.42533549999996
+          ]
+        }
+      },
+      "id": "1100/6",
+      "issue": "Project-MONAI__MONAI-5686",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1923,
+        "3": 1929
+      },
+      "actions": {
+        "A_plus": 3,
+        "B": 1,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 594.741936,
+        "B": 603.0205115,
+        "fallback": 594.741936
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            -10.126738499999988,
+            -6.4304124999999885
+          ],
+          "saving": -8.278575499999988,
+          "within": [
+            -7.853005499999995,
+            -8.704145499999981
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            -10.126738499999988,
+            -6.4304124999999885
+          ],
+          "saving": -8.278575499999988,
+          "within": [
+            -7.853005499999995,
+            -8.704145499999981
+          ]
+        }
+      },
+      "id": "1116/4",
+      "issue": "python__mypy-9625",
+      "repo": "python__mypy",
+      "stratum": "other_donor",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1995
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 33.13460175,
+        "B": 33.13460175,
+        "fallback": 250.2424945
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            217.047134,
+            217.16865149999998
+          ],
+          "saving": 217.10789275,
+          "within": [
+            217.160948,
+            217.0548375
+          ]
+        }
+      },
+      "id": "1145/2",
+      "issue": "pandas-dev__pandas-51605",
+      "repo": "pandas-dev__pandas",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1985
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 34.33545125,
+        "B": 34.33545125,
+        "fallback": 285.10188825
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            250.74746750000003,
+            250.78540649999997
+          ],
+          "saving": 250.766437,
+          "within": [
+            250.83224,
+            250.70063399999998
+          ]
+        }
+      },
+      "id": "1181/2",
+      "issue": "getmoto__moto-4990",
+      "repo": "getmoto__moto",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1862,
+        "3": 1888
+      },
+      "actions": {
+        "A_plus": 1,
+        "B": 3,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 208.43182475,
+        "B": 207.61066975,
+        "fallback": 208.43182475
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.961277999999993,
+            0.6810320000000161
+          ],
+          "saving": 0.8211550000000045,
+          "within": [
+            0.9700824999999895,
+            0.6722275000000195
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.961277999999993,
+            0.6810320000000161
+          ],
+          "saving": 0.8211550000000045,
+          "within": [
+            0.9700824999999895,
+            0.6722275000000195
+          ]
+        }
+      },
+      "id": "1237/2",
+      "issue": "pandas-dev__pandas-56849",
+      "repo": "pandas-dev__pandas",
+      "stratum": "other_donor",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 2031
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 30.158882,
+        "B": 30.158882,
+        "fallback": 141.77845975
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            111.67620600000001,
+            111.5629495
+          ],
+          "saving": 111.61957775,
+          "within": [
+            111.3926615,
+            111.846494
+          ]
+        }
+      },
+      "id": "1293/4",
+      "issue": "iterative__dvc-4961",
+      "repo": "iterative__dvc",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 2030
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 135.70477125000002,
+        "B": 135.70477125000002,
+        "fallback": 165.957577
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            30.293877999999978,
+            30.21173349999998
+          ],
+          "saving": 30.25280574999998,
+          "within": [
+            30.140387499999974,
+            30.365223999999984
+          ]
+        }
+      },
+      "id": "1300/4",
+      "issue": "iterative__dvc-5336",
+      "repo": "iterative__dvc",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 2035
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 222.88598075,
+        "B": 222.88598075,
+        "fallback": 329.432364
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            106.693171,
+            106.39959550000003
+          ],
+          "saving": 106.54638325000002,
+          "within": [
+            106.47900300000003,
+            106.6137635
+          ]
+        }
+      },
+      "id": "1523/5",
+      "issue": "python__mypy-15184",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1693
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 28.66164125,
+        "B": 28.66164125,
+        "fallback": 124.14304225
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            95.37368,
+            95.589122
+          ],
+          "saving": 95.481401,
+          "within": [
+            95.2171515,
+            95.7456505
+          ]
+        }
+      },
+      "id": "1554/2",
+      "issue": "python__mypy-12741",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1530
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 492.49138899999997,
+        "B": 492.49138899999997,
+        "fallback": 746.9934685000001
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            257.6486245000001,
+            251.3555345000001
+          ],
+          "saving": 254.5020795000001,
+          "within": [
+            254.87727150000012,
+            254.12688750000007
+          ]
+        }
+      },
+      "id": "1815/4",
+      "issue": "pydantic__pydantic-9134",
+      "repo": "pydantic__pydantic",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1042
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 490.98865,
+        "B": 490.98865,
+        "fallback": 842.040977
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            348.71118599999994,
+            353.3934680000001
+          ],
+          "saving": 351.052327,
+          "within": [
+            351.1631690000001,
+            350.94148499999994
+          ]
+        }
+      },
+      "id": "2752/6",
+      "issue": "Project-MONAI__MONAI-2166",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1882
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 40.827028,
+        "B": 40.827028,
+        "fallback": 460.88636299999996
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            421.7937565,
+            418.3249135
+          ],
+          "saving": 420.05933500000003,
+          "within": [
+            421.5743895,
+            418.5442805
+          ]
+        }
+      },
+      "id": "3112/5",
+      "issue": "facebookresearch__hydra-893",
+      "repo": "facebookresearch__hydra",
+      "stratum": "stay",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1346
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 222.848715,
+        "B": 222.848715,
+        "fallback": 271.872908
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            48.679108499999984,
+            49.36927750000001
+          ],
+          "saving": 49.024193,
+          "within": [
+            49.08268650000002,
+            48.96569949999997
+          ]
+        }
+      },
+      "id": "3251/8",
+      "issue": "python__mypy-15845",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1752
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 561.74299925,
+        "B": 561.74299925,
+        "fallback": 741.51149075
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            178.48186599999985,
+            181.0551170000001
+          ],
+          "saving": 179.76849149999998,
+          "within": [
+            180.08504549999998,
+            179.45193749999999
+          ]
+        }
+      },
+      "id": "3354/4",
+      "issue": "python__mypy-9903",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1534
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 491.34334175000004,
+        "B": 491.34334175000004,
+        "fallback": 686.619768
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            197.38423349999994,
+            193.16861899999992
+          ],
+          "saving": 195.27642624999993,
+          "within": [
+            196.01366699999994,
+            194.53918549999992
+          ]
+        }
+      },
+      "id": "3506/4",
+      "issue": "Project-MONAI__MONAI-3619",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1307
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 261.21974975,
+        "B": 261.21974975,
+        "fallback": 385.5489305
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            125.25688450000001,
+            123.40147699999994
+          ],
+          "saving": 124.32918074999998,
+          "within": [
+            125.272581,
+            123.38578049999995
+          ]
+        }
+      },
+      "id": "3897/5",
+      "issue": "python__mypy-15042",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 514
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 239.95811425,
+        "B": 239.95811425,
+        "fallback": 453.18831924999995
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            212.79518499999998,
+            213.665225
+          ],
+          "saving": 213.23020499999998,
+          "within": [
+            213.4946085,
+            212.96580149999997
+          ]
+        }
+      },
+      "id": "3925/14",
+      "issue": "python__mypy-11247",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1327
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 249.83508725000002,
+        "B": 249.83508725000002,
+        "fallback": 413.47484675
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            164.8087325,
+            162.47078649999997
+          ],
+          "saving": 163.63975949999997,
+          "within": [
+            164.487509,
+            162.79200999999998
+          ]
+        }
+      },
+      "id": "3962/7",
+      "issue": "python__mypy-15395",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1905,
+        "3": 1912
+      },
+      "actions": {
+        "A_plus": 1,
+        "B": 3,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 588.264188,
+        "B": 607.4143584999999,
+        "fallback": 588.264188
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            -17.251495999999975,
+            -21.04884500000003
+          ],
+          "saving": -19.1501705,
+          "within": [
+            -19.69656299999997,
+            -18.603778000000034
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            -17.251495999999975,
+            -21.04884500000003
+          ],
+          "saving": -19.1501705,
+          "within": [
+            -19.69656299999997,
+            -18.603778000000034
+          ]
+        }
+      },
+      "id": "3972/5",
+      "issue": "getmoto__moto-7484",
+      "repo": "getmoto__moto",
+      "stratum": "other_donor",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1679
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 65.38839425,
+        "B": 65.38839425,
+        "fallback": 122.36996325
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            57.09088349999999,
+            56.8722545
+          ],
+          "saving": 56.98156899999999,
+          "within": [
+            56.96801399999998,
+            56.995124000000004
+          ]
+        }
+      },
+      "id": "4258/2",
+      "issue": "python__mypy-10478",
+      "repo": "python__mypy",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1901,
+        "3": 1798
+      },
+      "actions": {
+        "A_plus": 3,
+        "B": 1,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 567.8468175,
+        "B": 573.3844992500001,
+        "fallback": 567.8468175
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            -8.070104000000015,
+            -3.0052595000000792
+          ],
+          "saving": -5.537681750000047,
+          "within": [
+            -4.7941880000000765,
+            -6.281175500000018
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            -8.070104000000015,
+            -3.0052595000000792
+          ],
+          "saving": -5.537681750000047,
+          "within": [
+            -4.7941880000000765,
+            -6.281175500000018
+          ]
+        }
+      },
+      "id": "4284/6",
+      "issue": "python__mypy-15184",
+      "repo": "python__mypy",
+      "stratum": "other_donor",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "1": 539
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 274.32614924999996,
+        "B": 274.32614924999996,
+        "fallback": 366.41558575
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            92.61131699999999,
+            91.56755600000002
+          ],
+          "saving": 92.0894365,
+          "within": [
+            92.3554565,
+            91.82341650000001
+          ]
+        }
+      },
+      "id": "4335/9",
+      "issue": "iterative__dvc-4670",
+      "repo": "iterative__dvc",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1716,
+        "3": 1781
+      },
+      "actions": {
+        "A_plus": 1,
+        "B": 3,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 147.39072425,
+        "B": 145.64008275,
+        "fallback": 147.39072425
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            1.7480860000000007,
+            1.7531970000000001
+          ],
+          "saving": 1.7506415000000004,
+          "within": [
+            1.7781545000000278,
+            1.723128499999973
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            1.7480860000000007,
+            1.7531970000000001
+          ],
+          "saving": 1.7506415000000004,
+          "within": [
+            1.7781545000000278,
+            1.723128499999973
+          ]
+        }
+      },
+      "id": "4585/2",
+      "issue": "iterative__dvc-5004",
+      "repo": "iterative__dvc",
+      "stratum": "other_donor",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 961
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 0,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 239.37740250000002,
+        "B": 239.37740250000002,
+        "fallback": 318.90822525
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            78.91521450000002,
+            80.146431
+          ],
+          "saving": 79.53082275000001,
+          "within": [
+            79.843084,
+            79.21856150000002
+          ]
+        }
+      },
+      "id": "5646/4",
+      "issue": "Project-MONAI__MONAI-506",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1904
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 2,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 450.79996,
+        "B": 450.79996,
+        "fallback": 453.57979325
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            5.105931000000055,
+            0.4537354999999934
+          ],
+          "saving": 2.7798332500000242,
+          "within": [
+            3.6280649999999923,
+            1.9316015000000561
+          ]
+        }
+      },
+      "id": "5816/5",
+      "issue": "modin-project__modin-6292",
+      "repo": "modin-project__modin",
+      "stratum": "stay",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1348,
+        "3": 1459
+      },
+      "actions": {
+        "A_plus": 1,
+        "B": 3,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 155.248401,
+        "B": 158.37695875,
+        "fallback": 155.248401
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            -3.1085645,
+            -3.1485509999999977
+          ],
+          "saving": -3.128557749999999,
+          "within": [
+            -3.2039139999999975,
+            -3.0532015
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            -3.1085645,
+            -3.1485509999999977
+          ],
+          "saving": -3.128557749999999,
+          "within": [
+            -3.2039139999999975,
+            -3.0532015
+          ]
+        }
+      },
+      "id": "6000/4",
+      "issue": "Project-MONAI__MONAI-763",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "other_donor",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1961
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 140.7626835,
+        "B": 72.85380225,
+        "fallback": 72.85380225
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            68.28705350000001,
+            67.530709
+          ],
+          "saving": 67.90888125000001,
+          "within": [
+            68.137989,
+            67.67977350000001
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "597/4",
+      "issue": "iterative__dvc-2254",
+      "repo": "iterative__dvc",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1975
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 725.9932517499999,
+        "B": 611.9404360000001,
+        "fallback": 611.9404360000001
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            111.62517899999989,
+            116.48045249999996
+          ],
+          "saving": 114.05281574999992,
+          "within": [
+            112.29367949999994,
+            115.8119519999999
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "640/5",
+      "issue": "python__mypy-9625",
+      "repo": "python__mypy",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1995
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 352.833591,
+        "B": 250.63867625,
+        "fallback": 250.63867625
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            103.8217535,
+            100.56807600000002
+          ],
+          "saving": 102.19491475000001,
+          "within": [
+            103.188086,
+            101.20174350000002
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "683/2",
+      "issue": "pandas-dev__pandas-51605",
+      "repo": "pandas-dev__pandas",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1995
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 423.52855925,
+        "B": 304.067905,
+        "fallback": 304.067905
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            120.34810600000003,
+            118.57320249999998
+          ],
+          "saving": 119.46065425,
+          "within": [
+            119.25654199999997,
+            119.66476650000004
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "1531/3",
+      "issue": "getmoto__moto-7335",
+      "repo": "getmoto__moto",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1810
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 672.959666,
+        "B": 551.7973855,
+        "fallback": 551.7973855
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            118.95355099999995,
+            123.37101000000007
+          ],
+          "saving": 121.16228050000001,
+          "within": [
+            121.31987100000003,
+            121.00468999999998
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "1626/1",
+      "issue": "python__mypy-15184",
+      "repo": "python__mypy",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1822
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 672.2886605,
+        "B": 551.3179185,
+        "fallback": 551.3179185
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            122.84845599999994,
+            119.093028
+          ],
+          "saving": 120.97074199999997,
+          "within": [
+            121.40720199999987,
+            120.53428200000008
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "1660/1",
+      "issue": "python__mypy-15208",
+      "repo": "python__mypy",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "1": 1775
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 712.8081757499999,
+        "B": 591.9227377499999,
+        "fallback": 591.9227377499999
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            118.30472100000009,
+            123.46615499999996
+          ],
+          "saving": 120.88543800000002,
+          "within": [
+            121.49962649999998,
+            120.27124950000007
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "1730/1",
+      "issue": "getmoto__moto-5020",
+      "repo": "getmoto__moto",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 720
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 157.28127,
+        "B": 124.9445465,
+        "fallback": 124.9445465
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            32.403557000000006,
+            32.269890000000004
+          ],
+          "saving": 32.336723500000005,
+          "within": [
+            32.51669000000001,
+            32.156757
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "1777/1",
+      "issue": "iterative__dvc-4185",
+      "repo": "iterative__dvc",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1716
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 636.3713789999999,
+        "B": 526.768889,
+        "fallback": 526.768889
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            113.75244399999997,
+            105.45253600000001
+          ],
+          "saving": 109.60248999999999,
+          "within": [
+            110.27774099999999,
+            108.92723899999999
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "1808/1",
+      "issue": "Project-MONAI__MONAI-5686",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "1": 2004
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 412.3810505,
+        "B": 307.31118825,
+        "fallback": 307.31118825
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            103.50820250000004,
+            106.63152200000002
+          ],
+          "saving": 105.06986225000003,
+          "within": [
+            105.68145349999998,
+            104.45827100000008
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "2509/3",
+      "issue": "getmoto__moto-5991",
+      "repo": "getmoto__moto",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 122
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 203.30062475,
+        "B": 211.31190375,
+        "fallback": 211.31190375
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            -7.842906500000026,
+            -8.179651500000006
+          ],
+          "saving": -8.011279000000016,
+          "within": [
+            -8.02616900000001,
+            -7.996389000000022
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "2681/7",
+      "issue": "Project-MONAI__MONAI-2621",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1528
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 156.5821655,
+        "B": 96.44098425,
+        "fallback": 96.44098425
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            60.172819000000004,
+            60.1095435
+          ],
+          "saving": 60.14118125,
+          "within": [
+            60.2833765,
+            59.998986
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "3006/5",
+      "issue": "Project-MONAI__MONAI-458",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "1": 2002
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 420.98757125000003,
+        "B": 308.91562475,
+        "fallback": 308.91562475
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            111.86547050000001,
+            112.27842250000003
+          ],
+          "saving": 112.07194650000002,
+          "within": [
+            112.28366000000005,
+            111.860233
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "3376/4",
+      "issue": "getmoto__moto-4956",
+      "repo": "getmoto__moto",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1726
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 186.9327565,
+        "B": 121.23466825,
+        "fallback": 121.23466825
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            65.80457950000002,
+            65.59159700000001
+          ],
+          "saving": 65.69808825000001,
+          "within": [
+            65.769666,
+            65.62651050000002
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "3491/4",
+      "issue": "python__mypy-16215",
+      "repo": "python__mypy",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1830
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 720.01667075,
+        "B": 621.8888932499999,
+        "fallback": 621.8888932499999
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            99.30291050000005,
+            96.95264450000002
+          ],
+          "saving": 98.12777750000004,
+          "within": [
+            98.22481000000005,
+            98.03074500000002
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "3870/6",
+      "issue": "python__mypy-16303",
+      "repo": "python__mypy",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "3": 1747
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 701.746333,
+        "B": 611.2705395,
+        "fallback": 611.2705395
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            93.82017199999996,
+            87.13141499999995
+          ],
+          "saving": 90.47579349999995,
+          "within": [
+            89.66878299999985,
+            91.28280400000006
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "3963/5",
+      "issue": "getmoto__moto-7495",
+      "repo": "getmoto__moto",
+      "stratum": "shared_move",
+      "tool": "execute_bash"
+    },
+    {
+      "accepted": {
+        "1": 1803
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 291.89734275,
+        "B": 197.80410925,
+        "fallback": 197.80410925
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            93.76600099999996,
+            94.42046600000003
+          ],
+          "saving": 94.0932335,
+          "within": [
+            93.8797955,
+            94.3066715
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "4185/3",
+      "issue": "iterative__dvc-6982",
+      "repo": "iterative__dvc",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1998
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 417.42952725,
+        "B": 306.60598725,
+        "fallback": 306.60598725
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            111.69050200000004,
+            109.95657799999998
+          ],
+          "saving": 110.82354000000001,
+          "within": [
+            111.1393875,
+            110.50769250000002
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "4303/3",
+      "issue": "getmoto__moto-6106",
+      "repo": "getmoto__moto",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1733
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 213.7791005,
+        "B": 137.47586325,
+        "fallback": 137.47586325
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            76.1530515,
+            76.45342299999999
+          ],
+          "saving": 76.30323725,
+          "within": [
+            76.35742149999999,
+            76.249053
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "4335/4",
+      "issue": "iterative__dvc-4670",
+      "repo": "iterative__dvc",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1822
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 239.13252025,
+        "B": 152.59582274999997,
+        "fallback": 152.59582274999997
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            86.80073250000004,
+            86.2726625
+          ],
+          "saving": 86.53669750000002,
+          "within": [
+            86.53926900000002,
+            86.53412600000001
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "4490/3",
+      "issue": "iterative__dvc-6600",
+      "repo": "iterative__dvc",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1886
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 306.30804725,
+        "B": 216.56170075,
+        "fallback": 216.56170075
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            90.99409150000002,
+            88.4986015
+          ],
+          "saving": 89.74634650000002,
+          "within": [
+            90.11384900000002,
+            89.37884400000002
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "4993/4",
+      "issue": "pandas-dev__pandas-58085",
+      "repo": "pandas-dev__pandas",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "3": 1964
+      },
+      "actions": {
+        "A_plus": 0,
+        "B": 3,
+        "fallback": 3
+      },
+      "arm_ms": {
+        "A_plus": 391.140844,
+        "B": 299.80031525,
+        "fallback": 299.80031525
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            90.64035750000005,
+            92.04070000000002
+          ],
+          "saving": 91.34052875000003,
+          "within": [
+            90.74408500000004,
+            91.93697250000002
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "5190/6",
+      "issue": "pandas-dev__pandas-49333",
+      "repo": "pandas-dev__pandas",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1887
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 319.87996350000003,
+        "B": 228.78459350000003,
+        "fallback": 228.78459350000003
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            89.557176,
+            92.63356399999998
+          ],
+          "saving": 91.09536999999999,
+          "within": [
+            91.90914599999999,
+            90.28159399999998
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "5443/4",
+      "issue": "Project-MONAI__MONAI-5433",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    },
+    {
+      "accepted": {
+        "1": 1661
+      },
+      "actions": {
+        "A_plus": 2,
+        "B": 1,
+        "fallback": 1
+      },
+      "arm_ms": {
+        "A_plus": 446.28346575,
+        "B": 354.558529,
+        "fallback": 354.558529
+      },
+      "comparisons": {
+        "A_plus": {
+          "mappings": [
+            91.83508949999998,
+            91.61478399999999
+          ],
+          "saving": 91.72493674999998,
+          "within": [
+            92.23313199999996,
+            91.21674150000001
+          ]
+        },
+        "fallback": {
+          "mappings": [
+            0.0,
+            0.0
+          ],
+          "saving": 0.0,
+          "within": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "id": "5811/10",
+      "issue": "Project-MONAI__MONAI-648",
+      "repo": "Project-MONAI__MONAI",
+      "stratum": "shared_move",
+      "tool": "editor.view"
+    }
+  ],
+  "secondary_sampling95_ms": [
+    0.2681109507694535,
+    0.3481461450280337
+  ],
+  "strata": {
+    "other_donor": {
+      "baseline_ms": 376.98731525,
+      "joint_ms": 382.57451341666666,
+      "losses": 4,
+      "mean_ms": -5.5871981666666715,
+      "median_ms": -4.333119750000023,
+      "n": 6,
+      "range_ms": [
+        -19.1501705,
+        1.7506415000000004
+      ],
+      "swapped_mapping_means_ms": [
+        -5.97458983333333,
+        -5.199806500000013
+      ],
+      "wins": 2,
+      "within_card_means_ms": [
+        -5.466572250000003,
+        -5.70782408333334
+      ]
+    },
+    "shared_move": {
+      "baseline_ms": 413.4427175104167,
+      "joint_ms": 323.2838758229167,
+      "losses": 1,
+      "mean_ms": 90.1588416875,
+      "median_ms": 92.90908512499999,
+      "n": 24,
+      "range_ms": [
+        -8.011279000000016,
+        121.16228050000001
+      ],
+      "swapped_mapping_means_ms": [
+        90.35054458333333,
+        89.96713879166667
+      ],
+      "wins": 23,
+      "within_card_means_ms": [
+        90.27912885416666,
+        90.03855452083334
+      ]
+    },
+    "stay": {
+      "baseline_ms": 419.9890812282609,
+      "joint_ms": 258.46161247826086,
+      "losses": 0,
+      "mean_ms": 161.52746875,
+      "median_ms": 111.61957775,
+      "n": 23,
+      "range_ms": [
+        2.7798332500000242,
+        485.56675375
+      ],
+      "swapped_mapping_means_ms": [
+        161.88001993478258,
+        161.1749175652174
+      ],
+      "wins": 23,
+      "within_card_means_ms": [
+        161.81449702173913,
+        161.24044047826087
+      ]
+    }
+  }
+}
