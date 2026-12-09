@@ -34,13 +34,12 @@ def normalize(row):
     return msgs, schemas
 
 
-def one_file(job, views=None):
+def one_file(job, views=None, *, tokenizer_dir=None):
     path, base, wanted, targets = job
     views = WORK / "views" if views is None else views
-    tok = AutoTokenizer.from_pretrained(
-        WORK.parent / "tokenizer", local_files_only=True
-    )
-    enc = Tokenizer.from_file(str(TOKENIZER))
+    directory = WORK.parent / "tokenizer" if tokenizer_dir is None else tokenizer_dir
+    tok = AutoTokenizer.from_pretrained(directory, local_files_only=True)
+    enc = Tokenizer.from_file(str(TOKENIZER if tokenizer_dir is None else directory / "tokenizer.json"))
     table = pq.ParquetFile(path)
     for g in range(table.metadata.num_row_groups):
         size = table.metadata.row_group(g).num_rows
