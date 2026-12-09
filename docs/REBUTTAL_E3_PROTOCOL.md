@@ -127,3 +127,16 @@ the between-seed spread.
    - **Why.** To narrow the seed-paired intervals.
    - **How it is reported.** All eight 90% seeds are pooled. The four-seed result from M1–M4 is also
      reported as first observed, so the extension cannot hide it.
+4. **Quality check, added after M1–M5 and before its own run** ([analysis](../analysis/rebuttal_e3_quality.py),
+   [card](../harness/rebuttal_e3_quality.py)).
+   - **Why.** The live runs compare only first tokens: about 83% agreement between verified and
+     ordinary runs of the same request.
+   - **What it measures.** ContractNLI A/B/C label accuracy for dense and verified execution, against
+     the SCROLLS gold label, on every span-candidate request of the 32 contracts that have one:
+     - in each contract, the origin is the request with the lowest
+       `fingerprint("rebuttal-v1/e3-quality", id)`;
+     - its 16 siblings are the targets (512 targets in total);
+     - the executor, tau and span extraction are the same as in the live runs;
+     - the label is read out with the frozen cue from `kv_contract_four_arm`.
+   - **What it reports.** Paired accuracy (McNemar exact), plus label and first-token agreement with
+     Clopper-Pearson intervals. It does not change any E3 timing result.
