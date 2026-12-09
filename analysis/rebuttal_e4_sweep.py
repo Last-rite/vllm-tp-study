@@ -214,7 +214,9 @@ async def replay_s(job):
     from analysis.kv_trust_inputs import GATE
     from analysis.kv_recurrence_inputs import token_hash
 
-    group_number, events, saved_draws, setting, exclude = job
+    group_number, events, saved_draws, setting, exclude = job[:5]
+    want = job[5] if len(job) > 5 else set()
+    captured = {}
     S, P, I, slots = setting
     sources = render_group(events, cpu.VIEWS)
     bounds = {}
@@ -279,11 +281,15 @@ async def replay_s(job):
                              previous=[x["history_key"] for x in workers], options=opts, start=lo,
                              origins=[None if x["origin"] is None else
                                       [token_hash(x["origin"]["tokens"]), x["origin"]["start"]] for x in workers]))
+            if (rec, turn) in want:
+                captured[f"{rec}/{turn}"] = dict(
+                    tokens=t, start=lo, native=native, issue=issue,
+                    workers=[dict(prefix=x["prefix"], origin=x["origin"]) for x in workers])
         if span:
             past[ix] = dict(tokens=ids.tolist(), start=lo, prefix=pre[w], worker=w, done=e["done"])
         ob = bank.inspect(span, pre, w, ix, rec)
         heapq.heappush(ends, (e["done"], ix, w, ev, ob))
-    return dict(group=group_number, totals=dict(totals), rows=rows, slots=bank.slots)
+    return dict(group=group_number, totals=dict(totals), rows=rows, slots=bank.slots, captured=captured)
 
 
 def run_group(job):
