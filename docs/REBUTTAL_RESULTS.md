@@ -8,7 +8,7 @@ timing.
 |---|---|---:|
 | E1 | Done: 3 baseline jobs plus 1 same-stack numerator retime | 17.055 |
 | E2 | CPU census done. Below the sealed GPU threshold, so the negative census is the result | 0 |
-| E3 | Not started: scope question open (pilot only under the 6-minute rule) | 0 |
+| E3 | Labeled pilot done: calibration + M1–M5 on 2 H100s ([protocol](REBUTTAL_E3_PROTOCOL.md)); 1 failed job (OOM) | 30.805 |
 | E4 | CPU sweep done; GPU job 523432 (250 s) done | 6.944 |
 | E5 | Feasibility finding: no common model, 3-GPU topology ([details](REBUTTAL_E5_FEASIBILITY.md)) | 0 |
 
@@ -65,6 +65,71 @@ The sealed rule needed at least 30 Joint ≠ Local disagreements across at least
 GPU panel was drawn. The SWE-agent observations in this release rarely reach 2,048 tokens. The
 result is a negative census, and per the plan no enriched replay is presented as this workload.
 This supports the workload-specific reading in the plan's first decision row.
+
+## E3: client latency under load (two-H100 pilot)
+
+**What ran.** Code: [runner](../harness/rebuttal_e3_live.py), [report](../analysis/rebuttal_e3_report.py),
+[report.json](../results/rebuttal/e3/report.json).
+- **System.** One Slurm job with 2 H100s, an open-loop Poisson client, and Dynamo 1.6.0
+  SelectionService in process. Each worker runs FIFO with a batch size of 1, measured to the first
+  token.
+- **Traffic.** All 1,037 question-first ContractNLI validation requests (61 contracts). Calibration
+  used disjoint contracts: Local capacity 23.95 rps (job 523506).
+- **Jobs.**
+  - 90% load: 4 seeds × 4 arms in a Latin square (jobs 523513, 523523, 523530, 523534).
+  - 50% and 75%: one seed, 300 requests (job 523538).
+- **Integrity.** Every block completed every request, and no block was skipped.
+  - Release lateness p99 was at most 1.8 ms, and router plus decision p99 was at most 1.0 ms.
+  - About 11 observations per 90% block lie above the block's p99, so p99 is a pilot-level
+    statistic.
+
+**Client TTFT at 90% load (ms; mean over 4 seeds of each block's percentile).**
+
+| Arm | p50 | p95 | p99 | Mean | Verified share |
+|---|---:|---:|---:|---:|---:|
+| Local (Dynamo) | 206 | 642 | 782 | 256 | 0.23 |
+| Joint (submitted) | 175 | 526 | 788 | 218 | 0.49 |
+| Queue-aware Joint | 195 | 573 | 693 | 237 | 0.31 |
+| Queue-aware ordinary | 203 | 619 | 743 | 246 | 0.24 |
+
+**Seed-paired differences at 90% (ms; t interval over 4 seeds).**
+
+| Contrast | p50 | p95 | p99 | p99 per seed |
+|---|---:|---:|---:|---|
+| Joint − Local | **−31** (−51, −12) | −117 (−315, 81) | +6 (−206, 217) | −160, −38, +144, +76 |
+| Queue Joint − Joint | +20 (−9, 49) | +48 (−21, 116) | **−95** (−158, −31) | −36, −104, −115, −123 |
+| Queue Joint − queue ordinary | −8 (−20, 5) | −46 (−160, 67) | −49 (−171, 72) | −85, −71, +63, −105 |
+
+**What this answers.**
+- **The submitted Joint rule lowers the median, not the tail.** At 90% load it lowers median TTFT
+  by 31 ms and mean TTFT by 38 ms, consistently across all 4 seeds. Its p99 is not distinguishable
+  from Local: 2 seeds are better and 2 worse. At 50% and 75% (one seed), Joint's p95 and p99 are
+  35–56 ms worse than Local's.
+- **The rule needs a queue term at high load.** Adding the queue term trades median for tail. It
+  lowers p99 relative to Joint in all 4 seeds (−95 ms) and raises p50 by about 20 ms (interval
+  includes 0). Against ordinary placement with the same queue estimates, queue-aware Joint is lower
+  in 3 of 4 seeds at p95 and p99, but the interval includes 0.
+- **Verified service is much smaller than predicted on this workload.** Paired by request against
+  ordinary runs of the same request in the same job (3,545 verified runs):
+  - the actual saving is 14.1 ms on average (median 19.7; 10th/90th percentile −2.5 / 27.1);
+  - the frozen scorer's predicted saving is 34.0 ms;
+  - prediction and outcome correlate at −0.73;
+  - 12.6% of verified runs were slower than ordinary.
+
+  The scorer was fitted on agent traces with prefix context. It is miscalibrated for question-first
+  documents with no prefix, which helps explain why verifying about half of the requests (Joint)
+  did not cut the tail.
+- **First token.** The first token of a verified run matched the ordinary first token of the same
+  request in 80–85% of cases per block. This is a sanity count, not a task-quality metric.
+- **Eviction.** Local and queue-aware ordinary had 7–16 verify decisions per block whose donor was
+  evicted before the request ran. Joint had none.
+
+**Limits.**
+- Two GPUs with a batch size of 1 and a single output token.
+- The workload is not the paper's OpenHands traces; it was chosen because it has dense in-request
+  donors.
+- 4 seeds at 90% and 1 seed at the lower loads.
+- No four- or eight-GPU tails.
 
 ## E4: span length and cache capacity
 
