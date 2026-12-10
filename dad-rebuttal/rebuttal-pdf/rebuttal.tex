@@ -1,0 +1,98 @@
+%% ======================================================================
+%%  NTU-PP-MiniConf 2026 — Author Rebuttal (ONE page)
+%%  Same format as the paper: acmart + sigplan + 10pt, two-column.
+%%  Format untouched: no \vspace, no font-size or spacing changes.
+%% ======================================================================
+\documentclass[sigplan,10pt,anonymous]{acmart}
+\settopmatter{printfolios=false,printccs=false,printacmref=false}
+\setcopyright{none}
+\acmConference[NTU-PP-MiniConf '26]{NTU Parallel Programming MiniConf}{December 2026}{Taipei, Taiwan}
+\acmYear{2026}\acmISBN{}\acmDOI{}
+\renewcommand\footnotetextcopyrightpermission[1]{} % no copyright box
+
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+
+%% ---- Fill in your paper number and title ----
+\newcommand{\papernum}{XX}
+\newcommand{\papertitle}{Donor-Aware Dispatch for Joint Replica Selection and Verified KV Reuse in LLM Serving}
+
+\begin{document}
+\title{Rebuttal for Paper \#\papernum: \papertitle}
+\author{Anonymous Authors}
+\maketitle
+
+\section*{General Response}
+We thank the reviewers. New panels were sealed before timing on two H100s.
+
+\textbf{G1. Magnitude} (ZSxk W2; eGaQ W1, Q1; DrPw W1). Over all 41,148 admitted OpenHands
+turns (stratified 192-turn panel), mean Local prefill is 68.24\,ms and the token-weighted
+exact-prefix hit rate is 84.5\%. Retimed on one software stack, Joint saves 0.308\,ms per turn
+(95\% CI 0.268--0.348), 0.45\% of prefill. The average is small because opportunities are rare,
+not because decisions gain little: a protected stay saves 161.5\,ms and a sole-donor move 90.2\,ms, while the 99.2\% of
+turns without a donor keep Dynamo's fast path at no cost. Opportunity grows with attempts per task
+(0, 2.98 and 7.47 moves per 1,000 turns at 1, 2 and 8--10; paper Table~4) and needs long shared
+tool outputs: independent SWE-agent retries hold only 3 donor turns in 18,888. Near saturation
+the saving is amplified (G2). QuALITY's loss stems from low span coverage (29\% vs.\ 69\%), visible
+before dispatch.
+
+\textbf{G2. Load and busy donors} (ZSxk Q1; Uuus Q1; eGaQ W4, Q4; DrPw Q1). A wait $W_w$ adds one
+term: move only if $g_w>d_w+W_w-W_{\mathrm{native}}$, from the load Dynamo tracks. In a live pilot (open-loop Poisson, Dynamo 1.6.0, 1,037 question-first ContractNLI
+requests, 90\% load, 8 seeds in two Latin squares), Joint lowered p50, p95 and mean TTFT in 8 of 8
+seeds (Table~\ref{tab:load}): a 4.7\% service cut shortened queue wait by 25\%. Donors attracted
+no excess work (49/51 split; occupancy within 0.02). We claim no p99 gain (4 of 8 seeds). Limits:
+the agent-fitted model over-predicts this saving (34 vs.\ 14\,ms), and reusing KV computed after a
+different hypothesis cost 4.1 accuracy points ($p=0.015$): reuse suits matching context, as in
+agent tool outputs.
+
+\begin{table}[h]
+  \caption{Client TTFT (ms) at 90\% load on two H100s, mean of 8 seeds. Wait: mean queue wait.}
+  \label{tab:load}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Policy & p50 & p95 & p99 & Mean & Wait \\
+    \midrule
+    Local (Dynamo) & 236 & 752 & 891 & 304 & 218 \\
+    Joint (ours) & \textbf{192} & \textbf{606} & 861 & \textbf{244} & \textbf{163} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{G3. Span and cache} (eGaQ W6, Q6; DrPw Q2). Spans of 512--4,096 tokens reproduce the
+2,048 result exactly and flip no decision. On GPU, moving stops paying when the forfeited prefix
+reaches about one span, at every span: the guard's rule. A 192K + 192K-token cache changes 0 of
+41,148 actions.
+
+\textbf{G4. Replicas and TP} (ZSxk W1; eGaQ W2, Q2). We agree \S2.2 over-emphasizes TP. TP sets
+replica size; placement arises whenever there is more than one replica (e.g., four TP=2 replicas
+on eight GPUs), and the dispatcher scores at most $2R$ actions in about 15\,$\mu$s of CPU. At $R=2$,
+196 of 310 eligible donors were already remote. With verified reuse, one GPU
+was faster than TP=2 up to 2,048 tokens (29.0 vs.\ 31.2\,ms), though TP=2 is
+1.42$\times$ faster without reuse.
+
+\section*{Reviewer ZSxk}
+\textbf{W1.} See G4. \textbf{W2.} See G1. \textbf{Q1.} See G2.
+
+\section*{Reviewer eGaQ}
+\textbf{W1, Q1.} See G1. \textbf{W2, Q2.} See G4. \textbf{W3, Q3.} Transfer is a fifth action,
+$d_{\mathrm{native}}+t_{\mathrm{xfer}}-g_{\mathrm{native}}$: 0.7\,ms per packed 1,000-token
+passage (vs.\ 23\,ms to recompute), worth at most 0.04\,ms per turn on our panel (comment). \textbf{W4, Q4.} See G2. \textbf{W5, Q5.} The guard's form is
+model-independent (G3); we will time 1.7B. \textbf{W6, Q6.} See
+G3. \textbf{W7, Q7.} Specification in our comment.
+
+\section*{Reviewer DrPw}
+\textbf{W1.} See G1. \textbf{W2.} No fair comparison was possible: upstream Nebula supports none
+of our dense models and needs three GPUs (comment). It moves KV; our pricing also covers transfer
+(eGaQ W3). \textbf{W3.} The models fit on 16 examples
+are evaluated only on held-out data. The guard has no fitted parameter and differs from the learned
+policy on 9 of 41,148 turns (147 differ from Local), so our claims rest on donor visibility and the
+guard. \textbf{Q1.} See G2. \textbf{Q2.} See G3.
+
+\section*{Reviewer Uuus}
+\textbf{W1.} We will fix the formatting. \textbf{Q1.} See G2.
+
+\section*{Revision}
+We will add G1--G4 with Table~\ref{tab:load}, reframe \S2.2 (G4), and add transfer, Nebula
+(eGaQ W3, DrPw W2), donor details and 1.7B (eGaQ W5, W7).
+
+\end{document}
