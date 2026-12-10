@@ -15,7 +15,7 @@ Paste each block as a separate OpenReview comment under the matching reviewer. I
 
 - **Cost.** Packing the reusable rows of a 1,000-token passage and copying them takes about 0.7 ms over NVLink and 2.6 ms through host memory, against about 23 ms to recompute them. Copying rows one at a time is about 500× slower (45 ms vs. 80 µs for 64 tiles), so the action needs packed transfers.
 - **Score.** The dispatcher prices it like the other actions: d_native + t_xfer − g_native.
-- **Bound on our panel.** On 16 of the 23 stays, the whole donor span lay after the native prefix, so transfer could add reuse without giving up that prefix. If each such stay gained the same-replica saving we measured on agent turns (about 95 ms), transfer adds at most about 0.04 ms per admitted turn over Joint. On the 24 sampled moves, transfer would gain little over moving, because a move gave up a median of only 96 tokens. Transfer therefore complements placement rather than replacing it.
+- **Bound on our panel.** On 16 of the 23 stays, the whole donor span lay after the native prefix, so transfer could add reuse without giving up that prefix. If each such stay gained the same-replica saving we measured on agent turns (about 95 ms), transfer adds at most about 0.04 ms per admitted turn over Joint. On the 24 sampled moves, transfer would gain little over moving, because a move gave up a median of only 112 tokens (none on 6 of 24). Transfer therefore complements placement rather than replacing it.
 
 ## To Reviewer eGaQ — W2, Q2: TP=2 with verified reuse (full table)
 
