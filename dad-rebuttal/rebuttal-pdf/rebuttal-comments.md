@@ -34,11 +34,12 @@ Once reuse removes most upper-layer work, the extra collective outweighs the rem
 
 We used 8B because the executor, the verifier threshold τ and the timing receivers are calibrated for it. The guard compares exact-prefix tokens forfeited with donor rows gained; both scale with the model's per-token cost, and G3 shows the crossover tracks donor length at every span (512–4,096). Its tightness also depends on acceptance and on the share of upper layers, which must be measured; we will recalibrate τ for 1.7B and repeat the Fig. 1 timing.
 
-## To Reviewers eGaQ (W4, Q4), DrPw (Q1), Uuus (Q1), ZSxk (Q1): load pilot details
+## To Reviewers eGaQ (W4, Q4), DrPw (Q1), Uuus (Q1), ZSxK (Q1): load pilot details
 
 - Setup: one job with 2 H100s; open-loop Poisson client; Dynamo 1.6.0 SelectionService as native router; FIFO workers measured to the first token; all 1,037 question-first ContractNLI validation requests (61 contracts). Local capacity was calibrated on disjoint contracts (23.95 rps), so 90% load is 21.6 rps. 8 seeds in two complete 4×4 Latin squares; every request completed; release lateness p99 ≤ 1.8 ms.
 - Seed-paired Joint − Local at 90% (mean, t interval, seeds where Joint was lower): p50 −44 ms (−58, −29) 8/8; p95 −147 ms (−269, −24) 8/8; mean −59 ms (−95, −23) 8/8; p99 −30 ms (−175, 115) 4/8.
 - A queue-aware variant (with the W_w term) reached p50/p95/p99/mean of 221/679/822/279 ms. It lowered p99 against Joint in the first square (4/4) but not in the second (2/4), and it verifies less, which costs median latency (+29 ms). We therefore claim no p99 improvement for either rule.
+- Overload with every donor on one GPU (ZSxK Q1). To stress this case, we also ran a CPU discrete-event simulation driven by the measured H100 prefill times, with every donor on one GPU. Following donors blindly put 61% of the work on that GPU and its queue grew without bound; with the wait term W_w the dispatcher kept a 50/50 split with a bounded tail.
 - At 50% and 75% load (one seed each), queues are short and Joint's p95/p99 were 35–56 ms worse than Local's; this single-seed difference is not established.
 - Limits: the cost model fitted on agent traces over-predicted the saving on this workload (34.0 vs. 14.1 ms; r = −0.73). Verified reuse lowered ContractNLI label accuracy from 44.9% to 40.8% (McNemar exact p = 0.015; labels agree on 81.3%), because the donor's document KV was computed after a different hypothesis. This marks the method's boundary: reuse suits spans whose preceding context matches, as in agent tool outputs.
 
@@ -53,6 +54,6 @@ At the pinned upstream commit, Nebula's distributed path supports none of the de
 - **QuALITY.** The 0.93 ms loss came from donors covering only 29% of the prompt (69% on contracts). Coverage is visible before dispatch; a coverage check derived retrospectively on QuALITY turned its estimate positive (+0.051 ms), and we will validate it on held-out data.
 - **Fits and the guard.** The 16 development examples only fit the cost model; every reported number is measured on held-out issues, contracts or articles, and the veto margin is the development leave-one-out error. The guard's threshold is not fitted: it follows from the pricing argument (§3.3) and is confirmed at four spans (G3). Over all 41,148 turns the guard and the learned policy differ on 9 decisions, while both differ from Local on 147. On ContractNLI the fitted model over-predicted the saving (34 vs. 14 ms), so we credit donor visibility and the guard rather than the learned ranking, and we will validate on an independent trace with enough donors.
 
-## To Reviewer ZSxk — W1: scalability
+## To Reviewer ZSxK — W1: scalability
 
 The decision does not depend on there being two GPUs. With R replicas the dispatcher scores at most 2R actions, so its CPU cost stays near the 15 µs median we measured; more replicas make a remote donor more likely (already 196 of 310 eligible turns at R = 2). Our course allocation caps jobs at two GPUs, so we will add a CPU replay with 4 and 8 replicas that reports eligible turns and changed placements.

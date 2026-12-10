@@ -14,7 +14,7 @@
 \graphicspath{{figures/}}
 
 %% ---- Fill in your paper number and title ----
-\newcommand{\papernum}{XX}
+\newcommand{\papernum}{48}
 \newcommand{\papertitle}{Donor-Aware Dispatch for Joint Replica Selection and Verified KV Reuse in LLM Serving}
 
 \begin{document}
@@ -25,7 +25,7 @@
 \section*{General Response}
 We thank the reviewers. New panels were sealed before timing on two H100s.
 
-\textbf{G1. Magnitude} (ZSxk W2; eGaQ W1, Q1; DrPw W1). Over all 41,148 admitted OpenHands
+\textbf{G1. Magnitude} (ZSxK W2; eGaQ W1, Q1; DrPw W1). Over all 41,148 admitted OpenHands
 turns (stratified 192-turn panel), mean Local prefill is 68.24\,ms and the token-weighted
 exact-prefix hit rate is 84.5\%. Retimed on one software stack, Joint saves 0.308\,ms per turn
 (95\% CI 0.268--0.348), 0.45\% of prefill. The average is small because opportunities are rare,
@@ -33,10 +33,10 @@ not because decisions gain little: a protected stay saves 161.5\,ms and a sole-d
 turns without a donor keep Dynamo's fast path at no cost. Opportunity grows with attempts per task
 (0, 2.98 and 7.47 moves per 1,000 turns at 1, 2 and 8--10; paper Table~4) and needs long shared
 tool outputs: independent SWE-agent retries hold only 3 donor turns in 18,888. Near saturation
-the saving is amplified (G2). QuALITY's loss stems from low span coverage (29\% vs.\ 69\%), visible
+the saving is amplified, because queueing, not prefill, dominates TTFT (G2). QuALITY's loss stems from low span coverage (29\% vs.\ 69\%), visible
 before dispatch.
 
-\textbf{G2. Load and busy donors} (ZSxk Q1; Uuus Q1; eGaQ W4, Q4; DrPw Q1). A wait $W_w$ adds one
+\textbf{G2. Load and busy donors} (ZSxK Q1; Uuus Q1; eGaQ W4, Q4; DrPw Q1). A wait $W_w$ adds one
 term: move only if $g_w>d_w+W_w-W_{\mathrm{native}}$, from the load Dynamo tracks. In a live pilot (open-loop Poisson, Dynamo 1.6.0, 1,037 question-first ContractNLI
 requests, 90\% load, 8 seeds in two Latin squares), Joint lowered p50, p95 and mean TTFT in 8 of 8
 seeds (Table~\ref{tab:load}): a 4.7\% service cut shortened queue wait by 25\%. Donors attracted
@@ -63,36 +63,35 @@ agent tool outputs.
 reaches about one span, at every span: the guard's rule. A 192K + 192K-token cache changes 0 of
 41,148 actions.
 
-\textbf{G4. Replicas and TP} (ZSxk W1; eGaQ W2, Q2). We agree \S2.2 over-emphasizes TP. TP sets
+\textbf{G4. Replicas and TP} (ZSxK W1; eGaQ W2, Q2). We agree \S2.2 over-emphasizes TP. TP sets
 replica size; placement arises whenever there is more than one replica (e.g., four TP=2 replicas
 on eight GPUs), and the dispatcher scores at most $2R$ actions in about 15\,$\mu$s of CPU. At $R=2$,
 196 of 310 eligible donors were already remote. With verified reuse, one GPU
 was faster than TP=2 up to 2,048 tokens (29.0 vs.\ 31.2\,ms), though TP=2 is
 1.42$\times$ faster without reuse.
 
-\section*{Reviewer ZSxk}
+\section*{Reviewer ZSxK}
 \textbf{W1.} See G4. \textbf{W2.} See G1. \textbf{Q1.} See G2.
 
 \section*{Reviewer eGaQ}
 \textbf{W1, Q1.} See G1. \textbf{W2, Q2.} See G4. \textbf{W3, Q3.} Transfer is a fifth action,
 $d_{\mathrm{native}}+t_{\mathrm{xfer}}-g_{\mathrm{native}}$: 0.7\,ms per packed 1,000-token
-passage (vs.\ 23\,ms to recompute), worth at most 0.04\,ms per turn on our panel (comment). \textbf{W4, Q4.} See G2. \textbf{W5, Q5.} The guard's form is
-model-independent (G3); we will time 1.7B. \textbf{W6, Q6.} See
+passage (vs.\ 23\,ms to recompute), worth at most 0.04\,ms per turn on our panel (comment). \textbf{W4, Q4.} See G2. \textbf{W5, Q5.} G3 shows the crossover tracks donor length; whether it holds at 1.7B must be measured, so we will time 1.7B and report acceptance, break-even and the guard gap. \textbf{W6, Q6.} See
 G3. \textbf{W7, Q7.} Specification in our comment.
 
 \section*{Reviewer DrPw}
 \textbf{W1.} See G1. \textbf{W2.} No fair comparison was possible: upstream Nebula supports none
 of our dense models and needs three GPUs (comment). It moves KV; our pricing also covers transfer
-(eGaQ W3). \textbf{W3.} The models fit on 16 examples
+(eGaQ W3). Moving the request wins when it forfeits little prefix (median 96 tokens); transfer wins when a move would forfeit more than a span (16 of 23 stays). \textbf{W3.} The models fit on 16 examples
 are evaluated only on held-out data. The guard has no fitted parameter and differs from the learned
 policy on 9 of 41,148 turns (147 differ from Local), so our claims rest on donor visibility and the
 guard. \textbf{Q1.} See G2. \textbf{Q2.} See G3.
 
 \section*{Reviewer Uuus}
-\textbf{W1.} We will fix the formatting. \textbf{Q1.} See G2.
+\textbf{W1.} The PDF fell back to Computer Modern with two Type 3 fonts; we will rebuild it with Libertine. \textbf{Q1.} See G2.
 
 \section*{Revision}
-We will add G1--G4 with Table~\ref{tab:load}, reframe \S2.2 (G4), and add transfer, Nebula
-(eGaQ W3, DrPw W2), donor details and 1.7B (eGaQ W5, W7).
+We will add G1--G4 and Table~\ref{tab:load}, reframe \S2.2, and add transfer, Nebula, donor
+details and 1.7B.
 
 \end{document}
