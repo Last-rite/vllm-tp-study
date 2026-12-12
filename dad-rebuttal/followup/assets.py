@@ -5,7 +5,6 @@ import hashlib
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import zipfile
 
 WHEEL = "ai_dynamo_runtime-1.6.0-cp310-abi3-manylinux_2_28_x86_64.whl"
@@ -32,28 +31,43 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     wheel = a.wheel or a.out / WHEEL
     if not a.wheel and not wheel.is_file():
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "pip",
-                "download",
-                "--dest",
-                str(a.out),
-                "--no-deps",
-                "--only-binary=:all:",
-                "--platform",
-                "manylinux_2_28_x86_64",
-                "--implementation",
-                "cp",
-                "--python-version",
-                "310",
-                "--abi",
-                "abi3",
-                "ai-dynamo-runtime==1.6.0",
-            ],
-            check=True,
+        # PyPI's immutable file URL supports byte ranges. Preserve a partial download
+        # across interrupted transfers and only publish a fully verified wheel.
+        url = (
+            "https://files.pythonhosted.org/packages/27/3d/a037456129fc9bb99f2857839502feb8345c2462b9ed0b5fb5b8dd249199/"
+            + WHEEL
         )
+        partial = wheel.with_suffix(".part")
+        for attempt in range(5):
+            result = subprocess.run(
+                [
+                    "curl",
+                    "--fail",
+                    "--silent",
+                    "--show-error",
+                    "--location",
+                    "--connect-timeout",
+                    "20",
+                    "--speed-limit",
+                    "1024",
+                    "--speed-time",
+                    "45",
+                    "--continue-at",
+                    "-",
+                    "--output",
+                    str(partial),
+                    url,
+                ]
+            )
+            if result.returncode == 0:
+                break
+            if attempt == 4:
+                result.check_returncode()
+        if digest(partial) != SHA:
+            raise ValueError(
+                f"Invalid wheel contents in {partial}. Use a new output directory or --wheel."
+            )
+        partial.replace(wheel)
     if digest(wheel) != SHA:
         raise ValueError("Dynamo runtime wheel checksum mismatch")
     ext = a.out / "runtime/dynamo/_core.abi3.so"

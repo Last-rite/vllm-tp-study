@@ -1,6 +1,7 @@
 """Audit paired schedules and outcomes. Positive deltas mean lower latency under Joint."""
 
 import argparse
+import hashlib
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -9,7 +10,9 @@ import numpy as np
 
 
 def metrics(rows, oh):
-    t = lambda a, b: np.array([(r[a] - r[b]) / 1e6 for r in rows])
+    def t(a, b):
+        return np.array([(r[a] - r[b]) / 1e6 for r in rows])
+
     ttft = t("received", "ready" if oh else "scheduled")
     begin, end = ("begin", "end") if oh else ("worker_start", "worker_end")
     answer = dict(
@@ -26,6 +29,10 @@ def metrics(rows, oh):
             for r in rows
         ),
     )
+    release = "ready" if oh else "scheduled"
+    for label, stamp in (("ready_rps", release), ("dispatched_rps", "sent")):
+        duration = max(r[stamp] for r in rows) - min(r[stamp] for r in rows)
+        answer[label] = (len(rows) - 1) * 1e9 / duration if duration > 0 else None
     answer["completed_rps"] = (
         len(rows)
         * 1e9
@@ -48,6 +55,10 @@ def metrics(rows, oh):
 
 
 def report(paths, simulation):
+    locks = Path(__file__).with_name("locks")
+    moderate = json.loads((locks / "moderate.json").read_text())
+    manifest = (locks / "openhands.json").read_bytes()
+    groups = json.loads(manifest)
     seen = set()
     pairs = []
     for path in paths:
@@ -62,6 +73,10 @@ def report(paths, simulation):
             0,
             1,
         }
+        if oh:
+            cohort_rows = [g for g in groups if g["split"] == rec["cohort"]]
+            assert rec["manifest_sha256"] == hashlib.sha256(manifest).hexdigest()
+            expected = cohort_rows[rec["index"]]
         if oh and not sim:
             assert all(w["forced_fresh_and_pages_passed"] for w in rec["workers"])
         if not sim:
@@ -77,6 +92,10 @@ def report(paths, simulation):
             assert b["arm"] not in by[b["load"]]
             by[b["load"]][b["arm"]] = b
             if oh:
+                assert (
+                    b["group"] == expected["group"] and len(rows) == expected["turns"]
+                )
+                assert len({r["id"] for r in rows}) == len(rows)
                 for r in rows:
                     assert (
                         r["scheduled"]
@@ -89,6 +108,7 @@ def report(paths, simulation):
                     if r["predecessor"] is not None:
                         assert rows[r["predecessor"]]["received"] <= r["ready"]
             else:
+                assert rec["design"] == moderate[str(b["seed"])]["design"]
                 assert (
                     b["requests"] == b["completed"] == len(rows) == 300
                     and not b["unfinished"]

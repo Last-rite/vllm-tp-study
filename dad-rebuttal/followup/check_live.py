@@ -5,8 +5,8 @@ from collections import OrderedDict
 from pathlib import Path
 from types import SimpleNamespace
 import torch
-from transformers import DynamicCache, Qwen3Config
-from openhands_worker import Pages
+from transformers import DynamicCache, Qwen3Config, Qwen3ForCausalLM
+from openhands_worker import Pages, qualify_worker
 from openhands_live import read_packet, actions
 from analysis.kv_cache_residency import read
 from analysis.kv_scale_lock import score_snapshot
@@ -39,6 +39,28 @@ def storage():
     restored = pages.prefix(model, [7, 8, 9])
     for j in range(2):
         assert torch.equal(restored.layers[j].values, cache.layers[j].values)
+
+
+@torch.inference_mode()
+def model_smoke():
+    # Cheap end-to-end worker qualification using deterministic random CPU weights.
+    torch.manual_seed(31415)
+    config = Qwen3Config(
+        num_hidden_layers=6,
+        num_attention_heads=2,
+        num_key_value_heads=1,
+        head_dim=16,
+        hidden_size=32,
+        intermediate_size=48,
+        vocab_size=128,
+        max_position_embeddings=4096,
+    )
+    config._attn_implementation = "eager"
+    model = Qwen3ForCausalLM(config).to(torch.bfloat16).eval()
+    qualify_worker(model, [i % 128 for i in range(2200)], 1.0)
+    print(
+        "OK: tiny CPU Qwen3 passed forced-fresh, paged-prefix and 2,048-row verified execution"
+    )
 
 
 def policy(stage):
@@ -105,4 +127,5 @@ if __name__ == "__main__":
     p.add_argument("stage", type=Path)
     a = p.parse_args()
     storage()
+    model_smoke()
     policy(a.stage)

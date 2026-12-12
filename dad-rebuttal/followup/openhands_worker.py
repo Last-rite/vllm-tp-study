@@ -90,7 +90,7 @@ def capture(cache, start):
 
 
 def qualify_worker(model, sample, tau):
-    from kv_cumulative_prefix import forward, donor_state
+    from kv_cumulative_prefix import forward
     from kv_matched_prefix_service import qualify
     from kv_stock_decode_repeat import math_decode
     from kv_scale_receiver import verified
@@ -114,7 +114,9 @@ def qualify_worker(model, sample, tau):
             torch.equal(x, y)
             for x, y in zip(layer_kv(prefix, i), layer_kv(gathered, i))
         )
-    donor = donor_state(model, state, 2048)
+    _, ordinary = forward(model, ids)
+    donor = capture(ordinary, state["start"])
+    del ordinary
     lg, cache, scores = verified(model, state, state, donor, gathered, tau)
     assert (
         cache.get_seq_length() == len(ids)
@@ -122,7 +124,8 @@ def qualify_worker(model, sample, tau):
         and torch.isfinite(lg).all()
     )
     forward(model, ids[16:], gathered)
-    torch.cuda.synchronize()
+    if model.device.type == "cuda":
+        torch.cuda.synchronize()
 
 
 def worker(rank, inbox, outbox, sim, warm, tau):
