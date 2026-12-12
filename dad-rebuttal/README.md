@@ -1,5 +1,9 @@
 # Teammate handoff for the Donor-Aware Dispatch rebuttal
 
+**December 12 follow-up.** The [reply draft](followup/REVIEWER_REPLIES.md) answers DrPw and eGaQ. Each numerical finding has an [evidence record](followup/EVIDENCE.md). Teammates running additional measurements should use the [GPU handoff and frozen workloads](followup/GPU_HANDOFF.md). The [completed E1–E5 status](../docs/REBUTTAL_RESULTS.md) supersedes the original planning notes below.
+
+## Original December 9 handoff
+
 Start with **E1**. Its 192 decisions, source turn IDs, native prefix lengths, donor origins and sampling weights are frozen. The CPU evidence below is complete. The five proposed experiments still need their new measurements. The plan maps each experiment to specific reviewer questions, gives decision criteria for both possible outcomes and explains which conclusions each comparison supports. [Five-experiment plan](REBUTTAL_EXPERIMENT_PLAN.md) · [Evidence already available for the response](REBUTTAL_EVIDENCE.md)
 
 ## First command on your workstation
