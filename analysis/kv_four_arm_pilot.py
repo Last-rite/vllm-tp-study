@@ -6,7 +6,6 @@ import shutil
 import numpy as np
 
 from analysis.kv_cache_residency import digest, read
-from analysis.kv_four_arm_dynamo import choose
 from analysis.kv_joint_finish import FIT_MS
 from analysis.kv_local_mode_transfer import DEST, LOCK, received, reconstruct
 from analysis.kv_long_agent_external import keep
@@ -30,6 +29,7 @@ def ordinary_features(n, prefix):
 
 
 async def prepare():
+    from analysis.kv_four_arm_dynamo import choose
     import dynamo._core as core
     import zipfile
     from hashlib import sha256

@@ -1,0 +1,121 @@
+{
+  "groups": 610,
+  "issues": 2309,
+  "ticks": 70,
+  "reverse_ties": false,
+  "trace_sha256": "8dd97d0351f58e7888d083e4a21569e0f3155c5563b96348877ac68284013277",
+  "audit_fields": [
+    "record",
+    "turn",
+    "native",
+    "home",
+    "first_prefix",
+    "second_prefix",
+    "marked",
+    "eligible_mask",
+    "directory_mask",
+    "reused",
+    "source",
+    "transfer_tokens",
+    "prefix_forgone",
+    "selected_prefix",
+    "tick",
+    "done",
+    "limited"
+  ],
+  "audit_sha256": "bed5f9bcd1b4d4635468f0eba2ca1f466d106d69ba6ef8e96a25263ffc3b654a",
+  "arms": {
+    "joint": {
+      "turns": 41148,
+      "marked": 2854,
+      "eligible_turns": 387,
+      "directory_hits": 387,
+      "reuse": 381,
+      "moves": 60,
+      "moves_on_miss": 0,
+      "positive_loss": 42,
+      "prefix_forgone": 9584,
+      "selected_prefix": 179275520,
+      "loss_on_directory_miss": 0,
+      "loss_on_directory_hit": 9584,
+      "transfer_tokens": 0,
+      "transfer_events": 0,
+      "limited": 0,
+      "prompt_tokens": 213899113,
+      "planned_dense_kv_bytes": 0
+    },
+    "nebula_matched": {
+      "turns": 41148,
+      "marked": 2854,
+      "eligible_turns": 386,
+      "directory_hits": 386,
+      "reuse": 386,
+      "moves": 1119,
+      "moves_on_miss": 989,
+      "positive_loss": 1043,
+      "prefix_forgone": 1175552,
+      "selected_prefix": 177387472,
+      "loss_on_directory_miss": 1091008,
+      "loss_on_directory_hit": 84544,
+      "transfer_tokens": 0,
+      "transfer_events": 0,
+      "limited": 0,
+      "prompt_tokens": 213899113,
+      "planned_dense_kv_bytes": 0
+    },
+    "nebula_pic": {
+      "turns": 41148,
+      "marked": 2854,
+      "eligible_turns": 386,
+      "directory_hits": 479,
+      "reuse": 479,
+      "moves": 1110,
+      "moves_on_miss": 980,
+      "positive_loss": 1037,
+      "prefix_forgone": 1148800,
+      "selected_prefix": 177391712,
+      "loss_on_directory_miss": 1064256,
+      "loss_on_directory_hit": 84544,
+      "transfer_tokens": 0,
+      "transfer_events": 0,
+      "limited": 0,
+      "prompt_tokens": 213899113,
+      "planned_dense_kv_bytes": 0
+    }
+  },
+  "paired": {
+    "joint": {
+      "different_home": 0,
+      "different_selected_prefix": 0,
+      "different_reuse": 0
+    },
+    "nebula_matched": {
+      "different_home": 6587,
+      "different_selected_prefix": 1489,
+      "different_reuse": 9
+    },
+    "nebula_pic": {
+      "different_home": 6593,
+      "different_selected_prefix": 1485,
+      "different_reuse": 102
+    }
+  },
+  "frozen": {
+    "donor_turns": 310,
+    "sole_donor": 278,
+    "joint_moves": 147,
+    "nebula_moves": 175,
+    "joint_verified": 287,
+    "nebula_planned_remote": 0,
+    "different_home": 36,
+    "joint_prefix_forgone": 19488,
+    "nebula_prefix_forgone": 110752,
+    "fixed_native_remote": 164,
+    "fixed_native_whole_uncovered": 157,
+    "remote_sole": 164,
+    "joint_stays_remote_sole": 23,
+    "joint_stays_remote_sole_whole_uncovered": 16,
+    "joint_stays_protected_tokens": 81696,
+    "fixed_native_planned_dense_kv_bytes": 49526341632
+  }
+}
