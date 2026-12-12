@@ -1,6 +1,6 @@
 # Evidence for the December 12 follow-up
 
-The [reviewer comments to paste](REVIEWER_REPLIES.md) are separate from these internal notes. The comments contain no team repository links. The analyses use archived timings, and the only new measurements here are a local CPU replay and analyses of existing data. No reviewer message has been sent.
+The [final reviewer replies](FINAL_REVIEWER_REPLIES.md) are ready to paste separately. The [longer draft](REVIEWER_REPLIES.md) and the evidence below provide the supporting detail. The analyses use archived timings, and the only new measurements here are a local CPU replay and analyses of existing data. No reviewer message has been sent.
 
 ## What can go in the response today
 
